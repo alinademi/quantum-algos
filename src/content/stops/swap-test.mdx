@@ -26,7 +26,7 @@ Prepare a helper in |0⟩, apply [H](/learn/hadamard/), perform a controlled [SW
 
 For input $|\psi\rangle|\phi\rangle$, the symmetric and antisymmetric components have weights $p(0)=(1+|\langle\psi|\phi\rangle|^2)/2$ and $p(1)=(1-|\langle\psi|\phi\rangle|^2)/2$. The helper Z expectation is the squared overlap. For pure qubits with unit Bloch vectors r and s it is $(1+r\cdot s)/2$. The unbiased finite-shot estimate $2f_0-1$ has standard error $\sqrt{1-|\langle\psi|\phi\rangle|^4}/\sqrt N$ and can be negative. For independent mixed states the same test estimates $\operatorname{Tr}(\rho\sigma)$, not generally their Uhlmann fidelity.
 
-The controlled [SWAP](/learn/toffoli/) is what correlates the symmetric and antisymmetric components with the helper. Only the helper needs to be [measured](/learn/measurement/); repeated runs consume fresh input pairs.
+The controlled [SWAP](/learn/fredkin/) is what correlates the symmetric and antisymmetric components with the helper. Only the helper needs to be [measured](/learn/measurement/); repeated runs consume fresh input pairs.
 
 </Depth>
 
