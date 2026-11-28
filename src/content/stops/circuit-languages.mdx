@@ -1,9 +1,9 @@
 ---
-description: "Write small circuit programs in OpenQASM, Qiskit, Cirq and Q#, then follow its common gate diagram."
+description: "Write small circuit programs in OpenQASM, Qiskit, Cirq and Q#, then read them back as one gate diagram."
 answer: "Circuit languages and software libraries describe quantum operations, measurement and sometimes classical control in different forms."
 myth:
-  claim: "A language and its simulator are the same thing."
-  truth: "A circuit description can be executed by different simulators or hardware backends."
+  claim: "Every framework prints measured bits in the same order."
+  truth: "With the measurement mapping in this example, Qiskit prints q0 rightmost; Cirq and this lab put q0 first."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -24,6 +24,8 @@ Imagine giving the same recipe to people who speak different languages. One writ
 <Depth level="engineer">
 
 See the [OpenQASM 3 specification](https://openqasm.com/), [Qiskit circuit guide](https://quantum.cloud.ibm.com/docs/en/guides/construct-circuits), [Cirq circuits](https://quantumai.google/cirq/build/circuits) and [Q# documentation](https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview). For the Bell example the logical state before measurement is $(|00\rangle+|11\rangle)/\sqrt2$. The lab parses a restricted set of gate statements and generates the surrounding declarations and final measurements. It cannot parse control flow, arbitrary functions or general source code. APIs can differ in register ownership, bit display order and execution semantics; Qiskit commonly displays the highest classical bit first, whereas this lab displays q0 first.
+
+Qiskit and Cirq construct circuit objects in Python and display the diagrams with `qc.draw()` or `print(circuit)`. `qiskit.qasm3.dumps(qc)` exports OpenQASM 3. [OpenQASM 3 (Cross et al. 2022)](https://arxiv.org/abs/2104.14722) supports real-time classical control, for example `if (c[0]) x q[1];`, loops and timing. Q# is a separate programming language: an operation allocates qubits with `use` and returns measurement values of type `Result`.
 
 </Depth>
 
