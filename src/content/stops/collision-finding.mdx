@@ -1,0 +1,33 @@
+---
+description: "Compare a stored sample with a quantum search for a matching output."
+answer: "Brassard-Høyer-Tapp collision finding uses about N^(1/3) queries under a two-to-one promise, by storing a sample of the function and searching for a distinct matching input."
+myth:
+  claim: "The N^(1/3) bound applies to any input list with one duplicate."
+  truth: "The collision problem has a many-collisions promise; arbitrary element distinctness is a different problem."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/collision-finding.ts';
+
+<Depth level="kid">
+
+Imagine labels on cards, with exactly two cards of each label. Put some cards on a table. Instead of comparing every remaining card, mark the ones whose labels match the table. A quantum search speeds up finding a match.
+
+</Depth>
+
+<Depth level="student">
+
+The algorithm queries and stores k distinct sampled inputs. If their outputs already collide, it is done. Otherwise a two-to-one function has k matching partners elsewhere. Search for one using Grover with about √(N/k) more queries. Balance k and that search cost near N^(1/3). Storage and membership tests also cost resources.
+
+</Depth>
+
+<Depth level="engineer">
+
+With a collision-free table of size k, the marked fraction among all N indices is k/N when table indices are excluded from the predicate. The cost model $k+O(\sqrt{N/k})$ is minimized at k of order $N^{1/3}$. The query lower bound is $\Omega(N^{1/3})$ for the usual promise of one-to-one versus two-to-one. The lab uses a toy paired function and explicit search, not a general collision oracle implementation.
+
+</Depth>
+
+<Lab title="Find a matching partner" intro="Choose table size and rounds; inspect which distinct inputs match the table.">
+  <GateLab id="collision-finding" lab={lab} />
+</Lab>

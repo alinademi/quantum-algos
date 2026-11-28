@@ -1,0 +1,33 @@
+---
+description: "Find a spanning tree and count adjacency-oracle queries for a tiny graph."
+answer: "Quantum graph algorithms can use search and related tools to reduce oracle query counts for graph tasks such as connectivity and spanning trees."
+myth:
+  claim: "A quantum graph algorithm always runs faster on stored graph data."
+  truth: "Query savings depend on whether the input is an adjacency matrix or an adjacency list and on the costs of access and output."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/graph-queries.ts';
+
+<Depth level="kid">
+
+Imagine a map whose links are hidden. Ask whether one pair is connected, then use the answer to explore. Quantum search can sometimes find an unseen neighbor with fewer link tests. You still have to output the connections that form the answer.
+
+</Depth>
+
+<Depth level="student">
+
+For a simple undirected graph supplied by an adjacency-matrix oracle, connectivity can be tested by exploring new neighbors. Grover-style search reduces the cost of finding a neighbor among n possibilities, allowing O(n^(3/2)) quantum queries for connectivity up to constants in the standard model. If a graph is given as adjacency lists, the scaling is different.
+
+</Depth>
+
+<Depth level="engineer">
+
+The lab runs a deterministic breadth-first exploration using a symmetric adjacency oracle and counts each queried entry, outputting a forest or connected spanning tree. It also reports the $n^{3/2}$ scale as a comparison for the quantum query model, not the measured cost of a quantum implementation. Outputting a full graph may require Ω(n²) bits.
+
+</Depth>
+
+<Lab title="Explore via edge queries" intro="Pick a graph; inspect visited vertices, forest edges, and the actual number of classical queries.">
+  <GateLab id="graph-queries" lab={lab} />
+</Lab>

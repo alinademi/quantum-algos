@@ -1,0 +1,33 @@
+---
+description: "Observe the column-space reduction of a small welded-tree walk."
+answer: "The welded-trees problem gives an exponential quantum query advantage in an oracle graph model: a continuous-time walk can reach the exit efficiently relative to the classical query lower bound."
+myth:
+  claim: "A quantum walk beats every classical algorithm on any graph made of two trees."
+  truth: "The separation uses the random welding and hidden vertex labels of the oracle problem; a known explicit graph is easy to traverse."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/glued-trees.ts';
+
+<Depth level="kid">
+
+Picture two branching trees whose leaf rows are linked in a hidden way. A classical walker seeing only neighbor names gets lost among branches. A wave can stay spread evenly across each column, so its motion behaves like a much shorter chain.
+
+</Depth>
+
+<Depth level="student">
+
+In the welded-tree construction, start at one root. Because the graph has equal connection patterns between columns, the uniform state of each column maps into a linear combination of neighboring column states. The lab tracks this reduced chain for a small depth. It does not simulate the hidden labels or prove the separation.
+
+</Depth>
+
+<Depth level="engineer">
+
+For depth d there are $2d+2$ columns, with sizes $1,2,\ldots,2^d,2^d,\ldots,2,1$. Between ordinary neighboring columns the normalized uniform-column adjacency coupling is $\sqrt2$; the alternating welded cycle between the leaf layers gives coupling 2. The continuous-time adjacency walk preserves this subspace. The polynomial quantum versus exponential classical result is in the oracle model of Childs et al.
+
+</Depth>
+
+<Lab title="Walk through columns" intro="Change tree depth and evolution time; compare the amplitude on the entrance and exit columns.">
+  <GateLab id="glued-trees" lab={lab} />
+</Lab>

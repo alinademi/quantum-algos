@@ -1,0 +1,33 @@
+---
+description: "Use a continuous-time walk plus a marked-vertex term to find a target."
+answer: "Quantum spatial search combines local graph hopping with a marked-vertex oracle; the graph determines whether useful Grover-like scaling is possible."
+myth:
+  claim: "Every grid admits a search in Θ(√N) time."
+  truth: "Dimensionality, graph spectrum, oracle strength and model determine the search cost."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/spatial-search.ts';
+
+<Depth level="kid">
+
+Imagine a connected map whose hidden target changes the way a wave moves. Starting evenly spread over the map, the wave can collect near the target at the right time. If the links are arranged poorly or the strength is wrong, it may not collect there.
+
+</Depth>
+
+<Depth level="student">
+
+Use a continuous-time Hamiltonian −γA−|w⟩⟨w|, starting in the uniform state. The mark changes the energy of one vertex. For a complete graph, γ=1/N gives a near-resonant two-state search and perfect transfer at time π√N/2. Other graphs can have very different behavior.
+
+</Depth>
+
+<Depth level="engineer">
+
+For the complete graph A=J−I, the dynamics preserve the span of the uniform marked and unmarked components. Dropping a global energy shift, $H=-|s\rangle\langle s|-|w\rangle\langle w|$ at γ=1/N; starting in |s⟩, the marked probability equals $1/N+(1-1/N)\sin^2(t/\sqrt N)$. The lab compares complete and cycle graphs with the same hopping strength, not a general spatial-search performance proof.
+
+</Depth>
+
+<Lab title="Focus a graph walk" intro="Change graph, hopping strength and time; watch the marked-vertex probability.">
+  <GateLab id="spatial-search" lab={lab} />
+</Lab>

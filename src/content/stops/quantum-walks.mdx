@@ -1,0 +1,33 @@
+---
+description: "Simulate a coined walk and compare position statistics with a classical walk."
+answer: "A discrete-time quantum walk alternates a unitary coin operation and a conditional shift; interference can produce a ballistic spread on a line."
+myth:
+  claim: "A quantum walk is just a faster random walk."
+  truth: "It is coherent; different paths interfere, and measurement can change the process."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/quantum-walks.ts';
+
+<Depth level="kid">
+
+Imagine a walker with a two-way coin. Instead of tossing and choosing one way each time, the quantum coin keeps both amplitudes. Paths meet and combine with signs. After several turns the places the walker can reach have very different odds from a real coin-toss walk.
+
+</Depth>
+
+<Depth level="student">
+
+Use a coin qubit with H and a position register around a cycle. Coin 0 moves left, coin 1 moves right. A step is a reversible shift after H. Read only the position by summing over the coin. On a long line with suitable initial coin, typical coherent spread grows linearly in steps rather than the square root for independent unbiased coin tosses.
+
+</Depth>
+
+<Depth level="engineer">
+
+The walk is $U=S(H\otimes I)$ with $S|0,x\rangle=|0,x-1\rangle$, $S|1,x\rangle=|1,x+1\rangle$ on a cycle. The lab uses a 16-position cycle and at most six steps, preventing wraparound from the centered start. Position probabilities sum $|a_{c,x}|^2$ over c. The classical distribution uses independent fair coin tosses, not measured quantum coin correlations.
+
+</Depth>
+
+<Lab title="Walk with an amplitude coin" intro="Choose a step count and initial coin; compare the quantum position distribution with the ordinary random walk.">
+  <GateLab id="quantum-walks" lab={lab} />
+</Lab>

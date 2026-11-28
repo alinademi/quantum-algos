@@ -1,0 +1,33 @@
+---
+description: "Rotate amplitudes toward a marked item using an oracle and diffusion."
+answer: "Grover's algorithm finds a marked element in an unstructured database using O(√N) oracle queries for one marked item, with bounded error."
+myth:
+  claim: "Grover searches every item and reads them all at once."
+  truth: "It uses interference to increase the chance of measuring a marked item; the oracle must recognize a match."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/grover.ts';
+
+<Depth level="kid">
+
+Imagine a row of dim lights, one marked but hidden. First flip the marked light's amplitude sign. Then reflect every amplitude around their average. This makes the marked one brighter. Repeat a few times, not forever: too many steps make it dim again.
+
+</Depth>
+
+<Depth level="student">
+
+Prepare equal amplitudes on N items. A phase oracle changes the signs of the M marked amplitudes. The diffusion operation reflects about the uniform state. One round rotates toward the marked subspace. For known M, choose the number of rounds near π√(N/M)/4 when M is small compared with N. Measure and check the candidate.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $0<M<N$, let $\sin^2\theta=M/N$ and $|\psi\rangle=\cos\theta|B\rangle+\sin\theta|G\rangle$, with normalized uniform bad and good states. $G=(2|\psi\rangle\langle\psi|-I)O$ with O negating good components. After j rounds, the success probability is $\sin^2((2j+1)\theta)$. One oracle query per round; preparing, diffusing and verifying also cost gates. At M=0 every round has success probability zero; at M=N every measurement succeeds. The two-sector formula is interpreted by continuity at these endpoints.
+
+</Depth>
+
+<Lab title="Amplify the marked items" intro="Choose width, number marked and rounds; step through the reflections and measure the output.">
+  <GateLab id="grover" lab={lab} />
+</Lab>

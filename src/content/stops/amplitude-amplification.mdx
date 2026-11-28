@@ -1,0 +1,33 @@
+---
+description: "Increase a prepared state's success probability with two reflections."
+answer: "Amplitude amplification generalizes Grover's rotations to an arbitrary state preparation A and a good-subspace test, boosting a nonzero success probability p in O(1/√p) uses of the preparation and its inverse."
+myth:
+  claim: "It works even when the starting state has no good amplitude."
+  truth: "Reflections alone cannot amplify a zero initial good component."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/amplitude-amplification.ts';
+
+<Depth level="kid">
+
+Imagine a pointer that begins almost entirely on the wrong side. Two mirrors turn it a fixed amount toward success each time. If the good part was exactly zero, the mirrors would not help. If you turn too often, the pointer passes the target.
+
+</Depth>
+
+<Depth level="student">
+
+Prepare A|0⟩ with known or unknown success chance p. Reflect about the good subspace and about the prepared state (using A and its inverse). The same two-dimensional rotation as Grover amplifies success. When p is unknown, random round schedules or related methods avoid assuming the best stopping time.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $0<p<1$ and normalized good and bad components, $A|0\rangle=\cos\theta|B\rangle+\sin\theta|G\rangle$, where $\theta=\arcsin\sqrt p$. The two reflections give angle $(2j+1)\theta$ after j iterations. This requires coherent reversible preparation, its adjoint and a good-state reflection, not just access to ordinary independent samples. At p=0 success stays zero, while at p=1 success stays one.
+
+</Depth>
+
+<Lab title="Choose the initial chance" intro="Compare the two-dimensional reflection model with its exact rotation formula.">
+  <GateLab id="amplitude-amplification" lab={lab} />
+</Lab>

@@ -1,0 +1,33 @@
+---
+description: "Estimate the marked fraction from the two eigenphases of a Grover operator."
+answer: "Quantum counting estimates the number of marked items M by applying phase estimation to the Grover operator and converting its eigenphase into M/N."
+myth:
+  claim: "Phase estimation directly outputs an integer count."
+  truth: "It outputs a finite-resolution phase sample; converting it to an estimated count introduces uncertainty."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/quantum-counting.ts';
+
+<Depth level="kid">
+
+Instead of finding one marked light, ask how many are marked. The Grover reflection turns a pointer more quickly when more lights are marked. Measure its turning rate to estimate the number.
+
+</Depth>
+
+<Depth level="student">
+
+The Grover step acts as a rotation with angle 2θ where sin²θ=M/N. Its eigenphases are ±θ/π. Phase estimation produces peaks near both signs; either gives the same count estimate N sin²(πy/2^t). Higher phase resolution uses more controlled Grover steps.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $0<M<N$, a uniform input has equal squared overlap with the two Grover eigenvectors. The counting-register distribution is the equal mixture of standard QPE at $\theta/\pi$ and $1-\theta/\pi$. The cases M=0,N reduce to a single phase (0 or 1/2). The lab uses the exact mixture at finite t and displays the count estimate for every measured y; it is not guaranteed to be an integer.
+
+</Depth>
+
+<Lab title="Count by measuring a phase" intro="Change M and phase bits; see phase outcomes and their decoded number estimates.">
+  <GateLab id="quantum-counting" lab={lab} />
+</Lab>

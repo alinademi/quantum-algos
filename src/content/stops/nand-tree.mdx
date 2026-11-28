@@ -1,0 +1,33 @@
+---
+description: "Evaluate a small balanced NAND formula and compare its query-size scale."
+answer: "Quantum formula-evaluation algorithms evaluate Boolean formulas using about the square root of the number of leaf queries, with details depending on the formula and oracle model."
+myth:
+  claim: "Any general computation takes only square-root time on a quantum computer."
+  truth: "The result concerns query complexity of certain formulas, not arbitrary circuits or total runtime."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/nand-tree.ts';
+
+<Depth level="kid">
+
+Put yes or no answers at the leaves of a tree. Each parent says no only when both children say yes. To know the root you normally inspect many leaves. Quantum algorithms use a walk or span program to learn the root with fewer leaf queries.
+
+</Depth>
+
+<Depth level="student">
+
+A complete binary NAND tree combines bits using NAND from the bottom up. A quantum algorithm for formula evaluation uses the hidden leaf bits as queries, not the already-computed values of all nodes. Balanced NAND trees have Θ(√N) bounded-error quantum query complexity for N leaves.
+
+</Depth>
+
+<Depth level="engineer">
+
+For two bits NAND(a,b)=1−ab. The lab computes each layer exactly for a small leaf assignment and gives the square-root-of-leaf-count scale for a balanced tree, not an implementation of the scattering or span-program quantum algorithm. General formula results require accounting for formula size, weighting and implementation cost.
+
+</Depth>
+
+<Lab title="Read a formula from the leaves" intro="Choose a leaf pattern and depth; inspect intermediate NAND values and the final root.">
+  <GateLab id="nand-tree" lab={lab} />
+</Lab>

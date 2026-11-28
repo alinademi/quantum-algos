@@ -1,0 +1,33 @@
+---
+description: "Explore triangle predicates and why graph query algorithms reuse edges."
+answer: "Quantum triangle finding detects three mutually adjacent vertices with subquadratic adjacency-matrix query algorithms; structured walks and learning graphs improve on a naive search over all triples."
+myth:
+  claim: "A triangle is known after checking just two edges."
+  truth: "The third edge is essential; a path of length two may not close."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/triangle-finding.ts';
+
+<Depth level="kid">
+
+Pick three points of a graph. They make a triangle only if all three links exist. A quantum search can amplify triples with all three links. More advanced methods reuse information about edges shared by many triples, so they ask fewer questions.
+
+</Depth>
+
+<Depth level="student">
+
+For an undirected simple graph with n vertices, check a triple of distinct vertices with three adjacency queries. Grover over the roughly n³ triples uses O(n^(3/2)) queries for bounded-error detection. More advanced algorithms achieve better bounds, such as Le Gall's O(n^(5/4)) query algorithm up to logarithmic factors.
+
+</Depth>
+
+<Depth level="engineer">
+
+The predicate for $i<j<k$ is $A_{ij}A_{jk}A_{ik}=1$. The lab enumerates all triples and applies the exact Grover success formula for the resulting marked fraction when nonzero; it does not implement a learning graph. Query complexity counts oracle calls, not the cost of loading an explicit dense adjacency matrix.
+
+</Depth>
+
+<Lab title="Find closed triples" intro="Compare graphs with different triangle counts; watch the estimated Grover success by round.">
+  <GateLab id="triangle-finding" lab={lab} />
+</Lab>

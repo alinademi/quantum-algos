@@ -1,0 +1,33 @@
+---
+description: "Estimate a probability from a Grover rotation, with explicit query cost."
+answer: "Amplitude estimation estimates the success probability p of a reversible quantum preparation using controlled amplification operations or related estimation protocols."
+myth:
+  claim: "Amplitude estimation replaces classical averages at no preparation cost."
+  truth: "It needs coherent access to the preparation, inverse and a good-state test; data loading and fault tolerance can dominate."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/amplitude-estimation.ts';
+
+<Depth level="kid">
+
+Think of a wheel that turns faster when success is more likely. Measuring the angle after several turns can estimate that chance more finely than counting independent successes. The longer rotation is real work, not free information.
+
+</Depth>
+
+<Depth level="student">
+
+With p=sin²θ, a Grover iterate has eigenphases ±θ/π. Apply phase estimation and decode p̂=sin²(πy/M) with M=2^t. The standard algorithm achieves additive error O(1/M) with constant success probability and O(M) coherent queries, compared with O(1/ε²) independent Bernoulli samples for worst-case additive error ε.
+
+</Depth>
+
+<Depth level="engineer">
+
+In the phase-estimation formulation, the estimate from y is $\widehat p=\sin^2(\pi y/M)$. The amplitude-estimation error bound with probability at least $8/\pi^2$ is $2\pi\sqrt{p(1-p)}/M+\pi^2/M^2$ for the standard construction with M phase bins (degenerate cases exact). The lab calculates the full finite-register distribution, including the two conjugate phase peaks.
+
+</Depth>
+
+<Lab title="Estimate a success chance" intro="Choose p and phase-register size; compute the chance of estimates within a given error.">
+  <GateLab id="amplitude-estimation" lab={lab} />
+</Lab>

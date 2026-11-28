@@ -1,0 +1,33 @@
+---
+description: "Count a pruned search tree and compare its size with walk-search resource scaling."
+answer: "Quantum backtracking algorithms search an implicitly defined tree with a quantum walk, with near-quadratic improvements in tree-size dependence under suitable oracle access."
+myth:
+  claim: "Every exponential tree search becomes polynomial."
+  truth: "A square-root speedup can still be exponential; depth, oracle implementation and finding a witness add costs."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/backtracking.ts';
+
+<Depth level="kid">
+
+Imagine a maze of choices. Some branches end early when a rule is broken. A classical search visits branches one by one. Quantum walks use reflections across connected choices to detect a route more efficiently. A huge maze can still be huge.
+
+</Depth>
+
+<Depth level="student">
+
+Backtracking explores a tree with a predicate that rejects partial assignments and a predicate that recognizes a solution. Quantum backtracking uses a walk built from local reflections. Bounds depend on the number T of visited vertices and tree depth D, not only the number of full assignments. The lab enumerates a small pruned binary tree as a benchmark.
+
+</Depth>
+
+<Depth level="engineer">
+
+Montanaro's detection algorithm uses $O(\sqrt{TD})$ walk steps up to error-dependent factors for a tree-size bound T and maximum depth D under the stated oracle model; finding an actual marked vertex has further overhead. The lab measures the exact classical pruned-tree size and computes this scale, not a measured quantum query count or a full backtracking walk.
+
+</Depth>
+
+<Lab title="Prune a binary search tree" intro="Change depth and a prefix constraint; compare exact tree size with the square-root tree-size factor.">
+  <GateLab id="backtracking" lab={lab} />
+</Lab>

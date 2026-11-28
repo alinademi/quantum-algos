@@ -1,0 +1,33 @@
+---
+description: "Quantize a small reversible Markov chain using two reflections."
+answer: "A Szegedy walk turns a stochastic transition matrix into a unitary built from reflections about coherent transition subspaces; spectral properties of the chain determine applications."
+myth:
+  claim: "Quantizing a Markov chain directly speeds up every mixing task."
+  truth: "The square-root relationships concern particular hitting, search and spectral settings, not arbitrary classical mixing."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/szegedy-walk.ts';
+
+<Depth level="kid">
+
+An ordinary walker chooses a neighbor using odds. A quantum version keeps the square roots of those odds as amplitudes. Reflect about the ways one step could start, then about the ways it could end. This produces a reversible wave on pairs of positions.
+
+</Depth>
+
+<Depth level="student">
+
+For a symmetric transition matrix P, prepare |a_x⟩=|x⟩Σ_y√Pxy|y⟩, and |b_y⟩ with registers exchanged. Their overlaps are Pxy. Apply reflections about the spans of these sets. The product is unitary; measuring position after every step is not the original classical chain.
+
+</Depth>
+
+<Depth level="engineer">
+
+Let $\Pi_A=\sum_x|a_x\rangle\langle a_x|$ and analogously ΠB. The walk $W=(2\Pi_B-I)(2\Pi_A-I)$ has eigenphase relations governed by the singular values of the discriminant matrix; for reversible symmetric P these are absolute eigenvalues of P. The lab directly computes reflections of a coherent edge state for a four-cycle with configurable laziness.
+
+</Depth>
+
+<Lab title="Reflect on graph edges" intro="Choose stay probability and number of reflection pairs; inspect the joint edge distribution.">
+  <GateLab id="szegedy-walk" lab={lab} />
+</Lab>
