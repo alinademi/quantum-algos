@@ -16,3 +16,11 @@ test('Givens factors are identity outside two basis states and parameter lower b
 test('elementary synthesis reconstructs full complex matrices using only one-wire gates and CNOTs',async()=>{const {elementary}=await import('./decomposition.ts');for(let k=0;k<10;k++){const u=g.fullMatrix(2,[g.rotation('Y',31+k*17),g.rotation('X',17+k*11,1),g.cx(1,0),g.rotation('Z',77-k*9),g.rotation('Y',43,1),g.cx(0,1)]);const ops=elementary(twoLevel(u));assert.ok(ops.every(o=>o.wires.length===1||o.name.startsWith('CNOT')));matrix(g.fullMatrix(2,ops),u);}matrix(g.fullMatrix(2,elementary(twoLevel(g.SWAP))),g.SWAP);});
 
 test('displayed exact bound and constructive counts retain precision and omit identity gates',async()=>{const {elementary,lab}=await import('./decomposition.ts');const ops=elementary(twoLevel(g.SWAP));assert.ok(ops.every(o=>g.matrixGap(o.matrix,g.eye(o.matrix.length))>1e-12));matrix(g.fullMatrix(2,ops),g.SWAP);const s=lab.run({example:'SWAP',mode:'Elementary gates',a:'0',b:'1'}).at(-1)!;assert.equal(s.rows!.find(r=>r.label==='Generic exact gate lower bound, 12 qubits')!.value,'1118481');assert.equal(s.rows!.find(r=>r.label==='Given target CNOT count')!.value,'3');assert.equal(+s.rows!.find(r=>r.label==='Constructive elementary gate count')!.value,ops.length);});
+
+test('neighboring phase gates on one wire are merged without changing the full matrix',async()=>{
+ const {elementary}=await import('./decomposition.ts');
+ const u=g.fullMatrix(2,[g.rotation('Z',45,0),g.rotation('Z',90,1),g.cx(0,1),g.rotation('Y',67,1)]);
+ const ops=elementary(twoLevel(u));
+ assert.ok(ops.every((o,i)=>i===0||!o.name.startsWith('P(')||!ops[i-1].name.startsWith('P(')||o.wires[0]!==ops[i-1].wires[0]));
+ matrix(g.fullMatrix(2,ops),u);
+});
