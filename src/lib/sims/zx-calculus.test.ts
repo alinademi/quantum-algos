@@ -3,7 +3,7 @@ import * as q from '../quantum.ts';
 import * as g from './gate-lab.ts';
 
 import { checkLabs,close,state,matrix,phase,all } from './gate-lab-checks.ts';
-import {red,spiderCX,greenCopy,controlFusion} from './zx-calculus.ts';
+import {red,spiderCX,spiderCXRaw,spiderCXScalar,greenCopy,controlFusion} from './zx-calculus.ts';
 await checkLabs(['zx-calculus']);
 test('ZX color change and fusion preserve full matrices (all control settings checked above)',()=>{
  matrix(q.matMul(q.P(.3),q.P(.7)),q.P(1));matrix(q.matMul(q.H,q.matMul(q.P(Math.PI),q.H)),q.X);
@@ -14,4 +14,12 @@ test('control phase fusion through CNOT matches independent matrices for arbitra
   const {left,right,gap}=controlFusion(a,b),cx=g.control(q.X),target=q.matMul(q.kron(q.P(a+b),q.I),cx);
   matrix(g.fullMatrix(2,left),target);matrix(g.fullMatrix(2,right),target);close(gap,0);
  }
+});
+
+test('the raw CNOT spider network needs the displayed global scalar',()=>{
+ const cx=g.control(q.X),raw=spiderCXRaw();
+ matrix(raw,cx.map(r=>r.map(z=>q.scale(z,1/Math.SQRT2))));
+ close(g.matrixGap(raw,cx),1-1/Math.SQRT2);
+ close(spiderCXScalar.value,Math.SQRT2);
+ matrix(raw.map(r=>r.map(z=>q.scale(z,spiderCXScalar.value))),cx);
 });

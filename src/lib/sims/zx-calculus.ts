@@ -5,11 +5,14 @@ export const red=(t:number):Matrix=>[[c(.5),c(.5)],[c(.5),c(.5)]].map((r,i)=>r.m
 export const greenCopy:Matrix=[[c(1),c(0)],[c(0),c(0)],[c(0),c(0)],[c(0),c(1)]];
 // X spider |+><++| + |-><--|. Input indices are connector bit then target bit.
 export const redMerge:Matrix=Array.from({length:2},(_,i)=>Array.from({length:4},(_,j)=>c((1+(-1)**(i+(j>>1)+(j&1)))/(2*Math.SQRT2))));
-export function spiderCX():Matrix{return Array.from({length:4},(_,output)=>Array.from({length:4},(_,input)=>{
+export function spiderCXRaw():Matrix{return Array.from({length:4},(_,output)=>Array.from({length:4},(_,input)=>{
  let sum=c(0);
  for(let link=0;link<2;link++)sum=add(sum,scale(redMerge[output&1][2*link+(input&1)],greenCopy[2*(output>>1)+link][input>>1].re));
- return scale(sum,Math.SQRT2);
+ return sum;
 }));}
+// Normalization multiplying the entire two-spider network.
+export const spiderCXScalar = { value: Math.SQRT2, label: '√2' } as const;
+export const spiderCX=():Matrix=>spiderCXRaw().map(r=>r.map(z=>scale(z,spiderCXScalar.value)));
 export const lab:Lab={
  controls:[choice('rule','Rewrite',['Green fusion','Red fusion','H changes color','CNOT as spiders','Fuse through CNOT']),choice('a','Phase α (degrees)',['45','90','180','0']),choice('b','Phase β (degrees)',['90','45','180','0']),choice('start','Input',['+','0','1','+i'])],
  run:v=>{if(v.rule==='Fuse through CNOT'){const {left,right,gap}=controlFusion(deg(v.a),deg(v.b)),start=product(v.start,'0');return [...sequence(start,left),...sequence(start,right).map(s=>({...s,title:'Rewrite: '+s.title})),{title:'Equality check',start:'|'+v.start+'⟩ |0⟩',note:'Two Z phases on the control fuse through the CNOT Z spider.',rows:[row('Matrix gap',gap)]}];}if(v.rule==='CNOT as spiders'){const s=sequence(product(v.start,'0'),[op('Normalized Z-copy / X-merge',spiderCX(),0,1)],'The multi-leg spider contraction gives CNOT after scalar normalization.');s.at(-1)!.rows?.push(row('Matrix gap to independent CNOT',matrixGap(spiderCX(),control(X))));return s;}

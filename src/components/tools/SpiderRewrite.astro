@@ -5,7 +5,7 @@
  <p class="note">These dots are tensor-network nodes, not measurement shots. Z and X labels distinguish the spider types without relying on color.</p>
 </qce-spider-rewrite>
 <script>
- import {lab} from '../../lib/sims/zx-calculus.ts';
+ import {lab,spiderCXScalar} from '../../lib/sims/zx-calculus.ts';
  import {fit,palette,dot,onResize,onTheme,onSeen} from '../../lib/draw.ts';
  class SpiderRewrite extends HTMLElement{
   connectedCallback(){
@@ -18,11 +18,14 @@
     else if(rule==='H changes color'){line(12,y,w-12,y);node(x,y,alphaLabel,simplified?'X':'Z');if(!simplified){for(const bx of [w*.2,w*.8]){ctx.fillStyle=p.paper;ctx.strokeStyle=p.ink;ctx.fillRect(bx-13,y-13,26,26);ctx.strokeRect(bx-13,y-13,26,26);ctx.fillStyle=p.ink;ctx.font='bold 13px monospace';ctx.textAlign='center';ctx.fillText('H',bx,y+5);}}}
     else if(select.value==='Fuse through CNOT'){const y1=h*.28,y2=h*.68;line(12,y1,w-12,y1);line(12,y2,w-12,y2);line(x,y1,x,y2);node(x,y1,simplified?sumLabel:'0°','Z');node(x,y2,'merge','X');if(!simplified){node(w*.18,y1,alphaLabel,'Z');node(w*.82,y1,betaLabel,'Z');}}
     else {const y1=h*.28,y2=h*.67;line(12,y1,w-12,y1);line(12,y2,w-12,y2);line(x,y1,x,y2);if(simplified){dot(ctx,x,y1,5,p.ink);ctx.strokeStyle=p.ink;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y2,13,0,Math.PI*2);ctx.stroke();line(x-13,y2,x+13,y2);line(x,y2-13,x,y2+13);}else{node(x,y1,'copy','Z');node(x,y2,'merge','X');}}
+    if(rule==='Fuse through CNOT'||(rule==='CNOT as spiders'&&!simplified)){
+     ctx.fillStyle=p.ink;ctx.font='bold 12px monospace';ctx.textAlign='left';ctx.fillText('Scalar × '+spiderCXScalar.label,12,16);
+    }
    };
    const report=()=>{const rule=select.value,cx=rule==='CNOT as spiders',through=rule==='Fuse through CNOT',h=rule==='H changes color',kind=rule==='Red fusion'?'X':'Z';alpha.closest('label')!.hidden=cx;beta.closest('label')!.hidden=cx||h;
     const step=lab.run({rule,a:alpha.value,b:beta.value,start:'+'}).at(-1)!;
     const gap=step.rows!.find(r=>r.label.toLowerCase().includes('gap'))!.value;
-    const explanation=through?'The two control phases fuse into the CNOT Z spider at '+(+alpha.value + +beta.value)+'°.':cx?'Normalized Z copy joined to X merge equals CNOT.':h?'H on both legs changes a Z spider into an X spider with the same phase.':kind+' spiders fuse by adding '+alpha.value+'° and '+beta.value+'°.';
+    const explanation=through?'The two control phases fuse into the CNOT Z spider at '+(+alpha.value + +beta.value)+'°. Both spider networks carry the scalar '+spiderCXScalar.label+'.':cx?(simplified?'The CNOT gate equals the Z-copy/X-merge network multiplied by '+spiderCXScalar.label+'.':'The unscaled Z-copy/X-merge network is CNOT/'+spiderCXScalar.label+'. The displayed scalar '+spiderCXScalar.label+' restores exact CNOT.'):h?'H on both legs changes a Z spider into an X spider with the same phase.':kind+' spiders fuse by adding '+alpha.value+'° and '+beta.value+'°.';
     read.textContent=(simplified?'Showing rewritten: ':'Showing original: ')+(cx||through?'For every two-qubit input: ':'For every one-qubit input: ')+explanation+' Maximum matrix entry difference: '+gap+'.';button.textContent=simplified?'Show original diagram':'Rewrite diagram';draw();};
    button.addEventListener('click',()=>{simplified=!simplified;report();});for(const input of [select,alpha,beta])input.addEventListener('change',()=>{simplified=false;report();});onResize(this,draw);onTheme(draw);onSeen(this,v=>{seen=v;if(v)draw();});report();
   }

@@ -47,18 +47,19 @@ const d = first.distribution ?? (first.state ? stateDistribution(first.state) : 
     </div>
   </div>
   <div data-shots hidden={!d}>
-    <label>Fresh shots <select data-shot-size><option>100</option><option>1000</option><option>10000</option></select></label>
-    <button type="button" class="btn btn-sm" data-run>Run shots</button>
+    <label><span data-shot-label>{first.condition ? 'Accepted shots (postselected)' : 'Fresh shots'}</span> <select data-shot-size><option>100</option><option>1000</option><option>10000</option></select></label>
+    <button type="button" class="btn btn-sm" data-run>{first.condition ? 'Run conditional shots' : 'Run shots'}</button>
+    <p data-shot-condition class="note" hidden={!first.condition}>{first.condition ? 'Samples only runs with ' + first.condition.outcome + '. Rejected runs are not counted.' : ''}</p>
     <p data-counts>No shots yet.</p>
     <canvas data-piles aria-hidden="true" hidden></canvas>
     <p data-pile-key class="note" hidden>Each dot is one measured fresh copy, grouped by its outcome; the counts below each label are observed, not exact probabilities.</p>
   </div>
-  <p class="note" data-quantum-note hidden={!initial.some(s=>s.state||s.distribution)}>This is an ideal mathematical model, not a quantum device. Shots at a state step inspect all displayed wires; at a measurement step they sample only the listed outcomes. Every shot uses a fresh preparation. Change a setting or step to clear old counts.</p>
+  <p class="note" data-quantum-note hidden={!initial.some(s=>s.state||s.distribution)}>This is an ideal mathematical model, not a quantum device. Shots at a state step simulate a hypothetical standard-basis measurement of the displayed state, not an extra measurement in the circuit. At a measurement step they sample only the listed outcomes. Each shot uses a fresh preparation; conditional steps count only runs with the specified earlier result. Change a setting or step to clear old counts.</p>
   <p data-status class="tool-readout" aria-live="polite"></p>
 </qce-gate-lab>
 
 <script>
-  import { complex, stateDistribution, describeState, estimateShots, num, displayProbability, type Lab, type Values, type Step, type Diagram } from '../../lib/sims/gate-lab.ts';
+  import { complex, stateDistribution, describeState, estimateShots, num, displayProbability, shotDescription, type Lab, type Values, type Step, type Diagram } from '../../lib/sims/gate-lab.ts';
   import { sample } from '../../lib/quantum.ts';
   import { pct, fit, palette, dot, onResize, onTheme, onSeen } from '../../lib/draw.ts';
   // Lazy imports: only the current lab is loaded into the browser.
@@ -165,7 +166,7 @@ const d = first.distribution ?? (first.state ? stateDistribution(first.state) : 
         const s=steps[index];
         const d=s.distribution??(s.state?stateDistribution(s.state):undefined);
         const summary=d?d.labels.length<=4?d.labels.map((v,i)=>v+' '+pct(displayProbability(d.p[i]))).join(', '):d.labels.length+' possible outcomes':s.note;
-        status.textContent='Start or preparation: '+startLabel()+'. Step '+(index+1)+' of '+steps.length+': '+s.title+'. '+summary+'.';
+        status.textContent='Start or preparation: '+startLabel()+'. Step '+(index+1)+' of '+steps.length+': '+s.title+'. '+summary+'.'+(s.condition?' Conditional on '+s.condition.outcome+'; branch probability '+pct(displayProbability(s.condition.p))+'. Only accepted shots are counted.':'');
       };
       const values = (): Values => Object.fromEntries(inputs.map(el => [el.dataset.control!, el.value]));
       const el = (tag: string, text?: string, cls?: string) => {
@@ -239,6 +240,12 @@ const d = first.distribution ?? (first.state ? stateDistribution(first.state) : 
         details.replaceChildren(...(s.rows ?? []).map(r => { const d = el('div'); d.append(el('dt', r.label), el('dd', r.value)); return d; }));
         const d = s.distribution ?? (s.state ? stateDistribution(s.state) : undefined);
         dist.hidden = shots.hidden = !d; counts.textContent = 'No shots yet.'; measured=undefined;canvas.hidden=key.hidden=true;
+        $('[data-shot-label]').textContent=s.condition?'Accepted shots (postselected)':'Fresh shots';
+        $('[data-run]').textContent=s.condition?'Run conditional shots':'Run shots';
+        const condition=$<HTMLElement>('[data-shot-condition]');
+        condition.hidden=!s.condition;
+        condition.textContent=s.condition?'Samples only runs with '+s.condition.outcome+' (branch probability '+pct(displayProbability(s.condition.p))+'). Rejected runs are not counted.':'';
+        key.textContent=s.condition?'Each dot is one accepted shot, grouped by its outcome; rejected runs are not shown. The counts are observed, not exact probabilities.':'Each dot is one measured fresh copy, grouped by its outcome; the counts below each label are observed, not exact probabilities.';
         $<HTMLElement>('[data-quantum-note]').hidden=!steps.some(s=>s.state||s.distribution);
         outcomes.replaceChildren(...(d?.labels ?? []).map((name, i) => {
           const p = displayProbability(d!.p[i]);
@@ -276,14 +283,14 @@ const d = first.distribution ?? (first.state ? stateDistribution(first.state) : 
           item.append(observed);
         });
         measured={labels:d.labels,counts:got,p:d.p};canvas.hidden=key.hidden=false;drawPiles();
-        counts.textContent = 'Started as '+startLabel()+'. '+n+' shots: '+d.labels.map((v,i)=>v+' = '+got[i]).join('; ')+'.';
+        counts.textContent = 'Started as '+startLabel()+'. '+shotDescription(s,n)+': '+d.labels.map((v,i)=>v+' = '+got[i]).join('; ')+'.';
         let estimate='';
         if(s.estimate){
           const e=estimateShots(d.p,got,s.estimate.values);
           estimate=' Observed '+s.estimate.label+': '+num(e.sample)+' (ideal '+num(e.exact)+', ideal standard error '+num(e.standardError)+').';
           counts.textContent+=estimate;
         }
-        status.textContent='Started as '+startLabel()+'. '+n+' fresh shots at step '+(index+1)+'. '+(d.labels.length<=4?d.labels.map((v,i)=>v+' '+got[i]).join(', '):'Counts listed by outcome')+'.'+estimate;
+        status.textContent='Started as '+startLabel()+'. '+shotDescription(s,n)+' at step '+(index+1)+'. '+(d.labels.length<=4?d.labels.map((v,i)=>v+' '+got[i]).join(', '):'Counts listed by outcome')+'.'+estimate;
       });
       update(false);
     }
@@ -295,7 +302,7 @@ const d = first.distribution ?? (first.state ? stateDistribution(first.state) : 
   .controls, .scrubber, [data-shots] { display:flex; flex-wrap:wrap; gap:var(--s3); align-items:end }
   label { display:grid; gap:var(--s1); color:var(--ink-2); flex:1 1 9rem; min-width:0 }
   [data-piles] { width:100%;flex:1 1 100%;min-width:0 }
-  [data-counts], [data-pile-key] {flex:1 1 100%;overflow-wrap:anywhere}
+  [data-counts], [data-pile-key], [data-shot-condition] {flex:1 1 100%;overflow-wrap:anywhere}
   select { min-height:2.75rem; font:inherit; color:var(--ink); border:1px solid var(--rule); border-radius:var(--r); background:var(--paper); padding:var(--s2); width:100% }
   input { width:100%; accent-color:var(--signal) }
   .steps { display:flex; gap:var(--s2); flex-wrap:wrap; padding:0; margin:0; list-style:none }

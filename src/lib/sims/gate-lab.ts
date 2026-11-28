@@ -6,7 +6,7 @@ export type Values = Record<string, string>;
 export type Control = { key: string; label: string; options: { value: string; label: string }[]; active?: (v: Values) => boolean };
 export type Row = { label: string; value: string };
 export type Diagram = { n: number; ops: { name: string; wires: number[] }[]; current: number; measureWires?: number[] };
-export type Step = { start?: string; diagram?: Diagram; title: string; note: string; state?: State; distribution?: { labels: string[]; p: number[] }; rows?: Row[]; estimate?: { label: string; values: number[] } };
+export type Step = { condition?: { outcome: string; p: number }; start?: string; diagram?: Diagram; title: string; note: string; state?: State; distribution?: { labels: string[]; p: number[] }; rows?: Row[]; estimate?: { label: string; values: number[] } };
 export type Lab = { controls: Control[]; run: (v: Values) => Step[] };
 export type Op = { name: string; wires: number[]; matrix: Matrix };
 export const choice = (key: string, label: string, options: readonly (string | [string, string])[], active?: Control['active']): Control => ({
@@ -23,9 +23,13 @@ export function complex(a: C): string {
   if (Math.abs(a.re) < 1e-12) return num(a.im) + 'i';
   return num(a.re) + (a.im < 0 ? ' − ' : ' + ') + num(Math.abs(a.im)) + 'i';
 }
+// A conditional state is sampled directly, not by counting rejected preparations.
+export const shotDescription = (s: Step, n: number): string => s.condition
+  ? n+' accepted shots, conditional on '+s.condition.outcome+' (branch probability '+num(s.condition.p)+'; expected raw attempts ≈ '+num(n/s.condition.p)+')'
+  : n+' fresh shots';
 export const row = (label: string, value: string | number): Row => ({ label, value: typeof value === 'number' ? (Number.isSafeInteger(value)?String(value):num(value)) : value });
 export const details = (title: string, note: string, rows: Row[]): Step => ({ title, note, rows });
-export const stateStep = (title: string, note: string, state: State, rows?: Row[]): Step => ({ title, note, state, rows });
+export const stateStep = (title: string, note: string, state: State, rows?: Row[], condition?: Step['condition']): Step => ({ title, note, state, rows, ...(condition ? { condition } : {}) });
 const names = new WeakMap<State,string>();
 const named = (state:State, name:string):State => { names.set(state,name);return state; };
 export const ket = (name: string): State => named(ketVector(name),'|'+name+'⟩');

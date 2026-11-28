@@ -36,3 +36,31 @@ test('arithmetic: all accumulator basis values and all comparator flags, includi
  for(let a=0;a<4;a++)for(let b=0;b<8;b++)state(g.runOps(q.basis(5,8*a+b),addOps),q.basis(5,8*a+((a+b)%8)));
  for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(let t=0;t<2;t++){const start=q.basis(5,8*a+2*b+t),expected=q.basis(5,8*a+2*b+(t^+(a<b)));state(g.apply(start,compareGate),expected);state(g.runOps(start,compareOps),expected);}
 });
+
+test('conditional shot metadata follows the actual mid-circuit and parity branches',()=>{
+ for(const start of ['+','0','1','−'])for(const act of ['X on q1 if 1','Reset q0','Do nothing']){
+  const steps=run('mid-circuit',{start,act}),branches=steps.slice(1,-1);
+  assert.ok(!steps[0].condition&&!steps.at(-1)!.condition);
+  assert.equal(branches.length,start==='0'||start==='1'?1:2);
+  for(const step of branches){
+   const k=Number(step.title.at(-1));
+   assert.equal(step.condition!.outcome,'q0 = '+k);
+   close(step.condition!.p,g.probability(steps[0].state!,0,k));
+   assert.match(g.shotDescription(step,100),/100 accepted shots, conditional on q0 = [01]/);
+  }
+  close(branches.reduce((p,s)=>p+s.condition!.p,0),1);
+ }
+ for(const a of ['+','0','1','−'])for(const b of ['+','0','1','−'])for(const readout of ['Z basis','X basis']){
+  const steps=run('parity-measurement',{a,b,readout}),branches=steps.slice(4);
+  assert.ok(steps.slice(0,4).every(s=>!s.condition));
+  for(const step of branches){
+   const k=+(step.title.endsWith('odd'));
+   assert.equal(step.condition!.outcome,'helper = '+k+' ('+(k?'odd':'even')+' parity)');
+   close(step.condition!.p,steps[3].distribution!.p[k]);
+  }
+  close(branches.reduce((p,s)=>p+s.condition!.p,0),1);
+ }
+ assert.equal(g.shotDescription(last('deferred-measurement',{}),100),'100 fresh shots');
+ assert.match(g.shotDescription(run('mid-circuit',{start:'+'})[1],100),/branch probability 0.5; expected raw attempts ≈ 200/);
+ assert.match(g.shotDescription(run('mid-circuit',{start:'0'})[1],100),/branch probability 1; expected raw attempts ≈ 100/);
+});

@@ -5,7 +5,7 @@ import * as g from './gate-lab.ts';
 import { evolution,path,avoidedPath,adiabaticScale } from './adiabatic.ts';
 
 import { checkLabs,close,state } from './gate-lab-checks.ts';
-await checkLabs(['adiabatic']);
+const {run}=await checkLabs(['adiabatic']);
 test('adiabatic midpoint evolution maintains norm, converges under step refinement and follows the gapped ground state at long time',()=>{
  for(const t of [1,5,20,50,100]){
   const a=evolution(t,1000).at(-1)!.psi,b=evolution(t,2000).at(-1)!.psi;
@@ -26,4 +26,18 @@ test('adjustable avoided crossing has an exact ground start and inverse-square t
  }
  close(adiabaticScale(.25)/adiabaticScale(.5),4);
  assert.ok(avoidedPath(12.5,.25).at(-1)!.ground<.8);
+});
+
+test('instantaneous gaps differ from the minimum gap on both paths',()=>{
+ const p=path(5);
+ close(p[0].gap,2);close(p.at(-1)!.gap,2);close(p[5].gap,Math.SQRT2);
+ const lab=run('adiabatic',{time:'5'});
+ lab.forEach((step,i)=>{
+  close(Number(step.rows!.find(r=>r.label==='Instantaneous energy gap')!.value),p[i].gap,1e-5);
+  close(Number(step.rows!.find(r=>r.label==='Minimum gap')!.value),Math.SQRT2,1e-5);
+ });
+ for(const minimum of [1,.5,.25]){
+  const a=avoidedPath(1,minimum);
+  close(a[0].gap,Math.sqrt(4+minimum**2));close(a.at(-1)!.gap,a[0].gap);close(a[5].gap,minimum);
+ }
 });

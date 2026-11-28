@@ -9,7 +9,7 @@ export function evolution(time:number,steps=1000){
 export const path=(time:number)=>evolution(time).map(({s,psi})=>({s,psi,gap:2*Math.hypot(1-s,s),ground:abs2(inner(fromBloch(Math.atan2(1-s,s),0),psi))}));
 export const lab:Lab={
  controls:[choice('time','Total evolution time (ħ = 1)',['1','5','20','50','100'])],
- run:v=>path(+v.time).map(({s,psi,gap,ground})=>({...stateStep('s = '+s.toFixed(1),'Instantaneous ground state points along ((1−s),0,s). Midpoint integration (1000 steps).',psi,[row('Energy gap',gap),row('Ground-state probability',ground),row('Minimum gap',Math.SQRT2),row('Rough adiabatic time scale',Math.SQRT2/2)]),start:'|+⟩'}))
+ run:v=>path(+v.time).map(({s,psi,gap,ground})=>({...stateStep('s = '+s.toFixed(1),'Instantaneous ground state points along ((1−s),0,s). Midpoint integration (1000 steps).',psi,[row('Instantaneous energy gap',gap),row('Ground-state probability',ground),row('Minimum gap',Math.SQRT2),row('Rough adiabatic time scale',Math.SQRT2/2)]),start:'|+⟩'}))
 };
 
 // H(s) = (2s−1) Z − g X. The minimum gap is 2g.

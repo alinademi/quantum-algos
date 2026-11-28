@@ -25,6 +25,7 @@ export async function checkLabs(ids:string[]){
   const steps=run(id,v);assert.ok(steps.length);
   for(const s of steps){
    if(s.diagram){assert.ok(s.diagram.current>=-1&&s.diagram.current<s.diagram.ops.length);assert.ok(s.diagram.ops.every(o=>o.wires.every(w=>w>=0&&w<s.diagram!.n)));}
+   if(s.condition){assert.ok(s.state);assert.ok(s.condition.outcome.length>0);assert.ok(Number.isFinite(s.condition.p)&&s.condition.p>0&&s.condition.p<=1+1e-10);}
    if(s.state){assert.ok(s.state.every(a=>Number.isFinite(a.re)&&Number.isFinite(a.im)));close(q.norm2(s.state),1,1e-8);}
    if(s.distribution){const {labels,p}=s.distribution;assert.equal(labels.length,p.length);assert.ok(p.every(x=>Number.isFinite(x)&&x>=-1e-10&&x<=1+1e-10));close(p.reduce((a,b)=>a+b,0),1,1e-8);}
    for(const r of s.rows??[]){
