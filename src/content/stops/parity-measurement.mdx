@@ -1,6 +1,6 @@
 ---
 description: "Use one helper qubit to learn whether two data bits agree while preserving their remaining coherence."
-answer: "Parity measurement distinguishes even from odd parity, without necessarily revealing the individual values of the data qubits."
+answer: "Parity measurement tells whether two qubits agree (ZZ = +1) or differ (ZZ = −1), without separately measuring either value."
 myth:
   claim: "Measuring parity means measuring both bits separately and taking XOR."
   truth: "That gives the same parity statistic but can destroy coherence within a parity subspace."
@@ -24,7 +24,7 @@ Prepare a helper in |0⟩. Apply [CNOT](/learn/cnot/) from each data wire into t
 
 <Depth level="engineer">
 
-The observable is $Z\otimes Z$, with projectors $P_+=(I+ZZ)/2$ and $P_-=(I-ZZ)/2$. The two CNOTs map $|a,b,0\rangle$ to $|a,b,a\oplus b\rangle$. Helper outcome 0 has eigenvalue +1; 1 has eigenvalue −1. The post-measurement state preserves superpositions within the corresponding subspace. Measuring both data qubits separately is a finer measurement. For $|++\rangle$, each outcome of the parity-only measurement yields a Bell state with XX expectation +1. Recording both Z values instead makes each parity-conditioned data state diagonal in Z, with XX expectation 0. The lab displays this alternative observable, not a simultaneous measurement of XX and the individual Z values.
+The observable is $Z\otimes Z$, with projectors $P_+=(I+ZZ)/2$ and $P_-=(I-ZZ)/2$. The two CNOTs map $|a,b,0\rangle$ to $|a,b,a\oplus b\rangle$. Helper outcome 0 has eigenvalue +1; 1 has eigenvalue −1. The post-measurement state preserves superpositions within the corresponding subspace. Measuring both data qubits separately is a finer measurement. For $|++\rangle$, each outcome of the parity-only measurement yields a Bell state with XX expectation +1. Recording both Z values instead makes each parity-conditioned data state diagonal in Z, with XX expectation 0. The same parity check reads the bit-flip code syndrome without measuring the encoded data values (N&C 10.1.1).
 
 </Depth>
 
