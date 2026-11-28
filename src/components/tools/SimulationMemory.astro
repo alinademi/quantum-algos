@@ -18,7 +18,7 @@ import { lab } from '../../lib/sims/classical-simulation.ts';
   <p class="note">Dense and MPS storage use 16 bytes per complex slot, including zeros, with no overhead. Bond dimensions assume the chosen wire order. Generator storage packs 2 bits per Pauli letter plus a sign per rule; it is not full simulator RAM. MPS can need more slots than a dense vector. Each dot is one fresh measurement of the four-qubit example, not the large state.</p>
 </qce-simulation-memory>
 <script>
-  import { memory,sampleState } from '../../lib/sims/classical-simulation.ts';
+  import { memory,sampleState,formatBytes } from '../../lib/sims/classical-simulation.ts';
   import { probs,sample } from '../../lib/quantum.ts';
   import { fit,palette,dot,pct,onResize,onTheme,onSeen } from '../../lib/draw.ts';
   class SimulationMemory extends HTMLElement {
@@ -38,8 +38,8 @@ import { lab } from '../../lib/sims/classical-simulation.ts';
       };
       const update=()=>{
         const m=memory(+n.value,shape.value);
-        $('[data-dense]').textContent=m.dense.toLocaleString('en-US')+' bytes';
-        $('[data-mps]').textContent=m.mps.toLocaleString('en-US')+' bytes';
+        $('[data-dense]').textContent=formatBytes(m.dense);
+        $('[data-mps]').textContent=formatBytes(m.mps);
         $<HTMLElement>('[data-dense-bar]').style.width=Math.log2(Number(m.dense))/56*100+'%';
         $<HTMLElement>('[data-mps-bar]').style.width=Math.log2(Number(m.mps))/56*100+'%';
         $('[data-stabilizer]').textContent=m.stabilizer?'Stabilizer generator payload: '+m.generatorBytes+' bytes for '+n.value+' rules.':'Not a stabilizer state; MPS still has bond dimension 1.';

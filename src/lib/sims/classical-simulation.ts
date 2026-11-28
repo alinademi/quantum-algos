@@ -1,5 +1,12 @@
 import { choice,details,row,product,gate,cx,sequence,runOps,type Lab } from './gate-lab.ts';
 export const storage=(n:number)=>16n*2n**BigInt(n);
+export function formatBytes(bytes:bigint):string {
+ for(const [unit,power] of [['PiB',50],['TiB',40],['GiB',30],['MiB',20],['KiB',10]] as const){
+  const size=2n**BigInt(power);
+  if(bytes>=size)return (Number(bytes)/Number(size)).toLocaleString('en-US',{maximumFractionDigits:3})+' '+unit+' ('+bytes.toLocaleString('en-US')+' bytes)';
+ }
+ return bytes.toLocaleString('en-US')+' bytes';
+}
 // Open-boundary matrix-product states; count rectangular tensor slots, including zeros.
 export const shapes=['Product','GHZ','Crossed Bell pairs','Neighbor Bell pairs','T product'];
 export function bondDimension(n:number,k:number,shape:string){
@@ -15,5 +22,5 @@ export function sampleState(shape:string,basis:string){const s=demonstration(sha
 
 export const lab:Lab={
  controls:[choice('n','Number of qubits',['10','20','30','40','50']),choice('shape','Example on four qubits',shapes)],
- run:v=>{const n=+v.n;const m=memory(n,v.shape);return [details('Dense storage','Assuming two 64-bit floats per complex amplitude. This is a calculated memory cost, not a measured machine limit.',[row('Complex amplitudes',(2n**BigInt(n)).toString()),row('Memory',storage(n).toString()+' bytes ('+(n>=40?Number(storage(n))/2**50+' PiB':n>=30?Number(storage(n))/2**30+' GiB':Number(storage(n))/2**20+' MiB')+')'),row('If a stabilizer state: generator entries',m.stabilizer?2*n*n+' binary positions + '+n+' signs (n generators)':'Not a stabilizer state'),row(v.shape+' MPS bond dimension',m.bond),row(v.shape+' MPS complex slots (including zeros)',mpsSlots(n,v.shape))]),...demonstration(v.shape)]}
+ run:v=>{const n=+v.n;const m=memory(n,v.shape);return [details('Dense storage','Assuming two 64-bit floats per complex amplitude. This is a calculated memory cost, not a measured machine limit.',[row('Complex amplitudes',(2n**BigInt(n)).toString()),row('Memory',formatBytes(m.dense)),row('If a stabilizer state: generator entries',m.stabilizer?2*n*n+' binary positions + '+n+' signs (n generators)':'Not a stabilizer state'),row(v.shape+' MPS bond dimension',m.bond),row(v.shape+' MPS complex slots (including zeros)',mpsSlots(n,v.shape))]),...demonstration(v.shape)]}
 };
