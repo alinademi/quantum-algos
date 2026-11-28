@@ -179,6 +179,7 @@ Rules:
 | fitzsimons-2017-private | Fitzsimons | 2017 | Private quantum computation: an introduction to blind quantum computing and related protocols | npj Quantum Information | Review | Graduate | 10.1038/s41534-017-0025-3 | arXiv:1611.10107 | - | - |
 | fowler-2012-surface | Fowler et al. | 2012 | Surface codes: Towards practical large-scale quantum computation | Physical Review A | Paper | Graduate | 10.1103/PhysRevA.86.032324 | arXiv:1208.0928 | - | - |
 | fox-2020-industry | Fox, Zwickl and Lewandowski | 2020 | Preparing for the quantum revolution: What is the role of higher education? | Physical Review Physics Education Research | Paper | Intro | 10.1103/PhysRevPhysEducRes.16.020131 | arXiv:2006.16444 | - | - |
+| foxen-2020-fsim | Foxen et al. | 2020 | Demonstrating a Continuous Set of Two-qubit Gates for Near-term Quantum Algorithms | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.125.120504 | arXiv:2001.08343 | - | - |
 | gao-2025-zuchongzhi | Gao et al. | 2025 | Establishing a New Benchmark in Quantum Computational Advantage with 105-qubit Zuchongzhi 3.0 Processor | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.134.090601 | arXiv:2412.11924 | - | - |
 | geiger-2020-inertial | Geiger et al. | 2020 | High-accuracy inertial measurements with cold-atom sensors | AVS Quantum Science | Review | Graduate | 10.1116/5.0009093 | arXiv:2003.12516 | - | - |
 | george-2024-cmos | George et al. | 2024 | 12-spin-qubit arrays fabricated on a 300 mm semiconductor manufacturing line | arXiv | Paper | Research | - | arXiv:2410.16583 | - | - |
@@ -428,6 +429,7 @@ Rules:
 | smith-2016-quil | Smith, Curtis and Zeng | 2016 | A Practical Quantum Instruction Set Architecture | arXiv | Paper | University | - | arXiv:1608.03355 | - | - |
 | somma-2008-annealing | Somma et al. | 2008 | Quantum Simulations of Classical Annealing Processes | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.101.130504 | arXiv:0712.1008 | https://arxiv.org/abs/0712.1008 | arXiv title: "Quantum Simulated Annealing" |
 | somoroff-2023-coherence | Somoroff et al. | 2023 | Millisecond Coherence in a Superconducting Qubit | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.130.267001 | arXiv:2103.08578 | - | - |
+| sorensen-1999-ions | Sørensen and Mølmer | 1999 | Quantum computation with ions in thermal motion | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.82.1971 | arXiv:quant-ph/9810039 | - | - |
 | stamatopoulos-2020-option | Stamatopoulos et al. | 2020 | Option Pricing using Quantum Computers | Quantum | Paper | Research | 10.22331/q-2020-07-06-291 | arXiv:1905.02666 | https://quantum-journal.org/papers/q-2020-07-06-291/ | - |
 | stebila-2026-rfc9954 | Stebila, Fluhrer and Gueron | 2026 | Hybrid Key Exchange in TLS 1.3 | RFC Editor | Standard | Graduate | 10.17487/RFC9954 | - | https://www.rfc-editor.org/rfc/rfc9954.html | - |
 | stilckfranca-2021-limitations | Stilck França and García-Patrón | 2021 | Limitations of optimization algorithms on noisy quantum devices | Nature Physics | Paper | Research | 10.1038/s41567-021-01356-3 | arXiv:2009.05532 | https://arxiv.org/abs/2009.05532 | - |
@@ -753,8 +755,9 @@ Rules:
 | toffoli | dewolf-notes | Section 2.1.2, Quantum circuits | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=26 |
 | fredkin | aaronson-2018-qclec | Section 16.2.1, Classical Universality (Fredkin gate) | https://www.scottaaronson.com/qclec.pdf#page=126 |
 | multi-controlled | barenco-1995-elementary | Section 7, n-Bit Networks | https://arxiv.org/abs/quant-ph/9503016 |
-| two-qubit-gates | krantz-2019-guide | Section IV.E, The iSWAP two-qubit gate in tunable qubits | https://arxiv.org/abs/1904.06560 |
-| two-qubit-gates | krantz-2019-guide | Section IV.G, Two-qubit gates using only microwaves | https://arxiv.org/abs/1904.06560 |
+| two-qubit-gates | krantz-2019-guide | Sections IV.E and IV.G, iSWAP and cross-resonance interactions | https://arxiv.org/abs/1904.06560 |
+| two-qubit-gates | sorensen-1999-ions | Full paper, trapped-ion entangling gate | https://arxiv.org/abs/quant-ph/9810039 |
+| two-qubit-gates | foxen-2020-fsim | Full paper, fSim gate family | https://arxiv.org/abs/2001.08343 |
 | circuit-identities | dewolf-notes | Section 20.2, Clifford circuits | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=186 |
 | circuit-identities | wilde-qit | Section 3.3.4, Hadamard Gate | https://arxiv.org/abs/1106.1445 |
 | phase-kickback | watrous-2025-understanding | Deutsch's algorithm: Further remarks on the phase kickback | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-algorithm#further-remarks-on-the-phase-kickback |
@@ -805,7 +808,7 @@ Rules:
 | native-gates | krantz-2019-guide | Section IV.B, Quantum logic gates used in quantum computers | https://arxiv.org/abs/1904.06560 |
 | transpilation | qiskit-docs | Transpiler stages | https://quantum.cloud.ibm.com/docs/en/guides/transpiler-stages |
 | transpilation | javadiabhari-2024-qiskit | Section III.C, Retargetable transpilation | https://arxiv.org/abs/2405.08810 |
-| circuit-languages | cross-2017-openqasm | Section 2, Language | https://arxiv.org/abs/1707.03429 |
+| circuit-languages | cross-2022-openqasm | Full paper, OpenQASM 3 language and real-time classical control | https://arxiv.org/abs/2104.14722 |
 | circuit-languages | qiskit-docs | Construct circuits | https://quantum.cloud.ibm.com/docs/en/guides/construct-circuits |
 | circuit-languages | cirq-docs | Circuits | https://quantumai.google/cirq/build/circuits |
 | classical-simulation | dewolf-notes | Section 20.5, Efficient simulation of circuits with few T-gates | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=189 |
@@ -832,6 +835,7 @@ Rules:
 | zx-calculus | vandewetering-2020-zx | Section 4, The ZX-calculus | https://arxiv.org/abs/2012.13966 |
 | qtm | cuffaro-2024-quantcomp | Section 5.5, The Church-Turing Thesis and Deutsch's Principle | https://plato.stanford.edu/entries/qt-quantcomp/#ChurTuriThesDeutPrin |
 | qtm | cuffaro-2024-quantcomp | Section 1.3, Milestones | https://plato.stanford.edu/entries/qt-quantcomp/#Mile |
+| qtm | bernstein-1997-complexity | Introduction, polynomial simulation overhead and circuit equivalence | https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=3 |
 | mbqc | dewolf-notes | Section 20.6, One-way quantum computing | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=190 |
 | mbqc | briegel-2009-mbqc | Full review | https://arxiv.org/abs/0910.1116 |
 | mbqc | raussendorf-2001-oneway | Full paper | https://arxiv.org/abs/quant-ph/0010033 |
@@ -1815,12 +1819,10 @@ From the curators, November 2026. Stops with no pick: `dqi`, `network-milestones
 No stop is left empty. Weak spots:
 
 - `multi-controlled`, `pauli-rotations`: only one section of a research paper. No free source at Intermediate level found.
-- `two-qubit-gates`: only Krantz et al. (graduate review). It covers iSWAP, CZ and cross-resonance, not Mølmer-Sørensen or fSim.
 - `topological-model`: only Nayak et al. (research review).
 - `single-qubit-unitary`: only the OpenQASM 2 paper (U(θ,φ,λ) = Rz(φ)Ry(θ)Rz(λ)).
 - `su2`: no free pick shows the minus sign after a 360 degree turn.
 - `decomposition`: no free pick shows the split into two-level gates.
-- `qtm`: no free pick shows that QTMs and circuits have the same power.
 - One pick only: `groups`, `mach-zehnder`, `quantum-zeno`, `ghz-paradox`, `no-signaling`, `fredkin`, `zx-calculus`.
 
 ### Algorithms, theory
