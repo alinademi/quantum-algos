@@ -1,5 +1,5 @@
 ---
-description: "Read wire diagrams in order, change the gate sequence, and see how the whole circuit matrix is formed."
+description: "Read wire diagrams in order, change the gate sequence, and see the whole circuit matrix."
 answer: "A quantum circuit is an ordered sequence of operations on labeled wires, with measurements where the diagram shows them."
 myth:
   claim: "The order of gates does not matter."
@@ -28,7 +28,7 @@ Start with 00. H on q0 then CNOT makes a Bell pair; reversing the order leaves |
 
 <Depth level="engineer">
 
-With column vectors, chronological gates $U_1,\ldots,U_m$ give $U_m\cdots U_1|\psi\rangle$. Operations on disjoint subsystems commute, but overlapping ones need not. The lab uses the convention $|q_0q_1\rangle$, with q0 the most significant displayed bit. Measurement and classical control require more than a single unitary matrix.
+The diagram runs left to right; the matrix product runs right to left. With column vectors, chronological gates $U_1,\ldots,U_m$ give $U_m\cdots U_1|\psi\rangle$. Operations on disjoint subsystems commute, but overlapping ones need not. The lab uses the convention $|q_0q_1\rangle$, with q0 the most significant displayed bit. Measurement and classical control require more than a single unitary matrix.
 
 For example the whole-circuit matrix for [Hadamard](/learn/hadamard/) on q0 followed by CNOT is $CX_{01}(H\otimes I)$. A meter signifies a computational-basis measurement after that matrix acts; its outcomes obey the Born rule.
 
