@@ -1,0 +1,33 @@
+---
+description: "Estimate a bounded mean using amplitude estimation instead of ordinary sampling."
+answer: "Ideal quantum amplitude estimation can improve query scaling for bounded means."
+myth:
+  claim: "All Monte Carlo computations become quadratically faster end to end."
+  truth: "Coherent sampling, inverse preparation, controlled operations, precision and implementation cost matter."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/mc-speedup.ts';
+
+<Depth level="kid">
+
+Instead of counting many random wins, encode their average as a quantum probability and estimate its angle.
+
+</Depth>
+
+<Depth level="student">
+
+For bounded payoffs $f(x)$ in $[0,1]$, a reversible preparation can rotate a flag so its success probability is $a=\mathbb E[f(X)]$. Amplitude estimation targets that probability. Ordinary independent bounded sampling has worst-case standard error proportional to $1/\sqrt N$.
+
+</Depth>
+
+<Depth level="engineer">
+
+Standard phase-estimation-based amplitude estimation has error of order $1/M$ at constant success probability under coherent access with $O(M)$ oracle uses; sampling error scales as $O(1/\sqrt N)$. The lab assumes uniform samples with two bounded payoffs and exact coherent preparation; it shows the ideal estimate distribution.
+
+</Depth>
+
+<Lab title="Bounded mean" intro="Choose two payoff values and a phase-grid size. Inspect decoded estimates and ordinary sampling standard error.">
+  <GateLab id="mc-speedup" lab={lab} />
+</Lab>

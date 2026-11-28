@@ -1,0 +1,33 @@
+---
+description: "See identical photons interfere at a beam splitter."
+answer: "Bosonic transition amplitudes add before squaring; indistinguishable photons can bunch."
+myth:
+  claim: "Boson sampling is the same as sending independent particles through a random network."
+  truth: "Identical photons interfere, giving a distribution different from independent particles."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/boson-sampling.ts';
+
+<Depth level="kid">
+
+Two photons enter opposite sides of a beam splitter. When they are identical, some ways of leaving cancel each other.
+
+</Depth>
+
+<Depth level="student">
+
+In boson sampling, indistinguishable photons pass through passive linear optics and are counted at the output. For a lossless network, Fock transition amplitudes involve permanents with occupation factorial normalization.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a real two-mode beam splitter with transmission $\cos^2\theta$, one photon in each input yields probabilities $\tfrac12\sin^2(2\theta)$ for each bunched output and $\cos^2(2\theta)$ for the split output. Distinguishable photons instead give split probability $\cos^4\theta+\sin^4\theta$.
+
+</Depth>
+
+<Lab title="Hong-Ou-Mandel interference" intro="Change splitter angle and distinguishability assumption. Compare photon-number outcomes.">
+  <GateLab id="boson-sampling" lab={lab} />
+</Lab>

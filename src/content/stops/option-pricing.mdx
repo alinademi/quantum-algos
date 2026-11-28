@@ -1,0 +1,33 @@
+---
+description: "Encode a toy risk-neutral option payoff as a bounded amplitude."
+answer: "Amplitude estimation can target the expectation in a pricing model, not decide whether a trade is good."
+myth:
+  claim: "A quantum pricing algorithm predicts the actual future stock price."
+  truth: "Model assumptions, market inputs and implementation determine price accuracy."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/option-pricing.ts';
+
+<Depth level="kid">
+
+Imagine two possible prices tomorrow. A contract pays only when the price goes above a chosen level. Average the payoffs with the model's weights.
+
+</Depth>
+
+<Depth level="student">
+
+In a one-period binomial model, the no-arbitrage call value is discounted risk-neutral expected payoff. Quantum amplitude estimation can estimate a bounded version of that expectation with coherent model access.
+
+</Depth>
+
+<Depth level="engineer">
+
+Here $S_0=100$, up/down values 120 and 80, zero risk-free rate and equal risk-neutral probabilities. For strike $K$ between 80 and 120, the call pays $120-K$ in the up branch, zero otherwise. Divide payoff by 40 for a flag probability; multiply the estimated mean by 40. This is a toy model, not a market quote.
+
+</Depth>
+
+<Lab title="Two-outcome call" intro="Change strike and estimation resolution. Compare decoded prices with the exact model value.">
+  <GateLab id="option-pricing" lab={lab} />
+</Lab>

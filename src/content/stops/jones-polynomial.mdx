@@ -1,0 +1,33 @@
+---
+description: "Evaluate a small knot-polynomial example with the two-strand bracket algebra."
+answer: "Quantum algorithms can approximate certain normalized Jones-polynomial evaluations via unitary representations."
+myth:
+  claim: "A quantum computer efficiently outputs the exact full Jones polynomial of every knot."
+  truth: "Approximation scale, evaluation point and braid representation matter; exact symbolic computation is different."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/jones-polynomial.ts';
+
+<Depth level="kid">
+
+A knot can be described by crossings. A rule replaces each crossing with simpler diagrams, whose weights combine.
+
+</Depth>
+
+<Depth level="student">
+
+The Jones polynomial is a knot and link invariant. Quantum algorithms such as Aharonov-Jones-Landau estimate suitably normalized evaluations at particular roots of unity, through braid representations.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a positive two-strand braid crossing $B=A I+A^{-1}e$ with $e^2=\delta e$, $\delta=-A^2-A^{-2}$, write $B^n=uI+ve$. Its trace closure bracket is $\delta u+v$ (one loop normalized to 1). Multiply by $(-A^3)^{-n}$ for writhe correction and set $t=A^{-4}$. This lab evaluates the tiny algebra classically, not the quantum approximation algorithm.
+
+</Depth>
+
+<Lab title="Two-strand bracket" intro="Choose braid length and phase of A. See the closure bracket and writhe-normalized Jones value.">
+  <GateLab id="jones-polynomial" lab={lab} />
+</Lab>

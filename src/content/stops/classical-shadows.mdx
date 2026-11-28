@@ -1,0 +1,33 @@
+---
+description: "Estimate many observables from randomized measurement records."
+answer: "A single random Pauli measurement gives an unbiased estimator for a chosen Pauli expectation."
+myth:
+  claim: "A classical shadow reconstructs every observable accurately with a fixed few copies."
+  truth: "Required sample counts depend on observables, accuracy and confidence."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/classical-shadows.ts';
+
+<Depth level="kid">
+
+Choose a measurement direction at random and keep the result. Later, use records matching the direction of interest.
+
+</Depth>
+
+<Depth level="student">
+
+Classical shadows invert a randomized measurement channel to form estimators of state properties. Different observables can reuse the same records.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a single qubit, choose X, Y or Z uniformly. For a requested Pauli $P$, the estimator is three times the measured sign when the axis equals $P$, otherwise zero. Its mean is $\langle P\rangle$ and second moment is 3. Independent local Pauli measurements give second moment $3^w$ for a Pauli string of weight $w$.
+
+</Depth>
+
+<Lab title="Random measurement records" intro="Choose the prepared state and target Pauli. View the six possible records and their estimator mean.">
+  <GateLab id="classical-shadows" lab={lab} />
+</Lab>

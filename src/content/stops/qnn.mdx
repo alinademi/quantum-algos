@@ -1,0 +1,33 @@
+---
+description: "Build a small trainable quantum circuit whose expectation defines a prediction."
+answer: "A quantum neural network can map encoded data to measured output scores."
+myth:
+  claim: "A quantum neural network learns better just because it uses qubits."
+  truth: "Expressivity, trainability, data encoding and measurement cost all matter; advantage requires evidence."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/qnn.ts';
+
+<Depth level="kid">
+
+Show a circuit a number, turn a training dial and read a prediction.
+
+</Depth>
+
+<Depth level="student">
+
+Parameterized quantum circuits can form machine-learning models with a classical loss and optimizer. Here an input rotation feeds a trainable two-qubit model.
+
+</Depth>
+
+<Depth level="engineer">
+
+Encode $x$ with $R_Y(x)$ on qubit 0, apply CNOT to qubit 1, then $R_Y(\theta)$ on qubit 1. Its probability of outcome 1 is $(1-\cos x\cos\theta)/2$. Compare predictions against a chosen binary target. This is an exact noiseless forward pass, not evidence of learning advantage.
+
+</Depth>
+
+<Lab title="Tiny classifier" intro="Choose input, parameter and target. Inspect the output probability and squared loss.">
+  <GateLab id="qnn" lab={lab} />
+</Lab>

@@ -1,0 +1,33 @@
+---
+description: "Use a density operator's eigenvalues as phases to illustrate quantum principal component analysis."
+answer: "Quantum PCA needs access to copies or another efficient representation of the density matrix."
+myth:
+  claim: "A quantum PCA algorithm instantly lists principal components of arbitrary classical data."
+  truth: "State preparation, copy access, eigenvalue precision and readout are essential."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/qpca.ts';
+
+<Depth level="kid">
+
+A mixture contains directions with different weights. Encode the weights as phases to tell them apart.
+
+</Depth>
+
+<Depth level="student">
+
+Quantum PCA was proposed using density matrix exponentiation with copies of a state, then phase estimation. Its output involves quantum states and spectral information.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $\rho=\operatorname{diag}(p,1-p)$, the unitary $e^{2\pi i\rho}$ has eigenphases $p,1-p$ modulo one. Feeding its eigenstate into QPE gives the corresponding phase peak. Here the unitary is assumed exact, not implemented from copies; phases 0 and 1 would alias.
+
+</Depth>
+
+<Lab title="Density eigenphases" intro="Choose a full-rank diagonal density matrix and eigenvector. Inspect the phase-estimation distribution.">
+  <GateLab id="qpca" lab={lab} />
+</Lab>

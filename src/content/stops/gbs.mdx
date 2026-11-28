@@ -1,0 +1,33 @@
+---
+description: "Measure photon numbers created by a squeezed vacuum."
+answer: "Gaussian boson sampling uses Gaussian optical inputs and photon-counting probabilities related to hafnians."
+myth:
+  claim: "Squeezed vacuum emits exactly one photon at a time."
+  truth: "Ideal single-mode squeezed vacuum has only even photon-number outcomes."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/gbs.ts';
+
+<Depth level="kid">
+
+A squeezed light source creates photons in pairs. Stronger squeezing changes how many pairs appear.
+
+</Depth>
+
+<Depth level="student">
+
+Gaussian boson sampling uses Gaussian states, commonly squeezed vacuum inputs, with linear optical transformations and photon-number detection. Hafnians enter probabilities for zero-displacement Gaussian states.
+
+</Depth>
+
+<Depth level="engineer">
+
+For ideal single-mode squeezed vacuum of real squeezing magnitude $r$, $P(2n)=\binom{2n}{n}\tanh^{2n}(r)/(4^n\cosh r)$, and odd probabilities vanish. The lab includes a tail bin for photon numbers above its display cutoff. It is a one-mode distribution, not a multimode complexity test.
+
+</Depth>
+
+<Lab title="Squeezed-number distribution" intro="Adjust squeezing. Inspect photon-number probabilities and the unresolved tail.">
+  <GateLab id="gbs" lab={lab} />
+</Lab>

@@ -1,0 +1,33 @@
+---
+description: "Generate bit strings by measuring a small pseudo-random quantum circuit."
+answer: "Random circuit sampling asks for samples from a specified circuit distribution."
+myth:
+  claim: "A small random circuit proves quantum advantage."
+  truth: "Large-instance hardness assumptions, experimental quality and best classical methods matter."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/rcs.ts';
+
+<Depth level="kid">
+
+Mix and connect several quantum switches with a randomly chosen recipe. Read the pattern of outputs.
+
+</Depth>
+
+<Depth level="student">
+
+Random circuit sampling uses circuits with random gate choices and entanglers. Output distributions can be hard to reproduce classically for sufficiently demanding instances under complexity assumptions.
+
+</Depth>
+
+<Depth level="engineer">
+
+Exact probabilities are $p_U(z)=|\langle z|U|0\rangle|^2$. This lab uses four qubits, a deterministic pseudorandom gate-choice sequence and simultaneous layers of single-qubit rotations plus alternating entanglers. Exact classical simulation is easy at this size.
+
+</Depth>
+
+<Lab title="Seeded circuits" intro="Change the seed and layer count. Explore the circuit and sample its exact distribution.">
+  <GateLab id="rcs" lab={lab} />
+</Lab>

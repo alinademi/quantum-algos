@@ -1,0 +1,33 @@
+---
+description: "Relate the spectral gap of a reversible Markov chain to a quantum walk phase gap."
+answer: "For suitable reversible chains, a small classical gap becomes a larger quantum phase gap."
+myth:
+  claim: "A quantum walk automatically mixes to the stationary distribution quadratically faster."
+  truth: "Unitary walks do not converge by ordinary stochastic mixing; algorithms require specific initial states, tasks and costs."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/markov-speedup.ts';
+
+<Depth level="kid">
+
+A slow random walker forgets its starting point slowly. A quantum version has angles related to that forgetting rate.
+
+</Depth>
+
+<Depth level="student">
+
+Szegedy walks use reflections about two subspaces associated with a reversible chain. Their eigenphases relate to singular values of the discriminant matrix.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $P=[[1-p,p],[p,1-p]]$ with $0<p\le1/2$, nontrivial eigenvalue $\lambda=1-2p$ and gap $2p$. The corresponding reflection-product phase is $2\arccos\lambda$, proportional to the square root of the gap near zero. This is a spectral illustration, not a mixing algorithm.
+
+</Depth>
+
+<Lab title="Phase gap" intro="Change the transition probability; compare classical and quantum spectral quantities.">
+  <GateLab id="markov-speedup" lab={lab} />
+</Lab>

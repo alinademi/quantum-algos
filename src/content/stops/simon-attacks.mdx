@@ -1,0 +1,33 @@
+---
+description: "Illustrate a hidden XOR period in a toy block-cipher construction."
+answer: "Coherent oracle access can expose XOR periods that classical black-box queries hide."
+myth:
+  claim: "Simon's algorithm breaks every real cipher with ordinary classical access."
+  truth: "The security result depends on cipher structure, promise and coherent query access."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/simon-attacks.ts';
+
+<Depth level="kid">
+
+A secret mask pairs inputs that give the same combined output. Interference can reveal that pairing.
+
+</Depth>
+
+<Depth level="student">
+
+In a toy Even-Mansour construction $E(x)=P(x\oplus k)\oplus k_2$, the function $f(x)=E(x)\oplus P(x)$ satisfies $f(x\oplus k)=f(x)$. Extra collisions may violate Simon's exact promise. This attack model requires coherent access to the cipher and public permutation.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a nonzero three-bit mask, the lab computes $f$ on a fixed permutation, forms a joint input/output state and applies Hadamards to the input. The marginal Fourier distribution is supported on strings orthogonal to $k$ over GF(2); the displayed fibers check whether the stronger two-to-one promise holds. The toy is not a real cipher.
+
+</Depth>
+
+<Lab title="Hidden-mask Fourier samples" intro="Change the mask and view the exact marginal plus the function-fiber sizes.">
+  <GateLab id="simon-attacks" lab={lab} />
+</Lab>

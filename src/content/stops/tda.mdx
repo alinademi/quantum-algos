@@ -1,0 +1,33 @@
+---
+description: "Compute a small homology invariant from the boundary maps of a simplicial complex."
+answer: "A quantum topological-data algorithm can target dimensions of kernels of combinatorial Laplacians."
+myth:
+  claim: "A quantum topology algorithm reveals every hole of any data set exponentially faster."
+  truth: "Encoding simplices, normalization, gaps and precision affect the task; speedups require assumptions."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/tda.ts';
+
+<Depth level="kid">
+
+A wire triangle has a hole in its middle. Fill the triangle with a face and that hole disappears.
+
+</Depth>
+
+<Depth level="student">
+
+Topological data analysis studies features such as connected components and cycles. Betti numbers count independent homology classes, not just drawn loops.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a simplicial complex over the reals, $\beta_1=\dim\ker\partial_1-\operatorname{rank}\partial_2$. The triangle's three oriented edges have one independent cycle; adding the face makes that cycle a boundary. This lab computes ranks classically, illustrating the quantity a Laplacian-kernel algorithm targets.
+
+</Depth>
+
+<Lab title="Edges and faces" intro="Add the last edge and optional face. Inspect boundary ranks and the first Betti number.">
+  <GateLab id="tda" lab={lab} />
+</Lab>

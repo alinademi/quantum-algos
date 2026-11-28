@@ -1,0 +1,33 @@
+---
+description: "Illustrate a reversible coherent memory lookup on a tiny address register."
+answer: "A coherent lookup can entangle an address with its corresponding data."
+myth:
+  claim: "QRAM loads all data into readout-accessible classical memory in one query."
+  truth: "One coherent lookup is not reading every value; building and maintaining the memory have costs."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/qram.ts';
+
+<Depth level="kid">
+
+A memory has addresses and stored bits. A quantum address can be in a superposition, so the data becomes linked to the address.
+
+</Depth>
+
+<Depth level="student">
+
+The ideal lookup oracle is $|j\rangle|b\rangle\mapsto|j\rangle|b\oplus d_j\rangle$. The XOR makes it reversible and permits uncomputation.
+
+</Depth>
+
+<Depth level="engineer">
+
+For four one-bit cells the lab implements the full eight-dimensional permutation on two address qubits plus a data qubit. Uniform addresses give an entangled state if cell values differ. The lab treats data as hard-coded; it does not construct an efficient physical QRAM.
+
+</Depth>
+
+<Lab title="Coherent memory read" intro="Choose the stored table and input address. Inspect the output; a second query erases the data bit if it started at zero.">
+  <GateLab id="qram" lab={lab} />
+</Lab>

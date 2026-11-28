@@ -1,0 +1,33 @@
+---
+description: "Learn a distribution by tuning the amplitudes of a quantum circuit."
+answer: "A Born machine generates samples from its measurement probabilities."
+myth:
+  claim: "A quantum generator gives direct access to every generated probability."
+  truth: "Measurements yield individual samples; learning and probability estimation need resources."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/quantum-generative.ts';
+
+<Depth level="kid">
+
+A circuit is like a coin machine that can make two outcomes agree. Turn the dial to match the desired mix.
+
+</Depth>
+
+<Depth level="student">
+
+A quantum circuit Born machine represents a distribution as $p_\theta(z)=|\langle z|U_\theta|0\rangle|^2$. A loss can compare generated outcomes to target data.
+
+</Depth>
+
+<Depth level="engineer">
+
+Apply $R_Y(\theta)$ followed by CNOT to two zero qubits. Only 00 and 11 occur, with probabilities $\cos^2(\theta/2)$ and $\sin^2(\theta/2)$. The lab compares with a target distribution by total variation distance, half the L1 difference.
+
+</Depth>
+
+<Lab title="Correlated sampler" intro="Tune a circuit parameter to approach a target frequency of 11.">
+  <GateLab id="quantum-generative" lab={lab} />
+</Lab>

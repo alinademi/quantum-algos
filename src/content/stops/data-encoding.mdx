@@ -1,0 +1,33 @@
+---
+description: "Compare basis, angle, and normalized amplitude encodings of the same kind of data."
+answer: "A quantum state can represent data in several incompatible ways."
+myth:
+  claim: "Amplitude encoding loads an arbitrary huge classical data set in logarithmic time."
+  truth: "Compact state size does not imply cheap preparation or cheap extraction."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/data-encoding.ts';
+
+<Depth level="kid">
+
+A number can be stored as a switch position, a turn of a dial, or weights on several possibilities.
+
+</Depth>
+
+<Depth level="student">
+
+Basis encoding labels a bit string, angle encoding controls a rotation, and amplitude encoding normalizes a vector into amplitudes. Each gives different geometry and access.
+
+</Depth>
+
+<Depth level="engineer">
+
+For an input pair $(a,b)$ of nonnegative numbers with nonzero norm, amplitude encoding gives $(a|0\rangle+b|1\rangle)/\sqrt{a^2+b^2}$. Overall scale is lost. Angle encoding here uses $R_Y(a)|0\rangle\otimes R_Y(b)|0\rangle$ with angles in radians. Basis encoding uses rounded, scaled bits.
+
+</Depth>
+
+<Lab title="Three representations" intro="Choose a data pair and compare the states and what their measurements reveal.">
+  <GateLab id="data-encoding" lab={lab} />
+</Lab>

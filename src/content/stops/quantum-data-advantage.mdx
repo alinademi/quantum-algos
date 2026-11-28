@@ -1,0 +1,33 @@
+---
+description: "Compare a collective measurement on copies with measuring single copies separately."
+answer: "Coherent access to quantum data can give sample advantages for specific learning tasks."
+myth:
+  claim: "Storing quantum data proves an exponential advantage for every learning task."
+  truth: "Advantages depend on the task, measurement restrictions, memory and noise."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/quantum-data-advantage.ts';
+
+<Depth level="kid">
+
+Instead of measuring two specimens separately, compare them directly while their quantum properties are intact.
+
+</Depth>
+
+<Depth level="student">
+
+Some learning tasks provably need fewer experiments with quantum memory and joint measurements than restricted single-copy measurements. The comparison must specify the allowed access.
+
+</Depth>
+
+<Depth level="engineer">
+
+For two identical copies $\rho\otimes\rho$, the SWAP expectation is $\operatorname{Tr}(\rho^2)$. A SWAP test estimates this purity without reconstructing all entries. The diagonal two-level example here is classically easy and is not itself a sample-complexity separation.
+
+</Depth>
+
+<Lab title="Two-copy purity" intro="Choose a mixture and inspect the collective symmetric/antisymmetric probabilities.">
+  <GateLab id="quantum-data-advantage" lab={lab} />
+</Lab>

@@ -1,0 +1,31 @@
+# Algorithms: verification
+
+All 90 stops in the Algorithms region of the curriculum have a page, three teaching depths, a reading list and an interactive lab. Existing Foundations and Gates lessons and the shared quantum engine are unchanged. The lab convention remains q0 as the leftmost bit, with all matrix rotations in radians.
+
+## Scientific checks
+
+| Stops | Independent checks and limits |
+|---|---|
+| Deutsch, Deutsch-Jozsa, Bernstein-Vazirani, Simon, hidden shift | Exact oracle actions, promised outputs, off-promise behavior and Fourier orthogonality. Classical query bounds are not gate counts. |
+| QFT, phase estimation, iterative QPE, order finding, Shor | Full QFT matrix, adaptive versus register QPE, orbit spectrum, continued-fraction conditions, nontrivial square roots and gcd branches. Small orbit calculations do not stand in for modular-arithmetic circuits at scale. |
+| Discrete log, abelian HSP, non-abelian HSP, Kuperberg, Pell, Regev | Kernel characters, weak representation probabilities, conditional phase-state labels, norm-one units, relation lattice and nontrivial roots. Oracle and number-theoretic assumptions are stated. |
+| Grover, amplitude amplification, counting, amplitude estimation, minimum finding, collision finding | Exact two-reflection rotation, zero and all marked limits, two-phase mixture, thresholds and the promised collision fraction. Fixed-round demonstrations are not adaptive search algorithms. |
+| Backtracking, quantum walks, CTQW, spatial search, glued trees, Szegedy, element distinctness, triangle finding, NAND trees, graph queries | Tree counts, coherent versus classical spread, exact two-node transfer, complete-graph search, normalized column couplings, reflections, marked subsets, classical graph and formula benchmarks. Bounds specify the oracle model. |
+| Simulation, analog simulation, Trotter, qDRIFT, LCU, block encoding, QSP, qubitization, QSVT | Exact two-term exponential, resonant and detuned transfer, product formulas, averaged density channel, flag probability, unitary block, interleaved phases and signed Chebyshev entries. |
+| Fermion mapping, electronic structure, ground-state prep, early fault-tolerant QPE, FeMoco, condensed matter, lattice gauge, Gibbs sampling, Hamiltonian learning | Canonical anticommutators, two-level spectral weights, conditional filtering, Ramsey means, throughput bounds rather than hardware promises, spin-exchange dynamics, parity-sector conservation and aliasing. |
+| HHL, linear solvers, differential equations, gradient estimation, adiabatic optimization | Controlled reciprocal rotations with explicit acceptance, inverse approximation, Euler recurrence, two-dimensional Fourier slope recovery, minimum path gap and finite-time evolution. |
+| QAOA, QAOA variants, DQI, SDP solvers, variational, ansatz, parameter shift, VQE, ADAPT-VQE, VQD, imaginary time, subspace methods, barren plateaus | Objective versus probability, feasible mixer, reversible finite decoder, primal bound, exact gradient, expressivity, variational principle, greedy stationary point, deflation threshold, nonunitary filter, Ritz values and ensemble gradient variance. |
+| Data encoding, quantum kernels, QNN, quantum generative, qPCA, recommendation, TDA, classical shadows, learning from quantum data | Normalized data, actual SWAP test, classifier probability, total variation, phase aliasing, signed versus squared scores, boundary ranks, shadow estimator and purity. Data access and readout costs are explicit. |
+| Monte Carlo, option pricing, faster Markov chains | Bounded expected payoff, model-specific risk-neutral expectation, and spectral rather than automatic mixing speedup. |
+| RCS, XEB, boson sampling, GBS, IQP, OTOC, Simon attacks, state prep, QRAM, Jones polynomial | Exact small seeded circuit, XEB mixture identity, two-photon dip, even photon distribution with tail bin, commuting phases, echo amplitude versus probability, promise violations, conditional rotations, reversible XOR lookup, knot normalization and trefoil evaluation. |
+
+The primary reading for each stop is in [references.md](../references.md). In particular, the DQI paper is available as the revised [arXiv 2408.08292](https://arxiv.org/abs/2408.08292) with the published Nature DOI. This fills the previously missing DQI reading.
+
+## Reproduction
+
+- `npm test` exercises all legal control combinations for all 90 new labs, including state norms, finite distributions, diagram wires, conditional branches and estimator dimensions, plus independent exact identities.
+- `node --test src/lib/sims/algorithms-*.test.ts` runs just the Algorithms coverage and science tests.
+- `npm run build` builds the static pages and MathML.
+- `python3 scripts/check-ref.py docs/references.md` checks bibliography metadata and pick rules. The weekly CI opens every link.
+
+The labs distinguish physical circuits from small numerical or classical benchmarks, and from experiments assuming coherent oracle access. They do not establish hardware performance or a complexity separation from small instances. The client script was also exercised using a DOM test harness; this is not layout, accessibility or real-browser testing. A real-browser pass is still required because Chromium was unavailable in the execution environment.

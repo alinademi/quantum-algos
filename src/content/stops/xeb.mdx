@@ -1,0 +1,33 @@
+---
+description: "Compare sampled output probabilities against the ideal circuit distribution."
+answer: "Linear cross-entropy benchmarking measures correlation with ideal probabilities."
+myth:
+  claim: "XEB always equals quantum-state fidelity."
+  truth: "The proportionality depends on noise and distribution assumptions; XEB can even exceed one."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/xeb.ts';
+
+<Depth level="kid">
+
+A score is higher when samples land on outputs the ideal circuit says are likely.
+
+</Depth>
+
+<Depth level="student">
+
+For an ideal distribution $p$ over $D$ bit strings and actual sampling distribution $q$, linear XEB has mean $D\sum_z q(z)p(z)-1$. A sample estimator averages $Dp(z)-1$.
+
+</Depth>
+
+<Depth level="engineer">
+
+For an assumed mixture $q=f p+(1-f)/D$, its mean is $f(D\sum_z p(z)^2-1)$. It equals $f$ only when the ideal collision factor is 2. This toy computes the exact population mean for a small circuit, not a universal fidelity estimator.
+
+</Depth>
+
+<Lab title="Cross-entropy score" intro="Change the ideal circuit and noise mixture. Inspect the expected score and the ideal collision factor.">
+  <GateLab id="xeb" lab={lab} />
+</Lab>

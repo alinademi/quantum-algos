@@ -1,0 +1,33 @@
+---
+description: "Use commuting phase operations between layers of Hadamard gates."
+answer: "Diagonal phase gates commute, but their measurement statistics can still show interference."
+myth:
+  claim: "Commuting gates imply their output probabilities are always easy to sample."
+  truth: "General IQP sampling hardness results require specified assumptions and circuit families."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/iqp.ts';
+
+<Depth level="kid">
+
+Apply many phase stamps whose order does not matter. The last interference step turns those phases into probabilities.
+
+</Depth>
+
+<Depth level="student">
+
+IQP circuits may be written as Hadamards, mutually commuting diagonal gates, then Hadamards and computational measurement. Despite commuting gates, some sampling tasks have conditional complexity hardness.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a diagonal $D$, $U=H^{\otimes n}DH^{\otimes n}$. The lab uses Z and ZZ phase rotations, changes their order, and compares final states. It is an exact small simulation, not a demonstration of hardness.
+
+</Depth>
+
+<Lab title="Commuting phase layers" intro="Choose phase angles and reverse the commuting gate order. Compare exact output states.">
+  <GateLab id="iqp" lab={lab} />
+</Lab>

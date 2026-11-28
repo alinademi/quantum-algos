@@ -1,0 +1,33 @@
+---
+description: "Explore squared-norm sampling from a toy low-rank recommendation model."
+answer: "Fast recommendation algorithms rely on specific data-access and approximation assumptions."
+myth:
+  claim: "Quantum recommendation automatically has an exponential advantage."
+  truth: "Classical sample-and-query algorithms can match important access assumptions; data loading is not free."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/recommendation.ts';
+
+<Depth level="kid">
+
+Predict what someone likes using a short list of tastes and item features. A sampling rule can suggest items without listing every score.
+
+</Depth>
+
+<Depth level="student">
+
+Quantum-inspired and quantum recommendation methods can use low-rank structure and sample from a row-vector approximation. Sampling by squared magnitude is not ranking by signed score.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a user feature row $u$ and item feature rows $v_j$, set $r_j=u\cdot v_j$. A normalized quantum row has measurement probabilities $|r_j|^2/\sum_k |r_k|^2$ when the row is nonzero. This lab computes that rule classically on explicit tiny factors.
+
+</Depth>
+
+<Lab title="Low-rank sampling" intro="Change user preferences and compare signed scores with magnitude-squared sampling weights.">
+  <GateLab id="recommendation" lab={lab} />
+</Lab>

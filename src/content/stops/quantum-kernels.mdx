@@ -1,0 +1,33 @@
+---
+description: "Compute similarities using squared overlaps of quantum feature states."
+answer: "A fidelity kernel is positive semidefinite and can be used in classical kernel methods."
+myth:
+  claim: "A quantum kernel always separates data better than a classical kernel."
+  truth: "Feature geometry and evaluation cost determine usefulness, not the word quantum."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/quantum-kernels.ts';
+
+<Depth level="kid">
+
+Encode two numbers as directions, then test how similar their states are.
+
+</Depth>
+
+<Depth level="student">
+
+Quantum feature maps encode inputs as states. The fidelity kernel $K(x,y)=|\langle\phi(x)|\phi(y)\rangle|^2$ is an inner product of density matrices, hence positive semidefinite.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $|\phi(x)\rangle=R_Y(x)|0\rangle$, $K(x,y)=\cos^2((x-y)/2)$. A SWAP test has ancilla-zero probability $(1+K)/2$. This simple kernel is classically easy; complexity claims need a harder feature map and data model.
+
+</Depth>
+
+<Lab title="Overlap kernel" intro="Choose two feature angles and inspect the exact overlap and SWAP-test probabilities.">
+  <GateLab id="quantum-kernels" lab={lab} />
+</Lab>

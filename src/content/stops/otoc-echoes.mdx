@@ -1,0 +1,33 @@
+---
+description: "Use forward and reversed evolution to probe operator growth with an out-of-time-order correlator."
+answer: "An OTOC measures how operators fail to commute after time evolution."
+myth:
+  claim: "Every echo return probability equals the OTOC."
+  truth: "The OTOC is generally complex; the squared overlap is a different quantity."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/otoc-echoes.ts';
+
+<Depth level="kid">
+
+Push a system forward, disturb it, rewind and disturb again. Check whether the changes undo each other.
+
+</Depth>
+
+<Depth level="student">
+
+For unitary operators $V,W$, set $W(t)=U^\dagger WU$. One ordered correlator is $F=\langle W(t)^\dagger V^\dagger W(t)V\rangle$. It detects noncommutation in a specified initial state.
+
+</Depth>
+
+<Depth level="engineer">
+
+The lab constructs this ordered product with two qubits, $U=e^{-itXX}$, $W=Z_0$, $V=Z_1$, and input $|00\rangle$. It reports the complex amplitude and separately $|F|^2$, the probability of returning to the input. Neither is a general scrambling or quantum-advantage proof.
+
+</Depth>
+
+<Lab title="Operator echo" intro="Vary the interaction time and inspect the ordered circuit, correlator and return probability.">
+  <GateLab id="otoc-echoes" lab={lab} />
+</Lab>

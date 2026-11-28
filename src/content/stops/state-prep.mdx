@@ -1,0 +1,33 @@
+---
+description: "Prepare a two-qubit state using conditional rotations from a probability vector."
+answer: "State preparation can build amplitudes by recursively splitting probability mass."
+myth:
+  claim: "Any arbitrary n-qubit state is efficiently preparable because it uses n wires."
+  truth: "Generic state specifications are exponentially large; structured states may be much cheaper."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/state-prep.ts';
+
+<Depth level="kid">
+
+Split a pile of weight between two branches, then split the weight within each branch.
+
+</Depth>
+
+<Depth level="student">
+
+The goal is to prepare a normalized state with specified amplitudes. For real nonnegative amplitudes, conditional rotations can build the state as a probability tree.
+
+</Depth>
+
+<Depth level="engineer">
+
+For probabilities $p_{00},p_{01},p_{10},p_{11}$, rotate qubit 0 so its one-probability is $p_{10}+p_{11}$. On each first-bit branch, rotate qubit 1 with squared sine equal to the fraction assigned to its one-child. A zero-weight branch needs no rotation. General complex states also require phases.
+
+</Depth>
+
+<Lab title="Probability-tree preparation" intro="Choose a target probability vector and watch the controlled rotations construct its square-root amplitudes.">
+  <GateLab id="state-prep" lab={lab} />
+</Lab>
