@@ -1,11 +1,11 @@
 import { Z, mul, expi } from '../quantum.ts';
 import { choice,product,complex,deg,gate,op,cx,control,rotation,sequence,fullMatrix,matrixGap,row,type Lab,type Op } from './gate-lab.ts';
 import { family } from './two-qubit-gates.ts';
+import { u } from './single-qubit-unitary.ts';
 // A toy CZ basis: RZ, SX, CZ. No device calibration or hardware availability is assumed.
 export const nativeH=(w:number)=>[rotation('Z',90,w),gate('SX',w),rotation('Z',90,w)];
 export const nativeCX=(a:number,b:number)=>[...nativeH(b),op('CZ',control(Z),a,b),...nativeH(b)];
 export const ecrCX=()=>[gate('X',0),op('ECR',family('ECR',0,0),0,1),rotation('Z',90,0),gate('SX',1)];
-import { u } from './single-qubit-unitary.ts';
 export const nativeU=(theta:number,phi:number,lambda:number,w=0)=>[rotation('Z',lambda,w),gate('SX',w),rotation('Z',theta+180,w),gate('SX',w),rotation('Z',phi+180,w)];
 export const lab:Lab={
  controls:[choice('basis','Example native basis',['CZ','ECR']),choice('gate','Target',['CNOT','General U','H','X']),choice('theta','U θ (degrees)',['90','0','45','180'],v=>v.gate==='General U'),choice('phi','U φ (degrees)',['45','0','90'],v=>v.gate==='General U'),choice('lambda','U λ (degrees)',['60','0','180'],v=>v.gate==='General U'),choice('a','q0',['+','0','1']),choice('b','q1',['0','1','+'])],
