@@ -1,0 +1,33 @@
+---
+description: "Decide whether a one-bit function is constant or balanced with one quantum query."
+answer: "Deutsch's algorithm distinguishes the two constant and two balanced Boolean functions of one bit with one exact quantum oracle query."
+myth:
+  claim: "A quantum computer reads both function values in one measurement."
+  truth: "It learns one property, not both values: interference reveals their XOR."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/deutsch.ts';
+
+<Depth level="kid">
+
+Imagine a box with one switch and a hidden rule. A normal test reads the answer for one switch position. To know if the two answers match you need both. A quantum test sends two amplitudes through the rule and joins them. They add or cancel. The meter tells you whether the answers match, not what the two answers are.
+
+</Depth>
+
+<Depth level="student">
+
+Start the two qubits as |0⟩|1⟩. H on both gives |+⟩|−⟩. A reversible oracle flips the second qubit if f(x)=1. Phase kickback puts a minus sign on each marked input. H on the first qubit gives 0 for a constant function, 1 for a balanced function. The oracle counts as one query even if its circuit contains several gates.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $U_f|x,y\rangle=|x,y\oplus f(x)\rangle$, the target $|-\rangle$ is unchanged and the input becomes $((-1)^{f(0)}|0\rangle+(-1)^{f(1)}|1\rangle)/\sqrt2$. After H, the amplitudes are half the sum and difference of these signs. The measured bit is $f(0)\oplus f(1)$ with certainty. Classical deterministic or zero-error decision needs two queries; a random one-query guess is not an exact solution.
+
+</Depth>
+
+<Lab title="Test one hidden rule" intro="Choose all four truth tables; follow H, the oracle and H, and inspect the measured input.">
+  <GateLab id="deutsch" lab={lab} />
+</Lab>

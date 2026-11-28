@@ -1,0 +1,33 @@
+---
+description: "Recover a hidden shift of a known two-bit bent Boolean function using Fourier phases."
+answer: "A hidden-shift problem asks for s given a known function f and shifted oracle g(x)=f(x⊕s); some structured families admit efficient quantum recovery."
+myth:
+  claim: "Every hidden shift has an efficient quantum algorithm."
+  truth: "Structure such as a bent Boolean function is essential; arbitrary functions may not even identify the shift."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/hidden-shift.ts';
+
+<Depth level="kid">
+
+Two copies of a patterned sheet are shifted by an unknown amount. The known pattern works like a key. A quantum test changes signs using the shifted sheet and then uses the known pattern to make the hidden displacement show up. If the sheet is constant, no test can identify a shift.
+
+</Depth>
+
+<Depth level="student">
+
+For a binary bent function, its normalized Walsh spectrum has equal nonzero magnitude at every frequency. Query the shifted function as a phase, take a Hadamard transform, correct the known spectral signs, and take H again. The remaining signs encode the shift as in Bernstein-Vazirani. The lab uses f(x)=x0 x1, a two-bit bent function.
+
+</Depth>
+
+<Depth level="engineer">
+
+Write $g(x)=f(x\oplus s)$ and $\widehat F(y)=2^{-n/2}\sum_x(-1)^{f(x)+x\cdot y}$. Translation multiplies the spectrum by $(-1)^{s\cdot y}$. For bent f, $\widehat F(y)=\pm1$; the known dual phase removes that sign, leaving $H^{\otimes n}|s\rangle$. The lab implements this exact small case, not an arbitrary hidden-shift solver.
+
+</Depth>
+
+<Lab title="Shift a bent pattern" intro="Select the shift and compare the phase, spectral signs and decoded result.">
+  <GateLab id="hidden-shift" lab={lab} />
+</Lab>

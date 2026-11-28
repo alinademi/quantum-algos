@@ -1,0 +1,33 @@
+---
+description: "Transform a qubit register with controlled phase gates and inspect Fourier peaks."
+answer: "The quantum Fourier transform is a unitary discrete Fourier transform on state amplitudes; it converts periodic structure into frequency amplitudes, not a classical list of Fourier coefficients."
+myth:
+  claim: "The QFT computes and prints every Fourier coefficient exponentially faster than an FFT."
+  truth: "It transforms amplitudes; measurement gives one frequency sample, and loading and reading a classical vector have costs."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/qft.ts';
+
+<Depth level="kid">
+
+Think of a repeating pattern in a row. A Fourier transform changes the way you describe the pattern: instead of positions, you see how often it repeats. Quantum circuits can do this to amplitudes. The final meter gives one frequency, not the whole chart.
+
+</Depth>
+
+<Depth level="student">
+
+The n-qubit QFT acts on N=2^n amplitudes. H gates and controlled phases make it, followed by swaps to put bits in the chosen order. A basis input gives equal odds in the output basis; a periodic equal-amplitude input can make sharp peaks. The inverse transform reverses the operation.
+
+</Depth>
+
+<Depth level="engineer">
+
+Use $F_N|x\rangle=N^{-1/2}\sum_{y=0}^{N-1}e^{2\pi ixy/N}|y\rangle$. On q0 as the leftmost bit the circuit runs H on each wire from q0 onward, then controlled P angles $2\pi/2^{j-i+1}$ with later controls j on target i, followed by reversal swaps. This uses n Hadamards, n(n−1)/2 controlled phases and floor(n/2) swaps. The inverse is its adjoint.
+
+</Depth>
+
+<Lab title="See the frequency peaks" intro="Choose a basis state or an evenly spaced set of inputs, then follow the exact gate decomposition.">
+  <GateLab id="qft" lab={lab} />
+</Lab>

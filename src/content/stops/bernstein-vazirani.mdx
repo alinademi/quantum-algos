@@ -1,0 +1,33 @@
+---
+description: "Recover a hidden bit string with a single exact phase-oracle experiment."
+answer: "Bernstein-Vazirani finds an unknown n-bit string s with one query when the Boolean oracle is f(x)=s·x modulo 2."
+myth:
+  claim: "The oracle outputs the secret string on every input."
+  truth: "It returns one parity bit; the final interference pattern encodes the full string."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/bernstein-vazirani.ts';
+
+<Depth level="kid">
+
+A secret row of bits tells a box which switches count. The box returns whether an odd number of those switches are on. A normal test can learn one secret bit at a time. Quantum interference makes each position of the secret row appear at once in the final answer.
+
+</Depth>
+
+<Depth level="student">
+
+With the promise that f(x) is the parity of the selected input bits, prepare |+⟩ on each input and |−⟩ on the target. The oracle changes the sign of exactly those input strings with odd parity. H on each input decodes the signs. A classical exact algorithm needs n independent parity queries; the quantum one needs one oracle call.
+
+</Depth>
+
+<Depth level="engineer">
+
+The kickback state is $2^{-n/2}\sum_x(-1)^{s\cdot x}|x\rangle=H^{\otimes n}|s\rangle$. The last H layer produces $|s\rangle$ exactly by orthogonality of the binary characters. The oracle itself is a product of CNOTs from the selected input bits to the target, so one query need not be one elementary gate.
+
+</Depth>
+
+<Lab title="Decode a secret string" intro="Pick a hidden string and follow the actual oracle gates to the deterministic readout.">
+  <GateLab id="bernstein-vazirani" lab={lab} />
+</Lab>

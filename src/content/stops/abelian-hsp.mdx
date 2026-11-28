@@ -1,0 +1,33 @@
+---
+description: "See how Fourier sampling identifies the annihilator of a hidden subgroup."
+answer: "For a finite abelian group, the hidden subgroup problem asks for a subgroup H given a function constant on its cosets and distinct between cosets; Fourier samples generate its annihilator."
+myth:
+  claim: "Fourier sampling always outputs a generator of the hidden subgroup itself."
+  truth: "It outputs characters trivial on the subgroup; classical algebra recovers the subgroup from enough samples."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/abelian-hsp.ts';
+
+<Depth level="kid">
+
+Imagine identical labels on evenly spaced sets of positions on a clock. The labels hide a smaller repeating set. Fourier patterns reveal which rhythms fit that set exactly. Combine these compatible rhythms to find the hidden set.
+
+</Depth>
+
+<Depth level="student">
+
+The oracle promise means equal labels exactly on cosets of H. A uniform input, an oracle query and an output measurement create an equal coset superposition. Fourier sampling is uniform on characters that equal 1 on H. For a cyclic group the frequencies form a simple set of multiples.
+
+</Depth>
+
+<Depth level="engineer">
+
+With $G=\mathbb Z_N$ and $H=\{0,d,2d,\ldots\}$ for d dividing N, the coset $a+H$ Fourier amplitude is proportional to $e^{2\pi i ay/N}\sum_{h\in H}e^{2\pi i hy/N}$. It vanishes unless y is a multiple of N/d. More generally $H^\perp$ has size $|G|/|H|$; efficiently sampling enough generators and doing abelian group algebra recovers H. Requires an efficient group description and oracle.
+
+</Depth>
+
+<Lab title="Read the annihilator" intro="Select a cyclic subgroup and coset; compare the original support with its Fourier distribution.">
+  <GateLab id="abelian-hsp" lab={lab} />
+</Lab>

@@ -1,0 +1,33 @@
+---
+description: "Use one reusable phase probe and feedback to estimate bits of an eigenphase."
+answer: "Iterative phase estimation can recover a grid-aligned eigenphase one bit at a time with a recycled control qubit, controlled powers and classically chosen phase corrections."
+myth:
+  claim: "Recycling the control removes the cost of large controlled powers."
+  truth: "It reduces control qubit count; the coherent evolution time and controlled-power cost remain."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/iterative-qpe.ts';
+
+<Depth level="kid">
+
+A clock shows a secret binary fraction. First turn it many times to make the last digit easy to see. Use that digit to cancel the part you already know, then go to the next digit. The same test qubit can be reset and reused.
+
+</Depth>
+
+<Depth level="student">
+
+For an eigenphase exactly k/2^t, begin with the power 2^(t−1). Measure the least significant bit, then work toward the most significant, using feedback to remove the fractional phase contributed by already measured bits. For an off-grid phase the bits are random and errors can propagate. Kitaev's related method uses repeated sine and cosine tests and classical estimation.
+
+</Depth>
+
+<Depth level="engineer">
+
+At round j (from t−1 down to 0), the probe starts at $|+\rangle$ and gains phase $2\pi 2^j\phi$. If r lower bits have been recorded as integer l, subtract $2\pi l/2^{r+1}$ before H. The chance of 1 is $\sin^2(\pi(2^j\phi-l/2^{r+1}))$. The lab branches over both results to show the full output distribution; no single sampled feedback path is mistaken for certainty.
+
+</Depth>
+
+<Lab title="Recycle a probe" intro="Change the target phase and bit count; inspect the chronological bit probabilities and reconstructed phase distribution.">
+  <GateLab id="iterative-qpe" lab={lab} />
+</Lab>

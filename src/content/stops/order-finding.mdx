@@ -1,0 +1,33 @@
+---
+description: "Find the modular order from phase-estimation samples and rational reconstruction."
+answer: "Order finding estimates the least positive r with a^r≡1 mod N for gcd(a,N)=1, using Fourier or phase-estimation samples."
+myth:
+  claim: "A single Fourier peak always gives the full order."
+  truth: "A peak may encode a reduced fraction s/r; repeat and verify candidate denominators."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/order-finding.ts';
+
+<Depth level="kid">
+
+Take a number and keep multiplying by the same a, keeping only the remainder after division by N. Eventually you return to 1 when a and N share no factor. A Fourier test sees the repeated rhythm, but a single clue may show only part of the rhythm.
+
+</Depth>
+
+<Depth level="student">
+
+Modular multiplication by a permutes residues coprime to N. On the orbit of 1 it is a cycle of length r. That input is an equal superposition of the cycle's eigenstates, whose phases are s/r. QPE samples one phase. Continued fractions recover a denominator when precision is sufficient, and modular exponentiation checks candidates.
+
+</Depth>
+
+<Depth level="engineer">
+
+In the orbit basis $|a^k\bmod N\rangle$, multiplication shifts k to k+1 modulo r; eigenvalues are $e^{2\pi i s/r}$. Starting at 1 weights each phase by 1/r. The lab calculates the exact finite-register mixture of QPE distributions for small N, not an efficient modular arithmetic circuit. With error below $1/(2r^2)$, a reduced phase fraction occurs among the continued-fraction convergents. Recover the order via repetitions and checks.
+
+</Depth>
+
+<Lab title="Find a repeating remainder" intro="Select a coprime base and modulus; see the orbit, phase mixture and candidate fractions at each measured peak.">
+  <GateLab id="order-finding" lab={lab} />
+</Lab>

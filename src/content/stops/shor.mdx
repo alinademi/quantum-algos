@@ -1,0 +1,33 @@
+---
+description: "Use a modular order to factor a small odd composite and see when the reduction fails."
+answer: "Shor's factoring algorithm reduces factoring an odd composite to order finding; a suitable even order gives nontrivial factors by greatest common divisors."
+myth:
+  claim: "Any modular order immediately yields two factors."
+  truth: "Odd orders and orders with a^(r/2)≡−1 mod N can fail; choose another base."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/shor.ts';
+
+<Depth level="kid">
+
+To split a large number into factors, try a number and watch its remainders repeat. Halfway around a suitable repeat, the remainder is special: its square is 1. The greatest common divisor can then reveal a factor. If this attempt fails, try a different base.
+
+</Depth>
+
+<Depth level="student">
+
+Pick $1<a<N$. If gcd(a,N)>1, a classical gcd already finds a factor. Otherwise use quantum order finding. If r is even and x=a^(r/2) mod N is neither 1 nor −1, gcd(x−1,N) and gcd(x+1,N) give nontrivial factors. Retry when the conditions fail. Prime powers and even N can be handled classically first.
+
+</Depth>
+
+<Depth level="engineer">
+
+From $a^r\equiv1\pmod N$, even r implies $(x-1)(x+1)\equiv0$ for $x=a^{r/2}$. Minimality excludes x=1; x=−1 gives no factor via this split. For suitable bases the gcds are nontrivial. The algorithm has expected polynomial cost in log N in the standard fault-tolerant circuit model. The lab enumerates a small orbit to illustrate the reduction rather than claiming to run Shor at cryptographic size.
+
+</Depth>
+
+<Lab title="Turn an order into factors" intro="Choose N and a; see the gcd shortcut, order and success or failure of the final classical split.">
+  <GateLab id="shor" lab={lab} />
+</Lab>

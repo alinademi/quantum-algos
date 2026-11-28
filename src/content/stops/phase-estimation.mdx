@@ -1,0 +1,33 @@
+---
+description: "Read a unitary eigenphase from a controlled-power register and inverse QFT."
+answer: "Quantum phase estimation estimates φ modulo 1 in U|u⟩=exp(2πiφ)|u⟩ by measuring an inverse Fourier transform of controlled powers."
+myth:
+  claim: "Phase estimation reads an arbitrary state's single phase."
+  truth: "An arbitrary state can contain multiple eigenphases; the result is a distribution weighted by eigenstate overlaps."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/phase-estimation.ts';
+
+<Depth level="kid">
+
+Think of a clock whose tick size is hidden. A one-turn test is not enough to measure a tiny difference. Try one, two, four and more turns, then combine the relative phase clues. A quantum meter reports a nearby clock reading.
+
+</Depth>
+
+<Depth level="student">
+
+A t-qubit control register starts in an equal superposition and the target is an eigenstate of U. Controlled powers U^(2^j) write phase e^(2πikφ) on input k. The inverse QFT concentrates the odds near k=2^t φ. Exactly representable phases give an exact bit string. Otherwise the peak has nearby side outcomes.
+
+</Depth>
+
+<Depth level="engineer">
+
+The control amplitude before the inverse QFT is $M^{-1/2}e^{2\pi ik\phi}$ for $M=2^t$. After the inverse transform the probability at y is $|M^{-1}\sum_{k=0}^{M-1}e^{2\pi ik(\phi-y/M)}|^2$. If φ is not a grid point the probability of the nearest grid point is at least $4/\pi^2$. Controlled powers have a cost: the standard construction uses up to M−1 applications of U if powers are not available directly.
+
+</Depth>
+
+<Lab title="Estimate an eigenphase" intro="Select an exact or off-grid phase and register width; inspect the phase register and inverse QFT outcomes.">
+  <GateLab id="phase-estimation" lab={lab} />
+</Lab>

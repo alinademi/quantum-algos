@@ -1,0 +1,33 @@
+---
+description: "Use one oracle call to decide whether a promised Boolean function is constant or balanced."
+answer: "Deutsch-Jozsa uses one quantum query to distinguish a constant Boolean function on n bits from one that is exactly balanced, under that promise."
+myth:
+  claim: "One quantum query lists the truth table."
+  truth: "It decides only the promised property; the outcome is not a list of values."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/deutsch-jozsa.ts';
+
+<Depth level="kid">
+
+Imagine a wall of switches whose secret answers are either all alike or exactly half of each kind. A quantum test combines the signs of all answers. If all signs match, one special meter result stays bright. If the signs balance, that result goes dark. The rule about the wall is essential.
+
+</Depth>
+
+<Depth level="student">
+
+Prepare n inputs in an equal superposition and one target in |−⟩. Query the bit-flip oracle, then apply H to every input. Constant functions give all zero input bits. Balanced functions never give that result. This is exact for the promise, not for arbitrary functions. Deterministic classical certainty may require 2^(n−1)+1 queries; random sampling can usually decide with far fewer.
+
+</Depth>
+
+<Depth level="engineer">
+
+With $N=2^n$, the final input amplitude at $z$ is $N^{-1}\sum_x(-1)^{f(x)+x\cdot z}$, with the dot product mod 2. At $z=0$ this is $1-2w/N$, where w is the number of ones. It is ±1 for a constant function and 0 for a balanced one. The lab includes an off-promise function to show why the conclusion then fails. This is a query-complexity statement, not a gate-count claim.
+
+</Depth>
+
+<Lab title="Make the zero result disappear" intro="Choose the input width and function; compare the zero-string probability, including an off-promise case.">
+  <GateLab id="deutsch-jozsa" lab={lab} />
+</Lab>

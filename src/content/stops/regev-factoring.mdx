@@ -1,0 +1,33 @@
+---
+description: "Explore how a multidimensional modular relation can yield a factoring relation."
+answer: "Regev's factoring approach uses multidimensional modular exponentiation, Fourier samples and lattice postprocessing to reduce per-run gate cost compared with standard Shor constructions, under stated assumptions."
+myth:
+  claim: "Regev's algorithm simply factors every integer with fewer total resources."
+  truth: "It trades several quantum runs and more workspace against per-run gate cost; assumptions and implementation costs matter."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/regev-factoring.ts';
+
+<Depth level="kid">
+
+Instead of walking along one repeating row of remainders, move on a grid using several multipliers. Some paths return to the same remainder. The special paths form a lattice. A useful path can reveal a square root of 1 and hence a factor.
+
+</Depth>
+
+<Depth level="student">
+
+Choose invertible small bases modulo N. The map from an integer vector of exponents to the product of powers modulo N is a homomorphism. Its kernel is a relation lattice. Fourier information can reveal the lattice; classical lattice reduction and additional work seek useful relations. The lab enumerates small positive exponent vectors only to show the relation structure.
+
+</Depth>
+
+<Depth level="engineer">
+
+For invertible bases $a_i$, $L=\{z\in\mathbb Z^d:\prod_i a_i^{z_i}=1\pmod N\}$ is a full-rank lattice. If an even-power relation is found with $x=\prod_i a_i^{z_i}$ a nontrivial square root of 1, gcd(x±1,N) gives factors. Regev's algorithm uses short quantum circuits and multiple samples, with number-theoretic assumptions in its analysis; this exact toy lattice enumeration does not implement the quantum sampling or lattice reduction.
+
+</Depth>
+
+<Lab title="Inspect a relation grid" intro="Choose an odd composite and two small coprime bases; inspect relations and their nontrivial square roots.">
+  <GateLab id="regev-factoring" lab={lab} />
+</Lab>

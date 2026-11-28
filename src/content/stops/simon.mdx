@@ -1,0 +1,33 @@
+---
+description: "Sample binary equations that reveal an XOR period, then solve them over GF(2)."
+answer: "Simon's algorithm learns a nonzero secret XOR mask s of a promised two-to-one function by sampling random binary vectors y orthogonal to s and solving linear equations."
+myth:
+  claim: "Each quantum query directly reveals the period."
+  truth: "Each shot gives one equation; several independent equations normally suffice."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/simon.ts';
+
+<Depth level="kid">
+
+A box gives matching labels to pairs of switches. Every pair differs by the same hidden pattern of flipped bits. A quantum test yields a clue about that pattern: a parity equation that the pattern must satisfy. Collect enough different clues and only one nonzero pattern remains.
+
+</Depth>
+
+<Depth level="student">
+
+Assume f(x)=f(x⊕s), with no other collisions and s nonzero. Prepare equal input amplitudes, query into a zero output register and measure the output or ignore it. The input statistics after a Hadamard layer are uniform over strings y with s·y=0. Repeated shots then give a system of equations over binary arithmetic. Classical randomized bounded-error query cost is Ω(2^(n/2)); the quantum expected query count is O(n).
+
+</Depth>
+
+<Depth level="engineer">
+
+For a measured label the input is $(|x\rangle+|x\oplus s\rangle)/\sqrt2$. Under $H^{\otimes n}$, amplitude at y is proportional to $(-1)^{x\cdot y}(1+(-1)^{s\cdot y})$. The lab keeps both registers and sums output probabilities, so it samples the unconditional input distribution without silently postselecting. A zero equation or a dependent one adds no rank.
+
+</Depth>
+
+<Lab title="Find the XOR constraints" intro="Choose a nonzero mask; inspect the actual two-register state and the measured equation distribution.">
+  <GateLab id="simon" lab={lab} />
+</Lab>

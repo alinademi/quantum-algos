@@ -1,0 +1,33 @@
+---
+description: "Combine dihedral coset phase states to cancel label bits."
+answer: "Kuperberg's algorithm combines phase states for the dihedral hidden subgroup problem in a quantum sieve, achieving subexponential resources in the logarithm of group size."
+myth:
+  claim: "Pairing two phase states always produces the desired difference."
+  truth: "A measurement chooses sum or difference; the sieve needs suitable labels and successful branches."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/kuperberg.ts';
+
+<Depth level="kid">
+
+Two little clocks hold different multiples of the same hidden angle. Compare them and sometimes the difference cancels several low digits of the known multiplier. Repeat such pairings, keeping the useful branches, until a special multiplier reveals information about the secret.
+
+</Depth>
+
+<Depth level="student">
+
+A dihedral reflection coset can yield a qubit proportional to |0⟩+exp(2πiks/N)|1⟩ with known label k and hidden shift s. Pair states with labels k and l, apply CNOT and measure the second qubit. The retained label is k+l or k−l, each with probability one half. A sieve picks labels whose difference has many trailing zero bits.
+
+</Depth>
+
+<Depth level="engineer">
+
+The product of two phase states has four terms. CNOT from the first to second, then measurement 0, gives label k+l; measurement 1 gives k−l up to global phase. For N=2^n, progressively matching low label bits can produce label N/2, whose phase is $(-1)^s$. Kuperberg's original sieve takes $2^{O(\sqrt{\log N})}$ resources in the dihedral group order parameter, not polynomial time. The lab demonstrates one combination, not the full sieve.
+
+</Depth>
+
+<Lab title="Combine two phase states" intro="Pick labels and hidden shift; inspect each measurement branch and its probability.">
+  <GateLab id="kuperberg" lab={lab} />
+</Lab>
