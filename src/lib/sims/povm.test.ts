@@ -369,3 +369,19 @@ test('slider text gives the angle and the state', () => {
   assert.equal(pv.valueText(45), '45 degrees, state 0.71|0⟩ + 0.71|1⟩, which is |+⟩');
   assert.equal(pv.valueText(1), '1 degree, state 0.9998|0⟩ + 0.02|1⟩');
 });
+
+test('zero effects have zero square roots and can appear anywhere in a Naimark dilation', () => {
+  const zero = identity(2).map(r => r.map(() => q.c(0)));
+  matClose(pv.sqrtPsd2(zero), zero);
+  for (const E of [[zero, identity(2)], [identity(2), zero], [zero, ...pv.trine(), zero]]) {
+    assert.ok(pv.isPovm(E));
+    const V = pv.naimark(E);
+    matClose(q.matMul(q.dagger(V), V), identity(2));
+    assert.ok(pv.isUnitary(pv.completeToUnitary(V)));
+    const psi = q.fromBloch(1.2, 0.7);
+    pv.helperChances(V, psi, E.length).forEach((p, i) => close(p, pv.chancesOf(E, psi)[i]));
+  }
+  // Do not discard legitimate nonzero effects just because they are small.
+  const tiny = pv.proj(q.fromBloch(1.1, 0.8), 1e-16);
+  matClose(q.matMul(pv.sqrtPsd2(tiny), pv.sqrtPsd2(tiny)), tiny, 1e-23);
+});

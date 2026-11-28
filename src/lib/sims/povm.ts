@@ -59,6 +59,8 @@ export function eigs2(m: Matrix): [number, number] {
 
 /** The square root of a 2x2 positive semidefinite matrix: (M + sqrt(det M) I) / sqrt(tr M + 2 sqrt(det M)). */
 export function sqrtPsd2(m: Matrix): Matrix {
+  // The closed form below is 0/0 for the zero effect, whose square root is zero.
+  if (m.every(row => row.every(x => x.re === 0 && x.im === 0))) return m.map(row => row.map(() => c(0)));
   const s = Math.sqrt(Math.max(0, m[0][0].re * m[1][1].re - abs2(m[0][1])));
   const k = 1 / Math.sqrt(m[0][0].re + m[1][1].re + 2 * s);
   return m.map((row, i) => row.map((x, j) => scale(i === j ? add(x, c(s)) : x, k)));
