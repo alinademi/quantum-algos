@@ -29,7 +29,7 @@ A CNOT gate flips the blank when the input is 1, so it copies 0 and 1: $|0\rangl
 
 Every machine fails somewhere. Copies need products of amplitudes, like $\tfrac{1}{\sqrt{2}} \times \tfrac{1}{\sqrt{2}} = 0.5$, but each output amplitude of a gate is a sum of input amplitudes times fixed numbers.
 
-So you cannot copy an unknown qubit many times to measure its amplitudes, and a spy cannot keep perfect copies of [BB84](/learn/bb84/) key qubits. A state you know is no problem: make it again.
+So you cannot copy an unknown qubit many times to measure its amplitudes, and a spy cannot keep perfect copies of arbitrary [BB84](/learn/bb84/) key qubits with certainty. A state you know is no problem: make it again.
 
 </Depth>
 
@@ -39,14 +39,14 @@ A cloner would be one unitary $U$ and blank $|s\rangle$ with $U(|\psi\rangle|s\r
 
 *Linearity.* If $U$ clones $|0\rangle$ and $|1\rangle$ (a CNOT does, with $|s\rangle = |0\rangle$), then for $|\psi\rangle = \alpha|0\rangle + \beta|1\rangle$ it gives $\alpha|00\rangle + \beta|11\rangle$. But $|\psi\rangle|\psi\rangle$ has amplitudes $\alpha^2, \alpha\beta, \alpha\beta, \beta^2$ for $|00\rangle, |01\rangle, |10\rangle, |11\rangle$, so the two agree only if $\alpha\beta = 0$.
 
-*Inner products.* Suppose $U$ clones $|\phi\rangle$ and $|\psi\rangle$, each up to a global phase. A unitary keeps inner products, so $x = \langle\phi|\psi\rangle$ obeys $|x| = |x|^2$, since $\langle\phi\phi|\psi\psi\rangle = x^2$: $|x| = 0$ or $1$. Workspace qubits that start in a fixed state and end in states $|g_\psi\rangle$ do not help: then $|x| = |x|^2\,|\langle g_\phi|g_\psi\rangle| \le |x|^2$, with the same result. So one machine copies a set of distinct states only if they are pairwise orthogonal: an unknown member of a known basis copies, a fixed non-orthogonal pair does not. Approximate copies are possible.
+*Inner products.* Suppose $U$ clones $|\phi\rangle$ and $|\psi\rangle$, each up to a global phase. A unitary keeps inner products, so $x = \langle\phi|\psi\rangle$ obeys $|x| = |x|^2$, since $\langle\phi\phi|\psi\psi\rangle = x^2$: $|x| = 0$ or $1$. Workspace qubits that start in a fixed state and end in states $|g_\psi\rangle$ do not help: then $|x| = |x|^2\,|\langle g_\phi|g_\psi\rangle| \le |x|^2$, with the same result. So one machine copies a set of distinct states with certainty only if they are pairwise orthogonal: an unknown member of a known basis copies, a fixed non-orthogonal pair does not copy with certainty. Exact probabilistic cloning of a known linearly independent set can succeed with a success signal, at the cost of possible failure ([Duan and Guo](https://arxiv.org/abs/quant-ph/9804064)). Approximate copies are possible.
 
 What this rules out:
 
-- Learning an unknown state from one copy (you could then make many).
-- Telling two non-orthogonal states apart perfectly: measuring, then preparing two of the result, would clone them.
+- Learning an arbitrary unknown state with certainty from one copy (you could then make many).
+- Telling two non-orthogonal states apart perfectly with certainty: measuring, then preparing two of the result, would clone them.
 - One route to faster-than-light messages: Bob could clone his half of a Bell pair and learn which basis Alice measured in ([no-signaling](/learn/no-signaling/)).
-- A spy keeping perfect copies of [BB84](/learn/bb84/) key qubits, and forged [quantum money](/learn/quantum-money/).
+- A spy perfectly copying arbitrary [BB84](/learn/bb84/) key qubits or unknown pure-state [quantum money](/learn/quantum-money/) with certainty.
 
 In the tool, the 0/1 copier (a CNOT) on $\cos\tfrac{\theta}{2}|0\rangle + \sin\tfrac{\theta}{2}|1\rangle = a|0\rangle + b|1\rangle$ reaches squared overlap $|\langle\psi\psi|\text{out}\rangle|^2 = (a^3 + b^3)^2$: $1/2$ for $|{+}\rangle$, $0$ for $|{-}\rangle$.
 

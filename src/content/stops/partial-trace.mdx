@@ -13,7 +13,7 @@ import HalfPair from '../../components/tools/HalfPair.astro';
 
 Start two qubits as 0. A Hadamard gate on the first, then a CNOT, makes a Bell pair: an entangled pair whose 0/1 results always match, 00 or 11.
 
-Now ignore the second qubit and test only the first. Pick any test with two results: they come up with equal chance. A qubit in a pure state always has some test that gives the same result every time. This one has none. We call it fully mixed: plain odds, and nothing is more unknown for a qubit.
+Now ignore the second qubit and test only the first. Pick any basis to measure it in: the two results come up with equal chance. A qubit in a pure state always has a basis that gives the same result every time. This one has none. We call it fully mixed: plain odds, and nothing is more unknown for a qubit.
 
 The rule for ignoring a qubit is the partial trace. It turns the description of the pair into a description of one part.
 
@@ -49,7 +49,7 @@ $$
 \rho_A = \tfrac12\big(|0\rangle\langle 0| + |1\rangle\langle 1|\big) = I/2.
 $$
 
-This is a state of $A$, but not a pure one. Every two-outcome projective test on $A$ gives 50/50, while a three-outcome trine test gives $\tfrac13$ each and a one-outcome test gives 1. The purity is $\operatorname{tr}\rho_A^2 = \tfrac12$, while the pair has purity 1. The pair's state fixes the joint odds for every pair of tests on $A$ and $B$; for $|\Phi^+\rangle$ the 0/1 results always match, but not every pair of tests does.
+This is a state of $A$, but not a pure one. Every orthonormal-basis measurement of $A$ gives 50/50, while a three-outcome trine test gives $\tfrac13$ each and a one-outcome test gives 1. The purity is $\operatorname{tr}\rho_A^2 = \tfrac12$, while the pair has purity 1. The pair's state fixes the joint odds for every pair of tests on $A$ and $B$; for $|\Phi^+\rangle$ the 0/1 results always match, but not every pair of tests does.
 
 The tool's pair, started as $|00\rangle$, then $R_Y$ on $A$ with $\sin^2(\theta/2) = p$, then a CNOT, is $\sqrt{1-p}\,|00\rangle + \sqrt p\,|11\rangle$. It gives $\rho_A = \mathrm{diag}(1-p,\, p)$, pure only at $p = 0$ or $1$. Without the CNOT, $\rho_A$ is pure.
 

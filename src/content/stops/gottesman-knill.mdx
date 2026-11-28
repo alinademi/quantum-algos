@@ -20,7 +20,7 @@ Some quantum experiments work like that. A normal computer can predict their ans
 
 <Depth level="student">
 
-A circuit made of Clifford gates, starting in a [stabilizer state](/learn/stabilizer-states/), can be sampled efficiently on a normal computer. This is the Gottesman–Knill theorem. Update the short list of signed Pauli rules after each gate. To measure an observable Q, check whether +Q or −Q is a rule obtained by multiplying the rules together. The respective expectations are +1 and −1: the answer is certain. Otherwise the expectation is zero, giving each sign with equal chance.
+A circuit made of Clifford gates and Pauli measurements, starting in a [stabilizer state](/learn/stabilizer-states/), can be sampled efficiently on a normal computer. This is the Gottesman–Knill theorem. Update the short list of signed Pauli rules after each gate. To measure a Hermitian Pauli string Q, check whether +Q or −Q is a rule obtained by multiplying the rules together. The respective expectations are +1 and −1: the answer is certain. Otherwise the expectation is zero, giving each sign with equal chance. This rule is specific to Pauli strings: on |0⟩ the non-Pauli observable (X + Z)/√2 has expectation 1/√2, not zero.
 
 For 64 qubits, store 64 rules of 128 bits each plus signs rather than 2⁶⁴ complex amplitudes. Adding T supplies a universal set, and the theorem no longer guarantees efficient simulation.
 
@@ -34,6 +34,6 @@ The lab uses binary elimination with sign tracking to test group membership befo
 
 </Depth>
 
-<Lab title="Measure up to 64 stabilizer qubits" intro="Choose a preparation and observable; compare signed measurement odds with the dense amplitude count.">
+<Lab title="Measure up to 64 stabilizer qubits" intro="Choose a preparation and Pauli observable; compare signed measurement odds with the dense amplitude count.">
   <GateLab id="gottesman-knill" lab={lab} />
 </Lab>

@@ -11,7 +11,7 @@ import FiveStories from '../../components/tools/FiveStories.astro';
 
 <Depth level="kid">
 
-Picture one magic trick and five friends who each explain it. The trick is the double slit. One tiny particle flies at a wall with two slits and lands as one dot. After many particles, the dots make stripes. All five friends agree on the stripes and on the odds for each dot.
+Picture one magic trick and five friends who each explain it. The trick is the double slit. One tiny particle flies at a wall with two slits and lands as one dot. After many particles, the dots make stripes. Four friends agree exactly on the stripes and the odds for each dot; the collapse story gives almost the same odds for a single tiny particle.
 
 They disagree about what happens in between. One says the wave is only a tool for the odds. One says every possible dot happens, each in its own branch. One says the particle always has a place and a wave steers it. One says the wave really collapses at random moments. One says the wave is your bet on what you will see.
 
@@ -37,7 +37,7 @@ $$
 |\psi|^2 \approx \tfrac12\left(|g_L|^2 + |g_R|^2\right) + |g_L||g_R|\cos kx,
 $$
 
-with $k = D\tau/\big(2\sigma^2(1+\tau^2)\big)$. Every story gives $p(x) = |\psi(x)|^2$ for this one-particle wave (GRW too: one particle almost never gets a hit).
+with $k = D\tau/\big(2\sigma^2(1+\tau^2)\big)$. The four stories that keep standard quantum mechanics (pilot wave in quantum equilibrium) give $p(x) = |\psi(x)|^2$ for this one-particle wave. GRW gives almost the same odds, not exactly: the probability of a hit on one particle during the flight is tiny but nonzero.
 
 Not everything (Bell: the wave function is not everything, or not right). Copenhagen-style views and QBism treat the state as a tool for the odds, not a picture of a physical thing. Pilot-wave theory adds positions with $\dot x = \hbar\,\mathrm{Im}(\psi'/\psi)/m$. Then $\partial_t|\psi|^2 + \partial_x(|\psi|^2\dot x) = 0$, so starting places with $|\psi|^2$ odds keep them (equivariance). That starting rule is quantum equilibrium; without it, the dots need not follow the Born rule. In one dimension, the path from quantile $u$ stays at quantile $u$. The theory is nonlocal, as the [Bell test](/learn/bell-test/) shows it must be: one particle's speed depends at once on where the others are. It still sends no signal.
 
@@ -49,6 +49,6 @@ Every story but GRW matches standard quantum mechanics (pilot wave in quantum eq
 
 </Depth>
 
-<Lab title="Fire shots, then switch the story" intro="Fire a few hundred shots, then switch stories: the dots stay put, because the odds agree. Then pick Collapse and slide the size up.">
+<Lab title="Fire shots, then switch the story" intro="Fire a few hundred shots, then switch between the four standard stories: the dots stay put, because their odds agree. Then pick Collapse and slide the size up.">
   <FiveStories />
 </Lab>

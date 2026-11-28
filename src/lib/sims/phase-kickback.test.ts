@@ -20,3 +20,18 @@ test('P kickback gives sin squared half-angle odds for every angle, with target 
   close(probability(last('phase-kickback',{mode:'P',eigen:'0',angle}).state!,0),0);
  }
 });
+
+test('general control X expectation includes its initial off-diagonal coherence',()=>{
+ for(const control of [q.ket0(),q.plus(),q.fromBloch(.83,1.12)])for(const target of [q.ket0(),q.fromBloch(1.2,-.6)])for(const u of [q.I,q.X,q.P(.72),q.RY(.37)]){
+  const [a,b]=control;
+  const out=q.tensor(control,target);
+  const transformed=out.slice(0,2).concat(q.matVec(u,out.slice(2)));
+  const actual=q.inner(transformed,q.matVec(q.kron(q.X,q.I),transformed)).re;
+  const overlap=q.inner(target,q.matVec(u,target));
+  close(actual,2*q.mul(q.mul(q.conj(a),b),overlap).re);
+  const afterH=q.matVec(q.kron(q.H,q.I),transformed);
+  close(probability(afterH,0),(1-actual)/2);
+ }
+ const controlZero=q.tensor(q.ket0(),q.ket0());
+ close(q.inner(controlZero,q.matVec(q.kron(q.X,q.I),controlZero)).re,0);
+});

@@ -24,7 +24,7 @@ Start the control in |+⟩ and the target in |−⟩. The [CNOT](/learn/cnot/) a
 
 <Depth level="engineer">
 
-If $U|u\rangle=e^{i\phi}|u\rangle$, then $C(U)(a|0\rangle+b|1\rangle)|u\rangle=(a|0\rangle+be^{i\phi}|1\rangle)|u\rangle$. H on a control initially in |+⟩ gives $p(1)=\sin^2(\phi/2)$. If the target is not an eigenstate, the control may become entangled with it. Only the control’s 1 term receives the eigenvalue, so it is a relative phase, not a global phase of the joint state. More generally the control's X expectation is $\operatorname{Re}\langle u|U|u\rangle$, even for a non-eigenstate target.
+If $U|u\rangle=e^{i\phi}|u\rangle$, then $C(U)(a|0\rangle+b|1\rangle)|u\rangle=(a|0\rangle+be^{i\phi}|1\rangle)|u\rangle$. H on a control initially in |+⟩ gives $p(1)=\sin^2(\phi/2)$. If the target is not an eigenstate, the control may become entangled with it. Only the control’s 1 term receives the eigenvalue, so it is a relative phase, not a global phase of the joint state. For an arbitrary initial control $a|0\rangle+b|1\rangle$, its X expectation after the controlled gate is $2\operatorname{Re}(a^*b\langle u|U|u\rangle)$. For a control initially in $|+\rangle$, as in the lab, this reduces to $\operatorname{Re}\langle u|U|u\rangle$, even for a non-eigenstate target.
 
 For an oracle $U_f|x,y\rangle=|x,y\oplus f(x)\rangle$, taking the target as |−⟩ gives $U_f|x,-\rangle=(-1)^{f(x)}|x,-\rangle$. The target remains separate while the input amplitudes acquire signs determined by f. Subsequent interference reveals properties of f without reading its individual values, as in [Cleve et al.](https://arxiv.org/abs/quant-ph/9708016). In phase estimation, controlled powers of U similarly accumulate multiples of its eigenphase.
 

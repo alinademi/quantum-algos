@@ -161,6 +161,7 @@ Rules:
 | divincenzo-2000-physical | DiVincenzo | 2000 | The Physical Implementation of Quantum Computation | Fortschritte der Physik | Paper | University | 10.1002/1521-3978(200009)48:9/11<771::AID-PROP771>3.0.CO;2-E | arXiv:quant-ph/0002077 | - | - |
 | dobsicek-2007-iterative | Dobšíček et al. | 2007 | Arbitrary accuracy iterative quantum phase estimation algorithm using a single ancillary qubit: A two-qubit benchmark | Physical Review A | Paper | Research | 10.1103/PhysRevA.76.030306 | arXiv:quant-ph/0610214 | https://arxiv.org/abs/quant-ph/0610214 | arXiv title: "Arbitrary accuracy iterative phase estimation algorithm as a two qubit benchmark" |
 | doherty-2013-nv | Doherty et al. | 2013 | The nitrogen-vacancy colour centre in diamond | Physics Reports | Review | Graduate | 10.1016/j.physrep.2013.02.001 | arXiv:1302.3288 | - | - |
+| duan-1998-probabilistic-cloning | Duan and Guo | 1998 | Probabilistic Cloning and Identification of Linearly Independent Quantum States | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.80.4999 | arXiv:quant-ph/9804064 | https://arxiv.org/abs/quant-ph/9804064 | - |
 | dur-2000-three | Dür, Vidal and Cirac | 2000 | Three qubits can be entangled in two inequivalent ways | Physical Review A | Paper | Research | 10.1103/PhysRevA.62.062314 | arXiv:quant-ph/0005115 | - | - |
 | durr-1996-minimum | Durr and Hoyer | 1996 | A Quantum Algorithm for Finding the Minimum | arXiv | Paper | Research | - | arXiv:quant-ph/9607014 | https://arxiv.org/abs/quant-ph/9607014 | - |
 | durr-2006-graph | Dürr et al. | 2006 | Quantum Query Complexity of Some Graph Problems | SIAM Journal on Computing | Paper | Research | 10.1137/050644719 | arXiv:quant-ph/0401091 | https://arxiv.org/abs/quant-ph/0401091 | - |
@@ -406,6 +407,7 @@ Rules:
 | reiher-2017-femoco | Reiher et al. | 2017 | Elucidating reaction mechanisms on quantum computers | Proceedings of the National Academy of Sciences | Paper | Research | 10.1073/pnas.1619152114 | arXiv:1605.03590 | https://arxiv.org/abs/1605.03590 | - |
 | roetteler-2017-ecc | Roetteler et al. | 2017 | Quantum Resource Estimates for Computing Elliptic Curve Discrete Logarithms | Lecture Notes in Computer Science | Paper | Research | 10.1007/978-3-319-70697-9_9 | arXiv:1706.06752 | - | - |
 | ross-2014-synthesis | Ross and Selinger | 2014 | Optimal ancilla-free Clifford+T approximation of z-rotations | arXiv | Paper | Research | - | arXiv:1403.2975 | - | - |
+| roszak-2021-spin-echo | Roszak and Cywiński | 2021 | Qubit-environment-entanglement generation and the spin echo | Physical Review A | Paper | Research | 10.1103/PhysRevA.103.032208 | arXiv:2007.02656 | https://arxiv.org/abs/2007.02656 | - |
 | saffman-2010-rydberg | Saffman, Walker and Mølmer | 2010 | Quantum information with Rydberg atoms | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.82.2313 | arXiv:0909.4777 | - | - |
 | safronova-2018-newphysics | Safronova et al. | 2018 | Search for new physics with atoms and molecules | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.90.025008 | arXiv:1710.01833 | - | - |
 | sarovar-2020-crosstalk | Sarovar et al. | 2020 | Detecting crosstalk errors in quantum information processors | Quantum | Paper | Research | 10.22331/q-2020-09-11-321 | arXiv:1908.09855 | - | - |
@@ -651,6 +653,7 @@ Rules:
 | no-signaling | aaronson-2018-qclec | Section 6.1.3, Partial Trace and Reduced Density Matrices (no-communication) | https://www.scottaaronson.com/qclec.pdf#page=48 |
 | no-cloning | watrous-2025-understanding | Limitations on quantum information: No-cloning theorem | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/limitations-on-quantum-information#no-cloning-theorem |
 | no-cloning | aaronson-2018-qclec | Section 7.2, The No-Cloning Theorem | https://www.scottaaronson.com/qclec.pdf#page=55 |
+| no-cloning | duan-1998-probabilistic-cloning | Exact probabilistic cloning of linearly independent states | https://arxiv.org/abs/quant-ph/9804064 |
 | state-discrimination | watrous-2025-understanding | State discrimination and tomography: Discriminating between two states | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/general-measurements/discrimination-and-tomography#discriminating-between-two-states |
 | state-discrimination | watrous-2025-understanding | Limitations on quantum information: Non-orthogonal states cannot be perfectly discriminated | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/limitations-on-quantum-information#non-orthogonal-states-cannot-be-perfectly-discriminated |
 | state-discrimination | watrous-tqi | Section 3.1.1, Discriminating between pairs of quantum states | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=133 |
@@ -681,6 +684,7 @@ Rules:
 | noise-channels | wilde-qit | Section 4.7.5, Amplitude Damping Channels | https://arxiv.org/abs/1106.1445 |
 | decoherence | bacciagaluppi-2025-decoherence | Section 1.1, Environmental decoherence | https://plato.stanford.edu/entries/qm-decoherence/#DynDec |
 | decoherence | schlosshauer-2019-decoherence | Full review | https://arxiv.org/abs/1911.06282 |
+| decoherence | roszak-2021-spin-echo | Reversing dephasing from qubit-environment entanglement | https://arxiv.org/abs/2007.02656 |
 | qudits | watrous-2025-understanding | Single systems: Quantum states of other systems | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information#quantum-states-of-other-systems |
 | qudits | wilde-qit | Section 3.7.1, Qudits | https://arxiv.org/abs/1106.1445 |
 | measurement-problem | myrvold-2022-issues | Section 4.1, The measurement problem formulated | https://plato.stanford.edu/entries/qt-issues/#MeasProbForm |

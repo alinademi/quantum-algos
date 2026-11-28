@@ -25,7 +25,7 @@ Start a qubit as 0, then a Hadamard gate: equal amplitudes, about 0.71, for 0 an
 
 Now particles bump it between the gates. A bump turns a particle only if the qubit is 1. With amplitudes for both, the two become [entangled](/learn/entanglement/): the particle holds a record.
 
-At strength 45°, each bump keeps $0.924$ of the stripes: $0.924^{10} \approx 0.45$ after 10 bumps, about $0.02$ after 50. The 0/1 odds stay even. With no stripes left, the qubit alone acts like a [plain mix](/learn/mixed-states/), a coin flip, in every test.
+At strength 45°, each bump keeps $0.924$ of the stripes: $0.924^{10} \approx 0.45$ after 10 bumps, about $0.02$ after 50. The 0/1 odds stay even. With no stripes left, the qubit alone acts like a [plain mix](/learn/mixed-states/), a coin flip, in every basis measurement.
 
 The bumps alone pick no result: qubit and particles share one state. Undo every bump and the stripes return. With real air you would have to catch every particle, which is hopeless in practice.
 
@@ -53,9 +53,9 @@ so the fringe visibility is $V = r$ (eq. 5). At $\theta = 180°$ one bump on a f
 
 The environment alone predicts a 0/1 measurement of the qubit made right after the bumps, in place of the phase and second Hadamard, with best chance $\tfrac12(1 + D)$, $D = \sqrt{1 - r^2}$. Englert's bound $V^2 + D^2 \le 1$ (1996) holds with equality here, because the joint state is pure.
 
-At $r = 0$, $\rho = I/2$: no measurement on the qubit alone tells it from a 50/50 mix. Yet $|\Psi\rangle$ is pure: the mixture is improper, and the coherence sits in the joint state. No operation on the qubit alone brings back the coherence of an unknown state; you can only prepare a fresh known $|+\rangle$. An operation that reaches the environment too, such as running each bump backwards, does bring the fringe back in the ideal model. With many uncontrolled particles that is hopeless in practice.
+At $r = 0$, $\rho = I/2$: no measurement on the qubit alone tells it from a 50/50 mix. Yet $|\Psi\rangle$ is pure: the mixture is improper, and the coherence sits in the joint state. Once the environment is inaccessible and no relevant coupling remains, no operation on the qubit alone brings back the coherence of an unknown state; you can only prepare a fresh known $|+\rangle$. An operation that reaches the environment too, such as running each bump backwards, does bring the fringe back in the ideal model. With many uncontrolled particles that is hopeless in practice.
 
-Classical noise on the qubit also fades fringes on average. If it is known or slow, an operation on the qubit alone can undo it, as a spin echo does. Fast flips on the qubit can also stop a slow environment from making the record, but cannot erase one already made. Decoherence explains why interference vanishes, not why one result occurs: see the [measurement problem](/learn/measurement-problem/).
+Classical noise on the qubit also fades fringes on average. If it is known or slow, an operation on the qubit alone can undo it, as a spin echo does. Fast flips can prevent some dephasing and, with suitable ongoing reversible coupling, a spin echo can even undo dephasing from entanglement with the environment ([Roszak and Cywiński](https://arxiv.org/abs/2007.02656)). They cannot generally recover a record dispersed into inaccessible surroundings. Decoherence explains why interference vanishes, not why one result occurs: see the [measurement problem](/learn/measurement-problem/).
 
 </Depth>
 
