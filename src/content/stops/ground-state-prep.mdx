@@ -1,0 +1,33 @@
+---
+description: "See how a spectral filter increases ground-state overlap and can lower success chance."
+answer: "Ground-state preparation aims to produce a state with high ground-space overlap using methods such as adiabatic evolution or spectral filtering, under gap and input assumptions."
+myth:
+  claim: "A filter creates a ground component even if the initial overlap is zero."
+  truth: "A function of the Hamiltonian preserves each eigenspace, so a zero component stays zero."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/ground-state-prep.ts';
+
+<Depth level="kid">
+
+Imagine two tones, high and low. Apply a filter that fades the high tone faster. After normalization the low tone dominates. But if it was never present, filtering cannot create it. The total signal may become weak.
+
+</Depth>
+
+<Depth level="student">
+
+For a Hamiltonian with ground energy E0 and gap Δ, applying exp[−β(H−E0)] scales the excited amplitude by exp(−βΔ). Normalize the surviving state. A nonunitary filter can be encoded with a helper; success depends on the norm of the filtered vector.
+
+</Depth>
+
+<Depth level="engineer">
+
+For initial ground weight p in a two-level model, the unnormalized filtered norm squared is $s=p+(1-p)e^{-2\beta\Delta}$ and conditional ground weight is p/s. The lab computes these exactly and does not simulate a particular filter circuit or assume E0 is known in a real problem.
+
+</Depth>
+
+<Lab title="Filter a two-level state" intro="Change overlap, gap and filtering time; compare accepted probability and conditional ground weight.">
+  <GateLab id="ground-state-prep" lab={lab} />
+</Lab>

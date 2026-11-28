@@ -1,0 +1,33 @@
+---
+description: "Transform singular values of a diagonal contraction using a polynomial block."
+answer: "Quantum singular value transformation (QSVT) implements admissible polynomial transformations of singular values of block-encoded matrices, using alternating unitary access and phase rotations."
+myth:
+  claim: "Any nonlinear function of any matrix is automatically efficient."
+  truth: "Bounded polynomial approximations, degree, access model, normalization and desired error govern cost."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/qsvt.ts';
+
+<Depth level="kid">
+
+Imagine a machine that stretches two perpendicular directions by different amounts. If those scale factors are hidden in a larger reversible machine, repeated controlled turns can reshape the scale factors without learning each one separately.
+
+</Depth>
+
+<Depth level="student">
+
+For a nonnegative diagonal contraction, the singular values are its entries. The simple odd Chebyshev polynomial T3(x)=4x³−3x can be produced using three walk steps of the block unitary and helper reflection. This toy is one valid polynomial transformation, not a general solver.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a singular value decomposition $A=W\Sigma V^\dagger$, an odd singular-value transform has the form $W p(\Sigma)V^\dagger$; even transformations act on the appropriate singular-vector side. This lab uses a diagonal nonnegative A, and $p=T_3$, so the selected block equals diag(T3(a),T3(b)). Negative polynomial values are signed matrix entries, not negative singular values.
+
+</Depth>
+
+<Lab title="Reshape two singular values" intro="Choose entries and inspect the transformed block and target probabilities.">
+  <GateLab id="qsvt" lab={lab} />
+</Lab>

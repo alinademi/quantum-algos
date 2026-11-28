@@ -1,0 +1,33 @@
+---
+description: "Inspect Gauss-law constraints and gauge-preserving hopping in a tiny Z2 model."
+answer: "Lattice gauge simulations encode fields and matter on a spatial lattice subject to gauge constraints; real-time dynamics can be studied by quantum algorithms."
+myth:
+  claim: "Any arbitrary gate sequence represents valid gauge dynamics."
+  truth: "The physical subspace must satisfy the gauge constraints; operators should preserve it or enforce it."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/lattice-gauge.ts';
+
+<Depth level="kid">
+
+Imagine two sites with a link between them. The link carries a field that must match the charges at both ends. A valid hop changes the particle and link together. Moving the particle alone can break the rule.
+
+</Depth>
+
+<Depth level="student">
+
+Use two matter bits and one link bit in a toy Z2 gauge sector. Take Gauss operators Z0 Z1 and Z1 Z2, with the selected physical sector having both signs +1. Flipping all three bits preserves both constraints; flipping one matter bit does not. This simplified parity model illustrates gauge-invariant dynamics rather than a full field theory.
+
+</Depth>
+
+<Depth level="engineer">
+
+The commuting constraints are $G_L=Z\otimes Z\otimes I$ and $G_R=I\otimes Z\otimes Z$. The operator $X\otimes X\otimes X$ commutes with both, while a single X on the left matter wire anticommutes with GL. The lab evolves |000⟩ under either operator and measures the probability of remaining in the specified Gauss sector.
+
+</Depth>
+
+<Lab title="Stay in the gauge sector" intro="Choose a conserving three-bit term or a violating term; compare valid-state probability.">
+  <GateLab id="lattice-gauge" lab={lab} />
+</Lab>

@@ -1,0 +1,33 @@
+---
+description: "Recover the strength of a one-qubit Hamiltonian from its rotation statistics."
+answer: "Hamiltonian learning estimates unknown system parameters from prepared states, controlled experiments and measured dynamics; precision depends on time, noise and identifiability."
+myth:
+  claim: "One observed bit determines a Hamiltonian exactly."
+  truth: "Measurements are random; multiple settings and samples are needed, and periodic phases can be ambiguous."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/hamiltonian-learning.ts';
+
+<Depth level="kid">
+
+Imagine a hidden magnetic field that turns a tiny pointer. Measure the pointer after several different times. The pattern of odds tells you how fast it turns. A single test might match more than one field strength.
+
+</Depth>
+
+<Depth level="student">
+
+For H=ωZ/2, a |+⟩ input develops relative phase ωt. X and Y readout have means cos(ωt) and sin(ωt). Repeated trials estimate those means; changing time helps distinguish frequencies that agree at one time.
+
+</Depth>
+
+<Depth level="engineer">
+
+The Born probabilities for X or Y are $(1\pm\cos\omega t)/2$ or $(1\pm\sin\omega t)/2$. Exact mean pairs determine the phase modulo 2π, not an unrestricted frequency. The lab generates ideal probe distributions for chosen ω and t and demonstrates the principal-value alias. General learning bounds require specifying access and noise.
+
+</Depth>
+
+<Lab title="Probe an unknown rotation" intro="Choose frequency, evolution time and readout; compare measured odds and the aliased phase.">
+  <GateLab id="hamiltonian-learning" lab={lab} />
+</Lab>

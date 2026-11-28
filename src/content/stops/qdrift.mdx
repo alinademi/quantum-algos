@@ -1,0 +1,33 @@
+---
+description: "Average random Hamiltonian term evolutions and measure the resulting channel."
+answer: "qDRIFT approximates Hamiltonian evolution by sampling individual terms with probabilities proportional to coefficient magnitudes and evolving for a common short time."
+myth:
+  claim: "Each random circuit is guaranteed to equal the exact unitary."
+  truth: "The guarantee is about the average channel error, not exact equality of individual circuits."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/qdrift.ts';
+
+<Depth level="kid">
+
+Imagine alternating short turns, but choose the next turn randomly with a weighted coin. Stronger terms are chosen more often. Many tiny turns reproduce the intended dynamics on average. Different random runs need not have the same final state.
+
+</Depth>
+
+<Depth level="student">
+
+Write H as a sum of weighted Hermitian involutions. Let λ be the sum of absolute weights. Sample a term with probability |h_j|/λ and execute its signed evolution for λt/N. Repeat N times independently. The lab averages over random sequences exactly using density matrices.
+
+</Depth>
+
+<Depth level="engineer">
+
+The one-step channel is $\mathcal E(\rho)=\sum_j |h_j|U_j\rho U_j^\dagger/\lambda$, with $U_j=\exp[-i\,\mathrm{sgn}(h_j)P_j\lambda t/N]$. Under the usual norm assumptions, the diamond-norm error scales as $O(\lambda^2t^2/N)$; term count is absent from that bound but λ and sampling implementation matter. Averages may be mixed.
+
+</Depth>
+
+<Lab title="Sample Hamiltonian terms" intro="Change weights and random-step count; compare the exact averaged channel with ideal evolution.">
+  <GateLab id="qdrift" lab={lab} />
+</Lab>

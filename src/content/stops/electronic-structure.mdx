@@ -1,0 +1,33 @@
+---
+description: "Find eigenenergies of a minimal two-orbital model and see phase-estimation weights."
+answer: "Quantum electronic-structure algorithms estimate molecular energies from an encoded electronic Hamiltonian; phase estimation samples eigenvalues according to input-state overlaps."
+myth:
+  claim: "The lowest energy always appears in one phase-estimation run."
+  truth: "Its probability depends on ground-state overlap, and the energy precision and Hamiltonian approximation also matter."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/electronic-structure.ts';
+
+<Depth level="kid">
+
+Imagine two places an electron can occupy. They have different energies and the electron can hop between them. The lowest-energy wave can spread across both places. A quantum energy test can reveal one of the possible energies.
+
+</Depth>
+
+<Depth level="student">
+
+In a two-orbital one-electron model, a 2×2 Hermitian matrix describes mixing and diagonal energies. Diagonalize it to get two levels. QPE on an initial state samples these eigenlevels with probabilities given by overlaps, if the phase grid resolves them accurately. Real molecular calculations use many spin orbitals and interactions.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $H=aZ+bX$, the eigenvalues are ±r with $r=\sqrt{a^2+b^2}$. Projectors are $(I\pm H/r)/2$. Starting at |0⟩, the ground weight is $(1-a/r)/2$. The exact two-level spectral measurement in the lab is a benchmark for energy-estimation algorithms, not an ab initio molecular calculation.
+
+</Depth>
+
+<Lab title="Sample orbital energies" intro="Change splitting, hopping and prepared basis; see both eigenenergies and their spectral weights.">
+  <GateLab id="electronic-structure" lab={lab} />
+</Lab>

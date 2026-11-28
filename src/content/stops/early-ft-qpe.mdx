@@ -1,0 +1,33 @@
+---
+description: "Compare shorter Ramsey experiments at different evolution times."
+answer: "Early fault-tolerant phase-estimation methods trade coherent circuit depth, repeated measurements and classical signal processing under explicit noise and overlap assumptions."
+myth:
+  claim: "Shorter circuits guarantee the same precision for free."
+  truth: "Precision requires information from evolution times and repetitions; total resource and noise budgets matter."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/early-ft-qpe.ts';
+
+<Depth level="kid">
+
+A rotating pointer can be read with many short tests instead of one extremely long test. Each test gives only a noisy bit, but several timing choices build a pattern. You still have to collect enough information and know what other tones may be present.
+
+</Depth>
+
+<Depth level="student">
+
+For an eigenstate, a controlled U^k followed by an X or Y probe measurement gives cosine or sine of its kth phase. Estimating these means across k values can recover phase information. If the input has multiple eigenstates the signals are weighted sums of phases.
+
+</Depth>
+
+<Depth level="engineer">
+
+For eigenphase φ, $\langle X\rangle=\cos(2\pi k\phi)$ and $\langle Y\rangle=\sin(2\pi k\phi)$ after phase kickback. Outcomes ±1 have probabilities $(1\pm\langle P\rangle)/2$. The lab shows the exact Ramsey signal and per-shot probabilities for different k; it does not implement a particular robust statistical phase estimator or promise a depth advantage.
+
+</Depth>
+
+<Lab title="Read phase from short probes" intro="Choose phase, controlled power and readout axis; run samples of the actual two-result distribution.">
+  <GateLab id="early-ft-qpe" lab={lab} />
+</Lab>

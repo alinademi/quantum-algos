@@ -1,0 +1,33 @@
+---
+description: "Apply Jordan-Wigner creation and annihilation operators and verify fermion signs."
+answer: "Fermion-to-qubit mappings encode occupation and fermionic anticommutation in qubit operators; Jordan-Wigner uses parity strings of Z gates."
+myth:
+  claim: "Fermion creation is an ordinary bit flip."
+  truth: "It can annihilate an already occupied input and includes a parity sign depending on earlier occupations."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/fermion-mapping.ts';
+
+<Depth level="kid">
+
+Imagine seats for particles. Each seat can be empty or full. Swapping the order in which two fermions are added changes a sign. A qubit encoding needs to keep track of that sign, not just fill seats.
+
+</Depth>
+
+<Depth level="student">
+
+Use qubit 0 for an empty mode and 1 for an occupied mode. Creating a fermion in mode j changes an empty bit to 1, but multiplies the amplitude by −1 when the number of occupied earlier modes is odd. If the mode is already occupied the result is zero.
+
+</Depth>
+
+<Depth level="engineer">
+
+The Jordan-Wigner map is $a_j^\dagger=(\prod_{k<j}Z_k)(X_j-iY_j)/2$ and $a_j=(a_j^\dagger)^\dagger$. It obeys $\{a_j,a_k^\dagger\}=\delta_{jk}I$ and $\{a_j,a_k\}=0$. The lab applies these nonunitary operators algebraically to basis states; it does not label the resulting zero or unnormalized vector as a physical prepared state.
+
+</Depth>
+
+<Lab title="Track occupation signs" intro="Choose an occupation string, mode and operator; inspect the exact output or zero result.">
+  <GateLab id="fermion-mapping" lab={lab} />
+</Lab>

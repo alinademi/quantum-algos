@@ -1,0 +1,33 @@
+---
+description: "Translate illustrative logical gate budgets and factory rates into execution-time bounds."
+answer: "FeMoco resource estimates benchmark fault-tolerant quantum chemistry by estimating logical qubits, non-Clifford gates and physical overhead for chosen active-space Hamiltonians and target precision."
+myth:
+  claim: "A gate count is enough to predict a real quantum computer's runtime."
+  truth: "Parallelism, magic-state supply, error correction, precision and model choice all change runtime."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/femoco.ts';
+
+<Depth level="kid">
+
+Imagine a giant chemistry calculation with millions or billions of special instructions. Even if each instruction is simple, a machine has to supply them fast enough and keep errors under control. A smaller instruction budget can make a huge difference.
+
+</Depth>
+
+<Depth level="student">
+
+Reiher et al. (2017) reported estimates above 10^14 T gates for an active-space FeMoco model; Lee et al. (2021) developed more efficient tensor-hypercontraction estimates for specific Hamiltonians. These are resource projections, not completed computations. Gate types and accuracy assumptions must be compared consistently.
+
+</Depth>
+
+<Depth level="engineer">
+
+If a computation needs C instances of a resource and a factory supplies R per second, $C/R$ is a throughput time lower bound when that resource is the bottleneck. Logical footprint and physical error-correction overhead are separate. The lab uses explicitly illustrative budgets and rates, not claimed hardware capabilities or a conversion of T gates into Toffoli gates.
+
+</Depth>
+
+<Lab title="Estimate a supply-limited runtime" intro="Change illustrative gate budget and gate supply rate; calculate seconds and days.">
+  <GateLab id="femoco" lab={lab} />
+</Lab>

@@ -1,0 +1,33 @@
+---
+description: "Follow a quantum state evolving under a small Hamiltonian."
+answer: "Quantum Hamiltonian simulation approximates exp(−iHt) on a quantum device using resources that depend on the Hamiltonian access model, time and precision."
+myth:
+  claim: "A simulator can print the entire wave function of a huge system."
+  truth: "It evolves a quantum state; measurements estimate selected properties, not every amplitude."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/simulation.ts';
+
+<Depth level="kid">
+
+Imagine a rule that tells a wave how to turn moment by moment. A quantum computer can reproduce that turn with gates, so you can measure how the wave changes. It does not hand you the entire hidden wave.
+
+</Depth>
+
+<Depth level="student">
+
+A Hamiltonian is a Hermitian matrix specifying energy and dynamics. In units ħ=1, an isolated system evolves by exp(−iHt). For local Hamiltonians given by efficiently accessible terms there are efficient simulation algorithms for suitable times and accuracy. The lab evolves one qubit under two noncommuting terms.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $H=aX+bZ$, $H^2=(a^2+b^2)I$. Thus $e^{-itH}=\cos(rt)I-i\sin(rt)H/r$ with $r=\sqrt{a^2+b^2}$, using the identity at r=0. From |0⟩, the transition probability is $(a/r)^2\sin^2(rt)$. This is an exact toy model; generic many-body simulation requires approximations such as product formulas or qubitization.
+
+</Depth>
+
+<Lab title="Follow a Hamiltonian turn" intro="Change the X and Z couplings and time; inspect complex amplitudes and transition probabilities.">
+  <GateLab id="simulation" lab={lab} />
+</Lab>

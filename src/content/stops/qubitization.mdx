@@ -1,0 +1,33 @@
+---
+description: "Convert a block-encoded eigenvalue into an eigenphase of a unitary walk."
+answer: "Qubitization constructs a unitary walk from a block encoding whose invariant two-dimensional sectors encode eigenvalues as phases."
+myth:
+  claim: "A block-encoded energy is directly a measured energy eigenvalue."
+  truth: "The walk converts its scaled eigenvalue to an angle; phase estimation and normalization recover the energy."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/qubitization.ts';
+
+<Depth level="kid">
+
+Imagine a rule giving a number between minus one and one. Turn that number into the cosine of an angle. A reversible step turns a pointer by that angle. Measuring the turning rate reveals the original number.
+
+</Depth>
+
+<Depth level="student">
+
+For the Hermitian two-block unitary in block encoding, reflect about helper 0 after U. On an eigenvector with encoded value x, the two helper states form a rotation with eigenvalues exp(±i arccos x). This is the simple qubitization setting.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $U_x=\begin{pmatrix}x&\sqrt{1-x^2}\\\sqrt{1-x^2}&-x\end{pmatrix}$, $W=ZU_x$ has trace 2x and determinant 1, hence eigenvalues $x\pm i\sqrt{1-x^2}$. Starting with helper 0, its return amplitude after d steps is $T_d(x)$. General qubitization uses suitable access to the block encoding and a signal reflection.
+
+</Depth>
+
+<Lab title="Measure walk eigenphases" intro="Choose an encoded eigenvalue and walk length; watch the rotation and return amplitude.">
+  <GateLab id="qubitization" lab={lab} />
+</Lab>

@@ -1,0 +1,33 @@
+---
+description: "Prepare exact two-level Gibbs probabilities and compare hot and cold limits."
+answer: "A Gibbs state is proportional to exp(−βH); quantum thermal-state preparation algorithms aim to prepare or sample it efficiently under Hamiltonian and temperature assumptions."
+myth:
+  claim: "An isolated pure state simply becomes a Gibbs state under unitary evolution."
+  truth: "Unitary evolution preserves purity; mixed-state preparation needs a system, environment, randomization or discarding degrees of freedom."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/gibbs-sampling.ts';
+
+<Depth level="kid">
+
+Think of two energy shelves. When the temperature is high the shelves are almost equally likely. When it is low, the lower shelf dominates. A thermal-state sampler should produce those odds without claiming that one pure qubit becomes mixed by itself.
+
+</Depth>
+
+<Depth level="student">
+
+For energies 0 and Δ and inverse temperature β≥0, the excited probability is exp(−βΔ)/(1+exp(−βΔ)). At zero inverse temperature both levels are equally likely. At large βΔ excitation is suppressed. Quantum algorithms must reproduce the full thermal state, not just one outcome histogram.
+
+</Depth>
+
+<Depth level="engineer">
+
+For finite H, $\rho_\beta=e^{-\beta H}/Z$ with $Z=\operatorname{tr}e^{-\beta H}$. The lab uses an exact diagonal two-level state and reports mean energy and purity. General Gibbs preparation may be difficult at low temperature; algorithmic cost depends on the access model and mixing or spectral properties.
+
+</Depth>
+
+<Lab title="Sample two thermal levels" intro="Change inverse temperature and energy gap; see the partition function and Boltzmann probabilities.">
+  <GateLab id="gibbs-sampling" lab={lab} />
+</Lab>

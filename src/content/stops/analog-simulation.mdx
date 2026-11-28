@@ -1,0 +1,33 @@
+---
+description: "Explore a two-site Hamiltonian whose physics directly implements hopping."
+answer: "Analog quantum simulation engineers a controllable system with dynamics approximating a target Hamiltonian, rather than implementing a digital gate sequence."
+myth:
+  claim: "An analog simulator automatically matches the target exactly."
+  truth: "Calibration, unwanted interactions, initial conditions, noise and readout limit its accuracy."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/analog-simulation.ts';
+
+<Depth level="kid">
+
+Imagine two connected wells holding one particle. Change the height difference or how strongly the wells connect. The particle's wave moves between the wells. A controlled physical system with that same rule can stand in for a harder one.
+
+</Depth>
+
+<Depth level="student">
+
+In a two-site single-particle model, hopping J and energy detuning Δ give a two-dimensional Hamiltonian. An analog implementation tunes physical couplings; a digital one compiles gates. Both aim to reproduce selected dynamics and must be checked.
+
+</Depth>
+
+<Depth level="engineer">
+
+With $H=-JX+\Delta Z/2$ and start |0⟩, the probability at site 1 is $J^2\sin^2(t\sqrt{J^2+\Delta^2/4})/(J^2+\Delta^2/4)$. When both coefficients vanish, the Hamiltonian is zero and the transfer probability is zero. The ideal modeled odds illustrate resonant hopping and detuning suppression, not a calibrated experiment or an advantage claim.
+
+</Depth>
+
+<Lab title="Tune two connected sites" intro="Choose hopping, detuning and time; compare site populations.">
+  <GateLab id="analog-simulation" lab={lab} />
+</Lab>

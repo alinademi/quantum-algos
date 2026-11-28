@@ -1,0 +1,33 @@
+---
+description: "Simulate a two-spin Heisenberg interaction and track spin exchange."
+answer: "Quantum simulation of condensed matter aims to study ground states, correlations and dynamics of lattice models such as spin and Hubbard Hamiltonians."
+myth:
+  claim: "A tiny spin model proves advantage for real materials."
+  truth: "A two-spin experiment illustrates the dynamics; useful larger-system advantage depends on resources and classical methods."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/condensed-matter.ts';
+
+<Depth level="kid">
+
+Imagine two tiny magnets that exchange their spin pattern. One begins up and the other down. Under a coupling, the amplitudes for the two patterns trade places. A larger lattice has many more ways to do this.
+
+</Depth>
+
+<Depth level="student">
+
+For two spins take H=J(XX+YY+ZZ)/4, using Pauli operators. The singlet and triplet have different energies. Starting in |01⟩, the flip-flop part exchanges probability with |10⟩. Real Hubbard models also have particle hopping and onsite repulsion.
+
+</Depth>
+
+<Depth level="engineer">
+
+In the one-excitation sector, $H=-J I/4+JX/2$. Thus from |01⟩ the probability of |10⟩ at time t is $\sin^2(Jt/2)$. The full 4×4 Hamiltonian evolution in the lab preserves excitation number. This is a spin-dynamics example, not a many-body ground-state or Hubbard solver.
+
+</Depth>
+
+<Lab title="Exchange two spins" intro="Pick exchange strength and time; inspect all four basis-state probabilities.">
+  <GateLab id="condensed-matter" lab={lab} />
+</Lab>

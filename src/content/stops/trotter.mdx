@@ -1,0 +1,33 @@
+---
+description: "Compare first- and second-order product formula approximations with exact evolution."
+answer: "Product formulas simulate a Hamiltonian sum by alternating short evolutions under its terms; splitting error arises from noncommutation."
+myth:
+  claim: "Any Hamiltonian sum can be simulated exactly by evolving each term once."
+  truth: "Generally the terms do not commute; dividing time into shorter steps reduces the splitting error."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/trotter.ts';
+
+<Depth level="kid">
+
+Two turning rules can disagree about order. Alternate tiny turns instead of one big turn of each. The final pointer gets closer to the turn you wanted. A symmetric pattern cancels more of the error.
+
+</Depth>
+
+<Depth level="student">
+
+For H=A+B, divide time into r slices. Repeat exp(−iA t/r) exp(−iB t/r). For commuting terms this is exact; otherwise error generally shrinks with r. A symmetric half-A, B, half-A splitting is typically more accurate at the same small step.
+
+</Depth>
+
+<Depth level="engineer">
+
+For fixed bounded A, B and t, Lie-Trotter error is $O(t^2/r)$ as r grows, and the symmetric second-order formula error is $O(t^3/r^2)$; constants involve commutators and norms. The lab compares exact one-qubit state vectors with both formulas, using squared state overlap and a phase-sensitive vector difference. These are not worst-case operator-norm bounds.
+
+</Depth>
+
+<Lab title="Split the evolution" intro="Change slice count, time and method; see error versus exact Hamiltonian dynamics.">
+  <GateLab id="trotter" lab={lab} />
+</Lab>

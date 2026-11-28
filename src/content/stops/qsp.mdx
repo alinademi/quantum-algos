@@ -1,0 +1,33 @@
+---
+description: "Compose signal rotations to turn a matrix entry into a polynomial."
+answer: "Quantum signal processing (QSP) uses alternating signal-dependent and programmable phase rotations to realize constrained polynomial transformations."
+myth:
+  claim: "Any polynomial can be implemented with any phases."
+  truth: "Polynomial degree, parity, boundedness and phase-synthesis constraints matter."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/qsp.ts';
+
+<Depth level="kid">
+
+Imagine a pointer whose unknown turn depends on a number x. Use that turn twice and compare the result: a new expression of x appears. Programmable turns between signal uses allow much richer patterns.
+
+</Depth>
+
+<Depth level="student">
+
+Let W(x)=exp(i arccos(x) X), with x in [−1,1]. Two applications have top-left entry 2x²−1. Three applications give 4x³−3x. Insert a Z phase between uses and the entry changes. This is a simple QSP example.
+
+</Depth>
+
+<Depth level="engineer">
+
+With $W(x)=xI+i\sqrt{1-x^2}X$, $\langle0|W(x)^d|0\rangle=T_d(x)=\cos(d\arccos x)$. General QSP interleaves W with Z phases to synthesize polynomial matrix entries satisfying unitarity and parity conditions. The lab interleaves $e^{-iφ Z}$ with W; the Chebyshev identity is shown for zero intermediate phase. It computes exact matrix products; it does not solve the general phase-finding problem.
+
+</Depth>
+
+<Lab title="Build a signal polynomial" intro="Change x and signal applications; compare the encoded matrix entry with the Chebyshev polynomial.">
+  <GateLab id="qsp" lab={lab} />
+</Lab>

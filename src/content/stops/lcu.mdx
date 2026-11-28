@@ -1,0 +1,33 @@
+---
+description: "Use a helper qubit to make a weighted sum of two unitaries."
+answer: "Linear combination of unitaries (LCU) uses coefficient preparation, controlled selection and unpreparation to encode a scaled sum in a postselected branch."
+myth:
+  claim: "A weighted sum of unitaries is automatically unitary."
+  truth: "Usually it is not; a larger unitary plus a selected helper outcome implements the scaled sum."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/lcu.ts';
+
+<Depth level="kid">
+
+Imagine sending a wave down two paths, applying a different rule on each, then joining the paths. The desired result appears at one exit; other exits are possible. The size of that exit's amplitude determines success.
+
+</Depth>
+
+<Depth level="student">
+
+For A=aI+bX with a,b nonnegative, prepare the helper with amplitudes √(a/λ), √(b/λ), where λ=a+b. Apply X on the target only for helper 1. Undo preparation and measure the helper. On outcome 0 the unnormalized target is A|ψ⟩/λ.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $A=\sum_j a_j U_j$ with positive coefficients (phases may be absorbed into U_j), the PREPARE–SELECT–PREPARE† top-left block is $A/\sum_j a_j$. The success probability is $\|A\psi\|^2/\lambda^2$; only a nonzero branch has a normalized conditional state. Additional amplification can improve suitable implementations.
+
+</Depth>
+
+<Lab title="Combine I and X" intro="Change weights and input; inspect the helper measurement odds and selected target state.">
+  <GateLab id="lcu" lab={lab} />
+</Lab>
