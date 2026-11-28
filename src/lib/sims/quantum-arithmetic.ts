@@ -9,7 +9,8 @@ const phases=[0,1].flatMap(a=>[2,3,4].flatMap(b=>{
  const turn=(2**(1-a)*2**(4-b))%8;
  return turn?[cp(a,b,Math.PI*turn/4)]:[];
 }));
-export const fourierAddOps=[...qftOps,...phases,...inverse(qftOps)];
+const inverseQftOps=[swap(2,4),gate('H',4),cp(4,3,-Math.PI/2),gate('H',3),cp(4,2,-Math.PI/4),cp(3,2,-Math.PI/2),gate('H',2)];
+export const fourierAddOps=[...qftOps,...phases,...inverseQftOps];
 export const compareGate=op('XOR less-than flag',permutation(32,i=>i^(((i>>3)<((i>>1)&3))?1:0)),0,1,2,3,4);
 // A < B iff high bits are 0,1, or their high bits agree and low bits are 0,1.
 const onPattern=(wires:number[],pattern:string,target:number):Op[]=>{
