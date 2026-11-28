@@ -1,4 +1,5 @@
 import test from 'node:test';
+import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
 import * as g from './gate-lab.ts';
 
@@ -10,3 +11,15 @@ test('phase gates produce sin squared half-angle interference',()=>{
 test('Z, S and T preserve computational probabilities',()=>{for(const k of ['Z','S','T'])for(const start of g.kets){const steps=run('phase-gates',{gate:k,start});q.probs(steps[1].state!).forEach((x,i)=>close(x,q.probs(g.ket(start))[i]));}});
 
 test('P preserves both Z probabilities for arbitrary selected starts and angles',()=>{for(const start of g.kets)for(const phi of g.angles){const steps=run('phase-gates',{start,gate:'P',phi});q.probs(steps[1].state!).forEach((p,i)=>close(p,q.probs(steps[0].state!)[i]));}});
+
+test('the H-only comparison and explanation agree with the actual phase and start state',()=>{
+ for(const start of g.kets)for(const gate of ['Z','S','T','P'])for(const phi of g.angles){
+  const s=last('phase-gates',{start,gate,phi}),baseline=q.probs(q.matVec(q.H,g.ket(start)))[1],after=q.probs(s.state!)[1];
+  close(Number(s.rows!.find(r=>r.label==='P(1) after H alone')!.value),baseline,1e-6);
+  close(Number(s.rows!.find(r=>r.label==='P(1) after phase then H')!.value),after,1e-6);
+  if(gate==='P'&&(phi==='0'||phi==='360'))assert.match(s.note,/does nothing|do nothing/);
+  else if(start==='0'||start==='1')assert.match(s.note,/global/);
+  else if(Math.abs(after-baseline)<1e-9)assert.match(s.note,/H alone cannot/);
+  else assert.match(s.note,/different standard-basis odds/);
+ }
+});
