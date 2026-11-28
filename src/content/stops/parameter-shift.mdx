@@ -1,0 +1,33 @@
+---
+description: "Evaluate an exact expectation derivative using shifted circuit parameters."
+answer: "Two shifted expectations give the derivative for a single Pauli-generated rotation."
+myth:
+  claim: "The same two-shift rule applies unchanged to every parameterized gate or repeated parameter."
+  truth: "Generator spectra determine valid shift rules; repeated uses require the chain rule or a suitable generalized rule."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/parameter-shift.ts';
+
+<Depth level="kid">
+
+Measure the dial at two special positions. Their difference tells you how steep the score is.
+
+</Depth>
+
+<Depth level="student">
+
+For one gate $e^{-i\theta P/2}$ with $P^2=I$, with all other operations fixed, expectation values obey the two-point parameter-shift rule.
+
+</Depth>
+
+<Depth level="engineer">
+
+For differentiable expectation $f$, $f'(\theta)=[f(\theta+\pi/2)-f(\theta-\pi/2)]/2$ under the stated generator condition. The lab measures $Z$ after one Y rotation and compares with both analytic differentiation and a small finite difference.
+
+</Depth>
+
+<Lab title="Exact shifted evaluations" intro="Move the angle and inspect each expectation and derivative.">
+  <GateLab id="parameter-shift" lab={lab} />
+</Lab>

@@ -1,0 +1,33 @@
+---
+description: "Encode a discretized differential equation as a system of linear equations."
+answer: "Time stepping can be rewritten as one larger linear system."
+myth:
+  claim: "A quantum differential-equation solver returns the full trajectory at no cost."
+  truth: "Encoding, conditioning, error, and extracting time samples all matter."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/differential-equations.ts';
+
+<Depth level="kid">
+
+A moving dot can be predicted by taking tiny steps. Smaller steps often make a better forecast.
+
+</Depth>
+
+<Depth level="student">
+
+Quantum ODE algorithms can encode a history of time steps into a linear system, then use quantum linear-system methods. A normalized history state is not a classical time series.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $y'=-ay$, forward Euler gives $y_{j+1}=(1-ah)y_j$. The lower-bidiagonal system represents this recurrence with initial condition $y_0=1$. The lab computes the classical discrete solution and compares it with $e^{-at}$; it is not a quantum ODE solver. Accuracy and stability depend on step size.
+
+</Depth>
+
+<Lab title="Discretization benchmark" intro="Vary decay rate and number of steps. Compare the discrete solution to the analytic value.">
+  <GateLab id="differential-equations" lab={lab} />
+</Lab>

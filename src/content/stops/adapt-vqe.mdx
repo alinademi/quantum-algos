@@ -1,0 +1,33 @@
+---
+description: "Grow an ansatz by evaluating candidate operator gradients."
+answer: "ADAPT-VQE selects operators from a pool using energy derivatives."
+myth:
+  claim: "The largest initial gradient always produces the globally best circuit."
+  truth: "The greedy selection is local; pool design, noise and optimization matter."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/adapt-vqe.ts';
+
+<Depth level="kid">
+
+Try several possible next moves. Pick the one that most steeply lowers the energy nearby.
+
+</Depth>
+
+<Depth level="student">
+
+ADAPT-VQE computes energy gradients for candidate operators appended to a trial circuit, selects a large-gradient operator, then reoptimizes its parameters.
+
+</Depth>
+
+<Depth level="engineer">
+
+From $|0\rangle$ with $H=Z+gX$, append $R_P(\theta)$ for $P=X$ or $Y$. The derivatives at zero are respectively 0 and $g$. The lab compares the pool and optimizes the selected single rotation analytically when its gradient is nonzero; zero gradients can occur even away from the minimum.
+
+</Depth>
+
+<Lab title="Choose the next operator" intro="Change the coupling and inspect the candidate derivatives and selected trial energy.">
+  <GateLab id="adapt-vqe" lab={lab} />
+</Lab>

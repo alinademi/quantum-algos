@@ -1,0 +1,33 @@
+---
+description: "Use variational state preparation to estimate a Hamiltonian ground energy."
+answer: "VQE minimizes a feasible state's energy expectation."
+myth:
+  claim: "A VQE result is automatically the exact ground energy."
+  truth: "The variational upper bound holds for exact expectations; ansatz error and measurement noise may remain."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/vqe.ts';
+
+<Depth level="kid">
+
+A state has an energy. Change its preparation to search for the lowest energy possible.
+
+</Depth>
+
+<Depth level="student">
+
+VQE estimates Hamiltonian expectation values on trial states and tunes parameters classically. Exact energies obey the variational principle.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $H=aX+bZ$, eigenvalues are $\pm\sqrt{a^2+b^2}$. The trial $R_Y(\theta)|0\rangle$ has energy $a\sin\theta+b\cos\theta$. Measurements in X and Z suffice for these terms. This toy has an exact representable ground state; chemistry instances can be harder.
+
+</Depth>
+
+<Lab title="Trial energy" intro="Change the interaction and trial angle. Compare with the exact eigenvalue and variational gap.">
+  <GateLab id="vqe" lab={lab} />
+</Lab>

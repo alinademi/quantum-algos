@@ -1,0 +1,33 @@
+---
+description: "Prepare a quantum state proportional to the solution of a well-conditioned linear system."
+answer: "HHL encodes the solution in amplitudes, not in a list of numbers."
+myth:
+  claim: "HHL prints every component of the solution exponentially faster."
+  truth: "Reading every component can erase the advantage; state preparation, conditioning, precision and output access matter."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/hhl.ts';
+
+<Depth level="kid">
+
+Imagine two pipes that squeeze a signal by different amounts. Undoing the squeeze requires amplifying the smaller one more.
+
+</Depth>
+
+<Depth level="student">
+
+The goal is to prepare $|x\rangle\propto A^{-1}|b\rangle$ for an invertible Hermitian matrix $A$. Phase estimation labels eigenvalues; a controlled rotation encodes their reciprocals, and uncomputation removes the label.
+
+</Depth>
+
+<Depth level="engineer">
+
+For positive eigenvalues $\lambda_j$ and coefficients $b_j$, choose $0<C\le\min_j\lambda_j$. The success probability is $C^2\sum_j |b_j/\lambda_j|^2$. The accepted state is proportional to $\sum_j b_j|u_j\rangle/\lambda_j$. Complexity depends on access to $A$, condition number, precision and success amplification. This lab assumes exact eigenvalue labels.
+
+</Depth>
+
+<Lab title="Reciprocal rotation" intro="Choose the spectrum and input. Inspect the success probability and the conditional solution state.">
+  <GateLab id="hhl" lab={lab} />
+</Lab>

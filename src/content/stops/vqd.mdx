@@ -1,0 +1,33 @@
+---
+description: "Find another eigenstate by penalizing overlap with previously found states."
+answer: "A large enough overlap penalty can shift the variational optimum to an excited state."
+myth:
+  claim: "Any positive overlap penalty guarantees the next eigenstate."
+  truth: "The penalty must be sufficient relative to energy spacings; approximate previous states complicate the result."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/vqd.ts';
+
+<Depth level="kid">
+
+After finding the lowest floor, add a penalty for staying there and try to find the next floor.
+
+</Depth>
+
+<Depth level="student">
+
+Variational quantum deflation augments the energy by overlap penalties against earlier states. It requires estimating those overlaps and optimizing the new objective.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $H=-Z$ and known ground $|0\rangle$, minimize $\langle H\rangle+\beta|\langle0|\psi\rangle|^2$. The effective energies are $-1+\beta$ and 1. For $\beta>2$ the excited state is uniquely optimal; at equality the objective is flat.
+
+</Depth>
+
+<Lab title="Energy versus overlap" intro="Change the penalty and trial angle; inspect the physical energy separately from the deflated objective.">
+  <GateLab id="vqd" lab={lab} />
+</Lab>

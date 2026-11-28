@@ -1,0 +1,33 @@
+---
+description: "Compare expressivity with the resources needed to prepare a family of states."
+answer: "A circuit family limits which states a variational algorithm can represent."
+myth:
+  claim: "More gates always make an ansatz better."
+  truth: "Extra gates may increase noise and optimization difficulty; the target and hardware matter."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/ansatz.ts';
+
+<Depth level="kid">
+
+A recipe with two independent dials cannot create every kind of quantum connection. Add a connecting gate and see what changes.
+
+</Depth>
+
+<Depth level="student">
+
+An ansatz is a parameterized state family. Its expressive power, symmetry, connectivity and training cost depend on the gate pattern.
+
+</Depth>
+
+<Depth level="engineer">
+
+Compare $R_Y(\theta)|0\rangle\otimes|0\rangle$ with the same preparation followed by CNOT. The target is $|\Phi^+\rangle$. The exact fidelity of the entangled family is $(\cos(\theta/2)+\sin(\theta/2))^2/2$, attaining 1 at $\theta=\pi/2$. Product states have fidelity at most 1/2 with this target.
+
+</Depth>
+
+<Lab title="Expressivity tradeoff" intro="Choose the angle and whether to entangle; compare exact target fidelity and gate count.">
+  <GateLab id="ansatz" lab={lab} />
+</Lab>

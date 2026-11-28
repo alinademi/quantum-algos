@@ -1,0 +1,33 @@
+---
+description: "Recover phase-encoded slopes by Fourier interference."
+answer: "A linear phase across a register becomes a peak in its Fourier transform."
+myth:
+  claim: "One ordinary function evaluation gives every exact derivative."
+  truth: "The quantum algorithm requires coherent phase-oracle access and controlled approximation error."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/gradient-estimation.ts';
+
+<Depth level="kid">
+
+A ramp of phases is like a musical note: Fourier analysis finds its frequency. Two ramps can encode two slopes.
+
+</Depth>
+
+<Depth level="student">
+
+Jordan's gradient algorithm uses a coherent function evaluation to encode a local gradient in phases. Nonlinear terms, finite precision and oracle implementation affect accuracy.
+
+</Depth>
+
+<Depth level="engineer">
+
+For integer slopes $a,b$ on a grid of size $M$, prepare $M^{-1}\sum_{x,y}e^{2\pi i(ax+by)/M}|x,y\rangle$. Inverse Fourier transforms recover $(a,b)$ modulo $M$. This exact linear-grid case illustrates the mechanism, not general real-valued derivative recovery.
+
+</Depth>
+
+<Lab title="Two phase slopes" intro="Choose slopes, form the joint phase register and apply the inverse QFT on each coordinate.">
+  <GateLab id="gradient-estimation" lab={lab} />
+</Lab>

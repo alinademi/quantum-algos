@@ -1,0 +1,33 @@
+---
+description: "Train a parameterized quantum state by measuring and minimizing an objective."
+answer: "A classical optimizer can use quantum expectation estimates to update circuit parameters."
+myth:
+  claim: "Every variational optimization converges to the global minimum."
+  truth: "Optimization landscapes, initialization, noise and finite-shot errors can prevent convergence."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/variational.ts';
+
+<Depth level="kid">
+
+Turn a dial, measure the score, and turn again in the direction that lowers it.
+
+</Depth>
+
+<Depth level="student">
+
+A variational loop prepares a state, evaluates a cost and updates parameters. This lab uses exact noiseless expectation values and gradient descent.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $R_Y(\theta)|0\rangle$ and $H=Z$, $E(\theta)=\cos\theta$ and $E'(\theta)=-\sin\theta$. The update is $\theta\leftarrow\theta+\eta\sin\theta$. Stationary points include both the minimum and maximum. Tune the learning rate and initialization.
+
+</Depth>
+
+<Lab title="Gradient descent steps" intro="Watch the state and energy at every update, including stationary starts.">
+  <GateLab id="variational" lab={lab} />
+</Lab>

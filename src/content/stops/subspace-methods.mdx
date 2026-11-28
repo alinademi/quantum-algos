@@ -1,0 +1,33 @@
+---
+description: "Estimate eigenvalues by projecting a Hamiltonian into a smaller trial space."
+answer: "A well-chosen trial subspace can approximate low-lying eigenstates."
+myth:
+  claim: "A tiny projected matrix always retains all eigenvalues."
+  truth: "Projection can discard important directions; spectral accuracy depends on the subspace."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/subspace-methods.ts';
+
+<Depth level="kid">
+
+Study a large room through a smaller window. The view improves if the window includes the important parts.
+
+</Depth>
+
+<Depth level="student">
+
+Quantum subspace methods estimate matrix elements of a Hamiltonian and overlaps of trial states, then solve a small generalized eigenvalue problem classically.
+
+</Depth>
+
+<Depth level="engineer">
+
+For orthonormal trial vectors collected in $V$, diagonalize $V^\dagger HV$. With nonorthogonal states, the overlap matrix enters as a metric and ill-conditioning matters. Here $H=\operatorname{diag}(0,1,2,3)$; one fixed vector and one rotating vector make an orthonormal two-dimensional trial space.
+
+</Depth>
+
+<Lab title="Projected spectrum" intro="Choose how much of the true ground-state direction enters the trial space and compare Ritz energies.">
+  <GateLab id="subspace-methods" lab={lab} />
+</Lab>

@@ -1,0 +1,33 @@
+---
+description: "Follow an evolving ground state from an easy Hamiltonian toward an objective."
+answer: "A sufficiently slow schedule can keep an isolated system near its ground state."
+myth:
+  claim: "A slow anneal always finds the global optimum efficiently."
+  truth: "The required runtime depends on the path, minimum gap, matrix elements and accuracy; open-system annealing is different."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/adiabatic-optimization.ts';
+
+<Depth level="kid">
+
+Imagine changing a landscape slowly while trying to stay at its lowest point. A narrow gap can make staying there hard.
+
+</Depth>
+
+<Depth level="student">
+
+Adiabatic optimization interpolates from an easy ground state to a Hamiltonian whose low energy encodes good solutions. Success is probabilistic with finite evolution time.
+
+</Depth>
+
+<Depth level="engineer">
+
+The lab solves a one-qubit path $H(s)=-(1-s)X-sgZ$ by midpoint piecewise-constant propagation. The instantaneous gap is $2\sqrt{(1-s)^2+g^2s^2}$. The displayed minimum is $2g/\sqrt{1+g^2}$. This is an isolated coherent example, not an efficiency proof.
+
+</Depth>
+
+<Lab title="Follow the ground state" intro="Change the final field and total evolution time; compare final ground-state probability.">
+  <GateLab id="adiabatic-optimization" lab={lab} />
+</Lab>

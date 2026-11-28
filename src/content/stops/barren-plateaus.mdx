@@ -1,0 +1,33 @@
+---
+description: "See how a global objective can make typical gradients exponentially small."
+answer: "Gradient variance can shrink rapidly with system size under some circuit and cost ensembles."
+myth:
+  claim: "Every quantum neural network has a barren plateau."
+  truth: "A plateau depends on the ensemble, cost, initialization and noise, not merely on being quantum."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/barren-plateaus.ts';
+
+<Depth level="kid">
+
+One tiny change can be almost invisible when many independent parts multiply the score.
+
+</Depth>
+
+<Depth level="student">
+
+Barren plateaus concern concentration of gradients near zero over parameter ensembles. Local objectives and structured initialization can help in some settings.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a product of independent Y rotations and global $Z^{\otimes n}$, the gradient in the first angle is $-\sin\theta_1\prod_{j=2}^n\cos\theta_j$. With independent uniform angles its mean is 0 and variance $2^{-n}$. For the local first-qubit cost the variance is 1/2. This exact example does not require a random entangling circuit.
+
+</Depth>
+
+<Lab title="Gradient concentration" intro="Change the number of qubits. Compare the global and local gradient variance over the angle ensemble.">
+  <GateLab id="barren-plateaus" lab={lab} />
+</Lab>

@@ -1,0 +1,35 @@
+---
+description: "Connect a polynomial of a parity objective to Fourier support and decoding."
+answer: "Fourier interference turns a low-degree polynomial of parity scores into sparse parity combinations."
+myth:
+  claim: "DQI always solves difficult optimization problems efficiently."
+  truth: "Performance depends on the parity structure, polynomial, and available decoder; no general guarantee follows."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/dqi.ts';
+
+<Depth level="kid">
+
+Several yes-or-no clues are combined into a score. A Fourier transform reveals which combinations made it.
+
+</Depth>
+
+<Depth level="student">
+
+Decoded quantum interferometry prepares a state weighted by a polynomial in a discrete objective. For parity objectives over binary variables, sparse Fourier combinations correspond to error patterns and can be related to decoding.
+
+</Depth>
+
+<Depth level="engineer">
+
+Let $x\in\mathbb F_2^2$ and take three parity checks $r_1=(0,1)$, $r_2=(1,0)$, $r_3=(1,1)$. Define $f(x)=\sum_j(-1)^{r_j\cdot x+b_j}$. To prepare amplitudes proportional to the degree-one polynomial $1+\alpha f(x)$, begin with a superposition of the zero and weight-one error strings, with amplitudes proportional to 1 and $\alpha(-1)^{b_j}$ respectively. Compute the syndrome $\sum_j e_jr_j$ by XOR. The four allowed error patterns have distinct syndromes, so a reversible decoder can erase the original error register. Two Hadamards on the syndrome register then give the polynomial-weighted state.
+
+This lab implements that four-pattern reversible decoder exactly. Larger instances use more sophisticated polynomials and decoding algorithms; the existence of an efficient decoder is not automatic. Jordan et al. report superpolynomial improvements over known classical algorithms on certain finite-field polynomial-fitting instances, not a proof against every possible classical solver.
+
+</Depth>
+
+<Lab title="Polynomial weights" intro="Choose a sign pattern and polynomial strength. Follow syndrome calculation, reversible decoding, then Fourier interference.">
+  <GateLab id="dqi" lab={lab} />
+</Lab>

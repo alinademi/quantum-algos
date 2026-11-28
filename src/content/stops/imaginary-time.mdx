@@ -1,0 +1,33 @@
+---
+description: "Filter a state by suppressing higher-energy eigencomponents."
+answer: "Normalized imaginary-time evolution favors lower energies when they have initial support."
+myth:
+  claim: "Imaginary-time evolution is ordinary unitary time evolution."
+  truth: "Its exponential is generally nonunitary; quantum implementations need additional methods."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/imaginary-time.ts';
+
+<Depth level="kid">
+
+Let a filter gradually weaken the higher-energy part of a state. If the lower part was missing, the filter cannot create it.
+
+</Depth>
+
+<Depth level="student">
+
+Normalized imaginary-time evolution applies $e^{-\tau H}$ then renormalizes. QITE methods approximate this transformation with quantum operations under conditions.
+
+</Depth>
+
+<Depth level="engineer">
+
+For exact normalized evolution, $dE/d\tau=-2(\langle H^2\rangle-E^2)\le0$. Degeneracies or missing ground overlap matter. This lab directly evaluates the nonunitary filter for $H=\operatorname{diag}(0,1)$, not an implementable unitary circuit.
+
+</Depth>
+
+<Lab title="Energy filtering" intro="Choose initial ground weight and imaginary time. Watch the conditional normalized energy fall.">
+  <GateLab id="imaginary-time" lab={lab} />
+</Lab>

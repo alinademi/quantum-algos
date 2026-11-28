@@ -261,6 +261,7 @@ Rules:
 | johansson-2013-qutip | Johansson, Nation and Nori | 2013 | QuTiP 2: A Python framework for the dynamics of open quantum systems | Computer Physics Communications | Paper | Graduate | 10.1016/j.cpc.2012.11.019 | arXiv:1211.6518 | - | - |
 | jordan-2005-gradient | Jordan | 2005 | Fast Quantum Algorithm for Numerical Gradient Estimation | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.95.050501 | arXiv:quant-ph/0405146 | https://arxiv.org/abs/quant-ph/0405146 | - |
 | jordan-2012-qft | Jordan, Lee and Preskill | 2012 | Quantum Algorithms for Quantum Field Theories | Science | Paper | Research | 10.1126/science.1217069 | arXiv:1111.3633 | https://arxiv.org/abs/1111.3633 | - |
+| jordan-2025-dqi | Jordan, Shutty, Wootters, Zalcman, Schmidhuber, King, Isakov, Khattar and Babbush | 2025 | Optimization by decoded quantum interferometry | Nature | Paper | Research | 10.1038/s41586-025-09527-5 | arXiv:2408.08292 | https://arxiv.org/abs/2408.08292 | - |
 | jozsa-2000-clock | Jozsa et al. | 2000 | Quantum Clock Synchronization Based on Shared Prior Entanglement | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.85.2010 | arXiv:quant-ph/0004105 | - | - |
 | kaplan-2016-symmetric | Kaplan et al. | 2016 | Breaking Symmetric Cryptosystems Using Quantum Period Finding | Lecture Notes in Computer Science | Paper | Research | 10.1007/978-3-662-53008-5_8 | arXiv:1602.05973 | https://arxiv.org/abs/1602.05973 | - |
 | kelly-2018-optimus | Kelly et al. | 2018 | Physical qubit calibration on a directed acyclic graph | arXiv | Paper | Research | - | arXiv:1803.03226 | - | - |
@@ -1001,6 +1002,7 @@ Rules:
 | qaoa | blekos-2024-qaoa | Section 2.5, The Quantum Approximate Optimization Algorithm (QAOA) | https://arxiv.org/abs/2306.09198 |
 | qaoa-variants | blekos-2024-qaoa | Section 3.1, Ansatz Variants | https://arxiv.org/abs/2306.09198 |
 | qaoa-variants | egger-2021-warmstart | Full paper: warm-starting quantum optimization | https://quantum-journal.org/papers/q-2021-06-17-479/pdf/ |
+| dqi | jordan-2025-dqi | Full paper: optimization through Fourier transformation and decoding | https://arxiv.org/abs/2408.08292 |
 | sdp-solvers | dalzell-2023-survey | Section 5.2, Conic programming: Solving LPs, SOCPs, and SDPs | https://arxiv.org/abs/2310.03011 |
 | sdp-solvers | vanapeldoorn-2020-sdp | Full paper: quantum SDP solvers | https://quantum-journal.org/papers/q-2020-02-14-230/pdf/ |
 | sdp-solvers | algorithm-zoo | Semidefinite Programming | https://quantumalgorithmzoo.org/#semidefinite |
@@ -1816,7 +1818,7 @@ Rules:
 
 ## Gaps
 
-From the curators, November 2026. Stops with no pick: `dqi`, `network-milestones`, `atomic-clocks`, `quantum-standards`, `cuda-q`, `braket`, `who-builds`, `roadmaps`, `investment`, `national-programs`, `supply-chain`.
+From the curators, November 2026. Stops with no pick: `network-milestones`, `atomic-clocks`, `quantum-standards`, `cuda-q`, `braket`, `who-builds`, `roadmaps`, `investment`, `national-programs`, `supply-chain`.
 
 ### Math, foundations, circuits
 
@@ -1831,7 +1833,6 @@ No stop is left empty. Weak spots:
 
 ### Algorithms, theory
 
-- `dqi`: no free source I could verify. The only full text is the open access Nature paper (blocked, see below). The Algorithm Zoo entry has no anchor.
 - Thin (1 pick only): `analog-simulation`, `adapt-vqe`, `imaginary-time`, `tda`, `simon-attacks`, `speedup-needs-structure`, `forrelation`, `proofs-of-quantumness`, `verification`, `noise-limits`. Most have a stronger open access paper under "Could not verify".
 - Level: these Intermediate stops have no pick at undergraduate level, only graduate notes, reviews or papers: `quantum-counting`, `amplitude-estimation`, `minimum-finding`, `graph-queries`, `analog-simulation`, `fermion-mapping`, `state-prep`, `parameter-shift`, `xeb`.
 
@@ -1898,7 +1899,6 @@ These are open access, so the arXiv copy is not allowed, but the host blocked me
 | linear-solvers | Costa et al. 2022, discrete adiabatic linear solver (PRX Quantum) | https://link.aps.org/doi/10.1103/PRXQuantum.3.040303 | APS blocks scripts |
 | differential-equations | Babbush et al. 2023, coupled classical oscillators (PRX) | https://link.aps.org/doi/10.1103/PhysRevX.13.041041 | APS blocks scripts |
 | qaoa-variants | Hadfield et al. 2019, Quantum alternating operator ansatz (Algorithms) | https://www.mdpi.com/1999-4893/12/2/34 | host refused by proxy |
-| dqi | Jordan et al. 2025, Optimization by decoded quantum interferometry (Nature, CC BY-NC-ND) | https://www.nature.com/articles/s41586-025-09527-5 | nature.com refused by proxy |
 | vqe | Peruzzo et al. 2014 (Nature Communications) | https://www.nature.com/articles/ncomms5213 | nature.com refused by proxy |
 | vqe | Tilly et al. 2022, VQE review (Physics Reports, CC BY) | https://linkinghub.elsevier.com/retrieve/pii/S0370157322003118 | Elsevier refused by proxy |
 | adapt-vqe | Grimsley et al. 2019 (Nature Communications) | https://www.nature.com/articles/s41467-019-10988-2 | nature.com refused by proxy |

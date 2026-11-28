@@ -1,0 +1,33 @@
+---
+description: "Alternate cost-dependent phases and mixing to bias samples toward good solutions."
+answer: "QAOA searches over parameters of a circuit to improve an objective expectation."
+myth:
+  claim: "QAOA guarantees the optimal bit string at small depth."
+  truth: "Finite-depth performance depends on the instance and parameters; there is no general guarantee."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/qaoa.ts';
+
+<Depth level="kid">
+
+Color the ends of edges differently to earn points. A quantum circuit changes how often each coloring appears.
+
+</Depth>
+
+<Depth level="student">
+
+QAOA starts with equal amplitudes, alternates cost phase $e^{-i\gamma C}$ and a mixer $e^{-i\beta\sum_jX_j}$, then samples bit strings. A classical optimizer can tune the angles.
+
+</Depth>
+
+<Depth level="engineer">
+
+For triangle MaxCut, $C(z)$ counts edges whose endpoints differ. One round starts in $|+\rangle^{\otimes3}$. The lab computes the exact expected cut size and probability of an optimal cut (maximum 2). It does not optimize its parameters.
+
+</Depth>
+
+<Lab title="One QAOA layer" intro="Adjust cost and mixer angles and inspect the actual sampled cut distribution.">
+  <GateLab id="qaoa" lab={lab} />
+</Lab>

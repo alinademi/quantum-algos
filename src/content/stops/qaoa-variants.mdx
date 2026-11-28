@@ -1,0 +1,33 @@
+---
+description: "Use a constraint-preserving mixer to restrict the variational search space."
+answer: "Choosing a mixer can preserve a constraint exactly."
+myth:
+  claim: "Every modified mixer improves QAOA."
+  truth: "A constraint-preserving mixer may also be costly or fail to connect all feasible states."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import GateLab from '../../components/tools/GateLab.astro';
+import { lab } from '../../lib/sims/qaoa-variants.ts';
+
+<Depth level="kid">
+
+If exactly one switch must be on, flip which switch is on without breaking that rule.
+
+</Depth>
+
+<Depth level="student">
+
+The alternating operator ansatz can use a mixer acting within a feasible subspace. The initial state must be feasible, and the cost operator should preserve it.
+
+</Depth>
+
+<Depth level="engineer">
+
+On two qubits take the feasible space spanned by $|01\rangle,|10\rangle$. The exchange generator $(XX+YY)/2$ swaps these basis states within the subspace; independent X rotations need not preserve Hamming weight. The lab compares only mixers.
+
+</Depth>
+
+<Lab title="Stay feasible" intro="Compare an exchange mixer with independent X rotations from a one-hot input.">
+  <GateLab id="qaoa-variants" lab={lab} />
+</Lab>
