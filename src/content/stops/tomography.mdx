@@ -1,9 +1,9 @@
 ---
-description: "State tomography rebuilds an unknown qubit state from many shots in three Pauli bases. Run it live: watch the error shrink and the rebuild leave the ball."
+description: "Estimate a qubit state from simulated measurements in three Pauli bases. See statistical error and why a finite-sample estimate can leave the Bloch ball."
 answer: "State tomography rebuilds an unknown quantum state from many measurements on identical copies. For one qubit, the usual way is to measure in the X, Y and Z bases: the three average results estimate the Bloch vector, and so ρ = ½(I + xX + yY + zZ)."
 myth:
   claim: "Measure a qubit and you learn its state."
-  truth: "One measurement gives one answer, 0 or 1, and leaves the qubit in the matching state, so measuring again only repeats it. To learn an unknown state you need many identical copies, measured in three bases (X, Y and Z) for one qubit, or all with one four-outcome general measurement (a POVM)."
+  truth: "One ideal standard-basis measurement gives one bit and leaves the qubit in the matching basis state, so an immediate repetition gives the same result. To learn an unknown state you need many identical copies, measured in three bases (X, Y and Z) for one qubit, or all with one four-outcome general measurement (a POVM)."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
