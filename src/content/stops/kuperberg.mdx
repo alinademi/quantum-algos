@@ -28,6 +28,8 @@ Combine two such phase states, labelled k and l. Apply [CNOT](/learn/cnot/) and 
 
 The product of two phase states has four terms. CNOT from the first to second, then measurement 0, gives label k+l; measurement 1 gives k−l up to global phase. For N=2^n, progressively matching low label bits can produce label N/2, whose phase is $(-1)^s$. Kuperberg's original sieve takes $2^{O(\sqrt{\log N})}$ resources in the dihedral group order parameter, not polynomial time. The lab demonstrates one combination, not the full sieve.
 
+For generic dihedral hidden shift, classical collision search uses order √N oracle queries by a birthday strategy. The original quantum sieve improves this to subexponential resources in log N, including substantial quantum memory; later variants trade time for space. Isogeny attack costs depend on implementing the shifts and lattice problems, not only the sieve.
+
 </Depth>
 
 <Lab title="Combine two phase states" intro="Pick labels and hidden shift; inspect each measurement branch and its probability.">
