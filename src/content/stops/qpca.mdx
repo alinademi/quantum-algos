@@ -27,6 +27,10 @@ In the lab, assume exact access to exp(2πiρ), where ρ is diagonal with eigenv
 
 For $\rho=\operatorname{diag}(p,1-p)$, the unitary $e^{2\pi i\rho}$ has eigenphases $p,1-p$ modulo one. Feeding its eigenstate into QPE gives the corresponding phase peak. Here the unitary is assumed exact, not implemented from copies; phases 0 and 1 would alias.
 
+Density-matrix exponentiation by partial swaps needs O(t²/ε) copies for evolution time t and simulation error ε in its basic form, before phase estimation and readout. Classical PCA on explicit d×d data has different access and output costs. Exponential dimension savings require efficient copy preparation, favorable spectrum and limited output; classical sampling-access methods can dequantize some low-rank cases.
+
+Prerequisites used by this method: [Mixed states](/learn/mixed-states/).
+
 </Depth>
 
 <Lab title="Density eigenphases" intro="Choose a full-rank diagonal density matrix and eigenvector. Inspect the phase-estimation distribution.">
