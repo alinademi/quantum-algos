@@ -333,6 +333,7 @@ Rules:
 | liu-2023-twinfield | Liu et al. | 2023 | Experimental Twin-Field Quantum Key Distribution over 1000 km Fiber Distance | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.130.210801 | arXiv:2303.15795 | - | - |
 | liu-2025-certified | Liu et al. | 2025 | Certified randomness using a trapped-ion quantum processor | Nature | Paper | Research | 10.1038/s41586-025-08737-1 | arXiv:2503.20498 | - | - |
 | liu-2026-jiuzhang | Liu et al. | 2026 | Gaussian boson sampling with 1,024 squeezed states in 8,176 modes | Nature | Paper | Research | 10.1038/s41586-026-10523-6 | - | https://www.nature.com/articles/s41586-026-10523-6 | - |
+| liu-2026-otoc-classical | Liu et al. | 2026 | An efficient classical algorithm for OTOCs in chaotic quantum dynamics | arXiv | Paper | Research | - | arXiv:2611.12773 | https://arxiv.org/abs/2611.12773 | Preprint, 9 November 2026, not peer-reviewed |
 | lloyd-1999-cv | Lloyd and Braunstein | 1999 | Quantum Computation over Continuous Variables | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.82.1784 | arXiv:quant-ph/9810082 | - | - |
 | lloyd-2008-illumination | Lloyd | 2008 | Enhanced Sensitivity of Photodetection via Quantum Illumination | Science | Paper | Research | 10.1126/science.1160627 | arXiv:0803.2022 | - | - |
 | lloyd-2014-qpca | Lloyd, Mohseni and Rebentrost | 2014 | Quantum principal component analysis | Nature Physics | Paper | Research | 10.1038/nphys3029 | arXiv:1307.0401 | https://arxiv.org/abs/1307.0401 | - |
@@ -1103,6 +1104,7 @@ Rules:
 | iqp | harrow-2017-supremacy | IQP circuits (Figure 2, Example of an IQP circuit) | https://arxiv.org/abs/1809.07442 |
 | otoc-echoes | mi-2021-scrambling | Full paper: OTOCs on a quantum processor | https://arxiv.org/abs/2101.08870 |
 | otoc-echoes | abanin-2025-echoes | Full paper: Google 2025 quantum echoes | https://arxiv.org/abs/2506.10191 |
+| otoc-echoes | liu-2026-otoc-classical | Full preprint: classical estimation of typical 1D OTOCs | https://arxiv.org/abs/2611.12773 |
 | simon-attacks | kaplan-2016-symmetric | Full paper: breaking symmetric crypto with period finding | https://arxiv.org/abs/1602.05973 |
 | state-prep | dalzell-2023-survey | Section 17.2, Preparing quantum states from classical data | https://arxiv.org/abs/2310.03011 |
 | state-prep | grover-2002-superpositions | Full paper: Grover-Rudolph state preparation | https://arxiv.org/abs/quant-ph/0208112 |
