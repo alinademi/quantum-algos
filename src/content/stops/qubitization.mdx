@@ -27,8 +27,10 @@ The two eigenphases are therefore ±arccos x in radians. Repeat the walk d times
 
 For $U_x=xZ+\sqrt{1-x^2}X$, $W=ZU_x$ has trace 2x and determinant 1, hence eigenvalues $x\pm i\sqrt{1-x^2}$. Starting with helper 0, its return amplitude after d steps is $T_d(x)$. General qubitization uses suitable access to the block encoding and a signal reflection.
 
+With a normalized block encoding of H/α, a walk step uses constant block/reflection calls in the standard construction. Quantum signal processing can simulate time t to error ε using O(α|t|+log(1/ε)) such queries (a sufficient bound); no general classical runtime separation follows without efficient access and a specified observable.
+
 </Depth>
 
-<Lab title="Measure walk eigenphases" intro="Choose an encoded eigenvalue and walk length; watch the rotation and return amplitude.">
+<Lab title="Measure walk eigenphases" intro="Choose an encoded eigenvalue and walk length; inspect the return amplitude as a function of encoded eigenvalue.">
   <SpectralCurve mode="qubitization" />
 </Lab>
