@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/ansatz.ts';
 
 <Depth level="kid">
 
-A recipe with two independent dials cannot create every kind of quantum connection. Add a connecting gate and see what changes.
+Suppose you have two toy wheels and want them to move together in a special pattern. A recipe that turns the wheels separately can create many patterns, but it cannot make every possible linked pattern. Adding a connecting operation lets you reach new results. A quantum circuit recipe with adjustable knobs is called an ansatz. The recipe choice matters just as much as the knob settings. In the lab, start with two qubits and an adjustable turn, then compare with and without a connecting gate. See how closely each result fits a linked target. Extra gates may help you reach the target, but also give a real device more chances to make errors.
 
 </Depth>
 
 <Depth level="student">
 
-An ansatz is a parameterized state family. Its expressive power, symmetry, connectivity and training cost depend on the gate pattern.
+An ansatz is a family of trial quantum states described by a fixed pattern of gates and variable parameters. A good family should represent useful states for the task without an unnecessary circuit cost. Consider a two-qubit target, the Bell state (|00⟩ + |11⟩)/√2.
+
+The lab rotates the first qubit and optionally applies [CNOT](/learn/cnot/). With no CNOT, the state remains a product and cannot reach the target. With CNOT and the angle at 90 degrees, the exact Bell state is possible. Compare the squared overlap and gate count for each setting. On harder problems, chemistry-inspired or hardware-efficient patterns may trade expressivity against trainability and noise. [Variational circuits](/learn/variational/) optimize the angles, but the classical optimizer cannot repair a state family that excludes the solution.
 
 </Depth>
 
