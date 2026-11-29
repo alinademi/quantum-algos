@@ -7,27 +7,28 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/qubitization.ts';
+import SpectralCurve from '../../components/tools/SpectralCurve.astro';
 
 <Depth level="kid">
 
-Imagine a rule giving a number between minus one and one. Turn that number into the cosine of an angle. A reversible step turns a pointer by that angle. Measuring the turning rate reveals the original number.
+Think of a little device that holds an unknown number. Its main part has two possible directions for a wave, and the number controls how much the wave stays and how much it moves between them. Apply a second simple operation, a mirror about one direction. Together the two operations make a turn. Now the angle of the turn tells you something about the hidden number. Repeat the turn and the phase builds up. In the lab, choose the stored number and the number of uses. Watch how the return amplitude varies. This is useful because turns can be processed without first writing down a whole large matrix. The two-direction picture is a small special case of a larger construction.
 
 </Depth>
 
 <Depth level="student">
 
-For the Hermitian two-block unitary in block encoding, reflect about helper 0 after U. On an eigenvector with encoded value x, the two helper states form a rotation with eigenvalues exp(±i arccos x). This is the simple qubitization setting.
+A [block encoding](/learn/block-encoding/) stores a contraction A in the helper-zero block of a unitary. In a simple Hermitian encoding, restrict to an eigenvector of A with eigenvalue x. The helper subspace has dimension two. Applying the block unitary and then a reflection about helper zero produces a rotation whose cosine is x.
+
+The two eigenphases are therefore ±arccos x in radians. Repeat the walk d times: the helper-zero return amplitude follows the Chebyshev polynomial T_d(x). Try different x and d in the lab. This converts matrix information into phase information useful for [quantum signal processing](/learn/qsp/). General qubitization needs a suitable unitary implementation and signal reflection; the lab is the exact simple case. It does not read out every eigenvalue.
 
 </Depth>
 
 <Depth level="engineer">
 
-For $U_x=\begin{pmatrix}x&\sqrt{1-x^2}\\\sqrt{1-x^2}&-x\end{pmatrix}$, $W=ZU_x$ has trace 2x and determinant 1, hence eigenvalues $x\pm i\sqrt{1-x^2}$. Starting with helper 0, its return amplitude after d steps is $T_d(x)$. General qubitization uses suitable access to the block encoding and a signal reflection.
+For $U_x=xZ+\sqrt{1-x^2}X$, $W=ZU_x$ has trace 2x and determinant 1, hence eigenvalues $x\pm i\sqrt{1-x^2}$. Starting with helper 0, its return amplitude after d steps is $T_d(x)$. General qubitization uses suitable access to the block encoding and a signal reflection.
 
 </Depth>
 
 <Lab title="Measure walk eigenphases" intro="Choose an encoded eigenvalue and walk length; watch the rotation and return amplitude.">
-  <GateLab id="qubitization" lab={lab} />
+  <SpectralCurve mode="qubitization" />
 </Lab>
