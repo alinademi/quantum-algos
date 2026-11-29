@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/analog-simulation.ts';
+import EvolutionCurve from '../../components/tools/EvolutionCurve.astro';
 
 <Depth level="kid">
 
-Imagine two connected wells holding one particle. Change the height difference or how strongly the wells connect. The particle's wave moves between the wells. A controlled physical system with that same rule can stand in for a harder one.
+Imagine two tiny bowls connected by a narrow passage. A particle begins in bowl one, but quantum waves allow it to move between the two. If the bowls are the same depth, the particle can transfer completely. If one bowl has a different energy, that transfer can be weaker. Instead of programming a long list of gates, an experimenter can build a real system whose natural motion follows this rule. Then they adjust the coupling and energy difference and measure the results. In the lab, vary the hopping and detuning. Try turning hopping off entirely. The display is a mathematical model of such an experiment, not a reading from actual hardware.
 
 </Depth>
 
 <Depth level="student">
 
-In a two-site single-particle model, hopping J and energy detuning Δ give a two-dimensional Hamiltonian. An analog implementation tunes physical couplings; a digital one compiles gates. Both aim to reproduce selected dynamics and must be checked.
+An analog quantum simulator engineers physical interactions to reproduce a target Hamiltonian directly. For example, a two-site system with one particle can be modeled by H = −JX + ΔZ/2. Hopping J couples the sites, while Δ is their energy difference.
+
+Starting on site 0, exact resonant hopping (Δ = 0 and J nonzero) transfers all probability to site 1 at suitable times. At nonzero detuning, the maximum transfer is generally reduced. Set J to zero: there is no transfer at all. Try these settings in the lab. A digital [quantum simulation](/learn/simulation/) would instead compile an approximation to the evolution into gates, for example with [Trotter formulas](/learn/trotter/). Both approaches need calibration or validation. Neither analogy nor a small ideal calculation demonstrates a hardware advantage.
 
 </Depth>
 
@@ -29,5 +30,5 @@ With $H=-JX+\Delta Z/2$ and start |0⟩, the probability at site 1 is $J^2\sin^2
 </Depth>
 
 <Lab title="Tune two connected sites" intro="Choose hopping, detuning and time; compare site populations.">
-  <GateLab id="analog-simulation" lab={lab} />
+  <EvolutionCurve mode="analog-simulation" />
 </Lab>
