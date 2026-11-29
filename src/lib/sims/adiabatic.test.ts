@@ -41,3 +41,5 @@ test('instantaneous gaps differ from the minimum gap on both paths',()=>{
   close(a[0].gap,Math.sqrt(4+minimum**2));close(a.at(-1)!.gap,a[0].gap);close(a[5].gap,minimum);
  }
 });
+
+test('each displayed refinement difference compares the same time and Hamiltonian',()=>{for(const t of [1,5,20,50,100]){const coarse=path(t),fine=path(t,2000);run('adiabatic',{time:String(t)}).forEach((step,i)=>close(Number(step.rows!.find(r=>r.label.startsWith('Probability change on doubling'))!.value),Math.abs(coarse[i].ground-fine[i].ground),1e-8));}});
