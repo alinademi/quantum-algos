@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/amplitude-estimation.ts';
+import PhaseGrid from '../../components/tools/PhaseGrid.astro';
 
 <Depth level="kid">
 
-Think of a wheel that turns faster when success is more likely. Measuring the angle after several turns can estimate that chance more finely than counting independent successes. The longer rotation is real work, not free information.
+Think of a factory where a machine makes a good part with some unknown chance. Normally you estimate the chance by running many trials and counting good parts. A quantum algorithm asks a different question. If the factory is a coherent circuit that can be run and undone, the good and bad pieces of its wave form a little angle. The algorithm can measure that angle by making it build up over several controlled turns. This is like judging a tiny turn by seeing many turns together. In the lab, choose the original chance and the number of grid points. Notice how the estimates gather near the true chance. This improvement does not come from ordinary samples alone.
 
 </Depth>
 
 <Depth level="student">
 
-With p=sin²θ, a Grover iterate has eigenphases ±θ/π. Apply phase estimation and decode p̂=sin²(πy/M) with M=2^t. The standard algorithm achieves additive error O(1/M) with constant success probability and O(M) coherent queries, compared with O(1/ε²) independent Bernoulli samples for worst-case additive error ε.
+Suppose a reversible preparation puts probability p on a good flag. Repeating and measuring preparations gives a Bernoulli sample each time. To estimate p to additive error ε in the worst case using ordinary independent samples, the cost scales as 1/ε² at fixed confidence.
+
+With coherent access, [amplitude amplification](/learn/amplitude-amplification/) provides a rotation whose angle is set by p. Apply [phase estimation](/learn/phase-estimation/) to it. If its positive phase is θ/π with sin²θ = p, decode a grid result y/B as sin²(πy/B). The other phase gives the same decoding. An ideal standard version achieves error of order 1/B with constant success probability using order B coherent queries. Change B in the lab and inspect the full distribution, not merely the best estimate. Preparation, inversion and controlled calls all matter.
 
 </Depth>
 
@@ -29,5 +30,5 @@ In the phase-estimation formulation, the estimate from y is $\widehat p=\sin^2(\
 </Depth>
 
 <Lab title="Estimate a success chance" intro="Choose p and phase-register size; compute the chance of estimates within a given error.">
-  <GateLab id="amplitude-estimation" lab={lab} />
+  <PhaseGrid mode="amplitude-estimation" />
 </Lab>
