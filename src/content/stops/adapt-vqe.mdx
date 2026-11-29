@@ -28,6 +28,8 @@ The lab starts at |0⟩ and compares X and Y rotations for H = Z + gX. The first
 
 From $|0\rangle$ with $H=Z+gX$, append $R_P(\theta)$ for $P=X$ or $Y$. The derivatives at zero are respectively 0 and $g$. The lab compares the pool and optimizes the selected single rotation analytically when its gradient is nonzero; zero gradients can occur even away from the minimum.
 
+At each iteration, measuring candidate commutator gradients scales with pool size and the Pauli terms needed for each gradient; the chosen operator adds depth and parameters, followed by reoptimization. No general iteration bound or proven quantum advantage over classical adaptive methods exists.
+
 </Depth>
 
 <Lab title="Choose the next operator" intro="Change the coupling and inspect the candidate derivatives and selected trial energy.">
