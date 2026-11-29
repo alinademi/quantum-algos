@@ -1,0 +1,24 @@
+---
+import AlgorithmControls from './AlgorithmControls.astro';
+import {lab} from '../../lib/sims/pell-number-fields.ts';
+---
+<qce-pell-log-line class="tool algorithm-tool">
+ <AlgorithmControls lab={lab}/>
+ <svg class="algorithm-picture" role="img" aria-label="Equal spacing of logarithms of successive units on a number line" viewBox="0 0 340 140"></svg>
+ <p class="algorithm-status tool-readout" aria-live="polite"></p>
+ <dl class="algorithm-data"></dl>
+ <p class="note">Integer x and y and their norms are exact. The logarithms are approximate. The origin corresponds to the unit 1; successive powers are equally spaced on the log ruler.</p>
+</qce-pell-log-line>
+<script>
+ import {lab} from '../../lib/sims/pell-number-fields.ts';
+ import {connect,select,put,textAt,signal,ink,rows} from '../../lib/algorithm-ui.ts';
+ import {row} from '../../lib/sims/gate-lab.ts';
+ class PellLogLine extends HTMLElement{connectedCallback(){const s=select<SVGSVGElement>(this,'svg');connect(this,lab,v=>{
+  const steps=lab.run(v),k=steps.length,period=steps[0].rows!.find(r=>r.label==='Fundamental log period')!.value;
+  s.replaceChildren();put(s,'line',{x1:25,y1:69,x2:315,y2:69,stroke:ink,'stroke-width':2});textAt(s,170,17,'Logarithmic scale: k log u');
+  for(let i=0;i<=k;i++){const x=25+i*290/k;put(s,'circle',{cx:x,cy:69,r:5,fill:signal});textAt(s,x,49,i?'u^'+i:'1');textAt(s,x,92,i?'k='+i:'0');}
+  textAt(s,170,125,'Adjacent spacing ≈ '+period);select(this,'.algorithm-status').textContent='D = '+v.D+'; fundamental log period approximately '+period+'. All displayed powers have norm one.';
+  rows(select(this,'dl'),steps.flatMap((st,i)=>st.rows!.map(r=>row('Power '+(i+1)+': '+r.label,r.value))));
+ });}}
+ if(!customElements.get('qce-pell-log-line'))customElements.define('qce-pell-log-line',PellLogLine);
+</script>
