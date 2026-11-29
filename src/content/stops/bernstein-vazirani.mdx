@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/bernstein-vazirani.ts';
 
 <Depth level="kid">
 
-A secret row of bits tells a box which switches count. The box returns whether an odd number of those switches are on. A normal test can learn one secret bit at a time. Quantum interference makes each position of the secret row appear at once in the final answer.
+Imagine a row of light switches behind a curtain. A secret mask tells the box which switches to pay attention to. You send in a row of bits, and the box answers whether an odd number of the chosen switches are on. Ordinary questions can find the mask one bit at a time: turn on one switch, ask, then move to the next. A quantum question can turn the secret pattern into a pattern of wave signs. When the waves join, the hidden mask comes out as a string of bits. Change the secret mask in the lab and see whether the measured string changes with it. The quantum box answers a special coherent question, not a pile of ordinary ones.
 
 </Depth>
 
 <Depth level="student">
 
-With the promise that f(x) is the parity of the selected input bits, prepare |+⟩ on each input and |−⟩ on the target. The oracle changes the sign of exactly those input strings with odd parity. H on each input decodes the signs. A classical exact algorithm needs n independent parity queries; the quantum one needs one oracle call.
+Suppose a secret n-bit string s defines f(x) as the parity of the positions where both x and s are 1. For s = 101, x = 110 gives 1, since exactly one shared position is on. A classical exact strategy needs n independent parity queries.
+
+Start every input qubit in |+⟩ and the helper in |−⟩. The [phase oracle](/learn/phase-kickback/) multiplies each input amplitude by the corresponding parity sign. These signs are the [Hadamard](/learn/hadamard/) pattern for the secret itself. One Hadamard on each input reverses that pattern, giving s with certainty. Use the lab to toggle a secret bit and follow its effect on the final register. Unlike [Deutsch-Jozsa](/learn/deutsch-jozsa/), the output is the whole hidden string. One oracle call may contain many elementary gates.
 
 </Depth>
 
