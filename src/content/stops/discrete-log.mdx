@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/discrete-log.ts';
 
 <Depth level="kid">
 
-A clock hand jumps by a secret number of steps. If you can compare two ways to go around the clock, quantum interference gives a relation that reveals the jump. The secret is an exponent, not a real-valued logarithm.
+Imagine a dial with moves that never stop cycling. You know the starting mark and the jump rule. Someone makes a secret number of jumps and shows you the final mark. Your job is to recover the number of jumps within one cycle. Going forward is simple; going backward can be very difficult for certain large mathematical dials. A quantum algorithm uses a two dimensional pattern of related jumps. Instead of testing each possible answer, it measures information about the pattern of repeats. In the lab, select a secret and inspect the allowed pairs of frequencies. One pair may be useless, but others tell you the secret. This is why some public key systems need protection against future quantum computers.
 
 </Depth>
 
 <Depth level="student">
 
-For a cyclic group of known order r and generator g, evaluate F(a,b)=g^a h^(−b). If h=g^s, all pairs with a−sb equal modulo r have the same value. Fourier sampling gives relations about s. For prime r, a nonzero first frequency can be inverted to recover s; for composite r more care is needed.
+In a cyclic group of known order r, take generator g and target h = gˢ. The discrete logarithm is s modulo r. We can query the joint function F(a,b) = gᵃ h⁻ᵇ. Because h = gˢ, two input pairs with the same a − sb modulo r yield the same output.
+
+In particular, moving by (s,1) leaves F unchanged. Preparing a superposition of input pairs, then ignoring the function label, leaves a uniform coset of this hidden subgroup. Fourier sampling constrains the measured frequencies (u,v) by su + v = 0 modulo r. For prime r, any nonzero u gives s by ordinary modular inversion. The lab enumerates a tiny example: change the secret and inspect the surviving frequency pairs. Like [Shor](/learn/shor/), this is an instance of the [abelian hidden subgroup problem](/learn/abelian-hsp/).
 
 </Depth>
 
