@@ -1,0 +1,28 @@
+---
+import AlgorithmControls from './AlgorithmControls.astro';
+import {lab} from '../../lib/sims/fermion-mapping.ts';
+---
+<qce-occupation-signs class="tool algorithm-tool">
+ <AlgorithmControls lab={lab}/>
+ <svg class="algorithm-picture" role="img" aria-label="Occupation bits with earlier modes counted for the Jordan-Wigner parity sign, and the algebraic output"></svg>
+ <p class="algorithm-status tool-readout" aria-live="polite"></p><dl class="algorithm-data"></dl>
+ <p class="note">Filled circles mean occupied modes, not probabilities. The dashed box contains the earlier modes. A zero vector is not a valid prepared quantum state.</p>
+</qce-occupation-signs>
+<script>
+ import {lab} from '../../lib/sims/fermion-mapping.ts';
+ import {connect,select,put,textAt,signal,hot,ink,paper,rows} from '../../lib/algorithm-ui.ts';
+ class OccupationSigns extends HTMLElement{connectedCallback(){connect(this,lab,v=>{
+  const s=select<SVGSVGElement>(this,'svg'),j=+v.j,count=v.input.slice(0,j).split('').filter(b=>b==='1').length,sign=count%2?'−1':'+1',create=v.op==='Create',zero=v.input[j]===(create?'1':'0'),x=(k:number)=>80+90*k,a=lab.run(v)[0];
+  s.setAttribute('viewBox','0 0 340 225');s.replaceChildren();textAt(s,10,18,'Input','start');
+  for(let k=0;k<3;k++){put(s,'circle',{cx:x(k),cy:52,r:18,fill:v.input[k]==='1'?signal:paper,stroke:k===j?hot:ink,'stroke-width':k===j?3:1});textAt(s,x(k),83,'mode '+k);}
+  if(j)put(s,'rect',{x:52,y:24,width:56+90*(j-1),height:56,rx:6,fill:'none',stroke:ink,'stroke-dasharray':'4 3'});
+  textAt(s,170,105,'Earlier occupied modes: '+count+'; parity '+sign);textAt(s,170,127,v.op+' at mode '+j+' ↓');
+  if(zero)textAt(s,170,177,'Zero vector (forbidden occupation)');else{
+   const output=v.input.split('');output[j]=create?'1':'0';
+   for(let k=0;k<3;k++)put(s,'circle',{cx:x(k),cy:177,r:18,fill:output[k]==='1'?signal:paper,stroke:k===j?hot:ink,'stroke-width':k===j?3:1});
+   textAt(s,170,213,sign+' × |'+output.join('')+'⟩');
+  }
+  select(this,'.algorithm-status').textContent=a.rows![1].value+'; earlier occupied modes '+count+'.';rows(select(this,'dl'),a.rows!);
+ });}}
+ if(!customElements.get('qce-occupation-signs'))customElements.define('qce-occupation-signs',OccupationSigns);
+</script>

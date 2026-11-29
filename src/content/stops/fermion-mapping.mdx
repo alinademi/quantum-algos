@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/fermion-mapping.ts';
+import OccupationSigns from '../../components/tools/OccupationSigns.astro';
 
 <Depth level="kid">
 
-Imagine seats for particles. Each seat can be empty or full. Swapping the order in which two fermions are added changes a sign. A qubit encoding needs to keep track of that sign, not just fill seats.
+Imagine filling a row of marked seats. Each seat can hold at most one particle of a certain kind. Adding a particle to an empty seat sounds easy: flip its label from empty to full. But electrons have a strange rule. Exchanging two identical electrons changes the sign of their mathematical wave, so which earlier seats are filled matters when adding or removing one. A mapping to qubits must preserve that sign rule, not just the occupancy. In the lab, fill different seats and try adding a particle. Count the occupied seats before the target. Sometimes the sign changes; sometimes the operation gives zero. These signs are amplitudes, not negative chances of occupying a seat.
 
 </Depth>
 
 <Depth level="student">
 
-Use qubit 0 for an empty mode and 1 for an occupied mode. Creating a fermion in mode j changes an empty bit to 1, but multiplies the amplitude by −1 when the number of occupied earlier modes is odd. If the mode is already occupied the result is zero.
+In an occupation-number description, each fermionic mode is empty or occupied. Represent those choices on qubits as 0 and 1. Fermion creation and annihilation operators must anticommute on different modes, unlike simple qubit flips on separate wires.
+
+The Jordan-Wigner mapping attaches a string of [Pauli Z](/learn/pauli/) operators on all earlier modes. The sign is minus when the number of occupied earlier modes is odd. On the selected mode, creation changes 0 to 1 and kills an already occupied state; annihilation reverses this. Test occupations in the lab and see the resulting algebraic vector. These are nonunitary operators, not legal gates alone. Combining them into Hermitian Hamiltonians yields sums of Pauli strings that can be simulated, as in [electronic structure](/learn/electronic-structure/). Other mappings redistribute the parity bookkeeping.
 
 </Depth>
 
@@ -29,5 +30,5 @@ The Jordan-Wigner map is $a_j^\dagger=(\prod_{k<j}Z_k)(X_j-iY_j)/2$ and $a_j=(a_
 </Depth>
 
 <Lab title="Track occupation signs" intro="Choose an occupation string, mode and operator; inspect the exact output or zero result.">
-  <GateLab id="fermion-mapping" lab={lab} />
+  <OccupationSigns />
 </Lab>
