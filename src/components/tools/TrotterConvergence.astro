@@ -1,0 +1,26 @@
+---
+import AlgorithmControls from './AlgorithmControls.astro';
+import {lab} from '../../lib/sims/trotter.ts';
+---
+<qce-trotter-convergence class="tool algorithm-tool">
+ <AlgorithmControls lab={lab}/>
+ <div class="algorithm-legend"><span><i></i>First order</span><span><i class="other"></i>Second order</span></div>
+ <svg class="algorithm-picture" role="img" aria-label="First and second order vector errors as slice count increases"></svg>
+ <p class="algorithm-status tool-readout" aria-live="polite"></p>
+ <p class="note">Vertical axis is log₁₀(norm of the state-vector error), clipped at −12 for exact or smaller errors. Horizontal axis is log₂(slice count). This is error on the chosen input, not a worst-case operator bound.</p>
+ <details><summary>Errors and cost by formula</summary><dl class="algorithm-data"></dl></details>
+</qce-trotter-convergence>
+<script>
+ import {lab} from '../../lib/sims/trotter.ts';
+ import {connect,select,linePlot,rows,fmt} from '../../lib/algorithm-ui.ts';
+ import {abs2,sub} from '../../lib/quantum.ts';
+ import {row} from '../../lib/sims/gate-lab.ts';
+ const errors=(v:Record<string,string>)=>{const [a,b]=lab.run(v);return Math.sqrt(a.state!.reduce((s,x,i)=>s+abs2(sub(x,b.state![i])),0));};
+ class TrotterConvergence extends HTMLElement{connectedCallback(){const s=select<SVGSVGElement>(this,'svg');connect(this,lab,v=>{
+  const methods=['First order','Second order'],rs=[1,2,4,8,16,32],all=methods.map(method=>rs.map(r=>errors({...v,method,r:String(r)})));
+  const log=(x:number)=>Math.max(-12,Math.log10(Math.max(x,1e-12))),selected=errors(v);
+  linePlot(s,all.map((a,i)=>({points:a.map((y,j)=>({x:j,y:log(y)})),dash:i===1})),{x0:0,x1:5,y0:Math.min(-4,Math.floor(Math.min(...all.flat().map(log)))),y1:1},'log₂(slices)','log₁₀(error)',[{x:Math.log2(+v.r),y:log(selected)}]);
+  select(this,'.algorithm-status').textContent=v.method+', '+v.r+' slices: vector error '+fmt(selected)+'.';rows(select(this,'dl'),rs.flatMap((r,j)=>methods.map((m,i)=>row(r+' slices · '+m,all[i][j]))));
+ });}}
+ if(!customElements.get('qce-trotter-convergence'))customElements.define('qce-trotter-convergence',TrotterConvergence);
+</script>
