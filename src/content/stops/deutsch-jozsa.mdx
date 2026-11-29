@@ -28,6 +28,8 @@ Prepare the input register in equal superposition and the helper in |−⟩. One
 
 With $N=2^n$, the final input amplitude at $z$ is $N^{-1}\sum_x(-1)^{f(x)+x\cdot z}$, with the dot product mod 2. At $z=0$ this is $1-2w/N$, where w is the number of ones. It is ±1 for a constant function and 0 for a balanced one. The lab includes an off-promise function to show why the conclusion then fails. This is a query-complexity statement, not a gate-count claim.
 
+One quantum query suffices under the constant-or-balanced promise, with O(n) additional single-qubit gates. Exact deterministic classical decision needs 2^(n−1)+1 queries in the worst case; randomized bounded-error sampling needs only O(1) at fixed confidence. Oracle construction is excluded.
+
 </Depth>
 
 <Lab title="Make the zero result disappear" intro="Choose the input width and function; compare the zero-string probability, including an off-promise case.">
