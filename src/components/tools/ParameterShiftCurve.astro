@@ -16,7 +16,7 @@ import {lab} from '../../lib/sims/parameter-shift.ts';
  class ParameterShiftCurve extends HTMLElement{connectedCallback(){const s=select<SVGSVGElement>(this,'svg');connect(this,lab,v=>{
   const t=+v.theta,x0=t-180,x1=t+180,steps=lab.run(v),f=(x:number)=>Math.cos(deg(x)),p={x:t+90,y:f(t+90)},m={x:t-90,y:f(t-90)},c={x:t,y:f(t)};
   linePlot(s,[{points:Array.from({length:101},(_,i)=>{const x=x0+(x1-x0)*i/100;return {x,y:f(x)};})},{points:[m,p],dash:true}],{x0,x1,y0:-1,y1:1},'Angle (degrees)','Expectation',[m,c,p]);
-  select(this,'.algorithm-status').textContent='f(θ+90°) = '+fmt(p.y)+', f(θ−90°) = '+fmt(m.y)+'. Half difference = '+fmt((p.y-m.y)/2)+' per radian.';
+  select(this,'.algorithm-status').textContent='Start: |0⟩ before each shifted rotation. f(θ+90°) = '+fmt(p.y)+', f(θ−90°) = '+fmt(m.y)+'. Half difference = '+fmt((p.y-m.y)/2)+' per radian.';
   rows(select(this,'dl'),[row('Positive shifted expectation',p.y),row('Negative shifted expectation',m.y),...steps.at(-1)!.rows!]);
  });}}
  if(!customElements.get('qce-parameter-shift-curve'))customElements.define('qce-parameter-shift-curve',ParameterShiftCurve);
