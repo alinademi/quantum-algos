@@ -11,7 +11,7 @@ import TrotterConvergence from '../../components/tools/TrotterConvergence.astro'
 
 <Depth level="kid">
 
-Try following two dance instructions at once: turn a little to the left about one axis, and tip about another. Doing the first whole movement and then the second may not look like performing both together. But you can alternate tiny pieces of each movement. As the pieces get smaller, the path usually comes closer to the intended combined motion. A more balanced recipe begins and ends each piece with half of the first turn. In the lab, change how many pieces you use and compare the resulting states with the exact motion. Sometimes a few large pieces happen to match at a particular setting. That does not make the approximation exact for all times.
+Try following two dance instructions at once: turn a little to the left about one axis, and tip about another. Doing the first whole movement and then the second may not look like performing both together. But you can alternate tiny pieces of each movement. As the pieces get smaller, the path usually comes closer to the intended combined motion. A more balanced recipe begins and ends each piece with half of the first turn. In the lab, change how many pieces you use and compare the resulting states with the exact motion. Compare errors for the two recipes at the same time; neither formula is generally exact after finitely many pieces.
 
 </Depth>
 
@@ -25,7 +25,7 @@ The first-order product formula approaches the desired [Hamiltonian evolution](/
 
 <Depth level="engineer">
 
-For fixed bounded A, B and t, Lie-Trotter error is $O(t^2/r)$ as r grows, and the symmetric second-order formula error is $O(t^3/r^2)$; constants involve commutators and norms. The lab compares exact one-qubit state vectors with both formulas, using squared state overlap and a phase-sensitive vector difference. These are not worst-case operator-norm bounds.
+For fixed bounded A, B and t, Lie-Trotter error is $O(t^2/r)$ as r grows, and the symmetric second-order formula error is $O(t^3/r^2)$; constants involve commutators and norms. A symmetric Suzuki formula of order $2k$ has error $O(t^{2k+1}/r^{2k})$ for fixed bounded terms and fixed order. The first-order two-term circuit uses 2r term exponentials; the symmetric second-order circuit uses 3r before merging adjacent half steps, or 2r+1 after merging. These gate counts assume each term evolution is available; classical exact dense evolution costs exponential resources in qubit number in general, while special models can be efficient. The lab compares exact one-qubit state vectors with both formulas, using squared state overlap and a phase-sensitive vector difference. These are not worst-case operator-norm bounds.
 
 </Depth>
 
