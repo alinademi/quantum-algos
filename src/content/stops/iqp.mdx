@@ -28,7 +28,7 @@ Diagonal phase gates change amplitude directions but not their magnitudes in tha
 
 For a diagonal $D$, $U=H^{\otimes n}DH^{\otimes n}$. The lab uses rotations $e^{-iaZ}$ and $e^{-ibZZ}$, changes their order, and compares final states. It is an exact small simulation, not a demonstration of hardness.
 
-The quantum circuit uses Hadamards and polynomially many commuting diagonal gates when specified succinctly. [Bremner, Jozsa and Shepherd](https://arxiv.org/abs/1005.1407) show that polynomial-time classical sampling for all uniform IQP circuit families, exactly or with multiplicative factor $c<\sqrt2$, would collapse the polynomial hierarchy to its third level. Additive-error approximate sampling needs stronger assumptions; some restricted IQP circuits are easy.
+The quantum circuit uses Hadamards and polynomially many commuting diagonal gates when specified succinctly. [Bremner, Jozsa and Shepherd](https://arxiv.org/abs/1005.1407) show that polynomial-time classical sampling for all uniform IQP circuit families, exactly or with multiplicative factor $c<\sqrt2$, would collapse the polynomial hierarchy to its third level. [Bremner–Montanaro–Shepherd (2016)](https://arxiv.org/abs/1504.07999) give conditional hardness at constant additive sampling error using average-case conjectures. Their [2017 work](https://arxiv.org/abs/1610.01808) also gives an efficient classical sampler for sufficiently anti-concentrated IQP distributions with fixed independent output noise per qubit; specially error-corrected circuits can evade that conclusion.
 
 Prerequisites used by this method: [Phase gates](/learn/phase-gates/).
 
