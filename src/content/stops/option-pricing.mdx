@@ -27,6 +27,10 @@ For strike 100 the two payoffs are 0 and 20, giving model price 10. Scale the pa
 
 Here $S_0=100$, up/down values 120 and 80, zero risk-free rate and equal risk-neutral probabilities. For strike $K$ between 80 and 120, the call pays $120-K$ in the up branch, zero otherwise. Divide payoff by 40 for a flag probability; multiply the estimated mean by 40. This is a toy model, not a market quote.
 
+For a bounded payoff scaled by L, estimating its expectation to additive error ε takes O(L/ε) coherent amplitude-estimation queries versus O(L²/ε²) independent bounded-variance samples in the worst case. Reversible path distribution preparation, payoff arithmetic and error correction can dominate; classical variance reduction and model-specific formulas may be much cheaper.
+
+Prerequisites used by this method: [State preparation](/learn/state-prep/).
+
 </Depth>
 
 <Lab title="Two-outcome call" intro="Change strike and estimation resolution. Compare decoded prices with the exact model value.">
