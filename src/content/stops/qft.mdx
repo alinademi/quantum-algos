@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/qft.ts';
 
 <Depth level="kid">
 
-Think of a repeating pattern in a row. A Fourier transform changes the way you describe the pattern: instead of positions, you see how often it repeats. Quantum circuits can do this to amplitudes. The final meter gives one frequency, not the whole chart.
+Listen to a short piece of music. At each moment there is a loudness and a wave direction, but it can be hard to tell which notes make up the whole sound. A Fourier transform changes the description from moments to frequencies. Quantum states have waves too, represented by numbers rather than sound. Imagine many little arrows pointing in different directions. The quantum Fourier transform combines them so that some patterns reinforce each other at particular outputs. Try a basis input in the lab, then a regular pattern. One spreads the odds evenly; the other can make clear peaks. We only get a sample when we measure the output, not a free copy of every frequency.
 
 </Depth>
 
 <Depth level="student">
 
-The n-qubit QFT acts on N=2^n amplitudes. H gates and controlled phases make it, followed by swaps to put bits in the chosen order. A basis input gives equal odds in the output basis; a periodic equal-amplitude input can make sharp peaks. The inverse transform reverses the operation.
+The [Fourier transform](/learn/discrete-fourier/) changes a sequence into its frequency components. Its quantum form, QFT, applies the same normalized linear transformation to the amplitudes of an n-qubit register with N = 2ⁿ possible values.
+
+A single basis input transforms into an equal-magnitude state whose phases depend on the input. It does not produce a single frequency with certainty. In contrast, if an input has a regular periodic pattern of amplitudes, contributions can add at particular frequencies. Use the lab to compare these cases. The circuit uses [Hadamard](/learn/hadamard/) gates and controlled phase rotations, then swap gates to put the bits in order. It takes quadratic gate count in n for the standard exact circuit with those rotations. The inverse QFT is essential to [phase estimation](/learn/phase-estimation/). Measuring the register returns just one frequency label.
 
 </Depth>
 
