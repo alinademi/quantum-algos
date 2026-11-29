@@ -27,6 +27,10 @@ For a product state made of independent Y rotations, the expectation of Z on eve
 
 For a product of independent Y rotations and global $Z^{\otimes n}$, the gradient in the first angle is $-\sin\theta_1\prod_{j=2}^n\cos\theta_j$. With independent uniform angles its mean is 0 and variance $2^{-n}$. For the local first-qubit cost the variance is 1/2. This exact example does not require a random entangling circuit.
 
+An exponentially small gradient variance can imply exponentially many shots to resolve typical gradients with fixed signal-to-noise ratio, even if each shifted expectation is cheap. Local costs and circuit structure can avoid this in some models, but those same restrictions can enable classical simulation. No universal training speedup follows.
+
+Prerequisites used by this method: [Variational circuits](/learn/variational/).
+
 </Depth>
 
 <Lab title="Gradient concentration" intro="Change the number of qubits. Compare the global and local gradient variance over the angle ensemble.">
