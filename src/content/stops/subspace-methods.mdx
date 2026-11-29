@@ -28,6 +28,8 @@ The lab uses four basis states of energies 0, 1, 2 and 3. Keep the energy-1 vect
 
 For orthonormal trial vectors collected in $V$, diagonalize $V^\dagger HV$. With nonorthogonal states, the overlap matrix enters as a metric and ill-conditioning matters. Here $H=\operatorname{diag}(0,1,2,3)$; one fixed vector and one rotating vector make an orthonormal two-dimensional trial space.
 
+For a k-vector subspace, estimating all Hamiltonian/overlap entries needs O(k²) matrix elements (with Pauli measurement and state access costs per element). Dense classical diagonalization costs O(k³) arithmetic; large or nearly dependent subspaces can be costly or unstable. Quantum state sampling does not prove a general better eigensolver.
+
 </Depth>
 
 <Lab title="Projected spectrum" intro="Choose how much of the true ground-state direction enters the trial space and compare Ritz energies.">
