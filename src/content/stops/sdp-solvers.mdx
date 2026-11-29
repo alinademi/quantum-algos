@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/sdp-solvers.ts';
+import FeasibleInterval from '../../components/tools/FeasibleInterval.astro';
 
 <Depth level="kid">
 
-Choose a mixture of two options. A rule limits the amount of one option, and you try to earn the most points.
+Imagine choosing a recipe made from two ingredients, but a rule limits how much of the second ingredient you may use. If the second ingredient earns the most points, the best recipe uses exactly as much as the rule allows. There is a simple way to prove it is best: no valid recipe can have more. Some optimization problems replace the two proportions with an entire matrix describing a quantum mixture. Such problems can have many rules at once. In the lab, move the allowed limit and choose a candidate mixture. Check if it is valid and compare its score with the best possible score. The tiny example is easy; general matrix optimization may require sophisticated algorithms.
 
 </Depth>
 
 <Depth level="student">
 
-Semidefinite programming optimizes a linear matrix functional under linear constraints and positive semidefiniteness. Quantum algorithms can use Gibbs-state preparation and specialized access models.
+A semidefinite program optimizes a linear function of a positive semidefinite matrix subject to linear constraints. Quantum density matrices are positive semidefinite and have trace one, making them natural variables for some formulations.
+
+In the lab, take a two-level density matrix with probability p on state 1. Maximize that probability subject to p at most c. A feasible choice p = c achieves the upper bound, so it is optimal. The lab distinguishes candidate feasibility from objective value, and the constraint itself certifies the bound. Quantum SDP solver proposals can use tools such as [Gibbs sampling](/learn/gibbs-sampling/) and [amplitude estimation](/learn/amplitude-estimation/) with particular oracle models. Outputting a full dense classical matrix may be expensive. This simple certificate illustrates an SDP objective, not a simulation of a quantum solver.
 
 </Depth>
 
@@ -29,5 +30,5 @@ For $\rho\succeq0$, $\operatorname{Tr}\rho=1$, constrain $\rho_{11}\le c$ and ma
 </Depth>
 
 <Lab title="Primal bound" intro="Change the constraint and compare candidate mixtures with the certified objective bound.">
-  <GateLab id="sdp-solvers" lab={lab} />
+  <FeasibleInterval />
 </Lab>

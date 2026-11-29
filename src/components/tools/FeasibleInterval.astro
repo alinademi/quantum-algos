@@ -1,0 +1,24 @@
+---
+import AlgorithmControls from './AlgorithmControls.astro';
+import {lab} from '../../lib/sims/sdp-solvers.ts';
+---
+<qce-feasible-interval class="tool algorithm-tool">
+ <AlgorithmControls lab={lab}/>
+ <svg class="algorithm-picture" role="img" aria-label="Feasible interval from zero to constraint bound with chosen candidate and optimum"></svg>
+ <p class="algorithm-status tool-readout" aria-live="polite"></p><dl class="algorithm-data"></dl>
+ <p class="note">The diagonal density matrix has nonnegative entries 1−p and p. This one-variable example is a feasibility certificate, not a general semidefinite programming solver.</p>
+</qce-feasible-interval>
+<script>
+ import {lab} from '../../lib/sims/sdp-solvers.ts';
+ import {connect,select,put,textAt,signal,hot,ink,paper,rows} from '../../lib/algorithm-ui.ts';
+ class FeasibleInterval extends HTMLElement{connectedCallback(){connect(this,lab,v=>{
+  const p=+v.p,c=+v.c,s=select<SVGSVGElement>(this,'svg'),x=(t:number)=>30+280*t;s.setAttribute('viewBox','0 0 340 150');s.replaceChildren();
+  put(s,'line',{x1:x(0),y1:70,x2:x(1),y2:70,stroke:ink,'stroke-width':2});put(s,'line',{x1:x(0),y1:70,x2:x(c),y2:70,stroke:signal,'stroke-width':9});
+  for(let i=0;i<=4;i++){const z=i/4;put(s,'line',{x1:x(z),y1:76,x2:x(z),y2:82,stroke:ink});textAt(s,x(z),95,String(z));}
+  put(s,'circle',{cx:x(c),cy:70,r:7,fill:paper,stroke:signal,'stroke-width':3});textAt(s,Math.max(50,Math.min(290,x(c))),31,'Optimum '+c);put(s,'line',{x1:x(c),y1:36,x2:x(c),y2:60,stroke:signal});
+  put(s,'path',{d:'M'+x(p)+' 79l-7 12h14z',fill:hot});textAt(s,Math.max(50,Math.min(290,x(p))),121,'Candidate '+p);
+  select(this,'.algorithm-status').textContent='Candidate '+p+(p<=c?' is feasible.':' violates p ≤ '+c+'.')+' Certified maximum: '+c+'.';
+  rows(select(this,'dl'),lab.run(v).flatMap(a=>a.rows??[]));
+ });}}
+ if(!customElements.get('qce-feasible-interval'))customElements.define('qce-feasible-interval',FeasibleInterval);
+</script>
