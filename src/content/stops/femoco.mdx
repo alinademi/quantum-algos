@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/femoco.ts';
+import ResourceThroughput from '../../components/tools/ResourceThroughput.astro';
 
 <Depth level="kid">
 
-Imagine a giant chemistry calculation with millions or billions of special instructions. Even if each instruction is simple, a machine has to supply them fast enough and keep errors under control. A smaller instruction budget can make a huge difference.
+Imagine planning to build an enormous machine out of special parts. Even if the number of parts is known, the build time depends on how quickly factories deliver them. Some parts require many smaller machines to make them reliably. Quantum chemistry has a similar planning problem. A famous molecule involved in nitrogen fixation has inspired estimates of how large a quantum computation might need to be. The estimates have changed as people invented better algorithms and models. In the lab, change the hypothetical number of resource units and the supply rate. The time shown is a lower bound if that supply is the slowest part. It is not a prediction that a current machine can finish the molecule.
 
 </Depth>
 
 <Depth level="student">
 
-Reiher et al. (2017) reported estimates above 10^14 T gates for an active-space FeMoco model; Lee et al. (2021) developed more efficient tensor-hypercontraction estimates for specific Hamiltonians. These are resource projections, not completed computations. Gate types and accuracy assumptions must be compared consistently.
+FeMoco is the iron-molybdenum cofactor in nitrogenase. Quantum resource studies of its electronic Hamiltonian estimate the cost of obtaining useful energies in selected active-space models. They are calculations of required resources, not demonstrations of a complete simulation.
+
+Reiher and colleagues studied fault-tolerant chemistry costs in 2017. Later work including Lee and colleagues' 2021 tensor-hypercontraction study reduced projected costs for specific models. Comparing numbers requires checking precision, active space, gate type and fault-tolerant assumptions. A count of T gates is not automatically a count of Toffoli gates. In the lab, divide an illustrative resource count by an illustrative supply rate to see a throughput lower bound. [Logical qubits](/learn/logical-qubits/) and physical overhead are separate, and [electronic structure](/learn/electronic-structure/) algorithms still require suitable trial states.
 
 </Depth>
 
@@ -29,5 +30,5 @@ If a computation needs C instances of a resource and a factory supplies R per se
 </Depth>
 
 <Lab title="Estimate a supply-limited runtime" intro="Change illustrative gate budget and gate supply rate; calculate seconds and days.">
-  <GateLab id="femoco" lab={lab} />
+  <ResourceThroughput />
 </Lab>
