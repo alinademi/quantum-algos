@@ -5,7 +5,7 @@ import {lab} from '../../lib/sims/regev-factoring.ts';
 <qce-lattice-relations class="tool algorithm-tool">
  <AlgorithmControls lab={lab}/>
  <svg class="algorithm-picture" role="img" aria-label="Grid of exponent pairs colored by modular root type" viewBox="0 0 340 340"></svg>
- <p class="note">Each cell contains the residue aⁱ bʲ modulo N. A solid outline marks x² = 1; a double outline marks a useful root (neither 1 nor −1). The origin is excluded from the relation count. This is classical enumeration, not quantum lattice sampling.</p>
+ <p class="note">Each cell contains the residue aⁱ bʲ modulo N. A solid outline marks x² = 1; a double outline marks a useful root (neither 1 nor −1). The origin is excluded from the squared-residue relation count. This is classical enumeration, not quantum lattice sampling.</p>
  <p class="algorithm-status tool-readout" aria-live="polite"></p>
  <dl class="algorithm-data"></dl>
 </qce-lattice-relations>
@@ -26,7 +26,7 @@ import {lab} from '../../lib/sims/regev-factoring.ts';
     textAt(s,X+cell/2,Y+cell/2+4,String(x),'middle',B>8?9:12);
    }}
    select(this,'.algorithm-status').textContent='Classical input: N = '+N+', bases '+v.bases+', exponent grid begins at (0,0). '+relations+' nonzero exponent pairs give square roots of 1; '+useful+' are useful for splitting '+N+'.';
-   rows(select(this,'dl'),[row('Exponent pairs',B*B),row('Relations',relations),row('Useful pairs',useful),...records]);
+   rows(select(this,'dl'),[row('Exponent pairs',B*B),row('Squared-residue relations',relations),row('Useful pairs',useful),...records]);
   });
  }}
  if(!customElements.get('qce-lattice-relations'))customElements.define('qce-lattice-relations',LatticeRelations);

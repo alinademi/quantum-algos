@@ -75,6 +75,6 @@ test('Regev relation counts agree with direct modular integer enumeration',()=>{
  for(const N of [15,21,35])for(const bases of ['2,11','4,13','2,13'])for(const B of [4,8,12]){
   const [a,b]=bases.split(',').map(BigInt);let n=0;
   for(let i=0;i<B;i++)for(let j=0;j<B;j++)if(i||j){const x=(a**BigInt(i)*b**BigInt(j))%BigInt(N);if(x*x%BigInt(N)===1n)n++;}
-  const s=run('regev-factoring',{N:String(N),bases,bound:String(B)})[0];assert.equal(Number(s.rows!.find(x=>x.label==='Even-power relations')!.value),n);
+  const s=run('regev-factoring',{N:String(N),bases,bound:String(B)})[0];assert.equal(Number(s.rows!.find(x=>x.label==='Squared-residue relations')!.value),n);
  }
 });
