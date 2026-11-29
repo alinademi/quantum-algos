@@ -28,6 +28,10 @@ Start the input at 0 and a helper at 1. Apply [Hadamard](/learn/hadamard/) to bo
 
 For $U_f|x,y\rangle=|x,y\oplus f(x)\rangle$, the target $|-\rangle$ is unchanged and the input becomes $((-1)^{f(0)}|0\rangle+(-1)^{f(1)}|1\rangle)/\sqrt2$. After H, the amplitudes are half the sum and difference of these signs. The measured bit is $f(0)\oplus f(1)$ with certainty. Classical deterministic or zero-error decision needs two queries; a random one-query guess is not an exact solution.
 
+One coherent oracle call plus three Hadamards solves the promised binary task exactly; a classical zero-error algorithm needs both evaluations. This constant-sized query separation is not an asymptotic runtime advantage.
+
+Prerequisites used by this method: [Interference](/learn/interference/).
+
 </Depth>
 
 <Lab title="Test one hidden rule" intro="Choose all four truth tables; follow H, the oracle and H, and inspect the measured input.">
