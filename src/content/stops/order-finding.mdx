@@ -1,6 +1,6 @@
 ---
 description: "Find the modular order from phase-estimation samples and rational reconstruction."
-answer: "Order finding estimates the least positive r with a^r≡1 mod N for gcd(a,N)=1, using Fourier or phase-estimation samples."
+answer: "Order finding uses phase estimation on modular multiplication and continued fractions to recover the least positive r with a^r≡1 mod N when gcd(a,N)=1."
 myth:
   claim: "A single Fourier peak always gives the full order."
   truth: "A peak may encode a reduced fraction s/r; repeat and verify candidate denominators."
@@ -11,7 +11,7 @@ import ModularOrbit from '../../components/tools/ModularOrbit.astro';
 
 <Depth level="kid">
 
-Start with a number on a clock with fifteen positions. Each turn doubles the number and wraps it back into the clock. Starting at 1, the sequence reads 1, 2, 4, 8, and then 1 again. It takes four turns before the starting number returns. That is the order. Finding the return time of a huge clock by walking around it can take a very long time. A quantum method reads clues about the repetition using waves: related phases line up like beats in music. The lab makes the clock small so you can see the whole loop. Change the multiplier and the clock size. A single phase clue may not tell you the full loop length.
+Start with a number on a clock with fifteen positions. Each turn doubles the number and wraps it back into the clock. Starting at 1, the sequence reads 1, 2, 4, 8, and then 1 again. It takes four turns before the starting number returns. That is the order. Finding the return time of a huge clock by walking around it can take a very long time. A quantum method reads clues about the repetition using waves: related phases line up like beats in music. A phase estimate tells you part of a turn. A method called continued fractions finds a simple fraction from that estimate to guess the loop length. The lab shows the small clock’s full loop. Change the multiplier and the clock size. A single phase clue may not tell you the full loop length.
 
 </Depth>
 
@@ -25,7 +25,7 @@ Modular multiplication is reversible because a has a modular inverse; it therefo
 
 <Depth level="engineer">
 
-In the orbit basis $|a^k\bmod N\rangle$, multiplication shifts k to k+1 modulo r; eigenvalues are $e^{2\pi i s/r}$. Starting at 1 weights each phase by 1/r. The lab calculates the exact finite-register mixture of QPE distributions for small N, not an efficient modular arithmetic circuit. With error below $1/(2r^2)$, a reduced phase fraction occurs among the continued-fraction convergents. Recover the order via repetitions and checks.
+In the orbit basis $|a^k\bmod N\rangle$, multiplication shifts k to k+1 modulo r; eigenvalues are $e^{2\pi i s/r}$. Starting at 1 weights each phase by 1/r; explicitly $|u_s\rangle=r^{-1/2}\sum_{k=0}^{r-1}e^{-2\pi isk/r}|a^k\bmod N\rangle$. The lab calculates the exact finite-register mixture of QPE distributions for small N, not an efficient modular arithmetic circuit. With error below $1/(2r^2)$, a reduced phase fraction occurs among the continued-fraction convergents. Correct reduced denominators divide r, and the least common multiple of enough independent ones is likely to equal r. Check candidate orders by modular exponentiation; an accepted multiple is not automatically minimal.
 
 For n-bit N, choose t about 2n (plus confidence bits) to resolve phases to order 1/N², with modular repeated squaring implementing controlled powers. Schoolbook arithmetic gives O(n³) gates per circuit (up to rotation synthesis); continued fractions and verification are polynomial in n. Direct classical orbit enumeration can require order r, exponential in n; this is not a lower bound on all classical order algorithms.
 
@@ -33,6 +33,6 @@ Prerequisites used by this method: [Continued fractions](/map/#continued-fractio
 
 </Depth>
 
-<Lab title="Find a repeating remainder" intro="Select a coprime base and modulus; see the orbit, phase mixture and candidate fractions at each measured peak.">
+<Lab title="Find a repeating remainder" intro="Select a coprime base, modulus and four or six counting bits; see the classically enumerated orbit, exact phase probabilities and convergents for the six highest-probability outcomes.">
   <ModularOrbit mode="order-finding" />
 </Lab>
