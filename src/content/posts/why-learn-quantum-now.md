@@ -7,11 +7,11 @@ author: Quantum Computing Era
 
 ## The hardware got serious
 
-In December 2024, Google showed that adding qubits to its Willow chip made errors go down, not up. That is the key step toward error correction, and every major lab is now chasing it.
+In 2024, [Google demonstrated below-threshold surface-code error correction](https://arxiv.org/abs/2408.13687). Each increase of two in code distance suppressed logical error per cycle by a factor of 2.14 ± 0.02. The distance-7, 101-qubit memory had 0.143% ± 0.003% logical error per cycle.
 
 ## Encryption is already changing
 
-In August 2024, NIST published its first post-quantum encryption standards. Banks, browsers and governments are moving to them now, because data stolen today could be decrypted later by a large quantum computer.
+In August 2024, NIST published three post-quantum cryptography standards: [FIPS 203 (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final) for key encapsulation and [FIPS 204 (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final) and [FIPS 205 (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final) for digital signatures.
 
 > Quantum computing is no longer only a physics topic. It is a software and security topic too.
 
@@ -21,4 +21,4 @@ Most ideas in quantum computing come down to a few rules about amplitudes. Our l
 
 ## Where to start
 
-Start with [Superposition](/learn/superposition/), the first open stop on the Physics line.
+Start with [Probabilistic bits](/learn/probabilistic-bits/) to learn ordinary probability, then try [Double slit](/learn/double-slit/) and [Qubit](/learn/qubit/).
