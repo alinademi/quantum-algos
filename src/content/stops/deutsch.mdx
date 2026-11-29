@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/deutsch.ts';
 
 <Depth level="kid">
 
-Imagine a box with one switch and a hidden rule. A normal test reads the answer for one switch position. To know if the two answers match you need both. A quantum test sends two amplitudes through the rule and joins them. They add or cancel. The meter tells you whether the answers match, not what the two answers are.
+Imagine a strange box with two buttons, left and right. Each button lights a lamp either red or blue. Your job is not to learn each color. You only need to find out whether the two buttons give the same color or different colors. With an ordinary box, one press leaves you guessing. With a quantum box, you can send two parts of a wave through the two choices, then join the waves. The result tells you whether the colors match. In the lab, try all four possible ways to paint the lamps. The first qubit always tells you the answer. The box must let you use the two choices coherently; an ordinary lamp cannot do this.
 
 </Depth>
 
 <Depth level="student">
 
-Start the two qubits as |0⟩|1⟩. H on both gives |+⟩|−⟩. A reversible oracle flips the second qubit if f(x)=1. Phase kickback puts a minus sign on each marked input. H on the first qubit gives 0 for a constant function, 1 for a balanced function. The oracle counts as one query even if its circuit contains several gates.
+A one-bit function has two outputs, f(0) and f(1). There are four possible functions. The aim is to distinguish the two constant functions (outputs agree) from the two balanced ones (outputs differ), rather than learn both outputs.
+
+Start the input at 0 and a helper at 1. Apply [Hadamard](/learn/hadamard/) to both. The [oracle](/learn/oracles/) flips the helper according to the function. Because the helper is in |−⟩, the flip gives the input component a minus sign and leaves the helper state intact. This is [phase kickback](/learn/phase-kickback/). A final Hadamard makes the two input components add or cancel. Measure the input: 0 means constant, 1 means balanced. The quantum decision uses one coherent oracle call; an exact classical decision needs two. [Deutsch-Jozsa](/learn/deutsch-jozsa/) extends this puzzle.
 
 </Depth>
 
