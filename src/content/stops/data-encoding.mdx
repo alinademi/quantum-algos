@@ -1,6 +1,6 @@
 ---
 description: "Compare basis, angle, and normalized amplitude encodings of the same kind of data."
-answer: "Data encoding maps classical inputs into basis states, rotation angles or normalized amplitudes; state preparation and readout costs depend on the chosen map."
+answer: "Data encoding maps classical inputs into basis states, rotation angles or normalized amplitudes; compact state size does not guarantee cheap data loading or readout."
 myth:
   claim: "Amplitude encoding loads an arbitrary huge classical data set in logarithmic time."
   truth: "Compact state size does not imply cheap preparation or cheap extraction."
@@ -11,13 +11,13 @@ import EncodingComparison from '../../components/tools/EncodingComparison.astro'
 
 <Depth level="kid">
 
-Imagine three ways to tell a machine about a number. You can label a switch with it, turn a dial by an angle, or give part of a wave a weight. The same numbers can lead to very different pictures depending on which method you choose. With weights, you must scale the whole wave so its total probability is one. That means doubling all the original numbers does not change the resulting wave. In the lab, choose a pair of numbers and compare the three encodings. The information you can retrieve changes too. A quantum experiment gives a measurement result, not the original data list for free. Loading and reading the data are both real jobs.
+Imagine three ways to tell a machine about a number. Basis encoding sets switches from data bits. Angle encoding turns dials that set the quantum state. Amplitude encoding gives parts of a wave different weights. The same numbers can lead to very different pictures depending on which method you choose. With weights, you must scale the whole wave so its total probability is one. That means doubling all the original numbers does not change the resulting state. In the lab, choose a pair of numbers and compare the three encodings. The information you can retrieve changes too. A quantum experiment gives a measurement result, not the original data list for free. Loading each weight of a long list takes work, even if the quantum state uses few switches.
 
 </Depth>
 
 <Depth level="student">
 
-Classical features must be turned into quantum states before many quantum learning algorithms can use them. Basis encoding assigns classical bits to basis states. Angle encoding uses data as gate angles. Amplitude encoding uses the normalized entries of a vector as amplitudes.
+A feature map is a rule that turns classical data into a quantum state for a learning circuit. Basis encoding assigns classical bits to basis states. Angle encoding uses data as gate angles. Amplitude encoding uses the normalized entries of a vector as amplitudes.
 
 In the lab, a pair (a,b) becomes two rounded basis bits, two Y rotations with angles in radians, or one qubit proportional to a|0⟩ + b|1⟩. The last method loses overall scale: multiplying both positive numbers by the same factor prepares the same state. Its measurement probabilities depend on squared magnitudes, not the original entries directly. These three representations have different geometries. Generic [state preparation](/learn/state-prep/) may be expensive even when a register is small. [Quantum kernels](/learn/quantum-kernels/) use the chosen representation to define similarities.
 
@@ -25,7 +25,7 @@ In the lab, a pair (a,b) becomes two rounded basis bits, two Y rotations with an
 
 <Depth level="engineer">
 
-For an input pair $(a,b)$ of nonnegative numbers with nonzero norm, amplitude encoding gives $(a|0\rangle+b|1\rangle)/\sqrt{a^2+b^2}$. Overall scale is lost. Angle encoding here uses $R_Y(a)|0\rangle\otimes R_Y(b)|0\rangle$ with angles in radians. Basis encoding uses rounded, scaled bits.
+For an input pair $(a,b)$ of nonnegative numbers with nonzero norm, amplitude encoding gives $(a|0\rangle+b|1\rangle)/\sqrt{a^2+b^2}$. Overall scale is lost. Angle encoding here uses $R_Y(a)|0\rangle\otimes R_Y(b)|0\rangle$ with angles in radians. Basis encoding here rounds the two coordinates (each from 0 to 1) to bits. These are feature maps from classical vectors to quantum states.
 
 Encoding d independent classical numbers as angles takes O(d) rotations; arbitrary amplitude loading on log₂ d qubits generally takes O(d) gates and reading all d amplitudes requires substantial sampling/tomography. Structured input or efficient coherent data access can reduce preparation cost; a short register alone is not a speedup.
 
@@ -33,6 +33,6 @@ Prerequisites used by this method: [Rotation gates](/learn/rotations/).
 
 </Depth>
 
-<Lab title="Three representations" intro="Choose a data pair and compare the states and what their measurements reveal.">
+<Lab title="Three representations" intro="Choose a nonzero pair with entries from 0 to 1; compare normalized states and ideal measurement probabilities, not shot counts.">
   <EncodingComparison />
 </Lab>
