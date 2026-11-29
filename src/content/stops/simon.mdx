@@ -20,7 +20,7 @@ Imagine a lock box with many numbered doors. Every door has exactly one partner,
 
 The promise is that a function has exactly two inputs per output, paired by XOR with a fixed nonzero string s. For s = 101, input 011 is paired with 110. XOR flips just the positions selected by s.
 
-Use [Hadamard](/learn/hadamard/) gates to create uniform inputs, query f into a helper, then ignore the helper. Measuring it would leave a uniform pair of inputs with the same label. A second Hadamard layer lets their contributions interfere. The surviving input strings y have an even parity of shared 1 bits with s. Each measurement is one equation in [binary arithmetic](/map/#gf2). Collect about n independent samples on average, then solve the equations to recover s. A zero clue gives no information. The exponential classical query lower bound applies under this promise. See [Bernstein-Vazirani](/learn/bernstein-vazirani/) for a simpler hidden string.
+Use [Hadamard](/learn/hadamard/) gates to create uniform inputs, query f into a helper, then ignore the helper. Measuring it would leave a uniform pair of inputs with the same label. A second Hadamard layer lets their contributions interfere. The surviving input strings y have an even parity of shared 1 bits with s. Each measurement is one equation in [binary arithmetic](/map/#gf2). Collect about n independent samples on average, then solve the equations to recover s. A zero clue gives no information. The exponential classical query lower bound applies under this promise. See [Bernstein-Vazirani](/learn/bernstein-vazirani/) for a simpler hidden string. This Fourier-sample-then-solve pattern inspired [Shor](/learn/shor/).
 
 </Depth>
 
@@ -28,10 +28,10 @@ Use [Hadamard](/learn/hadamard/) gates to create uniform inputs, query f into a 
 
 For a measured label the input is $(|x\rangle+|x\oplus s\rangle)/\sqrt2$. Under $H^{\otimes n}$, amplitude at y is proportional to $(-1)^{x\cdot y}(1+(-1)^{s\cdot y})$. The lab keeps both registers and sums output probabilities, so it samples the unconditional input distribution without silently postselecting. A zero equation or a dependent one adds no rank.
 
-With an exact nonzero-mask two-to-one promise, O(n) independent Fourier samples and polynomial-time GF(2) elimination recover s with high probability. Classical randomized black-box collision search needs Θ(2^(n/2)) queries for bounded error. This is a proven query separation, not a claim about arbitrary explicit function descriptions.
+With an exact nonzero-mask two-to-one promise, O(n) independent Fourier samples and polynomial-time GF(2) elimination recover s with high probability. Classical randomized black-box collision search needs Θ(2^(n/2)) queries for bounded error. This is a proven query separation, not a claim about arbitrary explicit function descriptions. Simon is a precursor of Shor’s period-finding method.
 
 </Depth>
 
-<Lab title="Find the XOR constraints" intro="Choose a nonzero mask; inspect the actual two-register state and the measured equation distribution.">
+<Lab title="Find the XOR constraints" intro="Choose a nonzero mask; inspect the actual two-register state and the ideal equation distribution.">
   <GateLab id="simon" lab={lab} />
 </Lab>
