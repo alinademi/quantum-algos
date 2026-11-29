@@ -109,3 +109,10 @@ test('qDRIFT shows a replayable sampled trajectory distinct from its ensemble',(
  assert.notEqual(drift.run({...v,seed:'42'})[0].rows![0].value,one.rows![0].value);
  assert.deepEqual(drift.run({...v,seed:'42'})[1],avg);
 });
+
+test('qDRIFT seed choices show both terms in the default one-exponential model',()=>{
+ const seeds=drift.controls.find(c=>c.key==='seed')!.options.map(o=>o.value);
+ const terms=seeds.map(seed=>drift.run({a:'1',b:'1',terms:'1',n:'1',t:'1',seed})[0].rows!.find(r=>r.label==='Sequence (in applied order)')!.value);
+ assert.ok(terms.includes('X')&&terms.includes('Z'));
+ assert.ok(q.rng(7)()<0.5);
+});

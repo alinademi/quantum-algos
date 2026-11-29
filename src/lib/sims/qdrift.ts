@@ -1,7 +1,7 @@
 import { ket0,matVec,abs2,sub,rng } from '../quantum.ts';
 import { choice,distribution,row,stateStep,type Lab } from './gate-lab.ts';
 import { density,twoEvolution,sandwich,combine } from './algorithm-hamiltonian.ts';
-export const lab:Lab={controls:[choice('a','X weight',['1','0.5','2','-1']),choice('b','Z weight',['1','0.5','2','-1']),choice('terms','Distinct Pauli terms per weight',['1','2','4']),choice('n','Random exponentials',['1','2','4','16','64']),choice('t','Time',['1','2','0.5']),choice('seed','Term-sequence seed',['1','2','3','4','5','17','42'])],run:v=>{
+export const lab:Lab={controls:[choice('a','X weight',['1','0.5','2','-1']),choice('b','Z weight',['1','0.5','2','-1']),choice('terms','Distinct Pauli terms per weight',['1','2','4']),choice('n','Random exponentials',['1','2','4','16','64']),choice('t','Time',['1','2','0.5']),choice('seed','Term-sequence seed',['1','2','3','4','7','17','42'])],run:v=>{
  const pieces=+(v.terms??'1'),a=+v.a,b=+v.b,N=+v.n,t=+v.t,lambda=Math.abs(a)+Math.abs(b),p=Math.abs(a)/lambda,dt=lambda*t/N,u=twoEvolution(Math.sign(a),0,dt),w=twoEvolution(0,Math.sign(b),dt);let rho=density(ket0());
  for(let i=0;i<N;i++)rho=combine(sandwich(u,rho),sandwich(w,rho),p);
  const exact=density(matVec(twoEvolution(a,b,t),ket0())),difference=Math.sqrt(rho.reduce((s,r,i)=>s+r.reduce((q,x,j)=>q+abs2(sub(x,exact[i][j])),0),0));
