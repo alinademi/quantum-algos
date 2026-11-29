@@ -1,6 +1,6 @@
 ---
 description: "Use a selected threshold to search for better values in a list."
-answer: "The Dürr-Høyer algorithm finds a minimum in an unordered list with bounded error using O(√N) expected oracle queries up to constant factors."
+answer: "The Dürr-Høyer algorithm repeatedly uses Grover search for values below the current threshold, finding an unordered-list minimum with bounded error in O(√N) oracle queries."
 myth:
   claim: "Grover alone marks the minimum without knowing its value."
   truth: "The algorithm marks values below a current candidate, searches, then updates that threshold."
@@ -12,13 +12,13 @@ import { lab } from '../../lib/sims/minimum-finding.ts';
 
 <Depth level="kid">
 
-Imagine a long row of sealed envelopes, each containing a number. Pick one envelope and remember its number. Now search for an envelope containing a smaller number. If you find one, replace your remembered number and search again. Your target changes every time you improve the answer. Soon there may be very few smaller numbers left, which makes the search harder. A quantum search can help find a smaller number without checking every envelope. In the lab, pick a starting number and see which positions beat it. Try starting at a minimum: no position can improve it. The difficult part of the full algorithm is knowing how to schedule searches when you do not know how many better choices remain.
+Imagine a long row of sealed envelopes, each containing a number. Pick one envelope and remember its number. Now search for an envelope containing a smaller number. If you find one, replace your remembered number and search again. Your target changes every time you improve the answer. Soon there may be very few smaller numbers left, which makes the search harder. Grover quantum search helps find a smaller number. The full method uses queries that grow like the square root of the number of envelopes. In the lab, pick a starting number and see which positions beat it. Try starting at a minimum: no position can improve it. The difficult part of the full algorithm is knowing how to schedule searches when you do not know how many better choices remain.
 
 </Depth>
 
 <Depth level="student">
 
-The goal is to find an index of the minimum value in an unsorted list using a value oracle. Start from a random candidate y. Define a new phase test that marks every i whose value is strictly smaller than the value at y. Use [Grover search](/learn/grover/) to look for one of them, then measure and check it.
+The goal is to find an index of the minimum value in an unsorted list using a value oracle. Start from a random candidate y. Define a new phase test that marks every i whose value is strictly smaller than the value at y. Use [Grover search](/learn/grover/) to look for one of them, then measure and check it. If it is better, replace y and search again.
 
 For an example with tied minima, once either minimum is selected no index is marked. Before that happens, the number of marks changes with the threshold, so the search cannot assume it knows the best round count. A randomized search schedule is needed, as in [amplitude amplification](/learn/amplitude-amplification/). Durr and Hoyer's procedure has bounded error and expected query cost of order √N. The lab shows one threshold search, not its complete adaptive scheduling.
 
@@ -26,12 +26,12 @@ For an example with tied minima, once either minimum is selected no index is mar
 
 <Depth level="engineer">
 
-It uses an oracle for the predicate $f(i)<f(y)$ for current candidate y, and compares measured candidates classically. Conditional on a successful search with a symmetric initial state, each lower-valued index has equal chance. The expected total oracle cost of the carefully scheduled minimum-finding procedure is $O(\sqrt N)$ for bounded error; simply applying a fixed number of Grover rounds at every threshold is not that algorithm.
+It uses an oracle for the predicate $f(i)<f(y)$ for current candidate y, and compares measured candidates classically. Conditional on a successful search with a symmetric initial state, each lower-valued index has equal chance. For m marks, j Grover rounds have success $\sin^2((2j+1)\arcsin\sqrt{m/N})$. With unknown m>0, expected search cost is O(√(N/m)). Dürr and Høyer (1996) cap the adaptive procedure at O(√N) cost for success at least 1/2; repeating c independent runs and keeping the best yields success at least $1-2^{-c}$. Fixed rounds at every threshold are not that algorithm.
 
 Classical exact minimum in an unstructured list needs N−1 comparisons; bounded-error oracle minimum needs Ω(N) classical queries in the worst case. The quantum O(√N) bound assumes reversible random access and a comparator; it does not include building data access or numerical precision costs.
 
 </Depth>
 
-<Lab title="Lower a threshold" intro="Pick a candidate and round count; see which indices are better and their search probabilities.">
+<Lab title="Lower a threshold" intro="Pick one of eight candidate indices and zero to four Grover rounds; see better indices and ideal probabilities for this single threshold.">
   <GateLab id="minimum-finding" lab={lab} />
 </Lab>
