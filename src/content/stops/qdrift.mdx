@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/qdrift.ts';
 
 <Depth level="kid">
 
-Imagine alternating short turns, but choose the next turn randomly with a weighted coin. Stronger terms are chosen more often. Many tiny turns reproduce the intended dynamics on average. Different random runs need not have the same final state.
+Imagine a recipe with a long list of seasonings. Some are used in large amounts, some only in tiny amounts. Rather than add a little of every seasoning in each step, randomly pick one at each step, more often picking the ones with larger amounts. The result of any one batch may differ from the target, but the average over many batches can approach it. A quantum simulation method uses a similar trick with many Hamiltonian terms. In the lab, change the weights and the number of random choices. Look at the average outcome, not just a single imaginary path. This is a mathematical random-gate recipe; controlling its average error requires more than the cooking picture.
 
 </Depth>
 
 <Depth level="student">
 
-Write H as a sum of weighted Hermitian involutions. Let λ be the sum of absolute weights. Sample a term with probability |h_j|/λ and execute its signed evolution for λt/N. Repeat N times independently. The lab averages over random sequences exactly using density matrices.
+Write a Hamiltonian as a sum of weighted Pauli terms. In qDRIFT, form λ by adding the absolute weights. For each of N steps, sample a term with probability equal to its absolute weight divided by λ. Apply its signed evolution for time λt/N.
+
+Unlike a [Trotter formula](/learn/trotter/), a step does not have to visit every Hamiltonian term. The timing makes the expected first-order change correspond to the full sum. Averaging over sequences gives a quantum [channel](/learn/channels/), which may output a mixed state. The lab computes that average density matrix exactly for two terms, then compares it with the desired unitary simulation. The standard error bound depends on λ²t²/N, not directly on the term count. Sampling implementation and larger term weights can still be costly.
 
 </Depth>
 
