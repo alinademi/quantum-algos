@@ -26,7 +26,7 @@ In the lab, rotate one qubit and apply [CNOT](/learn/cnot/). Only 00 and 11 appe
 
 <Depth level="engineer">
 
-Apply $R_Y(\theta)$ followed by CNOT to two zero qubits. Only 00 and 11 occur, with probabilities $\cos^2(\theta/2)$ and $\sin^2(\theta/2)$. The lab compares with a target distribution by total variation distance, half the L1 difference.
+Apply $R_Y(\theta)$ followed by CNOT to two zero qubits. Only 00 and 11 occur, with probabilities $\cos^2(\theta/2)$ and $\sin^2(\theta/2)$. The lab compares with a target supported only on 00 and 11, by total variation distance, half the L1 difference.
 
 For a general Born machine $p_\theta(x)=|\langle x|U(\theta)|0^n\rangle|^2$, and a common distance is $D_{TV}(p,q)=\frac12\sum_x|p(x)-q(x)|$. One ideal sample costs one circuit preparation and measurement; estimating a bounded event probability to absolute error ε at fixed confidence needs O(1/ε²) independent samples without coherent amplitude estimation. Fitting a complete distribution may require exponentially many outcomes or training resources; classical generative models are strong baselines.
 
