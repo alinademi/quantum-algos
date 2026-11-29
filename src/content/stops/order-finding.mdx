@@ -2,7 +2,7 @@
 description: "Find the modular order from phase-estimation samples and rational reconstruction."
 answer: "Order finding uses phase estimation on modular multiplication and continued fractions to recover the least positive r with a^r≡1 mod N when gcd(a,N)=1."
 myth:
-  claim: "A single Fourier peak always gives the full order."
+  claim: "One run of the circuit outputs r."
   truth: "A peak may encode a reduced fraction s/r; repeat and verify candidate denominators."
 ---
 import Depth from '../../components/stop/Depth.astro';
@@ -33,6 +33,6 @@ Prerequisites used by this method: [Continued fractions](/map/#continued-fractio
 
 </Depth>
 
-<Lab title="Find a repeating remainder" intro="Select a coprime base, modulus and four or six counting bits; see the classically enumerated orbit, exact phase probabilities and convergents for the six highest-probability outcomes.">
+<Lab title="Find a repeating remainder" intro="Select a coprime base, modulus and four, six or eight counting bits; see the classically enumerated orbit, exact phase probabilities and convergents for the six highest-probability outcomes. The benchmark probability sums outcomes whose convergents include the known order; it is not a postprocessing success guarantee. Try N=35, a=2 with eight counting bits.">
   <ModularOrbit mode="order-finding" />
 </Lab>
