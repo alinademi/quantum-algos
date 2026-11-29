@@ -9,7 +9,7 @@ import {lab} from '../../lib/sims/gbs.ts';
  <button type="button" class="btn btn-sm" data-sample>Count photons once</button>
  <p aria-live="polite" data-result>No count yet.</p>
  <details><summary>Photon count probabilities</summary><dl class="algorithm-data"></dl></details>
- <p class="note">Odd-number probabilities are exactly zero in ideal single-mode squeezed vacuum. Tail means all even counts above 16; its actual photon number is not resolved here.</p>
+ <p class="note">Odd-number probabilities are exactly zero in ideal single-mode squeezed vacuum. Tail means all even counts above 16; its actual photon number is not resolved here. The separate two-source readout models equally squeezed vacua mixed by a balanced beam splitter, conditional on exactly two total photons. Relative phase changes their interference; the count button still samples the single-mode distribution.</p>
 </qce-squeezed-counts>
 <script>
  import {lab} from '../../lib/sims/gbs.ts';
@@ -22,7 +22,7 @@ import {lab} from '../../lib/sims/gbs.ts';
    for(const a of [0,.5,1]){const y=bottom-a*(bottom-top);put(s,'line',{x1:l,y1:y,x2:r,y2:y,stroke:rule});textAt(s,l-4,y+4,fmt(a),'end',10);}
    for(let i=0;i<18;i++){const tail=i===17,prob=tail?p[9]:i%2?0:p[i/2],h=prob*(bottom-top);put(s,'rect',{x:l+i*w+1,y:bottom-h,width:w-2,height:h,fill:tail?hot:signal});if(i%2===0||tail)textAt(s,l+(i+.5)*w,184,tail?'tail':String(i),'middle',9);}
    textAt(s,l,13,'Probability','start');textAt(s,181,204,'Photon count');
-   select(this,'.algorithm-status').textContent='Start: single-mode vacuum before squeezing. '+q.rows!.map(r=>r.label+': '+r.value).join('; ')+'.';rows(select(this,'dl'),Array.from({length:18},(_,i)=>row(i===17?'Above 16 photons':i+' photons',i===17?p[9]:i%2?0:p[i/2])));read.textContent='No count yet.';
+   select(this,'.algorithm-status').textContent='Start: single-mode vacuum before squeezing. '+q.rows!.slice(0,2).map(r=>r.label+': '+r.value).join('; ')+'. Separate two-source output: '+q.rows!.slice(2).map(r=>r.label+': '+r.value).join('; ')+'.';rows(select(this,'dl'),Array.from({length:18},(_,i)=>row(i===17?'Above 16 photons':i+' photons',i===17?p[9]:i%2?0:p[i/2])));read.textContent='No count yet.';
   });
  }}
  if(!customElements.get('qce-squeezed-counts'))customElements.define('qce-squeezed-counts',SqueezedCounts);

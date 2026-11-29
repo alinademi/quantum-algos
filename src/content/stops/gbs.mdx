@@ -1,9 +1,9 @@
 ---
 description: "Measure photon numbers created by a squeezed vacuum."
-answer: "Gaussian boson sampling uses Gaussian optical inputs and photon-counting probabilities related to hafnians."
+answer: "Gaussian boson sampling mixes squeezed Gaussian optical inputs and measures photons; ideal count probabilities involve hafnians, and efficient classical approximate sampling in general is conjectured to be hard."
 myth:
-  claim: "Squeezed vacuum emits exactly one photon at a time."
-  truth: "Ideal single-mode squeezed vacuum has only even photon-number outcomes."
+  claim: "Jiuzhang and Borealis proved lasting quantum advantage."
+  truth: "Later classical simulations matched some lossy-experiment benchmarks; difficulty depends on the sampling task and error model."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -11,26 +11,26 @@ import SqueezedCounts from '../../components/tools/SqueezedCounts.astro';
 
 <Depth level="kid">
 
-Instead of sending one tiny piece of light (a photon) at a time, start with squeezed light. One such light source can give zero, two, four or more photons in pairs. Mix many sources and count the photons coming out. Two experiments, Jiuzhang in 2020 and Borealis in 2022, claimed to sample these patterns far faster than known computer methods at the time. A possible use is finding groups of closely connected points on a map. In the lab, change the squeezing of just one source. See how the chances of higher even counts grow. The tail bar groups counts above 16. This tiny model cannot show a speedup.
+Instead of sending one tiny piece of light (a photon) at a time, start with squeezed light. One such light source can give zero, two, four or more photons in pairs. Mix many sources and count the photons coming out. Two experiments, Jiuzhang in 2020 and Borealis in 2022, claimed to sample these patterns far faster than known computer methods at the time. Later classical methods matched some of the tested scores on lossy runs. A possible use is finding groups of closely connected points on a map. In the lab, change the squeezing of just one source. See how the chances of higher even counts grow. The tail bar groups counts above 16. The separate two-source readout shows how the relative wave phase changes where a pair of photons leaves a light mixer. Neither toy shows a speedup.
 
 </Depth>
 
 <Depth level="student">
 
-Gaussian boson sampling uses Gaussian optical states, often squeezed vacuum, passive interferometers and photon-number detection. Unlike [ordinary boson sampling](/learn/boson-sampling/), the number of photons entering is not generally fixed. For a zero-displacement pure squeezed vacuum in one mode, only even photon-number terms occur.
+Gaussian boson sampling mixes squeezed Gaussian states in a passive interferometer and detects photons. Unlike [ordinary boson sampling](/learn/boson-sampling/), input photon count can vary. For a zero-displacement pure squeezed vacuum in one mode, only even photon-number terms occur.
 
-At squeezing magnitude r = 0 the source is vacuum. Increasing r gives nonzero weights to pairs and higher even counts, with mean photon number sinh²r. The lab computes the exact single-mode distribution up to 16 photons and groups all larger counts into one bin. Zero-displacement multimode probabilities involve hafnians, which can count ways of pairing graph vertices. Encoding a graph can bias samples toward dense groups of vertices. Jiuzhang (2020; 76 clicks) and Borealis (2022; 219 photons) reported sampling advantages over their classical benchmarks. See the [continuous-variable model](/learn/cv-model/). This one-mode toy has no optical network and cannot establish sampling hardness.
+At squeezing magnitude r = 0 the source is vacuum. Increasing r gives nonzero weights to pairs and higher even counts, with mean photon number sinh²r. The lab computes single-mode probabilities through 16 photons, grouping larger counts in one bin. Zero-displacement multimode probabilities involve hafnians, which can count ways of pairing graph vertices. Encoding a graph can bias samples toward dense groups of vertices. Jiuzhang (2020; 76 clicks) and Borealis (2022; 219 photons) reported sampling advantages over their classical benchmarks; later simulation methods challenged these comparisons. See the [continuous-variable model](/learn/cv-model/). The separate two-source example mixes equal squeezing at a balanced beam splitter and conditions on total count two. Neither model establishes hardness.
 
 </Depth>
 
 <Depth level="engineer">
 
-For ideal single-mode squeezed vacuum of real squeezing magnitude $r$, $P(2n)=\binom{2n}{n}\tanh^{2n}(r)/(4^n\cosh r)$, and odd probabilities vanish. The lab includes a tail bin for photon numbers above its display cutoff. It is a one-mode distribution, not a multimode complexity test.
+For ideal single-mode squeezed vacuum of real squeezing magnitude $r$, $P(2n)=\binom{2n}{n}\tanh^{2n}(r)/(4^n\cosh r)$, and odd probabilities vanish. The lab includes a tail bin for photon numbers above its display cutoff. For the separate two-mode example, two equally squeezed vacua conditioned on total count two give $(|20\rangle+e^{i\phi}|02\rangle)/\sqrt2$ for relative squeezing phase φ. A balanced real beam splitter gives conditional coincidence probability $(1-\cos\phi)/2$ and each bunched outcome $(1+\cos\phi)/4$. The total-two probability is $2P(0)P(2)$; the conditional law is undefined at zero squeezing. These are ideal small models, not multimode complexity tests.
 
-Multimode zero-displacement Gaussian photon-count probabilities involve hafnians (with repetitions and normalization). Classical exact evaluation generally grows exponentially with photon number, while losses, squeezing and collision regimes can aid approximate simulations. Approximate-sampling hardness relies on conjectures. [Encoding a scaled adjacency matrix](https://arxiv.org/abs/1803.10730) in the optical correlations biases collision-free samples by squared hafnians of induced subgraphs; this can help find dense groups but does not guarantee an efficient solution. [Jiuzhang (2020)](https://arxiv.org/abs/2012.01625) used 50 squeezed inputs, a 100-mode interferometer and observed up to 76 detector clicks, with a reported sampling-rate advantage of 10^14 over their contemporary classical benchmark. [Borealis (2022)](https://www.nature.com/articles/s41586-022-04725-x) used 216 squeezed modes and detected up to 219 photons; its authors estimated over 9,000 years per exact classical sample on average versus 36 microseconds on the processor. These are historical sampling benchmarks, not proofs of permanent classical intractability.
+Multimode zero-displacement Gaussian photon-number probabilities involve hafnians (with repetitions and normalization); threshold click-pattern probabilities instead involve Torontonians. Classical exact evaluation generally grows exponentially with photon number, while losses, squeezing and collision regimes can aid approximate simulations. Approximate-sampling hardness relies on conjectures. [Encoding a scaled adjacency matrix](https://arxiv.org/abs/1803.10730) in the optical correlations biases collision-free samples by squared hafnians of induced subgraphs; this can help find dense groups but does not guarantee an efficient solution. [Jiuzhang (2020)](https://arxiv.org/abs/2012.01625) used 50 squeezed inputs, a 100-mode interferometer and observed up to 76 detector clicks, with a reported sampling-rate advantage of 10^14 over their contemporary classical benchmark. [Borealis (2022)](https://www.nature.com/articles/s41586-022-04725-x) used 216 squeezed modes and detected up to 219 photons; its authors estimated over 9,000 years per exact classical sample on average versus 36 microseconds on the processor. [Villalonga et al. (2021)](https://arxiv.org/abs/2109.11525) and [Oh et al. (2024)](https://www.nature.com/articles/s41567-024-02535-8) challenged earlier lossy-experiment advantages on their comparison metrics, not by exact sampling of every ideal distribution. [Jiuzhang 4.0 (2026)](https://www.nature.com/articles/s41586-026-10523-6) reports 1,024 squeezed inputs, 8,176 optical modes and up to 3,050 detected photons. A [November 2026 preprint](https://arxiv.org/abs/2611.01434) gives efficient approximate classical sampling averaged over Haar interferometers under fixed uniform loss and equal bounded squeezing, not arbitrary experimental setups. Sampling benchmarks are not proofs of permanent classical intractability.
 
 </Depth>
 
-<Lab title="Squeezed-number distribution" intro="Choose squeezing from 0 to 2, inspect ideal probabilities (0–16 photons and the unresolved tail), then simulate one photon count.">
+<Lab title="Squeezed-number distribution" intro="Choose squeezing from 0 to 2, inspect ideal probabilities (0–16 photons and the unresolved tail), then simulate one single-mode photon count. Vary relative squeezing phase and compare separate two-source conditional output probabilities.">
   <SqueezedCounts />
 </Lab>
