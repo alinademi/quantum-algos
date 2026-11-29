@@ -1,9 +1,9 @@
 ---
 description: "Recover a hidden shift of a known two-bit bent Boolean function using Fourier phases."
-answer: "A hidden-shift problem asks for s given a known function f and shifted oracle g(x)=f(x⊕s); some structured families admit efficient quantum recovery."
+answer: "Hidden-shift algorithms recover a translation between function oracles using interference, with few queries for special families such as bent functions or shifted Legendre symbols."
 myth:
   claim: "Every hidden shift has an efficient quantum algorithm."
-  truth: "Structure such as a bent Boolean function is essential; arbitrary functions may not even identify the shift."
+  truth: "There is no generic efficient algorithm; some functions, such as constant functions, cannot even identify the shift."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -12,7 +12,7 @@ import { lab } from '../../lib/sims/hidden-shift.ts';
 
 <Depth level="kid">
 
-Two pictures hang on a wall. One is a strange pattern of black and white tiles. The other is the same pattern slid by a secret amount. You are allowed to ask about individual tiles, but want to discover the slide without reading the whole picture. For special patterns, quantum interference can turn the slide into a sign pattern that is easy to read. One step reveals the pattern's frequency information; another removes the signs you already know. The last step gives the shift. Try each shift in the tiny lab and follow the change. Not every picture has this property. A blank picture, for example, looks the same after any slide, so no method can determine the secret.
+Two pictures hang on a wall. One is a strange pattern of black and white tiles. The other is the same pattern slid by a secret amount. You are allowed to ask about individual tiles, but want to discover the slide without reading the whole picture. Special patterns called bent functions allow just one quantum question. Mixing the waves, removing the known signs and mixing again reveals the slide. Another special number pattern, the Legendre symbol, also allows few questions. Related shift problems appear in a kind of cryptography based on links between curves (isogenies). Try the tiny bent pattern in the lab. Not every picture has this property. A blank picture, for example, looks the same after any slide, so no method can determine the secret.
 
 </Depth>
 
@@ -20,7 +20,7 @@ Two pictures hang on a wall. One is a strange pattern of black and white tiles. 
 
 Take a known binary function f and an oracle for g(x) = f(x XOR s), where s is hidden. A general f may not determine s uniquely. A bent function has a Walsh spectrum whose entries all have the same magnitude, making a particularly simple case.
 
-The lab uses f(x) = x₀ x₁, on two bits. Apply g as a [phase oracle](/learn/phase-kickback/) to a uniform state. The first layer of [Hadamard](/learn/hadamard/) gates exposes its Walsh spectrum. Translation of f means the spectrum of g differs by a sign depending on s. Multiply by the known spectral signs of f. That leaves the pure hidden sign pattern, which the final Hadamards decode into s, as in [Bernstein-Vazirani](/learn/bernstein-vazirani/). This is an exact special-case solver. More general hidden-shift problems can need very different algorithms.
+Use f(x) = x₀ x₁ in the lab. Apply g once as a [phase oracle](/learn/phase-kickback/) to a uniform state. The next [Hadamard](/learn/hadamard/) layer exposes its Walsh spectrum. Translation of f means the spectrum of g differs by a sign depending on s. Multiply by the known spectral signs of f. That leaves the pure hidden sign pattern, which the final Hadamards decode into s, as in [Bernstein-Vazirani](/learn/bernstein-vazirani/). The Legendre-symbol shift over integers modulo a prime also admits efficient quantum recovery. Hidden shifts in other groups also arise in isogeny cryptography, but can be harder to solve.
 
 </Depth>
 
@@ -28,12 +28,12 @@ The lab uses f(x) = x₀ x₁, on two bits. Apply g as a [phase oracle](/learn/p
 
 Write $g(x)=f(x\oplus s)$ and $\widehat F(y)=2^{-n/2}\sum_x(-1)^{f(x)+x\cdot y}$. Translation multiplies the spectrum by $(-1)^{s\cdot y}$. For bent f, $\widehat F(y)=\pm1$; the known dual phase removes that sign, leaving $H^{\otimes n}|s\rangle$. The lab implements this exact small case, not an arbitrary hidden-shift solver.
 
-For a known even-variable bent Boolean f with efficiently computable dual sign, a single phase query to g plus O(n) Hadamards and one dual-phase application recover s exactly. Without efficient dual access that gate cost may dominate; classical exhaustive checking costs up to 2^n candidates, and no generic hidden-shift runtime comparison follows without a specified f/oracle. Legendre-symbol shifts and isogeny applications use different group structure.
+As in [Roetteler’s algorithm](https://arxiv.org/abs/0811.3208), for a known even-variable bent Boolean f with efficiently computable dual sign, a single phase query to g plus O(n) Hadamards and one dual-phase application recover s exactly. Without efficient dual access that gate cost may dominate; classical exhaustive checking costs up to 2^n candidates, and no generic hidden-shift runtime comparison follows without a specified f/oracle. Shifted Legendre symbols over a prime field can be recovered efficiently using Fourier transforms and the quadratic character’s spectrum ([van Dam, Hallgren and Ip](https://arxiv.org/abs/quant-ph/0211140)). For some ordinary elliptic-curve isogeny problems a reduction to an abelian hidden shift gives a subexponential-time quantum algorithm under the generalized Riemann hypothesis ([Childs, Jao and Soukharev](https://arxiv.org/abs/1012.4019)); this is not the exact bent-function solver.
 
 Prerequisites used by this method: [Quantum Fourier transform](/learn/qft/).
 
 </Depth>
 
-<Lab title="Shift a bent pattern" intro="Select the shift and compare the phase, spectral signs and decoded result.">
+<Lab title="Shift a bent pattern" intro="Select one of four shifts in a two-bit bent function. Follow ideal circuit states and sample the decoded string.">
   <GateLab id="hidden-shift" lab={lab} />
 </Lab>
