@@ -1,0 +1,23 @@
+---
+import AlgorithmControls from './AlgorithmControls.astro';
+import {lab} from '../../lib/sims/imaginary-time.ts';
+---
+<qce-imaginary-time-curve class="tool algorithm-tool">
+ <AlgorithmControls lab={lab}/>
+ <svg class="algorithm-picture" role="img" aria-label="Excited state probability decreases under normalized imaginary time filtering"></svg>
+ <p class="algorithm-status tool-readout" aria-live="polite"></p><dl class="algorithm-data"></dl>
+ <p class="note">For energies 0 and 1, the excited weight equals energy. If initial ground overlap is zero, the filter cannot create it. This directly computes a normalized nonunitary filter, not a physical unitary circuit.</p>
+</qce-imaginary-time-curve>
+<script>
+ import {lab} from '../../lib/sims/imaginary-time.ts';
+ import {connect,select,linePlot,rows,fmt} from '../../lib/algorithm-ui.ts';
+ import {probs} from '../../lib/quantum.ts';
+ import {row} from '../../lib/sims/gate-lab.ts';
+ class ImaginaryTimeCurve extends HTMLElement{connectedCallback(){connect(this,lab,v=>{
+  const p=+v.p,t=+v.tau,f=(t:number)=>(1-p)*Math.exp(-2*t)/(p+(1-p)*Math.exp(-2*t)),a=lab.run(v),end=probs(a.at(-1)!.state!)[1];
+  linePlot(select(this,'svg'),[{points:Array.from({length:101},(_,i)=>({x:4*i/100,y:f(4*i/100)}))}],{x0:0,x1:4,y0:0,y1:1},'Imaginary time','Energy',[{x:t,y:end}]);
+  select(this,'.algorithm-status').textContent='Initial ground weight '+fmt(p)+'. Selected ground weight '+fmt(1-end)+', energy '+fmt(end)+'.';
+  rows(select(this,'dl'),a.map((s,i)=>row('Time '+fmt(t*i/4),probs(s.state!)[1])));
+ });}}
+ if(!customElements.get('qce-imaginary-time-curve'))customElements.define('qce-imaginary-time-curve',ImaginaryTimeCurve);
+</script>

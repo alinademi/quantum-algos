@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/imaginary-time.ts';
+import ImaginaryTimeCurve from '../../components/tools/ImaginaryTimeCurve.astro';
 
 <Depth level="kid">
 
-Let a filter gradually weaken the higher-energy part of a state. If the lower part was missing, the filter cannot create it.
+Imagine passing a wave through a filter that slowly weakens its high-energy parts. The lowest-energy part remains stronger relative to the others. After each pass, rescale the wave to the same total size so you can compare its composition. If the original wave has no part pointing toward the lowest energy, this filter will not make one appear. In the lab, vary the starting mixture of energy amplitudes and how strongly the filter acts. Watch the average energy fall for a state containing both levels. This is a mathematical cooling rule, not a physical clock evolving the qubit normally. A real circuit requires extra work to produce or approximate the filtered state.
 
 </Depth>
 
 <Depth level="student">
 
-Normalized imaginary-time evolution applies $e^{-\tau H}$ then renormalizes. QITE methods approximate this transformation with quantum operations under conditions.
+Real-time isolated [simulation](/learn/simulation/) uses exp(−itH), a unitary that preserves norms. Replace real time by negative imaginary time and the factor becomes exp(−τH). For positive τ, higher energy eigencomponents are suppressed relative to lower ones. Renormalize the state after applying this nonunitary filter.
+
+In the lab H has energies 0 and 1. If the starting ground probability is p, the ratio of excited to ground weight is multiplied by exp(−2τ). The energy decreases unless the state already lies in a single energy eigenspace. Change initial p, including zero, to see why ground overlap matters. The tool evaluates the exact normalized filter, not a QITE gate sequence. Quantum imaginary-time and variational implementations approximate such behavior using different methods, related to [ground-state preparation](/learn/ground-state-prep/).
 
 </Depth>
 
@@ -29,5 +30,5 @@ For exact normalized evolution, $dE/d\tau=-2(\langle H^2\rangle-E^2)\le0$. Degen
 </Depth>
 
 <Lab title="Energy filtering" intro="Choose initial ground weight and imaginary time. Watch the conditional normalized energy fall.">
-  <GateLab id="imaginary-time" lab={lab} />
+  <ImaginaryTimeCurve />
 </Lab>
