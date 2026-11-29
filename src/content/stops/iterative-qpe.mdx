@@ -28,6 +28,8 @@ For a phase with an exact t-bit expansion, the largest power, 2ᵗ⁻¹, makes t
 
 At round j (from t−1 down to 0), the probe starts at $|+\rangle$ and gains phase $2\pi 2^j\phi$. If r lower bits have been recorded as integer l, subtract $2\pi l/2^{r+1}$ before H. The chance of 1 is $\sin^2(\pi(2^j\phi-l/2^{r+1}))$. The lab branches over both results to show the full output distribution; no single sampled feedback path is mistaken for certainty.
 
+A t-bit exact-grid estimate uses one reusable control qubit, t controlled powers and t rounds of measurement/feedback; repeated base-U cost is 2^t−1. For off-grid estimates, extra precision or repetitions are needed for a confidence target. The full-register algorithm uses t controls and O(t²) inverse-QFT gates, trading width for feedback rather than improving the fundamental interrogation-time scaling.
+
 </Depth>
 
 <Lab title="Recycle a probe" intro="Change the target phase and bit count; inspect the chronological bit probabilities and reconstructed phase distribution.">

@@ -10,4 +10,4 @@ export function iterative(n:number,phi:number){
 }
 export const lab:Lab={controls:[choice('n','Output bits',['2','3','4','5']),choice('phi','Eigenphase',['0.25','0.375','0.7','0.95','0'])],run:v=>{
  const n=+v.n,phi=+v.phi,rounds=iterative(n,phi);
- return rounds.slice(1).map((p,r)=>distribution('After '+(r+1)+' rounds','One reusable probe; the displayed bits are the '+(r+1)+' least significant bits so far. Probabilities average over all earlier feedback branches.',bits(r+1),p,[row('Controlled power used',2**(n-1-r)),row('Actual phase',phi),row('Output resolution',1/2**n)]));}};
+ return rounds.slice(1).map((p,r)=>distribution('After '+(r+1)+' rounds','One reusable probe; the displayed bits are the '+(r+1)+' least significant bits so far. Probabilities average over all earlier feedback branches.',bits(r+1),p,[row('Controlled power used',2**(n-1-r)),row('Actual phase',phi),row('Output resolution',1/2**n)])).map(step=>({...step,start:'reusable |+⟩ probe and eigenstate at phase '+v.phi+' turns'}));}};
