@@ -1,6 +1,6 @@
 ---
 description: "Compare shorter Ramsey experiments at different evolution times."
-answer: "Early fault-tolerant phase-estimation methods trade coherent circuit depth, repeated measurements and classical signal processing under explicit noise and overlap assumptions."
+answer: "Early fault-tolerant phase estimation estimates energy from many short controlled-evolution circuits with one ancilla and classical signal processing, under suitable noise and overlap assumptions."
 myth:
   claim: "Shorter circuits guarantee the same precision for free."
   truth: "Precision requires information from evolution times and repetitions; total resource and noise budgets matter."
@@ -12,7 +12,7 @@ import { lab } from '../../lib/sims/early-ft-qpe.ts';
 
 <Depth level="kid">
 
-Imagine needing to estimate an invisible slow turn of a wheel. Instead of building a large row of meters and using them together, you reuse one good meter. On each run, let the wheel turn a chosen number of times, then ask about its horizontal or vertical direction. The answers are random, but their average follows a wave that depends on the hidden turning rate. Collect enough averages and a classical calculation can fit the wave. In the lab, change the power of the turn and which direction you measure. Longer turns can give sharper information but can also confuse phases that wrap around. The small tool displays exact probabilities; it does not model an error-corrected device.
+For a quantum state with fixed energy, that energy sets the speed of a hidden wave's turn. Imagine estimating that turn to learn the energy. Instead of building a large row of meters and using them together, you reuse one extra measuring qubit in many short tests. On each run, let the wheel turn a chosen number of times, then ask about its horizontal or vertical direction. The answers can be random, but their average follows a wave that depends on the hidden turning rate. Collect enough averages and a classical calculation can fit the wave. In the lab, change the power of the turn and which direction you measure. Longer turns give sharper clues, but full turns look the same as no turn. The small tool gives ideal chances and simulated random outcomes; it does not model an error-corrected device.
 
 </Depth>
 
@@ -20,18 +20,18 @@ Imagine needing to estimate an invisible slow turn of a wheel. Instead of buildi
 
 Standard [phase estimation](/learn/phase-estimation/) uses a coherent register and controlled powers. Alternative phase estimation methods use a single ancilla and many shorter coherent experiments, followed by classical signal processing. The tradeoff may be useful for early fault-tolerant machines with limited coherent depth.
 
-Prepare a probe in |+⟩, apply controlled Uᵏ to an eigenstate, and measure the probe in X or Y. Its two signed outcomes have means cos(2πkφ) and sin(2πkφ), respectively. The lab displays these exact means and lets you sample them. Multiple powers help distinguish wrapped phases. With several energy components the signals become weighted sums of such sinusoids. As in [iterative QPE](/learn/iterative-qpe/), using fewer qubits is not the same as using fewer total operations or samples.
+Prepare a probe in |+⟩, apply controlled Uᵏ to an eigenstate, and measure the probe in X or Y. Its two signed outcomes have means cos(2πkφ) and sin(2πkφ), respectively. For evolution under a Hamiltonian over time kτ, φ = −Eτ/(2π) modulo 1 for energy E. The lab displays these exact means and lets you sample them. Multiple powers help distinguish wrapped phases. With several energy components, the signals are weighted sums of waves; recovering the lowest energy needs enough starting-state overlap and low noise. As in [iterative QPE](/learn/iterative-qpe/), using fewer qubits is not the same as using fewer total operations or samples.
 
 </Depth>
 
 <Depth level="engineer">
 
-For eigenphase φ, $\langle X\rangle=\cos(2\pi k\phi)$ and $\langle Y\rangle=\sin(2\pi k\phi)$ after phase kickback. Outcomes ±1 have probabilities $(1\pm\langle P\rangle)/2$. The lab shows the exact Ramsey signal and per-shot probabilities for different k; it does not implement a particular robust statistical phase estimator or promise a depth advantage.
+For $U=e^{-iH\tau}$, energy E gives eigenphase $\phi=-E\tau/(2\pi)\bmod 1$; select a spectral interval to remove aliasing. For a single eigenstate, $\langle X\rangle=\cos(2\pi k\phi)$ and $\langle Y\rangle=\sin(2\pi k\phi)$ after phase kickback using one ancilla. For an energy superposition, their complex combination measures $\langle\psi|U^k|\psi\rangle=\sum_j p_j e^{-ik\tau E_j}$ with initial energy weights $p_j$; a mixture with the same weights gives the same signal. Outcomes ±1 have probabilities $(1\pm\langle P\rangle)/2$. The lab shows the exact Ramsey signal and per-shot probabilities for different k; it does not implement a particular robust statistical phase estimator or promise a depth advantage.
 
-For a Ramsey setting k, one shot consumes k base-U evolutions (if powers are built by repetition). Independent ±1 samples give O(1/η²) shots for mean error η at fixed confidence. Short maximum circuits trade against repetitions and statistical assumptions; resolving an arbitrary phase requires total interrogation time on the inverse precision scale. The lab's single-setting signals do not establish a practical advantage.
+For a Ramsey setting k, one shot consumes k base-U evolutions (if powers are built by repetition). Independent ±1 samples give O(1/η²) shots for mean error η at fixed confidence. Lin and Tong (2022) use Fourier filtering with a known positive ground-state weight lower bound; total evolution time scales as inverse precision up to logarithms for fixed overlap and confidence. Ding and Lin (2023) fit complex exponentials by least squares, reducing the maximum coherent evolution-time prefactor at large ground-state overlap (or after suitable filtering) while preserving that total scaling. These idealized bounds assume accurate controlled evolution; residual noise and preparation cost must be budgeted. The lab's single-setting signals do not establish a practical advantage.
 
 </Depth>
 
-<Lab title="Read phase from short probes" intro="Choose phase, controlled power and readout axis; run samples of the actual two-result distribution.">
+<Lab title="Read phase from short probes" intro="Choose phase, controlled power 1, 2, 4, 8 or 16 and X or Y readout; compare ideal probabilities and mean with simulated samples of ±1.">
   <GateLab id="early-ft-qpe" lab={lab} />
 </Lab>
