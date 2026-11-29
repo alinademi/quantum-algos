@@ -89,3 +89,20 @@ Verification on this revision: 2,251 tests pass, 198 static pages build, all 90 
 ## Round 4 follow-up
 
 See [targeted round 4 review](algorithms-round4.md) for the six reported stops, seven minor items, and all 50 remaining stops reviewed for current state of the art, lab completeness and myth quality. New numerical regressions exercise the added readouts independently; this is ready for an independent sample, not a substitute for it.
+
+## Round 5 final follow-up
+
+All reported Round 5 items are addressed, without another sample or broad rewrite.
+
+| Stop | Correction and evidence |
+|---|---|
+| Spatial search | Graph-specific hopping rates; full hypercube adjacency and exact Hamming-shell reduction. Independent full-matrix diagonalization gives marked probabilities 0.804686, 0.808154, 0.825314 at reference times for 8, 16, 32 vertices. The 12-cycle at rate 1 and time 25.5 gives 0.573576. Cite Aaronson–Ambainis and Tulsi. |
+| qDRIFT | Correct crossover claim and vary distinct Pauli-string count at fixed λ. Explicit target-plus-spectator matrices and all length-two random trajectories independently check the reduced ensemble. |
+| Qubitization | Direct walk-phase energy estimate, its ideal RMS query scale, Low–Chuang (2019) and Babbush et al. (2018). |
+| Hamiltonian learning | Sample and interrogation-time bounds, ideal multi-time Ramsey alias resolution, explicit phase-limited frequency resolution rather than a shot-error claim. Gate-derived means independently checked. |
+| NAND | Lower energy presets; all 64 offered combinations correctly distinguish the root by transmission above or below one half. |
+| Order finding | Eight counting bits; for N=35, a=2 the ideal full-order convergent probability is approximately 0.292343, independently checked against modular-exponentiation Fourier probabilities. |
+| XEB, triangle finding, IQP | Clarify measured elided-circuit score, preprint status and multiplicative sampling hardness. |
+| References | 29 additional primary records; all paper links newly added in Rounds 4 and 5 are registered. |
+
+Verification: 2,265 tests pass, including five new independent regressions; 198 pages build with no KaTeX error elements. The two client interaction harnesses pass (2,956 custom-tool control cases, 504 button actions; 774 shared-lab cases, 2,614 steps and 651 shot actions). Bibliography structural checks pass for 500 sources; all 29 new source records pass live Crossref/arXiv title and identifier checks. The local Chromium executable is missing, so these are not new real-browser, accessibility or motion results. Per the final external audit's recommendation, no additional independent sampling was requested; only these fixes need a targeted external confirmation.
