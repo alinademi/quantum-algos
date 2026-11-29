@@ -1,9 +1,9 @@
 ---
 description: "Estimate a probability from a Grover rotation, with explicit query cost."
-answer: "Amplitude estimation estimates the success probability p of a reversible quantum preparation using controlled amplification operations or related estimation protocols."
+answer: "Amplitude estimation estimates the success probability p of a reversible quantum preparation using controlled amplification operations or related estimation protocols; at fixed confidence, additive error ε requires O(1/ε) coherent queries rather than Θ(1/ε²) independent samples in the worst case."
 myth:
-  claim: "Amplitude estimation replaces classical averages at no preparation cost."
-  truth: "It needs coherent access to the preparation, inverse and a good-state test; data loading and fault tolerance can dominate."
+  claim: "Amplitude estimation gives an exponential Monte Carlo speedup."
+  truth: "The generic additive-error query improvement is quadratic, not exponential; coherent preparation, inversion, good-state tests and their implementation costs matter."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -11,7 +11,7 @@ import PhaseGrid from '../../components/tools/PhaseGrid.astro';
 
 <Depth level="kid">
 
-Think of a factory where a machine makes a good part with some unknown chance. Normally you estimate the chance by running many trials and counting good parts. A quantum algorithm asks a different question. If the factory is a coherent circuit that can be run and undone, the good and bad pieces of its wave form a little angle. The algorithm can measure that angle by making it build up over several controlled turns. This is like judging a tiny turn by seeing many turns together. In the lab, choose the original chance and the number of grid points. Notice how the estimates gather near the true chance. This improvement does not come from ordinary samples alone.
+Think of a factory where a machine makes a good part with some unknown chance. Normally you estimate the chance by running many trials and counting good parts. A quantum algorithm asks a different question. If the factory is a coherent circuit that can be run and undone, the good and bad pieces of its wave form a little angle. The algorithm can measure that angle by making it build up over several controlled turns. This is like judging a tiny turn by seeing many turns together. In the lab, choose the original chance and the number of grid points. Notice how the estimates gather near the true chance. To make the error about ten times smaller, ordinary sampling may need a hundred times more trials; this ideal quantum method needs about ten times more coherent work. It cannot work from ordinary samples alone.
 
 </Depth>
 
@@ -19,13 +19,13 @@ Think of a factory where a machine makes a good part with some unknown chance. N
 
 Suppose a reversible preparation puts probability p on a good flag. Repeating and measuring preparations gives a Bernoulli sample each time. To estimate p to additive error ε in the worst case using ordinary independent samples, the cost scales as 1/ε² at fixed confidence.
 
-With coherent access, [amplitude amplification](/learn/amplitude-amplification/) provides a rotation whose angle is set by p. Apply [phase estimation](/learn/phase-estimation/) to it. If its positive phase is θ/π with sin²θ = p, decode a grid result y/B as sin²(πy/B). The other phase gives the same decoding. An ideal standard version achieves error of order 1/B with constant success probability using order B coherent queries. Change B in the lab and inspect the full distribution, not merely the best estimate. Preparation, inversion and controlled calls all matter.
+With coherent access, [amplitude amplification](/learn/amplitude-amplification/) provides a rotation whose angle is set by p. Apply [phase estimation](/learn/phase-estimation/) to it. If its positive phase is θ/π with sin²θ = p, decode a grid result y/M as sin²(πy/M). The other phase gives the same decoding. An ideal standard version achieves error of order 1/M with constant success probability using order M coherent queries. Change M in the lab and inspect the full distribution, not merely the best estimate. Preparation, inversion and controlled calls all matter.
 
 </Depth>
 
 <Depth level="engineer">
 
-In the phase-estimation formulation, the estimate from y is $\widehat p=\sin^2(\pi y/M)$. The amplitude-estimation error bound with probability at least $8/\pi^2$ is $2\pi\sqrt{p(1-p)}/M+\pi^2/M^2$ for the standard construction with M phase bins (degenerate cases exact). The lab calculates the full finite-register distribution, including the two conjugate phase peaks.
+In the phase-estimation formulation, the estimate from y is $\widehat p=\sin^2(\pi y/M)$. The amplitude-estimation error bound with probability at least $8/\pi^2$ is $2\pi\sqrt{p(1-p)}/M+\pi^2/M^2$ for the standard construction with M phase bins (degenerate cases exact). The lab calculates the full finite-register distribution, including the two conjugate phase peaks. With t phase bits and M = 2ᵗ bins, controlled powers use M−1 Grover applications, each requiring coherent preparation, inversion and a flag reflection. At fixed confidence the worst-case additive error ε costs O(1/ε) such queries versus Θ(1/ε²) independent Bernoulli samples.
 
 </Depth>
 
