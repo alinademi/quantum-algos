@@ -85,3 +85,7 @@ All 60 stops received targeted corrections, not a length-based rewrite. All 90 s
 Additional UI changes expose both block-encoding helper-sector amplitudes and the NAND-tree square-root query scale. Reported landmark estimates are distinguished from demonstrated hardware performance.
 
 Verification on this revision: 2,251 tests pass, 198 static pages build, all 90 teaching-standard checks pass. The custom tool DOM harness exercised 2,073 control combinations and 372 button actions; the shared lab harness exercised 2,555 steps and 628 shot actions. These are code-level interaction tests, not real-browser, visual-layout, axe or reduced-motion measurements. The 471-source bibliography is unchanged and its structural rules pass. Live bibliography metadata checking could not be completed from this environment. Fresh independent scientific sampling and real-browser accessibility/motion checks remain for the external reviewer. Earlier concurrent word-count failures noted in individual batch logs were resolved before the integrated run.
+
+## Round 4 follow-up
+
+See [targeted round 4 review](algorithms-round4.md) for the six reported stops, seven minor items, and all 50 remaining stops reviewed for current state of the art, lab completeness and myth quality. New numerical regressions exercise the added readouts independently; this is ready for an independent sample, not a substitute for it.
