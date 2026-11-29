@@ -28,6 +28,8 @@ Take two bits with exactly one 1 allowed. The valid basis states are |01⟩ and 
 
 On two qubits take the feasible space spanned by $|01\rangle,|10\rangle$. The exchange generator $(XX+YY)/2$ swaps these basis states within the subspace; independent X rotations need not preserve Hamming weight. The lab compares only mixers.
 
+Cost per layer depends on the chosen mixer and problem graph; the exchange mixer can preserve feasibility but may need extra connectivity and depth. Warm starts, recursive and multi-angle variants change both classical optimization and parameter count. Classical approximation algorithms remain strong baselines; there is no general proved advantage for these variants.
+
 </Depth>
 
 <Lab title="Stay feasible" intro="Compare an exchange mixer with independent X rotations from a one-hot input.">
