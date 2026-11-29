@@ -11,26 +11,26 @@ import PellLogLine from '../../components/tools/PellLogLine.astro';
 
 <Depth level="kid">
 
-One old number puzzle asks for two whole numbers whose squares, after a fixed scaling, differ by exactly one. There are often many answers. For example, multiplying a special pair of numbers by itself can make a bigger pair that solves the same puzzle. On an ordinary number line the answers quickly grow huge; on a logarithmic ruler their spacing becomes regular. This is a clue to a link with quantum period finding. Try changing the fixed scaling in the lab and inspect the small solution and its powers. The tool uses plain arithmetic so you can see the pattern. A full quantum algorithm needs a much more careful way to describe and sample the repeating structure.
+Pell's puzzle asks for two whole numbers whose squares, after a fixed scaling, differ by one. For example, nine minus twice four is one. Answers can grow huge, but on a ruler that measures growth by multiplication they sit at equal distances. Hallgren's quantum method finds that repeating distance without listing the huge numbers. This idea extends to number systems built from square roots. It can find multiplying numbers with inverses in the same system (units), test whether a set of multiples can be made from just one number (a principal ideal), and group sets by whether one is a number times another (ideal classes). In the lab, choose the scaling and watch the smallest answer and its powers using ordinary exact arithmetic.
 
 </Depth>
 
 <Depth level="student">
 
-Pell's equation asks for integers x and y such that x² − Dy² = 1, for a positive nonsquare integer D. For D = 2, x = 3 and y = 2 solve it: 9 − 8 = 1. The number u = x + y√D has norm one. Multiplying two such numbers multiplies their norms, so powers of u still solve the equation.
+Pell's equation asks for integers x and y satisfying x² − Dy² = 1 for positive nonsquare D. For D = 2, x = 3 and y = 2 work: 9 − 8 = 1. The unit u = x + y√D has norm one, so all powers of u also solve the puzzle.
 
-The logarithms of these powers are evenly spaced, with spacing log u. Hallgren's quantum approach uses the infrastructure of real quadratic number fields to create a function with a real period, then applies methods related to [phase estimation](/learn/phase-estimation/) and [hidden subgroup finding](/learn/abelian-hsp/). It is not simply an exact finite cyclic oracle. The lab finds small classical Pell solutions and shows the powers and norms, rather than simulating Hallgren's full algorithm.
+Hallgren constructs a function of real distance along the reduced ideals of a quadratic order. It repeats with the regulator, a log-unit spacing. Discretization and [hidden subgroup methods](/learn/abelian-hsp/) recover this period, not an ordinary finite cycle. Related [phase estimation](/learn/phase-estimation/) ideas resolve the frequencies. The unit group describes invertible algebraic integers; an ideal is principal if one element generates it, and ideal classes group ideals modulo principal ones. Quantum algorithms address all three. The classical lab only displays norm-one unit powers.
 
 </Depth>
 
 <Depth level="engineer">
 
-If $u=x+y\sqrt D>1$ has norm $x^2-Dy^2=1$, multiplication of pairs preserves the norm. Thus $\log u^k=k\log u$. Quantum algorithms exploit the regulator and number-field infrastructure via discretization and period estimation. Output size, precision and the representation of units matter; the toy brute-force search is not Hallgren's quantum algorithm.
+If $u=x+y\sqrt D>1$ has norm $x^2-Dy^2=1$, multiplication of pairs preserves the norm. Thus $\log u^k=k\log u$. The Pell period is the log of the smallest positive norm-one unit greater than one in the order Z[√D]. The order’s regulator can be half this if its smallest unit greater than one has norm −1. Hallgren maps real distances modulo the regulator to reduced principal ideals and residual distances; a finely discretized, shifted grid and Fourier sampling recover the period. Output size, precision and the representation of units matter; the toy brute-force search is not Hallgren's quantum algorithm.
 
-Hallgren's algorithm computes the regulator (logarithm of the fundamental unit) to specified precision in polynomial time in log D and the precision bit length for nonsquare positive D. The explicit integer solution may have exponentially many bits, so a compact representation matters. Classical number-field methods have subexponential heuristic algorithms in suitable regimes; no general classical lower bound of this size is known. Related number-field algorithms treat the principal ideal problem and compact descriptions of class and unit groups; these require the corresponding field infrastructure and input assumptions.
+Hallgren (2007) computes the regulator of a real quadratic order in polynomial time in log D, with subsequent refinement and norm checking for the norm-one Pell solution. The logarithm can be approximated to a given precision in time polynomial in the precision bit length and log D. The explicit integer solution may have exponentially many bits, so a compact representation matters. Classical number-field methods have subexponential heuristic algorithms in suitable regimes; no general classical lower bound of this size is known. The principal ideal problem asks whether I = (a) and seeks a compact generator. The ideal class group is the quotient of invertible ideals by principal ideals; the unit group consists of invertible algebraic integers. Hallgren solves the quadratic principal ideal problem and computes the class group under the generalized Riemann hypothesis (GRH). [Biasse and Song (2016)](https://doi.org/10.1137/1.9781611974331.ch64) extend real-period finding to continuous hidden subgroups: their compact unit-group and class-group algorithms are polynomial in field degree and log discriminant (GRH for class groups); the principal-ideal algorithm also depends polynomially on the log ideal norm.
 
 </Depth>
 
-<Lab title="Watch unit powers" intro="Choose nonsquare D and a power; verify exact integer norms and logarithmic spacing for its fundamental solution.">
+<Lab title="Watch unit powers" intro="Choose D from 2, 3, 5, 6, 7, 13 and a power from 1 to 4. Check exact norm-one integer pairs and approximate log spacing. This is classical arithmetic, not a quantum period finder.">
   <PellLogLine />
 </Lab>
