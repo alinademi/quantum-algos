@@ -1,6 +1,6 @@
 ---
 description: "Simulate a two-spin Heisenberg interaction and track spin exchange."
-answer: "Quantum simulation of condensed matter aims to study ground states, correlations and dynamics of lattice models such as spin and Hubbard Hamiltonians."
+answer: "Quantum simulation of condensed matter studies equilibrium properties and dynamics of interacting spin and Fermi-Hubbard models, promising targets for early useful quantum computers."
 myth:
   claim: "A tiny spin model proves advantage for real materials."
   truth: "A two-spin experiment illustrates the dynamics; useful larger-system advantage depends on resources and classical methods."
@@ -11,7 +11,7 @@ import EvolutionCurve from '../../components/tools/EvolutionCurve.astro';
 
 <Depth level="kid">
 
-Picture two tiny magnets next to each other. One points up and the other down. Quantum interactions can move the pattern of up and down between the magnets, without changing the total amount pointing up in this little model. If many magnets are connected, their combined behavior can become very hard to track. Quantum simulations may help explore such materials, from magnets to models of moving electrons. In the lab, change how strongly two spins interact and how long you let them evolve. Notice when the pattern transfers and returns. The simple pair has an exact solution; a large material has many more interacting directions and the same shortcut may not exist.
+Picture two tiny magnets next to each other. One points up and the other down. Quantum interactions can move the pattern of up and down between the magnets, without changing the total amount pointing up in this little model. If many magnets are connected, their combined behavior can become very hard to track. Another model, Fermi-Hubbard, describes electrons that hop between sites and interact when they share a site. Quantum simulations may help study both the resting patterns of such materials and how they change. These models are promising early targets for useful quantum computers. In the lab, change how strongly two spins interact and how long you let them evolve. Notice when the pattern transfers and returns. The simple pair has an exact solution; a large material has many more interacting directions and the same shortcut may not exist.
 
 </Depth>
 
@@ -19,18 +19,18 @@ Picture two tiny magnets next to each other. One points up and the other down. Q
 
 A spin model describes local quantum spins and their interactions. The lab uses a two-spin Heisenberg interaction H = J(XX + YY + ZZ)/4, with Pauli matrices on two wires. Start in |01⟩. The XX and YY terms exchange the two opposite-spin configurations, while the ZZ part gives a diagonal energy.
 
-The probability of |10⟩ oscillates as sin²(Jt/2); no population moves into |00⟩ or |11⟩ in this example. Try changing the sign or magnitude of J and observe the odds. A Hubbard model also includes particle hopping and onsite interaction, with [fermion mapping](/learn/fermion-mapping/) used for electrons. [Product formulas](/learn/trotter/) can approximate evolution in larger systems. The two-spin benchmark illustrates dynamics, not a complete materials calculation or proof of advantage.
+The probability of |10⟩ oscillates as sin²(Jt/2); no population moves into |00⟩ or |11⟩ in this example. Try changing the sign or magnitude of J and observe the odds. The Fermi-Hubbard model describes fermion hopping and onsite interaction, with [fermion mapping](/learn/fermion-mapping/) used for electrons. [Product formulas](/learn/trotter/) can approximate evolution in larger systems. Ground-state energies and correlations describe static properties; time evolution probes dynamics. Such interacting lattice models are promising early quantum-simulation targets, not proof of advantage.
 
 </Depth>
 
 <Depth level="engineer">
 
-In the one-excitation sector, $H=-J I/4+JX/2$. Thus from |01⟩ the probability of |10⟩ at time t is $\sin^2(Jt/2)$. The full 4×4 Hamiltonian evolution in the lab preserves excitation number. This is a spin-dynamics example, not a many-body ground-state or Hubbard solver.
+The isotropic two-spin Hamiltonian $H=J(XX+YY+ZZ)/4$ reduces to $H=-J I/4+JX/2$ in the one-excitation sector. Thus from |01⟩ the probability of |10⟩ at time t is $\sin^2(Jt/2)$. The full 4×4 Hamiltonian evolution in the lab preserves excitation number. A Fermi-Hubbard Hamiltonian has nearest-neighbor hopping $-t_h\sum_{\langle i,j\rangle,\sigma}(c^\dagger_{i\sigma}c_{j\sigma}+c^\dagger_{j\sigma}c_{i\sigma})$ and onsite interaction $U\sum_i n_{i\uparrow}n_{i\downarrow}$. State preparation and energy/correlation measurements probe statics; Hamiltonian evolution probes dynamics. The lab is a spin-dynamics example only.
 
-For an n-site local spin or Hubbard model, local-term simulation can have polynomial gate cost in n, time and inverse accuracy (given efficient mapped terms). Dense state-vector storage grows exponentially, but integrable, free-fermion and low-entanglement systems admit efficient classical methods. A useful material prediction also needs state preparation and observable accuracy.
+For an n-site local spin or Hubbard model, local-term simulation can have polynomial gate cost in n, time and inverse accuracy (given efficient mapped terms). Dense state-vector storage grows exponentially, but integrable, free-fermion and low-entanglement systems admit efficient classical methods. Strongly interacting lattice models are promising early targets (Wecker et al., 2015; Kivlichan et al., 2020), but a useful material prediction also needs state preparation and observable accuracy.
 
 </Depth>
 
-<Lab title="Exchange two spins" intro="Pick exchange strength and time; inspect the ideal transfer probability from |01⟩ to |10⟩.">
+<Lab title="Exchange two spins" intro="Pick exchange strength J (−1 to 2) and time (0 to 3); compare the ideal |01⟩ to |10⟩ transfer probability with the curve.">
   <EvolutionCurve mode="condensed-matter" />
 </Lab>
