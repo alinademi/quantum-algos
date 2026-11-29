@@ -1,6 +1,6 @@
 ---
 description: "Find a spanning tree and count adjacency-oracle queries for a tiny graph."
-answer: "Quantum graph algorithms can use search and related tools to reduce oracle query counts for graph tasks such as connectivity and spanning trees."
+answer: "Quantum graph-query algorithms use search and minimum finding to reduce oracle calls for connectivity, minimum spanning trees and shortest paths, with costs depending on the graph access model."
 myth:
   claim: "A quantum graph algorithm always runs faster on stored graph data."
   truth: "Query savings depend on whether the input is an adjacency matrix or an adjacency list and on the costs of access and output."
@@ -11,7 +11,7 @@ import GraphQueryTrail from '../../components/tools/GraphQueryTrail.astro';
 
 <Depth level="kid">
 
-Imagine a map of towns whose roads are hidden. You can ask whether there is a road between any two towns. Your task is to find out if every town can be reached from every other town. A simple plan starts in one town, discovers nearby towns, then explores the newly found ones. You need not learn roads between towns that you already know are connected. A quantum search can help find an undiscovered neighbor among many possibilities. In the lab, choose a connected or disconnected map and see what the ordinary exploration finds. It also counts the road questions. The quantum scale shown is a comparison for a particular kind of access, not a promise about every route-finding program.
+Imagine a map of towns whose roads are hidden. You can ask whether there is a road between any two towns. Your task is to find out if every town can be reached from every other town. A simple plan starts in one town, discovers nearby towns, then explores the newly found ones. One task is to pick roads linking all towns at lowest total cost (a minimum spanning tree). Another is to find the shortest routes from one town. Quantum search can help find new neighbors or the cheapest next choice with fewer road questions. In the lab, choose a connected or disconnected map and see what the ordinary exploration finds. Compare the road questions it actually asks with a quantum estimate for the size of the map. Fewer questions do not always mean a faster program.
 
 </Depth>
 
@@ -19,7 +19,7 @@ Imagine a map of towns whose roads are hidden. You can ask whether there is a ro
 
 With an adjacency-matrix oracle for an undirected graph, one query reveals whether an edge exists between two chosen vertices. Connectivity asks for the number of connected components, or just whether it is one. Breadth-first exploration maintains a set of visited vertices and queries for their unexplored neighbors.
 
-A classical breadth-first method can need order n² edge queries on n vertices. Using [Grover-style search](/learn/grover/) to find new neighbors can reduce the quantum query scale for connectivity to order n^(3/2). A spanning tree requires recording edges as vertices are found; shortest path and minimum spanning tree problems have their own bounds. The lab counts exact classical edge queries and compares this scale. See [minimum finding](/learn/minimum-finding/) for a related search primitive. Changing to adjacency-list access changes the cost model.
+A classical breadth-first method can need order n² edge queries on n vertices. Using [Grover-style search](/learn/grover/) to find new neighbors can reduce the quantum query scale for connectivity to order n^(3/2). A minimum spanning tree selects edges of least total weight; single-source shortest paths minimize distances from one vertex. Quantum minimum finding helps choose cheap edges for both tasks. The lab counts exact classical edge queries and compares this scale. See [minimum finding](/learn/minimum-finding/) for a related search primitive. Changing to adjacency-list access changes the cost model.
 
 </Depth>
 
@@ -27,10 +27,10 @@ A classical breadth-first method can need order n² edge queries on n vertices. 
 
 The lab runs a deterministic breadth-first exploration using a symmetric adjacency oracle and counts each queried entry, outputting a forest or connected spanning tree. It also reports the $n^{3/2}$ scale as a comparison for the quantum query model, not the measured cost of a quantum implementation. Outputting a full graph may require Ω(n²) bits.
 
-In the adjacency-matrix oracle, connectivity has Θ(n^(3/2)) quantum bounded-error queries versus Θ(n²) classical worst-case queries; sparse adjacency-list access changes the comparison. Minimum spanning trees and shortest paths have their own data/access and output-cost assumptions.
+[Dürr et al. (2006)](https://arxiv.org/abs/quant-ph/0401091) give Θ(n^(3/2)) bounded-error quantum queries for connectivity and minimum spanning tree in the matrix model, versus Θ(n²) classical worst-case queries. For directed single-source shortest paths with nonnegative weights, they give O(n^(3/2) log^(3/2)n) queries and an Ω(n^(3/2)) lower bound. In the adjacency-array model with listed degrees and m edges, connectivity takes Θ(n), minimum spanning tree Θ(√(nm)), and the shortest-path upper bound is O(√(nm) log^(3/2)n). These are query counts, not end-to-end hardware runtimes.
 
 </Depth>
 
-<Lab title="Explore via edge queries" intro="Pick a graph; inspect forest edges, component count, and the actual number of classical queries.">
+<Lab title="Explore via edge queries" intro="Pick a graph with 4, 6 or 8 vertices; inspect classical forest edges, component count, actual queries and the theoretical quantum query scale.">
   <GraphQueryTrail mode="graph-queries" />
 </Lab>
