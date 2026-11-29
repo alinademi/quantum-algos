@@ -27,6 +27,8 @@ One approach is a filter proportional to exp[−β(H−E₀)], with higher energ
 
 For initial ground weight p in a two-level model, the unnormalized filtered norm squared is $s=p+(1-p)e^{-2\beta\Delta}$ and conditional ground weight is p/s. The lab computes these exactly and does not simulate a particular filter circuit or assume E0 is known in a real problem.
 
+Given an efficiently prepared trial with ground weight p and spectral gap Δ, resolving the ground energy via phase measurements costs time of order 1/Δ per trial and expected O(1/p) trials; coherent amplification can reduce the overlap factor under suitable marking. Filters also incur approximation and normalization costs. No universal efficient preparation exists for arbitrary local Hamiltonians.
+
 </Depth>
 
 <Lab title="Filter a two-level state" intro="Change overlap, gap and filtering time; compare accepted probability and conditional ground weight.">

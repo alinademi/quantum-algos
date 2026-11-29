@@ -18,7 +18,7 @@ import {lab} from '../../lib/sims/ground-state-prep.ts';
   const sample=(beta:number)=>{const end=lab.run({...v,beta:String(beta)})[1];return {accept:end.condition!.p,quality:probs(end.state!)[0]};};
   const a=Array.from({length:81},(_,i)=>({x:i/20,...sample(i/20)})),x=+v.beta,end=sample(x);
   linePlot(s,[{points:a.map(q=>({x:q.x,y:q.quality}))},{points:a.map(q=>({x:q.x,y:q.accept})),dash:true}],{x0:0,x1:4,y0:0,y1:1},'Filter strength β','Probability',[{x,y:end.quality},{x,y:end.accept}]);
-  select(this,'.algorithm-status').textContent='At β = '+x+', accept with probability '+fmt(end.accept)+'. Among accepted runs, ground weight '+fmt(end.quality)+'.';
+  select(this,'.algorithm-status').textContent='Start: ground weight '+v.p+', excited weight '+fmt(1-+v.p)+'. At β = '+x+', accept with probability '+fmt(end.accept)+'. Among accepted runs, ground weight '+fmt(end.quality)+'.';
   rows(select(this,'dl'),[row('Initial ground weight',+v.p),row('Acceptance probability',end.accept),row('Conditional ground weight',end.quality),row('Joint accepted and ground probability',end.accept*end.quality)]);
  });}}
  if(!customElements.get('qce-filter-tradeoff'))customElements.define('qce-filter-tradeoff',FilterTradeoff);
