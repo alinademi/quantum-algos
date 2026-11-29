@@ -1,6 +1,6 @@
 ---
-description: "Particles of air or light bump a qubit and keep a record. Its interference fades to plain odds, yet the joint state stays quantum. Try it live."
-answer: "Decoherence is the fading of a quantum system's interference as it becomes entangled with its surroundings. The surroundings end up holding a record, so the system alone gives plain odds, while the system and its surroundings together are still in one quantum state."
+description: "Coherence can fade through environmental interactions or random phase noise. Explore one ideal which-path record model."
+answer: "Decoherence is loss of coherence between alternatives, for example through entanglement with the surroundings or averaging over random phases. Interference may fade partially; the reduced state need not become maximally mixed."
 myth:
   claim: "Decoherence makes the qubit secretly turn into 0 or 1."
   truth: "The bumps alone pick no result. The qubit and its surroundings share one entangled state, so the qubit alone looks like plain odds, and in this ideal model undoing every bump would bring the interference back."
@@ -13,7 +13,7 @@ import FadingStripes from '../../components/tools/FadingStripes.astro';
 
 Start a qubit as 0, then a Hadamard gate. Now it has equal amplitudes for 0 and 1, so a measurement gives either with equal chance. A second Hadamard makes it 0 every time: the two contributions to the amplitude for 1 cancel. That canceling is interference.
 
-Now let particles of air or light bump it between the gates. Each bump leaves a faint mark on the particle: one mark for 0, another for 1. Bump by bump, the surroundings build a record, even if nobody reads it. The bigger the record, the weaker the canceling, until, after the second gate, the qubit gives 0 or 1 like a coin flip. That is decoherence.
+Now let particles of air or light bump it between the gates. Each bump leaves a faint mark on the particle: one mark for 0, another for 1. Bump by bump, the surroundings build a record, even if nobody reads it. Random changes of phase can also weaken the stripes on average. The bigger the record, the weaker the canceling, until, after the second gate, the qubit gives 0 or 1 like a coin flip. That is decoherence.
 
 Think of a secret leaking to a crowd. The picture breaks here: the bumps alone pick no answer. The qubit and the crowd share one quantum state. Undo every bump and the canceling comes back. With real air you would have to catch every particle, which is hopeless in practice.
 
@@ -25,7 +25,7 @@ Start a qubit as 0, then a Hadamard gate: equal amplitudes, about 0.71, for 0 an
 
 Now particles bump it between the gates. A bump turns a particle only if the qubit is 1. With amplitudes for both, the two become [entangled](/learn/entanglement/): the particle holds a record.
 
-At strength 45°, each bump keeps $0.924$ of the stripes: $0.924^{10} \approx 0.45$ after 10 bumps, about $0.02$ after 50. The 0/1 odds stay even. With no stripes left, the qubit alone acts like a [plain mix](/learn/mixed-states/), a coin flip, in every basis measurement.
+At strength 45°, each bump keeps $0.924$ of the stripes: $0.924^{10} \approx 0.45$ after 10 bumps, about $0.02$ after 50. The 0/1 odds stay even. In this equal-population example only, complete loss of coherence leaves the completely mixed state. Partial coherence can remain; other starting populations need not become equal. Random phase noise also weakens interference when averaged.
 
 The bumps alone pick no result: qubit and particles share one state. Undo every bump and the stripes return. With real air you would have to catch every particle, which is hopeless in practice.
 
