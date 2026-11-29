@@ -18,7 +18,7 @@ import {lab} from '../../lib/sims/glued-trees.ts';
   for(let i=0;i<n;i++){const x=20+(i+.5)*w,r=3+8*Math.min(i,n-1-i)/d;if(i<n-1)put(s,'line',{x1:x,y1:64,x2:x+w,y2:64,stroke:i===d?hot:rule,'stroke-width':i===d?4:2});put(s,'circle',{cx:x,cy:64,r,fill:paper,stroke:ink});textAt(s,x,97,String(2**Math.min(i,n-1-i)),'middle',9);}
   textAt(s,170,114,'Vertices in each column');textAt(s,22,134,'Probability','start');put(s,'line',{x1:20,y1:236,x2:320,y2:236,stroke:ink});
   p.forEach((y,i)=>{const h=y*93;put(s,'rect',{x:22+i*w,y:236-h,width:w-4,height:h,fill:signal});textAt(s,20+(i+.5)*w,250,String(i),'middle',9);});
-  select(this,'.algorithm-status').textContent=q.rows!.map(r=>r.label+': '+r.value).join('; ')+'.';rows(select(this,'dl'),p.map((y,i)=>row(q.distribution!.labels[i],y)));
+  select(this,'.algorithm-status').textContent='Start: entrance column 0. '+q.rows!.map(r=>r.label+': '+r.value).join('; ')+'.';rows(select(this,'dl'),p.map((y,i)=>row(q.distribution!.labels[i],y)));
  });}}
  if(!customElements.get('qce-welded-columns'))customElements.define('qce-welded-columns',WeldedColumns);
 </script>

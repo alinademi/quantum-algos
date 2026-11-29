@@ -27,8 +27,10 @@ With a [continuous-time walk](/learn/ctqw/) using adjacency as its Hamiltonian, 
 
 For depth d there are $2d+2$ columns, with sizes $1,2,\ldots,2^d,2^d,\ldots,2,1$. Between ordinary neighboring columns the normalized uniform-column adjacency coupling is $\sqrt2$; the alternating welded cycle between the leaf layers gives coupling 2. The continuous-time adjacency walk preserves this subspace. The polynomial quantum versus exponential classical result is in the oracle model of Childs et al.
 
+In the black-box graph with random hidden vertex labels, a quantum walk finds the exit in polynomial time in tree depth d, whereas classical randomized algorithms need exponential queries in d. The result relies on the oracle's limited graph access; revealing labels or the reduced column index removes the hard classical search.
+
 </Depth>
 
-<Lab title="Walk through columns" intro="Change tree depth and evolution time; compare the amplitude on the entrance and exit columns.">
+<Lab title="Walk through columns" intro="Change tree depth and evolution time; inspect the ideal column probabilities, including the exit.">
   <WeldedColumns />
 </Lab>
