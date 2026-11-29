@@ -27,8 +27,12 @@ The lab uses H = aX + bZ. Each [Pauli operator](/learn/pauli/) creates rotation 
 
 For $H=aX+bZ$, $H^2=(a^2+b^2)I$. Thus $e^{-itH}=\cos(rt)I-i\sin(rt)H/r$ with $r=\sqrt{a^2+b^2}$, using the identity at r=0. From |0⟩, the transition probability is $(a/r)^2\sin^2(rt)$. This is an exact toy model; generic many-body simulation requires approximations such as product formulas or qubitization.
 
+For H a sum of polynomially many bounded local terms, product-formula simulation is polynomial in qubit count, time and inverse error when each term evolution is efficient. A general n-qubit classical state vector has 2^n entries; special Hamiltonians and limited observables can be much easier. BQP-complete simulation instances do not prove an unconditional exponential runtime separation.
+
+Prerequisites used by this method: [Rotation gates](/learn/rotations/), [Reading a circuit](/learn/circuits/), [Time evolution and Hamiltonians](/learn/time-evolution/).
+
 </Depth>
 
-<Lab title="Follow a Hamiltonian turn" intro="Change the X and Z couplings and time; inspect complex amplitudes and transition probabilities.">
+<Lab title="Follow a Hamiltonian turn" intro="Change the X and Z couplings and time; inspect the ideal transfer probability over time.">
   <EvolutionCurve mode="simulation" />
 </Lab>

@@ -26,7 +26,7 @@ const {mode}=Astro.props;
   const end=lab.run(v).at(-1)!,t=+v.t,p=probs(end.state!),index=mode==='condensed-matter'?2:1;
   const probability=(time:number)=>mode==='condensed-matter'?Math.sin(+v.J*time/2)**2:probs(matVec(twoEvolution(mode==='simulation'?+v.a:-Number(v.J),mode==='simulation'?+v.b:+v.delta/2,time),ket0()))[1];
   const pts=Array.from({length:101},(_,i)=>({x:i*3/100,y:probability(i*3/100)}));
-  linePlot(s,[{points:pts}],{x0:0,x1:3,y0:0,y1:1},'Time','Transfer probability',[{x:t,y:p[index]}]);select(this,'.algorithm-status').textContent='Selected time '+t+': transfer probability '+fmt(p[index])+'. '+(end.rows??[]).map(r=>r.label+': '+r.value).join('; ')+'.';rows(select(this,'dl'),end.rows??[]);
+  linePlot(s,[{points:pts}],{x0:0,x1:3,y0:0,y1:1},'Time','Transfer probability',[{x:t,y:p[index]}]);select(this,'.algorithm-status').textContent=(mode==='condensed-matter'?'Start: |01⟩. ':'Start: |0⟩. ')+'Selected time '+t+': transfer probability '+fmt(p[index])+'. '+(end.rows??[]).map(r=>r.label+': '+r.value).join('; ')+'.';rows(select(this,'dl'),end.rows??[]);
  });}}
  if(!customElements.get('qce-evolution-curve'))customElements.define('qce-evolution-curve',EvolutionCurve);
 </script>
