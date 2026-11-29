@@ -11,7 +11,7 @@ import ImaginaryTimeCurve from '../../components/tools/ImaginaryTimeCurve.astro'
 
 <Depth level="kid">
 
-Imagine passing a wave through a filter that slowly weakens its high-energy parts. The lowest-energy part remains stronger relative to the others. After each pass, rescale the wave to the same total size so you can compare its composition. If the original wave has no part pointing toward the lowest energy, this filter will not make one appear. In the lab, vary the starting mixture of energy amplitudes and how strongly the filter acts. Watch the average energy fall for a state containing both levels. This is a mathematical cooling rule, not a physical clock evolving the qubit normally. A real circuit requires extra work to produce or approximate the filtered state.
+Imaginary-time evolution is a math rule like passing a wave through a filter that slowly weakens its high-energy parts. The lowest-energy part remains stronger relative to the others. After each pass, give the wave the same total size. If the original wave has no part pointing toward the lowest energy, this filter will not make one appear. In the lab, vary the starting low-energy share and the filtering time. Watch the average energy fall when both levels are present. A circuit cannot directly apply this math rule. Quantum imaginary-time evolution (QITE) tries small changes to parts of a quantum system, while variational imaginary time tunes circuit settings to copy the cooling.
 
 </Depth>
 
@@ -19,20 +19,20 @@ Imagine passing a wave through a filter that slowly weakens its high-energy part
 
 Real-time isolated [simulation](/learn/simulation/) uses exp(−itH), a unitary that preserves norms. Replace real time by negative imaginary time and the factor becomes exp(−τH). For positive τ, higher energy eigencomponents are suppressed relative to lower ones. Renormalize the state after applying this nonunitary filter.
 
-In the lab H has energies 0 and 1. If the starting ground probability is p, the ratio of excited to ground weight is multiplied by exp(−2τ). The energy decreases unless the state already lies in a single energy eigenspace. Change initial p, including zero, to see why ground overlap matters. The tool evaluates the exact normalized filter, not a QITE gate sequence. Quantum imaginary-time and variational implementations approximate such behavior using different methods, related to [ground-state preparation](/learn/ground-state-prep/).
+In the lab H has energies 0 and 1. If the starting ground probability p is positive, the ratio of excited to ground weight is multiplied by exp(−2τ). The energy decreases unless the state already lies in a single energy eigenspace. Change initial p, including zero, to see why ground overlap matters. The tool evaluates the exact normalized filter, not a QITE gate sequence. QITE replaces small filter steps with local unitary updates; variational imaginary time updates a parameterized circuit to follow the filter. Both are related to [ground-state preparation](/learn/ground-state-prep/).
 
 </Depth>
 
 <Depth level="engineer">
 
-For exact normalized evolution, $dE/d\tau=-2(\langle H^2\rangle-E^2)\le0$. Degeneracies or missing ground overlap matter. This lab directly evaluates the nonunitary filter for $H=\operatorname{diag}(0,1)$, not an implementable unitary circuit.
+For $|\psi(\tau)\rangle=e^{-\tau H}|\psi(0)\rangle/\|e^{-\tau H}|\psi(0)\rangle\|$, $dE/d\tau=-2(\langle H^2\rangle-E^2)\le0$. Degeneracies or missing ground overlap matter. This lab directly evaluates the nonunitary filter for $H=\operatorname{diag}(0,1)$, not an implementable unitary circuit.
 
-For positive initial ground weight and gap Δ, ideal excited-to-ground weight ratios shrink as e^(−2τΔ), so τ scales logarithmically with the target residual at fixed overlap. Implementing a nonunitary filter requires postselection or approximations; QITE's local solves depend on correlations and domain size. Classical imaginary-time methods may work well; generic efficiency is not implied.
+For positive initial ground weight and gap Δ, ideal excited-to-ground weight ratios shrink as e^(−2τΔ), so for fixed p in (0,1) the time to reach excited weight ε scales as O(log(1/ε)/Δ). Implementing a nonunitary filter requires postselection or approximations; [QITE](https://arxiv.org/abs/1901.07653) fits local unitary updates by solving linear systems; cost depends on correlations and domain size. [Variational imaginary time](https://arxiv.org/abs/1804.03023) projects the cooling direction onto the tangent space of a parameterized ansatz, measuring a metric and energy gradients to solve for parameter updates. Classical imaginary-time methods may work well; generic efficiency is not implied.
 
 Prerequisites used by this method: [VQE](/learn/vqe/), [Product formulas (Trotter-Suzuki)](/learn/trotter/).
 
 </Depth>
 
-<Lab title="Energy filtering" intro="Choose initial ground weight and imaginary time. Watch the conditional normalized energy fall.">
+<Lab title="Energy filtering" intro="Choose initial ground weight 0–1 and imaginary time 0–4. Follow ideal normalized energy, not a unitary circuit or shot counts.">
   <ImaginaryTimeCurve />
 </Lab>
