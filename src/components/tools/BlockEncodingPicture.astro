@@ -19,7 +19,7 @@ import {lab} from '../../lib/sims/block-encoding.ts';
    for(let j=0;j<4;j++){put(s,'rect',{x:L+j*cell,y:T+i*cell,width:cell,height:cell,fill:paper,stroke:rule});textAt(s,L+(j+.5)*cell,T+(i+.5)*cell+4,fmt(u[i][j].re));}}
   put(s,'rect',{x:L,y:T,width:2*cell,height:2*cell,fill:'none',stroke:signal,'stroke-width':4});textAt(s,170,15,'Blue outline: encoded A');
   const info=end.rows!.filter(r=>!r.label.startsWith('Matrix row'));
-  select(this,'.algorithm-status').textContent='A has diagonal entries '+v.a+' and '+v.b+'. '+info.map(r=>r.label+': '+r.value).join('; ')+'.';
+  select(this,'.algorithm-status').textContent='Start: helper |0⟩, target |'+v.input+'⟩. A has diagonal entries '+v.a+' and '+v.b+'. '+info.map(r=>r.label+': '+r.value).join('; ')+'.';
   rows(select(this,'dl'),[...info,...u.map((r,i)=>row('Unitary row '+i,r.map(complex).join(', ')))]);
  });}}
  if(!customElements.get('qce-block-encoding-picture'))customElements.define('qce-block-encoding-picture',BlockEncodingPicture);
