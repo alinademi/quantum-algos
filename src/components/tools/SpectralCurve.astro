@@ -18,20 +18,20 @@ const {mode}=Astro.props;
 <script>
  import {lab as qsp} from '../../lib/sims/qsp.ts';
  import {lab as qubitization} from '../../lib/sims/qubitization.ts';
- import {lab as qsvt} from '../../lib/sims/qsvt.ts';
+ import {lab as qsvt,transformedEntry} from '../../lib/sims/qsvt.ts';
  import {connect,select,linePlot,rows,fmt} from '../../lib/algorithm-ui.ts';
- import {c,ket0,matVec,Z,probs} from '../../lib/quantum.ts';
- import {phaseRotation,row,complex} from '../../lib/sims/gate-lab.ts';
+ import {c,ket0,matVec,Z} from '../../lib/quantum.ts';
+ import {phaseRotation} from '../../lib/sims/gate-lab.ts';
  import {signal} from '../../lib/sims/algorithm-hamiltonian.ts';
  const labs={qsp,qubitization,qsvt};
  class SpectralCurve extends HTMLElement{connectedCallback(){const mode=this.dataset.mode as keyof typeof labs,lab=labs[mode],s=select<SVGSVGElement>(this,'svg');connect(this,lab,v=>{
   const d=mode==='qsvt'?3:+v.d,phi=mode==='qubitization'?0:+v.phi,first=mode==='qsvt'?0:-1;
-  const f=(x:number)=>{if(mode==='qsvt')return c((4*x**3-3*x)*Math.cos(phi),-x*Math.sin(phi));if(mode==='qubitization')return c(Math.cos(d*Math.acos(x)));let a=ket0();for(let i=0;i<d;i++){if(i)a=matVec(phaseRotation(Z,phi),a);a=matVec(signal(x),a);}return a[0];};
+  const f=(x:number)=>{if(mode==='qsvt')return transformedEntry(x,phi);if(mode==='qubitization')return c(Math.cos(d*Math.acos(x)));let a=ket0();for(let i=0;i<d;i++){if(i)a=matVec(phaseRotation(Z,phi),a);a=matVec(signal(x),a);}return a[0];};
   const points=Array.from({length:101},(_,i)=>{const x=first+(1-first)*i/100;return {x,z:f(x)};}),selected=mode==='qsvt'?[+v.a,+v.b]:[+v.x],end=lab.run(v).at(-1)!;
   const curves=[{points:points.map(p=>({x:p.x,y:p.z.re}))},...(mode!=='qubitization'?[{points:points.map(p=>({x:p.x,y:p.z.im})),dash:true}]:[])];
   linePlot(s,curves,{x0:first,x1:1,y0:-1,y1:1},'Encoded value x','Selected entry',selected.map(x=>({x,y:f(x).re})));
   select(this,'.algorithm-status').textContent=(mode==='qsvt'?'Start: helper |0⟩, data |'+v.input+'⟩. ':'Start: helper |0⟩. ')+selected.map(x=>'x = '+x+': real '+fmt(f(x).re)+(mode!=='qubitization'?', imaginary '+fmt(f(x).im):'')).join('; ')+'.';
-  rows(select(this,'dl'),[...end.rows!,...(mode==='qsvt'?[row('Helper 0 probability',probs(end.state!)[0]+probs(end.state!)[1]),row('Helper 0, data 0 amplitude',complex(end.state![0])),row('Helper 0, data 1 amplitude',complex(end.state![1]))]:[])]);
+  rows(select(this,'dl'),end.rows!);
  });}}
  if(!customElements.get('qce-spectral-curve'))customElements.define('qce-spectral-curve',SpectralCurve);
 </script>
