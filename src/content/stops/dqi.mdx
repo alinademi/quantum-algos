@@ -1,6 +1,6 @@
 ---
 description: "Connect a polynomial of a parity objective to Fourier support and decoding."
-answer: "Fourier interference turns a low-degree polynomial of parity scores into sparse parity combinations."
+answer: "Decoded quantum interferometry uses Fourier transformation to turn structured optimization into classical-code decoding; for some polynomial-fitting problems it has superpolynomial speedup over known classical methods, not a proven lower bound against all classical algorithms."
 myth:
   claim: "DQI always solves difficult optimization problems efficiently."
   truth: "Performance depends on the parity structure, polynomial, and available decoder; no general guarantee follows."
@@ -31,6 +31,8 @@ Let $x\in\mathbb F_2^2$ and take three parity checks $r_1=(0,1)$, $r_2=(1,0)$, $
 This lab implements that four-pattern reversible decoder exactly. Larger instances use more sophisticated polynomials and decoding algorithms; the existence of an efficient decoder is not automatic. Jordan et al. report superpolynomial improvements over known classical algorithms on certain finite-field polynomial-fitting instances, not a proof against every possible classical solver.
 
 The query/gate cost includes coherent state preparation, syndrome calculation, reversible decoding, Fourier transform and readout. The reported comparison applies to specific problem families where efficient decoding exists, not arbitrary MaxSAT or optimization. The toy's exact enumeration does not demonstrate asymptotic performance.
+
+For b = 111 and α = 1 in this toy, the four polynomial weights are −2, 2, 2, 2, so the output probabilities are uniform despite unequal scores.
 
 Prerequisites used by this method: [Classical error correction](/map/#classical-codes).
 
