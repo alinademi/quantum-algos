@@ -1,14 +1,21 @@
 ---
 // A plate that holds one live tool, with a title and one line on what to try.
-interface Props { title: string; intro: string }
-const { title, intro } = Astro.props;
+import { labModels, validLabModels, type LabModel } from '../../lib/lab-model.ts';
+interface Props { title: string; intro: string; model: LabModel | LabModel[]; notShown?: string; source?: string }
+const { title, intro, model, notShown, source } = Astro.props;
+if (!validLabModels(model)) throw new Error('Lab requires a valid model: ' + title);
+const models = Array.isArray(model) ? model : [model];
+if (models.includes('Real data') && !source?.startsWith('https://')) throw new Error('Real data needs a source: ' + title);
 const id = 'lab-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
 <section class="lab" aria-labelledby={id}>
   <header>
     <p class="label">Lab</p>
+    <ul class="models" aria-label="Lab model">{models.map(m => <li title={labModels[m]}>{m}</li>)}</ul>
     <h2 id={id}>{title}</h2>
     <p class="intro">{intro}</p>
+    {notShown && <p class="scope"><strong>Not shown:</strong> {notShown}</p>}
+    {source && <p class="scope"><a href={source}>Experimental source</a></p>}
   </header>
   <slot />
 </section>
@@ -17,6 +24,9 @@ const id = 'lab-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|
   .lab { display: grid; gap: var(--s5); margin-top: var(--s6); padding: var(--s5) var(--s4); background: var(--plate); border: 1px solid var(--rule); border-radius: var(--r); min-width: 0 }
   header { display: grid; gap: var(--s2) }
   h2 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem); scroll-margin-top: var(--s4) }
+  .models { display: flex; flex-wrap: wrap; gap: var(--s1); list-style: none; padding: 0; margin: 0 }
+  .models li { font: 600 .75rem/1.4 var(--mono); padding: .25rem .5rem; border: 1px solid var(--rule); border-radius: var(--r); color: var(--ink) }
+  .scope { color: var(--ink-2); font-size: .875rem; max-width: 52ch }
   .intro { color: var(--ink-2); max-width: 34rem }
   @media (min-width: 40rem) { .lab { padding: var(--s5) } }
 </style>

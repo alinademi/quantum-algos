@@ -31,10 +31,10 @@ The T [phase gate](/learn/phase-gates/) supplies the extra non-Clifford rotation
 
 </Depth>
 
-<Lab title="Build gates from a small alphabet" intro="Choose a target and check the decomposition on all matrix entries, with the stated global phase.">
+<Lab title="Build gates from a small alphabet" intro="Choose a target and check the decomposition on all matrix entries, with the stated global phase." model={["Exact simulation", "Sampled from ideal model"]} notShown="A general synthesis algorithm or hardware; selected exact gate identities only.">
   <GateLab id="universal" lab={lab} />
 </Lab>
 
-<Lab title="Approximate with a finite alphabet" intro="Increase the gate budget and compare the best errors.">
+<Lab title="Approximate with a finite alphabet" intro="Increase the gate budget and compare the best errors." model="Classical demo" notShown="A general finite-gate synthesis algorithm; this is a bounded classical enumeration.">
   <ApproximationSearch />
 </Lab>

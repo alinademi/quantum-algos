@@ -20,7 +20,7 @@ Imagine a recipe with a long list of seasonings. Some are used in large amounts,
 
 Write a Hamiltonian as a sum of weighted Pauli terms. In qDRIFT, form λ by adding the absolute weights. For each of N steps, sample a term with probability equal to its absolute weight divided by λ. Apply its signed evolution for time λt/N.
 
-Unlike a [Trotter formula](/learn/trotter/), a step does not have to visit every Hamiltonian term. The timing makes the expected first-order change correspond to the full sum. Averaging over sequences gives a quantum [channel](/learn/channels/), which may output a mixed state. The lab evolves one sampled sequence as well as computing the target’s average density matrix exactly. Split each weight over 1, 2 or 4 distinct Pauli terms by multiplying by Z strings on spectator qubits prepared in |0⟩. This keeps λ and the target evolution fixed while term count changes. The standard error bound depends on λ²t²/N, not directly on the term count. Sampling implementation and larger term weights can still be costly.
+Unlike a [Trotter formula](/learn/trotter/), a step does not have to visit every Hamiltonian term. The timing makes the expected first-order change correspond to the full sum. Averaging over sequences gives a quantum [channel](/learn/channels/), which may output a mixed state. The lab evolves one sequence and computes the exact average density matrix. Split weights across 1, 2 or 4 Pauli terms using Z strings on |0⟩ spectators. This keeps λ and the target evolution fixed while term count changes. The standard error bound depends on λ²t²/N, not directly on the term count. Sampling implementation and larger term weights can still be costly.
 
 </Depth>
 
@@ -32,6 +32,6 @@ To target diamond-norm error ε, N=O(λ²t²/ε) random term exponentials suffic
 
 </Depth>
 
-<Lab title="Sample Hamiltonian terms" intro="Choose signed X and Z weights, split each across distinct spectator Z strings, choose time (0.5 to 2), and use 1 to 64 random exponentials. Choose a seed to see an individual sequence and its outcome. Compare with the exact ensemble-average channel; shots at that step sample the average, not a fixed circuit.">
+<Lab title="Sample Hamiltonian terms" intro="Choose signed X and Z weights, split each across distinct spectator Z strings, choose time (0.5 to 2), and use 1 to 64 random exponentials. Choose a seed to see an individual sequence and its outcome. Compare with the exact ensemble-average channel; shots at that step sample the average, not a fixed circuit." model={["Exact simulation", "Sampled from ideal model"]} notShown="Physical gate decomposition, sampling cost or a universal crossover; N counts random term exponentials with weighted access, compared with deterministic Trotter gate estimates under the stated model.">
   <GateLab id="qdrift" lab={lab} />
 </Lab>

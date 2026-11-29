@@ -31,10 +31,10 @@ Like [Hamiltonian simulation](/learn/simulation/), the lab builds evolution from
 
 </Depth>
 
-<Lab title="Follow a moving ground state" intro="Vary the minimum gap and runtime in the avoided-crossing model, then compare success.">
+<Lab title="Follow a moving ground state" intro="Vary the minimum gap and runtime in the avoided-crossing model, then compare success." model="Exact simulation" notShown="Exact continuous-time integration or a universal runtime guarantee; midpoint products approximate each specified Hamiltonian (different gap models).">
   <AdiabaticPath />
 </Lab>
 
-<Lab title="Interpolate from −X to −Z" intro="Change the runtime of this separate interpolation with a fixed minimum gap of √2; inspect its instantaneous ground-state probability at each step.">
+<Lab title="Interpolate from −X to −Z" intro="Change the runtime of this separate interpolation with a fixed minimum gap of √2; inspect its instantaneous ground-state probability at each step." model={["Exact simulation", "Sampled from ideal model"]} notShown="Exact continuous-time evolution; this different fixed-gap Hamiltonian is approximated by 1,000 midpoint steps, not a universal runtime guarantee.">
   <GateLab id="adiabatic" lab={lab} />
 </Lab>

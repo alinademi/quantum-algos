@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readdirSync,readFileSync} from 'node:fs';
+import {validLabModels} from './lab-model.ts';
+
+test('every MDX Lab declares an allowed model',()=>{
+  const files=readdirSync('src',{recursive:true}).filter(f=>f.endsWith('.mdx'));
+  let labs=0;
+  for(const f of files){
+    const source=readFileSync('src/'+f,'utf8');
+    for(const [tag] of source.matchAll(/<Lab\b[^>]*>/g)){
+      const model=tag.match(/\bmodel=(?:"([^"]+)"|\{(\[[^\]]*\])\})/);
+      assert.ok(model,f+': missing model on '+tag);
+      assert.ok(validLabModels(model[1]??JSON.parse(model[2])),f+': invalid lab model');
+      if(tag.includes('Real data')) assert.match(tag,/\bsource="https:\/\//,f+': real data needs its source');
+      labs++;
+    }
+  }
+  assert.ok(labs>0);
+});
+test('missing, empty, undefined, unknown and repeated models are rejected',()=>{
+  for(const m of [undefined,'',[],['Exact simulation','Exact simulation'],'Quantum']) assert.equal(validLabModels(m),false);
+  assert.ok(validLabModels(['Exact simulation','Sampled from ideal model']));
+});
