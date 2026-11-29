@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/quantum-generative.ts';
 
 <Depth level="kid">
 
-A circuit is like a coin machine that can make two outcomes agree. Turn the dial to match the desired mix.
+Imagine a toy machine that hands you one of two pairs of cards. Both cards always match, but you can adjust how often the pair is black or white. Suppose you want the output to match a collection of examples where a quarter of the pairs are white. Turn a knob, collect samples, and compare the usual frequencies to the collection. A quantum circuit can similarly produce a distribution of bit strings when measured. In the lab, change the rotation to move probability between the two matching pairs. The target gives you something to aim for. Learning from finite samples is more difficult than seeing the exact probabilities in this small simulation.
 
 </Depth>
 
 <Depth level="student">
 
-A quantum circuit Born machine represents a distribution as $p_\theta(z)=|\langle z|U_\theta|0\rangle|^2$. A loss can compare generated outcomes to target data.
+A quantum Born machine defines a probability distribution by preparing a parameterized state and measuring it in a chosen basis. Its goal is to match a target distribution by learning circuit parameters, rather than predict a label for each input.
+
+In the lab, rotate one qubit and apply [CNOT](/learn/cnot/). Only strings 00 and 11 appear, with probabilities cos²(θ/2) and sin²(θ/2). Set θ to 60 degrees and the probability of 11 is 1/4. Compare the generated and target distributions using total variation distance, half the sum of absolute differences in their probabilities. In a real training loop both distributions may need sampling and the loss may be hard to evaluate. This simple [variational circuit](/learn/variational/) illustrates one generative model, not every quantum generative method.
 
 </Depth>
 
