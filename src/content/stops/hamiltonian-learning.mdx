@@ -1,9 +1,9 @@
 ---
 description: "Recover the strength of a one-qubit Hamiltonian from its rotation statistics."
-answer: "Hamiltonian learning estimates unknown system parameters from prepared states, controlled experiments and measured dynamics; precision depends on time, noise and identifiability."
+answer: "Hamiltonian learning estimates unknown system parameters from prepared states, controlled experiments and measured dynamics; suitable controlled protocols reach Heisenberg precision O(1/T) in total evolution time T."
 myth:
-  claim: "One observed bit determines a Hamiltonian exactly."
-  truth: "Measurements are random; multiple settings and samples are needed, and periodic phases can be ambiguous."
+  claim: "Learning an n-qubit Hamiltonian needs full tomography, exponential in n."
+  truth: "Local Hamiltonians can be learned from poly(n) Gibbs-state samples at fixed temperature and precision (Anshu et al. 2021), or with O(1/ε) total evolution time under suitable controls (Huang et al. 2023)."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -12,7 +12,7 @@ import { lab } from '../../lib/sims/hamiltonian-learning.ts';
 
 <Depth level="kid">
 
-Imagine seeing a tiny clock but not knowing how fast its hand turns. You can start it pointing right, wait a chosen time, and ask about either its horizontal or vertical component. Each individual quantum measurement gives a random result, but average many tries and you can estimate the direction. If you only wait one fixed time, several rotation speeds could make exactly the same direction after different numbers of full turns. Waiting different times helps separate those possibilities. In the lab, change the hidden frequency and the wait time, and compare the two sets of measurement odds. The displayed principal estimate may wrap. A Hamiltonian is the energy rule that controls such motion. For some systems, clever choices of waiting times let us cut error in half by doubling total wait time (the Heisenberg limit). Learning all terms in a larger system needs more probe choices.
+Imagine seeing a tiny clock but not knowing how fast its hand turns. You can start it pointing right, wait a chosen time, and ask about either its horizontal or vertical component. Each measurement is random; averaging many tries estimates the direction. If you only wait one fixed time, several rotation speeds could make exactly the same direction after different numbers of full turns. Waiting different times helps separate those possibilities. In the lab, change the hidden frequency and the wait time, and compare the two sets of measurement odds. The displayed principal estimate may wrap; compare it with the multi-time estimate. A Hamiltonian is the energy rule that controls such motion. For some systems, clever choices of waiting times let us cut error in half by doubling total wait time (the Heisenberg limit). Learning all terms in a larger system needs more probe choices.
 
 </Depth>
 
@@ -20,20 +20,20 @@ Imagine seeing a tiny clock but not knowing how fast its hand turns. You can sta
 
 Hamiltonian learning estimates unknown coefficients in a model using data from quantum evolution. Consider H = ωZ/2. Prepare |+⟩, let it evolve for time t, then measure X or Y on fresh preparations. These [expectation values](/learn/expectation-values/) are cos(ωt) and sin(ωt).
 
-Together the means identify the phase modulo 2π. Dividing the principal phase by t produces an aliased frequency if the rotation wrapped outside that chosen interval. Compare settings in the lab that yield the same direction. Varying evolution time and measuring more probes can recover coefficients within a chosen range. For suitable local Hamiltonians and controlled experiments, the Heisenberg limit gives error proportional to the inverse total evolution time. This is related to [early phase estimation](/learn/early-ft-qpe/), but learning a general Hamiltonian also requires choosing probes, measurement settings and a model of noise.
+Together the means identify the phase modulo 2π. Dividing the principal phase by t produces an aliased frequency if the rotation wrapped outside that chosen interval. Compare the principal estimate with the unwrapped estimate, which uses a short unambiguous probe followed by longer probes. Varying evolution time and measuring more probes can recover coefficients within a chosen range. For suitable local Hamiltonians and controlled experiments, the Heisenberg limit gives error proportional to the inverse total evolution time. This is related to [early phase estimation](/learn/early-ft-qpe/), but learning a general Hamiltonian also requires choosing probes, measurement settings and a model of noise.
 
 </Depth>
 
 <Depth level="engineer">
 
-The Born probabilities for X or Y are $(1\pm\cos\omega t)/2$ or $(1\pm\sin\omega t)/2$. Exact mean pairs determine the phase modulo 2π, not an unrestricted frequency. The lab generates ideal probe distributions for chosen ω and t and demonstrates the principal-value alias. General learning bounds require specifying access and noise.
+The Born probabilities for X or Y are $(1\pm\cos\omega t)/2$ or $(1\pm\sin\omega t)/2$. Exact mean pairs determine the phase modulo 2π, not an unrestricted frequency. The lab generates ideal probe distributions for chosen ω and t and demonstrates the principal-value alias and its removal using ideal means at increasing probe times. A fixed phase error translates to a frequency resolution proportional to 1/t; the lab does not estimate finite-shot precision. General learning bounds require specifying access and noise.
 
-For the single unknown frequency, independent Ramsey samples at fixed t give uncertainty on the order of 1/(t√m) with m shots away from estimator singularities, while coherent/adaptive protocols can reach inverse-total-interrogation-time (Heisenberg) scaling under suitable access. For bounded-degree local Hamiltonians with known Pauli term supports, bounded coefficient magnitudes and single-qubit Clifford controls, [Huang et al. (2023)](https://arxiv.org/abs/2210.03030) give O(1/ε) total evolution time to estimate coefficients within ε with high probability, using polylogarithmically many experiments under their model. Long times introduce aliases, and noise or unknown terms change the bound. Classical fitting of the measured signals is required.
+For the single unknown frequency, independent Ramsey samples at fixed t give uncertainty on the order of 1/(t√m) with m shots away from estimator singularities, while coherent/adaptive protocols can reach inverse-total-interrogation-time (Heisenberg) scaling under suitable access. [Anshu et al. (2021)](https://arxiv.org/abs/2004.07266) establish polynomial Gibbs-state sample complexity in system size for learning local Hamiltonians at fixed inverse temperature and target precision under their assumptions. For bounded-degree local Hamiltonians with known Pauli term supports, bounded coefficient magnitudes and single-qubit Clifford controls, [Huang et al. (2023)](https://arxiv.org/abs/2210.03030) give O(1/ε) total evolution time to estimate coefficients within ε with high probability, using polylogarithmically many experiments under their model. Long times introduce aliases, and noise or unknown terms change the bound. Classical fitting of the measured signals is required.
 
 Prerequisites used by this method: [Simulating physics](/learn/simulation/), [Measurement](/learn/measurement/).
 
 </Depth>
 
-<Lab title="Probe an unknown rotation" intro="Choose hidden frequency 1–5, wait time 0.5–3 and readout X or Y. Compare ideal probabilities with simulated shots; the principal frequency uses both exact means, not a single shot.">
+<Lab title="Probe an unknown rotation" intro="Choose hidden frequency 1–5, wait time 0.5–8 and readout X or Y. Compare ideal principal and multi-time estimates; shots sample only the selected final-duration Pauli, not the ideal unwrapping procedure.">
   <GateLab id="hamiltonian-learning" lab={lab} />
 </Lab>
