@@ -1,6 +1,6 @@
 ---
 description: "Use a continuous-time walk plus a marked-vertex term to find a target."
-answer: "Quantum spatial search combines local graph hopping with a marked-vertex oracle; the graph determines whether useful Grover-like scaling is possible."
+answer: "Quantum spatial search combines local graph hopping with a marked-vertex oracle; sufficiently high-dimensional grids admit the full square-root Grover speedup."
 myth:
   claim: "Every grid admits a search in Θ(√N) time."
   truth: "Dimensionality, graph spectrum, oracle strength and model determine the search cost."
@@ -11,7 +11,7 @@ import WalkGraph from '../../components/tools/WalkGraph.astro';
 
 <Depth level="kid">
 
-Imagine a network of rooms with a secret target room. Unlike a search machine that can jump freely to any box, a wave moving through these rooms must follow the doors. You can make the target room slightly different so the wave responds to it. If the connections and the strength of the movement are just right, much of the wave ends up at that room after a chosen time. Try a complete network in the lab, where every room is connected to every other. Then switch to a ring and use the same settings. The target may no longer stand out as strongly. The shape of the network matters, as does the way the target is marked.
+Imagine a network of rooms with a secret target room. Unlike a search machine that can jump freely to any box, a wave moving through these rooms must follow the doors. You can make the target room slightly different so the wave responds to it. If the connections and the strength of the movement are just right, much of the wave ends up at that room after a chosen time. Try a complete network in the lab, where every room is connected to every other. Then switch to a ring and use the same settings. The target may no longer stand out as strongly. On grids with enough independent directions, this wave search can take time growing like a thousand for a million rooms, the square-root speed of Grover search. Flat grids and rings need different care.
 
 </Depth>
 
@@ -19,7 +19,7 @@ Imagine a network of rooms with a secret target room. Unlike a search machine th
 
 Ordinary [Grover search](/learn/grover/) uses a diffusion reflection over all inputs. Spatial search instead uses a [continuous-time quantum walk](/learn/ctqw/) on graph connections. Give the target vertex w an energy shift and let a hopping term move amplitudes along graph edges.
 
-For a complete graph with N vertices, choose the hopping rate γ = 1/N and start in the uniform state. The two-dimensional dynamics transfer the state to the marked vertex at time π√N/2. For example, on eight vertices the lab's optimal complete-graph time is about 4.44 model units. Change the graph to a cycle or alter the rate. The same time and rate need not give good success there. Query and time advantages depend on graph geometry and the access model, not merely on using a quantum walk.
+For a complete graph with N vertices, choose the hopping rate γ = 1/N and start in the uniform state. The two-dimensional dynamics transfer the state to the marked vertex at time π√N/2. For example, on eight vertices the lab's optimal complete-graph time is about 4.44 model units. Change the graph to a cycle or alter the rate. The same time and rate need not give good success there. On periodic grids, the original hopping search achieves √N scaling for dimensions above four, with logarithmic overhead at four. Graph geometry and the access model determine the advantage.
 
 </Depth>
 
@@ -27,7 +27,7 @@ For a complete graph with N vertices, choose the hopping rate γ = 1/N and start
 
 For the complete graph A=J−I, the dynamics preserve the span of the uniform marked and unmarked components. Dropping a global energy shift, $H=-|s\rangle\langle s|-|w\rangle\langle w|$ at γ=1/N; starting in |s⟩, the marked probability equals $1/N+(1-1/N)\sin^2(t/\sqrt N)$. The lab compares complete and cycle graphs with the same hopping strength, not a general spatial-search performance proof.
 
-At the complete-graph coupling γ=1/N, evolution time π√N/2 reaches unit marked probability in the ideal model; classical unstructured oracle search takes Θ(N) queries. This comparison assumes a uniform initial state and the specified Hamiltonian access. On lattices dimensions and spectral properties change the scaling; the complete-graph result does not apply to every graph.
+At the complete-graph coupling γ=1/N, evolution time π√N/2 reaches unit marked probability in the ideal model; classical unstructured oracle search takes Θ(N) queries. This comparison assumes a uniform initial state and the specified Hamiltonian access. For the original adjacency-based search on d-dimensional periodic lattices, [Childs and Goldstone (2004)](https://arxiv.org/abs/quant-ph/0306054) showed Θ(√N) search time with constant success for d>4, logarithmic overhead at d=4, and no comparable full speedup below four. Other walk constructions can have different critical dimensions.
 
 </Depth>
 
