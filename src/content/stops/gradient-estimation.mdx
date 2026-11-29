@@ -12,13 +12,13 @@ import { lab } from '../../lib/sims/gradient-estimation.ts';
 
 <Depth level="kid">
 
-Imagine standing on a hill in thick fog. You want to know which way rises fastest. On a simple flat slope, measurements of height at different spots tell you how high the land rises for each step east or north. A quantum method can put the height information into waves across many spots. Then a frequency-finding operation reveals the slope from how fast the wave directions change in each coordinate. In the lab, choose two integer slopes and see which two frequency labels appear. Negative slopes wrap around the small grid, like positions on a clock. The hill picture is exact only for the linear rule shown; real functions can bend and require approximations.
+Imagine standing on a hill in thick fog. You want to know which way rises fastest. On a simple flat slope, measurements of height at different spots tell you how high the land rises for each step east or north. Jordan’s quantum trick uses one special kind of question that writes heights into wave directions (phase kickback). A Fourier transform finds the rate of change for each direction at once. In the lab, choose two integer slopes and see which two frequency labels appear. Negative slopes wrap around the small grid, like positions on a clock. This can save questions even when the hill has many directions. It assumes a way to ask in superposition; real hills can bend.
 
 </Depth>
 
 <Depth level="student">
 
-A gradient lists the local rates of change of a function in each input direction. Jordan's quantum method uses coherent access to the function's phase, followed by [Fourier transforms](/learn/qft/). If the function is locally linear, the phase ramp in each coordinate has a frequency proportional to that coordinate's derivative.
+A gradient lists the local rates of change of a function in each input direction. Jordan's quantum method uses one coherent phase-oracle query in the ideal linear case, followed by [Fourier transforms](/learn/qft/). If the function is locally linear, the phase ramp in each coordinate has a frequency proportional to that coordinate's derivative.
 
 The lab tests an exact discrete linear example: two registers of length eight carry phase proportional to ax + by. If the slopes are 1 and 2, inverse Fourier transforms give frequency labels 1 and 2. A slope of −1 gives label 7, since the grid is cyclic. Change the slopes to see the peaks. This relies on a coherent phase oracle and [phase kickback](/learn/phase-kickback/), not a single ordinary scalar evaluation. Nonlinear terms, precision and oracle cost limit general gradient estimation.
 
@@ -28,10 +28,10 @@ The lab tests an exact discrete linear example: two registers of length eight ca
 
 For integer slopes $a,b$ on a grid of size $M$, prepare $M^{-1}\sum_{x,y}e^{2\pi i(ax+by)/M}|x,y\rangle$. Inverse Fourier transforms recover $(a,b)$ modulo $M$. This exact linear-grid case illustrates the mechanism, not general real-valued derivative recovery.
 
-Jordan's phase-oracle method resolves a d-component gradient using a single ideal phase query in the exactly linear case, plus d inverse Fourier registers. Smooth nonlinear functions need a sufficiently small neighborhood and phase precision, and building the phase oracle has cost. Classical finite differences use O(d) function evaluations for the full gradient (up to precision/model assumptions); this is an oracle comparison.
+[Jordan's phase-oracle method](https://arxiv.org/abs/quant-ph/0405146) resolves a d-component gradient using a single ideal phase query in the exactly linear case, plus d inverse Fourier registers. Smooth nonlinear functions need a sufficiently small neighborhood and phase precision, and building the phase oracle has cost. Classical finite differences use O(d) function evaluations for the full gradient (up to precision/model assumptions); this is an oracle comparison.
 
 </Depth>
 
-<Lab title="Two phase slopes" intro="Choose slopes, form the joint phase register and apply the inverse QFT on each coordinate.">
+<Lab title="Two phase slopes" intro="Choose signed integer slopes (first −1 to 2, second −2 to 3). Start from their ideal phase-encoded state, apply the inverse QFT to both 8-point registers, then compare residues with simulated shots.">
   <GateLab id="gradient-estimation" lab={lab} />
 </Lab>
