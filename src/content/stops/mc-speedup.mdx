@@ -1,6 +1,6 @@
 ---
 description: "Estimate a bounded mean using amplitude estimation instead of ordinary sampling."
-answer: "Quantum Monte Carlo mean estimation uses amplitude estimation to reach additive error ε in O(1/ε) coherent queries versus Θ(1/ε²) independent bounded-payoff samples in the worst case."
+answer: "Quantum-accelerated Monte Carlo (not the classical quantum Monte Carlo of physics) uses amplitude estimation to reach additive error ε in O(1/ε) coherent queries versus Θ(1/ε²) independent bounded-payoff samples in the worst case."
 myth:
   claim: "All Monte Carlo computations become quadratically faster end to end."
   truth: "Coherent sampling, inverse preparation, controlled operations, precision and implementation cost matter."
@@ -11,7 +11,7 @@ import PhaseGrid from '../../components/tools/PhaseGrid.astro';
 
 <Depth level="kid">
 
-Imagine a game where you receive a number between zero and one. Its average is hard to work out, so you play many times and average your results. To make the usual error much smaller, you may need a lot more plays. A quantum method can use a circuit that prepares the possible cases coherently, and writes the payoff into the chance of a helper result. Then another quantum procedure estimates that chance. In the lab, choose two equally likely payoffs and change the phase grid. Look at the spread of estimates compared with the true mean. This does not turn a box of existing random samples into a faster algorithm without building the coherent preparation.
+Imagine a game paying between zero and one. To estimate its average, play many times. Halving the usual error can need four times as many plays; a coherent quantum method needs only about twice as many calls at fixed confidence in the worst-case scaling. A quantum method can use a circuit that prepares the possible cases coherently, and writes the payoff into the chance of a helper result. Then another quantum procedure estimates that chance. In the lab, choose two equally likely payoffs and change the phase grid. Try payoffs 0 and 0.5, and increase the grid to 256; compare the error needed to cover 81% of each method’s outcomes. This is different from physics methods called quantum Monte Carlo that run on ordinary computers. It does not turn a box of existing random samples into a faster algorithm without building the coherent preparation.
 
 </Depth>
 
@@ -19,18 +19,18 @@ Imagine a game where you receive a number between zero and one. Its average is h
 
 Ordinary Monte Carlo estimates an expected value by averaging independent samples. If f takes values from 0 to 1, its sample average has standard deviation at most 1/(2√N) for N independent trials.
 
-A coherent quantum preparation can encode each payoff into the probability of a flag qubit conditional on its input. With the correct input distribution, the total flag probability is a = E[f]. [Amplitude estimation](/learn/amplitude-estimation/) targets a with additive error of order 1/M at constant success probability using order M coherent calls, versus ordinary sampling's worst-case 1/√M scale. The lab assumes exact preparation for two equally likely payoffs and displays the decoded phase grid. Building, controlling and reversing the preparation can change end-to-end cost. See [state preparation](/learn/state-prep/) for the access issue.
+A coherent quantum preparation can encode each payoff into the probability of a flag qubit conditional on its input. With the correct input distribution, the total flag probability is a = E[f]. [Amplitude estimation](/learn/amplitude-estimation/) targets a with additive error of order 1/M at constant success probability using order M coherent calls, versus ordinary sampling's worst-case 1/√M scale. The lab assumes exact preparation for two equally likely payoffs and compares exact 81%-confidence error radii for M classical samples and M−1 controlled Grover calls (plus preparation). These count different operations, not equal gate costs. This is distinct from classical physics quantum Monte Carlo. Building, controlling and reversing the preparation can change end-to-end cost. See [state preparation](/learn/state-prep/) for the access issue.
 
 </Depth>
 
 <Depth level="engineer">
 
-Standard phase-estimation-based amplitude estimation has error of order $1/M$ at constant success probability under coherent access with $O(M)$ oracle uses; sampling error scales as $O(1/\sqrt N)$. The lab assumes uniform samples with two bounded payoffs and exact coherent preparation; it shows the ideal estimate distribution.
+Standard phase-estimation-based amplitude estimation has error of order $1/M$ at constant success probability under coherent access with $O(M)$ oracle uses; sampling error scales as $O(1/\sqrt N)$. The lab assumes two equiprobable bounded payoffs and exact coherent preparation. It shows the ideal estimate distribution and the smallest absolute-error radii containing at least 81% probability, using the exact binomial sampling distribution and the phase-estimation distribution. M−1 controlled Grover calls include preparation and inverse preparation inside each iterate, so M classical samples are not an equal gate-cost comparison. This is not the classical physics method also called quantum Monte Carlo.
 
 For bounded payoffs coherently encoded as amplitudes with reversible preparation, additive error ε at constant confidence takes O(1/ε) controlled amplification queries versus Θ(1/ε²) independent classical samples in worst-case black-box estimation. Finite-variance variants add assumptions/overheads; loading, arithmetic and fault tolerance determine real cost.
 
 </Depth>
 
-<Lab title="Bounded mean" intro="Choose two payoff values and a phase-grid size. Inspect decoded estimates and ordinary sampling standard error.">
+<Lab title="Bounded mean" intro="Choose two payoff values and a phase-grid size. Compare ideal decoded estimates and 81%-confidence error radii for classical sampling and amplitude estimation.">
   <PhaseGrid mode="mc-speedup" />
 </Lab>
