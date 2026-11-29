@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/ctqw.ts';
+import WalkGraph from '../../components/tools/WalkGraph.astro';
 
 <Depth level="kid">
 
-Imagine nodes linked by springs. A vibration at one node spreads through the links. In a quantum walk the vibration represents amplitudes, and they can cancel when they meet. The walk does not randomly pick an edge at every instant.
+Picture a row of connected rooms and a wave that can flow between neighboring rooms. If the wave starts in one room, over time it spreads into the others. Some routes meet and cancel; some make a room more likely to contain the particle. A curved ring of rooms allows different routes from a straight line. Add connections between every pair and the pattern changes again. In the lab, choose a path, a ring or a complete network, then vary the time. The colored probabilities describe where the particle might be found if measured then. They are not fractions of a particle. This wave moves continuously, unlike a walker making a fresh coin toss at each tick.
 
 </Depth>
 
 <Depth level="student">
 
-Start a single particle on one vertex. For an undirected graph with real symmetric adjacency A, a choice of Hamiltonian H=A gives state exp(−itA)|start⟩ in units ħ=1. Estimate the position by the Born rule. Different graph Hamiltonians, such as the Laplacian, produce different walks.
+A graph describes which vertices are connected. Its adjacency matrix A has a 1 for a connected pair, and zero otherwise in the simple unweighted model. Because the graph is undirected, A is real symmetric and can be used as a Hamiltonian.
+
+Start a particle at vertex 0. Evolve its state by exp(−itA) in units with ħ = 1. With just two connected vertices, the probabilities oscillate between cos²t and sin²t. The lab changes both the graph and time, computing the ideal position probabilities by small-step matrix evolution. A graph Hamiltonian based on a Laplacian would describe a different walk. Unlike [coined walks](/learn/quantum-walks/), this model needs no coin register. It becomes a building block for [spatial search](/learn/spatial-search/).
 
 </Depth>
 
@@ -29,5 +30,5 @@ The Schrödinger equation is $i\partial_t|\psi\rangle=A|\psi\rangle$. For two ve
 </Depth>
 
 <Lab title="Move along graph links" intro="Choose a graph and evolution time; compare the full vertex probabilities.">
-  <GateLab id="ctqw" lab={lab} />
+  <WalkGraph mode="ctqw" />
 </Lab>
