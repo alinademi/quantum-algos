@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/hhl.ts';
 
 <Depth level="kid">
 
-Imagine two pipes that squeeze a signal by different amounts. Undoing the squeeze requires amplifying the smaller one more.
+Imagine two pipes that squeeze water by different amounts. You are given the water that came out and want to recover how much was originally in each pipe. Undoing the stronger squeeze needs a larger correction. A quantum algorithm can perform a related operation on the components of a wave. First it associates each direction with a number telling it how much that direction was squeezed. Then a helper rotation gives strongly squeezed directions more relative weight. Look at the helper and keep the successful runs. In the lab, make the smaller number smaller and compare the kept state and its chance of success. The answer is a quantum wave, not a printed list of corrected values.
 
 </Depth>
 
 <Depth level="student">
 
-The goal is to prepare $|x\rangle\propto A^{-1}|b\rangle$ for an invertible Hermitian matrix $A$. Phase estimation labels eigenvalues; a controlled rotation encodes their reciprocals, and uncomputation removes the label.
+The linear system Ax = b asks for x given the matrix A and vector b. HHL targets a quantum state proportional to A⁻¹|b⟩, rather than outputting all coordinates. For an invertible Hermitian A, express |b⟩ in its eigenbasis. [Phase estimation](/learn/phase-estimation/) supplies eigenvalue information.
+
+In the positive diagonal lab, eigenvalues are a and 1. Rotate a flag qubit so the amplitude for flag 1 is C/λ, with C = a. Measuring flag 1 and removing eigenvalue information leaves reciprocal-weighted amplitudes. For a = 1/4 and an equal input, the output odds favor the first direction 16 to 1, but not every flag succeeds. Cost depends on conditioning, matrix access, precision and preparation. [Modern linear solvers](/learn/linear-solvers/) can avoid explicit phase estimation.
 
 </Depth>
 
