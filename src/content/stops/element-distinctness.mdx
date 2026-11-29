@@ -27,6 +27,8 @@ If there is exactly one duplicate pair, a random subset is marked precisely when
 
 For the uniform nonlazy Johnson walk the spectral gap $1-\lambda_2=N/[r(N-r)]$ (using the ordinary second-largest eigenvalue; lazy versions avoid negative-eigenvalue issues). The walk search balances setup r, update cost and marked fraction; choosing $r=\Theta(N^{2/3})$ gives the stated query bound. The lab enumerates small subsets and their exact marked fraction, not the full walk-search algorithm.
 
+For arbitrary values in a query-access list, O(N^(2/3)) quantum queries are optimal up to constants for bounded-error element distinctness; classical randomized worst-case queries are Θ(N). Storing and coherently updating a subset incurs additional time and memory.
+
 </Depth>
 
 <Lab title="Look for duplicates in subsets" intro="Choose subset size and duplicate pattern; see how many vertices of the Johnson graph are marked.">
