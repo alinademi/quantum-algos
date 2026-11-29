@@ -1,0 +1,39 @@
+---
+import AlgorithmControls from './AlgorithmControls.astro';
+import {lab as grover} from '../../lib/sims/grover.ts';
+import {lab as amplify} from '../../lib/sims/amplitude-amplification.ts';
+interface Props{mode:'grover'|'amplitude-amplification'}
+const {mode}=Astro.props;
+---
+<qce-grover-rotation class="tool algorithm-tool" data-mode={mode}>
+ <AlgorithmControls lab={mode==='grover'?grover:amplify}/>
+ <svg class="algorithm-picture" data-rotation role="img" aria-label="Signed good and bad amplitude plane" viewBox="0 0 340 225"></svg>
+ <p class="note">The arrow is the state in the two-dimensional good/bad space, not a physical pointer. The square of its vertical component is the success probability. At zero good weight or zero bad weight only one direction is occupied.</p>
+ <svg class="algorithm-picture" data-progress role="img" aria-label="Success probability versus completed rounds"></svg>
+ <p class="algorithm-status tool-readout" aria-live="polite"></p>
+ <details><summary>Exact success probabilities by round</summary><dl class="algorithm-data"></dl></details>
+</qce-grover-rotation>
+<script>
+ import {lab as grover} from '../../lib/sims/grover.ts';
+ import {lab as amplify} from '../../lib/sims/amplitude-amplification.ts';
+ import {connect,select,put,textAt,ink,rule,signal,hot,linePlot,rows,fmt} from '../../lib/algorithm-ui.ts';
+ import {row} from '../../lib/sims/gate-lab.ts';
+ class GroverRotation extends HTMLElement{connectedCallback(){
+  const mode=this.dataset.mode,lab=mode==='grover'?grover:amplify,plane=select<SVGSVGElement>(this,'[data-rotation]'),plot=select<SVGSVGElement>(this,'[data-progress]');
+  connect(this,lab,v=>{
+   const steps=lab.run(v),states=mode==='grover'?steps.filter((_,i)=>i%2===0):steps;
+   const axes=states.map(s=>{const a=s.state!;if(mode!=='grover')return {bad:a[0].re,good:a[1].re};
+    const m=+v.marked,n=a.length;return {bad:a.slice(m).reduce((t,z)=>t+z.re,0)/Math.sqrt(Math.max(1,n-m)),good:a.slice(0,m).reduce((t,z)=>t+z.re,0)/Math.sqrt(Math.max(1,m))};
+   });
+   const end=axes.at(-1)!,start=axes[0],cx=170,cy=111,r=77;
+   plane.replaceChildren();put(plane,'circle',{cx,cy,r,stroke:rule,fill:'none'});put(plane,'line',{x1:cx-r-14,y1:cy,x2:cx+r+14,y2:cy,stroke:ink});put(plane,'line',{x1:cx,y1:cy-r-11,x2:cx,y2:cy+r+11,stroke:ink});
+   textAt(plane,319,cy+15,'good axis ↑','end');textAt(plane,cx+r+12,cy-7,'bad →','start');textAt(plane,cx,12,'Signed sector amplitudes');
+   const arrow=(a:typeof end,color:string,dash:boolean)=>{const x=cx+r*a.bad,y=cy-r*a.good;put(plane,'line',{x1:cx,y1:cy,x2:x,y2:y,stroke:color,'stroke-width':3,'stroke-dasharray':dash?'5 4':'none'});put(plane,'circle',{cx:x,cy:y,r:5,fill:color});};
+   arrow(start,hot,true);arrow(end,signal,false);textAt(plane,170,216,'Dashed: start · solid: selected round');
+   const ps=axes.map((a,i)=>({x:i,y:a.good*a.good}));linePlot(plot,[{points:ps}],{x0:0,x1:Math.max(1,ps.length-1),y0:0,y1:1},'completed rounds','Success probability');
+   select(this,'.algorithm-status').textContent='Round '+(ps.length-1)+': good amplitude '+fmt(end.good)+', bad amplitude '+fmt(end.bad)+', success probability '+fmt(ps.at(-1)!.y)+'.';
+   rows(select(this,'dl'),ps.map(p=>row('Round '+p.x,p.y)));
+  });
+ }}
+ if(!customElements.get('qce-grover-rotation'))customElements.define('qce-grover-rotation',GroverRotation);
+</script>
