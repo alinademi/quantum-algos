@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/data-encoding.ts';
+import EncodingComparison from '../../components/tools/EncodingComparison.astro';
 
 <Depth level="kid">
 
-A number can be stored as a switch position, a turn of a dial, or weights on several possibilities.
+Imagine three ways to tell a machine about a number. You can label a switch with it, turn a dial by an angle, or give part of a wave a weight. The same numbers can lead to very different pictures depending on which method you choose. With weights, you must scale the whole wave so its total probability is one. That means doubling all the original numbers does not change the resulting wave. In the lab, choose a pair of numbers and compare the three encodings. The information you can retrieve changes too. A quantum experiment gives a measurement result, not the original data list for free. Loading and reading the data are both real jobs.
 
 </Depth>
 
 <Depth level="student">
 
-Basis encoding labels a bit string, angle encoding controls a rotation, and amplitude encoding normalizes a vector into amplitudes. Each gives different geometry and access.
+Classical features must be turned into quantum states before many quantum learning algorithms can use them. Basis encoding assigns classical bits to basis states. Angle encoding uses data as gate angles. Amplitude encoding uses the normalized entries of a vector as amplitudes.
+
+In the lab, a pair (a,b) becomes two rounded basis bits, two Y rotations with angles in radians, or one qubit proportional to a|0⟩ + b|1⟩. The last method loses overall scale: multiplying both positive numbers by the same factor prepares the same state. Its measurement probabilities depend on squared magnitudes, not the original entries directly. These three representations have different geometries. Generic [state preparation](/learn/state-prep/) may be expensive even when a register is small. [Quantum kernels](/learn/quantum-kernels/) use the chosen representation to define similarities.
 
 </Depth>
 
@@ -29,5 +30,5 @@ For an input pair $(a,b)$ of nonnegative numbers with nonzero norm, amplitude en
 </Depth>
 
 <Lab title="Three representations" intro="Choose a data pair and compare the states and what their measurements reveal.">
-  <GateLab id="data-encoding" lab={lab} />
+  <EncodingComparison />
 </Lab>
