@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/qsp.ts';
+import SpectralCurve from '../../components/tools/SpectralCurve.astro';
 
 <Depth level="kid">
 
-Imagine a pointer whose unknown turn depends on a number x. Use that turn twice and compare the result: a new expression of x appears. Programmable turns between signal uses allow much richer patterns.
+Imagine that a little turning machine contains a hidden number between minus one and one. You can send a wave through it once, twice, or many times. Each pass turns the wave by the same angle. By adding chosen phase changes between passes, the final number you read from an amplitude can follow a new curve rather than the original input number. For example, two identical turns give a curve with a bend in it. In the lab, change the hidden number, the number of turns, and the phase between turns. The final amplitude can be negative as well as positive. This isn't a calculator that returns any requested formula for free: the curve must fit the rules of quantum rotations.
 
 </Depth>
 
 <Depth level="student">
 
-Let W(x)=exp(i arccos(x) X), with x in [−1,1]. Two applications have top-left entry 2x²−1. Three applications give 4x³−3x. Insert a Z phase between uses and the entry changes. This is a simple QSP example.
+Let a signal rotation W(x) have top-left amplitude x, for x between −1 and 1. It is a rotation by an angle related to arccos x. Applying it twice gives top-left amplitude 2x² − 1; three uses give 4x³ − 3x. These are Chebyshev polynomials.
+
+Quantum signal processing interleaves signal uses with chosen [phase rotations](/learn/phase-gates/). The phases can be designed to make a matrix entry approximate a desired polynomial, subject to constraints from unitarity and degree parity. Try zero interleaved phase in the lab to see the Chebyshev curve, then a nonzero phase to see the complex entry change. The lab evaluates supplied phases, not the general phase-design problem. With [qubitization](/learn/qubitization/) the hidden number may represent an encoded matrix eigenvalue.
 
 </Depth>
 
@@ -29,5 +30,5 @@ With $W(x)=xI+i\sqrt{1-x^2}X$, $\langle0|W(x)^d|0\rangle=T_d(x)=\cos(d\arccos x)
 </Depth>
 
 <Lab title="Build a signal polynomial" intro="Change x and signal applications; compare the encoded matrix entry with the Chebyshev polynomial.">
-  <GateLab id="qsp" lab={lab} />
+  <SpectralCurve mode="qsp" />
 </Lab>
