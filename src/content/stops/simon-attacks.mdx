@@ -28,6 +28,10 @@ With coherent access to E and P, [Simon's algorithm](/learn/simon/) can use an o
 
 For a nonzero three-bit mask, the lab computes $f$ on a fixed permutation, forms a joint input/output state and applies Hadamards to the input. The marginal Fourier distribution is supported on strings orthogonal to $k$ over GF(2); the displayed fibers check whether the stronger two-to-one promise holds. The toy is not a real cipher.
 
+Under coherent chosen-input access to the relevant reversible construction, an exact Simon promise gives O(n) quantum queries and polynomial binary algebra, versus exponential classical query cost for the hidden-mask oracle. Actual cipher attacks depend on the mode and oracle model; classical-only queries are a different and often harder setting.
+
+Prerequisites used by this method: [Grover and symmetric crypto](/map/#grover-symmetric).
+
 </Depth>
 
 <Lab title="Hidden-mask Fourier samples" intro="Change the mask and view the exact marginal plus the function-fiber sizes.">
