@@ -27,6 +27,10 @@ In the lab the walker starts at the middle of a 16-position cycle. At each displ
 
 The walk is $U=S(H\otimes I)$ with $S|0,x\rangle=|0,x-1\rangle$, $S|1,x\rangle=|1,x+1\rangle$ on a cycle. The lab uses a 16-position cycle and at most six steps, preventing wraparound from the centered start. Position probabilities sum $|a_{c,x}|^2$ over c. The classical distribution uses independent fair coin tosses, not measured quantum coin correlations.
 
+On the infinite line the coherent Hadamard walk has ballistic standard-deviation scaling Θ(t) for localized starts, rather than Θ(√t) for independent fair steps. A coined step costs one coin plus a conditional shift (whose gate cost depends on encoding and graph access). Spreading faster is not itself a search-time theorem.
+
+Prerequisites used by this method: [Interference](/learn/interference/), [Reading a circuit](/learn/circuits/).
+
 </Depth>
 
 <Lab title="Walk with an amplitude coin" intro="Choose a step count and initial coin; compare the quantum position distribution with the ordinary random walk.">
