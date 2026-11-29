@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/ground-state-prep.ts';
+import FilterTradeoff from '../../components/tools/FilterTradeoff.astro';
 
 <Depth level="kid">
 
-Imagine two tones, high and low. Apply a filter that fades the high tone faster. After normalization the low tone dominates. But if it was never present, filtering cannot create it. The total signal may become weak.
+Imagine a pile of mixed ingredients and a sieve that keeps the ingredient you want more readily than the others. If the wanted ingredient is already somewhere in the mixture, the sieve can make the remaining pile much richer in it. If there is none at all, the sieve cannot create it. A quantum energy filter works on pieces of a wave, making higher-energy pieces smaller while keeping the lowest-energy piece. You may have to try many times to keep a successful result. In the lab, start with very little ground-state weight and increase filtering strength. Watch the quality of the kept state and the chance of keeping it separately. Better quality does not necessarily mean more successful runs.
 
 </Depth>
 
 <Depth level="student">
 
-For a Hamiltonian with ground energy E0 and gap Δ, applying exp[−β(H−E0)] scales the excited amplitude by exp(−βΔ). Normalize the surviving state. A nonunitary filter can be encoded with a helper; success depends on the norm of the filtered vector.
+[Phase estimation](/learn/phase-estimation/) on a trial state yields an energy with probability given by the state's squared overlap with that energy subspace. For a useful ground-energy result, the starting state must contain ground weight. State preparation is therefore a distinct resource cost.
+
+One approach is a filter proportional to exp[−β(H−E₀)], with higher energies suppressed. In a two-level model, initial ground probability p stays in the unnormalized vector while excited probability is multiplied by exp(−2βΔ), where Δ is the energy gap. Renormalizing the accepted state raises its ground fraction if p is positive. The lab separately shows acceptance probability and the conditional state. At p = 0 the filter cannot produce the ground state. See [imaginary time](/learn/imaginary-time/) and [adiabatic optimization](/learn/adiabatic-optimization/) for related preparation ideas.
 
 </Depth>
 
@@ -29,5 +30,5 @@ For initial ground weight p in a two-level model, the unnormalized filtered norm
 </Depth>
 
 <Lab title="Filter a two-level state" intro="Change overlap, gap and filtering time; compare accepted probability and conditional ground weight.">
-  <GateLab id="ground-state-prep" lab={lab} />
+  <FilterTradeoff />
 </Lab>
