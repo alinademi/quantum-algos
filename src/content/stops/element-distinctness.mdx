@@ -19,18 +19,18 @@ A large row of numbered cards has hidden values. You want to know whether two ca
 
 Element distinctness asks whether any two of N input values are equal, without the special promise of the [collision problem](/learn/collision-finding/). The quantum walk uses vertices consisting of r-element subsets of input indices. Two vertices in this Johnson graph are neighbors when they differ by one exchanged index. Cache the r queried values with each subset.
 
-If there is exactly one duplicate pair, a random subset is marked precisely when it contains both indices. Its marked fraction is r(r−1)/(N(N−1)). The lab enumerates this fraction and the Johnson graph gap. As r grows, the fraction improves but initial setup costs more queries. A [Szegedy-style walk search](/learn/szegedy-walk/) balances setup, update, and checking costs, giving order N^(2/3) queries in the standard model. The tiny subset enumeration is not itself that walk algorithm.
+If there is exactly one duplicate pair, a random subset is marked precisely when it contains both indices. Its marked fraction is r(r−1)/(N(N−1)). The lab enumerates this fraction and the Johnson graph gap, shows one cached update, and compares the setup-plus-update query scale. As r grows, the fraction improves but initial setup costs more queries. A [Szegedy-style walk search](/learn/szegedy-walk/) balances setup, update, and checking costs, giving order N^(2/3) queries in the standard model. The tiny subset enumeration is not itself that walk algorithm.
 
 </Depth>
 
 <Depth level="engineer">
 
-Ambainis's algorithm can be analyzed with the uniform nonlazy Johnson walk, whose spectral gap is $1-\lambda_2=N/[r(N-r)]$ (using the ordinary second-largest eigenvalue; lazy versions avoid negative-eigenvalue issues). For a one-pair instance, the marked fraction is $\epsilon=r(r-1)/(N(N-1))$. With setup S=r queries, update U=O(1) queries and checking C=0 queries using cached values, the MNRS walk-search cost $O(S+\epsilon^{-1/2}(\delta^{-1/2}U+C))$ is $O(r+N/\sqrt r)$ for $r\leq N/2$, where $\delta$ is the gap (a lazy walk changes only constants). Choosing $r=\Theta(N^{2/3})$ yields the optimal scaling. The lab enumerates small subsets and their exact marked fraction, not the full walk-search algorithm.
+Ambainis's algorithm can be analyzed with the uniform nonlazy Johnson walk, whose spectral gap is $1-\lambda_2=N/[r(N-r)]$ (using the ordinary second-largest eigenvalue; lazy versions avoid negative-eigenvalue issues). For a one-pair instance, the marked fraction is $\epsilon=r(r-1)/(N(N-1))$. With setup S=r queries, update U=O(1) queries and checking C=0 queries using cached values, the MNRS walk-search cost $O(S+\epsilon^{-1/2}(\delta^{-1/2}U+C))$ is $O(r+N/\sqrt r)$ for $r\leq N/2$, where $\delta$ is the gap (a lazy walk changes only constants). Choosing $r=\Theta(N^{2/3})$ yields the optimal scaling. The lab enumerates small subsets and exact marked fractions, demonstrates one cached index swap requiring one new query, and compares the MNRS cost scale using the nonlazy gap (negative-eigenvalue issues change the constant with laziness). It is not the full walk-search algorithm.
 
 For arbitrary values in a query-access list, O(N^(2/3)) quantum queries are optimal up to constants for bounded-error element distinctness; classical randomized worst-case queries are Θ(N). Storing and coherently updating a subset incurs additional time and memory.
 
 </Depth>
 
-<Lab title="Look for duplicates in subsets" intro="Choose subsets of size 2–6 from eight items. Classically count marked vertices for one pair, two pairs or no duplicates; this is not a simulated quantum walk.">
+<Lab title="Look for duplicates in subsets" intro="Choose subsets of size 2–6 from eight items. Classically count marked vertices for one pair, two pairs or no duplicates; inspect one example cached swap and the derived search scale; this is not a simulated quantum walk.">
   <SubsetMarks />
 </Lab>
