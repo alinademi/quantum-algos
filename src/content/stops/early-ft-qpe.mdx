@@ -28,6 +28,8 @@ Prepare a probe in |+⟩, apply controlled Uᵏ to an eigenstate, and measure th
 
 For eigenphase φ, $\langle X\rangle=\cos(2\pi k\phi)$ and $\langle Y\rangle=\sin(2\pi k\phi)$ after phase kickback. Outcomes ±1 have probabilities $(1\pm\langle P\rangle)/2$. The lab shows the exact Ramsey signal and per-shot probabilities for different k; it does not implement a particular robust statistical phase estimator or promise a depth advantage.
 
+For a Ramsey setting k, one shot consumes k base-U evolutions (if powers are built by repetition). Independent ±1 samples give O(1/η²) shots for mean error η at fixed confidence. Short maximum circuits trade against repetitions and statistical assumptions; resolving an arbitrary phase requires total interrogation time on the inverse precision scale. The lab's single-setting signals do not establish a practical advantage.
+
 </Depth>
 
 <Lab title="Read phase from short probes" intro="Choose phase, controlled power and readout axis; run samples of the actual two-result distribution.">
