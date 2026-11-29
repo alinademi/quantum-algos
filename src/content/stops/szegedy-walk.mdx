@@ -1,6 +1,6 @@
 ---
 description: "Quantize a small reversible Markov chain using two reflections."
-answer: "A Szegedy walk turns a stochastic transition matrix into a unitary built from reflections about coherent transition subspaces; spectral properties of the chain determine applications."
+answer: "A Szegedy walk quantizes a Markov chain with two reflections; MNRS search can reduce the classical step-count scale to its square root, under suitable access and gap assumptions."
 myth:
   claim: "Quantizing a Markov chain directly speeds up every mixing task."
   truth: "The square-root relationships concern particular hitting, search and spectral settings, not arbitrary classical mixing."
@@ -12,23 +12,23 @@ import { lab } from '../../lib/sims/szegedy-walk.ts';
 
 <Depth level="kid">
 
-Imagine a map where a walker has a different menu of next moves depending on the room. Some rooms offer two equal choices, others often tell the walker to stay. Instead of picking a move and forgetting the choices, make a wave on the set of possible directed moves. A mirror can reflect the wave about the pattern of moves leaving a room; a second mirror uses moves coming into that room. The two mirrors together make a quantum walk. In the lab, change how often the ordinary walker stays in place, then look at the coherent edge probabilities. They do not behave like ordinary repeated coin tosses. The mirror construction is useful because it connects two kinds of walk mathematically.
+Imagine a map where a walker has a different menu of next moves depending on the room. Some rooms offer two equal choices, others often tell the walker to stay. Instead of picking a move and forgetting the choices, make a wave on the set of possible directed moves. A mirror can reflect the wave about the pattern of moves leaving a room; a second mirror uses moves coming into that room. The two mirrors make a Szegedy quantum walk from ordinary walk rules, called a Markov chain. In the lab, change how often the ordinary walker stays in place, then look at the coherent edge probabilities. They do not behave like ordinary repeated coin tosses. For suitable walk rules and easy setup, the MNRS method can reduce the step-count bound for finding a marked room from about a million to about a thousand.
 
 </Depth>
 
 <Depth level="student">
 
-A Markov chain has a transition matrix P, whose row entries give probabilities of the next state. For the symmetric case used here, form a normalized quantum state for each starting vertex, using square roots of that row's probabilities as amplitudes on an edge register.
+A Markov chain transition matrix P gives next-state probabilities. For the symmetric case here, form a normalized state for each starting vertex, with square roots of its row probabilities as edge amplitudes.
 
-Reflect about the span of the outgoing edge states. Then reflect about the corresponding span formed by exchanging the two registers. These two reflections define the Szegedy walk, a unitary built from a classical chain rather than a classical step with hidden measurements. Its eigenphases depend on the singular values of the chain's discriminant matrix. Try different stay probabilities in the four-cycle lab. This spectral connection supports [quantum walk search](/learn/spatial-search/) and [Markov-chain speedups](/learn/markov-speedup/), under suitable preparation, update and checking costs.
+Reflect about the span of the outgoing edge states. Then reflect about the corresponding span formed by exchanging the two registers. These two reflections define the Szegedy walk, a unitary built from a classical chain rather than a classical step with hidden measurements. Its eigenphases depend on the singular values of the chain's discriminant matrix. Try different stay probabilities in the four-cycle lab. The construction extends to general Markov chains. For suitable reversible chains, MNRS search replaces the classical hitting bound O(1/(εδ)) with O(1/√(εδ)) quantum updates (ε is marked stationary mass and δ the spectral gap), assuming efficient preparation and checking. See [quantum walk search](/learn/spatial-search/) and [Markov-chain speedups](/learn/markov-speedup/).
 
 </Depth>
 
 <Depth level="engineer">
 
-Let $\Pi_A=\sum_x|a_x\rangle\langle a_x|$ and analogously ΠB. The walk $W=(2\Pi_B-I)(2\Pi_A-I)$ has eigenphase relations governed by the singular values of the discriminant matrix; for reversible symmetric P these are absolute eigenvalues of P. The lab directly computes reflections of a coherent edge state for a four-cycle with configurable laziness.
+For a stochastic P, use $|a_x\rangle=|x\rangle\sum_y\sqrt{P_{xy}}|y\rangle$. With time-reversal probabilities for the reverse walk (when a positive stationary distribution exists), use corresponding $|b_y\rangle$. More generally one may specify two stochastic maps between the two registers. Let $\Pi_A=\sum_x|a_x\rangle\langle a_x|$ and analogously ΠB. The walk $W=(2\Pi_B-I)(2\Pi_A-I)$ has nontrivial phases ±2 arccos σ for singular values $\sigma\in(0,1)$ of the discriminant matrix $D_{xy}=\langle a_x|b_y\rangle$; for symmetric P these are absolute eigenvalues of P. The lab directly computes reflections of a coherent edge state for a four-cycle with configurable laziness.
 
-For marked stationary fraction ε and reversible ergodic chain spectral gap δ (use a lazy chain to avoid negative eigenvalue complications), MNRS search costs S+O((U/√δ+C)/√ε), where S prepares the coherent stationary state, U updates it and C checks marks. Corresponding classical walk hitting/search scales can be of order 1/(εδ) under suitable conditions. This is conditional on efficient coherent transitions and is not a generic mixing algorithm.
+For nonempty marked stationary fraction at least ε and reversible ergodic chain spectral gap δ (use a lazy chain to avoid negative eigenvalue complications), [MNRS search (2011)](https://arxiv.org/abs/quant-ph/0608026) costs S+O((U/√δ+C)/√ε), where S prepares the coherent stationary state, U updates it and C checks marks. Corresponding classical walk hitting/search scales can be of order 1/(εδ) under suitable conditions. This is conditional on efficient coherent transitions and is not a generic mixing algorithm.
 
 Prerequisites used by this method: [Quantum walks](/learn/quantum-walks/), [Quantum phase estimation](/learn/phase-estimation/), [Random processes as matrices](/map/#stochastic-matrices).
 
