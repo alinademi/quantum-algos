@@ -1,6 +1,6 @@
 ---
 description: "See how a global objective can make typical gradients exponentially small."
-answer: "Gradient variance can shrink rapidly with system size under some circuit and cost ensembles."
+answer: "Barren plateaus are optimization regimes in which gradients of variational circuit objectives concentrate near zero, often with exponentially small variance as qubit count grows."
 myth:
   claim: "Every quantum neural network has a barren plateau."
   truth: "A plateau depends on the ensemble, cost, initialization and noise, not merely on being quantum."
@@ -29,7 +29,7 @@ For a product of independent Y rotations and global $Z^{\otimes n}$, the gradien
 
 An exponentially small gradient variance can imply exponentially many shots to resolve typical gradients with fixed signal-to-noise ratio, even if each shifted expectation is cheap. Local costs and circuit structure can avoid this in some models, but those same restrictions can enable classical simulation. No universal training speedup follows.
 
-Prerequisites used by this method: [Variational circuits](/learn/variational/).
+Prerequisites used by this method: [Variational circuits](/learn/variational/). Some restrictions that avoid barren plateaus can also make classical simulation easier; avoiding vanishing gradients alone does not establish a quantum advantage.
 
 </Depth>
 
