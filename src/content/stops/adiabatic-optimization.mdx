@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/adiabatic-optimization.ts';
+import OptimizationPath from '../../components/tools/OptimizationPath.astro';
 
 <Depth level="kid">
 
-Imagine changing a landscape slowly while trying to stay at its lowest point. A narrow gap can make staying there hard.
+Imagine a ball at the bottom of a landscape that slowly changes shape. If the landscape changes gently enough, the ball may stay close to the moving lowest point. If the change is too fast, it may end up somewhere else. A quantum method starts with an easy energy ground state and slowly changes the rules until their lowest energy encodes an answer. The ball picture is limited: a quantum state evolves coherently rather than rolling downhill. In the lab, adjust how long the change takes and how strong the final rule is. Notice that short times can leave a poor answer. A narrow gap between energy levels can make the process particularly demanding.
 
 </Depth>
 
 <Depth level="student">
 
-Adiabatic optimization interpolates from an easy ground state to a Hamiltonian whose low energy encodes good solutions. Success is probabilistic with finite evolution time.
+Adiabatic optimization begins with the ground state of an easy Hamiltonian and interpolates toward a problem Hamiltonian. In the lab H(s) = −(1−s)X − sgZ for s from zero to one. The starting ground state is |+⟩, and the final target for positive g is |0⟩.
+
+At each instant the two energy levels are separated by a gap. A small gap makes maintaining the instantaneous ground state harder. The minimum along the path, not just the gap at the end, affects the time needed. Change total evolution time and final field in the lab; the readout uses numerical coherent [simulation](/learn/simulation/) and shows the final target probability. The [adiabatic model](/learn/adiabatic/) has rigorous slow-evolution conditions, but finite-time effects and path details matter. This is not a guarantee of efficient optimization.
 
 </Depth>
 
@@ -29,5 +30,5 @@ The lab solves a one-qubit path $H(s)=-(1-s)X-sgZ$ by midpoint piecewise-constan
 </Depth>
 
 <Lab title="Follow the ground state" intro="Change the final field and total evolution time; compare final ground-state probability.">
-  <GateLab id="adiabatic-optimization" lab={lab} />
+  <OptimizationPath />
 </Lab>

@@ -1,0 +1,25 @@
+---
+import AlgorithmControls from './AlgorithmControls.astro';
+import {lab} from '../../lib/sims/adiabatic-optimization.ts';
+---
+<qce-optimization-path class="tool algorithm-tool">
+ <AlgorithmControls lab={lab}/>
+ <svg class="algorithm-picture" data-gap role="img" aria-label="Instantaneous energy gap and its minimum along the schedule"></svg>
+ <svg class="algorithm-picture" data-target role="img" aria-label="Probability of measuring the final target state during evolution"></svg>
+ <p class="algorithm-status tool-readout" aria-live="polite"></p>
+ <dl class="algorithm-data"></dl>
+ <p class="note">The second plot tracks the fixed final target |0⟩, not the instantaneous ground state. The samples are from the midpoint integration; lines between samples guide the eye.</p>
+</qce-optimization-path>
+<script>
+ import {lab} from '../../lib/sims/adiabatic-optimization.ts';
+ import {connect,select,linePlot,rows,fmt} from '../../lib/algorithm-ui.ts';
+ import {probs} from '../../lib/quantum.ts';
+ class OptimizationPath extends HTMLElement{connectedCallback(){connect(this,lab,v=>{
+  const g=+v.g,gap=(s:number)=>2*Math.hypot(1-s,g*s),at=1/(1+g*g),a=lab.run(v),p=a.map((x,i)=>({x:i/4,y:probs(x.state!)[0]}));
+  linePlot(select(this,'[data-gap]'),[{points:Array.from({length:101},(_,i)=>({x:i/100,y:gap(i/100)}))}],{x0:0,x1:1,y0:0,y1:2*Math.max(1,g)},'Schedule s','Energy gap',[{x:at,y:gap(at)}]);
+  linePlot(select(this,'[data-target]'),[{points:p}],{x0:0,x1:1,y0:0,y1:1},'Schedule s','Target probability',[p.at(-1)!]);
+  select(this,'.algorithm-status').textContent='Minimum gap '+fmt(gap(at))+' at s = '+fmt(at)+'. Final target probability '+fmt(p.at(-1)!.y)+'.';
+  rows(select(this,'dl'),a.at(-1)!.rows!);
+ });}}
+ if(!customElements.get('qce-optimization-path'))customElements.define('qce-optimization-path',OptimizationPath);
+</script>
