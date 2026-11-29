@@ -18,15 +18,15 @@ import {lab} from '../../lib/sims/classical-shadows.ts';
  import {connect,select,rows,fmt} from '../../lib/algorithm-ui.ts';
  import {row} from '../../lib/sims/gate-lab.ts';
  class ShadowRecords extends HTMLElement{connectedCallback(){
-  let p:number[]=[],values:number[]=[],labels:string[]=[],counts=Array(6).fill(0),current:ReturnType<typeof lab.run>[number];
+  let preparation="",p:number[]=[],values:number[]=[],labels:string[]=[],counts=Array(6).fill(0),current:ReturnType<typeof lab.run>[number];
   const render=()=>{const n=counts.reduce((a,b)=>a+b,0),sum=counts.reduce((a,b,i)=>a+b*values[i],0),ideal=p.reduce((a,b,i)=>a+b*values[i],0);
    select(this,'tbody').replaceChildren(...labels.map((l,i)=>{const tr=document.createElement('tr');for(const t of [l,fmt(p[i]),String(values[i]),String(counts[i])]){const td=document.createElement('td');td.textContent=t;tr.append(td);}return tr;}));
-   select(this,'.algorithm-status').textContent=n?'Records '+n+'; observed estimator average '+fmt(sum/n)+'; ideal mean '+fmt(ideal)+'.':'No records yet. Ideal mean '+fmt(ideal)+'.';
+   select(this,'.algorithm-status').textContent=preparation+(n?'Records '+n+'; observed estimator average '+fmt(sum/n)+'; ideal mean '+fmt(ideal)+'.':'No records yet. Ideal mean '+fmt(ideal)+'.');
    rows(select(this,'dl'),[...current.rows!,row('Records',n),row('Observed average',n?fmt(sum/n):'not measured')]);
   };
   select(this,'[data-add]').addEventListener('click',()=>{const a=sample(p,100,Math.random);counts=counts.map((x,i)=>x+a[i]);render();});
   select(this,'[data-reset]').addEventListener('click',()=>{counts=Array(6).fill(0);render();});
-  connect(this,lab,v=>{current=lab.run(v).at(-1)!;p=current.distribution!.p;labels=current.distribution!.labels;values=current.estimate!.values;counts=Array(6).fill(0);render();});
+  connect(this,lab,v=>{preparation="Start: fresh copies of |"+v.state+"⟩. ";current=lab.run(v).at(-1)!;p=current.distribution!.p;labels=current.distribution!.labels;values=current.estimate!.values;counts=Array(6).fill(0);render();});
  }}
  if(!customElements.get('qce-shadow-records'))customElements.define('qce-shadow-records',ShadowRecords);
 </script>
