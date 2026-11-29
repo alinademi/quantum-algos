@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/hidden-shift.ts';
 
 <Depth level="kid">
 
-Two copies of a patterned sheet are shifted by an unknown amount. The known pattern works like a key. A quantum test changes signs using the shifted sheet and then uses the known pattern to make the hidden displacement show up. If the sheet is constant, no test can identify a shift.
+Two pictures hang on a wall. One is a strange pattern of black and white tiles. The other is the same pattern slid by a secret amount. You are allowed to ask about individual tiles, but want to discover the slide without reading the whole picture. For special patterns, quantum interference can turn the slide into a sign pattern that is easy to read. One step reveals the pattern's frequency information; another removes the signs you already know. The last step gives the shift. Try each shift in the tiny lab and follow the change. Not every picture has this property. A blank picture, for example, looks the same after any slide, so no method can determine the secret.
 
 </Depth>
 
 <Depth level="student">
 
-For a binary bent function, its normalized Walsh spectrum has equal nonzero magnitude at every frequency. Query the shifted function as a phase, take a Hadamard transform, correct the known spectral signs, and take H again. The remaining signs encode the shift as in Bernstein-Vazirani. The lab uses f(x)=x0 x1, a two-bit bent function.
+Take a known binary function f and an oracle for g(x) = f(x XOR s), where s is hidden. A general f may not determine s uniquely. A bent function has a Walsh spectrum whose entries all have the same magnitude, making a particularly simple case.
+
+The lab uses f(x) = x₀ x₁, on two bits. Apply g as a [phase oracle](/learn/phase-kickback/) to a uniform state. The first layer of [Hadamard](/learn/hadamard/) gates exposes its Walsh spectrum. Translation of f means the spectrum of g differs by a sign depending on s. Multiply by the known spectral signs of f. That leaves the pure hidden sign pattern, which the final Hadamards decode into s, as in [Bernstein-Vazirani](/learn/bernstein-vazirani/). This is an exact special-case solver. More general hidden-shift problems can need very different algorithms.
 
 </Depth>
 
