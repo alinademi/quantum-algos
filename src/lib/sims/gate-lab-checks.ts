@@ -28,6 +28,9 @@ export async function checkLabs(ids:string[]){
    if(s.condition){assert.ok(s.state);assert.ok(s.condition.outcome.length>0);assert.ok(Number.isFinite(s.condition.p)&&s.condition.p>0&&s.condition.p<=1+1e-10);}
    if(s.state){assert.ok(s.state.every(a=>Number.isFinite(a.re)&&Number.isFinite(a.im)));close(q.norm2(s.state),1,1e-8);}
    if(s.distribution){const {labels,p}=s.distribution;assert.equal(labels.length,p.length);assert.ok(p.every(x=>Number.isFinite(x)&&x>=-1e-10&&x<=1+1e-10));close(p.reduce((a,b)=>a+b,0),1,1e-8);}
+   for(const readout of [g.stepDistribution(s),g.stepDistribution(s,true)]) if(readout) {
+    assert.doesNotThrow(()=>q.draw(readout.p,()=>.5),id+': sampleable readout for '+JSON.stringify(v)+' / '+s.title);
+   }
    for(const r of s.rows??[]){
     assert.doesNotMatch(r.value,/^(?:NaN|[-+]?Infinity)$/);
     if(/(?:unitary check error|matrix gap|matrix error|matrix entry gap|matrix entry difference|matrix check|entry error|probability gap|reconstruction error|full matrix vs)/i.test(r.label)&&!r.label.startsWith('Reverse-order'))close(Number(r.value),0,1e-8);

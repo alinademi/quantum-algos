@@ -110,7 +110,9 @@ export function mixture(branches: { p: number; state: State }[]): number[] {
   for (const b of branches) probs(b.state).forEach((p, i) => { out[i] += b.p * p; });
   return out;
 }
-export const distribution = (title: string, note: string, labels: string[], p: number[], rows?: Row[]): Step => ({ title, note, distribution: { labels, p }, rows });
+// Roundoff at the mathematical endpoints only; never hide an invalid model probability.
+const endpointProbability = (p:number) => p < 0 && p >= -1e-12 ? 0 : p > 1 && p <= 1+1e-12 ? 1 : p;
+export const distribution = (title: string, note: string, labels: string[], p: number[], rows?: Row[]): Step => ({ title, note, distribution: { labels, p: p.map(endpointProbability) }, rows });
 export const densityRows = (s: State): Row[] => matrixRows(s.map(a => s.map(b => mul(a, conj(b)))));
 export const phaseRotation = (p: Matrix, theta: number): Matrix => p.map((r, i) => r.map((x, j) => add(c(i === j ? Math.cos(theta) : 0), mul(c(0, -Math.sin(theta)), x))));
 /** Squared pure-state fidelity F = |⟨ψ|φ⟩|². */
@@ -127,12 +129,12 @@ export function measurementDistribution(s: State, wires: number[]) {
   if (!wires.length || new Set(wires).size !== wires.length || wires.some(w => !Number.isInteger(w) || w < 0 || w >= n)) throw new RangeError('invalid measured wires');
   const p = Array(2 ** wires.length).fill(0) as number[];
   probs(s).forEach((x,i) => { const k = wires.reduce((k,w) => 2*k + ((i >> (n-1-w)) & 1),0); p[k] += x; });
-  return {labels: bits(wires.length), p: p.map(x => x > 1 && x <= 1+1e-12 ? 1 : x)};
+  return {labels: bits(wires.length), p: p.map(endpointProbability)};
 }
-export const partialReadout = (s: Step) => !!(s.state && s.diagram?.measureWires?.length && s.diagram.measureWires.length < s.diagram.n);
+export const partialReadout = (s: Step) => !!(!s.distribution && s.state && s.diagram?.measureWires?.length && s.diagram.measureWires.length < s.diagram.n);
 export const stepDistribution = (s: Step, allWires = false) => s.distribution ?? (s.state ? !allWires && partialReadout(s) ? measurementDistribution(s.state,s.diagram!.measureWires!) : stateDistribution(s.state) : undefined);
-export const readoutLabel = (s: Step, allWires = false) => partialReadout(s) && !allWires
-  ? 'Circuit measurement wires: '+s.diagram!.measureWires!.map(w=>'q'+w).join(', ')+' (marginal probabilities)'
+export const readoutLabel = (s: Step, allWires = false) => s.state && s.diagram?.measureWires?.length && !allWires
+  ? 'Circuit measurement wires: '+s.diagram.measureWires.map(w=>'q'+w).join(', ')+(partialReadout(s)?' (marginal probabilities)':'')
   : s.state ? 'Hypothetical all-wire readout (standard basis)' : 'Model outcomes';
 
 
