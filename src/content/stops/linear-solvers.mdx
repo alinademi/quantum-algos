@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/linear-solvers.ts';
+import InverseCurve from '../../components/tools/InverseCurve.astro';
 
 <Depth level="kid">
 
-Undo a squash by making a series of small corrections. More corrections can improve the answer.
+Imagine a machine that squashes some directions of a drawing more than others. You want to unsquash it, but the squashed directions are not all equally easy to recover. One way is to use a sequence of small corrections. At first the picture may still be distorted; after more corrections it approaches the intended drawing. Small squashing factors are harder because undoing them needs a much larger correction. A quantum method can make polynomial corrections to numbers stored inside another operation. In the lab, change the smallest number and the number of terms. Compare the corrected wave with the true answer. The experiment shows the approximation, not all the work needed to run it on a quantum device.
 
 </Depth>
 
 <Depth level="student">
 
-Modern linear-system algorithms can use matrix access or block encoding and polynomial transformations in place of explicit phase estimation. A small eigenvalue is harder to invert accurately.
+[HHL](/learn/hhl/) estimates eigenvalues and applies reciprocals. Modern approaches can instead approximate reciprocal functions by polynomials on a specified spectral interval, using methods such as [QSVT](/learn/qsvt/). Consider positive eigenvalues between a and 1, where a is nonzero.
+
+The lab uses the polynomial x times a finite sum of powers of (1−x²). At x = 1, even one term gives the exact reciprocal. For a small x, the missing relative fraction (1−x²)ᵈ decreases much more slowly with the number d of terms. Increase d and compare the normalized approximate solution with the exact one. A large condition number means a large ratio between extreme eigenvalues, making inversion more demanding. An actual quantum implementation requires bounded and appropriately scaled polynomials, suitable matrix access and success resources.
 
 </Depth>
 
@@ -29,5 +30,5 @@ For $0<a\le x\le1$, $p_d(x)=x\sum_{k=0}^{d-1}(1-x^2)^k=[1-(1-x^2)^d]/x$. The rel
 </Depth>
 
 <Lab title="Inverse approximation" intro="Test a truncated polynomial on two eigenvalues and compare the normalized output with the exact solution.">
-  <GateLab id="linear-solvers" lab={lab} />
+  <InverseCurve />
 </Lab>
