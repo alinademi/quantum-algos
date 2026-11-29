@@ -11,7 +11,7 @@ import BlockEncodingPicture from '../../components/tools/BlockEncodingPicture.as
 
 <Depth level="kid">
 
-Imagine a machine that makes two separate parts of a wave weaker by different amounts. A normal quantum operation cannot just make the wave disappear, because it must preserve its total size. Add a helper wire, though, and the missing part can move into a second section instead. Looking only at the first section reveals the original weakening rule. The whole machine still preserves the total wave. In the lab, set one of the two entries to zero and inspect where its part goes. When you measure the helper, some outcomes may not give the desired action. The trick is to store the smaller rule inside a bigger legal operation, not to ignore the missing part.
+Imagine a machine that makes two separate parts of a wave weaker by different amounts. A normal quantum operation cannot just make the wave disappear, because it must preserve its total size. Add a helper wire, though, and the missing part can move into a second section instead. Looking only at the first section reveals the original weakening rule. The whole machine still preserves the total wave. In the lab, set one of the two entries to zero and inspect where its part goes. When you measure the helper, some outcomes may not give the desired action. This is block encoding: store the smaller rule inside a bigger legal operation. Many quantum methods use this trick to study physical systems or solve sets of equations.
 
 </Depth>
 
@@ -19,18 +19,18 @@ Imagine a machine that makes two separate parts of a wave weaker by different am
 
 Many algorithms need a matrix A that is not unitary. A block encoding embeds a scaled A into part of a larger unitary U. Prepare extra helper qubits at zero. The block connecting helper-zero input to helper-zero output equals A divided by a normalization α.
 
-For the lab's real diagonal A with entries between −1 and 1, let each complementary entry be √(1−aᵢ²). Pair the two amounts so the full unitary preserves probability. Inspect the helper-zero sector: its amplitudes are exactly A times the input amplitudes with α = 1. Seeing that sector is not the same as preparing its normalized state with certainty. A [linear combination of unitaries](/learn/lcu/) can construct block encodings; [qubitization](/learn/qubitization/) and [QSVT](/learn/qsvt/) turn them into powerful polynomial transformations.
+For the lab's real diagonal A with entries between −1 and 1, let each complementary entry be √(1−aᵢ²). Pair the two amounts so the full unitary preserves probability. Inspect the helper-zero sector: its amplitudes are exactly A times the input amplitudes with α = 1. Seeing that sector is not the same as preparing its normalized state with certainty. A [linear combination of unitaries](/learn/lcu/) can construct block encodings; [qubitization](/learn/qubitization/) turns these blocks into walk phases, and [QSVT](/learn/qsvt/) applies polynomial transformations for tasks such as simulation and linear equations.
 
 </Depth>
 
 <Depth level="engineer">
 
-The defining equation is $(\langle0^a|\otimes I)U(|0^a\rangle\otimes I)=A/\alpha$ for an exact encoding. Here α=1, $U\text{ has block rows }(A,B)\text{ and }(B,-A)$ with $B^2=I-A^2$ and [A,B]=0. The probability of helper 0 is the squared norm of the encoded action. The lab shows the whole state, including the other block.
+In the [Gilyén et al. (2019)](https://arxiv.org/abs/1806.01838) convention, an $(\alpha,a,\epsilon)$ block encoding satisfies $\|A-\alpha(\langle0^a|\otimes I)U(|0^a\rangle\otimes I)\|\leq\epsilon$ in operator norm. For exact encoding, α ≥ ‖A‖. This interface is the input for modern Hamiltonian simulation, linear solvers and QSVT. Here α=1, $U\text{ has block rows }(A,B)\text{ and }(B,-A)$ with $B^2=I-A^2$ and [A,B]=0. The probability of helper 0 is the squared norm of the encoded action. The lab shows the whole state, including the other block.
 
-One encoded action uses one call to U, but a success probability p = ||Aψ||²/α² means repeated postselection costs O(1/p) attempts; coherent amplification may improve it. Cost depends on constructing U and normalization α. The full block for an arbitrary explicit dense matrix is not necessarily efficient to prepare.
+One exact encoded action uses one call to U, but a success probability p = ||Aψ||²/α² means repeated postselection costs an expected 1/p attempts at nonzero p; coherent amplification may improve it. At p = 0 the input is in the kernel of A, so this procedure cannot output a normalized Aψ. Cost depends on constructing U and normalization α. The full block for an arbitrary explicit dense matrix is not necessarily efficient to prepare.
 
 </Depth>
 
-<Lab title="Hide a diagonal contraction" intro="Choose both diagonal entries and an input; verify the larger matrix and helper odds.">
+<Lab title="Hide a diagonal contraction" intro="Choose both diagonal entries and an input; inspect the ideal unitary, output amplitudes in both helper sectors and exact helper-zero odds (no shots).">
   <BlockEncodingPicture />
 </Lab>
