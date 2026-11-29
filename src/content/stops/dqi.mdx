@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/dqi.ts';
 
 <Depth level="kid">
 
-Several yes-or-no clues are combined into a score. A Fourier transform reveals which combinations made it.
+Imagine a puzzle with three yes-or-no clues about two hidden bits. Each clue asks whether a certain group of bits has even or odd parity. You want to satisfy many clues together, even when they disagree. A quantum method starts with a wave representing small sets of clue errors. A code decoder can identify these small sets from their combined marks. It then erases the original error description and mixes the remaining wave. The final answers can have larger amplitudes where a polynomial of the clue score is large. In the lab, change the desired answers to the clues and follow the decoding steps. This tiny decoder is easy; finding a useful efficient decoder for a large problem is the hard part.
 
 </Depth>
 
 <Depth level="student">
 
-Decoded quantum interferometry prepares a state weighted by a polynomial in a discrete objective. For parity objectives over binary variables, sparse Fourier combinations correspond to error patterns and can be related to decoding.
+Decoded quantum interferometry uses Fourier structure to turn some optimization problems into coding problems. For the lab's three parity checks on two bits, use a score f(x) that adds +1 for an agreeing check and −1 for a disagreeing one. The intended amplitude is proportional to 1 + α f(x).
+
+The Fourier expansion of this first-degree polynomial has only the zero pattern and single-check patterns. Give those error patterns the corresponding signed amplitudes, then compute their XOR syndrome. Here each of the four allowed patterns has a distinct syndrome, so a reversible decoder can erase the error register. Apply [Hadamard](/learn/hadamard/) transforms to the remaining two bits. [Fourier interference](/learn/qft/) creates the weighted state. The small lab implements that identity, not a universal speedup. Larger instances depend on effective decoders and problem structure.
 
 </Depth>
 
