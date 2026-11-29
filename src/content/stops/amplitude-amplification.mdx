@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/amplitude-amplification.ts';
+import GroverRotation from '../../components/tools/GroverRotation.astro';
 
 <Depth level="kid">
 
-Imagine a pointer that begins almost entirely on the wrong side. Two mirrors turn it a fixed amount toward success each time. If the good part was exactly zero, the mirrors would not help. If you turn too often, the pointer passes the target.
+Suppose a machine produces a useful answer only about one time in ten. You could run it over and over until it succeeds. A quantum machine that can also run its steps backward has another option. Imagine two directions, one for good answers and one for bad ones. Its starting arrow leans a little toward the good direction. Two mirror-like operations turn that arrow a little farther toward good. Repeat, and it grows more likely that the final measurement will be useful. In the lab, change the starting chance and the number of turns. A small chance needs more turns, and too many turns can spoil the gain. Zero starting chance cannot be amplified this way.
 
 </Depth>
 
 <Depth level="student">
 
-Prepare A|0⟩ with known or unknown success chance p. Reflect about the good subspace and about the prepared state (using A and its inverse). The same two-dimensional rotation as Grover amplifies success. When p is unknown, random round schedules or related methods avoid assuming the best stopping time.
+[Grover](/learn/grover/) starts with a uniform state, but the same idea works when a reversible preparation A has any initial success chance p. Split its output into a good part and a bad part. If p is 1/4, imagine an arrow making a 30-degree angle with the bad direction. The good probability is the square of its vertical component.
+
+Flip the sign of the good part, then reflect about the starting state by using A and its inverse. Together they rotate the arrow by twice its initial angle. In this example one round brings it to 90 degrees, giving certain success. Try smaller p in the lab; the needed round count grows roughly like 1/√p. This requires coherent operations, not ordinary random samples. [Amplitude estimation](/learn/amplitude-estimation/) measures this rotation.
 
 </Depth>
 
@@ -29,5 +30,5 @@ For $0<p<1$ and normalized good and bad components, $A|0\rangle=\cos\theta|B\ran
 </Depth>
 
 <Lab title="Choose the initial chance" intro="Compare the two-dimensional reflection model with its exact rotation formula.">
-  <GateLab id="amplitude-amplification" lab={lab} />
+  <GroverRotation mode="amplitude-amplification" />
 </Lab>
