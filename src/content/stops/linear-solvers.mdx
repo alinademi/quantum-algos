@@ -11,15 +11,15 @@ import InverseCurve from '../../components/tools/InverseCurve.astro';
 
 <Depth level="kid">
 
-Imagine a machine that squashes some directions of a drawing more than others. You want to unsquash it, but the squashed directions are not all equally easy to recover. One way is to use a sequence of small corrections. At first the picture may still be distorted; after more corrections it approaches the intended drawing. Small squashing factors are harder because undoing them needs a much larger correction. A quantum method can make polynomial corrections to numbers stored inside another operation. In the lab, change the smallest number and the number of terms. Compare the corrected wave with the true answer. The experiment shows the approximation, not all the work needed to run it on a quantum device.
+Imagine a machine that squashes some directions of a drawing more than others. You want to unsquash it, but the squashed directions are not all equally easy to recover. Older quantum solvers carefully read the squashing amount before undoing it. Newer methods either use a series of corrections or slowly change an easy problem into the desired one. They reach high accuracy much faster and handle very small squashing factors with nearly the best possible number of steps. In the lab, change the smallest squashing factor and the number of correction terms. Compare the corrected wave with the true answer. The experiment shows the approximation, not all the work needed to run it on a quantum device.
 
 </Depth>
 
 <Depth level="student">
 
-[HHL](/learn/hhl/) estimates eigenvalues and applies reciprocals. Modern approaches can instead approximate reciprocal functions by polynomials on a specified spectral interval, using methods such as [QSVT](/learn/qsvt/). Consider positive eigenvalues between a and 1, where a is nonzero.
+[HHL](/learn/hhl/) estimates eigenvalues and applies reciprocals. Childs, Kothari and Somma use inverse approximations to improve precision cost exponentially. Newer adiabatic solvers and [QSVT](/learn/qsvt/) can also achieve nearly optimal condition-number dependence. Consider positive eigenvalues between a and 1, where a is nonzero.
 
-The lab uses the polynomial x times a finite sum of powers of (1−x²). At x = 1, even one term gives the exact reciprocal. For a small x, the missing relative fraction (1−x²)ᵈ decreases much more slowly with the number d of terms. Increase d and compare the normalized approximate solution with the exact one. A large condition number means a large ratio between extreme eigenvalues, making inversion more demanding. An actual quantum implementation requires bounded and appropriately scaled polynomials, suitable matrix access and success resources.
+The lab uses the polynomial x times a finite sum of powers of (1−x²). At x = 1, even one term gives the exact reciprocal. For a small x, the missing relative fraction (1−x²)ᵈ decreases much more slowly with the number d of terms. Increase d and compare the normalized approximate solution with the exact one. Here the condition number κ = 1/a, so small a makes inversion harder. An actual quantum implementation requires bounded and appropriately scaled polynomials, suitable matrix access and success resources.
 
 </Depth>
 
@@ -27,10 +27,10 @@ The lab uses the polynomial x times a finite sum of powers of (1−x²). At x = 
 
 For $0<a\le x\le1$, $p_d(x)=x\sum_{k=0}^{d-1}(1-x^2)^k=[1-(1-x^2)^d]/x$. The relative scalar inverse error is $(1-x^2)^d$. This polynomial approximation alone is not a complete bounded QSVT implementation; rescaling, access and success costs matter.
 
-The polynomial in this lab reaches relative error ε on [a,1] with d=O(a⁻² log(1/ε)); it is not the best inverse approximation. Modern quantum linear-system algorithms can approach linear κ dependence and polylogarithmic precision dependence with appropriate block/sparse access and fast state preparation. Classical CG for positive-definite explicit sparse A has roughly O(Ns√κ log(1/ε)) work; output and access caveats remain. Childs–Kothari–Somma improve precision dependence using Fourier/Chebyshev inverse approximations; later adiabatic and QSVT methods improve condition-number dependence under their access assumptions.
+The polynomial in this lab reaches relative error ε on [a,1] with d=O(a⁻² log(1/ε)); it is not the best inverse approximation. Compared with HHL’s polynomial inverse-precision dependence, modern algorithms approach linear κ and logarithmic precision dependence. Costa et al. (2022) obtain $O(\kappa\log(1/\epsilon))$ expected queries with unit-normalized block-encoding and controlled right-hand-side preparation access. Classical CG for positive-definite explicit sparse A has roughly O(Ns√κ log(1/ε)) work; output and access caveats remain. Childs–Kothari–Somma improve precision dependence using Fourier/Chebyshev inverse approximations; later adiabatic and QSVT methods improve condition-number dependence under their access assumptions.
 
 </Depth>
 
-<Lab title="Inverse approximation" intro="Test the inverse polynomial and compare the normalized solution fidelity with exact inversion.">
+<Lab title="Inverse approximation" intro="Choose the smallest eigenvalue, number of terms and input; compare the classical inverse polynomial and normalized solution fidelity with exact inversion.">
   <InverseCurve />
 </Lab>
