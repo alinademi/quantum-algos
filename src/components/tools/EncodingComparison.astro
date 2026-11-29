@@ -16,7 +16,7 @@ import {lab} from '../../lib/sims/data-encoding.ts';
  class EncodingComparison extends HTMLElement{connectedCallback(){connect(this,lab,v=>{
   const s=select<SVGSVGElement>(this,'svg'),a=lab.run(v);s.setAttribute('viewBox','0 0 340 280');s.replaceChildren();
   for(const [i,step] of a.entries()){const y=25+85*i,p=probs(step.state!);textAt(s,12,y,step.title,'start');put(s,'line',{x1:12,y1:y+42,x2:328,y2:y+42,stroke:rule});p.forEach((q,j)=>{const x=50+j*76;put(s,'rect',{x:x-23,y:y+42-q*35,width:46,height:q*35,fill:signal});textAt(s,x,y+56,j.toString(2).padStart(Math.log2(p.length),'0'));textAt(s,x,y+19,fmt(q),'middle',10);});}
-  select(this,'.algorithm-status').textContent='Data ('+v.pair+'). Rounded and angle encoding use two qubits; amplitude encoding uses one.';
+  select(this,'.algorithm-status').textContent='Start: classical data ('+v.pair+'). Rounded and angle encoding use two qubits; amplitude encoding uses one.';
   rows(select(this,'dl'),a.flatMap(x=>[row(x.title+' amplitudes',x.state!.map(complex).join(', ')),...(x.rows??[])]));
  });}}
  if(!customElements.get('qce-encoding-comparison'))customElements.define('qce-encoding-comparison',EncodingComparison);
