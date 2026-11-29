@@ -96,3 +96,30 @@ test('measureQubit never picks a branch with no amplitude, even when the norm is
   assert.equal(q.measureQubit(q.basis(2, 0), 0, () => 1 - Number.EPSILON / 2).result, 0);
   assert.throws(() => q.measureQubit([q.c(0), q.c(0)], 0, () => 0.5));
 });
+
+test('basis rejects invalid qubit counts and indices', () => {
+  for (const [n, i] of [[-1,0],[1.5,0],[2,-1],[2,4],[2,0.5],[2,NaN]]) assert.throws(() => q.basis(n,i));
+  assert.deepEqual(q.basis(0,0), [q.c(1)]);
+});
+
+test('apply1 and controlled reject invalid states, matrices and wires', () => {
+  const s = q.basis(2,0);
+  for (const wire of [-1,2,0.5,NaN]) {
+    assert.throws(() => q.apply1(s,q.X,wire));
+    assert.throws(() => q.controlled(s,q.X,[wire],1));
+  }
+  for (const controls of [[0],[1,1],[0,1]]) assert.throws(() => q.controlled(s,q.X,controls,0));
+  assert.throws(() => q.controlled(q.ket0(),q.X,[0],0));
+  assert.throws(() => q.apply1(s,q.X,0,3));
+  for (const invalid of [[],[q.c(1),q.c(0),q.c(0)],[q.c(0),q.c(0)],[q.c(NaN),q.c(0)]]) {
+    assert.throws(() => q.apply1(invalid,q.X,0));
+    assert.throws(() => q.controlled(invalid,q.X,[],0));
+  }
+  assert.throws(() => q.apply1(s,[[q.c(1)]],0));
+  assert.throws(() => q.apply1(s,[[q.c(1),q.c(0)],[q.c(0),q.c(Infinity)]],0));
+});
+
+test('draw rejects invalid probability distributions and random draws', () => {
+  for (const p of [[],[0,0],[-0.1,1.1],[1.01,0],[NaN,1],[0.2,0.2],[0.8,0.8]]) assert.throws(() => q.draw(p,()=>0));
+  for (const u of [-0.1,1,NaN]) assert.throws(() => q.draw([0.5,0.5],()=>u));
+});

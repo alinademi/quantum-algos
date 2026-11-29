@@ -23,8 +23,11 @@ export const expi = (theta: number): C => c(Math.cos(theta), Math.sin(theta));
 const S2 = Math.SQRT1_2;
 
 // ---- States
-export const basis = (n: number, index: number): State =>
-  Array.from({ length: 2 ** n }, (_, i) => c(i === index ? 1 : 0));
+export const basis = (n: number, index: number): State => {
+  if (!Number.isInteger(n) || n < 0 || n > 30 || !Number.isInteger(index) || index < 0 || index >= 2 ** n)
+    throw new RangeError('basis: invalid qubit count or basis index');
+  return Array.from({ length: 2 ** n }, (_, i) => c(i === index ? 1 : 0));
+};
 export const ket0 = (): State => [c(1), c(0)];
 export const ket1 = (): State => [c(0), c(1)];
 export const plus = (): State => [c(S2), c(S2)];
@@ -41,7 +44,7 @@ export const normalize = (s: State): State => {
 /** <a|b> */
 export const inner = (a: State, b: State): C => a.reduce((t, x, i) => add(t, mul(conj(x), b[i])), c(0));
 export const tensor = (a: State, b: State): State => a.flatMap((x) => b.map((y) => mul(x, y)));
-export const probs = (s: State): number[] => s.map(abs2);
+export const probs = (s: State): number[] => s.map(a => { const p = abs2(a); return p > 1 && p <= 1 + 1e-12 ? 1 : p; });
 
 // ---- Gates (2x2 unless named otherwise)
 export const I: Matrix = [[c(1), c(0)], [c(0), c(1)]];
@@ -64,8 +67,18 @@ export const kron = (a: Matrix, b: Matrix): Matrix =>
 
 const bit = (i: number, q: number, n: number) => (i >> (n - 1 - q)) & 1;
 
+const validWire = (q: number, n: number) => Number.isInteger(q) && q >= 0 && q < n;
+const finiteComplex = (a: C) => Number.isFinite(a?.re) && Number.isFinite(a?.im);
+function validateGateInput(s: State, u: Matrix, q: number, n: number) {
+  if (!Number.isInteger(n) || n < 1 || n > 30 || s.length !== 2 ** n || !validWire(q,n)) throw new RangeError('invalid state dimension or wire');
+  const mass = norm2(s);
+  if (!(mass > 0) || !Number.isFinite(mass) || !s.every(finiteComplex)) throw new RangeError('invalid or zero state');
+  if (u.length !== 2 || u.some(r => r.length !== 2 || !r.every(finiteComplex))) throw new RangeError('invalid 2x2 matrix');
+}
+
 /** Apply a 2x2 gate u to qubit q of an n-qubit state. */
 export function apply1(s: State, u: Matrix, q: number, n = Math.log2(s.length)): State {
+  validateGateInput(s,u,q,n);
   const out = s.map(() => c(0));
   const m = 1 << (n - 1 - q);
   for (let i = 0; i < s.length; i++) {
@@ -79,6 +92,7 @@ export function apply1(s: State, u: Matrix, q: number, n = Math.log2(s.length)):
 
 /** Apply a 2x2 gate u to qubit t only where every control qubit is 1. */
 export function controlled(s: State, u: Matrix, controls: number[], t: number, n = Math.log2(s.length)): State {
+  if (controls.some(q => !validWire(q,n) || q === t) || new Set(controls).size !== controls.length) throw new RangeError('invalid or repeated control wire');
   const ones = (i: number) => controls.every((q) => bit(i, q, n) === 1);
   const full = apply1(s, u, t, n);
   return s.map((a, i) => (ones(i) ? full[i] : a));
@@ -101,7 +115,10 @@ export function measureQubit(s: State, q: number, rand: () => number, n = Math.l
 
 /** Draw one basis index from a probability list. */
 export function draw(p: number[], rand: () => number): number {
+  if (p.some(x => !Number.isFinite(x) || x < 0 || x > 1) || Math.abs(p.reduce((a,b)=>a+b,0)-1) > 1e-10)
+    throw new RangeError('draw: invalid probability distribution');
   let r = rand();
+  if (!Number.isFinite(r) || r < 0 || r >= 1) throw new RangeError('draw: random value must be in [0,1)');
   for (let i = 0; i < p.length; i++) { r -= p[i]; if (r < 0 && p[i] > 0) return i; }
   // Rounding left the chances a hair under 1: fall back to the last outcome that can happen, never a zero-chance one.
   for (let i = p.length - 1; i >= 0; i--) if (p[i] > 0) return i;
