@@ -20,7 +20,7 @@ import {lab} from '../../lib/sims/trotter.ts';
   const methods=['First order','Second order'],rs=[1,2,4,8,16,32],all=methods.map(method=>rs.map(r=>errors({...v,method,r:String(r)})));
   const log=(x:number)=>Math.max(-12,Math.log10(Math.max(x,1e-12))),selected=errors(v),details=lab.run(v).at(-1)!.rows!;
   linePlot(s,all.map((a,i)=>({points:a.map((y,j)=>({x:j,y:log(y)})),dash:i===1})),{x0:0,x1:5,y0:Math.min(-4,Math.floor(Math.min(...all.flat().map(log)))),y1:1},'log₂(slices)','log₁₀(error)',[{x:Math.log2(+v.r),y:log(selected)}]);
-  select(this,'.algorithm-status').textContent='Start: |0⟩. '+v.method+', '+v.r+' slices: vector error '+fmt(selected)+'. Squared overlap with exact: '+details[0].value+'. Term exponentials: '+details[2].value+' before merging, '+details[3].value+' after merging.';rows(select(this,'dl'),[...details,...rs.flatMap((r,j)=>methods.map((m,i)=>row(r+' slices · '+m,all[i][j])))]);
+  select(this,'.algorithm-status').textContent='Start: |0⟩. '+v.method+', '+v.r+' slices: vector error '+fmt(selected)+'. Fidelity to exact state |⟨ψ|φ⟩|²: '+details[0].value+'. Term exponentials: '+details[2].value+' before merging, '+details[3].value+' after merging.';rows(select(this,'dl'),[...details,...rs.flatMap((r,j)=>methods.map((m,i)=>row(r+' slices · '+m,all[i][j])))]);
  });}}
  if(!customElements.get('qce-trotter-convergence'))customElements.define('qce-trotter-convergence',TrotterConvergence);
 </script>
