@@ -22,13 +22,13 @@ const {mode}=Astro.props;
   const isShor=this.dataset.mode==='shor',lab=isShor?shor:order,s=select<SVGSVGElement>(this,'svg');
   connect(this,lab,v=>{
    const N=+v.N,a=+v.a,d=gcd(a,N),steps=lab.run(v);s.replaceChildren();
-   if(d!==1){textAt(s,170,104,'Classical gcd shortcut');textAt(s,170,130,'gcd = '+d);select(this,'.algorithm-status').textContent='The base shares a factor '+d+' with '+N+'. There is no reversible unit orbit.';rows(select(this,'dl'),steps.flatMap(x=>x.rows??[]));return;}
+   if(d!==1){textAt(s,170,104,'Classical gcd shortcut');textAt(s,170,130,'gcd = '+d);select(this,'.algorithm-status').textContent='N = '+N+', a = '+a+'. The base shares a factor '+d+' with '+N+'. There is no reversible unit orbit.';rows(select(this,'dl'),steps.flatMap(x=>x.rows??[]));return;}
    const r=orbit(a,N),n=r.length,cx=170,cy=120,rad=88,points=r.map((_,i)=>({x:cx+rad*Math.sin(2*Math.PI*i/n),y:cy-rad*Math.cos(2*Math.PI*i/n)}));
    put(s,'circle',{cx,cy,r:rad,stroke:rule,fill:'none','stroke-width':2});
    points.forEach((p,i)=>{const q=points[(i+1)%n];put(s,'line',{x1:p.x,y1:p.y,x2:q.x,y2:q.y,stroke:rule});});
    points.forEach((p,i)=>{const mid=isShor&&n%2===0&&i===n/2;put(s,'circle',{cx:p.x,cy:p.y,r:n>16?8:13,fill:i===0?signal:mid?hot:paper,stroke:ink});put(s,'text',{x:p.x,y:p.y+4,'font-size':n>16?9:11,'text-anchor':'middle',fill:i===0||mid?'var(--on-signal)':ink},String(r[i]));});
    textAt(s,cx,cy-3,'× '+a+' mod '+N);textAt(s,cx,cy+14,n+' steps to return');
-   select(this,'.algorithm-status').textContent='Orbit: '+r.join(' → ')+' → 1. Order '+n+'.'+(isShor?' '+steps.at(-1)!.title+'.':'');
+   select(this,'.algorithm-status').textContent='N = '+N+', a = '+a+', start residue 1. Orbit: '+r.join(' → ')+' → 1. Order '+n+'.'+(isShor?' '+steps.at(-1)!.title+'.':'');
    const info=steps.flatMap(x=>x.rows??[]);if(!isShor){const dist=steps.at(-1)!.distribution!;info.push(...dist.labels.map((l,i)=>row('Phase '+l+' probability',dist.p[i])));}
    rows(select(this,'dl'),info);
   });
