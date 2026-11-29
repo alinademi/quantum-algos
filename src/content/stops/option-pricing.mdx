@@ -1,6 +1,6 @@
 ---
 description: "Encode a toy risk-neutral option payoff as a bounded amplitude."
-answer: "Amplitude estimation can target the expectation in a pricing model, not decide whether a trade is good."
+answer: "Quantum option pricing encodes a model price distribution and scaled payoff into a flag amplitude, then uses amplitude estimation: additive error ε costs O(1/ε) coherent queries versus Θ(1/ε²) independent bounded-payoff samples in the worst case."
 myth:
   claim: "A quantum pricing algorithm predicts the actual future stock price."
   truth: "Model assumptions, market inputs and implementation determine price accuracy."
@@ -28,6 +28,8 @@ For strike 100 the two payoffs are 0 and 20, giving model price 10. Scale the pa
 Here $S_0=100$, up/down values 120 and 80, zero risk-free rate and equal risk-neutral probabilities. For strike $K$ between 80 and 120, the call pays $120-K$ in the up branch, zero otherwise. Divide payoff by 40 for a flag probability; multiply the estimated mean by 40. This is a toy model, not a market quote.
 
 For a bounded payoff scaled by L, estimating its expectation to additive error ε takes O(L/ε) coherent amplitude-estimation queries versus O(L²/ε²) independent bounded-variance samples in the worst case. Reversible path distribution preparation, payoff arithmetic and error correction can dominate; classical variance reduction and model-specific formulas may be much cheaper.
+
+For value at risk (VaR), estimate the probability of loss at or below a threshold with amplitude estimation and bisect to find a target quantile. In Table 1, [Chakrabarti et al. (2021)](https://arxiv.org/abs/2012.03819) estimate roughly 8,000 logical qubits and T-depth 54 million for an autocallable, and 11,500 qubits and T-depth 82 million for a TARF, with their re-parameterization method at target relative error 0.002. These are projections, not demonstrated pricing advantage.
 
 Prerequisites used by this method: [State preparation](/learn/state-prep/).
 
