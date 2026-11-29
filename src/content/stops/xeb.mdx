@@ -1,6 +1,6 @@
 ---
-description: "Compare sampled output probabilities against the ideal circuit distribution."
-answer: "Linear cross-entropy benchmarking measures correlation with ideal probabilities."
+description: "Compare an ideal circuit distribution with a sampling model and its expected XEB score."
+answer: "Linear cross-entropy benchmarking (XEB) averages 2ⁿp(s)−1 over sampled n-bit outputs s, where p is the ideal circuit probability; high scores indicate correlation, not necessarily fidelity."
 myth:
   claim: "XEB always equals quantum-state fidelity."
   truth: "The proportionality depends on noise and distribution assumptions; XEB can even exceed one."
