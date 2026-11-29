@@ -1,6 +1,6 @@
 ---
 description: "Build controlled Y, Z and phase gates from CNOT and single-qubit gates, including controls on zero."
-answer: "A controlled-U gate applies U to its target in a chosen control branch and leaves the other branch unchanged."
+answer: "A controlled-U gate applies U to its target in a chosen control branch and leaves the other branch unchanged. Control and target are distinct wires; a phase on U becomes relative between branches."
 myth:
   claim: "Replacing U by a globally phase-shifted U never affects a controlled gate."
   truth: "That phase becomes relative between control branches and may change interference."
