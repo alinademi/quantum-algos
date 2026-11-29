@@ -8,7 +8,7 @@ const {mode}=Astro.props;
 <qce-graph-query-trail class="tool algorithm-tool" data-mode={mode}>
  <AlgorithmControls lab={mode==='graph-queries'?queries:triangle}/>
  <svg class="algorithm-picture" role="img" aria-label="Graph with search target structures highlighted" viewBox="0 0 340 265"></svg>
- <p class="note">Solid thick lines mark forest edges for connectivity or edges belonging to a triangle for triangle search. Thin lines show other existing edges. The graph is known here for the classical benchmark.</p>
+ <p class="note">Solid thick lines mark forest edges for connectivity or edges belonging to a triangle for triangle search. Thin lines show other existing edges. The graph is known here for the classical benchmark. {mode==='triangle-finding'&&'The cache reuses an edge value across triples; the separate n-power scales omit constants and logarithms. They are not measured queries or a simulation of the faster quantum algorithms.'}{mode==='graph-queries'&&'The separate Grover experiment marks the neighbors of vertex 0, starting uniformly over all other vertices; it is one ideal search subproblem, not a full connectivity solver.'}</p>
  <p class="algorithm-status tool-readout" aria-live="polite"></p><dl class="algorithm-data"></dl>
 </qce-graph-query-trail>
 <script>

@@ -2,8 +2,8 @@
 description: "Explore triangle predicates and why graph query algorithms reuse edges."
 answer: "Quantum triangle finding detects three mutually adjacent vertices with subquadratic adjacency-matrix query algorithms; structured walks and learning graphs improve on a naive search over all triples."
 myth:
-  claim: "A triangle is known after checking just two edges."
-  truth: "The third edge is essential; a path of length two may not close."
+  claim: "Grover’s n^1.5 query scaling is optimal for triangle finding."
+  truth: "Walks and combinatorial algorithms reuse edge information and achieve a smaller exponent."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -11,7 +11,7 @@ import GraphQueryTrail from '../../components/tools/GraphQueryTrail.astro';
 
 <Depth level="kid">
 
-Imagine a group of friends drawn as dots, with a line wherever two friends know each other. Your job is to find three dots that all connect to each other. You might try every group of three. If there are lots of dots, that is a big job. The basic quantum search, called Grover search, tests fewer groups. Quantum walks and learning graphs do even better: they reuse information about lines already checked instead of starting each triple from scratch. In the lab, select a graph and count the triples that really are triangles. Then change the round count of the simple search and see the chance of a hit. A graph without triangles needs a way to report failure.
+Imagine a group of friends drawn as dots, with a line wherever two friends know each other. Your job is to find three dots that all connect to each other. You might try every group of three. If there are lots of dots, that is a big job. The basic quantum search, called Grover search, tests fewer groups. Quantum walks and learning graphs do even better: they reuse information about lines already checked instead of starting each triple from scratch. In the lab, select a graph and count the triples that really are triangles. See how saving previously checked edges reduces lookups. Change the size used in the query comparison and the simple search’s round count. A graph without triangles needs a way to report failure.
 
 </Depth>
 
@@ -19,18 +19,18 @@ Imagine a group of friends drawn as dots, with a line wherever two friends know 
 
 In an undirected simple graph, a triple of distinct vertices i, j, k is a triangle if all three edge entries are 1. If edges are available through an adjacency oracle, one test of a triple uses three edge queries. There are on the order of n³ triples for n vertices.
 
-Naive [Grover search](/learn/grover/) gives an order n^(3/2) query bound for bounded-error detection. The lab enumerates triples in a small graph and computes the success probability of this basic search from the marked fraction. Advanced triangle algorithms use cached edge information and learning-graph or quantum-walk ideas related to [element distinctness](/learn/element-distinctness/); they can improve the exponent. [Le Gall (2014)](https://arxiv.org/abs/1407.0085) used combinatorial structure and walks for roughly n^(5/4) queries, up to logarithms. This counts oracle queries, not the cost of reading or building a full graph.
+Naive [Grover search](/learn/grover/) gives an order n^(3/2) query bound for bounded-error detection. The lab enumerates triples in a small graph and computes the success probability of this basic search from the marked fraction. The lab also caches edge checks and compares query scales. Walks and learning graphs reuse edges, as in [element distinctness](/learn/element-distinctness/). MSS (2007) reach Õ(n^1.3), Lee–Magniez–Santha (2013) O(n^(9/7)), and Le Gall (2014) Õ(n^(5/4)). This counts oracle queries, not the cost of reading or building a full graph.
 
 </Depth>
 
 <Depth level="engineer">
 
-The predicate for $i<j<k$ is $A_{ij}A_{jk}A_{ik}=1$. The lab enumerates all triples and applies the exact Grover success formula for the resulting marked fraction when nonzero; it does not implement a learning graph. Query complexity counts oracle calls, not the cost of loading an explicit dense adjacency matrix.
+The predicate for $i<j<k$ is $A_{ij}A_{jk}A_{ik}=1$. The lab enumerates all triples and applies the exact Grover success formula for the resulting marked fraction when nonzero; It also counts reused classical edge queries and shows asymptotic query scales without constants or logarithms; it does not implement a quantum walk or learning graph. Query complexity counts oracle calls, not the cost of loading an explicit dense adjacency matrix.
 
-Grover over all triples takes O(n^(3/2)) adjacency queries; Learning-graph and walk algorithms reuse edge information; [Le Gall (2014)](https://arxiv.org/abs/1407.0085) went beyond nonadaptive learning graphs with a combinatorial algorithm using Õ(n^(5/4)) quantum queries. Classical bounded-error worst-case adjacency-matrix queries are Θ(n²) (an edge between two leaves can close a triangle in a star). Gate time, memory and input representation are distinct from query counts.
+Grover over all triples takes O(n^(3/2)) adjacency queries. [Magniez–Santha–Szegedy (2007)](https://arxiv.org/abs/quant-ph/0310134) reach Õ(n^(13/10)); [Lee–Magniez–Santha (2013)](https://arxiv.org/abs/1210.1014) reach O(n^(9/7)) using learning graphs, which reuse edge information. [Le Gall (2014)](https://arxiv.org/abs/1407.0085) went beyond nonadaptive learning graphs with a combinatorial algorithm using Õ(n^(5/4)) quantum queries. The previously known quantum lower bound was Ω(n); a [November 2026 preprint by Cornelissen–Gilani–Zhou](https://arxiv.org/abs/2611.06751) establishes Ω(n^(13/12)). The best known upper bound remains Õ(n^(5/4)). Classical bounded-error worst-case adjacency-matrix queries are Θ(n²) (an edge between two leaves can close a triangle in a star). Gate time, memory and input representation are distinct from query counts.
 
 </Depth>
 
-<Lab title="Find closed triples" intro="Compare graphs with different triangle counts; inspect the ideal Grover success at the selected round.">
+<Lab title="Find closed triples" intro="Compare graphs with different triangle counts; inspect ideal Grover success, count repeated versus cached edge reads and compare published query exponents at a separate selected vertex count.">
   <GraphQueryTrail mode="triangle-finding" />
 </Lab>
