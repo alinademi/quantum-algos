@@ -25,7 +25,7 @@ import {lab} from '../../lib/sims/regev-factoring.ts';
     if(good)put(s,'rect',{x:X+4,y:Y+4,width:cell-8,height:cell-8,fill:'none',stroke:hot});
     textAt(s,X+cell/2,Y+cell/2+4,String(x),'middle',B>8?9:12);
    }}
-   select(this,'.algorithm-status').textContent=relations+' nonzero exponent pairs give square roots of 1; '+useful+' are useful for splitting '+N+'.';
+   select(this,'.algorithm-status').textContent='Classical input: N = '+N+', bases '+v.bases+', exponent grid begins at (0,0). '+relations+' nonzero exponent pairs give square roots of 1; '+useful+' are useful for splitting '+N+'.';
    rows(select(this,'dl'),[row('Exponent pairs',B*B),row('Relations',relations),row('Useful pairs',useful),...records]);
   });
  }}
