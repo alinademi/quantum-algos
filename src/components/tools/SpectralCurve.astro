@@ -9,10 +9,10 @@ const {mode}=Astro.props;
 ---
 <qce-spectral-curve class="tool algorithm-tool" data-mode={mode}>
  <AlgorithmControls lab={labs[mode]}/>
- <div class="algorithm-legend"><span><i></i>Real entry</span>{mode==='qsp'&&<span><i class="other"></i>Imaginary entry</span>}</div>
+ <div class="algorithm-legend"><span><i></i>Real entry</span>{mode!=='qubitization'&&<span><i class="other"></i>Imaginary entry</span>}</div>
  <svg class="algorithm-picture" role="img" aria-label="Transformed matrix entries as a function of the encoded spectral value"></svg>
  <p class="algorithm-status tool-readout" aria-live="polite"></p>
- <p class="note">Open circles mark selected input entries. The graph is an amplitude or signed matrix entry, not a probability. The phases are supplied, not optimized.</p>
+ <p class="note">Open circles mark selected input entries. The graph is an amplitude or signed matrix entry, not a probability. The phase controls in QSP and QSVT are supplied, not optimized; qubitization uses no variable phase.</p>
  <dl class="algorithm-data"></dl>
 </qce-spectral-curve>
 <script>
@@ -25,12 +25,12 @@ const {mode}=Astro.props;
  import {signal} from '../../lib/sims/algorithm-hamiltonian.ts';
  const labs={qsp,qubitization,qsvt};
  class SpectralCurve extends HTMLElement{connectedCallback(){const mode=this.dataset.mode as keyof typeof labs,lab=labs[mode],s=select<SVGSVGElement>(this,'svg');connect(this,lab,v=>{
-  const d=mode==='qsvt'?3:+v.d,phi=mode==='qsp'?+v.phi:0,first=mode==='qsvt'?0:-1;
-  const f=(x:number)=>{if(mode!=='qsp')return c(Math.cos(d*Math.acos(x)));let a=ket0();for(let i=0;i<d;i++){if(i)a=matVec(phaseRotation(Z,phi),a);a=matVec(signal(x),a);}return a[0];};
+  const d=mode==='qsvt'?3:+v.d,phi=mode==='qubitization'?0:+v.phi,first=mode==='qsvt'?0:-1;
+  const f=(x:number)=>{if(mode==='qsvt')return c((4*x**3-3*x)*Math.cos(phi),-x*Math.sin(phi));if(mode==='qubitization')return c(Math.cos(d*Math.acos(x)));let a=ket0();for(let i=0;i<d;i++){if(i)a=matVec(phaseRotation(Z,phi),a);a=matVec(signal(x),a);}return a[0];};
   const points=Array.from({length:101},(_,i)=>{const x=first+(1-first)*i/100;return {x,z:f(x)};}),selected=mode==='qsvt'?[+v.a,+v.b]:[+v.x],end=lab.run(v).at(-1)!;
-  const curves=[{points:points.map(p=>({x:p.x,y:p.z.re}))},...(mode==='qsp'?[{points:points.map(p=>({x:p.x,y:p.z.im})),dash:true}]:[])];
+  const curves=[{points:points.map(p=>({x:p.x,y:p.z.re}))},...(mode!=='qubitization'?[{points:points.map(p=>({x:p.x,y:p.z.im})),dash:true}]:[])];
   linePlot(s,curves,{x0:first,x1:1,y0:-1,y1:1},'Encoded value x','Selected entry',selected.map(x=>({x,y:f(x).re})));
-  select(this,'.algorithm-status').textContent=selected.map(x=>'x = '+x+': real '+fmt(f(x).re)+(mode==='qsp'?', imaginary '+fmt(f(x).im):'')).join('; ')+'.';
+  select(this,'.algorithm-status').textContent=(mode==='qsvt'?'Start: helper |0⟩, data |'+v.input+'⟩. ':'Start: helper |0⟩. ')+selected.map(x=>'x = '+x+': real '+fmt(f(x).re)+(mode!=='qubitization'?', imaginary '+fmt(f(x).im):'')).join('; ')+'.';
   rows(select(this,'dl'),[...end.rows!,...(mode==='qsvt'?[row('Helper 0 probability',probs(end.state!)[0]+probs(end.state!)[1]),row('Helper 0, data 0 amplitude',complex(end.state![0])),row('Helper 0, data 1 amplitude',complex(end.state![1]))]:[])]);
  });}}
  if(!customElements.get('qce-spectral-curve'))customElements.define('qce-spectral-curve',SpectralCurve);

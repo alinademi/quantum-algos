@@ -11,7 +11,7 @@ import SpectralCurve from '../../components/tools/SpectralCurve.astro';
 
 <Depth level="kid">
 
-Imagine a machine with several independent directions, where each direction gets weakened by a different amount. You wish to apply a new rule to those amounts. For instance, leave small amounts very small, but make large amounts behave differently. A quantum construction can store the machine inside a bigger operation and use controlled waves to change the amounts according to a polynomial. In the lab, select two amounts and see how three signal uses transform each one. The new signed numbers can be negative because the wave carries a phase. They aren't negative probabilities. The example is deliberately simple: designing a useful polynomial and loading a large machine can be difficult parts of a real algorithm.
+Imagine a machine with several independent directions, where each direction gets weakened by a different amount. You wish to apply a new rule to those amounts. For instance, a rule can turn a small positive amount into a negative signed entry, or reshape the curve by changing the phases. A quantum construction can store the machine inside a bigger operation and use controlled waves to change the amounts according to a polynomial. In the lab, select two amounts and a phase, and see how three signal uses transform each one. The new signed numbers can be negative because the wave carries a phase. They aren't negative probabilities. The example is deliberately simple: designing a useful polynomial and loading a large machine can be difficult parts of a real algorithm.
 
 </Depth>
 
@@ -19,16 +19,16 @@ Imagine a machine with several independent directions, where each direction gets
 
 The singular values of a matrix describe how it rescales special orthogonal input directions into output directions. [Block encoding](/learn/block-encoding/) allows that matrix to sit inside a larger unitary. Quantum singular value transformation applies suitable polynomial transformations to the singular values, using sequences of signal operations and phase reflections.
 
-In the lab the encoded matrix is diagonal and nonnegative, with two singular values a and b. Three simple [qubitization](/learn/qubitization/) walk steps produce a selected block with entries T₃(a) and T₃(b), where T₃(x) = 4x³ − 3x. A negative entry includes a sign; a singular value by definition is nonnegative. This is a special odd polynomial transform, with the correct block scaling. General QSVT can support inverse approximations and Hamiltonian simulation, but requires suitable polynomial bounds, phases and matrix access.
+In the lab the encoded matrix is diagonal and nonnegative, with two singular values a and b. Three [qubitization](/learn/qubitization/) walk steps with a helper phase between the first two give a tunable odd polynomial. At phase zero it is T₃(x) = 4x³ − 3x; at other phases the block entries can be complex. A negative entry includes a sign; a singular value by definition is nonnegative. This is a special odd polynomial transform, with the correct block scaling. General QSVT can support inverse approximations and Hamiltonian simulation, but requires suitable polynomial bounds, phases and matrix access.
 
 </Depth>
 
 <Depth level="engineer">
 
-For a singular value decomposition $A=W\Sigma V^\dagger$, an odd singular-value transform has the form $W p(\Sigma)V^\dagger$; even transformations act on the appropriate singular-vector side. This lab uses a diagonal nonnegative A, and $p=T_3$, so the selected block equals diag(T3(a),T3(b)). Negative polynomial values are signed matrix entries, not negative singular values.
+For a singular value decomposition $A=W\Sigma V^\dagger$, an odd singular-value transform has the form $W p(\Sigma)V^\dagger$; even transformations act on the appropriate singular-vector side. This lab uses diagonal nonnegative A and three walk uses with an intermediate helper phase φ: $p_\phi(x)=T_3(x)\cos\phi-i x\sin\phi$. The selected block is diag(pφ(a),pφ(b)). A real degree-d polynomial satisfying |p(x)| ≤ 1 on [−1,1] and parity d modulo 2 can be implemented (with the real-part construction when needed) using O(d), specifically d signal-unitary uses in a length-d transform, plus phase reflections and auxiliary access. On singular values in $[1/\kappa,1]$, scaled inverse approximation has degree $O(\kappa\log(\kappa/\epsilon))$; extracting a normalized inverse state may cost more. For normalized Hermitian H with block normalization α, Hamiltonian simulation uses degree $O(\alpha|t|+\log(1/\epsilon))$ with parity components. No generic classical speedup follows without efficient block access and suitable output. Negative polynomial values are signed matrix entries, not negative singular values.
 
 </Depth>
 
-<Lab title="Reshape two singular values" intro="Choose entries and inspect the transformed block and target probabilities.">
+<Lab title="Reshape two singular values" intro="Choose two singular values, input and intermediate phase; inspect transformed entries and helper-zero probability.">
   <SpectralCurve mode="qsvt" />
 </Lab>
