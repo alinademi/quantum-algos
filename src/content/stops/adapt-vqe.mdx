@@ -1,6 +1,6 @@
 ---
 description: "Grow an ansatz by evaluating candidate operator gradients."
-answer: "ADAPT-VQE selects operators from a pool using energy derivatives."
+answer: "ADAPT-VQE grows its energy-minimizing circuit by adding the candidate operator with the largest absolute energy gradient, then reoptimizing its angles."
 myth:
   claim: "The largest initial gradient always produces the globally best circuit."
   truth: "The greedy selection is local; pool design, noise and optimization matter."
@@ -12,13 +12,13 @@ import { lab } from '../../lib/sims/adapt-vqe.ts';
 
 <Depth level="kid">
 
-Imagine building a recipe one instruction at a time. Rather than choosing a long list of moves in advance, you try to predict which new move would improve your current result most quickly. Pick that move, add it, and retune the recipe. Then repeat. A quantum energy method can choose from a pool of possible gates using their local slopes. In the lab, compare two possible rotations for a single qubit. Change the force in the Hamiltonian and see which rotation the rule chooses. There is a setting where both local slopes vanish even though the starting energy is not the best. So a greedy choice can sometimes get stuck.
+Imagine building a recipe one instruction at a time. Rather than choosing a long list of moves in advance, you try to predict which new move would improve your current result most quickly. Pick that move, add it, and retune the recipe. Then repeat. ADAPT-VQE builds a circuit to find the lowest energy by choosing the gate with the steepest slope from a list of possible moves. In the lab, compare two possible rotations for a single qubit. Change the energy rule and see which rotation it chooses. There is a setting where both local slopes vanish even though the starting energy is not the best. So a greedy choice can sometimes get stuck.
 
 </Depth>
 
 <Depth level="student">
 
-ADAPT-VQE grows the [ansatz](/learn/ansatz/) instead of fixing its full shape at the beginning. At each iteration estimate the energy derivative for each candidate operator appended with a zero angle. Pick an operator with a large magnitude gradient, append it, then reoptimize the circuit parameters.
+ADAPT-VQE grows the [ansatz](/learn/ansatz/) instead of fixing its full shape at the beginning. At each iteration estimate the energy derivative for each candidate operator appended with a zero angle. Pick the operator with the largest absolute gradient, append it, and reoptimize all circuit parameters. Repeat until the whole gradient vector is small.
 
 The lab starts at |0⟩ and compares X and Y rotations for H = Z + gX. The first derivative for the X rotation is zero; for Y it is g. When g is not zero, the selected Y angle is optimized analytically in this tiny example. At g = 0 both gradients vanish at the wrong eigenstate, illustrating a limitation. In real [VQE](/learn/vqe/), gradient measurement cost, pool completeness and local optimization all matter.
 
@@ -28,10 +28,10 @@ The lab starts at |0⟩ and compares X and Y rotations for H = Z + gX. The first
 
 From $|0\rangle$ with $H=Z+gX$, append $R_P(\theta)$ for $P=X$ or $Y$. The derivatives at zero are respectively 0 and $g$. The lab compares the pool and optimizes the selected single rotation analytically when its gradient is nonzero; zero gradients can occur even away from the minimum.
 
-At each iteration, measuring candidate commutator gradients scales with pool size and the Pauli terms needed for each gradient; the chosen operator adds depth and parameters, followed by reoptimization. No general iteration bound or proven quantum advantage over classical adaptive methods exists.
+In the original [ADAPT-VQE (Grimsley et al., 2019)](https://arxiv.org/abs/1812.11173), the largest absolute gradient determines the next operator, and the pool gradient norm gives the stopping criterion. For an appended rotation $e^{-i\theta P/2}$, its derivative at zero is $i\langle[P,H]\rangle/2$. Measuring candidate gradients scales with pool size, the Pauli terms needed per gradient and measurement accuracy; the chosen operator adds depth and parameters, followed by reoptimization. No general iteration bound or proven quantum advantage over classical adaptive methods exists.
 
 </Depth>
 
-<Lab title="Choose the next operator" intro="Change the coupling and inspect the candidate derivatives and selected trial energy.">
+<Lab title="Choose the next operator" intro="Change the coupling, inspect exact candidate derivatives, then step forward to the reoptimized state and optionally sample its ideal measurement odds.">
   <GateLab id="adapt-vqe" lab={lab} />
 </Lab>
