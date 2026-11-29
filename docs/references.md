@@ -148,7 +148,7 @@ Rules:
 | cong-2019-qcnn | Cong, Choi and Lukin | 2019 | Quantum convolutional neural networks | Nature Physics | Paper | Research | 10.1038/s41567-019-0648-8 | arXiv:1810.03787 | https://arxiv.org/abs/1810.03787 | - |
 | cooper-2020-sp800208 | Cooper et al. | 2020 | Recommendation for Stateful Hash-Based Signature Schemes | National Institute of Standards and Technology | Standard | Graduate | 10.6028/NIST.SP.800-208 | - | https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf | - |
 | corcoles-2021-dynamic | Córcoles et al. | 2021 | Exploiting Dynamic Quantum Circuits in a Quantum Algorithm with Superconducting Qubits | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.127.100501 | arXiv:2102.01682 | - | - |
-| cornelissen-2026-triangle | Cornelissen, Gilani and Zhou | 2026 | A Quantum Lower Bound for Triangle Finding | arXiv | Paper | Research | - | arXiv:2611.06751 | https://arxiv.org/abs/2611.06751 | Preprint, not peer-reviewed |
+| cornelissen-2026-triangle | Cornelissen, Gilani and Zhou | 2026 | A Quantum Lower Bound for Triangle Finding | arXiv | Paper | Research | - | arXiv:2611.06751 | https://arxiv.org/abs/2611.06751 | Preprint, 4 November 2026, not peer-reviewed |
 | costa-2022-linear | Costa et al. | 2022 | Optimal Scaling Quantum Linear-Systems Solver via Discrete Adiabatic Theorem | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.3.040303 | arXiv:2111.08152 | https://arxiv.org/abs/2111.08152 | arXiv title: "Optimal scaling quantum linear systems solver via discrete adiabatic theorem" |
 | cronin-2009-interferometry | Cronin, Schmiedmayer and Pritchard | 2009 | Optics and interferometry with atoms and molecules | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.81.1051 | arXiv:0712.3703 | - | arXiv title: "Atom Interferometers" |
 | cross-2017-openqasm | Cross et al. | 2017 | Open Quantum Assembly Language | arXiv | Paper | University | - | arXiv:1707.03429 | - | - |
@@ -195,6 +195,7 @@ Rules:
 | fowler-2012-surface | Fowler et al. | 2012 | Surface codes: Towards practical large-scale quantum computation | Physical Review A | Paper | Graduate | 10.1103/PhysRevA.86.032324 | arXiv:1208.0928 | - | - |
 | fox-2020-industry | Fox, Zwickl and Lewandowski | 2020 | Preparing for the quantum revolution: What is the role of higher education? | Physical Review Physics Education Research | Paper | Intro | 10.1103/PhysRevPhysEducRes.16.020131 | arXiv:2006.16444 | - | - |
 | foxen-2020-fsim | Foxen et al. | 2020 | Demonstrating a Continuous Set of Two-qubit Gates for Near-term Quantum Algorithms | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.125.120504 | arXiv:2001.08343 | - | - |
+| fuchs-1999-distinguishability | Fuchs and van de Graaf | 1999 | Cryptographic distinguishability measures for quantum-mechanical states | IEEE Transactions on Information Theory | Paper | Research | 10.1109/18.761271 | arXiv:quant-ph/9712042v2 | https://arxiv.org/abs/quant-ph/9712042v2 | - |
 | gao-2025-zuchongzhi | Gao et al. | 2025 | Establishing a New Benchmark in Quantum Computational Advantage with 105-qubit Zuchongzhi 3.0 Processor | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.134.090601 | arXiv:2412.11924 | - | - |
 | geiger-2020-inertial | Geiger et al. | 2020 | High-accuracy inertial measurements with cold-atom sensors | AVS Quantum Science | Review | Graduate | 10.1116/5.0009093 | arXiv:2003.12516 | - | - |
 | george-2024-cmos | George et al. | 2024 | 12-spin-qubit arrays fabricated on a 300 mm semiconductor manufacturing line | arXiv | Paper | Research | - | arXiv:2410.16583 | - | - |
@@ -640,7 +641,7 @@ Rules:
 | measurement | vazirani-2009-cs294 | Lecture 1, Section 0.5, Measurement Principle | https://people.eecs.berkeley.edu/~vazirani/s09quantum/notes/lecture1.pdf#page=4 |
 | quantum-random | watrous-2025-understanding | Single systems: Measuring quantum states | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information#measuring-quantum-states |
 | quantum-random | aaronson-2018-qclec | Section 15.1, Guaranteed Random Numbers | https://www.scottaaronson.com/qclec.pdf#page=116 |
-| quantum-random | w3c-2017-webcrypto | Section 10.1.1, getRandomValues | https://www.w3.org/TR/2017/REC-WebCryptoAPI-20170126/#Crypto-method-getRandomValues |
+| quantum-random | w3c-2017-webcrypto | Sections 10.1 and 10.2.1, getRandomValues | https://www.w3.org/TR/2017/REC-WebCryptoAPI-20170126/#Crypto-method-getRandomValues |
 | polarization | vazirani-2009-cs294 | Lecture 1, Section 0.7, Examples of Qubits: photon polarization | https://people.eecs.berkeley.edu/~vazirani/s09quantum/notes/lecture1.pdf#page=5 |
 | polarization | ling-2016-up3 | Section 1.7, Polarization | https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization |
 | stern-gerlach | zwiebach-2013-805 | Spin notes, Section 1, The Stern-Gerlach Experiment | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/a56c316e4ec548d8bd0a554fac9a74e8_MIT8_05F13_Chap_02.pdf#page=1 |
@@ -756,7 +757,7 @@ Rules:
 | channel-representations | watrous-tqi | Section 2.2.2, Representations and characterizations of channels | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=85 |
 | distance-measures | watrous-2025-understanding | Fidelity: Definition of fidelity | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/purifications-and-fidelity/fidelity#definition-of-fidelity |
 | distance-measures | wilde-qit | Section 9.1, Trace Distance | https://arxiv.org/abs/1106.1445 |
-| distance-measures | watrous-tqi | Section 3.1.1, Discriminating between pairs of quantum states | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=133 |
+| distance-measures | fuchs-1999-distinguishability | Full paper: inequalities linking distinguishability measures | https://arxiv.org/abs/quant-ph/9712042v2 |
 | tomography | watrous-2025-understanding | State discrimination and tomography: Quantum state tomography | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/general-measurements/discrimination-and-tomography#quantum-state-tomography |
 | tomography | james-2001-qubits | Full paper | https://arxiv.org/abs/quant-ph/0103121 |
 | classical-gates | watrous-2025-understanding | Circuits: Boolean circuits | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/circuits#boolean-circuits |
@@ -965,6 +966,7 @@ Rules:
 | element-distinctness | ambainis-2007-distinctness | Full paper: walk algorithm for element distinctness | https://arxiv.org/abs/quant-ph/0311001 |
 | triangle-finding | dewolf-notes | Section 8.3.3, Finding a triangle in a graph | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=80 |
 | triangle-finding | magniez-2007-triangle | Full paper: quantum algorithms for the triangle problem | https://arxiv.org/abs/quant-ph/0310134 |
+| triangle-finding | cornelissen-2026-triangle | Full preprint: quantum query lower bound | https://arxiv.org/abs/2611.06751v1 |
 | nand-tree | childs-notes | Section 24.4, Formulas and games | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=125 |
 | nand-tree | dewolf-notes | Section 12.5, Perfect composition and AND-OR trees | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=117 |
 | graph-queries | dalzell-2023-survey | Section 4.1, Search algorithms a la Grover (graph problems) | https://arxiv.org/abs/2310.03011 |
