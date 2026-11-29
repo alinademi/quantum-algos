@@ -51,3 +51,37 @@ The full suite passes 2,149 tests, including 140 Algorithms-specific tests. The 
 The 90 stops were checked against the curriculum Scope, standalone answers, historical resource/experiment figures, and ideal versus sampled readouts. The edits are limited to missing facts and identified presentation gaps. FeMoco now uses literature gate-count presets with hypothetical supply rates and distinct gate types; the SDP lab explicitly remains a classical certificate, not a quantum solver. QSVT includes the amplitude-amplification identity and centralizes its polynomial readout in the simulator; Trotter exposes the simulator's squared overlap alongside vector error.
 
 The welded-tree regression independently evolves two full binary trees with a shuffled alternating weld using sparse RK4, comparing all column probabilities at nonzero times against the reduced walk. The complete suite passes 2,150 tests (141 Algorithms-specific); the build produces 198 pages and the 90 Algorithms pages contain no math rendering errors. The custom client harness covers 2,025 control combinations and 324 button actions. The unchanged 471-source bibliography passes the structural reference rules; new landmark figures are linked to their primary papers in the lesson prose. Fresh live-link metadata and real-browser accessibility/motion checks are not claimed for this revision.
+
+## Round 3: independent stop-by-stop audit
+
+A scope-pattern scan had missed omissions. Six fresh reviewers independently read the curriculum Scope, every teaching level, answer, myth, simulator, tool, and relevant tests for the 60 previously unaudited stops. Each batch of ten records the six audit checks, exact scope evidence, independent reference calculations, primary papers and limitations of its toy models.
+
+- [Batch 1](algorithms-round3/batch-1.md)
+- [Batch 2](algorithms-round3/batch-2.md)
+- [Batch 3](algorithms-round3/batch-3.md)
+- [Batch 4](algorithms-round3/batch-4.md)
+- [Batch 5](algorithms-round3/batch-5.md)
+- [Batch 6](algorithms-round3/batch-6.md)
+
+All 60 stops received targeted corrections, not a length-based rewrite. All 90 stops satisfy the teaching-length, prerequisite-link and lab coverage tests. The four Round 2 P3 issues and all ten Round 3 reported stops were addressed separately:
+
+| Stop | Correction and evidence |
+|---|---|
+| Quantum data advantage | Signed all-Pauli expectation copy bound, worst- versus average-case distinction, 2022 experiment; separate exact SWAP-circuit comparison. |
+| QRAM | Active-architecture cost and ready-oracle assumptions; verify the actual address-data output amplitudes, not only uncomputation. |
+| Boson sampling | Hardness assumptions, exact classical sampling cost and dilute regime; independent two-particle symmetrized-state test. |
+| QNN | QCNN architecture and parameter scaling at all levels; circuit and loss comparison for every setting. |
+| OTOC | Explicit forward/perturb/reverse method, reported 65-qubit timing comparison, verification versus reproducibility, actual evolution count; independently decomposed gate circuit. |
+| Kuperberg | Ordinary-curve isogenies and commutative CSIDH hidden-shift connection, not SIDH; existing independent phase-state branch checks. |
+| Monte Carlo | Physics terminology distinction, phase grids through 256, matching 81% error radii computed from ideal distributions. Direct DFT and binomial-convolution regression; no gate-cost equivalence implied. |
+| TDA | Combinatorial Laplacian, normalized Betti number and resource/accuracy assumptions; independent edge Laplacian construction. |
+| Classical shadows | Record counts persist across Pauli changes; independent Bloch table and handler regression (counts reset only on state change or Clear). |
+| Electronic structure | Possible exponential trial-overlap suppression; construct H from Pauli matrices and compare spectral-projector weights. |
+| Quantum kernels | Exact PSD kernel versus finite-shot estimates. |
+| FeMoco | Published gate budgets, hypothetical factory rates. |
+| Option pricing | Normalized target error, not relative error. |
+| SDP solvers | Optimality certificate in both lesson and tool. |
+
+Additional UI changes expose both block-encoding helper-sector amplitudes and the NAND-tree square-root query scale. Reported landmark estimates are distinguished from demonstrated hardware performance.
+
+Verification on this revision: 2,251 tests pass, 198 static pages build, all 90 teaching-standard checks pass. The custom tool DOM harness exercised 2,073 control combinations and 372 button actions; the shared lab harness exercised 2,555 steps and 628 shot actions. These are code-level interaction tests, not real-browser, visual-layout, axe or reduced-motion measurements. The 471-source bibliography is unchanged and its structural rules pass. Live bibliography metadata checking could not be completed from this environment. Fresh independent scientific sampling and real-browser accessibility/motion checks remain for the external reviewer. Earlier concurrent word-count failures noted in individual batch logs were resolved before the integrated run.
