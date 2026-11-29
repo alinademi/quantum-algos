@@ -12,7 +12,7 @@ import { lab } from '../../lib/sims/qdrift.ts';
 
 <Depth level="kid">
 
-Imagine a recipe with a long list of seasonings. Some are used in large amounts, some only in tiny amounts. Rather than add a little of every seasoning in each step, randomly pick one at each step, more often picking the ones with larger amounts. The result of any one batch may differ from the target, but the average over many batches can approach it. A quantum simulation method uses a similar trick with many Hamiltonian terms. In the lab, change the weights and the number of random choices. Look at the average outcome, not just a single imaginary path. This is a mathematical random-gate recipe; controlling its average error requires more than the cooking picture.
+Imagine a recipe with a long list of seasonings. Some are used in large amounts, some only in tiny amounts. Rather than add a little of every seasoning in each step, randomly pick one at each step, more often picking the ones with larger amounts. The result of any one batch may differ from the target, but the average over many batches can approach it. qDRIFT uses a similar trick with the parts of an equation for how a quantum system moves. In the lab, change the weights and the number of random choices. Look at the ideal average outcome, or sample it with fresh shots. Each step picks just one term. To reach a chosen accuracy, the number of steps depends on the total weight, not directly on the length of the list.
 
 </Depth>
 
@@ -26,12 +26,12 @@ Unlike a [Trotter formula](/learn/trotter/), a step does not have to visit every
 
 <Depth level="engineer">
 
-The one-step channel is $\mathcal E(\rho)=\sum_j |h_j|U_j\rho U_j^\dagger/\lambda$, with $U_j=\exp[-i\,\mathrm{sgn}(h_j)P_j\lambda t/N]$. Under the usual norm assumptions, the diamond-norm error scales as $O(\lambda^2t^2/N)$; term count is absent from that bound but λ and sampling implementation matter. Averages may be mixed.
+For $H=\sum_j h_jP_j$, with Hermitian $\|P_j\|\leq 1$, let $\lambda=\sum_j|h_j|>0$. The one-step channel is $\mathcal E(\rho)=\sum_j |h_j|U_j\rho U_j^\dagger/\lambda$, with $U_j=\exp[-i\,\mathrm{sgn}(h_j)P_j\lambda t/N]$. Under the usual norm assumptions, the diamond-norm error scales as $O(\lambda^2t^2/N)$; term count is absent from that bound but λ and sampling implementation matter. The displayed density Frobenius difference is a state error for the selected input, not the diamond-norm channel error.
 
-To target diamond-norm error ε, N=O(λ²t²/ε) random term exponentials suffice in the averaged-channel model; each sampled term must be generated and implemented efficiently. Deterministic first-order formulas scale with term count and commutators; neither bound alone guarantees better wall-clock cost or classical advantage.
+To target diamond-norm error ε, N=O(λ²t²/ε) random term exponentials suffice in the averaged-channel model; each sampled term must be generated and implemented efficiently. Deterministic first-order formulas scale with term count and commutators; neither bound alone guarantees better wall-clock cost or classical advantage. As a cost example, [Campbell (2019)](https://doi.org/10.1103/PhysRevLett.123.070503) estimates 306× fewer gates than standard Trotter-Suzuki for CO₂ at simulation time 6000 and target precision 0.001; these are calculated resource counts, not a measured runtime.
 
 </Depth>
 
-<Lab title="Sample Hamiltonian terms" intro="Change weights and random-step count; compare the exact averaged channel with ideal evolution.">
+<Lab title="Sample Hamiltonian terms" intro="Choose signed X and Z weights, time (0.5 to 2), and 1 to 64 random terms. Compare ideal outcome probabilities of the exactly averaged channel and exact evolution; optional shots sample the averaged distribution, not a single random circuit.">
   <GateLab id="qdrift" lab={lab} />
 </Lab>
