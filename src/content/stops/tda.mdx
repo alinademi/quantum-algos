@@ -27,6 +27,8 @@ In the lab, a path has no independent cycle. Closing the triangle adds one, and 
 
 For a simplicial complex over the reals, $\beta_1=\dim\ker\partial_1-\operatorname{rank}\partial_2$. The triangle's three oriented edges have one independent cycle; adding the face makes that cycle a boundary. This lab computes ranks classically, illustrating the quantity a Laplacian-kernel algorithm targets.
 
+The quantum cost includes preparing a simplex superposition, accessing/simulating the combinatorial Laplacian, resolving its spectral gap and estimating kernel weight. If few simplices are allowed, gaps are tiny, or Betti fraction is small, costs can be large. Classical sparse boundary-rank methods are polynomial in the number of listed simplices; no blanket exponential advantage is proved.
+
 </Depth>
 
 <Lab title="Edges and faces" intro="Add the last edge and optional face. Inspect boundary ranks and the first Betti number.">
