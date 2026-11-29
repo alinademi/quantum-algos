@@ -115,13 +115,16 @@ export function measureQubit(s: State, q: number, rand: () => number, n = Math.l
 
 /** Draw one basis index from a probability list. */
 export function draw(p: number[], rand: () => number): number {
-  if (p.some(x => !Number.isFinite(x) || x < 0 || x > 1) || Math.abs(p.reduce((a,b)=>a+b,0)-1) > 1e-10)
+  if (p.some(x => !Number.isFinite(x) || x < -1e-12 || x > 1 + 1e-12) || Math.abs(p.reduce((a,b)=>a+b,0)-1) > 1e-10)
     throw new RangeError('draw: invalid probability distribution');
   let r = rand();
   if (!Number.isFinite(r) || r < 0 || r >= 1) throw new RangeError('draw: random value must be in [0,1)');
-  for (let i = 0; i < p.length; i++) { r -= p[i]; if (r < 0 && p[i] > 0) return i; }
+  // Repair only accepted roundoff; sample proportionally to the clamped weights.
+  const weights = p.map(x => Math.max(0, Math.min(1, x)));
+  r *= weights.reduce((a,b) => a+b, 0);
+  for (let i = 0; i < weights.length; i++) { r -= weights[i]; if (r < 0 && weights[i] > 0) return i; }
   // Rounding left the chances a hair under 1: fall back to the last outcome that can happen, never a zero-chance one.
-  for (let i = p.length - 1; i >= 0; i--) if (p[i] > 0) return i;
+  for (let i = weights.length - 1; i >= 0; i--) if (weights[i] > 0) return i;
   throw new Error('draw: no outcome has a chance above 0');
 }
 

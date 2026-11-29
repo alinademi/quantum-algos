@@ -123,3 +123,13 @@ test('draw rejects invalid probability distributions and random draws', () => {
   for (const p of [[],[0,0],[-0.1,1.1],[1.01,0],[NaN,1],[0.2,0.2],[0.8,0.8]]) assert.throws(() => q.draw(p,()=>0));
   for (const u of [-0.1,1,NaN]) assert.throws(() => q.draw([0.5,0.5],()=>u));
 });
+
+test('draw accepts and clamps only tiny probability roundoff', () => {
+  for (const u of [0, 0.5, 1 - Number.EPSILON / 2]) {
+    assert.equal(q.draw([1.0000000000000002, 0], () => u), 0);
+    assert.equal(q.draw([-1e-12, 1+1e-12], () => u), 1);
+  }
+  assert.equal(q.draw([0.5+1e-16, 0.5-1e-16], () => 0.5), 0);
+  assert.equal(q.draw([0.5+1e-16, 0.5-1e-16], () => 0.75), 1);
+  for (const p of [[-2e-12,1+2e-12], [0.5,0.5+2e-10]]) assert.throws(() => q.draw(p, () => 0.5), RangeError);
+});
