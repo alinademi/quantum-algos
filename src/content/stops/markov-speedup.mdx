@@ -1,6 +1,6 @@
 ---
 description: "Relate the spectral gap of a reversible Markov chain to a quantum walk phase gap."
-answer: "For suitable reversible chains, a small classical gap becomes a larger quantum phase gap."
+answer: "Quantum algorithms for reversible Markov chains use coherent walks to improve hitting-time dependence quadratically in suitable models; a quantum phase gap alone does not imply faster mixing."
 myth:
   claim: "A quantum walk automatically mixes to the stationary distribution quadratically faster."
   truth: "Unitary walks do not converge by ordinary stochastic mixing; algorithms require specific initial states, tasks and costs."
@@ -27,7 +27,7 @@ A [Szegedy walk](/learn/szegedy-walk/) constructed using two reflections has a c
 
 For $P=[[1-p,p],[p,1-p]]$ with $0<p\le1/2$, nontrivial eigenvalue $\lambda=1-2p$ and gap $2p$. The corresponding reflection-product phase is $2\arccos\lambda$, proportional to the square root of the gap near zero. This is a spectral illustration, not a mixing algorithm.
 
-For suitable reversible chains with coherent updates, quantum search can reduce classical hitting-time dependence quadratically, with setup and checking costs as in walk-search bounds. Preparing a stationary distribution can require additional annealing/mixing assumptions. A unitary walk does not itself mix to a classical stationary law, and general mixing speedups remain unresolved.
+For suitable reversible chains with coherent updates, quantum search can reduce classical hitting-time dependence quadratically, with setup and checking costs as in walk-search bounds. Preparing a stationary distribution can require additional annealing/mixing assumptions. A unitary walk does not itself mix to a classical stationary law, and general mixing speedups remain unresolved. Walk-based methods also target annealing and approximate counting when sequential distributions can be prepared and overlap/gap assumptions hold.
 
 </Depth>
 
