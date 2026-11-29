@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/deutsch-jozsa.ts';
 
 <Depth level="kid">
 
-Imagine a wall of switches whose secret answers are either all alike or exactly half of each kind. A quantum test combines the signs of all answers. If all signs match, one special meter result stays bright. If the signs balance, that result goes dark. The rule about the wall is essential.
+Picture a huge vending machine with a button for each secret code. Every code returns either a black or white token. Someone promises that either every button returns the same color, or exactly half return black and half white. With ordinary presses, it may take many tries to be certain of the answer. A quantum machine can ask a different kind of question: combine the effects of all the codes as waves. When all colors match, the waves meet in one place; when they split evenly, that place goes dark. Try the unusual case where only one button differs: the promise is broken, and the result no longer settles the question. The machine does not print a list of colors.
 
 </Depth>
 
 <Depth level="student">
 
-Prepare n inputs in an equal superposition and one target in |−⟩. Query the bit-flip oracle, then apply H to every input. Constant functions give all zero input bits. Balanced functions never give that result. This is exact for the promise, not for arbitrary functions. Deterministic classical certainty may require 2^(n−1)+1 queries; random sampling can usually decide with far fewer.
+[Deutsch](/learn/deutsch/) handles two inputs. Here there are N = 2ⁿ possible input strings and a promise: f is constant or returns 1 for exactly half of them. We want one bit of information about the whole function, not the truth table.
+
+Prepare the input register in equal superposition and the helper in |−⟩. One coherent [oracle](/learn/oracles/) call writes the function into signs of the input amplitudes. Apply [Hadamard](/learn/hadamard/) to every input qubit. The amplitude for all zeros is the average of those signs. Constant signs add, giving all zeros with certainty. Half plus and half minus cancel, making all zeros impossible. A deterministic classical algorithm can need 2ⁿ⁻¹ + 1 queries. Random classical sampling can often decide much faster if a small error chance is allowed. Test the promise-breaking setting in the lab.
 
 </Depth>
 
