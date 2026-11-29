@@ -8,7 +8,7 @@ const {mode}=Astro.props;
 <qce-grover-rotation class="tool algorithm-tool" data-mode={mode}>
  <AlgorithmControls lab={mode==='grover'?grover:amplify}/>
  <svg class="algorithm-picture" data-rotation role="img" aria-label="Signed good and bad amplitude plane" viewBox="0 0 340 225"></svg>
- <p class="note">The arrow is the state in the two-dimensional good/bad space, not a physical pointer. The squared magnitude |component|² of its vertical component is the success probability. At zero good weight or zero bad weight only one direction is occupied.</p>
+ <p class="note">The arrow is the state in the two-dimensional good/bad space, not a physical pointer. The squared magnitude |vertical component|² is the success probability. At zero good weight or zero bad weight only one direction is occupied.</p>
  <svg class="algorithm-picture" data-progress role="img" aria-label="Success probability versus completed rounds"></svg>
  <p class="algorithm-status tool-readout" aria-live="polite"></p>
  <details><summary>Exact success probabilities by round</summary><dl class="algorithm-data"></dl></details>
