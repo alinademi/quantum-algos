@@ -1,6 +1,6 @@
 ---
 description: "Find another eigenstate by penalizing overlap with previously found states."
-answer: "A large enough overlap penalty can shift the variational optimum to an excited state."
+answer: "Variational quantum deflation finds excited eigenstates by minimizing energy plus overlap penalties against previously obtained lower states."
 myth:
   claim: "Any positive overlap penalty guarantees the next eigenstate."
   truth: "The penalty must be sufficient relative to energy spacings; approximate previous states complicate the result."
@@ -27,7 +27,7 @@ The lab uses H = −Z with ground energy −1 and excited energy +1. The penalty
 
 For $H=-Z$ and known ground $|0\rangle$, minimize $\langle H\rangle+\beta|\langle0|\psi\rangle|^2$. The effective energies are $-1+\beta$ and 1. For $\beta>2$ the excited state is uniquely optimal; at equality the objective is flat.
 
-Each deflation objective adds overlap measurements with previously found states to the usual energy evaluations; their state-preparation and estimation cost grows with the number of deflated states. Suitable penalties and reliable lower-state approximations matter. Classical eigensolvers can find excited states directly; no general quantum speedup is proved.
+Each deflation objective adds overlap measurements with previously found states to the usual energy evaluations; their state-preparation and estimation cost grows with the number of deflated states. Suitable penalties and reliable lower-state approximations matter. Classical eigensolvers can find excited states directly; no general quantum speedup is proved. A different method, subspace-search VQE (SSVQE), maps orthogonal trial inputs through a shared unitary and minimizes a weighted sum of their energies, obtaining low-lying states under suitable expressivity and weights.
 
 </Depth>
 
