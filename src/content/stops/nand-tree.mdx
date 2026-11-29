@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/nand-tree.ts';
+import NandTree from '../../components/tools/NandTree.astro';
 
 <Depth level="kid">
 
-Put yes or no answers at the leaves of a tree. Each parent says no only when both children say yes. To know the root you normally inspect many leaves. Quantum algorithms use a walk or span program to learn the root with fewer leaf queries.
+Imagine a tournament of yes-or-no choices. Pairs of choices feed a little gate: its result is no only when both children say yes. That result then feeds another gate above it, until just one answer remains at the top. If there are many leaves, finding that answer can be a large task. Sometimes you do not need to read every leaf to know a branch's result. Quantum methods can do better than ordinary queries on balanced versions of this puzzle. In the lab, flip the leaf bits and watch the answers travel up the tree. The displayed values show the ordinary logic exactly. The quantum algorithm uses a different way of accessing the leaves.
 
 </Depth>
 
 <Depth level="student">
 
-A complete binary NAND tree combines bits using NAND from the bottom up. A quantum algorithm for formula evaluation uses the hidden leaf bits as queries, not the already-computed values of all nodes. Balanced NAND trees have Θ(√N) bounded-error quantum query complexity for N leaves.
+A NAND gate returns 0 if both inputs are 1, and 1 otherwise. Arrange these gates in a complete binary tree. Its leaves are input bits; each internal node is the NAND of its children. The root is the value of the entire formula.
+
+For four leaves all equal to 1, the two gates directly above them output 0, then the root outputs 1. Try changing input bits in the lab to follow the logical evaluation. In the query model, the input bits are hidden behind an oracle and only the root answer is needed. Quantum formula evaluation uses ideas from [continuous-time quantum walks](/learn/ctqw/) or span programs. For a balanced NAND tree with N leaves, its bounded-error query scale is Θ(√N). Compare [backtracking](/learn/backtracking/) for another tree-based task.
 
 </Depth>
 
@@ -29,5 +30,5 @@ For two bits NAND(a,b)=1−ab. The lab computes each layer exactly for a small l
 </Depth>
 
 <Lab title="Read a formula from the leaves" intro="Choose a leaf pattern and depth; inspect intermediate NAND values and the final root.">
-  <GateLab id="nand-tree" lab={lab} />
+  <NandTree />
 </Lab>

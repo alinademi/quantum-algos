@@ -1,0 +1,24 @@
+---
+import AlgorithmControls from './AlgorithmControls.astro';
+import {lab} from '../../lib/sims/nand-tree.ts';
+---
+<qce-nand-tree class="tool algorithm-tool">
+ <AlgorithmControls lab={lab}/>
+ <svg class="algorithm-picture" role="img" aria-label="NAND formula tree with each computed gate value" viewBox="0 0 340 290"></svg>
+ <p class="algorithm-status tool-readout" aria-live="polite"></p>
+ <p class="note">Filled nodes mean 1; outlined nodes mean 0. Compute from leaves up to the root. This is exact classical evaluation of the formula, not the quantum query algorithm.</p>
+ <dl class="algorithm-data"></dl>
+</qce-nand-tree>
+<script>
+ import {lab} from '../../lib/sims/nand-tree.ts';
+ import {connect,select,put,textAt,ink,rule,signal,paper,rows} from '../../lib/algorithm-ui.ts';
+ import {row} from '../../lib/sims/gate-lab.ts';
+ class NandTree extends HTMLElement{connectedCallback(){const s=select<SVGSVGElement>(this,'svg');connect(this,lab,v=>{
+  const steps=lab.run(v),levels=steps.map(st=>st.rows![0].value.split('').map(Number)).reverse(),d=levels.length-1,xy=(i:number,j:number)=>({x:10+(j+.5)*320/levels[i].length,y:26+i*235/d});s.replaceChildren();
+  levels.forEach((a,i)=>{if(i===d)return;a.forEach((_,j)=>{const p=xy(i,j);for(const k of [2*j,2*j+1]){const q=xy(i+1,k);put(s,'line',{x1:p.x,y1:p.y,x2:q.x,y2:q.y,stroke:rule});}});});
+  levels.forEach((a,i)=>a.forEach((bit,j)=>{const p=xy(i,j),r=Math.min(12,145/a.length);put(s,'circle',{cx:p.x,cy:p.y,r,fill:bit?signal:paper,stroke:ink});if(r>6)put(s,'text',{x:p.x,y:p.y+4,fill:bit?'var(--on-signal)':ink,'font-size':11,'text-anchor':'middle'},String(bit));}));
+  textAt(s,170,9,'Root');textAt(s,170,284,'Leaves');select(this,'.algorithm-status').textContent='Root value '+levels[0][0]+' from '+levels.at(-1)!.length+' leaves.';
+  rows(select(this,'dl'),levels.map((a,i)=>row('Depth '+i,a.join(' '))));
+ });}}
+ if(!customElements.get('qce-nand-tree'))customElements.define('qce-nand-tree',NandTree);
+</script>
