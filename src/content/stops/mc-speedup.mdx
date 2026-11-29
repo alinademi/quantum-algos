@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/mc-speedup.ts';
+import PhaseGrid from '../../components/tools/PhaseGrid.astro';
 
 <Depth level="kid">
 
-Instead of counting many random wins, encode their average as a quantum probability and estimate its angle.
+Imagine a game where you receive a number between zero and one. Its average is hard to work out, so you play many times and average your results. To make the usual error much smaller, you may need a lot more plays. A quantum method can use a circuit that prepares the possible cases coherently, and writes the payoff into the chance of a helper result. Then another quantum procedure estimates that chance. In the lab, choose two equally likely payoffs and change the phase grid. Look at the spread of estimates compared with the true mean. This does not turn a box of existing random samples into a faster algorithm without building the coherent preparation.
 
 </Depth>
 
 <Depth level="student">
 
-For bounded payoffs $f(x)$ in $[0,1]$, a reversible preparation can rotate a flag so its success probability is $a=\mathbb E[f(X)]$. Amplitude estimation targets that probability. Ordinary independent bounded sampling has worst-case standard error proportional to $1/\sqrt N$.
+Ordinary Monte Carlo estimates an expected value by averaging independent samples. If f takes values from 0 to 1, its sample average has standard deviation at most 1/(2√N) for N independent trials.
+
+A coherent quantum preparation can encode each payoff into the probability of a flag qubit conditional on its input. With the correct input distribution, the total flag probability is a = E[f]. [Amplitude estimation](/learn/amplitude-estimation/) targets a with additive error of order 1/M at constant success probability using order M coherent calls, versus ordinary sampling's worst-case 1/√M scale. The lab assumes exact preparation for two equally likely payoffs and displays the decoded phase grid. Building, controlling and reversing the preparation can change end-to-end cost. See [state preparation](/learn/state-prep/) for the access issue.
 
 </Depth>
 
@@ -29,5 +30,5 @@ Standard phase-estimation-based amplitude estimation has error of order $1/M$ at
 </Depth>
 
 <Lab title="Bounded mean" intro="Choose two payoff values and a phase-grid size. Inspect decoded estimates and ordinary sampling standard error.">
-  <GateLab id="mc-speedup" lab={lab} />
+  <PhaseGrid mode="mc-speedup" />
 </Lab>
