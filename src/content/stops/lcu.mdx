@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/lcu.ts';
 
 <Depth level="kid">
 
-Imagine sending a wave down two paths, applying a different rule on each, then joining the paths. The desired result appears at one exit; other exits are possible. The size of that exit's amplitude determines success.
+Imagine two little machines that act on a wave in different ways. You want a new operation that combines some of the first result with some of the second. You cannot simply tell a quantum gate to add two gates together; the new operation might change the length of the wave. Instead, add a helper switch, prepare it with the desired weights and let it pick the operation coherently. Then undo the helper preparation and look at the helper. One result gives the combination you wanted, after the wave has been normalized. In the lab, change the two weights and the input. Sometimes the successful part is very small, or even zero. The failed trials are part of the cost.
 
 </Depth>
 
 <Depth level="student">
 
-For A=aI+bX with a,b nonnegative, prepare the helper with amplitudes √(a/λ), √(b/λ), where λ=a+b. Apply X on the target only for helper 1. Undo preparation and measure the helper. On outcome 0 the unnormalized target is A|ψ⟩/λ.
+Suppose A is the weighted sum aI + bX with nonnegative a and b, and λ = a + b is positive. A need not be unitary. Prepare a helper qubit with probabilities a/λ and b/λ. SELECT applies I or X depending on its value, without measuring the helper.
+
+Undo the helper preparation. The part of the final joint state with helper 0 is A|ψ⟩/λ. Measure the helper; if it is 0, the target is proportional to A|ψ⟩. The squared norm of that unnormalized part is the success probability. The lab shows the full joint state and, when possible, the conditional output. [Block encoding](/learn/block-encoding/) stores this kind of action in a unitary. Suitable [amplitude amplification](/learn/amplitude-amplification/) can improve success, but not erase its cost.
 
 </Depth>
 
