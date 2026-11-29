@@ -30,6 +30,8 @@ For finite H, $\rho_\beta=e^{-\beta H}/Z$ with $Z=\operatorname{tr}e^{-\beta H}$
 
 A classical diagonal Gibbs distribution over N energies can be sampled after computing N weights; general interacting systems need more sophisticated methods. Quantum Gibbs samplers have costs depending on β, Hamiltonian norm, access, mixing gap and accuracy. At low temperature even ground-state preparation can be hard, so there is no universal polynomial-time or exponential-speedup guarantee.
 
+Quantum Metropolis and newer quantum Gibbs samplers use different detailed-balance or Gibbs-preserving constructions; exact target stationarity does not imply that finite-time preparation is exact or fast.
+
 Prerequisites used by this method: [Simulating physics](/learn/simulation/), [Quantum phase estimation](/learn/phase-estimation/), [Mixed states](/learn/mixed-states/).
 
 </Depth>
