@@ -28,6 +28,10 @@ In the lab, rotate one qubit and apply [CNOT](/learn/cnot/). Only strings 00 and
 
 Apply $R_Y(\theta)$ followed by CNOT to two zero qubits. Only 00 and 11 occur, with probabilities $\cos^2(\theta/2)$ and $\sin^2(\theta/2)$. The lab compares with a target distribution by total variation distance, half the L1 difference.
 
+One ideal Born-machine sample costs one circuit preparation and measurement; estimating a bounded event probability to error ε needs O(1/ε²) independent samples without coherent amplitude estimation. Fitting a complete distribution may require exponentially many outcomes or training resources; classical generative models are strong baselines.
+
+Prerequisites used by this method: [Measurement](/learn/measurement/).
+
 </Depth>
 
 <Lab title="Correlated sampler" intro="Tune a circuit parameter to approach a target frequency of 11.">
