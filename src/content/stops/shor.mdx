@@ -1,9 +1,9 @@
 ---
 description: "Use a modular order to factor a small odd composite and see when the reduction fails."
-answer: "Shor's factoring algorithm reduces factoring an odd composite to order finding; a suitable even order gives nontrivial factors by greatest common divisors."
+answer: "Shor's factoring algorithm reduces factoring an odd composite that is not a prime power (prime powers can be handled classically) to order finding; a suitable even order gives nontrivial factors by greatest common divisors."
 myth:
-  claim: "Any modular order immediately yields two factors."
-  truth: "Odd orders and orders with a^(r/2)≡−1 mod N can fail; choose another base."
+  claim: "Shor tries every factor at once."
+  truth: "Shor estimates a modular period by interference, then uses classical gcds. Odd orders or a^(r/2)≡−1 mod N can fail."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -25,7 +25,7 @@ For N = 15 and a = 2, the order is 4. Halfway around the loop, x = 2² = 4. The 
 
 <Depth level="engineer">
 
-From $a^r\equiv1\pmod N$, even r implies $(x-1)(x+1)\equiv0$ for $x=a^{r/2}$. Minimality excludes x=1; x=−1 gives no factor via this split. For suitable bases the gcds are nontrivial. The algorithm has expected polynomial cost in log N in the standard fault-tolerant circuit model. The lab enumerates a small orbit to illustrate the reduction rather than claiming to run Shor at cryptographic size.
+From $a^r\equiv1\pmod N$, even r implies $(x-1)(x+1)\equiv0$ for $x=a^{r/2}$. Minimality excludes x=1; x=−1 gives no factor via this split. For suitable bases the gcds are nontrivial. For an odd composite N that is not a prime power, a uniformly random coprime base gives a useful split with probability at least 1/2; a noncoprime base may give a factor directly. Prime powers and even inputs can be handled classically. With $n=\lceil\log_2 N\rceil$, standard schoolbook modular arithmetic gives $O(n^3)$ elementary gates in the ideal circuit model, per order-finding run (up to rotation synthesis costs); repeated samples and classical verification recover the order with bounded error. The general number field sieve has heuristic subexponential runtime $\exp(O(n^{1/3}(\log n)^{2/3}))$ on general inputs. The superpolynomial improvement over that known method is not a proven factoring separation. The lab enumerates a small orbit to illustrate the reduction rather than claiming to run Shor at cryptographic size.
 
 </Depth>
 
