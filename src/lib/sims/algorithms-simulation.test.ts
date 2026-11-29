@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {checkLabs,close,matrix,value} from './gate-lab-checks.ts';
-import { I, X, Z, c,add,matMul,dagger,matVec,ket0,probs } from '../quantum.ts';
+import { I, X, Z, c,add,scale,inner,matMul,dagger,matVec,ket0,ket1,probs } from '../quantum.ts';
 import { eye } from './gate-lab.ts';
 import {twoEvolution,block,pow,walk} from './algorithm-hamiltonian.ts';
 import {transformedEntry} from './qsvt.ts';
@@ -72,8 +72,11 @@ test('analog transfer, qDRIFT one-step mixture and LCU selected sectors',()=>{
 });
 test('electronic spectra, ground filters, Ramsey probes and Gibbs states obey independent identities',()=>{
  for(const a of [-1,0,1,2])for(const b of [.5,1,2])for(const input of ['0','1']){
-  const s=last('electronic-structure',{a:String(a),b:String(b),input}),r=Math.hypot(a,b);
-  close(s.distribution!.p[0],(1-(input==='0'?a:-a)/r)/2);
+  const s=last('electronic-structure',{a:String(a),b:String(b),input});
+  const H=Z.map((row,i)=>row.map((z,j)=>add(scale(z,a),scale(X[i][j],b))));
+  const psi=input==='0'?ket0():ket1(),Hpsi=matVec(H,psi),r=Math.sqrt(inner(Hpsi,Hpsi).re);
+  const projector=I.map((row,i)=>row.map((z,j)=>scale(add(z,scale(H[i][j],-1/r)),.5)));
+  close(s.distribution!.p[0],inner(psi,matVec(projector,psi)).re);close(value(s,'Ground energy'),-r,1e-5);close(value(s,'Excited energy'),r,1e-5);
  }
  for(const p of [0,.1,.5,1])for(const gap of [.25,1,2])for(const beta of [0,1,2,4]){
   const s=last('ground-state-prep',{p:String(p),gap:String(gap),beta:String(beta)}),w=p+(1-p)*Math.exp(-2*beta*gap);
