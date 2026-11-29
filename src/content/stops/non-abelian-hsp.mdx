@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/non-abelian-hsp.ts';
 
 <Depth level="kid">
 
-Imagine moves that do not commute: turning a triangle and then flipping it can differ from doing the flip first. Hidden sets of such moves still make identical labels, but ordinary clock rhythms no longer describe all the clues.
+Think of a triangle drawn on a card. You can turn it or flip it, and it still looks like a triangle. But turning then flipping may not give the same arrangement as flipping then turning. Some hidden groups of moves are like this. Learning their repetition patterns is harder than on a simple round clock. A quantum wave still carries clues about the secret moves, but reading one kind of clue may throw away exactly the information needed to tell secrets apart. In the triangle lab, try each possible hidden flip. The same set of coarse results appears for all three. That does not mean the states are identical or that the problem is impossible.
 
 </Depth>
 
 <Depth level="student">
 
-The coset-state method works for any finite group. In an abelian group, one-dimensional characters are enough. In a non-abelian group, Fourier labels include higher-dimensional representations. Measuring only the representation name can lose information; conjugate subgroups can have the same weak Fourier statistics.
+In the [abelian hidden subgroup problem](/learn/abelian-hsp/), scalar frequency labels contain enough information to reconstruct a hidden subgroup under suitable access assumptions. Noncommuting groups require a richer Fourier transform: the frequencies are associated with matrix representations, not just scalar characters.
+
+The lab uses the six symmetries of a triangle. Take a hidden subgroup consisting of the identity and one reflection. A uniform coset state contains information about the reflection, but measuring only which representation occurs gives identical probabilities for the three reflection choices. The coarse output is called weak Fourier sampling. Choosing a finer measurement, or measuring many coset states jointly, might extract more information. The query count alone is not the difficulty; processing these states efficiently matters. The general problem has no known efficient solution. The [dihedral sieve](/learn/kuperberg/) is a special-case approach.
 
 </Depth>
 
