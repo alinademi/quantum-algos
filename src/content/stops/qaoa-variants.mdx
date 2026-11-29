@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/qaoa-variants.ts';
 
 <Depth level="kid">
 
-If exactly one switch must be on, flip which switch is on without breaking that rule.
+Suppose a puzzle says exactly one of two lamps must be on at all times. One way to move is to swap which lamp is on. Another way is to flip each lamp independently. The independent flips may leave both on or both off, breaking the puzzle's rule. Quantum optimization has the same kind of design choice. The circuit's mixing operation can respect rules that define valid answers, instead of wandering into invalid ones. In the lab, start with one lamp on and compare the two types of mixing. Watch the total probability that still satisfies the rule. A valid-only move is useful, but if it cannot reach some valid answers it may still be a bad choice.
 
 </Depth>
 
 <Depth level="student">
 
-The alternating operator ansatz can use a mixer acting within a feasible subspace. The initial state must be feasible, and the cost operator should preserve it.
+The usual [QAOA](/learn/qaoa/) mixer is a product of X rotations. A constraint-preserving alternating operator ansatz chooses a different mixer, alongside a feasible initial state and a cost operation that respects the feasible subspace.
+
+Take two bits with exactly one 1 allowed. The valid basis states are |01⟩ and |10⟩. The exchange generator (XX+YY)/2 moves amplitudes between them and leaves their span invariant. Independent X rotations can move amplitude into |00⟩ and |11⟩ instead. Change mixing time and method in the lab and compare feasible probability. Other variants include warm starts and more flexible parameter choices. A good [ansatz](/learn/ansatz/) must also connect useful valid states and be implementable. Keeping feasibility alone says nothing about the quality or cost of an optimum.
 
 </Depth>
 
