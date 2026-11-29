@@ -8,7 +8,7 @@ const {mode}=Astro.props;
 <qce-grover-rotation class="tool algorithm-tool" data-mode={mode}>
  <AlgorithmControls lab={mode==='grover'?grover:amplify}/>
  <svg class="algorithm-picture" data-rotation role="img" aria-label="Signed good and bad amplitude plane" viewBox="0 0 340 225"></svg>
- <p class="note">The arrow is the state in the two-dimensional good/bad space, not a physical pointer. The square of its vertical component is the success probability. At zero good weight or zero bad weight only one direction is occupied.</p>
+ <p class="note">The arrow is the state in the two-dimensional good/bad space, not a physical pointer. The squared magnitude |component|² of its vertical component is the success probability. At zero good weight or zero bad weight only one direction is occupied.</p>
  <svg class="algorithm-picture" data-progress role="img" aria-label="Success probability versus completed rounds"></svg>
  <p class="algorithm-status tool-readout" aria-live="polite"></p>
  <details><summary>Exact success probabilities by round</summary><dl class="algorithm-data"></dl></details>
@@ -31,7 +31,7 @@ const {mode}=Astro.props;
    const arrow=(a:typeof end,color:string,dash:boolean)=>{const x=cx+r*a.bad,y=cy-r*a.good;put(plane,'line',{x1:cx,y1:cy,x2:x,y2:y,stroke:color,'stroke-width':3,'stroke-dasharray':dash?'5 4':'none'});put(plane,'circle',{cx:x,cy:y,r:5,fill:color});};
    arrow(start,hot,true);arrow(end,signal,false);textAt(plane,170,216,'Dashed: start · solid: selected round');
    const ps=axes.map((a,i)=>({x:i,y:a.good*a.good}));linePlot(plot,[{points:ps}],{x0:0,x1:Math.max(1,ps.length-1),y0:0,y1:1},'completed rounds','Success probability');
-   select(this,'.algorithm-status').textContent='Round '+(ps.length-1)+': good amplitude '+fmt(end.good)+', bad amplitude '+fmt(end.bad)+', success probability '+fmt(ps.at(-1)!.y)+'.';
+   select(this,'.algorithm-status').textContent=(mode==='grover'?'Start: uniform superposition over '+2**+v.n+' inputs. ':'Start: good weight '+v.p+', bad weight '+fmt(1-+v.p)+'. ')+'Round '+(ps.length-1)+': good amplitude '+fmt(end.good)+', bad amplitude '+fmt(end.bad)+', success probability '+fmt(ps.at(-1)!.y)+'.';
    rows(select(this,'dl'),ps.map(p=>row('Round '+p.x,p.y)));
   });
  }}

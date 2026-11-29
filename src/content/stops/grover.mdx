@@ -1,6 +1,6 @@
 ---
 description: "Rotate amplitudes toward a marked item using an oracle and diffusion."
-answer: "Grover's algorithm finds a marked element in an unstructured database using O(√N) oracle queries for one marked item, with bounded error."
+answer: "Grover's algorithm finds a marked input via a match-recognizing oracle in O(√N) queries when there is one mark, versus Θ(N) classical queries at bounded error; the quadratic query speedup is optimal."
 myth:
   claim: "Grover searches every item and reads them all at once."
   truth: "It uses interference to increase the chance of measuring a marked item; the oracle must recognize a match."
@@ -11,13 +11,13 @@ import GroverRotation from '../../components/tools/GroverRotation.astro';
 
 <Depth level="kid">
 
-Imagine eight closed boxes, one containing a prize. An ordinary search can check them one by one. In a quantum search, start with a wave spread evenly across all eight boxes. Mark the prize box by turning its little arrow upside down. Then reflect the whole pattern of arrows about their average. That makes the prize box's share bigger. Repeat a few times and the prize is much more likely to appear when you measure. Try two rounds in the lab, then try more. Too many rounds can actually make the chance go down again. This isn't a machine that opens all the boxes and reads them at once; it uses interference to improve one measured guess.
+Imagine eight closed boxes, one containing a prize. An ordinary search can check them one by one. In a quantum search, start with a wave spread evenly across all eight boxes. Mark the prize box by turning its little arrow upside down. Then reflect the whole pattern of arrows about their average. That makes the prize box's share bigger. Repeat a few times and the prize is much more likely to appear when you measure. Try two rounds in the lab, then try more. Too many rounds can make the chance go down again. For a single prize among N boxes, the number of quantum checks grows like the square root of N, instead of N. This isn't a machine that opens all the boxes and reads them at once; it uses interference to improve one measured guess.
 
 </Depth>
 
 <Depth level="student">
 
-Suppose one of eight inputs satisfies a test. Give every input the same amplitude using [Hadamard](/learn/hadamard/) gates. A phase [oracle](/learn/oracles/) flips the sign of each marked amplitude without revealing its location. Next, diffusion reflects every amplitude about the mean. The marked amplitude, which was below the mean after the sign flip, becomes larger.
+Suppose one of eight inputs satisfies a test. Give every input the same amplitude using [Hadamard](/learn/hadamard/) gates. A phase [oracle](/learn/oracles/) flips the sign of each marked amplitude by [phase kickback](/learn/phase-kickback/), without revealing its location. Next, diffusion uses [interference](/learn/interference/) to reflect amplitudes about their mean. The marked amplitude, which was below the mean after the sign flip, becomes larger.
 
 In the lab, follow the marked probability after zero, one, and two rounds. For one marked input among eight, two rounds give roughly 95% success. A third round overshoots and makes success lower. For a small number M of marks among N possibilities, about √(N/M) oracle calls suffice for a high success chance with a suitable schedule. Measure and verify the guess. [Amplitude amplification](/learn/amplitude-amplification/) generalizes this rotation to other initial states.
 
@@ -25,10 +25,10 @@ In the lab, follow the marked probability after zero, one, and two rounds. For o
 
 <Depth level="engineer">
 
-For $0<M<N$, let $\sin^2\theta=M/N$ and $|\psi\rangle=\cos\theta|B\rangle+\sin\theta|G\rangle$, with normalized uniform bad and good states. $G=(2|\psi\rangle\langle\psi|-I)O$ with O negating good components. After j rounds, the success probability is $\sin^2((2j+1)\theta)$. One oracle query per round; preparing, diffusing and verifying also cost gates. At M=0 every round has success probability zero; at M=N every measurement succeeds. The two-sector formula is interpreted by continuity at these endpoints.
+For $0<M<N$, let $\sin^2\theta=M/N$ and $|\psi\rangle=\cos\theta|B\rangle+\sin\theta|G\rangle$, with normalized uniform bad and good states. $G=(2|\psi\rangle\langle\psi|-I)O$ with O negating good components. After j rounds, the success probability is $\sin^2((2j+1)\theta)$. For known $0<M\ll N$, choose the nearest nonnegative integer to $\pi/(4\theta)-1/2$ (approximately $(\pi/4)\sqrt{N/M}$ rounds). Bounded-error black-box search requires $\Omega(\sqrt{N/M})$ quantum queries in the sparse-mark regime versus $\Theta(N/M)$ classical queries; the lower bound is a query result, not a wall-clock claim. One oracle query per round; preparing, diffusing and verifying also cost gates. At M=0 every round has success probability zero; at M=N every measurement succeeds. The two-sector formula is interpreted by continuity at these endpoints.
 
 </Depth>
 
-<Lab title="Amplify the marked items" intro="Choose width, number marked and rounds; step through the reflections and measure the output.">
+<Lab title="Amplify the marked items" intro="Choose width, number marked and rounds; inspect signed good/bad amplitudes and exact success probabilities by completed round.">
   <GroverRotation mode="grover" />
 </Lab>
