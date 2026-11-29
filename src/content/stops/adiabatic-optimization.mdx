@@ -27,8 +27,10 @@ At each instant the two energy levels are separated by a gap. A small gap makes 
 
 The lab solves a one-qubit path $H(s)=-(1-s)X-sgZ$ by midpoint piecewise-constant propagation. The instantaneous gap is $2\sqrt{(1-s)^2+g^2s^2}$. The displayed minimum is $2g/\sqrt{1+g^2}$. This is an isolated coherent example, not an efficiency proof.
 
+For smooth gapped paths, sufficient runtimes involve derivatives of H and inverse powers of the minimum spectral gap, often heuristically summarized by an inverse-gap-squared scale. Preparing the easy ground state and implementing the path are extra costs. Exponentially small gaps can require exponential time; no generic advantage over classical optimization is established.
+
 </Depth>
 
-<Lab title="Follow the ground state" intro="Change the final field and total evolution time; compare final ground-state probability.">
+<Lab title="Follow the ground state" intro="Change the final field and total evolution time; compare the instantaneous gap and fixed final-target probability.">
   <OptimizationPath />
 </Lab>
