@@ -1,6 +1,6 @@
 ---
 description: "Convert a block-encoded eigenvalue into an eigenphase of a unitary walk."
-answer: "Qubitization constructs a unitary walk from a block encoding whose invariant two-dimensional sectors encode eigenvalues as phases."
+answer: "Qubitization makes a unitary walk from a block encoding, turning scaled eigenvalues into phases to enable optimal-query Hamiltonian simulation with quantum signal processing."
 myth:
   claim: "A block-encoded energy is directly a measured energy eigenvalue."
   truth: "The walk converts its scaled eigenvalue to an angle; phase estimation and normalization recover the energy."
@@ -11,7 +11,7 @@ import SpectralCurve from '../../components/tools/SpectralCurve.astro';
 
 <Depth level="kid">
 
-Think of a little device that holds an unknown number. Its main part has two possible directions for a wave, and the number controls how much the wave stays and how much it moves between them. Apply a second simple operation, a mirror about one direction. Together the two operations make a turn. Now the angle of the turn tells you something about the hidden number. Repeat the turn and the phase builds up. In the lab, choose the stored number and the number of uses. Watch how the return amplitude varies. This is useful because turns can be processed without first writing down a whole large matrix. The two-direction picture is a small special case of a larger construction.
+Think of a little device that holds a number in the top corner of a table; that is the simplest block encoding. Its main part has two possible directions for a wave, and the number controls how much the wave stays and how much it moves between them. Apply a second simple operation, a mirror about one direction. Together the two operations make a turn. Now the angle of the turn tells you something about the hidden number. Repeat the turn and the phase builds up. In the lab, choose the stored number and the number of uses. Watch how the return amplitude varies. This is called qubitization. It helps a quantum computer copy the motion of a physical system using close to the fewest possible calls to the hidden-number device, without writing down a whole large matrix. The two-direction picture is one small case.
 
 </Depth>
 
@@ -19,7 +19,7 @@ Think of a little device that holds an unknown number. Its main part has two pos
 
 A [block encoding](/learn/block-encoding/) stores a contraction A in the helper-zero block of a unitary. In a simple Hermitian encoding, restrict to an eigenvector of A with eigenvalue x. The helper subspace has dimension two. Applying the block unitary and then a reflection about helper zero produces a rotation whose cosine is x.
 
-The two eigenphases are therefore ±arccos x in radians. Repeat the walk d times: the helper-zero return amplitude follows the Chebyshev polynomial T_d(x). Try different x and d in the lab. This converts matrix information into phase information useful for [quantum signal processing](/learn/qsp/). General qubitization needs a suitable unitary implementation and signal reflection; the lab is the exact simple case. It does not read out every eigenvalue.
+The two eigenphases are therefore ±arccos x in radians. Repeat the walk d times: the helper-zero return amplitude follows the Chebyshev polynomial T_d(x). Try different x and d in the lab. This converts matrix information into phase information useful for [quantum signal processing](/learn/qsp/). Together they can simulate a Hamiltonian with essentially the fewest possible calls to its encoding for a given time and error tolerance. General qubitization needs a suitable unitary implementation and signal reflection; the lab is the exact simple case. It does not read out every eigenvalue.
 
 </Depth>
 
@@ -27,10 +27,10 @@ The two eigenphases are therefore ±arccos x in radians. Repeat the walk d times
 
 For $U_x=xZ+\sqrt{1-x^2}X$, $W=ZU_x$ has trace 2x and determinant 1, hence eigenvalues $x\pm i\sqrt{1-x^2}$. Starting with helper 0, its return amplitude after d steps is $T_d(x)$. General qubitization uses suitable access to the block encoding and a signal reflection.
 
-With a normalized block encoding of H/α, a walk step uses constant block/reflection calls in the standard construction. Quantum signal processing can simulate time t to error ε using O(α|t|+log(1/ε)) such queries (a sufficient bound); no general classical runtime separation follows without efficient access and a specified observable. Together with QSP, qubitization achieves essentially optimal black-box Hamiltonian simulation scaling in normalized evolution time and precision under the block-access model.
+With a normalized block encoding of H/α, a walk step uses constant block/reflection calls in the standard construction. Quantum signal processing can simulate time t to error ε using O(α|t|+log(1/ε)) such queries (a sufficient bound); no general classical runtime separation follows without efficient access and a specified observable. Together with QSP, qubitization achieves optimal black-box Hamiltonian simulation query scaling (the sharper precision term can improve upon the sufficient logarithmic bound). [Low and Chuang (2019)](https://quantum-journal.org/papers/q-2019-07-12-163/) use at most two additional ancilla qubits in their oracle-access construction, excluding the registers required by the supplied oracles.
 
 </Depth>
 
-<Lab title="Measure walk eigenphases" intro="Choose an encoded eigenvalue and walk length; inspect the return amplitude as a function of encoded eigenvalue.">
+<Lab title="Encode walk eigenphases" intro="Choose x at five values from −1 to 1 and 1 to 5 walk steps. Inspect the exact return amplitude as a function of x; the displayed eigenphase is calculated, not measured.">
   <SpectralCurve mode="qubitization" />
 </Lab>
