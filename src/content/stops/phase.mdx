@@ -1,6 +1,6 @@
 ---
 description: "Phase is the angle of an amplitude. Turn all amplitudes together and nothing you can measure changes. Turn one against another and results can change."
-answer: "Phase is the angle of an amplitude. Turning every amplitude by the same angle (a global phase) changes nothing you can ever measure, but turning one against another (a relative phase) can change the results after a gate such as Hadamard."
+answer: "Phase is the angle of a nonzero amplitude. Relative phase is undefined if either amplitude is zero. Turning every amplitude by the same angle (a global phase) changes nothing you can ever measure, but turning one against another (a relative phase) can change the results after a gate such as Hadamard."
 myth:
   claim: "Phase never matters, because only the size of an amplitude sets the odds."
   truth: "That holds only for a global phase. |+⟩ and |−⟩ differ by a relative phase and both give 50/50, yet after a Hadamard gate |+⟩ always gives 0 and |−⟩ always gives 1."
@@ -25,7 +25,7 @@ The arrows are only a picture. You never see them, only results.
 
 <Depth level="student">
 
-A qubit started as 0, then a Hadamard gate, has amplitudes of about 0.71 for 0 and 0.71 for 1. Each is a complex number: a size and an angle, called its phase. The chance of a result is |amplitude|², which depends only on the size.
+A qubit started as 0, then a Hadamard gate, has amplitudes of about 0.71 for 0 and 0.71 for 1. Each is a complex number: a size and, if nonzero, an angle called its phase. The chance of a result is |amplitude|², which depends only on the size.
 
 **Global phase.** Turn both amplitudes by the same angle, say 180° (both times −1). No chance changes, now or after any gates, so no experiment tells them apart: it is the same state.
 
