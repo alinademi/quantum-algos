@@ -28,6 +28,10 @@ The lab obtains p from a small [random circuit](/learn/rcs/) and constructs q by
 
 For an assumed mixture $q=f p+(1-f)/D$, its mean is $f(D\sum_z p(z)^2-1)$. It equals $f$ only when the ideal collision factor is 2. This toy computes the exact population mean for a small circuit, not a universal fidelity estimator.
 
+Estimating a sample average of Dp(z)−1 needs enough shots for its variance and computing the ideal probabilities at the sampled strings; estimating all 2^n amplitudes is not required but exact probabilities may be expensive. XEB can be spoofed or distorted by non-depolarizing noise and is not alone proof of advantage.
+
+Prerequisites used by this method: [Reading a circuit](/learn/circuits/).
+
 </Depth>
 
 <Lab title="Cross-entropy score" intro="Change the ideal circuit and noise mixture. Inspect the expected score and the ideal collision factor.">
