@@ -15,7 +15,7 @@ const q = [stop.name, regionName(stop.region), ...stop.lines.map((i) => lines[i]
     <Cloud stop={stop} />
     <div>
       <h4>{open ? <a href={`/learn/${stop.id}/`}>{stop.name}</a> : stop.name}</h4>
-      <span class:list={['tag', { soon: !open }]}>{open ? 'Open' : 'Soon'}</span>
+      <span class:list={['tag', { soon: !open }]}>{open ? 'Open' : 'Planned · unavailable'}</span>
     </div>
   </header>
   <div class="rel"><span class="label">Learn first</span>{needs.length ? <LinkFold stops={needs} /> : 'Nothing. Start here.'}</div>

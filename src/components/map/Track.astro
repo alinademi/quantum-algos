@@ -12,7 +12,7 @@ const line = lines[index];
       const other = s.lines.filter((j) => j !== index).map((j) => lines[j].name);
       return (
         <li class:list={{ x: other.length > 0, open: isOpen(s.id) }} style={`--c: var(--r-${s.region})`} data-q={`${s.name} ${line.name}`.toLowerCase()}>
-          <a href={href(s.id)}>{s.name}</a>
+          <a href={href(s.id)}>{s.name}{!isOpen(s.id) && <small class="unavailable"> (Planned)</small>}</a>
           {other.length > 0 && <small>Also on {other.join(', ')}</small>}
         </li>
       );
@@ -31,5 +31,7 @@ const line = lines[index];
   li.open::before { background: var(--signal); border-color: var(--signal) }
   a { text-decoration: none }
   li.open a { text-decoration: underline }
+  li:not(.open) a { color: var(--ink-2) }
+  .unavailable { font-weight: 400 }
   small { font: 500 .75rem var(--mono); color: var(--ink-2) }
 </style>
