@@ -1,6 +1,6 @@
 ---
 description: "Compare a collective measurement on copies with measuring single copies separately."
-answer: "Coherent access to quantum data can give sample advantages for specific learning tasks."
+answer: "With quantum memory, joint measurements can learn all n-qubit Pauli expectations at fixed accuracy and confidence from O(n) copies; protocols measuring copies separately can require exponentially many."
 myth:
   claim: "Storing quantum data proves an exponential advantage for every learning task."
   truth: "Advantages depend on the task, measurement restrictions, memory and noise."
@@ -12,7 +12,7 @@ import { lab } from '../../lib/sims/quantum-data-advantage.ts';
 
 <Depth level="kid">
 
-Imagine receiving two identical preparations of a mysterious quantum object. If you measure each one immediately, you save only ordinary numbers. If you can store the objects until both are present, you can compare them directly with a joint quantum experiment. For some questions, that changes how many preparations you need. In the lab, choose a mixture and compare ordinary basis measurements with a test that checks how much two copies agree under exchange. The collective test reveals a property called purity. The diagonal example is easy enough to solve normally, so it is not itself a speedup demonstration. The important difference in harder examples is what you are allowed to do with the incoming objects.
+Imagine receiving two identical preparations of a mysterious quantum object. If you measure each one immediately, you save only ordinary numbers. If you can store the objects until both are present, you can compare them directly with a joint quantum experiment. For some questions, that changes how many preparations you need. In the lab, choose a mixture and compare ordinary basis measurements with a test that checks how much two copies agree under exchange. The collective test reveals a property called purity. The diagonal example is easy enough to solve normally, so it is not itself a speedup demonstration. For one harder task, predicting the averages of all Pauli measurements (ways to measure combinations of qubits) at fixed accuracy, storing copies and measuring them together needs only a number proportional to the qubit count, rather than the exponentially many that separate measurements can require.
 
 </Depth>
 
@@ -20,7 +20,7 @@ Imagine receiving two identical preparations of a mysterious quantum object. If 
 
 Some learning tasks have provable sample advantages when a device retains quantum data in memory and performs collective measurements, compared with specified strategies that measure copies separately and process only classical records. Such statements depend on the access model and task.
 
-For a state ρ, a two-copy SWAP observable has expectation Tr(ρ²), the state's purity. In the lab, ρ is diagonal with probabilities p and 1−p. The probability of the antisymmetric outcome is (1−purity)/2. Compare with separately measuring both copies in the known eigenbasis. This particular case has an easy classical solution, so it proves no separation. See [SWAP test](/learn/swap-test/) and [classical shadows](/learn/classical-shadows/) for two different approaches to estimating quantum properties. Memory reliability, preparation and joint measurement costs matter in actual experiments.
+For a state ρ, a two-copy SWAP observable has expectation Tr(ρ²), the state's purity. In the lab, ρ is diagonal with probabilities p and 1−p. The probability of the antisymmetric outcome is (1−purity)/2. Compare with separately measuring both copies in the known eigenbasis. This particular case has an easy classical solution, so it proves no separation. See [SWAP test](/learn/swap-test/) and [classical shadows](/learn/classical-shadows/) for two different approaches to estimating quantum properties. For predicting all n-qubit Pauli expectations at fixed accuracy and confidence, collective protocols need O(n) copies, whereas separate measurements with only classical memory can require exponentially many. Memory reliability and joint measurement costs matter.
 
 </Depth>
 
@@ -28,7 +28,7 @@ For a state ρ, a two-copy SWAP observable has expectation Tr(ρ²), the state's
 
 For two identical copies $\rho\otimes\rho$, the SWAP expectation is $\operatorname{Tr}(\rho^2)$. A SWAP test estimates this purity without reconstructing all entries. The diagonal two-level example here is classically easy and is not itself a sample-complexity separation.
 
-There are measurement/sample-complexity separations exponential in n for specially defined learning tasks on n-qubit states between protocols with quantum memory and those performing separate measurements with only classical memory. The comparison assumes access to copies, specified tasks and coherent joint operations; it is not a claim about all classical data or every learning problem.
+[Huang, Kueng and Preskill (2021)](https://arxiv.org/abs/2101.02464) show that learning all n-qubit Pauli expectations to fixed additive error and confidence needs O(n) copies with quantum memory versus 2^Ω(n) with single-copy measurements and classical memory. This is a copy-count advantage, not a claim of polynomial runtime for listing all 4ⁿ values. Pairwise Bell measurements estimate squared expectations; recovering signs requires additional quantum operations. For average-case prediction error under a specified input distribution, their query-complexity comparison does not give such an exponential separation. [Huang et al. (2022)](https://arxiv.org/abs/2112.00778) demonstrated quantum-enhanced learning on up to 40 superconducting qubits (two copies of a 20-qubit system).
 
 Prerequisites used by this method: [Entanglement](/learn/entanglement/).
 
