@@ -28,6 +28,8 @@ Otherwise each stored label has exactly one other input with that label. Mark th
 
 With a collision-free table of size k, the marked fraction among all N indices is k/N when table indices are excluded from the predicate. The cost model $k+O(\sqrt{N/k})$ is minimized at k of order $N^{1/3}$. The query lower bound is $\Omega(N^{1/3})$ for the usual promise of one-to-one versus two-to-one. The lab uses a toy paired function and explicit search, not a general collision oracle implementation.
 
+Classically the birthday strategy needs Θ(√N) oracle calls at bounded error for the two-to-one promise. The quantum table method needs storage and coherent lookup of its k values, so its optimal query exponent is not a direct runtime or memory comparison.
+
 </Depth>
 
 <Lab title="Find a matching partner" intro="Choose table size and rounds; inspect which distinct inputs match the table.">
