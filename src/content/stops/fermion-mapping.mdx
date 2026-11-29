@@ -27,6 +27,10 @@ The Jordan-Wigner mapping attaches a string of [Pauli Z](/learn/pauli/) operator
 
 The Jordan-Wigner map is $a_j^\dagger=(\prod_{k<j}Z_k)(X_j-iY_j)/2$ and $a_j=(a_j^\dagger)^\dagger$. It obeys $\{a_j,a_k^\dagger\}=\delta_{jk}I$ and $\{a_j,a_k\}=0$. The lab applies these nonunitary operators algebraically to basis states; it does not label the resulting zero or unnormalized vector as a physical prepared state.
 
+For m fermionic modes, Jordan–Wigner uses m qubits and strings of length O(m) per ladder operator; Bravyi–Kitaev can reduce individual parity support to logarithmic size. A general two-body electronic Hamiltonian has O(m^4) coefficients before compression. Classical occupation-space dimension is 2^m (or a binomial sector), but symmetries and approximations reduce it.
+
+Prerequisites used by this method: [Many qubits](/learn/multi-qubit/).
+
 </Depth>
 
 <Lab title="Track occupation signs" intro="Choose an occupation string, mode and operator; inspect the exact output or zero result.">

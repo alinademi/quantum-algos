@@ -22,7 +22,7 @@ import {lab} from '../../lib/sims/fermion-mapping.ts';
    for(let k=0;k<3;k++)put(s,'circle',{cx:x(k),cy:177,r:18,fill:output[k]==='1'?signal:paper,stroke:k===j?hot:ink,'stroke-width':k===j?3:1});
    textAt(s,170,213,sign+' × |'+output.join('')+'⟩');
   }
-  select(this,'.algorithm-status').textContent=a.rows![1].value+'; earlier occupied modes '+count+'.';rows(select(this,'dl'),a.rows!);
+  select(this,'.algorithm-status').textContent='Input occupation |'+v.input+'⟩. '+a.rows![1].value+'; earlier occupied modes '+count+'.';rows(select(this,'dl'),a.rows!);
  });}}
  if(!customElements.get('qce-occupation-signs'))customElements.define('qce-occupation-signs',OccupationSigns);
 </script>
