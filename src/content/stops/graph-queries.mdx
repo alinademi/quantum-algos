@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/graph-queries.ts';
+import GraphQueryTrail from '../../components/tools/GraphQueryTrail.astro';
 
 <Depth level="kid">
 
-Imagine a map whose links are hidden. Ask whether one pair is connected, then use the answer to explore. Quantum search can sometimes find an unseen neighbor with fewer link tests. You still have to output the connections that form the answer.
+Imagine a map of towns whose roads are hidden. You can ask whether there is a road between any two towns. Your task is to find out if every town can be reached from every other town. A simple plan starts in one town, discovers nearby towns, then explores the newly found ones. You need not learn roads between towns that you already know are connected. A quantum search can help find an undiscovered neighbor among many possibilities. In the lab, choose a connected or disconnected map and see what the ordinary exploration finds. It also counts the road questions. The quantum scale shown is a comparison for a particular kind of access, not a promise about every route-finding program.
 
 </Depth>
 
 <Depth level="student">
 
-For a simple undirected graph supplied by an adjacency-matrix oracle, connectivity can be tested by exploring new neighbors. Grover-style search reduces the cost of finding a neighbor among n possibilities, allowing O(n^(3/2)) quantum queries for connectivity up to constants in the standard model. If a graph is given as adjacency lists, the scaling is different.
+With an adjacency-matrix oracle for an undirected graph, one query reveals whether an edge exists between two chosen vertices. Connectivity asks for the number of connected components, or just whether it is one. Breadth-first exploration maintains a set of visited vertices and queries for their unexplored neighbors.
+
+A classical breadth-first method can need order n² edge queries on n vertices. Using [Grover-style search](/learn/grover/) to find new neighbors can reduce the quantum query scale for connectivity to order n^(3/2). A spanning tree requires recording edges as vertices are found; shortest path and minimum spanning tree problems have their own bounds. The lab counts exact classical edge queries and compares this scale. See [minimum finding](/learn/minimum-finding/) for a related search primitive. Changing to adjacency-list access changes the cost model.
 
 </Depth>
 
@@ -29,5 +30,5 @@ The lab runs a deterministic breadth-first exploration using a symmetric adjacen
 </Depth>
 
 <Lab title="Explore via edge queries" intro="Pick a graph; inspect visited vertices, forest edges, and the actual number of classical queries.">
-  <GateLab id="graph-queries" lab={lab} />
+  <GraphQueryTrail mode="graph-queries" />
 </Lab>
