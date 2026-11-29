@@ -28,6 +28,6 @@ Let $z=\langle\psi|U|\psi\rangle$. After controlled U the state is $(|0\rangle|\
 
 </Depth>
 
-<Lab title="Estimate a complex overlap" intro="Select the data, unitary and component. At the final measurement, run shots to estimate the component and compare with the direct inner product." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Estimate a complex overlap" intro="Select the data, unitary and component. At the final measurement, run shots to estimate the component and compare with the direct inner product." model={["Exact simulation", "Sampled from ideal model"]} notShown="Preparation and implementation of controlled U. Precision costs count fresh prepared copies and controlled-unitary calls, not elementary gates.">
   <GateLab id="hadamard-test" lab={lab} />
 </Lab>
