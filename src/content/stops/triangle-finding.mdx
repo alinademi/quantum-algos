@@ -27,8 +27,10 @@ Naive [Grover search](/learn/grover/) gives an order n^(3/2) query bound for bou
 
 The predicate for $i<j<k$ is $A_{ij}A_{jk}A_{ik}=1$. The lab enumerates all triples and applies the exact Grover success formula for the resulting marked fraction when nonzero; it does not implement a learning graph. Query complexity counts oracle calls, not the cost of loading an explicit dense adjacency matrix.
 
+Grover over all triples takes O(n^(3/2)) adjacency queries; Le Gall's learning-graph/combinatorial algorithm gives Õ(n^(5/4)) quantum queries. Classical bounded-error worst-case adjacency-matrix queries are Θ(n²) (an edge between two leaves can close a triangle in a star). Gate time, memory and input representation are distinct from query counts.
+
 </Depth>
 
-<Lab title="Find closed triples" intro="Compare graphs with different triangle counts; watch the estimated Grover success by round.">
+<Lab title="Find closed triples" intro="Compare graphs with different triangle counts; inspect the ideal Grover success at the selected round.">
   <GraphQueryTrail mode="triangle-finding" />
 </Lab>
