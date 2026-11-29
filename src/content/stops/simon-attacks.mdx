@@ -2,8 +2,8 @@
 description: "Illustrate a hidden XOR period in a toy block-cipher construction."
 answer: "Simon-based symmetric attacks recover hidden XOR periods in Even-Mansour and some MAC constructions using coherent queries, not ordinary classical access."
 myth:
-  claim: "Simon's algorithm breaks every real cipher with ordinary classical access."
-  truth: "The security result depends on cipher structure, promise and coherent query access."
+  claim: "The polynomial-query Simon attack works unchanged with only classical oracle access."
+  truth: "The standard attack uses coherent queries; offline variants can use classical data with different resource costs."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -28,7 +28,7 @@ With coherent access to E and P, [Simon's algorithm](/learn/simon/) can use an o
 
 For a nonzero three-bit mask, the lab computes $f$ on a fixed permutation, forms a joint input/output state and applies Hadamards to the input. The marginal Fourier distribution is supported on strings orthogonal to $k$ over GF(2); the displayed fibers check whether the stronger two-to-one promise holds. The toy is not a real cipher.
 
-Under coherent chosen-input access to the relevant reversible construction, an exact Simon promise gives O(n) quantum queries and polynomial binary algebra, versus exponential classical query cost for the hidden-mask oracle. The function $f(x)=P(x\oplus k)\oplus P(x)\oplus k_2$ has period k. In the exact case, samples span the hyperplane orthogonal to k with high probability after sufficiently many queries; a chosen plaintext then supplies $k_2=E(x)\oplus P(x\oplus k)$. [Kaplan et al. (2016)](https://arxiv.org/abs/1602.05973) analyze approximate promises and attacks on structured MAC modes including CBC-MAC and PMAC with coherent chosen-message access. Classical-only access is a different setting.
+Under coherent chosen-input access to the relevant reversible construction, an exact Simon promise gives O(n) quantum queries and polynomial binary algebra, versus exponential classical query cost for the hidden-mask oracle. The function $f(x)=P(x\oplus k)\oplus P(x)\oplus k_2$ has period k. In the exact case, samples span the hyperplane orthogonal to k with high probability after sufficiently many queries; a chosen plaintext then supplies $k_2=E(x)\oplus P(x\oplus k)$. [Kaplan et al. (2016)](https://arxiv.org/abs/1602.05973) analyze approximate promises and attacks on structured MAC modes including CBC-MAC and PMAC with coherent chosen-message access. Classical-only access is a different setting: [Bonnetain et al. (2020)](https://arxiv.org/abs/2002.12439) give an offline Simon variant for n-bit Even–Mansour taking O(2^(n/3)) classical queries and Õ(2^(n/3)) quantum time with O(n²) qubits, not polynomial cost.
 
 Prerequisites used by this method: [Grover and symmetric crypto](/map/#grover-symmetric).
 
