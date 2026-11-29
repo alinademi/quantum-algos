@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/vqd.ts';
+import EnergyLandscape from '../../components/tools/EnergyLandscape.astro';
 
 <Depth level="kid">
 
-After finding the lowest floor, add a penalty for staying there and try to find the next floor.
+Imagine trying to find the second-lowest floor of a strange building after finding the lowest one. If you minimize height again with the same rule, you will probably return to the lowest floor. Add a fine for staying on that first floor, however, and another floor may become the best choice. A quantum energy method can penalize overlap with a state already found, using a new score. In the lab, change the size of the penalty. If it is too small, the old ground state still wins. If it is large enough, a higher energy state becomes preferable. Keep the real energy separate from the score including the fine.
 
 </Depth>
 
 <Depth level="student">
 
-Variational quantum deflation augments the energy by overlap penalties against earlier states. It requires estimating those overlaps and optimizing the new objective.
+Variational quantum deflation modifies the [VQE](/learn/vqe/) objective by adding penalties for overlap with previously estimated eigenstates. If |ψ₀⟩ is a known ground state, the new cost is the trial energy plus β times the squared overlap with |ψ₀⟩.
+
+The lab uses H = −Z with ground energy −1 and excited energy +1. The penalty shifts the ground state's objective to −1 + β but leaves the excited state's objective at +1. For β greater than 2, the excited state becomes the unique minimizer. At exactly 2, all trial states tie in this example. Try intermediate angles and inspect the physical energy separately from the penalized cost. Estimating overlaps, for example by an [overlap test](/learn/swap-test/), and using approximate earlier states adds complexity.
 
 </Depth>
 
@@ -29,5 +30,5 @@ For $H=-Z$ and known ground $|0\rangle$, minimize $\langle H\rangle+\beta|\langl
 </Depth>
 
 <Lab title="Energy versus overlap" intro="Change the penalty and trial angle; inspect the physical energy separately from the deflated objective.">
-  <GateLab id="vqd" lab={lab} />
+  <EnergyLandscape mode="vqd" />
 </Lab>
