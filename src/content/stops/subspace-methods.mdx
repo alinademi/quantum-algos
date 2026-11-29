@@ -1,6 +1,6 @@
 ---
 description: "Estimate eigenvalues by projecting a Hamiltonian into a smaller trial space."
-answer: "A well-chosen trial subspace can approximate low-lying eigenstates."
+answer: "Quantum subspace methods build a small trial space from circuit states or samples, estimate its projected Hamiltonian and diagonalize the reduced problem classically."
 myth:
   claim: "A tiny projected matrix always retains all eigenvalues."
   truth: "Projection can discard important directions; spectral accuracy depends on the subspace."
@@ -28,7 +28,7 @@ The lab uses four basis states of energies 0, 1, 2 and 3. Keep the energy-1 vect
 
 For orthonormal trial vectors collected in $V$, diagonalize $V^\dagger HV$. With nonorthogonal states, the overlap matrix enters as a metric and ill-conditioning matters. Here $H=\operatorname{diag}(0,1,2,3)$; one fixed vector and one rotating vector make an orthonormal two-dimensional trial space.
 
-For a k-vector subspace, estimating all Hamiltonian/overlap entries needs O(k²) matrix elements (with Pauli measurement and state access costs per element). Dense classical diagonalization costs O(k³) arithmetic; large or nearly dependent subspaces can be costly or unstable. Quantum state sampling does not prove a general better eigensolver.
+For a k-vector subspace, estimating all Hamiltonian/overlap entries needs O(k²) matrix elements (with Pauli measurement and state access costs per element). Dense classical diagonalization costs O(k³) arithmetic; large or nearly dependent subspaces can be costly or unstable. Quantum state sampling does not prove a general better eigensolver. Quantum subspace expansion (QSE) uses operator-excited trial vectors, Krylov methods use related evolution-generated vectors, and sample-based quantum diagonalization (SQD) uses sampled configurations to select a classical subspace.
 
 </Depth>
 
