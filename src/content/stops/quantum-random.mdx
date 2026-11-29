@@ -1,6 +1,6 @@
 ---
-description: "Make random bits by measuring a qubit, see how they differ from pseudo-random numbers, and learn what real quantum generators need."
-answer: "A quantum coin flip makes a random bit by measuring a qubit in the state |+⟩, which has equal amplitudes for 0 and 1, so each result has probability 1/2. Standard quantum theory gives only the odds for one result, while a seed fixes every pseudo-random number."
+description: "Make random bits by measuring a qubit, compare ideal odds with two classical generators, and learn what real quantum generators need."
+answer: "A quantum coin flip makes a random bit by measuring a qubit in the state |+⟩, which has equal amplitudes for 0 and 1, so each result has probability 1/2. Standard quantum theory gives only the odds for one result, while a deterministic generator with no reseeding repeats from the same seed. Neither the appearance nor statistics of bits alone certify a quantum source."
 myth:
   claim: "If the bits look random, they are random."
   truth: "A good pseudo-random program makes bits that pass common tests, yet anyone who knows its rule and seed can predict every one. No list of bits proves by its looks how it was made."
@@ -17,7 +17,7 @@ A qubit can flip a quantum coin. Start it as 0, then a Hadamard gate gives it eq
 
 The coin picture breaks here. A tossed coin only seems random: if you knew exactly how it was thrown, you could work out how it lands. Quantum theory gives only the odds for one result. Some views add hidden detail, but the odds stay the same.
 
-The qubit on this page is pretend: your computer makes its flips, not a real qubit.
+The lab uses two classical generators, one with hidden state and one with an exposed seed. It cannot identify quantum randomness.
 
 </Depth>
 
@@ -29,7 +29,7 @@ A pseudo-random generator is a program. It starts from a seed and applies one fi
 
 A list of bits alone cannot prove which kind made it, though a weak program with few seeds can be caught by trying each seed. The difference is how they are made. Real quantum devices have small flaws, so their raw bits get cleaned up before use (see [Extracting and testing randomness](/learn/randomness-extraction/)).
 
-The qubit on this page is simulated. Its draws come from your browser's random number generator: a program, not a qubit.
+The lab compares browser cryptographic random bits (hidden state) with a weak generator whose seed is exposed. Neither uses a qubit in this lab.
 
 </Depth>
 
@@ -49,14 +49,14 @@ $$
 X_{k+1} = (aX_k + c) \bmod m,
 $$
 
-with $a = 1103515245$, $c = 12345$, $m = 2^{31}$, seed $X_0$, and output bit $\lfloor X_k / 2^{30} \rfloor$ for $k \ge 1$. These are the C standard's sample `rand()` constants, weak and for teaching only: each $X_k$ is the whole state. They give the full period $2^{31}$, but any deterministic generator with finite memory repeats. Statistical tests judge only the output: no bit string alone certifies quantum origin, though data can expose a weak generator or a small known seed set. Standard quantum theory gives only the odds from $|+\rangle$ (deterministic interpretations give the same odds). Certifying a device needs a device model, such as fresh preparation and independent draws, or device-independent assumptions.
+with $a = 1103515245$, $c = 12345$, $m = 2^{31}$, seed $X_0$, and output bit $\lfloor X_k / 2^{30} \rfloor$ for $k \ge 1$. These are the C standard's sample `rand()` constants, weak and for teaching only: each $X_k$ is the whole state. They give the full period $2^{31}$, but any deterministic generator with finite memory repeats. Statistical tests judge only the output: no bit string alone certifies quantum origin, though data can expose a weak generator or a small known seed set. Standard quantum theory gives only the odds from $|+\rangle$ (deterministic interpretations give the same odds). Certifying quantum randomness needs either a trusted physical entropy model plus extraction, or a Bell-based device test with its security assumptions and extraction.
 
 A classic device sends one photon to a balanced beam splitter with a detector on each path. Unequal efficiencies, dead time and dark counts add bias and correlations, so raw bits go through a randomness extractor ([Extracting and testing randomness](/learn/randomness-extraction/)). Bell tests can certify new randomness from untrusted devices, given a little seed randomness and devices that cannot signal each other ([Device-independent randomness](/learn/di-randomness/)).
 
-Here the qubit is simulated: each outcome compares a number from the browser's generator with the Born probability $\tfrac12$. It matches an ideal qubit's statistics, not its physics.
+Here each outcome compares a browser cryptographic random number with the ideal Born probability $\tfrac12$. The [Web Cryptography API standard](https://www.w3.org/TR/2017/REC-WebCryptoAPI-20170126/#Crypto-method-getRandomValues) recommends a cryptographic pseudo-random generator seeded from high-entropy sources. Its state is hidden from this page; unlike the LCG, it is not restarted with an exposed seed. The demonstration does not certify quantum origin.
 
 </Depth>
 
-<Lab title="Flip, then run it again" intro="Flip coins in both rows, then press Run again and see which row comes back bit for bit.">
+<Lab title="Compare two classical generators" intro="Generate bits in both rows, then generate again and see which row comes back bit for bit.">
   <QuantumCoins />
 </Lab>

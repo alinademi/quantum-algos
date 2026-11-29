@@ -500,6 +500,7 @@ Rules:
 | wang-2023-groundenergy | Wang et al. | 2023 | Quantum algorithm for ground state energy estimation using circuit depth with exponentially improved dependence on precision | Quantum | Paper | Research | 10.22331/q-2023-11-06-1167 | arXiv:2209.06811 | https://quantum-journal.org/papers/q-2023-11-06-1167/ | - |
 | wang-2024-rfc9583 | Wang et al. | 2024 | Application Scenarios for the Quantum Internet | RFC Editor | Standard | Graduate | 10.17487/RFC9583 | - | https://www.rfc-editor.org/rfc/rfc9583.html | - |
 | watrous-2006-qcnotes | Watrous | 2006 | Quantum Computation, lecture notes (CPSC 519/619) | University of Calgary | Lecture notes | University | - | - | https://cs.uwaterloo.ca/~watrous/QC-notes/ | - |
+| w3c-2017-webcrypto | W3C | 2017 | Web Cryptography API | W3C Recommendation | Standard | University | - | - | https://www.w3.org/TR/2017/REC-WebCryptoAPI-20170126/ | - |
 | watrous-2025-understanding | Watrous | 2025 | Understanding Quantum Information and Computation | IBM Quantum Learning | Course | Intro | - | arXiv:2507.11536 | https://quantum.cloud.ibm.com/learning/en/courses | - |
 | watrous-tqi | Watrous | 2018 | The Theory of Quantum Information | Cambridge University Press (free PDF from the author) | Textbook (free) | Graduate | 10.1017/9781316848142 | - | https://cs.uwaterloo.ca/~watrous/TQI/ | - |
 | wehner-2008-noisy | Wehner, Schaffner and Terhal | 2008 | Cryptography from Noisy Storage | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.100.220502 | arXiv:0711.2895 | - | - |
@@ -638,6 +639,7 @@ Rules:
 | measurement | vazirani-2009-cs294 | Lecture 1, Section 0.5, Measurement Principle | https://people.eecs.berkeley.edu/~vazirani/s09quantum/notes/lecture1.pdf#page=4 |
 | quantum-random | watrous-2025-understanding | Single systems: Measuring quantum states | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information#measuring-quantum-states |
 | quantum-random | aaronson-2018-qclec | Section 15.1, Guaranteed Random Numbers | https://www.scottaaronson.com/qclec.pdf#page=116 |
+| quantum-random | w3c-2017-webcrypto | Section 10.1.1, getRandomValues | https://www.w3.org/TR/2017/REC-WebCryptoAPI-20170126/#Crypto-method-getRandomValues |
 | polarization | vazirani-2009-cs294 | Lecture 1, Section 0.7, Examples of Qubits: photon polarization | https://people.eecs.berkeley.edu/~vazirani/s09quantum/notes/lecture1.pdf#page=5 |
 | polarization | ling-2016-up3 | Section 1.7, Polarization | https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization |
 | stern-gerlach | zwiebach-2013-805 | Spin notes, Section 1, The Stern-Gerlach Experiment | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/a56c316e4ec548d8bd0a554fac9a74e8_MIT8_05F13_Chap_02.pdf#page=1 |

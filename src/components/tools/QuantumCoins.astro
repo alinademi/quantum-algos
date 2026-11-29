@@ -1,6 +1,5 @@
 ---
-// Two rows of coin flips: a simulated qubit (start as 0, Hadamard, measure, Born rule odds) and a seeded program.
-// "Run again" replays both from the same start, so the reader sees that a seed fixes every bit and a qubit has no seed.
+// Compare browser cryptographic randomness with an exposed-seed weak LCG.
 import { BATCH, MAX_BITS } from '../../lib/sims/quantum-random.ts';
 const seedId = 'qc-seed-' + Math.random().toString(36).slice(2, 8);
 ---
@@ -12,16 +11,16 @@ const seedId = 'qc-seed-' + Math.random().toString(36).slice(2, 8);
     <li><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="8" width="10" height="2.5" fill="var(--hot)" /></svg>changed since the last run</li>
   </ul>
   <div class="tool-controls">
-    <button type="button" class="btn btn-sm" data-flip>Flip {BATCH} more</button>
-    <button type="button" class="btn btn-sm btn-line" data-again>Run again, same start</button>
+    <button type="button" class="btn btn-sm" data-flip>Generate {BATCH} more bits</button>
+    <button type="button" class="btn btn-sm btn-line" data-again>Generate again</button>
     <div class="seed">
-      <label for={seedId}>Seed of the program</label>
+      <label for={seedId}>Exposed LCG seed</label>
       <output for={seedId}>42</output>
       <input id={seedId} type="range" min="1" max="100" step="1" value="42" />
     </div>
   </div>
-  <p class="tool-readout" aria-live="polite">Top row: qubits, each started as 0, then a Hadamard gate, then measured. Bottom row: a program that starts from a seed. Up to {MAX_BITS} flips each.</p>
-  <p class="note">The qubit here is simulated. Its random draws come from your browser's random number generator, a program on a normal computer, not a qubit. It gives the same odds an ideal qubit would, but only real quantum hardware gives quantum random bits. Each flip here is a fresh start, drawn independently.</p>
+  <p class="tool-readout" aria-live="polite">Top: browser cryptographic random bits (hidden state). Bottom: a weak linear congruential generator (LCG) with an exposed seed. Up to {MAX_BITS} bits each.</p>
+  <p class="note">No quantum device is used. The browser's cryptographic generator supplies draws with the ideal |+⟩ measurement odds; the weak LCG restarts from the displayed seed. This compares generators, not quantum and classical randomness. A strong classical generator with hidden state can also produce unpredictable bits.</p>
 </qce-quantum-coins>
 
 <script>
@@ -30,7 +29,7 @@ const seedId = 'qc-seed-' + Math.random().toString(36).slice(2, 8);
 
   const LABEL = 22, GAP = 14, PER_FRAME = 2;
 
-  /** The simulated qubit's draws: the browser's random number generator, not a qubit. */
+  /** Browser cryptographic random draws, not a qubit. */
   const buf = new Uint32Array(1);
   const browserRand = () => { crypto.getRandomValues(buf); return buf[0] / 2 ** 32; };
 
@@ -76,8 +75,8 @@ const seedId = 'qc-seed-' + Math.random().toString(36).slice(2, 8);
         if (!ctx) return;
         ctx.clearRect(0, 0, w, h);
         const bandH = LABEL + (MAX_BITS / cols) * cell;
-        band(0, 'Qubit |+⟩, simulated', qBits, prevQ, col.signal);
-        band(bandH + GAP, `Program, seed ${seed}`, pBits, prevP, col.ink);
+        band(0, 'Browser crypto', qBits, prevQ, col.signal);
+        band(bandH + GAP, `Weak LCG, seed ${seed}`, pBits, prevP, col.ink);
       };
 
       const size = () => {
@@ -92,17 +91,17 @@ const seedId = 'qc-seed-' + Math.random().toString(36).slice(2, 8);
         const inRange = (k: number) => k >= r.lo && k <= r.hi;
         if (act === 'again' && prevQ && prevP) {
           const mq = matches(prevQ, qBits), mp = matches(prevP, pBits);
-          readout.textContent = `Run again from the same start, ${n} flips. Program, seed ${seed}: ${mp === n ? `all ${n}` : `${mp} of ${n}`} bits are the same as last time, because the seed fixes them. ` +
-            `Qubit, started as 0 then a Hadamard gate again: ${mq} of ${n} match last time. Fresh fair coins match about half the time, usually ${r.lo} to ${r.hi}.`;
+          readout.textContent = `Generate again, ${n} bits. Weak LCG, seed ${seed}: ${mp === n ? `all ${n}` : `${mp} of ${n}`} bits are the same as last time, because the seed fixes them. ` +
+            `Browser crypto: ${mq} of ${n} match last time. Its hidden state was not reset. Independent fair bits typically match ${r.lo} to ${r.hi} times.`;
         } else if (act === 'seed') {
           readout.textContent = `Seed ${seed}: ${kp} ones in ${n}. Each seed fixes its own list of bits. Go back to an earlier seed and you get its bits again.`;
         } else {
-          readout.textContent = `${n} flips in each row. Qubit: ${kq} ones. Program, seed ${seed}: ${kp} ones. Fair coins usually give ${r.lo} to ${r.hi} ones in ${n}` +
+          readout.textContent = `${n} bits in each row. Browser crypto: ${kq} ones. Weak LCG, seed ${seed}: ${kp} ones. Fair coins usually give ${r.lo} to ${r.hi} ones in ${n}` +
             (inRange(kq) && inRange(kp) ? ', and both rows do, so counting alone cannot tell them apart.' : '. A count outside that happens now and then.');
         }
         const full = n >= MAX_BITS;
         flipBtn.setAttribute('aria-disabled', String(full));
-        if (full && act === 'flip') readout.textContent += ` The rows are full. Press Run again, or change the seed.`;
+        if (full && act === 'flip') readout.textContent += ` The rows are full. Press Generate again, or change the seed.`;
       };
 
       const step = () => {
