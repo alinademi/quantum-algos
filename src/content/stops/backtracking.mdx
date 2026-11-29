@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/backtracking.ts';
+import PrunedTree from '../../components/tools/PrunedTree.astro';
 
 <Depth level="kid">
 
-Imagine a maze of choices. Some branches end early when a rule is broken. A classical search visits branches one by one. Quantum walks use reflections across connected choices to detect a route more efficiently. A huge maze can still be huge.
+Imagine making a path through a maze of choices. At each fork, try a rule that says: this path can still reach the goal, or this whole branch is hopeless. If a branch is hopeless, you can skip every choice below it. That trick is called backtracking. Some puzzles still have an enormous maze even after these shortcuts. A quantum method can explore the remaining tree using interference between connected paths. In the lab, look at a small tree and change the rejection rule. The number of branches you actually need to visit can shrink dramatically. The tool counts the classical tree and compares a quantum scale; it does not show a quantum machine solving the maze in real time.
 
 </Depth>
 
 <Depth level="student">
 
-Backtracking explores a tree with a predicate that rejects partial assignments and a predicate that recognizes a solution. Quantum backtracking uses a walk built from local reflections. Bounds depend on the number T of visited vertices and tree depth D, not only the number of full assignments. The lab enumerates a small pruned binary tree as a benchmark.
+Backtracking represents partial assignments as vertices of a rooted tree. A local predicate rejects a partial assignment that cannot lead to a solution, and a second predicate recognizes a solution. The search tree contains only vertices reached before pruning. It can be much smaller than the set of every full assignment.
+
+Montanaro's algorithm constructs a [quantum walk](/learn/quantum-walks/) using local reflections on the tree, with [phase estimation](/learn/phase-estimation/) to distinguish the presence of marked vertices. In the appropriate oracle model, detection takes order √(TD) walk steps up to error factors, where T bounds the tree size and D the depth. Finding a particular marked vertex incurs additional overhead. The lab enumerates a tiny pruned tree classically and compares this scale, so its step counts are not measured quantum queries.
 
 </Depth>
 
@@ -29,5 +30,5 @@ Montanaro's detection algorithm uses $O(\sqrt{TD})$ walk steps up to error-depen
 </Depth>
 
 <Lab title="Prune a binary search tree" intro="Change depth and a prefix constraint; compare exact tree size with the square-root tree-size factor.">
-  <GateLab id="backtracking" lab={lab} />
+  <PrunedTree />
 </Lab>
