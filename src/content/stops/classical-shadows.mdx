@@ -7,18 +7,21 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/classical-shadows.ts';
+import ShadowRecords from '../../components/tools/ShadowRecords.astro';
 
 <Depth level="kid">
 
-Choose a measurement direction at random and keep the result. Later, use records matching the direction of interest.
+Imagine taking photos of an object from randomly chosen directions. Each photo tells you a little about what the object looks like from that direction. Later you may want to estimate one feature without taking a new set of photos. If you wrote down which direction produced each photo, you can use that information to build an estimate. A classical shadow is a collection of carefully chosen quantum measurement records. In the lab, select a state and one feature to estimate. Some records contribute positive or negative numbers, and others contribute zero. Their average has the correct ideal value. A finite list of records may still give a noisy estimate, especially for complicated features.
 
 </Depth>
 
 <Depth level="student">
 
-Classical shadows invert a randomized measurement channel to form estimators of state properties. Different observables can reuse the same records.
+Classical shadows use random measurements and classical postprocessing to estimate selected properties of a state. For one qubit, choose X, Y or Z uniformly at random and measure its sign. Save both the axis and result, using a fresh state each time.
+
+To estimate Z, assign a record of Z with sign +1 the number +3, a Z record with sign −1 the number −3, and all X or Y records zero. The expectation of this estimator equals the exact Z [expectation value](/learn/expectation-values/). The factor three compensates for choosing Z only a third of the time. The lab samples the six possible records and compares their average with the exact target. Sample needs depend on the observable and error tolerance. Unlike full [tomography](/learn/tomography/), it targets selected properties.
+
+ Compare [learning from quantum data](/learn/quantum-data-advantage/).
 
 </Depth>
 
@@ -29,5 +32,5 @@ For a single qubit, choose X, Y or Z uniformly. For a requested Pauli $P$, the e
 </Depth>
 
 <Lab title="Random measurement records" intro="Choose the prepared state and target Pauli. View the six possible records and their estimator mean.">
-  <GateLab id="classical-shadows" lab={lab} />
+  <ShadowRecords />
 </Lab>
