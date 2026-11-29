@@ -1,6 +1,6 @@
 ---
 description: "Evaluate a small knot-polynomial example with the two-strand bracket algebra."
-answer: "Quantum algorithms can approximate certain normalized Jones-polynomial evaluations via unitary representations."
+answer: "Quantum algorithms approximate suitably normalized Jones-polynomial values by turning braid crossings into unitary operations and estimating amplitudes; some such knot problems are BQP-complete."
 myth:
   claim: "A quantum computer efficiently outputs the exact full Jones polynomial of every knot."
   truth: "Approximation scale, evaluation point and braid representation matter; exact symbolic computation is different."
@@ -11,15 +11,15 @@ import BraidEvaluation from '../../components/tools/BraidEvaluation.astro';
 
 <Depth level="kid">
 
-Imagine a knot made by twisting two strings around one another and joining their ends. Two drawings can look very different while representing the same knot. Mathematicians use rules that replace crossings with simpler diagrams, assigning each replacement a weight. Combining these weights in a special way gives a quantity that stays the same under allowed changes of the knot. Quantum algorithms can estimate certain values of this quantity using wave operations related to braids. In the lab, choose a number of crossings and a phase for the weight. The simple calculation combines two diagram types exactly. It is an ordinary algebra benchmark, not a quantum device that prints the full knot polynomial.
+Imagine a knot made by twisting two strings around one another and joining their ends. Two drawings can look very different while representing the same knot. Mathematicians use rules that replace crossings with simpler diagrams, assigning each replacement a weight. Combining these weights in a special way gives a quantity that stays the same under allowed changes of the knot. Quantum algorithms can estimate certain values of this quantity using wave operations related to braids. Some versions are as hard as any yes-or-no problem a fast quantum computer can solve. In the lab, choose crossings and a phase for the weight. The lab calculates the value with ordinary maths, not a quantum circuit.
 
 </Depth>
 
 <Depth level="student">
 
-The Jones polynomial is an invariant of oriented knots and links. A computation can start with a braid diagram and use the Kauffman bracket, expanding crossings as weighted combinations of simpler diagrams. A correction using the diagram's writhe makes the result invariant under the appropriate knot moves.
+The Jones polynomial is an invariant of oriented knots and links. Starting from a braid, the Kauffman bracket expands crossings into simpler weighted diagrams. A writhe correction makes the result unchanged under knot moves.
 
-The lab treats a two-strand positive braid. Each crossing is a combination of an identity diagram and a joining diagram e. Products reduce to those same two diagrams because joining twice introduces a loop factor. Trace closure and writhe correction give the polynomial value at a chosen complex phase. Try one crossing: its closure is an unknot and the normalized value is one. Quantum algorithms such as Aharonov-Jones-Landau approximate suitably normalized evaluations via braid representations and [interference tests](/learn/hadamard-test/), not exact symbolic output. See [topological computation](/learn/topological-model/) and [quantum simulation](/learn/simulation/) for other uses of unitary representations.
+The lab treats a two-strand positive braid. Each crossing is a combination of an identity diagram and a joining diagram e. Products reduce to those same two diagrams because joining twice introduces a loop factor. Trace closure and writhe correction give the polynomial value at a chosen complex phase. Try one crossing: its closure is an unknot and the normalized value is one. Quantum algorithms such as Aharonov-Jones-Landau approximate suitably normalized evaluations via braid representations and [interference tests](/learn/hadamard-test/), not exact symbolic output. At certain roots of unity, the normalized plat-closure approximation is BQP-complete: it captures all efficient quantum decision problems. See [topological computation](/learn/topological-model/) and [quantum simulation](/learn/simulation/) for other uses of unitary representations.
 
 </Depth>
 
@@ -27,10 +27,10 @@ The lab treats a two-strand positive braid. Each crossing is a combination of an
 
 For a positive two-strand braid crossing $B=A I+A^{-1}e$ with $e^2=\delta e$, $\delta=-A^2-A^{-2}$, write $B^n=uI+ve$. Its trace closure bracket is $\delta u+v$ (one loop normalized to 1). Multiply by $(-A^3)^{-n}$ for writhe correction and set $t=A^{-4}$. This lab evaluates the tiny algebra classically, not the quantum approximation algorithm.
 
-The Aharonov–Jones–Landau algorithm estimates a suitably normalized Jones evaluation at specified roots of unity with polynomial quantum cost in braid length and inverse additive error (for suitable root parameters). Certain normalized approximation problems are BQP-complete; exact symbolic polynomial output and arbitrary evaluation points are different tasks. Classical exhaustive bracket expansion is exponential in crossings, but no unconditional separation is known.
+The Aharonov–Jones–Landau algorithm estimates a suitably normalized Jones evaluation at specified roots of unity with polynomial quantum cost in braid length, strand count and inverse additive error (for suitable root parameters). For example, normalized additive approximation at $t=e^{2\pi i/5}$ of a plat closure is BQP-complete; a plat pairs adjacent endpoints, unlike this lab’s trace closure. A Hadamard test estimates representation amplitudes to additive error ε with O(1/ε²) independent shots at fixed confidence. Exact symbolic output and arbitrary evaluation points are different tasks. Classical exhaustive bracket expansion is exponential in crossings, but no unconditional separation is known.
 
 </Depth>
 
-<Lab title="Two-strand bracket" intro="Choose braid length and phase of A. See the closure bracket and writhe-normalized Jones value.">
+<Lab title="Two-strand bracket" intro="Choose one to five positive crossings and the phase of A. See the exact classical trace-closure bracket and writhe-normalized Jones value.">
   <BraidEvaluation />
 </Lab>
