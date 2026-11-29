@@ -121,6 +121,20 @@ export const fullMatrix = (n: number, ops: Op[]): Matrix => eye(2 ** n).map((_, 
 }, eye(2 ** n));
 export const maxColumnGap = (a: Matrix, b: Matrix) => matrixGap(a, b);
 export const stateDistribution = (s: State) => ({ labels: s.map((_, i) => label(i, Math.log2(s.length))), p: probs(s) });
+/** Joint Born distribution on the measured wires, in their listed order. */
+export function measurementDistribution(s: State, wires: number[]) {
+  const n = Math.log2(s.length);
+  if (!wires.length || new Set(wires).size !== wires.length || wires.some(w => !Number.isInteger(w) || w < 0 || w >= n)) throw new RangeError('invalid measured wires');
+  const p = Array(2 ** wires.length).fill(0) as number[];
+  probs(s).forEach((x,i) => { const k = wires.reduce((k,w) => 2*k + ((i >> (n-1-w)) & 1),0); p[k] += x; });
+  return {labels: bits(wires.length), p: p.map(x => x > 1 && x <= 1+1e-12 ? 1 : x)};
+}
+export const partialReadout = (s: Step) => !!(s.state && s.diagram?.measureWires?.length && s.diagram.measureWires.length < s.diagram.n);
+export const stepDistribution = (s: Step, allWires = false) => s.distribution ?? (s.state ? !allWires && partialReadout(s) ? measurementDistribution(s.state,s.diagram!.measureWires!) : stateDistribution(s.state) : undefined);
+export const readoutLabel = (s: Step, allWires = false) => partialReadout(s) && !allWires
+  ? 'Circuit measurement wires: '+s.diagram!.measureWires!.map(w=>'q'+w).join(', ')+' (marginal probabilities)'
+  : s.state ? 'Hypothetical all-wire readout (standard basis)' : 'Model outcomes';
+
 
 // Empirical mean and ideal standard error of an observable recorded per shot.
 export function estimateShots(p:number[], counts:number[], values:number[]){
