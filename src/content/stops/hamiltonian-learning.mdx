@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/hamiltonian-learning.ts';
 
 <Depth level="kid">
 
-Imagine a hidden magnetic field that turns a tiny pointer. Measure the pointer after several different times. The pattern of odds tells you how fast it turns. A single test might match more than one field strength.
+Imagine seeing a tiny clock but not knowing how fast its hand turns. You can start it pointing right, wait a chosen time, and ask about either its horizontal or vertical component. Each little measurement is noisy, but average many tries and you can estimate the direction. If you only wait one fixed time, several rotation speeds could make exactly the same direction after different numbers of full turns. Waiting different times helps separate those possibilities. In the lab, change the hidden frequency and the wait time, and compare the two sets of measurement odds. The displayed principal estimate may wrap. The simple experiment teaches how motion can reveal a rule, not how to identify every term in an arbitrary large system.
 
 </Depth>
 
 <Depth level="student">
 
-For H=ωZ/2, a |+⟩ input develops relative phase ωt. X and Y readout have means cos(ωt) and sin(ωt). Repeated trials estimate those means; changing time helps distinguish frequencies that agree at one time.
+Hamiltonian learning estimates unknown coefficients in a model using data from quantum evolution. Consider H = ωZ/2. Prepare |+⟩, let it evolve for time t, then measure X or Y on fresh preparations. These [expectation values](/learn/expectation-values/) are cos(ωt) and sin(ωt).
+
+Together the means identify the phase modulo 2π. Dividing the principal phase by t produces an aliased frequency if the rotation wrapped outside that chosen interval. Compare settings in the lab that yield the same direction. Varying the evolution time and collecting data with appropriate precision can help recover the actual coefficient within a specified range. This is related to [early phase estimation](/learn/early-ft-qpe/), but learning a general Hamiltonian also requires choosing probes, measurement settings and a model of noise.
 
 </Depth>
 
