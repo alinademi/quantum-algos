@@ -15,7 +15,7 @@ import {lab} from '../../lib/sims/linear-solvers.ts';
  class InverseCurve extends HTMLElement{connectedCallback(){const s=select<SVGSVGElement>(this,'svg');connect(this,lab,v=>{
   const a=+v.a,d=+v.d,end=lab.run(v).at(-1)!,x0=a===1?.99:a,xs=Array.from({length:61},(_,i)=>x0+(1-x0)*i/60);
   linePlot(s,[{points:xs.map(x=>({x,y:1/x}))},{points:xs.map(x=>({x,y:inversePolynomial(x,d)})),dash:true}],{x0,x1:1,y0:0,y1:Math.max(1,1/x0)},'Eigenvalue x','Inverse coefficient',[{x:a,y:inversePolynomial(a,d)}]);
-  select(this,'.algorithm-status').textContent='At smallest eigenvalue '+a+', exact inverse '+fmt(1/a)+', polynomial '+fmt(inversePolynomial(a,d))+'. '+end.rows!.map(r=>r.label+': '+r.value).join('; ')+'.';rows(select(this,'dl'),end.rows!);
+  select(this,'.algorithm-status').textContent='Start: right-hand side |'+v.input+'⟩. At smallest eigenvalue '+a+', exact inverse '+fmt(1/a)+', polynomial '+fmt(inversePolynomial(a,d))+'. '+end.rows!.map(r=>r.label+': '+r.value).join('; ')+'.';rows(select(this,'dl'),end.rows!);
  });}}
  if(!customElements.get('qce-inverse-curve'))customElements.define('qce-inverse-curve',InverseCurve);
 </script>
