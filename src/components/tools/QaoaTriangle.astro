@@ -24,7 +24,7 @@ import {lab} from '../../lib/sims/qaoa.ts';
     nodes.forEach((n,j)=>put(s,'circle',{cx:n.x,cy:n.y,r:6,stroke:ink,fill:bits[j]?signal:paper}));textAt(s,x+87,y+22,i.toString(2).padStart(3,'0'),'start');textAt(s,x+87,y+38,'score '+cut(i),'start');textAt(s,x+87,y+53,fmt(q),'start',10);
     put(s,'rect',{x:x+8,y:y+70,width:154,height:8,fill:rule});put(s,'rect',{x:x+8,y:y+70,width:154*q,height:8,fill:signal});
    });
-   const end=steps.at(-1)!;select(this,'.algorithm-status').textContent=end.rows!.map(r=>r.label+': '+r.value).join('; ')+'.';rows(select(this,'dl'),p.map((q,i)=>row(i.toString(2).padStart(3,'0'),'probability '+fmt(q)+'; score '+cut(i))));read.textContent='No sample yet.';
+   const end=steps.at(-1)!;select(this,'.algorithm-status').textContent='Start: |+++⟩, uniform over all eight assignments. '+end.rows!.map(r=>r.label+': '+r.value).join('; ')+'.';rows(select(this,'dl'),p.map((q,i)=>row(i.toString(2).padStart(3,'0'),'probability '+fmt(q)+'; score '+cut(i))));read.textContent='No sample yet.';
   });
  }}
  if(!customElements.get('qce-qaoa-triangle'))customElements.define('qce-qaoa-triangle',QaoaTriangle);

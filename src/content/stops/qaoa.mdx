@@ -25,10 +25,10 @@ A final measurement samples one assignment. For a triangle the best cut has size
 
 <Depth level="engineer">
 
-For triangle MaxCut, $C(z)$ counts edges whose endpoints differ. One round starts in $|+\rangle^{\otimes3}$. The lab computes the exact expected cut size and probability of an optimal cut (maximum 2). It does not optimize its parameters.
+For MaxCut, $C(z)$ counts edges crossing a cut and $B=\sum_j X_j$. The state is $e^{-i\beta_p B}e^{-i\gamma_p C}\cdots e^{-i\beta_1B}e^{-i\gamma_1C}|+\rangle^{\otimes n}$. Each layer costs O(n+|E|) one- and two-qubit operations on an n-vertex graph given direct connectivity. For unweighted 3-regular graphs the original p=1 expected approximation ratio bound is 0.6924 with suitable angles; classical Goemans–Williamson guarantees about 0.878 for general nonnegative weighted MaxCut. Neither comparison proves a quantum speedup. One round starts in $|+\rangle^{\otimes3}$. The lab computes the exact expected cut size and probability of an optimal cut (maximum 2). It does not optimize its parameters.
 
 </Depth>
 
-<Lab title="One QAOA layer" intro="Adjust cost and mixer angles and inspect the actual sampled cut distribution.">
+<Lab title="One QAOA layer" intro="Adjust cost and mixer angles and inspect ideal assignment probabilities and sample one cut.">
   <QaoaTriangle />
 </Lab>
