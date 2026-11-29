@@ -1,6 +1,6 @@
 ---
 description: "Prepare a quantum state proportional to the solution of a well-conditioned linear system."
-answer: "HHL encodes the solution in amplitudes, not in a list of numbers."
+answer: "HHL solves linear systems Ax=b by preparing a state proportional to A⁻¹|b⟩, not by listing the solution coordinates."
 myth:
   claim: "HHL prints every component of the solution exponentially faster."
   truth: "Reading every component can erase the advantage; state preparation, conditioning, precision and output access matter."
@@ -12,7 +12,7 @@ import { lab } from '../../lib/sims/hhl.ts';
 
 <Depth level="kid">
 
-Imagine two pipes that squeeze water by different amounts. You are given the water that came out and want to recover how much was originally in each pipe. Undoing the stronger squeeze needs a larger correction. A quantum algorithm can perform a related operation on the components of a wave. First it associates each direction with a number telling it how much that direction was squeezed. Then a helper rotation gives strongly squeezed directions more relative weight. Look at the helper and keep the successful runs. In the lab, make the smaller number smaller and compare the kept state and its chance of success. The answer is a quantum wave, not a printed list of corrected values.
+Imagine two pipes that squeeze water by different amounts. You are given the water that came out and want to recover how much was originally in each pipe. Undoing the stronger squeeze needs a larger correction. A quantum algorithm can perform a related operation on the components of a wave. First it associates each direction with a number telling it how much that direction was squeezed. Then a helper rotation gives strongly squeezed directions more relative weight. Look at the helper and keep the successful runs. In the lab, make the smaller number smaller and compare the kept state and its chance of success. Under special conditions the work grows slowly with the size of the system, but the answer is a quantum wave, not a printed list of corrected values.
 
 </Depth>
 
@@ -20,13 +20,13 @@ Imagine two pipes that squeeze water by different amounts. You are given the wat
 
 The linear system Ax = b asks for x given the matrix A and vector b. HHL targets a quantum state proportional to A⁻¹|b⟩, rather than outputting all coordinates. For an invertible Hermitian A, express |b⟩ in its eigenbasis. [Phase estimation](/learn/phase-estimation/) supplies eigenvalue information.
 
-In the positive diagonal lab, eigenvalues are a and 1. Rotate a flag qubit so the amplitude for flag 1 is C/λ, with C = a. Measuring flag 1 and removing eigenvalue information leaves reciprocal-weighted amplitudes. For a = 1/4 and an equal input, the output odds favor the first direction 16 to 1, but not every flag succeeds. Cost depends on conditioning, matrix access, precision and preparation. [Modern linear solvers](/learn/linear-solvers/) can avoid explicit phase estimation.
+In the positive diagonal lab, eigenvalues are a and 1. Rotate a flag qubit so the amplitude for flag 1 is C/λ, with C = a. Measuring flag 1 and removing eigenvalue information leaves reciprocal-weighted amplitudes. For a = 1/4 and an equal input, the output odds favor the first direction 16 to 1, but not every flag succeeds. For a sparse, well-conditioned matrix with fast input loading, the cost can be polylogarithmic in matrix dimension; [simulation](/learn/simulation/) and output access still cost work. [Modern linear solvers](/learn/linear-solvers/) can avoid explicit phase estimation.
 
 </Depth>
 
 <Depth level="engineer">
 
-For positive eigenvalues $\lambda_j$ and coefficients $b_j$, choose $0<C\le\min_j\lambda_j$. The success probability is $C^2\sum_j |b_j/\lambda_j|^2$. The accepted state is proportional to $\sum_j b_j|u_j\rangle/\lambda_j$. Complexity depends on access to $A$, condition number, precision and success amplification. This lab assumes exact eigenvalue labels.
+For positive eigenvalues $\lambda_j$ and coefficients $b_j$, choose $0<C\le\min_j\lambda_j$. The success probability is $C^2\sum_j |b_j/\lambda_j|^2$. The accepted state is proportional to $\sum_j b_j|u_j\rangle/\lambda_j$. Original HHL has runtime $\widetilde O(s^2\kappa^2\log N/\epsilon)$ in the sparse-access model, with fast $|b\rangle$ preparation, condition number κ and target precision ε. For an explicit sparse positive-definite matrix, classical conjugate gradients cost roughly $O(Ns\sqrt\kappa\log(1/\epsilon))$ up to norm and conditioning factors (indefinite systems require another method). The possible dimension advantage assumes sparsity, polylogarithmic κ, efficient preparation (sometimes assumed QRAM), and sampling or estimating an observable rather than reading all N components. Precision and readout costs can remove it; low-rank sample-and-query variants have dequantized classical counterparts. This lab assumes exact eigenvalue labels.
 
 </Depth>
 
