@@ -1,0 +1,23 @@
+---
+import AlgorithmControls from './AlgorithmControls.astro';
+import {lab} from '../../lib/sims/tda.ts';
+---
+<qce-topology-triangle class="tool algorithm-tool">
+ <AlgorithmControls lab={lab}/>
+ <svg class="algorithm-picture" role="img" aria-label="Three vertices with an open path, closed triangle, or filled triangular face" viewBox="0 0 340 220"></svg>
+ <p class="algorithm-status tool-readout" aria-live="polite"></p><dl class="algorithm-data"></dl>
+ <details><summary>Boundary matrix rows</summary><dl data-boundary class="algorithm-data"></dl></details>
+ <p class="note">The shaded face is part of the complex only in the filled-triangle setting. Ranks are computed classically over the reals; no quantum Laplacian solve is implied.</p>
+</qce-topology-triangle>
+<script>
+ import {lab} from '../../lib/sims/tda.ts';
+ import {connect,select,put,textAt,signal,rule,paper,ink,rows} from '../../lib/algorithm-ui.ts';
+ class TopologyTriangle extends HTMLElement{connectedCallback(){const s=select<SVGSVGElement>(this,'svg');connect(this,lab,v=>{
+  const [matrix,result]=lab.run(v),nodes=[{x:66,y:175},{x:170,y:31},{x:274,y:175}],filled=v.complex==='filled triangle';s.replaceChildren();
+  if(filled)put(s,'polygon',{points:nodes.map(p=>p.x+','+p.y).join(' '),fill:signal,opacity:.2});
+  const edges=v.complex==='path'?[[0,1],[1,2]]:[[0,1],[1,2],[0,2]];for(const [i,j] of edges)put(s,'line',{x1:nodes[i].x,y1:nodes[i].y,x2:nodes[j].x,y2:nodes[j].y,stroke:signal,'stroke-width':3});
+  nodes.forEach((p,i)=>{put(s,'circle',{cx:p.x,cy:p.y,r:14,fill:paper,stroke:ink});textAt(s,p.x,p.y+4,String(i));});
+  textAt(s,170,124,filled?'Face fills loop':v.complex==='path'?'Open path':'Unfilled loop');select(this,'.algorithm-status').textContent=v.complex+': '+result.rows!.map(r=>r.label+' = '+r.value).join('; ')+'.';rows(select(this,'dl'),result.rows!);rows(select(this,'[data-boundary]'),matrix.rows!);
+ });}}
+ if(!customElements.get('qce-topology-triangle'))customElements.define('qce-topology-triangle',TopologyTriangle);
+</script>

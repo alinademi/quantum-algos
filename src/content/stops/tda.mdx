@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/tda.ts';
+import TopologyTriangle from '../../components/tools/TopologyTriangle.astro';
 
 <Depth level="kid">
 
-A wire triangle has a hole in its middle. Fill the triangle with a face and that hole disappears.
+Draw three dots on paper and join them with two lines, like part of a triangle. There is no closed hole yet. Add the third line, and a loop appears. Now shade the entire triangle as a filled surface. The loop is still drawn, but it is no longer a hole in the space because the surface fills it. Topological data analysis uses rules like these to count independent holes in much larger objects made from data. In the lab, choose the path, the triangle boundary or the filled triangle, and compare the counts. Quantum algorithms can target such counts using special matrix operations, but forming the right object and addressing its parts may be costly.
 
 </Depth>
 
 <Depth level="student">
 
-Topological data analysis studies features such as connected components and cycles. Betti numbers count independent homology classes, not just drawn loops.
+A simplicial complex builds a space from vertices, edges, triangles and higher-dimensional faces, including their boundaries. Boundary maps send each oriented simplex to a signed sum of its faces. A cycle is an edge combination whose vertex boundary vanishes. A cycle that bounds a filled face represents zero in first homology.
+
+In the lab, a path has no independent cycle. Closing the triangle adds one, and filling the triangle makes it a boundary, so the first Betti number returns to zero. The tool computes boundary-matrix ranks by classical elimination. A quantum TDA approach may use [phase estimation](/learn/phase-estimation/) on a combinatorial Laplacian to estimate its kernel dimension, with matrix [simulation](/learn/simulation/) and sampling costs. Encoding simplices, spectral gaps and normalization are essential assumptions.
 
 </Depth>
 
@@ -29,5 +30,5 @@ For a simplicial complex over the reals, $\beta_1=\dim\ker\partial_1-\operatorna
 </Depth>
 
 <Lab title="Edges and faces" intro="Add the last edge and optional face. Inspect boundary ranks and the first Betti number.">
-  <GateLab id="tda" lab={lab} />
+  <TopologyTriangle />
 </Lab>
