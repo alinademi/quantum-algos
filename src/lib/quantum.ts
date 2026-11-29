@@ -101,7 +101,10 @@ export const cnot = (s: State, control: number, target: number, n?: number) => c
 
 // ---- Measurement
 /** Probability that qubit q reads 1. */
-export const probOne = (s: State, q: number, n = Math.log2(s.length)) => s.reduce((t, a, i) => t + (bit(i, q, n) ? abs2(a) : 0), 0);
+export const probOne = (s: State, q: number, n = Math.log2(s.length)) => {
+  if (!Number.isInteger(n) || n < 1 || n > 30 || s.length !== 2 ** n || !validWire(q,n)) throw new RangeError('invalid state dimension or wire');
+  return s.reduce((t, a, i) => t + (bit(i, q, n) ? abs2(a) : 0), 0);
+};
 
 /** Measure qubit q: returns the result and the state after it (collapsed and renormalized). */
 export function measureQubit(s: State, q: number, rand: () => number, n = Math.log2(s.length)): { result: 0 | 1; state: State } {

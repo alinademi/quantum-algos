@@ -133,3 +133,13 @@ test('draw accepts and clamps only tiny probability roundoff', () => {
   assert.equal(q.draw([0.5+1e-16, 0.5-1e-16], () => 0.75), 1);
   for (const p of [[-2e-12,1+2e-12], [0.5,0.5+2e-10]]) assert.throws(() => q.draw(p, () => 0.5), RangeError);
 });
+
+test('probOne and measureQubit reject invalid wires and dimensions', () => {
+  const s = q.basis(2,0);
+  for (const wire of [-1,2,0.5,NaN,Infinity]) {
+    assert.throws(() => q.probOne(s,wire), RangeError);
+    assert.throws(() => q.measureQubit(s,wire,()=>0.5), RangeError);
+  }
+  assert.throws(() => q.probOne(s,0,3), RangeError);
+  assert.throws(() => q.measureQubit(s,0,()=>0.5,3), RangeError);
+});
