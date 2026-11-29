@@ -37,3 +37,11 @@ The 90 stops were rewritten to the same teaching standard as the preceding regio
 51 stops now use 36 dedicated visual tools; the remaining 39 retain the stepper because their sequence or distribution is the experiment. Shared code for the new tools is limited to controls, DOM/SVG drawing and formatting, not algorithm logic. Plots distinguish probabilities, signed amplitudes, eigenphases, errors, spectra, and classical benchmarks. Accessible names and accompanying numerical readouts are provided for the diagrams.
 
 The automated checks cover the teaching requirements, all legal simulator control combinations, and the custom client scripts (1,834 combinations and 313 button actions). The static build produces 198 pages, including all 90 rewritten stops, with no MathML errors in their generated HTML. These are not substitutes for a fresh real-browser and accessibility audit: the browser executable is missing in this environment. A separate scientific reviewer should review the revised prose and visual claims.
+
+## Follow-up scientific audit
+
+The follow-up audit sampled ten high-risk stops and identified six recurring patterns. This revision corrects the sampled scope, cost, classical baselines, links, and lab descriptions; revisits the engineer-level cost and assumptions of all 90 stops; and checks every prerequisite link against the built lessons or the curriculum map. Lab readouts now identify the initial state or classical input where previously missing. Trotter counts are distinguished before and after merging, and QSVT now exposes an actual tunable phase and its complex polynomial entry.
+
+Independent calculations in the Algorithms tests include the phase-estimation kernel and precision bound, modular order and gcd branches, amplitude-estimation Fourier interference, product-formula convergence, the QSVT polynomial, the VQE expectation and triangle QAOA objective, plus additional checks across all algorithm families. These supplement, rather than replace, the existing exhaustive control-combination checks.
+
+The full suite passes 2,149 tests, including 140 Algorithms-specific tests. The updated site must still receive a fresh independent scientific and real-browser accessibility review; no browser result is claimed for this revision.

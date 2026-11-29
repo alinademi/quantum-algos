@@ -36,3 +36,47 @@ test('SWAP-test probabilities provide the kernel over every selected angle pair'
   close(2*s.distribution!.p[0]-1,Math.cos((deg(x)-deg(y))/2)**2);
  }
 });
+test('data encoding and generative distributions follow independent normalization and rotation laws',()=>{
+ for(const pair of ['1,0','0,1','1,1','0.5,1','1,0.5','0.25,0.25']){
+  const [a,b]=pair.split(',').map(Number),s=run('data-encoding',{pair});close(probs(s[0].state!)[2*Math.round(a)+Math.round(b)],1);
+  close(probs(s[1].state!)[3],Math.sin(a/2)**2*Math.sin(b/2)**2);close(probs(s[2].state!)[0],a*a/(a*a+b*b));
+ }
+ for(const theta of [0,30,60,90,120,150,180]){
+  const s=last('quantum-generative',{theta:String(theta)}),p=probs(s.state!);close(p[3],Math.sin(theta*Math.PI/360)**2);close(p[1]+p[2],0);
+ }
+});
+test('qPCA phase probabilities, recommendation weights and collective SWAP agree with references',()=>{
+ const phase=(M:number,phi:number,y:number)=>{const d=phi-y/M;return Math.abs(Math.sin(Math.PI*d))<1e-12?1:(Math.sin(Math.PI*M*d)/(M*Math.sin(Math.PI*d)))**2;};
+ for(const p of [.125,.25,.3,.5,.75])for(const u of ['0','1'])for(const n of [2,3,4,5]){
+  const M=2**n,s=last('qpca',{p:String(p),u,n:String(n)});s.distribution!.p.forEach((q,y)=>close(q,phase(M,u==='0'?p:1-p,y)));
+ }
+ for(const u of ['1,0','0,1','1,1','1,-1','-1,1']){
+  const [a,b]=u.split(',').map(Number),s=last('recommendation',{u}).distribution!.p;
+  [a*a,b*b,(a+b)**2,(a-b)**2].forEach((w,i)=>close(s[i],w/(3*(a*a+b*b))));
+ }
+ for(const p of [0,.25,.5,.75,1])close(last('quantum-data-advantage',{p:String(p)}).distribution!.p[1],p*(1-p));
+});
+test('Monte Carlo and pricing payoffs and phase distribution agree with independent model',()=>{
+ const odds=(M:number,p:number,y:number)=>{const phase=Math.asin(Math.sqrt(p))/Math.PI,k=(f:number)=>{const d=f-y/M;return Math.abs(Math.sin(Math.PI*d))<1e-12?1:(Math.sin(Math.PI*M*d)/(M*Math.sin(Math.PI*d)))**2;};return (k(phase)+k(1-phase))/2;};
+ for(const a of [0,.25,.5,1])for(const b of [0,.5,.75,1])for(const M of [4,8,16,32]){
+  const s=run('mc-speedup',{a:String(a),b:String(b),m:String(M)});close(value(s[0],'Exact mean'),(a+b)/2);s[1].distribution!.p.forEach((x,y)=>close(x,odds(M,(a+b)/2,y)));
+ }
+ for(const K of [80,90,100,110,120])for(const M of [4,8,16,32]){
+  const s=last('option-pricing',{K:String(K),m:String(M)}),price=(Math.max(80-K,0)+Math.max(120-K,0))/2;close(value(s,'Exact model value'),price);s.distribution!.p.forEach((x,y)=>close(x,odds(M,price/40,y)));
+ }
+});
+test('two-state Markov recurrence and RCS first layer match independent probabilities',()=>{
+ for(const p of [.01,.05,.1,.25,.5])for(const t of [0,1,5,10,50]){
+  let a=1;for(let i=0;i<t;i++)a=(1-p)*a+p*(1-a);
+  const steps=run('markov-speedup',{p:String(p),t:String(t)});close(steps[0].distribution!.p[0],a);close(Math.cos(value(steps[1],'Phase gap')/2),1-2*p,1e-5);
+ }
+ for(const seed of [1,2,3,4,5]){
+  let x=seed;const next=()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x>>>16;};
+  const one=Array.from({length:4},()=>{const k=next()%3,theta=(next()%8+1)*Math.PI/8;return k===2?0:Math.sin(theta/2)**2;});
+  const p=probs(last('rcs',{seed:String(seed),layers:'1'}).state!);
+  for(let i=0;i<16;i++){
+   const bits=[(i>>3)&1,(i>>2)&1,(i>>1)&1,i&1];bits[1]^=bits[0];bits[3]^=bits[2];
+   close(p[i],bits.reduce((q,b,j)=>q*(b?one[j]:1-one[j]),1));
+  }
+ }
+});

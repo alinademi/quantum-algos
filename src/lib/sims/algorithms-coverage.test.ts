@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { stops, learnMore } from '../curriculum.ts';
+import { stops, learnMore, href } from '../curriculum.ts';
 import { defaults, type Lab } from './gate-lab.ts';
 
 test('all 90 planned Algorithm stops have three depths, reading, and a working lab', async () => {
@@ -30,6 +30,7 @@ test('all 90 planned Algorithm stops have three depths, reading, and a working l
   assert.ok(lab.controls.length>0 && lab.controls.every(c=>c.options.length>1),id);
   const first=lab.run(defaults(lab));
   assert.ok(first.length>0,id);
+  if(mdx.includes('<GateLab '))assert.ok(first[0].start||first[0].state,id+' explicit preparation or state');
   const combinations=(i=0,v:Record<string,string>={}):Record<string,string>[]=>i===lab.controls.length?[v]:lab.controls[i].options.flatMap(o=>combinations(i+1,{...v,[lab.controls[i].key]:o.value}));
   for(const v of combinations())for(const step of lab.run(v)){
    if(step.state)assert.ok(Number.isInteger(Math.log2(step.state.length)),id+': state dimension');
@@ -51,10 +52,12 @@ test('Algorithms teaching levels, links, and math notation follow the stop stand
    const words=prose.replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').trim().split(/\s+/).length;
    assert.ok(words>=80 && words<=150,id+': '+depth+' word count '+words);
   }
-  const links=[...source.matchAll(/\]\(\/learn\/([^/)]+)\/\)/g)].map(m=>m[1]);
-  assert.ok(new Set(links).size>=2,id+': two distinct stop links');
-  assert.ok(links.some(link=>ids.includes(link)&&link!==id),id+': link to another Algorithms stop');
-  for(const link of links)assert.ok(stops.has(link)&&link!==id,id+': valid stop link '+link);
+  const links=[...source.matchAll(/\]\((\/learn\/([^/)]+)\/|\/map\/#([^/)]+))\)/g)];
+  const targets=links.map(m=>m[2]??m[3]);
+  assert.ok(new Set(targets).size>=2,id+': two distinct stop links');
+  assert.ok(targets.some(link=>ids.includes(link)&&link!==id),id+': link to another Algorithms stop');
+  for(const link of links){const target=link[2]??link[3];assert.ok(stops.has(target)&&target!==id,id+': valid stop link '+target);assert.equal(link[1],href(target),id+': current link destination '+target);}
+  for(const need of stops.get(id)!.needs)assert.ok(targets.includes(need),id+': prerequisite link '+need);
   assert.ok(!source.includes('\\begin{pmatrix}'),id+': forbidden matrix notation');
  }
 });

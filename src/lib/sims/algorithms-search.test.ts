@@ -22,3 +22,63 @@ test('Szegedy walk preserves norm and inner products; Johnson marks contain the 
  for(const r of [2,3,4,5,6])close(value(last('element-distinctness',{r:String(r),pattern:'One pair'}),'Marked fraction'),r*(r-1)/(8*7),1e-6);
  assert.equal(value(last('graph-queries',{graph:'Two components'}),'Connected components'),2);
 });
+test('amplitude-estimation lab agrees with explicit controlled Grover powers and satisfies BHMT error bound',()=>{
+ for(const p of [0,.1,.25,.5,.8,1])for(const t of [3,4,5,6]){
+  const M=2**t,theta=Math.asin(Math.sqrt(p)),result=last('amplitude-estimation',{p:String(p),t:String(t)}).distribution!.p;
+  // Prepare A=RY(2θ) on |0>, explicitly apply the real Q rotation to
+  // each phase branch, and evaluate the inverse Fourier sum independently.
+  const qcos=Math.cos(2*theta),qsin=Math.sin(2*theta),targets:number[][]=[];
+  let a=Math.cos(theta),b=Math.sin(theta);
+  for(let k=0;k<M;k++){targets.push([a,b]);[a,b]=[qcos*a-qsin*b,qsin*a+qcos*b];}
+  for(let y=0;y<M;y++){
+   let expected=0;
+   for(let j=0;j<2;j++){
+    let re=0,im=0;
+    for(let k=0;k<M;k++){const angle=-2*Math.PI*k*y/M;re+=targets[k][j]*Math.cos(angle)/M;im+=targets[k][j]*Math.sin(angle)/M;}
+    expected+=re*re+im*im;
+   }
+   close(result[y],expected,1e-10);
+  }
+  const bound=2*Math.PI*Math.sqrt(p*(1-p))/M+Math.PI**2/M**2;
+  const good=result.reduce((s,q,y)=>s+(Math.abs(Math.sin(Math.PI*y/M)**2-p)<=bound+1e-12?q:0),0);
+  if(good<8/Math.PI**2-1e-10)throw Error('BHMT guarantee violated');
+ }
+});
+test('amplification and counting agree with exact two-sector and phase-grid limits',()=>{
+ for(const p of [0,.01,.1,.25,.5,1])for(const rounds of [0,1,2,3,4,5,8])
+  close(probs(last('amplitude-amplification',{p:String(p),rounds:String(rounds)}).state!)[1],Math.sin((2*rounds+1)*Math.asin(Math.sqrt(p)))**2);
+ for(const M of [0,4,16])for(const t of [3,4,5]){
+  const p=last('quantum-counting',{M:String(M),t:String(t)}).distribution!.p,K=2**t;
+  if(M===0||M===16)close(p[M===0?0:K/2],1);
+  else {const phase=Math.asin(Math.sqrt(M/16))/Math.PI;const d=(phi:number,y:number)=>{const x=phi-y/K;return Math.abs(Math.sin(Math.PI*x))<1e-12?1:(Math.sin(Math.PI*K*x)/(K*Math.sin(Math.PI*x)))**2;};p.forEach((q,y)=>close(q,(d(phase,y)+d(1-phase,y))/2));}
+ }
+});
+test('minimum and collision predicates mark exactly the intended indices',()=>{
+ const vals=[9,4,6,1,8,3,1,7];
+ for(let i=0;i<8;i++)for(const j of [0,1,2,3,4]){
+  const m=vals.filter(x=>x<vals[i]).length,s=probs(last('minimum-finding',{i:String(i),j:String(j)}).state!);
+  close(s.reduce((sum,p,k)=>sum+(vals[k]<vals[i]?p:0),0),Math.sin((2*j+1)*Math.asin(Math.sqrt(m/8)))**2);
+ }
+ for(const k of [1,2,4,8])for(const j of [0,1,2,3,4]){
+  const s=probs(last('collision-finding',{k:String(k),j:String(j)}).state!);
+  close(s.reduce((sum,p,i)=>sum+((i%2===1&&i<2*k)?p:0),0),Math.sin((2*j+1)*Math.asin(Math.sqrt(k/16)))**2);
+ }
+});
+test('backtracking exact tree count and classical graph/formula benchmarks',()=>{
+ const choose=(n:number,k:number)=>{let x=1;for(let i=0;i<k;i++)x=x*(n-i)/(i+1);return x;};
+ for(const depth of [4,6,8,10])for(const max of [1,2,3,4]){
+  const count=(d:number)=>Array.from({length:Math.min(d,max)+1},(_,i)=>choose(d,i)).reduce((a,b)=>a+b,0);
+  const s=last('backtracking',{depth:String(depth),max:String(max)});close(value(s,'Full valid leaves'),count(depth));close(value(s,'Visited vertices T'),1+2*Array.from({length:depth},(_,i)=>count(i)).reduce((a,b)=>a+b,0));
+ }
+ for(const [graph,m] of [['Complete',10],['Cycle',0],['Path',0],['Cycle plus chord',1]] as const)for(const j of [0,1,2,3,4]){
+  const s=last('triangle-finding',{graph,rounds:String(j)});close(value(s,'Marked fraction'),m/10);close(value(s,'Ideal Grover success'),Math.sin((2*j+1)*Math.asin(Math.sqrt(m/10)))**2,1e-6);
+ }
+ for(const d of [2,3,4,5])for(const pattern of ['All zero','All one','Alternating','First half one']){
+  const s=last('nand-tree',{d:String(d),pattern});const rec=(a:number[]):number=>a.length===1?a[0]:+(rec(a.slice(0,a.length/2))===0||rec(a.slice(a.length/2))===0);
+  const a=Array.from({length:2**d},(_,i)=>pattern==='All zero'?0:pattern==='All one'?1:pattern==='Alternating'?i%2:+(i<2**(d-1)));close(value(s,'Parent bits'),rec(a));
+ }
+});
+test('coined walk initial and one-step odds and welded column dimensions',()=>{
+ const p=last('quantum-walks',{steps:'1',coin:'+'}).distribution!.p;close(p[7],1);close(p[9],0);
+ for(const d of [2,3,4,5]){const s=last('glued-trees',{d:String(d),time:'0'});close(s.distribution!.p[0],1);close(value(s,'Total vertices'),2*(2**(d+1)-1));}
+});
