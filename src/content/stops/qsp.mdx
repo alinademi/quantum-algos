@@ -11,7 +11,7 @@ import SpectralCurve from '../../components/tools/SpectralCurve.astro';
 
 <Depth level="kid">
 
-Imagine that a little turning machine contains a hidden number between minus one and one. You can send a wave through it once, twice, or many times. Each pass turns the wave by the same angle. By adding chosen phase changes between passes, the final number you read from an amplitude can follow a new curve rather than the original input number. For example, two identical turns give a curve with a bend in it. In the lab, change the hidden number, the number of turns, and the phase between turns. The final amplitude can be negative as well as positive. This isn't a calculator that returns any requested formula for free: the curve must fit the rules of quantum rotations.
+Imagine that a little turning machine contains a hidden number between minus one and one. You can send a wave through it once, twice, or many times. Each pass turns the wave by the same angle. By adding chosen phase changes between passes, the final number you read from an amplitude can follow a new curve rather than the original input number. For example, two identical turns give a curve with a bend in it. In the lab, change the hidden number, the number of turns, and the phase between turns. The final amplitude can be negative as well as positive. This is quantum signal processing: by choosing phase changes carefully, we can build many different curves made from powers of the hidden number, but the curve must fit the rules of quantum rotations.
 
 </Depth>
 
@@ -25,7 +25,7 @@ Quantum signal processing interleaves signal uses with chosen [phase rotations](
 
 <Depth level="engineer">
 
-With $W(x)=xI+i\sqrt{1-x^2}X$, $\langle0|W(x)^d|0\rangle=T_d(x)=\cos(d\arccos x)$. General QSP interleaves W with Z phases to synthesize polynomial matrix entries satisfying unitarity and parity conditions. The lab interleaves $e^{-iφ Z}$ with W; the Chebyshev identity is shown for zero intermediate phase. It computes exact matrix products; it does not solve the general phase-finding problem.
+With $W(x)=xI+i\sqrt{1-x^2}X$, $\langle0|W(x)^d|0\rangle=T_d(x)=\cos(d\arccos x)$. General QSP interleaves W with Z phases, for example $U_\Phi(x)=e^{i\phi_0 Z}\prod_{j=1}^{d}(W(x)e^{i\phi_j Z})$. The top entry P(x) is a complex polynomial of degree at most d and parity d, bounded by one on [−1,1]. Its companion off-diagonal factor Q has degree at most d−1 and opposite parity, with $|P(x)|^2+(1-x^2)|Q(x)|^2=1$ on that interval. The unitarity equation and degree/parity conditions characterize admissible pairs (P,Q) in this convention (Martyn et al., 2021). Admissible phases implement the polynomial coherently; general bounded real polynomials need the appropriate parity decomposition or extra ancilla construction. The lab interleaves $e^{-iφ Z}$ with W; the Chebyshev identity is shown for zero intermediate phase. It computes exact matrix products; it does not solve the general phase-finding problem.
 
 A degree-d admissible polynomial uses d signal calls and O(d) single-qubit phase operations. Selecting phases and supplying the signal unitary have separate costs. Classical evaluation of a degree-d scalar polynomial also takes O(d) arithmetic operations; the quantum value is transforming amplitudes coherently, not scalar arithmetic acceleration.
 
@@ -33,6 +33,6 @@ Prerequisites used by this method: [Rotation gates](/learn/rotations/), [Phase k
 
 </Depth>
 
-<Lab title="Build a signal polynomial" intro="Change x, signal uses and intermediate phase; inspect the complex polynomial entry (Chebyshev at zero phase).">
+<Lab title="Build a signal polynomial" intro="Choose x at five values from −1 to 1, 1 to 5 signal uses, and an intermediate Z phase (0 to π/2). Inspect the exact real and imaginary entry across x, not sampled probabilities. Zero phase gives Chebyshev.">
   <SpectralCurve mode="qsp" />
 </Lab>
