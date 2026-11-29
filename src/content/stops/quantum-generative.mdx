@@ -1,6 +1,6 @@
 ---
 description: "Learn a distribution by tuning the amplitudes of a quantum circuit."
-answer: "A Born machine generates samples from its measurement probabilities."
+answer: "Quantum generative models learn a distribution; a Born machine trains a parameterized circuit and samples its Born probabilities, while other models use adversarial or thermal-state methods."
 myth:
   claim: "A quantum generator gives direct access to every generated probability."
   truth: "Measurements yield individual samples; learning and probability estimation need resources."
@@ -30,7 +30,7 @@ Apply $R_Y(\theta)$ followed by CNOT to two zero qubits. Only 00 and 11 occur, w
 
 One ideal Born-machine sample costs one circuit preparation and measurement; estimating a bounded event probability to error ε needs O(1/ε²) independent samples without coherent amplitude estimation. Fitting a complete distribution may require exponentially many outcomes or training resources; classical generative models are strong baselines.
 
-Prerequisites used by this method: [Measurement](/learn/measurement/).
+Prerequisites used by this method: [Measurement](/learn/measurement/). Other model families include quantum generative adversarial networks (GANs), trained against a discriminator, and quantum Boltzmann machines, which use thermal-state distributions.
 
 </Depth>
 
