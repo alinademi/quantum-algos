@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/vqe.ts';
+import EnergyLandscape from '../../components/tools/EnergyLandscape.astro';
 
 <Depth level="kid">
 
-A state has an energy. Change its preparation to search for the lowest energy possible.
+Imagine a system whose energy depends on how you prepare its wave. Some preparations waste energy, while others get closer to its lowest possible energy. A quantum experiment can test a preparation and estimate its average energy. A normal computer changes the settings to seek a lower energy. Even a fairly good try may still be above the true lowest level. In the lab, choose the strengths of two little forces acting on a qubit and turn the trial dial. The display shows both the trial energy and the actual lowest energy for this small case. The gap between them tells you how far the current try is from ideal. Large molecules are far harder to check exactly.
 
 </Depth>
 
 <Depth level="student">
 
-VQE estimates Hamiltonian expectation values on trial states and tunes parameters classically. Exact energies obey the variational principle.
+VQE minimizes the expected energy of a parameterized state under a Hamiltonian H. The variational principle says that an exact expectation of H on a normalized trial state is never below its smallest eigenvalue.
+
+Take the lab's H = aX + bZ and a trial state RY(θ)|0⟩. Measure X and Z in separate experiments, then weight their averages with a and b. The trial energy is a sin θ + b cos θ, with exact lower bound −√(a²+b²). Change the angle to approach that bound. Here the [ansatz](/learn/ansatz/) is expressive enough for a ground state, although the discrete knob grid may not hit the exact angle. Real [electronic-structure](/learn/electronic-structure/) problems can involve many Pauli terms, imperfect optimizers and noisy estimates, so reported energies need validation.
 
 </Depth>
 
@@ -29,5 +30,5 @@ For $H=aX+bZ$, eigenvalues are $\pm\sqrt{a^2+b^2}$. The trial $R_Y(\theta)|0\ran
 </Depth>
 
 <Lab title="Trial energy" intro="Change the interaction and trial angle. Compare with the exact eigenvalue and variational gap.">
-  <GateLab id="vqe" lab={lab} />
+  <EnergyLandscape mode="vqe" />
 </Lab>
