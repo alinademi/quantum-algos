@@ -7,7 +7,7 @@ const here = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.p
   <Brand />
   <nav aria-label="Main">
     {nav.map((n) => <a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
-    <a class="btn btn-sm" href="/learn/superposition/">Try superposition</a>
+    <a class="btn btn-sm" href="/learn/probabilistic-bits/">Start with probabilistic bits</a>
   </nav>
 </header>
 
