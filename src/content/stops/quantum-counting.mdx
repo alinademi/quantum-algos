@@ -27,6 +27,8 @@ Think of that rotation as a clock whose speed is unknown. Apply [phase estimatio
 
 For $0<M<N$, a uniform input has equal squared overlap with the two Grover eigenvectors. The counting-register distribution is the equal mixture of standard QPE at $\theta/\pi$ and $1-\theta/\pi$. The cases M=0,N reduce to a single phase (0 or 1/2). The lab uses the exact mixture at finite t and displays the count estimate for every measured y; it is not guaranteed to be an integer.
 
+With N inputs and M marked and t phase bits (K=2^t bins), K−1 controlled Grover calls give a count error bounded by 2π√(M(N−M))/K+π²N/K² with probability at least 8/π². Classical independent uniform checks need Θ(1/ε²) samples for worst-case additive fraction error ε at fixed confidence, before finite-population exhaustion. Exact count and rare-mark regimes have different costs.
+
 </Depth>
 
 <Lab title="Count by measuring a phase" intro="Change M and phase bits; see phase outcomes and their decoded number estimates.">
