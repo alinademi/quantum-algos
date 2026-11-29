@@ -1,0 +1,38 @@
+---
+import AlgorithmControls from './AlgorithmControls.astro';
+import {lab as variational} from '../../lib/sims/variational.ts';
+import {lab as vqe} from '../../lib/sims/vqe.ts';
+import {lab as vqd} from '../../lib/sims/vqd.ts';
+const labs={variational,vqe,vqd};
+interface Props{mode:keyof typeof labs}
+const {mode}=Astro.props;
+---
+<qce-energy-landscape class="tool algorithm-tool" data-mode={mode}>
+ <AlgorithmControls lab={labs[mode]}/>
+ <div class="algorithm-legend"><span><i></i>{mode==='vqd'?'Physical energy':'Energy'}</span>{mode==='vqd'?<span><i class="other"></i>Penalized objective</span>:mode==='vqe'?<span><i class="other"></i>Exact lower bound</span>:<span><i class="other"></i>Optimizer path</span>}</div>
+ <svg class="algorithm-picture" role="img" aria-label="Objective landscape and trial points over one turn of the rotation"></svg>
+ <p class="algorithm-status tool-readout" aria-live="polite"></p>
+ <p class="note">This is the exact noiseless one-qubit objective. Angles on the plot are wrapped to one turn. For the variational optimizer, connected markers indicate successive classical updates, not continuous quantum evolution.</p>
+ <details><summary>Trial values and objective</summary><dl class="algorithm-data"></dl></details>
+</qce-energy-landscape>
+<script>
+ import {lab as variational} from '../../lib/sims/variational.ts';
+ import {lab as vqe} from '../../lib/sims/vqe.ts';
+ import {lab as vqd} from '../../lib/sims/vqd.ts';
+ import {connect,select,linePlot,rows,fmt,hot} from '../../lib/algorithm-ui.ts';
+ import {row,deg} from '../../lib/sims/gate-lab.ts';
+ const labs={variational,vqe,vqd},wrap=(a:number)=>((a%(2*Math.PI)+2*Math.PI)%(2*Math.PI))*180/Math.PI;
+ class EnergyLandscape extends HTMLElement{connectedCallback(){const mode=this.dataset.mode as keyof typeof labs,lab=labs[mode],s=select<SVGSVGElement>(this,'svg');connect(this,lab,v=>{
+  const steps=lab.run(v),end=steps.at(-1)!,a=mode==='vqe'?+v.a:0,b=mode==='vqe'?+v.b:mode==='vqd'?-1:1,beta=mode==='vqd'?+v.beta:0,energy=(t:number)=>a*Math.sin(t)+b*Math.cos(t),objective=(t:number)=>energy(t)+beta*Math.cos(t/2)**2;
+  const xs=Array.from({length:101},(_,i)=>i*3.6),base=xs.map(x=>({x,y:energy(deg(x))})),extra=xs.map(x=>({x,y:mode==='vqe'?-Math.hypot(a,b):objective(deg(x))}));
+  let marks,curves=[{points:base},...(mode==='variational'?[]:[{points:extra,dash:true}])],details;
+  if(mode==='variational'){
+   let t=+v.theta;const path=steps.map((_,i)=>{const p={x:wrap(t),y:energy(t)};t+=+v.rate*Math.sin(t);return p;});
+   marks=path;curves.push({points:path,dash:true});details=steps.flatMap((st,i)=>st.rows!.map(r=>row('Iteration '+i+': '+r.label,r.value)));
+   select(this,'.algorithm-status').textContent='After 12 updates: '+end.rows!.map(r=>r.label+' '+r.value).join('; ')+'.';
+  }else{const theta=deg(v.theta);marks=[{x:+v.theta,y:mode==='vqd'?objective(theta):energy(theta)}];details=end.rows!;select(this,'.algorithm-status').textContent=end.rows!.map(r=>r.label+': '+r.value).join('; ')+'.';}
+  const ys=[...base,...extra].map(p=>p.y),lo=Math.floor(Math.min(...ys)-.1),hi=Math.ceil(Math.max(...ys)+.1);
+  linePlot(s,curves,{x0:0,x1:360,y0:lo,y1:hi},'Trial angle (degrees)','Objective value',marks);rows(select(this,'dl'),details);
+ });}}
+ if(!customElements.get('qce-energy-landscape'))customElements.define('qce-energy-landscape',EnergyLandscape);
+</script>
