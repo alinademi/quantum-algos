@@ -11,13 +11,13 @@ import GroverRotation from '../../components/tools/GroverRotation.astro';
 
 <Depth level="kid">
 
-Suppose a machine produces a useful answer only about one time in ten. You could run it over and over until it succeeds. A quantum machine that can also run its steps backward has another option. Imagine two directions, one for good answers and one for bad ones. Its starting arrow leans a little toward the good direction. Two mirror-like operations turn that arrow a little farther toward good. Repeat, and it grows more likely that the final measurement will be useful. In the lab, change the starting chance and the number of turns. A small chance needs more turns, and too many turns can spoil the gain. Zero starting chance cannot be amplified this way.
+Suppose a machine produces a useful answer only about one time in ten. You could run it over and over until it succeeds. A quantum machine that can also run its steps backward has another option: amplitude amplification. Imagine two directions, one for good answers and one for bad ones. Its starting arrow leans a little toward the good direction. Two mirror-like operations turn that arrow a little farther toward good. Repeat, and it grows more likely that the final measurement will be useful. In the lab, change the starting chance and the number of turns. For a one-in-100 chance, it takes on the order of ten quantum turns rather than about 100 ordinary trials. Too many turns can spoil the gain. Zero starting chance cannot be amplified this way.
 
 </Depth>
 
 <Depth level="student">
 
-[Grover](/learn/grover/) starts with a uniform state, but the same idea works when a reversible preparation A has any initial success chance p. Split its output into a good part and a bad part. If p is 1/4, imagine an arrow making a 30-degree angle with the bad direction. The good probability is the square of its vertical component.
+Amplitude amplification generalizes [Grover](/learn/grover/): it works even when a reversible preparation A has a nonuniform output with initial success chance p. Split its output into a good part and a bad part. If p is 1/4, imagine an arrow making a 30-degree angle with the bad direction. The good probability is the square of its vertical component.
 
 Flip the sign of the good part, then reflect about the starting state by using A and its inverse. Together they rotate the arrow by twice its initial angle. In this example one round brings it to 90 degrees, giving certain success. Try smaller p in the lab; the needed round count grows roughly like 1/√p. This requires coherent operations, not ordinary random samples. [Amplitude estimation](/learn/amplitude-estimation/) measures this rotation.
 
@@ -25,9 +25,9 @@ Flip the sign of the good part, then reflect about the starting state by using A
 
 <Depth level="engineer">
 
-For $0<p<1$ and normalized good and bad components, $A|0\rangle=\cos\theta|B\rangle+\sin\theta|G\rangle$, where $\theta=\arcsin\sqrt p$. The two reflections give angle $(2j+1)\theta$ after j iterations. This requires coherent reversible preparation, its adjoint and a good-state reflection, not just access to ordinary independent samples. At p=0 success stays zero, while at p=1 success stays one.
+For $0<p<1$ and normalized good and bad components, $A|0\rangle=\cos\theta|B\rangle+\sin\theta|G\rangle$, where $\theta=\arcsin\sqrt p$. With good projector $\Pi_G$, the round is $Q=A(2|0\rangle\langle0|-I)A^\dagger(I-2\Pi_G)$. It gives angle $(2j+1)\theta$ after j iterations and success probability $\sin^2((2j+1)\theta)$. This requires coherent reversible preparation, its adjoint and a good-state reflection, not just access to ordinary independent samples. At p=0 success stays zero, while at p=1 success stays one.
 
-For small positive known p, select j near π/(4 arcsin √p)−1/2: O(1/√p) coherent rounds reach high success, versus Θ(1/p) independent classical trials. Unknown p needs adaptive schedules; amplitude amplification is a query improvement, not free preparation or an arbitrary classical algorithm speedup.
+For small positive known p, select j near π/(4 arcsin √p)−1/2: O(1/√p) coherent rounds reach high success, versus Θ(1/p) independent classical trials. [Brassard et al. (2002)](https://arxiv.org/abs/quant-ph/0005055) give an expected O(1/√p) cost even for unknown p using randomized round counts and increasing search scales. Amplitude amplification is a query improvement, not free preparation or an arbitrary classical algorithm speedup.
 
 </Depth>
 
