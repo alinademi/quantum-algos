@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/qnn.ts';
 
 <Depth level="kid">
 
-Show a circuit a number, turn a training dial and read a prediction.
+Imagine a small machine that guesses a label from a number. It has one knob for the input number and another adjustable knob that controls its answer. You can compare the guessed probability with the correct label, and give the machine a penalty when they disagree. A learning method tries to change the adjustable knob to make those penalties smaller across many examples. A quantum circuit can act as such a machine. In the lab, change the input and the weight separately and watch the predicted chance. The result is not a hidden thought or an intelligent decision; it is a measurement probability. Training a useful model still takes good examples and a suitable optimizer.
 
 </Depth>
 
 <Depth level="student">
 
-Parameterized quantum circuits can form machine-learning models with a classical loss and optimizer. Here an input rotation feeds a trainable two-qubit model.
+A quantum neural network may be a parameterized circuit that maps data-encoded states to measured predictions. Here the input x rotates qubit 0, a CNOT connects it to qubit 1, and a trainable Y rotation with angle θ acts on qubit 1.
+
+Read qubit 1. Its probability of 1 is (1−cos x cos θ)/2. If x = 0, the prediction depends on θ; if x = 90 degrees, changing θ alone leaves the prediction at one half in this particular model. Compare the prediction to the selected binary label using squared loss. A classical training loop would update angles across a training set, potentially using [parameter shift](/learn/parameter-shift/). This lab shows one forward pass, with [data encoding](/learn/data-encoding/) and [variational gates](/learn/variational/), not an advantage claim.
 
 </Depth>
 
