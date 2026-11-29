@@ -29,8 +29,8 @@ const {mode}=Astro.props;
   if(mode==='variational'){
    let t=+v.theta;const path=steps.map((_,i)=>{const p={x:wrap(t),y:energy(t)};t+=+v.rate*Math.sin(t);return p;});
    marks=path;curves.push({points:path,dash:true});details=steps.flatMap((st,i)=>st.rows!.map(r=>row('Iteration '+i+': '+r.label,r.value)));
-   select(this,'.algorithm-status').textContent='After 12 updates: '+end.rows!.map(r=>r.label+' '+r.value).join('; ')+'.';
-  }else{const theta=deg(v.theta);marks=[{x:+v.theta,y:mode==='vqd'?objective(theta):energy(theta)}];details=end.rows!;select(this,'.algorithm-status').textContent=end.rows!.map(r=>r.label+': '+r.value).join('; ')+'.';}
+   select(this,'.algorithm-status').textContent='Start: |0⟩ before trial rotations. After 12 updates: '+end.rows!.map(r=>r.label+' '+r.value).join('; ')+'.';
+  }else{const theta=deg(v.theta);marks=[{x:+v.theta,y:mode==='vqd'?objective(theta):energy(theta)}];details=end.rows!;select(this,'.algorithm-status').textContent='Start: |0⟩ before the trial rotation. '+end.rows!.map(r=>r.label+': '+r.value).join('; ')+'.';}
   const ys=[...base,...extra].map(p=>p.y),lo=Math.floor(Math.min(...ys)-.1),hi=Math.ceil(Math.max(...ys)+.1);
   linePlot(s,curves,{x0:0,x1:360,y0:lo,y1:hi},'Trial angle (degrees)','Objective value',marks);rows(select(this,'dl'),details);
  });}}

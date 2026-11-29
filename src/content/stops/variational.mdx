@@ -27,8 +27,12 @@ The lab uses ordinary gradient descent with a chosen learning rate. Starting at 
 
 For $R_Y(\theta)|0\rangle$ and $H=Z$, $E(\theta)=\cos\theta$ and $E'(\theta)=-\sin\theta$. The update is $\theta\leftarrow\theta+\eta\sin\theta$. Stationary points include both the minimum and maximum. Tune the learning rate and initialization.
 
+For bounded measurement outcomes, estimating an objective to error ε takes O(1/ε²) independent shots at fixed confidence. Each classical optimization step needs circuit evaluations (often scaling with parameter count); more iterations and hardware overhead add cost. Classical simulation/optimization can be efficient for structured circuits, and no generic variational speedup is proved.
+
+Prerequisites used by this method: [Rotation gates](/learn/rotations/), [Reading a circuit](/learn/circuits/).
+
 </Depth>
 
-<Lab title="Gradient descent steps" intro="Watch the state and energy at every update, including stationary starts.">
+<Lab title="Gradient descent steps" intro="Watch the trial angle and energy at every update, including stationary starts.">
   <EnergyLandscape mode="variational" />
 </Lab>
