@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/collision-finding.ts';
 
 <Depth level="kid">
 
-Imagine labels on cards, with exactly two cards of each label. Put some cards on a table. Instead of comparing every remaining card, mark the ones whose labels match the table. A quantum search speeds up finding a match.
+A big wall of drawers has hidden labels. Your task is to find two different drawers with the same label. Suppose the labels were assigned in pairs, but you do not know the pairing. One plan is to open a small group of drawers and keep their labels on a list. If there is already a match, you are done. Otherwise look for any other drawer with one of those labels. The longer your list, the easier the second search becomes, but building it takes effort. Quantum search helps with that second part. Try changing the number of stored labels in the lab to see the tradeoff. This is a puzzle about repeated labels, not about finding a particular label.
 
 </Depth>
 
 <Depth level="student">
 
-The algorithm queries and stores k distinct sampled inputs. If their outputs already collide, it is done. Otherwise a two-to-one function has k matching partners elsewhere. Search for one using Grover with about √(N/k) more queries. Balance k and that search cost near N^(1/3). Storage and membership tests also cost resources.
+Assume a black-box function on N inputs is promised to be one-to-one or two-to-one. In the two-to-one case, query k distinct inputs and store their output labels with the input indices. If there is a duplicate in this table, a collision has already been found.
+
+Otherwise each stored label has exactly one other input with that label. Mark those k partners outside the table and use [Grover search](/learn/grover/). The query scale is k plus √(N/k). A small table is cheap to build but hard to match; a large table reverses that tradeoff. Balancing the terms at k of order N^(1/3) gives the standard collision-query scale. The lab uses a deliberately paired function so the tradeoff is visible. Compare [element distinctness](/learn/element-distinctness/), which has a different promise.
 
 </Depth>
 
