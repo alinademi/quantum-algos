@@ -82,3 +82,28 @@ test('coined walk initial and one-step odds and welded column dimensions',()=>{
  const p=last('quantum-walks',{steps:'1',coin:'+'}).distribution!.p;close(p[7],1);close(p[9],0);
  for(const d of [2,3,4,5]){const s=last('glued-trees',{d:String(d),time:'0'});close(s.distribution!.p[0],1);close(value(s,'Total vertices'),2*(2**(d+1)-1));}
 });
+
+test('full randomly welded binary trees agree with reduced column evolution away from time zero',()=>{
+ // Two complete binary trees, independent vertex labels and a shuffled alternating leaf cycle.
+ // Use sparse real/imaginary RK4 directly on the full graph, not the column Hamiltonian or evolve().
+ for(const depth of [2,3,4]){
+  const m=2**(depth+1)-1,n=2*m,leaf=2**depth-1,adj=Array.from({length:n},()=>[] as number[]);
+  const edge=(i:number,j:number)=>{adj[i].push(j);adj[j].push(i);};
+  for(const off of [0,m])for(let i=1;i<m;i++)edge(off+i,off+Math.floor((i-1)/2));
+  let seed=depth+39;
+  const shuffled=(off:number)=>{const a=Array.from({length:2**depth},(_,i)=>off+leaf+i);for(let i=a.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;};
+  const left=shuffled(0),right=shuffled(m);left.forEach((x,i)=>{edge(x,right[i]);edge(right[i],left[(i+1)%left.length]);});
+  const deriv=(s:number[])=>Array.from({length:2*n},(_,i)=>i<n?adj[i].reduce((v,j)=>v+s[j+n],0):-adj[i-n].reduce((v,j)=>v+s[j],0));
+  const shift=(s:number[],k:number[],a:number)=>s.map((x,i)=>x+a*k[i]);
+  const dt=1/400;let s=Array(2*n).fill(0) as number[];s[0]=1;
+  for(let k=1;k<=6*400;k++){
+   const a=deriv(s),b=deriv(shift(s,a,dt/2)),c=deriv(shift(s,b,dt/2)),d=deriv(shift(s,c,dt));
+   s=s.map((x,i)=>x+dt*(a[i]+2*b[i]+2*c[i]+d[i])/6);
+   if(k%400!==0||![1,2,3,4,6].includes(k/400))continue;
+   const expected=Array(2*depth+2).fill(0) as number[];
+   for(let i=0;i<n;i++){const l=Math.floor(Math.log2(i%m+1)),column=i<m?l:2*depth+1-l;expected[column]+=s[i]**2+s[i+n]**2;}
+   const actual=last('glued-trees',{d:String(depth),time:String(k/400)}).distribution!.p;
+   actual.forEach((p,i)=>close(p,expected[i],1e-7));
+  }
+ }
+});
