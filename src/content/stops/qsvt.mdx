@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/qsvt.ts';
+import SpectralCurve from '../../components/tools/SpectralCurve.astro';
 
 <Depth level="kid">
 
-Imagine a machine that stretches two perpendicular directions by different amounts. If those scale factors are hidden in a larger reversible machine, repeated controlled turns can reshape the scale factors without learning each one separately.
+Imagine a machine with several independent directions, where each direction gets weakened by a different amount. You wish to apply a new rule to those amounts. For instance, leave small amounts very small, but make large amounts behave differently. A quantum construction can store the machine inside a bigger operation and use controlled waves to change the amounts according to a polynomial. In the lab, select two amounts and see how three signal uses transform each one. The new signed numbers can be negative because the wave carries a phase. They aren't negative probabilities. The example is deliberately simple: designing a useful polynomial and loading a large machine can be difficult parts of a real algorithm.
 
 </Depth>
 
 <Depth level="student">
 
-For a nonnegative diagonal contraction, the singular values are its entries. The simple odd Chebyshev polynomial T3(x)=4x³−3x can be produced using three walk steps of the block unitary and helper reflection. This toy is one valid polynomial transformation, not a general solver.
+The singular values of a matrix describe how it rescales special orthogonal input directions into output directions. [Block encoding](/learn/block-encoding/) allows that matrix to sit inside a larger unitary. Quantum singular value transformation applies suitable polynomial transformations to the singular values, using sequences of signal operations and phase reflections.
+
+In the lab the encoded matrix is diagonal and nonnegative, with two singular values a and b. Three simple [qubitization](/learn/qubitization/) walk steps produce a selected block with entries T₃(a) and T₃(b), where T₃(x) = 4x³ − 3x. A negative entry includes a sign; a singular value by definition is nonnegative. This is a special odd polynomial transform, with the correct block scaling. General QSVT can support inverse approximations and Hamiltonian simulation, but requires suitable polynomial bounds, phases and matrix access.
 
 </Depth>
 
@@ -29,5 +30,5 @@ For a singular value decomposition $A=W\Sigma V^\dagger$, an odd singular-value 
 </Depth>
 
 <Lab title="Reshape two singular values" intro="Choose entries and inspect the transformed block and target probabilities.">
-  <GateLab id="qsvt" lab={lab} />
+  <SpectralCurve mode="qsvt" />
 </Lab>
