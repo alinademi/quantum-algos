@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/simon-attacks.ts';
 
 <Depth level="kid">
 
-A secret mask pairs inputs that give the same combined output. Interference can reveal that pairing.
+Imagine a secret mask that flips some bits before a message goes through a public jumbling machine. A second hidden mask flips bits afterward. If you combine the jumbled message with what the public machine would do to the original input, pairs of messages can give the same result. A quantum period-finding method can look for the mask that pairs them. In the lab, change the secret mask and inspect how many inputs share each output. Some masks give exactly two per output; others have extra collisions, so the usual simple promise fails. This is a tiny made-up cipher and assumes a very powerful kind of access. It is not a method for breaking every password or real encryption system.
 
 </Depth>
 
 <Depth level="student">
 
-In a toy Even-Mansour construction $E(x)=P(x\oplus k)\oplus k_2$, the function $f(x)=E(x)\oplus P(x)$ satisfies $f(x\oplus k)=f(x)$. Extra collisions may violate Simon's exact promise. This attack model requires coherent access to the cipher and public permutation.
+In the toy Even-Mansour form E(x) = P(x XOR k) XOR k₂, P is a public permutation, and k and k₂ are masks. Define f(x) = E(x) XOR P(x). Replacing x by x XOR k exchanges the two permutation terms, so f has XOR period k.
+
+With coherent access to E and P, [Simon's algorithm](/learn/simon/) can use an oracle for f. Each measured Fourier string must be orthogonal to k over binary arithmetic, although extra collisions may prevent the exact two-to-one guarantee. In the lab, inspect function fiber sizes separately from the Fourier sample probabilities. The default mask meets the promise, while some others do not. Real period-finding attacks depend on structure and the quantum query model, unlike [Grover-based searches](/learn/grover/).
 
 </Depth>
 
