@@ -17,9 +17,9 @@ Imagine a tree of cups where you must divide one cup of water among four leaves.
 
 <Depth level="student">
 
-For a two-qubit state with real nonnegative amplitudes, specify four probabilities summing to one. Their square roots are the desired amplitudes. First rotate qubit 0 so its probability of 1 equals the sum of the last two probabilities. Then condition rotations of qubit 1 on the first bit.
+For a two-qubit state with real nonnegative amplitudes, specify four probabilities summing to one. Their square roots are amplitudes. First rotate qubit 0 so its probability of 1 equals the sum of the last two probabilities. Then condition rotations of qubit 1 on the first bit.
 
-On each branch, the RY rotation angle is twice the arcsine of the square root of its conditional 1-probability. Divide the branch's 1 leaf weight by its total to obtain that probability. If the total is zero, choose the identity; no amplitude reaches it. The lab implements the [controlled rotations](/learn/controlled-gates/) and reports squared fidelity |⟨ψ|φ⟩|². This tree loads only nonnegative real amplitudes; for example, a phase gate P(π/2) after H prepares (|0⟩ + i|1⟩)/√2 instead of (|0⟩ + |1⟩)/√2 with the same probabilities. General complex states require phases too, and arbitrary n-qubit data is exponentially large. Generic states require exponentially many gates, but structured [data encodings](/learn/data-encoding/) may avoid such costs.
+On each branch, the RY rotation angle is twice the arcsine of the square root of its conditional 1-probability. Divide each 1 leaf by its branch total. If the total is zero, choose the identity; no amplitude reaches it. The lab implements the [controlled rotations](/learn/controlled-gates/) and reports squared fidelity |⟨ψ|φ⟩|². This tree loads only nonnegative real amplitudes; for example, a phase gate P(π/2) after H prepares (|0⟩ + i|1⟩)/√2 instead of (|0⟩ + |1⟩)/√2 with the same probabilities. Arbitrary n-qubit data and generic preparation cost are exponential, but structured [data encodings](/learn/data-encoding/) may avoid such costs.
 
 </Depth>
 
