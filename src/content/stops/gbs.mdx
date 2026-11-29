@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/gbs.ts';
+import SqueezedCounts from '../../components/tools/SqueezedCounts.astro';
 
 <Depth level="kid">
 
-A squeezed light source creates photons in pairs. Stronger squeezing changes how many pairs appear.
+Imagine a special light source that produces a wave containing possibilities for no photons, two photons, four photons, and so on. With a gentle setting it often produces no photons. Stronger settings make higher photon counts more likely. Send many such light modes through an optical network and count what comes out. The resulting patterns can have complicated correlations. In the lab, explore just one ideal squeezed source. Increase squeezing and look at how probability moves toward larger even numbers. Some probability lies beyond the displayed range, so it is collected in a separate tail category rather than thrown away. This small source illustrates the input statistics, not the difficulty of simulating a large network.
 
 </Depth>
 
 <Depth level="student">
 
-Gaussian boson sampling uses Gaussian states, commonly squeezed vacuum inputs, with linear optical transformations and photon-number detection. Hafnians enter probabilities for zero-displacement Gaussian states.
+Gaussian boson sampling uses Gaussian optical states, often squeezed vacuum, passive interferometers and photon-number detection. Unlike [ordinary boson sampling](/learn/boson-sampling/), the number of photons entering is not generally fixed. For a zero-displacement pure squeezed vacuum in one mode, only even photon-number terms occur.
+
+At squeezing magnitude r = 0 the source is vacuum. Increasing r gives nonzero weights to pairs and higher even counts, with mean photon number sinh²r. The lab computes the exact single-mode distribution up to 16 photons and groups all larger counts into one bin. Multimode zero-displacement Gaussian probability formulas involve hafnians rather than the ordinary boson-sampling permanents. See the [continuous-variable model](/learn/cv-model/). This toy has no optical network and cannot establish sampling hardness.
 
 </Depth>
 
@@ -29,5 +30,5 @@ For ideal single-mode squeezed vacuum of real squeezing magnitude $r$, $P(2n)=\b
 </Depth>
 
 <Lab title="Squeezed-number distribution" intro="Adjust squeezing. Inspect photon-number probabilities and the unresolved tail.">
-  <GateLab id="gbs" lab={lab} />
+  <SqueezedCounts />
 </Lab>
