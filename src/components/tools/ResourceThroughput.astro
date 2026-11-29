@@ -7,16 +7,16 @@ import {lab} from '../../lib/sims/femoco.ts';
  <svg class="algorithm-picture" role="img" aria-label="Illustrative throughput time versus resource supply rate"></svg>
  <p class="algorithm-status tool-readout" aria-live="polite"></p>
  <dl class="algorithm-data"></dl>
- <p class="note">Both axes are logarithms. Counts and rates are hypothetical, not machine specifications or a published FeMoco estimate. Time is a throughput lower bound if resource production is the bottleneck.</p>
+ <p class="note">Both axes are logarithms. Gate budgets are published estimates; supply rates are hypothetical. T gates and Toffoli gates are distinct resources. The time shown is not the papers’ runtime estimate. Time is a throughput lower bound if resource production is the bottleneck.</p>
 </qce-resource-throughput>
 <script>
  import {lab} from '../../lib/sims/femoco.ts';
  import {connect,select,linePlot,rows,fmt} from '../../lib/algorithm-ui.ts';
  import {row} from '../../lib/sims/gate-lab.ts';
  class ResourceThroughput extends HTMLElement{connectedCallback(){const s=select<SVGSVGElement>(this,'svg');connect(this,lab,v=>{
-  const g=+v.g,rate=+v.rate,days=(r:number)=>g/r/86400,ys=Array.from({length:61},(_,i)=>{const x=3+i/20;return {x,y:Math.log10(days(10**x))};}),mark={x:Math.log10(rate),y:Math.log10(days(rate))};
-  linePlot(s,[{points:ys}],{x0:3,x1:6,y0:Math.floor(ys.at(-1)!.y),y1:Math.ceil(ys[0].y)},'log₁₀(units per second)','log₁₀(days)',[mark]);select(this,'.algorithm-status').textContent='At '+rate+' units per second, '+g+' units need at least '+fmt(days(rate))+' days in this throughput-only model.';
-  rows(select(this,'dl'),[...lab.run(v)[0].rows!,...lab.controls[1].options.map(o=>row('Days at '+o.value+' units/s',days(+o.value)))]);
+  const g=+v.g,rate=+v.rate,details=lab.run(v)[0].rows!,unit=details[0].value,days=(r:number)=>g/r/86400,ys=Array.from({length:61},(_,i)=>{const x=3+i/20;return {x,y:Math.log10(days(10**x))};}),mark={x:Math.log10(rate),y:Math.log10(days(rate))};
+  linePlot(s,[{points:ys}],{x0:3,x1:6,y0:Math.floor(ys.at(-1)!.y),y1:Math.ceil(ys[0].y)},'log₁₀(units per second)','log₁₀(days)',[mark]);select(this,'.algorithm-status').textContent='At '+rate+' '+unit+'/s, '+g+' '+unit+' need at least '+fmt(days(rate))+' days in this throughput-only model.';
+  rows(select(this,'dl'),[...details,...lab.controls[1].options.map(o=>row('Days at '+o.value+' units/s',days(+o.value)))]);
  });}}
  if(!customElements.get('qce-resource-throughput'))customElements.define('qce-resource-throughput',ResourceThroughput);
 </script>

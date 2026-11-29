@@ -11,7 +11,7 @@ import ResourceThroughput from '../../components/tools/ResourceThroughput.astro'
 
 <Depth level="kid">
 
-Imagine planning to build an enormous machine out of special parts. Even if the number of parts is known, the build time depends on how quickly factories deliver them. Some parts require many smaller machines to make them reliably. Quantum chemistry has a similar planning problem. A famous molecule involved in nitrogen fixation has inspired estimates of how large a quantum computation might need to be. The estimates have changed as people invented better algorithms and models. In the lab, change the hypothetical number of resource units and the supply rate. The time shown is a lower bound if that supply is the slowest part. It is not a prediction that a current machine can finish the molecule.
+Imagine planning to build an enormous machine out of special parts. Even if the number of parts is known, the build time depends on how quickly factories deliver them. Some parts require many smaller machines to make them reliably. Quantum chemistry has a similar planning problem. A famous molecule involved in nitrogen fixation has inspired estimates of how large a quantum computation might need to be. The estimates have changed as people invented better algorithms and models. In the lab, choose a published gate budget and change the hypothetical supply rate. The time shown is a lower bound if that supply is the slowest part. It is not a prediction that a current machine can finish the molecule.
 
 </Depth>
 
@@ -19,18 +19,18 @@ Imagine planning to build an enormous machine out of special parts. Even if the 
 
 FeMoco is the iron-molybdenum cofactor in nitrogenase. Quantum resource studies of its electronic Hamiltonian estimate the cost of obtaining useful energies in selected active-space models. They are calculations of required resources, not demonstrations of a complete simulation.
 
-Reiher and colleagues studied fault-tolerant chemistry costs in 2017. Later work including Lee and colleagues' 2021 tensor-hypercontraction study reduced projected costs for specific models. Comparing numbers requires checking precision, active space, gate type and fault-tolerant assumptions. A count of T gates is not automatically a count of Toffoli gates. In the lab, divide an illustrative resource count by an illustrative supply rate to see a throughput lower bound. [Logical qubits](/map/#logical-qubits) and physical overhead are separate, and [electronic structure](/learn/electronic-structure/) algorithms still require suitable trial states.
+Reiher et al. (2017) estimated about 10¹⁴ T gates for one model. Lee et al. (2021) estimated roughly 5 billion Toffoli gates, about 2,100 logical qubits and, for that Hamiltonian under their hardware assumptions, around 4 million physical qubits and under 4 days. Comparing numbers requires checking precision, active space, gate type and fault-tolerant assumptions. A count of T gates is not automatically a count of Toffoli gates. In the lab, choose a published gate count and divide it by a hypothetical supply rate to see a throughput lower bound. [Logical qubits](/map/#logical-qubits) and physical overhead are separate, and [electronic structure](/learn/electronic-structure/) algorithms still require suitable trial states.
 
 </Depth>
 
 <Depth level="engineer">
 
-If a computation needs C instances of a resource and a factory supplies R per second, $C/R$ is a throughput time lower bound when that resource is the bottleneck. Logical footprint and physical error-correction overhead are separate. The lab uses explicitly illustrative budgets and rates, not claimed hardware capabilities or a conversion of T gates into Toffoli gates.
+If a computation needs C instances of a resource and a factory supplies R per second, $C/R$ is a throughput time lower bound when that resource is the bottleneck. Logical footprint and physical error-correction overhead are separate. The lab uses published gate-count presets and hypothetical supply rates, not claimed hardware capabilities or a conversion of T gates into Toffoli gates.
 
-Published FeMoco estimates depend on active-space model, energy precision, algorithm and fault-tolerance architecture; later low-rank/tensor-factorized qubitization studies greatly reduced resource estimates relative to early Trotter work. The throughput bound ignores physical qubits, routing and parallelism. Classical chemistry methods can exploit approximate structure; this is a resource comparison, not evidence of demonstrated advantage.
+Published FeMoco estimates depend on active-space model, energy precision, algorithm and fault-tolerance architecture; later low-rank/tensor-factorized qubitization studies greatly reduced resource estimates relative to early Trotter work. The throughput bound ignores physical qubits, routing and parallelism. Classical chemistry methods can exploit approximate structure; this is a resource comparison, not evidence of demonstrated advantage. [Reiher et al. (2017), Table I](https://arxiv.org/abs/1605.03590) estimated 10¹⁴ T gates, 111 logical qubits and 12 days for structure 1 at 1 mHa (serial). [Lee et al. (2021), arXiv Table III](https://arxiv.org/abs/2011.03494) reported 5.3×10⁹ Toffolis and 2,142 logical qubits for the Reiher active space, and 3.2×10¹⁰ Toffolis and 2,196 logical qubits for the Li active space. Their surface-code estimate for the Reiher Hamiltonian of about 4 million physical qubits and under 4 days assumes 1 μs cycles and physical gate errors at most 0.1%. These are not matched gate types or architectures.
 
 </Depth>
 
-<Lab title="Estimate a supply-limited runtime" intro="Change illustrative gate budget and gate supply rate; calculate seconds and days.">
+<Lab title="Estimate a supply-limited runtime" intro="Choose a published gate budget and hypothetical gate supply rate; calculate seconds and days.">
   <ResourceThroughput />
 </Lab>
