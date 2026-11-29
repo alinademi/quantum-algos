@@ -1,6 +1,6 @@
 ---
 description: "Relate the spectral gap of a reversible Markov chain to a quantum walk phase gap."
-answer: "Quantum algorithms for reversible Markov chains use coherent walks to improve hitting-time dependence quadratically in suitable models; a quantum phase gap alone does not imply faster mixing."
+answer: "Quantum algorithms use coherent walks and their square-root phase gaps to speed up hitting-time tasks, annealing and approximate counting in suitable models; general mixing speedups remain open."
 myth:
   claim: "A quantum walk automatically mixes to the stationary distribution quadratically faster."
   truth: "Unitary walks do not converge by ordinary stochastic mixing; algorithms require specific initial states, tasks and costs."
@@ -11,7 +11,7 @@ import MarkovPhaseGap from '../../components/tools/MarkovPhaseGap.astro';
 
 <Depth level="kid">
 
-Imagine a walker switching between two rooms. If the doors rarely open, the walker takes many steps to forget where it started. The ordinary process has a number describing how quickly that memory fades. A quantum version builds a pair of mirrors from the same transition rules. The mirrors turn a wave by an angle related to that fading rate. When the fading rate is tiny, the angle can be much larger than the rate itself. In the lab, make the doors more or less likely to open and compare the two measures. The quantum walk does not simply settle into the ordinary room frequencies. A useful algorithm has to do something with its phases.
+Imagine a walker switching between two rooms. If the doors rarely open, the walker takes many steps to forget where it started. The ordinary process has a number describing how quickly that memory fades. A quantum version builds a pair of mirrors from the same transition rules. The mirrors turn a wave by an angle related to that fading rate. When the fading rate is tiny, the angle can be much larger than the rate itself. In the lab, make the doors more or less likely to open and compare the two measures. The quantum walk does not simply settle into the ordinary room frequencies. Reading the angles can help find a target in about the square root of the usual steps. Related methods can give similar square-root savings in slow cooling searches and estimates of how many objects follow a rule. No general faster-mixing method is known.
 
 </Depth>
 
@@ -19,7 +19,7 @@ Imagine a walker switching between two rooms. If the doors rarely open, the walk
 
 For a two-state symmetric Markov chain that switches rooms with probability p, the eigenvalues of the transition matrix are 1 and λ = 1−2p. For p between zero and one half, the classical spectral gap is δ = 2p. The probability of being in the starting room after t steps is (1+λᵗ)/2.
 
-A [Szegedy walk](/learn/szegedy-walk/) constructed using two reflections has a corresponding nontrivial eigenphase magnitude of 2 arccos λ in radians. For small δ it grows proportionally to √δ. The lab displays these quantities and the classical distance from stationarity. Quantum algorithms may exploit the larger phase scale using [phase estimation](/learn/phase-estimation/) for tasks such as search or preparing distributions. Unitary evolution itself does not behave like ordinary stochastic mixing, and speedups require task-specific access assumptions.
+A [Szegedy walk](/learn/szegedy-walk/) constructed using two reflections has a corresponding nontrivial eigenphase magnitude of 2 arccos λ in radians. For small δ it grows proportionally to √δ. The lab displays these quantities and the classical distance from stationarity. Algorithms exploit this via [phase estimation](/learn/phase-estimation/) to reduce hitting-time dependence (time to reach targets) and gain near-quadratic savings in annealing and approximate counting with suitable chains. General mixing speedups remain open: unitary evolution does not converge to the classical stationary distribution.
 
 </Depth>
 
@@ -27,10 +27,10 @@ A [Szegedy walk](/learn/szegedy-walk/) constructed using two reflections has a c
 
 For $P=[[1-p,p],[p,1-p]]$ with $0<p\le1/2$, nontrivial eigenvalue $\lambda=1-2p$ and gap $2p$. The corresponding reflection-product phase is $2\arccos\lambda$, proportional to the square root of the gap near zero. This is a spectral illustration, not a mixing algorithm.
 
-For suitable reversible chains with coherent updates, quantum search can reduce classical hitting-time dependence quadratically, with setup and checking costs as in walk-search bounds. Preparing a stationary distribution can require additional annealing/mixing assumptions. A unitary walk does not itself mix to a classical stationary law, and general mixing speedups remain unresolved. Walk-based methods also target annealing and approximate counting when sequential distributions can be prepared and overlap/gap assumptions hold.
+For suitable reversible chains with coherent updates, quantum detection can reduce classical hitting-time dependence from HT to $O(\sqrt{HT})$. For search, the MNRS bound is $O(S+\mu^{-1/2}(U/\sqrt{\delta}+C))$ with stationary setup cost S, update cost U, checking cost C, spectral gap δ and stationary marked mass at least μ. Preparing a stationary distribution can require additional annealing/mixing assumptions. A unitary walk does not itself mix to a classical stationary law, and general mixing speedups remain unresolved. For annealing, a sequence of L nearby stationary states with constant overlap and gaps ≥ δ can be prepared in about O(L/√δ) walk calls up to logarithms (Wocjan–Abeyesinghe, 2008). For partition-function counting, Montanaro (2015) gives $\tilde O(L^2/(\epsilon\sqrt{\delta}))$ walk calls at relative error ε, given a bounded-variance cooling schedule and an easy initial state. The comparable classical sample cost scales as $O(L^2/\epsilon^2)$, with additional chain mixing costs.
 
 </Depth>
 
-<Lab title="Phase gap" intro="Change the transition probability; compare classical and quantum spectral quantities.">
+<Lab title="Phase gap" intro="Choose switch probability and zero to 50 classical steps; compare exact classical decay and quantum phase gap, not elapsed quantum mixing time.">
   <MarkovPhaseGap />
 </Lab>
