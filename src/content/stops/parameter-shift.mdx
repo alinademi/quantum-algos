@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/parameter-shift.ts';
+import ParameterShiftCurve from '../../components/tools/ParameterShiftCurve.astro';
 
 <Depth level="kid">
 
-Measure the dial at two special positions. Their difference tells you how steep the score is.
+Imagine a smooth hill whose height changes as you turn a dial. You want to know the slope at your current setting. An ordinary method looks just a tiny distance on either side and estimates the slope. If the height readings are noisy, that tiny difference can be hard to trust. For a special kind of quantum rotation, a surprising rule lets you look a quarter turn away in each direction instead. Half the difference gives the exact slope of the ideal average. Try the lab at several dial angles. Compare the two shifted readings with the slope. The rule relies on the shape of the rotation and does not apply unchanged to every dial or every circuit.
 
 </Depth>
 
 <Depth level="student">
 
-For one gate $e^{-i\theta P/2}$ with $P^2=I$, with all other operations fixed, expectation values obey the two-point parameter-shift rule.
+A [variational circuit](/learn/variational/) often seeks the derivative of a measured expectation with respect to a gate angle. For a single rotation exp(−iθP/2), where P is a Pauli operator, the expectation depends on that angle through sine and cosine terms with other gates fixed.
+
+Measure f at θ + π/2 and θ − π/2, then take half their difference. This equals the exact derivative of the ideal expectation. In the lab f(θ) = cos θ, the Z expectation after a Y rotation. At θ = 90 degrees, the shifted values are −1 and +1, giving derivative −1 per radian. Compare with numerical finite differences. Reusing a parameter in many gates generally requires a sum of contributions or a generalized rule. See [expectation values](/learn/expectation-values/) and [VQE](/learn/vqe/).
 
 </Depth>
 
@@ -29,5 +30,5 @@ For differentiable expectation $f$, $f'(\theta)=[f(\theta+\pi/2)-f(\theta-\pi/2)
 </Depth>
 
 <Lab title="Exact shifted evaluations" intro="Move the angle and inspect each expectation and derivative.">
-  <GateLab id="parameter-shift" lab={lab} />
+  <ParameterShiftCurve />
 </Lab>
