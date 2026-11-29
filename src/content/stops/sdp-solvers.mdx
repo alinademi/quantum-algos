@@ -27,6 +27,8 @@ In the lab, take a two-level density matrix with probability p on state 1. Maxim
 
 For $\rho\succeq0$, $\operatorname{Tr}\rho=1$, constrain $\rho_{11}\le c$ and maximize $\operatorname{Tr}(|1\rangle\langle1|\rho)$. The optimal value is exactly $c$, attained by $\operatorname{diag}(1-c,c)$. The inequality itself certifies the upper bound. This is a classical two-dimensional primal certificate, not a quantum SDP solver.
 
+General quantum SDP/LP solvers have query bounds in matrix dimension and constraint count that can be sublinear with oracle access, but also depend on sparsity, primal/dual norm bounds and inverse accuracy. Gibbs preparation and reading a classical optimizer can dominate. Classical explicit-input interior-point/first-order methods have different dimension and precision scaling; no uniform advantage is established.
+
 </Depth>
 
 <Lab title="Primal bound" intro="Change the constraint and compare candidate mixtures with the certified objective bound.">

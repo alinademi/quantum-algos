@@ -17,7 +17,7 @@ import {lab} from '../../lib/sims/sdp-solvers.ts';
   for(let i=0;i<=4;i++){const z=i/4;put(s,'line',{x1:x(z),y1:76,x2:x(z),y2:82,stroke:ink});textAt(s,x(z),95,String(z));}
   put(s,'circle',{cx:x(c),cy:70,r:7,fill:paper,stroke:signal,'stroke-width':3});textAt(s,Math.max(50,Math.min(290,x(c))),31,'Optimum '+c);put(s,'line',{x1:x(c),y1:36,x2:x(c),y2:60,stroke:signal});
   put(s,'path',{d:'M'+x(p)+' 79l-7 12h14z',fill:hot});textAt(s,Math.max(50,Math.min(290,x(p))),121,'Candidate '+p);
-  select(this,'.algorithm-status').textContent='Candidate '+p+(p<=c?' is feasible.':' violates p ≤ '+c+'.')+' Certified maximum: '+c+'.';
+  select(this,'.algorithm-status').textContent='Start: candidate diagonal density matrix with entries 1−p and p. Candidate '+p+(p<=c?' is feasible.':' violates p ≤ '+c+'.')+' Certified maximum: '+c+'.';
   rows(select(this,'dl'),lab.run(v).flatMap(a=>a.rows??[]));
  });}}
  if(!customElements.get('qce-feasible-interval'))customElements.define('qce-feasible-interval',FeasibleInterval);
