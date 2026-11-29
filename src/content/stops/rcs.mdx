@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/rcs.ts';
 
 <Depth level="kid">
 
-Mix and connect several quantum switches with a randomly chosen recipe. Read the pattern of outputs.
+Imagine rolling a set of unusual dice after following a recipe of random mixing and connecting operations. The recipe is written down, so you can repeat it many times with fresh dice. Each run gives a string of results. Different recipes make different results more likely. A quantum version of this sampling game can become hard for classical machines to reproduce when the circuit is large and complicated. In the lab, change the seed and number of circuit layers. Watch how the exact distribution changes, then collect samples. A four-qubit example is easy for an ordinary computer to check. Demonstrating a real sampling advantage requires much larger careful experiments and comparison with strong classical methods.
 
 </Depth>
 
 <Depth level="student">
 
-Random circuit sampling uses circuits with random gate choices and entanglers. Output distributions can be hard to reproduce classically for sufficiently demanding instances under complexity assumptions.
+Random circuit sampling specifies a family of quantum circuits using randomly chosen operations, often layers of single-qubit rotations and entanglers. The task is to produce strings from the output distribution, not to find the highest-probability string or solve an optimization problem.
+
+The lab generates a small circuit from a deterministic pseudorandom seed. Apply its gates to four qubits started at zero, then measure. Each bit string has exact probability equal to the squared magnitude of its final amplitude. Change the seed or depth and sample the circuit. At this size, direct [classical simulation](/learn/classical-simulation/) is easy. Larger random circuits are used to study sampling advantage under specified complexity and experimental assumptions. [Cross-entropy benchmarking](/learn/xeb/) compares actual outputs with ideal probabilities, but does not prove hardness by itself.
 
 </Depth>
 
