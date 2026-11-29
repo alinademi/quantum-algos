@@ -12,23 +12,23 @@ import { lab } from '../../lib/sims/subspace-methods.ts';
 
 <Depth level="kid">
 
-Imagine trying to find the lowest point in a room too large to explore fully. You decide to study only two directions from a chosen patch. If those directions include the real lowest point, the small search may be enough. If they miss it, the best point in your patch may be higher than the real minimum. Quantum subspace methods choose a few trial directions and measure how the energy rule acts between them. An ordinary computer can then solve the smaller problem. In the lab, turn one trial direction away from the true lowest energy state. Watch the best energy in the restricted space increase. A small solve cannot recover directions that were left out.
+Imagine trying to find the lowest point in a room too large to explore fully. You decide to study only two directions from a chosen patch. If those directions include the real lowest point, the small search may be enough. If they miss it, the best point in your patch may be higher than the real minimum. Quantum subspace methods use a quantum chip to choose or measure a few trial directions. QSE changes a starting wave; Krylov uses waves at different stages of motion; SQD uses the bit patterns measured on the chip. An ordinary computer solves the small energy problem. In the lab, turn one trial direction away from the true lowest energy state. Watch the best energy in the restricted space increase. A small solve cannot recover directions that were left out.
 
 </Depth>
 
 <Depth level="student">
 
-Quantum subspace methods use a set of trial states, often built from an initial circuit or sampled configurations. Measure entries of the Hamiltonian and overlaps in that space, then solve the smaller eigenproblem classically. With orthonormal trial states, this is an ordinary projected Hamiltonian.
+Quantum subspace methods build trial vectors using a quantum chip. Quantum subspace expansion (QSE) applies operators to an initial state. Krylov methods use powers of H or time evolution, and sample-based quantum diagonalization (SQD) selects configurations measured from a trial circuit. Estimate Hamiltonian and overlap entries, then diagonalize the reduced problem classically. With orthonormal trial states, this is an ordinary projected Hamiltonian.
 
-The lab uses four basis states of energies 0, 1, 2 and 3. Keep the energy-1 vector fixed and rotate a second vector from energy 0 toward energy 2. The projected matrix is diagonal here; its lower eigenvalue cannot be below the true ground energy. Try the endpoints and middle. Nonorthogonal trial states require an overlap matrix in a generalized eigenproblem. Choosing the space and estimating matrix entries can dominate cost. See [VQE](/learn/vqe/) and [state preparation](/learn/state-prep/).
+The lab uses four basis states of energies 0, 1, 2 and 3. Keep the energy-1 vector fixed and rotate a second vector from energy 0 toward energy 2. The projected matrix is diagonal here; its lower eigenvalue cannot be below the true ground energy. Try the endpoints and middle. Nonorthogonal trial states require a generalized eigenproblem. Choosing the space and estimating matrix entries can dominate cost. See [VQE](/learn/vqe/) and [state preparation](/learn/state-prep/).
 
 </Depth>
 
 <Depth level="engineer">
 
-For orthonormal trial vectors collected in $V$, diagonalize $V^\dagger HV$. With nonorthogonal states, the overlap matrix enters as a metric and ill-conditioning matters. Here $H=\operatorname{diag}(0,1,2,3)$; one fixed vector and one rotating vector make an orthonormal two-dimensional trial space.
+For orthonormal trial vectors collected in $V$, diagonalize $V^\dagger HV$. With nonorthogonal states, solve $V^\dagger HVc=E(V^\dagger V)c$; ill-conditioned overlaps matter. Here $H=\operatorname{diag}(0,1,2,3)$; one fixed vector and one rotating vector make an orthonormal two-dimensional trial space.
 
-For a k-vector subspace, estimating all Hamiltonian/overlap entries needs O(k²) matrix elements (with Pauli measurement and state access costs per element). Dense classical diagonalization costs O(k³) arithmetic; large or nearly dependent subspaces can be costly or unstable. Quantum state sampling does not prove a general better eigensolver. Quantum subspace expansion (QSE) uses operator-excited trial vectors, Krylov methods use related evolution-generated vectors, and sample-based quantum diagonalization (SQD) uses sampled configurations to select a classical subspace.
+For a k-vector subspace, estimating all Hamiltonian/overlap entries needs O(k²) matrix elements (with Pauli measurement and state access costs per element). Dense classical diagonalization costs O(k³) arithmetic; large or nearly dependent subspaces can be costly or unstable. Quantum state sampling does not prove a general better eigensolver. [Quantum subspace expansion (QSE)](https://arxiv.org/abs/1603.05681) uses operator-excited trial vectors, [Krylov methods](https://arxiv.org/abs/2109.06868) use related evolution-generated vectors, and [sample-based quantum diagonalization (SQD)](https://arxiv.org/abs/2405.05068) uses sampled configurations to select a classical subspace.
 
 </Depth>
 
