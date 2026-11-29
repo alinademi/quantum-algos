@@ -25,7 +25,7 @@ const {mode}=Astro.props;
   const points=Array.from({length:n},(_,i)=>({x:170+104*Math.sin(2*Math.PI*i/n),y:132-92*Math.cos(2*Math.PI*i/n)}));s.replaceChildren();
   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(a[i][j].re){const bold=edges.has(i+'–'+j);put(s,'line',{x1:points[i].x,y1:points[i].y,x2:points[j].x,y2:points[j].y,stroke:bold?signal:rule,'stroke-width':bold?4:1.5});}
   points.forEach((p,i)=>{put(s,'circle',{cx:p.x,cy:p.y,r:14,fill:paper,stroke:ink});textAt(s,p.x,p.y+4,String(i));});
-  textAt(s,170,253,isTriangle?'Triangle edges':'Breadth-first forest edges');select(this,'.algorithm-status').textContent=q.rows!.map(r=>r.label+': '+r.value).join('; ')+'.';rows(select(this,'dl'),q.rows!);
+  textAt(s,170,253,isTriangle?'Triangle edges':'Breadth-first forest edges');select(this,'.algorithm-status').textContent='Classical input: '+v.graph+' graph on '+n+' vertices. '+q.rows!.map(r=>r.label+': '+r.value).join('; ')+'.';rows(select(this,'dl'),q.rows!);
  });}}
  if(!customElements.get('qce-graph-query-trail'))customElements.define('qce-graph-query-trail',GraphQueryTrail);
 </script>

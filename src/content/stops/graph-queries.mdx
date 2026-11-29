@@ -27,8 +27,10 @@ A classical breadth-first method can need order n² edge queries on n vertices. 
 
 The lab runs a deterministic breadth-first exploration using a symmetric adjacency oracle and counts each queried entry, outputting a forest or connected spanning tree. It also reports the $n^{3/2}$ scale as a comparison for the quantum query model, not the measured cost of a quantum implementation. Outputting a full graph may require Ω(n²) bits.
 
+In the adjacency-matrix oracle, connectivity has Θ(n^(3/2)) quantum bounded-error queries versus Θ(n²) classical worst-case queries; sparse adjacency-list access changes the comparison. Minimum spanning trees and shortest paths have their own data/access and output-cost assumptions.
+
 </Depth>
 
-<Lab title="Explore via edge queries" intro="Pick a graph; inspect visited vertices, forest edges, and the actual number of classical queries.">
+<Lab title="Explore via edge queries" intro="Pick a graph; inspect forest edges, component count, and the actual number of classical queries.">
   <GraphQueryTrail mode="graph-queries" />
 </Lab>
