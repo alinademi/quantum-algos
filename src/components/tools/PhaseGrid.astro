@@ -43,7 +43,8 @@ const {mode}=Astro.props;
    p.forEach((a,i)=>{const h=a*(bottom-top);put(s,'rect',{x:left+i*w+.4,y:bottom-h,width:Math.max(1,w-.8),height:h,fill:signal});});
    for(const i of [0,Math.floor(n/4),Math.floor(n/2),Math.floor(3*n/4),n-1])textAt(s,left+(i+.5)*w,188,String(i),'middle',10);
    textAt(s,left,15,'Probability','start');textAt(s,185,205,'Phase-register integer y');
-   select(this,'.algorithm-status').textContent=(steps.length>1&&steps[0].rows?steps[0].rows.map(r=>r.label+' '+r.value).join('; ')+'. ':'')+(end.rows??[]).map(r=>r.label+': '+r.value).join('; ')+'.';
+   const starts={'phase-estimation':'Start: '+v.n+' control qubits in |0⟩ and a unitary eigenstate of phase '+v.phi+' turns; Hadamards prepare uniform controls.','quantum-counting':'Start: uniform search state over 16 inputs with '+v.M+' marked.','amplitude-estimation':'Start: prepared good probability '+v.p+'.','qpca':'Start: selected density-matrix eigenvector |'+v.u+'⟩.','mc-speedup':'Start: equal weights on the two payoffs.','option-pricing':'Start: equal risk-neutral weights on the two prices.'};
+   select(this,'.algorithm-status').textContent=starts[mode]+' '+(steps.length>1&&steps[0].rows?steps[0].rows.map(r=>r.label+' '+r.value).join('; ')+'. ':'')+(end.rows??[]).map(r=>r.label+': '+r.value).join('; ')+'.';
    rows(select(this,'dl'),labels.map((l,i)=>row('Bin '+i+' · '+l,p[i])));observed.textContent='No measurement yet.';
   });
  }}
