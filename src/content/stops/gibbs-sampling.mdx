@@ -28,6 +28,10 @@ At β = 0, the two levels occur equally; with positive gap and large β, excitat
 
 For finite H, $\rho_\beta=e^{-\beta H}/Z$ with $Z=\operatorname{tr}e^{-\beta H}$. The lab uses an exact diagonal two-level state and reports mean energy and purity. General Gibbs preparation may be difficult at low temperature; algorithmic cost depends on the access model and mixing or spectral properties.
 
+A classical diagonal Gibbs distribution over N energies can be sampled after computing N weights; general interacting systems need more sophisticated methods. Quantum Gibbs samplers have costs depending on β, Hamiltonian norm, access, mixing gap and accuracy. At low temperature even ground-state preparation can be hard, so there is no universal polynomial-time or exponential-speedup guarantee.
+
+Prerequisites used by this method: [Simulating physics](/learn/simulation/), [Quantum phase estimation](/learn/phase-estimation/), [Mixed states](/learn/mixed-states/).
+
 </Depth>
 
 <Lab title="Sample two thermal levels" intro="Change inverse temperature and energy gap; see the partition function and Boltzmann probabilities.">
