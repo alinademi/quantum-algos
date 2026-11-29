@@ -19,13 +19,15 @@ Imagine planning to build an enormous machine out of special parts. Even if the 
 
 FeMoco is the iron-molybdenum cofactor in nitrogenase. Quantum resource studies of its electronic Hamiltonian estimate the cost of obtaining useful energies in selected active-space models. They are calculations of required resources, not demonstrations of a complete simulation.
 
-Reiher and colleagues studied fault-tolerant chemistry costs in 2017. Later work including Lee and colleagues' 2021 tensor-hypercontraction study reduced projected costs for specific models. Comparing numbers requires checking precision, active space, gate type and fault-tolerant assumptions. A count of T gates is not automatically a count of Toffoli gates. In the lab, divide an illustrative resource count by an illustrative supply rate to see a throughput lower bound. [Logical qubits](/learn/logical-qubits/) and physical overhead are separate, and [electronic structure](/learn/electronic-structure/) algorithms still require suitable trial states.
+Reiher and colleagues studied fault-tolerant chemistry costs in 2017. Later work including Lee and colleagues' 2021 tensor-hypercontraction study reduced projected costs for specific models. Comparing numbers requires checking precision, active space, gate type and fault-tolerant assumptions. A count of T gates is not automatically a count of Toffoli gates. In the lab, divide an illustrative resource count by an illustrative supply rate to see a throughput lower bound. [Logical qubits](/map/#logical-qubits) and physical overhead are separate, and [electronic structure](/learn/electronic-structure/) algorithms still require suitable trial states.
 
 </Depth>
 
 <Depth level="engineer">
 
 If a computation needs C instances of a resource and a factory supplies R per second, $C/R$ is a throughput time lower bound when that resource is the bottleneck. Logical footprint and physical error-correction overhead are separate. The lab uses explicitly illustrative budgets and rates, not claimed hardware capabilities or a conversion of T gates into Toffoli gates.
+
+Published FeMoco estimates depend on active-space model, energy precision, algorithm and fault-tolerance architecture; later low-rank/tensor-factorized qubitization studies greatly reduced resource estimates relative to early Trotter work. The throughput bound ignores physical qubits, routing and parallelism. Classical chemistry methods can exploit approximate structure; this is a resource comparison, not evidence of demonstrated advantage.
 
 </Depth>
 
