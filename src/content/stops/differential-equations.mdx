@@ -1,6 +1,6 @@
 ---
 description: "Encode a discretized differential equation as a system of linear equations."
-answer: "Time stepping can be rewritten as one larger linear system."
+answer: "Quantum differential-equation solvers encode the discretized history in a linear system or simulate its dynamics, producing a solution state under suitable stability and access assumptions."
 myth:
   claim: "A quantum differential-equation solver returns the full trajectory at no cost."
   truth: "Encoding, conditioning, error, and extracting time samples all matter."
@@ -28,6 +28,8 @@ Stack these equations, including the initial condition, into one linear system w
 For $y'=-ay$, forward Euler gives $y_{j+1}=(1-ah)y_j$. The lower-bidiagonal system represents this recurrence with initial condition $y_0=1$. The lab computes the classical discrete solution and compares it with $e^{-at}$; it is not a quantum ODE solver. Accuracy and stability depend on step size.
 
 Forward Euler needs O(1/ε) steps for fixed smooth stable dynamics and fixed interval to achieve first-order global error ε. Quantum linear-ODE algorithms can be polylogarithmic in dimension and precision with efficient sparse/block access, controlled condition and suitably extractable solution state. Instability, nonlinear embedding/truncation and full-history readout may erase the advantage; no general fast nonlinear solver follows.
+
+Selected nonlinear ODEs can be approximated by Carleman linearization under stability and truncation assumptions; suitable discretized PDEs can likewise be reduced to linear systems.
 
 Prerequisites used by this method: [HHL (linear systems)](/learn/hhl/).
 
