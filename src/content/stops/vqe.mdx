@@ -1,6 +1,6 @@
 ---
 description: "Use variational state preparation to estimate a Hamiltonian ground energy."
-answer: "VQE minimizes a feasible state's energy expectation."
+answer: "VQE uses a quantum circuit to estimate trial-state energy and a classical optimizer to adjust its parameters toward the ground energy."
 myth:
   claim: "A VQE result is automatically the exact ground energy."
   truth: "The variational upper bound holds for exact expectations; ansatz error and measurement noise may remain."
@@ -19,13 +19,13 @@ Imagine a system whose energy depends on how you prepare its wave. Some preparat
 
 VQE minimizes the expected energy of a parameterized state under a Hamiltonian H. The variational principle says that an exact expectation of H on a normalized trial state is never below its smallest eigenvalue.
 
-Take the lab's H = aX + bZ and a trial state RY(θ)|0⟩. Measure X and Z in separate experiments, then weight their averages with a and b. The trial energy is a sin θ + b cos θ, with exact lower bound −√(a²+b²). Change the angle to approach that bound. Here the [ansatz](/learn/ansatz/) is expressive enough for a ground state, although the discrete knob grid may not hit the exact angle. Real [electronic-structure](/learn/electronic-structure/) problems can involve many Pauli terms, imperfect optimizers and noisy estimates, so reported energies need validation.
+Take the lab's H = aX + bZ and a trial state RY(θ)|0⟩. Use [expectation values](/learn/expectation-values/) of X and Z from separate experiments, then weight their averages with a and b. The trial energy is a sin θ + b cos θ, with exact lower bound −√(a²+b²). Change the angle to approach that bound. Here the [variational circuit](/learn/variational/) [ansatz](/learn/ansatz/) is expressive enough for a ground state, although the discrete knob grid may not hit the exact angle. Real [electronic-structure](/learn/electronic-structure/) problems can involve many Pauli terms, imperfect optimizers and noisy estimates, so reported energies need validation.
 
 </Depth>
 
 <Depth level="engineer">
 
-For $H=aX+bZ$, eigenvalues are $\pm\sqrt{a^2+b^2}$. The trial $R_Y(\theta)|0\rangle$ has energy $a\sin\theta+b\cos\theta$. Measurements in X and Z suffice for these terms. This toy has an exact representable ground state; chemistry instances can be harder.
+For $H=aX+bZ$, eigenvalues are $\pm\sqrt{a^2+b^2}$. The trial $R_Y(\theta)|0\rangle$ has energy $a\sin\theta+b\cos\theta$. For normalized trials, $E(\theta)=\langle\psi(\theta)|H|\psi(\theta)\rangle\ge E_0$. For $H=\sum_k c_kP_k$, independent Pauli measurements with near-optimal shot allocation need at most order $(\sum_k|c_k|)^2/\epsilon^2$ shots for additive ε at fixed confidence (per energy evaluation; grouping and variance can improve this). Measurements in X and Z suffice for the toy. Classical optimization and circuit preparation add cost; no general proven speedup over classical eigensolvers exists. This toy has an exact representable ground state; chemistry instances can be harder.
 
 </Depth>
 
