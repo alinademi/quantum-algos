@@ -2,8 +2,8 @@
 description: "Count a pruned search tree and compare its size with walk-search resource scaling."
 answer: "Quantum backtracking algorithms search an implicitly defined tree with a quantum walk, with near-quadratic improvements in tree-size dependence under suitable oracle access."
 myth:
-  claim: "Every exponential tree search becomes polynomial."
-  truth: "A square-root speedup can still be exponential; depth, oracle implementation and finding a witness add costs."
+  claim: "A square-root reduction in tree-size dependence guarantees a square-root reduction in wall-clock time."
+  truth: "Depth, resistance, reversible oracle costs and witness extraction affect runtime; query scaling is not a hardware speedup."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -27,7 +27,7 @@ Montanaro's algorithm constructs a [quantum walk](/learn/quantum-walks/) using l
 
 [Montanaro’s 2018 detection algorithm](https://arxiv.org/abs/1509.02374) uses $O(\sqrt{TD}\log(1/\delta))$ walk steps for failure probability δ, a tree-size bound T and maximum depth D under the local oracle model. The walk alternates local reflections; phase estimation tests for a marked vertex. For a bounded-degree tree, his general witness-finding bound at constant error is $O(\sqrt{T}D^{3/2}\log D)$. The lab measures the exact classical pruned-tree size and computes this scale, not a measured quantum query count or a full backtracking walk.
 
-If T is the actual tree size, full classical exploration visits Θ(T) nodes (early success can make a real run shorter); the quantum detection bound assumes reversible local tree/predicate access and known size/depth bounds. It approaches a square-root improvement when depth is small relative to T, not a generic speedup for every pruning heuristic or NP-complete problem. Related quantum methods give near-quadratic speedups for [branch and bound (Montanaro, 2020)](https://arxiv.org/abs/1906.10375) with coherent branching and lower-bound cost oracles. [Ambainis et al. (2019)](https://arxiv.org/abs/1807.05209) combine partial dynamic programming tables with quantum search to solve the n-dimensional directed hypercube path problem in O*(1.817ⁿ) time (O* suppresses polynomial factors). These are separate theorems, not consequences of the toy tree count.
+If T is the actual tree size, full classical exploration visits Θ(T) nodes (early success can make a real run shorter); the quantum detection bound assumes reversible local tree/predicate access and known size/depth bounds. It approaches a square-root improvement when depth is small relative to T, not a generic speedup for every pruning heuristic or NP-complete problem. Related quantum methods give near-quadratic speedups for [branch and bound (Montanaro, 2020)](https://arxiv.org/abs/1906.10375) with coherent branching and lower-bound cost oracles. [Ambainis et al. (2019)](https://arxiv.org/abs/1807.05209) combine partial dynamic programming tables with quantum search to solve the n-dimensional directed hypercube path problem in O*(1.817ⁿ) time (O* suppresses polynomial factors). [Jarret–Wan (2018)](https://arxiv.org/abs/1711.05295) improve witness finding to Õ(√(T Rmax)), where Rmax is the worst effective resistance encountered during the search. These are separate theorems, not consequences of the toy tree count.
 
 </Depth>
 
