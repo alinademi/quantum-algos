@@ -11,7 +11,7 @@ import GraphQueryTrail from '../../components/tools/GraphQueryTrail.astro';
 
 <Depth level="kid">
 
-Imagine a group of friends drawn as dots, with a line wherever two friends know each other. Your job is to find three dots that all connect to each other. You might try every group of three. If there are lots of dots, that is a big job. A quantum search can look for a winning triple using fewer tests. More clever approaches also reuse information about lines that they already checked, rather than learning each triangle from scratch. In the lab, select a graph and count the triples that really are triangles. Then change the round count of the simple search and see the chance of a hit. A graph without triangles needs a way to report failure.
+Imagine a group of friends drawn as dots, with a line wherever two friends know each other. Your job is to find three dots that all connect to each other. You might try every group of three. If there are lots of dots, that is a big job. The basic quantum search, called Grover search, tests fewer groups. Quantum walks and learning graphs do even better: they reuse information about lines already checked instead of starting each triple from scratch. In the lab, select a graph and count the triples that really are triangles. Then change the round count of the simple search and see the chance of a hit. A graph without triangles needs a way to report failure.
 
 </Depth>
 
@@ -19,7 +19,7 @@ Imagine a group of friends drawn as dots, with a line wherever two friends know 
 
 In an undirected simple graph, a triple of distinct vertices i, j, k is a triangle if all three edge entries are 1. If edges are available through an adjacency oracle, one test of a triple uses three edge queries. There are on the order of n³ triples for n vertices.
 
-Naive [Grover search](/learn/grover/) gives an order n^(3/2) query bound for bounded-error detection. The lab enumerates triples in a small graph and computes the success probability of this basic search from the marked fraction. Advanced triangle algorithms use cached edge information and learning-graph or quantum-walk ideas related to [element distinctness](/learn/element-distinctness/); they can improve the exponent. Le Gall obtained a bound roughly n^(5/4) up to logarithmic factors. This counts oracle queries, not the cost of reading or building a full graph.
+Naive [Grover search](/learn/grover/) gives an order n^(3/2) query bound for bounded-error detection. The lab enumerates triples in a small graph and computes the success probability of this basic search from the marked fraction. Advanced triangle algorithms use cached edge information and learning-graph or quantum-walk ideas related to [element distinctness](/learn/element-distinctness/); they can improve the exponent. [Le Gall (2014)](https://arxiv.org/abs/1407.0085) used combinatorial structure and walks for roughly n^(5/4) queries, up to logarithms. This counts oracle queries, not the cost of reading or building a full graph.
 
 </Depth>
 
@@ -27,7 +27,7 @@ Naive [Grover search](/learn/grover/) gives an order n^(3/2) query bound for bou
 
 The predicate for $i<j<k$ is $A_{ij}A_{jk}A_{ik}=1$. The lab enumerates all triples and applies the exact Grover success formula for the resulting marked fraction when nonzero; it does not implement a learning graph. Query complexity counts oracle calls, not the cost of loading an explicit dense adjacency matrix.
 
-Grover over all triples takes O(n^(3/2)) adjacency queries; Le Gall's learning-graph/combinatorial algorithm gives Õ(n^(5/4)) quantum queries. Classical bounded-error worst-case adjacency-matrix queries are Θ(n²) (an edge between two leaves can close a triangle in a star). Gate time, memory and input representation are distinct from query counts.
+Grover over all triples takes O(n^(3/2)) adjacency queries; Learning-graph and walk algorithms reuse edge information; [Le Gall (2014)](https://arxiv.org/abs/1407.0085) went beyond nonadaptive learning graphs with a combinatorial algorithm using Õ(n^(5/4)) quantum queries. Classical bounded-error worst-case adjacency-matrix queries are Θ(n²) (an edge between two leaves can close a triangle in a star). Gate time, memory and input representation are distinct from query counts.
 
 </Depth>
 
