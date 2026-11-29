@@ -11,25 +11,25 @@ import GradientVariance from '../../components/tools/GradientVariance.astro';
 
 <Depth level="kid">
 
-Imagine several people each holding a dial that controls a number between minus one and one. Your score is the product of all their numbers. When many numbers are small, changing just one barely alters the total. A training method that follows the score's slope may find almost no useful direction. A similar effect can occur in quantum circuits, especially when their objectives involve many qubits together. In the lab, increase the number of independently rotated qubits and compare the typical gradient for a global score with a score from just one qubit. The global signal shrinks rapidly. Not every quantum circuit behaves this way; the chosen score and the distribution of settings are important.
+Imagine several people each holding a dial that controls a number between minus one and one. Your score is the product of all their numbers. When many numbers are small, changing just one barely alters the total. A training method that follows the score's slope may find almost no useful direction. A similar effect, called a barren plateau, can happen when training deep circuits set up at random, or when scores involve many qubits together. In the lab, increase the number of independently rotated qubits and compare the typical gradient for a global score with a score from just one qubit. The global signal shrinks rapidly. A simpler score or circuit can help, but may also let an ordinary computer do the same calculation easily. Not every quantum circuit has a barren plateau.
 
 </Depth>
 
 <Depth level="student">
 
-A barren plateau is a regime where variational gradients concentrate near zero as system size increases, making useful gradients difficult to estimate from noisy measurements. Its occurrence depends on the circuit, cost and parameter ensemble, not simply on the number of qubits.
+A barren plateau is a regime where variational gradients concentrate near zero as system size increases, making useful gradients difficult to estimate from noisy measurements. Many deep random circuits show this effect as their states become highly randomized. It depends on the circuit, cost and angle distribution.
 
-For a product state made of independent Y rotations, the expectation of Z on every wire multiplied together is the product of cosines of the angles. Its first-angle derivative is a minus sine times the other cosines. With independent uniformly random angles, each squared factor averages to 1/2, giving variance 2⁻ⁿ. A local Z score on the first wire has variance 1/2 regardless of n. Try more qubits in the lab. See [parameter-shift gradients](/learn/parameter-shift/) and [ansatz design](/learn/ansatz/) for why estimating and shaping these gradients matter.
+For a product state made of independent Y rotations, the expectation of Z on every wire multiplied together is the product of cosines of the angles. Its first-angle derivative is a minus sine times the other cosines. With independent uniformly random angles, each squared factor averages to 1/2, giving variance 2⁻ⁿ. A local Z score on the first wire has variance 1/2 regardless of n. Try more qubits in the lab. Simpler circuit families or local scores can ease training but sometimes also make classical simulation easy, as with this product-state example. See [parameter-shift gradients](/learn/parameter-shift/) and [ansatz design](/learn/ansatz/) for estimation and circuit design.
 
 </Depth>
 
 <Depth level="engineer">
 
-For a product of independent Y rotations and global $Z^{\otimes n}$, the gradient in the first angle is $-\sin\theta_1\prod_{j=2}^n\cos\theta_j$. With independent uniform angles its mean is 0 and variance $2^{-n}$. For the local first-qubit cost the variance is 1/2. This exact example does not require a random entangling circuit.
+For a product of independent Y rotations and global $Z^{\otimes n}$, the gradient in the first angle is $-\sin\theta_1\prod_{j=2}^n\cos\theta_j$. With independent uniform angles its mean is 0 and variance $2^{-n}$. For the local first-qubit cost the variance is 1/2. This exact example does not require a random entangling circuit. In [McClean et al. (2018)](https://arxiv.org/abs/1803.11173), sufficiently random deep circuits approaching unitary 2-designs lead to exponentially concentrated gradients for the considered costs and generators. This reflects the concentration of expectation values in an exponentially large Hilbert space.
 
 An exponentially small gradient variance can imply exponentially many shots to resolve typical gradients with fixed signal-to-noise ratio, even if each shifted expectation is cheap. Local costs and circuit structure can avoid this in some models, but those same restrictions can enable classical simulation. No universal training speedup follows.
 
-Prerequisites used by this method: [Variational circuits](/learn/variational/). Some restrictions that avoid barren plateaus can also make classical simulation easier; avoiding vanishing gradients alone does not establish a quantum advantage.
+Prerequisites used by this method: [Variational circuits](/learn/variational/). [Cerezo et al. (2025)](https://www.nature.com/articles/s41467-025-63099-6) show evidence that the loss in many provably plateau-free schemes can be simulated classically using small subspaces, sometimes after an initial quantum data-collection phase. That is not a theorem that every well-trained circuit is classically simulable.
 
 </Depth>
 
