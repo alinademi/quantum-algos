@@ -28,6 +28,8 @@ Start every input qubit in |+⟩ and the helper in |−⟩. The [phase oracle](/
 
 The kickback state is $2^{-n/2}\sum_x(-1)^{s\cdot x}|x\rangle=H^{\otimes n}|s\rangle$. The last H layer produces $|s\rangle$ exactly by orthogonality of the binary characters. The oracle itself is a product of CNOTs from the selected input bits to the target, so one query need not be one elementary gate.
 
+One quantum query and O(n) Hadamards recover all n bits exactly under the linear promise; classical exact recovery needs n queries (each returns one bit). A random classical algorithm also needs Ω(n) for bounded-error full-string recovery. Oracle synthesis and output n bits still cost work.
+
 </Depth>
 
 <Lab title="Decode a secret string" intro="Pick a hidden string and follow the actual oracle gates to the deterministic readout.">
