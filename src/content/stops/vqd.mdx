@@ -27,6 +27,8 @@ The lab uses H = −Z with ground energy −1 and excited energy +1. The penalty
 
 For $H=-Z$ and known ground $|0\rangle$, minimize $\langle H\rangle+\beta|\langle0|\psi\rangle|^2$. The effective energies are $-1+\beta$ and 1. For $\beta>2$ the excited state is uniquely optimal; at equality the objective is flat.
 
+Each deflation objective adds overlap measurements with previously found states to the usual energy evaluations; their state-preparation and estimation cost grows with the number of deflated states. Suitable penalties and reliable lower-state approximations matter. Classical eigensolvers can find excited states directly; no general quantum speedup is proved.
+
 </Depth>
 
 <Lab title="Energy versus overlap" intro="Change the penalty and trial angle; inspect the physical energy separately from the deflated objective.">
