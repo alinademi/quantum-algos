@@ -1,0 +1,31 @@
+---
+import AlgorithmControls from './AlgorithmControls.astro';
+import {lab} from '../../lib/sims/qaoa.ts';
+---
+<qce-qaoa-triangle class="tool algorithm-tool">
+ <AlgorithmControls lab={lab}/>
+ <svg class="algorithm-picture" role="img" aria-label="All eight triangle assignments, their cut edges, and their probabilities" viewBox="0 0 340 365"></svg>
+ <p class="algorithm-status tool-readout" aria-live="polite"></p>
+ <button type="button" class="btn btn-sm" data-run>Sample an assignment</button>
+ <p aria-live="polite" data-sampled>No sample yet.</p>
+ <details><summary>Assignment probabilities and scores</summary><dl class="algorithm-data"></dl></details>
+ <p class="note">Filled and empty circles are the two sides of the cut. Thick edges cross sides. Each assignment's bar encodes its ideal probability. There are six optimal assignments, not one.</p>
+</qce-qaoa-triangle>
+<script>
+ import {lab,cut} from '../../lib/sims/qaoa.ts';
+ import {probs,sample} from '../../lib/quantum.ts';
+ import {connect,select,put,textAt,signal,rule,ink,paper,rows,fmt} from '../../lib/algorithm-ui.ts';
+ import {row} from '../../lib/sims/gate-lab.ts';
+ class QaoaTriangle extends HTMLElement{connectedCallback(){const s=select<SVGSVGElement>(this,'svg'),read=select(this,'[data-sampled]');let p:number[]=[];
+  select(this,'[data-run]').addEventListener('click',()=>{const k=sample(p,1,Math.random).findIndex(x=>x);read.textContent='Sampled '+k.toString(2).padStart(3,'0')+'; cut size '+cut(k)+'.';});
+  connect(this,lab,v=>{const steps=lab.run(v);p=probs(steps.at(-2)!.state!);s.replaceChildren();
+   p.forEach((q,i)=>{const col=i%2,r=Math.floor(i/2),x=col*170,y=r*90;const nodes=[{x:x+40,y:y+16},{x:x+19,y:y+53},{x:x+61,y:y+53}],bits=[i>>2,(i>>1)&1,i&1];
+    for(const [a,b] of [[0,1],[1,2],[2,0]]){const cut=bits[a]!==bits[b];put(s,'line',{x1:nodes[a].x,y1:nodes[a].y,x2:nodes[b].x,y2:nodes[b].y,stroke:cut?signal:rule,'stroke-width':cut?3:1.5});}
+    nodes.forEach((n,j)=>put(s,'circle',{cx:n.x,cy:n.y,r:6,stroke:ink,fill:bits[j]?signal:paper}));textAt(s,x+87,y+22,i.toString(2).padStart(3,'0'),'start');textAt(s,x+87,y+38,'score '+cut(i),'start');textAt(s,x+87,y+53,fmt(q),'start',10);
+    put(s,'rect',{x:x+8,y:y+70,width:154,height:8,fill:rule});put(s,'rect',{x:x+8,y:y+70,width:154*q,height:8,fill:signal});
+   });
+   const end=steps.at(-1)!;select(this,'.algorithm-status').textContent=end.rows!.map(r=>r.label+': '+r.value).join('; ')+'.';rows(select(this,'dl'),p.map((q,i)=>row(i.toString(2).padStart(3,'0'),'probability '+fmt(q)+'; score '+cut(i))));read.textContent='No sample yet.';
+  });
+ }}
+ if(!customElements.get('qce-qaoa-triangle'))customElements.define('qce-qaoa-triangle',QaoaTriangle);
+</script>

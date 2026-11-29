@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/qaoa.ts';
+import QaoaTriangle from '../../components/tools/QaoaTriangle.astro';
 
 <Depth level="kid">
 
-Color the ends of edges differently to earn points. A quantum circuit changes how often each coloring appears.
+Imagine three friends standing at the corners of a triangle. You want to divide them into two teams so that as many friendship lines as possible cross between teams. You cannot make every line cross, since there are three people. Start a quantum wave spread over all possible team assignments. One operation gives each assignment a phase based on its score; another mixes the assignments so their waves interfere. Choose the two knobs well and high-scoring assignments may become more likely. In the lab, turn the cost and mixing knobs and see the average score. Even good average scores can include bad individual results. The best answer for this tiny triangle is known, so you can compare.
 
 </Depth>
 
 <Depth level="student">
 
-QAOA starts with equal amplitudes, alternates cost phase $e^{-i\gamma C}$ and a mixer $e^{-i\beta\sum_jX_j}$, then samples bit strings. A classical optimizer can tune the angles.
+QAOA is a [variational circuit](/learn/variational/) with alternating cost and mixer operations. In MaxCut, each bit chooses a side of a cut and the cost C counts edges crossing it. Begin with all bit strings in equal superposition. The cost unitary multiplies each amplitude by exp(−iγC), then a mixer made of X rotations changes the amplitudes.
+
+A final measurement samples one assignment. For a triangle the best cut has size two, while both all-equal assignments score zero. The lab evaluates a single cost and mixer layer for chosen angles γ and β and reports both expected cut and probability of a best cut. Changing these angles is not itself an optimizer. [QAOA variants](/learn/qaoa-variants/) can use different mixers and constraints. There is no universal low-depth optimality guarantee.
 
 </Depth>
 
@@ -29,5 +30,5 @@ For triangle MaxCut, $C(z)$ counts edges whose endpoints differ. One round start
 </Depth>
 
 <Lab title="One QAOA layer" intro="Adjust cost and mixer angles and inspect the actual sampled cut distribution.">
-  <GateLab id="qaoa" lab={lab} />
+  <QaoaTriangle />
 </Lab>
