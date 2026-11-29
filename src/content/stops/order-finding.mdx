@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/order-finding.ts';
+import ModularOrbit from '../../components/tools/ModularOrbit.astro';
 
 <Depth level="kid">
 
-Take a number and keep multiplying by the same a, keeping only the remainder after division by N. Eventually you return to 1 when a and N share no factor. A Fourier test sees the repeated rhythm, but a single clue may show only part of the rhythm.
+Start with a number on a clock with fifteen positions. Each turn doubles the number and wraps it back into the clock. Starting at 1, the sequence reads 1, 2, 4, 8, and then 1 again. It takes four turns before the starting number returns. That is the order. Finding the return time of a huge clock by walking around it can take a very long time. A quantum method reads clues about the repetition using waves: related phases line up like beats in music. The lab makes the clock small so you can see the whole loop. Change the multiplier and the clock size. A single phase clue may not tell you the full loop length.
 
 </Depth>
 
 <Depth level="student">
 
-Modular multiplication by a permutes residues coprime to N. On the orbit of 1 it is a cycle of length r. That input is an equal superposition of the cycle's eigenstates, whose phases are s/r. QPE samples one phase. Continued fractions recover a denominator when precision is sufficient, and modular exponentiation checks candidates.
+For coprime integers a and N, multiply by a modulo N starting at 1. The smallest positive r for which aʳ is 1 modulo N is the order. For a = 2 and N = 15, the cycle contains 1, 2, 4 and 8.
+
+Modular multiplication is reversible because a has a modular inverse; it therefore defines a permutation unitary. On the cycle of length r, its eigenvalues are the r equally spaced phases. The basis state 1 contains these eigenstates equally. [Phase estimation](/learn/phase-estimation/) samples one of those fractions, approximately s/r. Continued fractions can recover a candidate denominator from a sufficiently precise estimate. A common factor between s and r can hide the full r, so check candidates and repeat. This is the key ingredient of [Shor](/learn/shor/). The lab uses a small explicit cycle rather than compiled modular arithmetic.
 
 </Depth>
 
@@ -29,5 +30,5 @@ In the orbit basis $|a^k\bmod N\rangle$, multiplication shifts k to k+1 modulo r
 </Depth>
 
 <Lab title="Find a repeating remainder" intro="Select a coprime base and modulus; see the orbit, phase mixture and candidate fractions at each measured peak.">
-  <GateLab id="order-finding" lab={lab} />
+  <ModularOrbit mode="order-finding" />
 </Lab>
