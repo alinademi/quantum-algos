@@ -12,7 +12,7 @@ import { lab } from '../../lib/sims/qram.ts';
 
 <Depth level="kid">
 
-Imagine four mailboxes numbered by two bits. Each holds a single yes-or-no answer. Ordinarily you choose one address and read its contents. A coherent quantum lookup can keep a wave of different addresses alive while attaching the corresponding answer to each part. This can create a link between the address and the answer. To keep the lookup reversible, the machine flips an answer bit according to the stored bit rather than overwriting it. In the lab, choose the mailbox contents and a superposition of addresses. Look at the resulting pairs, then repeat the query to undo it. This does not let you read every mailbox in one measurement, and making a big physical memory is its own challenge.
+Imagine four mailboxes numbered by two bits. Each holds a single yes-or-no answer. Ordinarily you choose one address and read its contents. A coherent quantum lookup can keep a wave of different addresses alive while attaching the corresponding answer to each part. This can create a link between the address and the answer. To keep the lookup reversible, the machine flips an answer bit according to the stored bit rather than overwriting it. In the lab, choose the mailbox contents and a superposition of addresses. Look at the resulting pairs, then repeat the query to undo it. This does not let you read every mailbox in one measurement, and making and controlling a big physical memory can cost enough to erase a promised speedup.
 
 </Depth>
 
@@ -20,7 +20,7 @@ Imagine four mailboxes numbered by two bits. Each holds a single yes-or-no answe
 
 An ideal QRAM-style read oracle acts on an address j and a target bit b by mapping them to j and b XOR dⱼ. This is a reversible permutation: applying it twice returns every input, regardless of the starting target.
 
-The lab hard-codes four one-bit cells. Begin with a target at zero and either a basis address or equal address superposition. The first query creates a coherent state of addresses and stored bits. If the addresses have different bits, this state is entangled. Measuring samples one address-data pair. The second query uncomputes the data bit without learning it. Compare [oracles](/learn/oracles/) and [uncomputation](/learn/uncomputation/). The toy demonstrates an interface, not a fast physical QRAM. Loading, routing, storage and error correction are essential costs for [data encoding](/learn/data-encoding/).
+The lab hard-codes four one-bit cells. Begin with a target at zero and either a basis address or equal address superposition. The first query creates a coherent state of addresses and stored bits. If the addresses have different bits, this state is entangled. Measuring samples one address-data pair. The second query uncomputes the data bit without learning it. Compare [oracles](/learn/oracles/) and [uncomputation](/learn/uncomputation/). The toy demonstrates an interface, not a fast physical QRAM. Loading, routing, storage and error correction can erase a speedup that counts each lookup as cheap; these are essential costs for [data encoding](/learn/data-encoding/).
 
 </Depth>
 
@@ -28,7 +28,7 @@ The lab hard-codes four one-bit cells. Begin with a target at zero and either a 
 
 For four one-bit cells the lab implements the full eight-dimensional permutation on two address qubits plus a data qubit. Uniform addresses give an entangled state if cell values differ. The lab treats data as hard-coded; it does not construct an efficient physical QRAM.
 
-An ideal lookup oracle maps |i⟩|y⟩ to |i⟩|y⊕d_i⟩, not a free classical data structure. Tree-based routing may have O(log N) active-path depth with O(N) memory hardware for N cells; loading, coherence, reliability and circuit architecture matter. Classical random access can already be fast, so coherent query advantage is conditional.
+An ideal lookup oracle maps |i⟩|y⟩ to |i⟩|y⊕d_i⟩, not a free classical data structure. Tree-based routing may have O(log N) active-path depth with O(N) memory hardware for N cells. [Jaques–Rattew (2023)](https://arxiv.org/abs/2305.10310) distinguish active QRAM, which needs Ω(N) external interventions per query, from proposed passive architectures. Logarithmic depth does not imply logarithmic total gate or control cost; polylogarithmic algorithmic claims assume sufficiently cheap, ready coherent access. Classical random access can already be fast, so coherent query advantage is conditional.
 
 Prerequisites used by this method: [State preparation](/learn/state-prep/).
 
