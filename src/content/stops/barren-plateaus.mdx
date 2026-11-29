@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/barren-plateaus.ts';
+import GradientVariance from '../../components/tools/GradientVariance.astro';
 
 <Depth level="kid">
 
-One tiny change can be almost invisible when many independent parts multiply the score.
+Imagine several people each holding a dial that controls a number between minus one and one. Your score is the product of all their numbers. When many numbers are small, changing just one barely alters the total. A training method that follows the score's slope may find almost no useful direction. A similar effect can occur in quantum circuits, especially when their objectives involve many qubits together. In the lab, increase the number of independently rotated qubits and compare the typical gradient for a global score with a score from just one qubit. The global signal shrinks rapidly. Not every quantum circuit behaves this way; the chosen score and the distribution of settings are important.
 
 </Depth>
 
 <Depth level="student">
 
-Barren plateaus concern concentration of gradients near zero over parameter ensembles. Local objectives and structured initialization can help in some settings.
+A barren plateau is a regime where variational gradients concentrate near zero as system size increases, making useful gradients difficult to estimate from noisy measurements. Its occurrence depends on the circuit, cost and parameter ensemble, not simply on the number of qubits.
+
+For a product state made of independent Y rotations, the expectation of Z on every wire multiplied together is the product of cosines of the angles. Its first-angle derivative is a minus sine times the other cosines. With independent uniformly random angles, each squared factor averages to 1/2, giving variance 2⁻ⁿ. A local Z score on the first wire has variance 1/2 regardless of n. Try more qubits in the lab. See [parameter-shift gradients](/learn/parameter-shift/) and [ansatz design](/learn/ansatz/) for why estimating and shaping these gradients matter.
 
 </Depth>
 
@@ -29,5 +30,5 @@ For a product of independent Y rotations and global $Z^{\otimes n}$, the gradien
 </Depth>
 
 <Lab title="Gradient concentration" intro="Change the number of qubits. Compare the global and local gradient variance over the angle ensemble.">
-  <GateLab id="barren-plateaus" lab={lab} />
+  <GradientVariance />
 </Lab>
