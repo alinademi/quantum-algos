@@ -11,15 +11,15 @@ import FilterTradeoff from '../../components/tools/FilterTradeoff.astro';
 
 <Depth level="kid">
 
-Imagine a pile of mixed ingredients and a sieve that keeps the ingredient you want more readily than the others. If the wanted ingredient is already somewhere in the mixture, the sieve can make the remaining pile much richer in it. If there is none at all, the sieve cannot create it. A quantum energy filter works on pieces of a wave, making higher-energy pieces smaller while keeping the lowest-energy piece. You may have to try many times to keep a successful result. In the lab, start with very little ground-state weight and increase filtering strength. Watch the quality of the kept state and the chance of keeping it separately. Better quality does not necessarily mean more successful runs.
+The ground state is the wave with the lowest energy. To read that energy with a method called phase estimation, your starting wave must contain some of it. One way to prepare it is to slowly change an easy energy rule into the desired one (an adiabatic path). Another way is a filter, like a sieve that keeps more of the ingredient you want. If none is there to start with, a sieve cannot create it. In the lab, use stronger filtering and compare the amount of the lowest-energy wave among kept runs with the chance of keeping a run. Better quality does not always mean more successful runs.
 
 </Depth>
 
 <Depth level="student">
 
-[Phase estimation](/learn/phase-estimation/) on a trial state yields an energy with probability given by the state's squared overlap with that energy subspace. For a useful ground-energy result, the starting state must contain ground weight. State preparation is therefore a distinct resource cost.
+[Phase estimation](/learn/phase-estimation/) on a trial state yields an energy with probability given by the state's squared overlap with that energy subspace. For a useful ground-energy result, the starting state must contain ground weight. One approach is adiabatic preparation: start in an easy ground state and slowly change the Hamiltonian, keeping a sufficient gap along the path.
 
-One approach is a filter proportional to exp[−β(H−E₀)], with higher energies suppressed. In a two-level model, initial ground probability p stays in the unnormalized vector while excited probability is multiplied by exp(−2βΔ), where Δ is the energy gap. Renormalizing the accepted state raises its ground fraction if p is positive. The lab separately shows acceptance probability and the conditional state. At p = 0 the filter cannot produce the ground state. See [imaginary time](/learn/imaginary-time/) and [adiabatic optimization](/learn/adiabatic-optimization/) for related preparation ideas.
+Another approach is a spectral filter shifted to the ground energy, exp[−β(H−E₀)], with higher energies suppressed. In a two-level model, the ground weight p is unchanged before normalization; excited weight is multiplied by exp(−2βΔ), where Δ is the energy gap. Renormalizing the accepted state increases its ground fraction when both components are present and βΔ is positive. The lab separately shows acceptance probability and the conditional state. At p = 0 the filter cannot produce the ground state. See [imaginary time](/learn/imaginary-time/) and [adiabatic optimization](/learn/adiabatic-optimization/) for related preparation ideas.
 
 </Depth>
 
@@ -27,10 +27,10 @@ One approach is a filter proportional to exp[−β(H−E₀)], with higher energ
 
 For initial ground weight p in a two-level model, the unnormalized filtered norm squared is $s=p+(1-p)e^{-2\beta\Delta}$ and conditional ground weight is p/s. The lab computes these exactly and does not simulate a particular filter circuit or assume E0 is known in a real problem.
 
-Given an efficiently prepared trial with ground weight p and spectral gap Δ, resolving the ground energy via phase measurements costs time of order 1/Δ per trial and expected O(1/p) trials; coherent amplification can reduce the overlap factor under suitable marking. Filters also incur approximation and normalization costs. No universal efficient preparation exists for arbitrary local Hamiltonians.
+Given an efficiently prepared trial with ground weight p and spectral gap Δ, distinguishing it from excited energies by phase measurements needs evolution time of order 1/Δ per trial (assuming an unaliased energy scale and gap-level precision) and expected O(1/p) trials; coherent amplification can reduce this factor to O(1/√p) with a reversible preparation and reliable marking. [Lin and Tong (2020)](https://arxiv.org/abs/2002.12508) study efficient filtering given access to a trial state and gap information. Filters also incur approximation and normalization costs. For adiabatic preparation, an easy starting ground state and a smooth gapped path are needed; runtime depends on the smallest path gap and derivatives of H along it. No universal efficient preparation is known for arbitrary local Hamiltonians.
 
 </Depth>
 
-<Lab title="Filter a two-level state" intro="Change overlap, gap and filtering time; compare accepted probability and conditional ground weight.">
+<Lab title="Filter a two-level state" intro="Choose initial ground weight 0–1, gap 0.25–2 and filter strength 0–4; compare exact acceptance probability and conditional ground weight (no circuit or shots).">
   <FilterTradeoff />
 </Lab>
