@@ -27,6 +27,10 @@ In the lab H has energies 0 and 1. If the starting ground probability is p, the 
 
 For exact normalized evolution, $dE/d\tau=-2(\langle H^2\rangle-E^2)\le0$. Degeneracies or missing ground overlap matter. This lab directly evaluates the nonunitary filter for $H=\operatorname{diag}(0,1)$, not an implementable unitary circuit.
 
+For positive initial ground weight and gap Δ, ideal excited-to-ground weight ratios shrink as e^(−2τΔ), so τ scales logarithmically with the target residual at fixed overlap. Implementing a nonunitary filter requires postselection or approximations; QITE's local solves depend on correlations and domain size. Classical imaginary-time methods may work well; generic efficiency is not implied.
+
+Prerequisites used by this method: [VQE](/learn/vqe/), [Product formulas (Trotter-Suzuki)](/learn/trotter/).
+
 </Depth>
 
 <Lab title="Energy filtering" intro="Choose initial ground weight and imaginary time. Watch the conditional normalized energy fall.">
