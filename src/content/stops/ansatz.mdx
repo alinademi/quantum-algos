@@ -1,6 +1,6 @@
 ---
 description: "Compare expressivity with the resources needed to prepare a family of states."
-answer: "A circuit family limits which states a variational algorithm can represent."
+answer: "An ansatz is the parameterized circuit family used to prepare trial states; its structure controls expressivity, circuit depth and optimization."
 myth:
   claim: "More gates always make an ansatz better."
   truth: "Extra gates may increase noise and optimization difficulty; the target and hardware matter."
@@ -28,7 +28,7 @@ The lab rotates the first qubit and optionally applies [CNOT](/learn/cnot/). Wit
 
 Compare $R_Y(\theta)|0\rangle\otimes|0\rangle$ with the same preparation followed by CNOT. The target is $|\Phi^+\rangle$. The exact fidelity of the entangled family is $(\cos(\theta/2)+\sin(\theta/2))^2/2$, attaining 1 at $\theta=\pi/2$. Product states have fidelity at most 1/2 with this target.
 
-With p tunable gates the parameter count is p and each objective evaluation includes their preparation and measurement; expressivity alone says nothing about optimizer convergence. Preparing generic n-qubit states requires exponentially many parameters/gates, while problem-specific circuit or classical tensor-network representations may be compact. There is no universally best ansatz.
+With p tunable gates the parameter count is p and each objective evaluation includes their preparation and measurement; expressivity alone says nothing about optimizer convergence. Preparing generic n-qubit states requires exponentially many parameters/gates, while problem-specific circuit or classical tensor-network representations may be compact. There is no universally best ansatz. Common choices include hardware-efficient layers matching available gates, chemistry-inspired unitary coupled cluster (UCC), and problem-inspired symmetry-preserving circuits.
 
 </Depth>
 
