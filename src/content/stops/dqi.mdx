@@ -30,6 +30,10 @@ Let $x\in\mathbb F_2^2$ and take three parity checks $r_1=(0,1)$, $r_2=(1,0)$, $
 
 This lab implements that four-pattern reversible decoder exactly. Larger instances use more sophisticated polynomials and decoding algorithms; the existence of an efficient decoder is not automatic. Jordan et al. report superpolynomial improvements over known classical algorithms on certain finite-field polynomial-fitting instances, not a proof against every possible classical solver.
 
+The query/gate cost includes coherent state preparation, syndrome calculation, reversible decoding, Fourier transform and readout. The reported comparison applies to specific problem families where efficient decoding exists, not arbitrary MaxSAT or optimization. The toy's exact enumeration does not demonstrate asymptotic performance.
+
+Prerequisites used by this method: [Classical error correction](/map/#classical-codes).
+
 </Depth>
 
 <Lab title="Polynomial weights" intro="Choose a sign pattern and polynomial strength. Follow syndrome calculation, reversible decoding, then Fourier interference.">
