@@ -24,7 +24,7 @@ A qubit's state is a|0⟩ + b|1⟩, with an amplitude for each result. Measuring
 
 Take a qubit in the state 0.6|0⟩ + 0.8|1⟩. It gives 0 with chance 0.6 × 0.6 = 0.36 and 1 with chance 0.8 × 0.8 = 0.64: 36% and 64%, which add up to 100%. A minus sign does not change the odds: −0.8 also gives 64%. It still matters elsewhere, for example when you [measure in other bases](/learn/bases/).
 
-After an ideal measurement like this, the state jumps to the result. Get 1, and the state is now |1⟩. Measure again right away and you get 1 every time. The old amplitudes are gone, so one measurement gives you just one bit. To estimate the odds, measure many copies made the same way and count.
+After an ideal measurement like this, the state jumps to the result. Get 1, and the state is now |1⟩. Measure again right away and you get 1 every time. The measurement changes a superposition, but leaves a basis state unchanged. One measurement gives just one bit. To estimate the odds, measure many copies made the same way and count.
 </Depth>
 
 <Depth level="engineer">
@@ -42,7 +42,7 @@ $$
 \frac{P_j|\psi\rangle}{\lVert P_j|\psi\rangle \rVert}, \qquad P_j = |j\rangle\langle j|,
 $$
 
-which is $|j\rangle$ up to a global phase. Since $P_j^2 = P_j$, measuring again right away, with no gate in between, gives $j$ with probability 1. One measurement does not read out $\alpha$ or $\beta$: it yields one classical bit, and the state that held them is gone.
+which is $|j\rangle$ up to a global phase. Since $P_j^2 = P_j$, measuring again right away, with no gate in between, gives $j$ with probability 1. One measurement does not read out $\alpha$ or $\beta$: it yields one classical bit. An ideal measurement in this basis changes a superposition with both amplitudes nonzero; an eigenstate of the measured basis is unchanged.
 
 The odds depend only on $|\alpha|$ and $|\beta|$. A global phase, $e^{i\theta}|\psi\rangle$, changes no odds in any measurement. A relative phase does not show here either: $|+\rangle$ and $|-\rangle$ both give 50/50, yet a measurement in another basis tells them apart ([Measuring in other bases](/learn/bases/)).
 
