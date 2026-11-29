@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/glued-trees.ts';
+import WeldedColumns from '../../components/tools/WeldedColumns.astro';
 
 <Depth level="kid">
 
-Picture two branching trees whose leaf rows are linked in a hidden way. A classical walker seeing only neighbor names gets lost among branches. A wave can stay spread evenly across each column, so its motion behaves like a much shorter chain.
+Picture two branching trees with their wide ends connected together. You enter through the root on the left and want to exit at the root on the right. If every room has a strange label and you can only ask which rooms are next door, an ordinary explorer may get lost in the huge middle. In a quantum walk, waves from one layer of the tree can form a single uniform pattern that flows to the neighboring layer. In the lab, see how probability spreads across these layers. The number of rooms in the middle grows quickly, but the number of layers grows slowly. The experiment shows why the geometry is special; it doesn't prove that every maze is easy with a quantum walker.
 
 </Depth>
 
 <Depth level="student">
 
-In the welded-tree construction, start at one root. Because the graph has equal connection patterns between columns, the uniform state of each column maps into a linear combination of neighboring column states. The lab tracks this reduced chain for a small depth. It does not simulate the hidden labels or prove the separation.
+The welded-tree oracle problem hides the labels of a particular graph made from two binary trees joined by an alternating cycle through their leaves. The task is to find the exit label given access to the entrance and a neighbor oracle.
+
+With a [continuous-time walk](/learn/ctqw/) using adjacency as its Hamiltonian, the span of uniform column states is invariant: each column evolves only into neighboring columns. Ordinary tree couplings between these normalized columns are √2; the central weld gives coupling 2. Thus a graph with exponentially many vertices has a short effective chain for this special initial state. Change depth and time to see exit probability in the lab. Childs and colleagues prove a query separation for their hidden-label oracle distribution. This is not a general speedup for all [spatial search](/learn/spatial-search/) problems.
 
 </Depth>
 
@@ -29,5 +30,5 @@ For depth d there are $2d+2$ columns, with sizes $1,2,\ldots,2^d,2^d,\ldots,2,1$
 </Depth>
 
 <Lab title="Walk through columns" intro="Change tree depth and evolution time; compare the amplitude on the entrance and exit columns.">
-  <GateLab id="glued-trees" lab={lab} />
+  <WeldedColumns />
 </Lab>
