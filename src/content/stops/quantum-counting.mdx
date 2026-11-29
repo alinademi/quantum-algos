@@ -11,7 +11,7 @@ import PhaseGrid from '../../components/tools/PhaseGrid.astro';
 
 <Depth level="kid">
 
-Imagine a field of boxes, some marked with stars. You do not know how many stars there are. The quantum search trick turns a wave toward the marked boxes, but the speed of that turn depends on how many there are. If many boxes are marked, the turn is faster. If only one is marked, it is slower. So instead of using the search to find a star, measure its turning rate to learn how many stars it represents. In the lab, change the count and the size of the measuring grid. Some counts give tidy peaks, while others spread across nearby results. The number decoded from one result is an estimate, not a count of individually opened boxes.
+Imagine a field of boxes, some marked with stars. You do not know how many stars there are. The quantum search trick turns a wave toward the marked boxes, but the speed of that turn depends on how many there are. If many boxes are marked, the turn is faster. If only one is marked, it is slower. This is quantum counting: use phase estimation to measure the turning rate of Grover's search step instead of running it just to find a star. In the lab, change the count and the size of the measuring grid, then measure one simulated result. Some counts give tidy peaks, while others spread across nearby results. The number worked out from one result is an estimate, not a count of individually opened boxes.
 
 </Depth>
 
@@ -25,12 +25,12 @@ Think of that rotation as a clock whose speed is unknown. Apply [phase estimatio
 
 <Depth level="engineer">
 
-For $0<M<N$, a uniform input has equal squared overlap with the two Grover eigenvectors. The counting-register distribution is the equal mixture of standard QPE at $\theta/\pi$ and $1-\theta/\pi$. The cases M=0,N reduce to a single phase (0 or 1/2). The lab uses the exact mixture at finite t and displays the count estimate for every measured y; it is not guaranteed to be an integer.
+For N items and M marked, define $\theta=\arcsin\sqrt{M/N}$. For $0<M<N$, a uniform input has equal squared overlap with the two Grover eigenvectors. The counting-register distribution is the equal mixture of standard QPE at $\theta/\pi$ and $1-\theta/\pi$. The cases M=0,N reduce to a single phase (0 or 1/2). The lab uses the exact mixture at finite t and displays the count estimate for every measured y; it is not guaranteed to be an integer.
 
-With N inputs and M marked and t phase bits (K=2^t bins), K−1 controlled Grover calls give a count error bounded by 2π√(M(N−M))/K+π²N/K² with probability at least 8/π². Classical independent uniform checks need Θ(1/ε²) samples for worst-case additive fraction error ε at fixed confidence, before finite-population exhaustion. Exact count and rare-mark regimes have different costs.
+With N inputs and M marked and t phase bits (K=2^t bins), K−1 controlled Grover calls give a count error bounded by 2π√(M(N−M))/K+π²N/K² with probability at least 8/π² (Brassard, Høyer, Mosca and Tapp, 2000). Dividing by N gives an additive fraction error O(1/K), hence O(1/ε) controlled Grover calls for worst-case fraction error ε at fixed confidence, assuming coherent oracle and uniform-state reflection access. Classical independent uniform checks need Θ(1/ε²) samples for worst-case additive fraction error ε at fixed confidence, before finite-population exhaustion. Exact count and rare-mark regimes have different costs.
 
 </Depth>
 
-<Lab title="Count by measuring a phase" intro="Change M and phase bits; see phase outcomes and their decoded number estimates.">
+<Lab title="Count by measuring a phase" intro="Choose marked count M out of 16 and 3 to 5 phase bits. Inspect ideal bin probabilities and the count decoded from each bin, then draw one simulated measurement.">
   <PhaseGrid mode="quantum-counting" />
 </Lab>
