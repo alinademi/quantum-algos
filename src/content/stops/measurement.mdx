@@ -49,6 +49,6 @@ The odds depend only on $|\alpha|$ and $|\beta|$. A global phase, $e^{i\theta}|\
 To estimate $p = |\beta|^2$, prepare $n$ identical, independent copies and count the ones. The count $k$ is binomial with mean $np$ and standard deviation $\sqrt{np(1-p)}$, so the estimate $k/n$ has standard deviation $\sqrt{p(1-p)/n}$: the error falls like $1/\sqrt{n}$. Two fresh copies agree with probability $p^2 + (1-p)^2$, which is $1/2$ at $p = 1/2$. The same qubit measured twice by this ideal measurement agrees with probability 1.
 </Depth>
 
-<Lab title="Measure, then measure again" intro="Set the amplitude of 1 and run. Check the first results against the Born rule odds, then see if the repeats match the first result." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Measure, then measure again" intro="Set the amplitude of 1 and run. Check the first results against the Born rule odds, then see if the repeats match the first result." model="Sampled from ideal model">
   <MeasureAgain />
 </Lab>
