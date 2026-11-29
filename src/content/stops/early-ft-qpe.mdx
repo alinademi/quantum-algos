@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/early-ft-qpe.ts';
 
 <Depth level="kid">
 
-A rotating pointer can be read with many short tests instead of one extremely long test. Each test gives only a noisy bit, but several timing choices build a pattern. You still have to collect enough information and know what other tones may be present.
+Imagine needing to estimate an invisible slow turn of a wheel. Instead of building a large row of meters and using them together, you reuse one good meter. On each run, let the wheel turn a chosen number of times, then ask about its horizontal or vertical direction. The answers are random, but their average follows a wave that depends on the hidden turning rate. Collect enough averages and a classical calculation can fit the wave. In the lab, change the power of the turn and which direction you measure. Longer turns can give sharper information but can also confuse phases that wrap around. The small tool displays exact probabilities; it does not model an error-corrected device.
 
 </Depth>
 
 <Depth level="student">
 
-For an eigenstate, a controlled U^k followed by an X or Y probe measurement gives cosine or sine of its kth phase. Estimating these means across k values can recover phase information. If the input has multiple eigenstates the signals are weighted sums of phases.
+Standard [phase estimation](/learn/phase-estimation/) uses a coherent register and controlled powers. Alternative phase estimation methods use a single ancilla and many shorter coherent experiments, followed by classical signal processing. The tradeoff may be useful for early fault-tolerant machines with limited coherent depth.
+
+Prepare a probe in |+⟩, apply controlled Uᵏ to an eigenstate, and measure the probe in X or Y. Its two signed outcomes have means cos(2πkφ) and sin(2πkφ), respectively. The lab displays these exact means and lets you sample them. Multiple powers help distinguish wrapped phases. With several energy components the signals become weighted sums of such sinusoids. As in [iterative QPE](/learn/iterative-qpe/), using fewer qubits is not the same as using fewer total operations or samples.
 
 </Depth>
 
