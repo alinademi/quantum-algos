@@ -9,7 +9,7 @@ const {mode}=Astro.props;
  <AlgorithmControls lab={mode==='ctqw'?ctqw:search}/>
  <svg class="algorithm-picture" role="img" aria-label="Graph with node disks sized by position probability" viewBox="0 0 340 260"></svg>
  <p class="algorithm-status tool-readout" aria-live="polite"></p>
- <p class="note">Disk area encodes ideal probability; the empty ring shows the vertex. Vertex 0 is the starting vertex for a walk, or the marked vertex for spatial search. Edges are Hamiltonian couplings, not observed particle paths.</p>
+ <p class="note">Disk area encodes ideal probability; the empty ring shows the vertex. Vertex 0 is the starting vertex for a walk, or the marked vertex for spatial search. Edges are Hamiltonian couplings, not observed particle paths. {mode==='spatial-search'&&'Reference time: π√N/2 on the complete graph, 2√N on the hypercube, and 25.5 on the cycle (an illustrative time).'}</p>
  <details><summary>Numerical probabilities at each vertex</summary><dl class="algorithm-data"></dl></details>
 </qce-walk-graph>
 <script>
@@ -21,10 +21,10 @@ const {mode}=Astro.props;
  class WalkGraph extends HTMLElement{connectedCallback(){
   const marked=this.dataset.mode==='spatial-search',lab=marked?search:ctqw,s=select<SVGSVGElement>(this,'svg');
   connect(this,lab,v=>{
-   const d=lab.run(v)[0],p=d.distribution!.p,n=p.length,a=graph(n,v.graph),points=p.map((_,i)=>({x:170+110*Math.sin(2*Math.PI*i/n),y:130-91*Math.cos(2*Math.PI*i/n)}));
+   const d=lab.run(v)[0],p=d.distribution!.p,n=p.length,a=graph(n,v.graph),cube=v.graph==='Hypercube',r=cube?10:16,columns=n===32?8:4,points=p.map((_,i)=>cube?({x:25+290*(i%columns)/(columns-1),y:39+182*Math.floor(i/columns)/(n/columns-1)}):({x:170+110*Math.sin(2*Math.PI*i/n),y:130-91*Math.cos(2*Math.PI*i/n)}));
    s.replaceChildren();
    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(a[i][j].re)put(s,'line',{x1:points[i].x,y1:points[i].y,x2:points[j].x,y2:points[j].y,stroke:rule,'stroke-width':1.6});
-   points.forEach((o,i)=>{put(s,'circle',{cx:o.x,cy:o.y,r:16,fill:paper,stroke:i===0?hot:ink,'stroke-width':i===0?2.5:1});if(p[i]>0)put(s,'circle',{cx:o.x,cy:o.y,r:Math.sqrt(Math.min(1,p[i]))*15,fill:signal,opacity:.8});textAt(s,o.x,o.y-21,String(i));});
+   points.forEach((o,i)=>{put(s,'circle',{cx:o.x,cy:o.y,r,fill:paper,stroke:i===0?hot:ink,'stroke-width':i===0?2.5:1});if(p[i]>0)put(s,'circle',{cx:o.x,cy:o.y,r:Math.sqrt(Math.min(1,p[i]))*(r-1),fill:signal,opacity:.8});textAt(s,o.x,o.y-r-5,String(i));});
    select(this,'.algorithm-status').textContent=(marked?'Start: uniform vertex superposition. ':'Start: vertex 0. ')+v.graph+' graph; '+(marked?'marked vertex':'start vertex')+' 0 has probability '+fmt(p[0])+'. '+d.rows!.map(r=>r.label+': '+r.value).join('; ')+'.';
    rows(select(this,'dl'),p.map((q,i)=>row('Vertex '+i,q)));
   });

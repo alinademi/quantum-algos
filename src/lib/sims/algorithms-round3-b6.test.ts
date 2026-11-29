@@ -36,7 +36,7 @@ function integrate(h:number[][],initial:number[],t:number){
   ...h.map(row=>row.reduce((sum,a,j)=>sum+a*s[j+n],0)),
   ...h.map(row=>row.reduce((sum,a,j)=>sum-a*s[j],0))
  ];
- const steps=400,dt=t/steps,shift=(s:number[],d:number[],e:number)=>s.map((x,i)=>x+e*d[i]);
+ const steps=Math.max(400,Math.ceil(t/.004)),dt=t/steps,shift=(s:number[],d:number[],e:number)=>s.map((x,i)=>x+e*d[i]);
  for(let k=0;k<steps;k++){
   const a=deriv(y),b=deriv(shift(y,a,dt/2)),c=deriv(shift(y,b,dt/2)),d=deriv(shift(y,c,dt));
   y=y.map((x,i)=>x+dt*(a[i]+2*b[i]+2*c[i]+d[i])/6);
@@ -50,9 +50,9 @@ test('Hamiltonian simulation and marked continuous walks agree with independentl
   s.state!.forEach((z,i)=>{close(z.re,r[i].re,1e-7);close(z.im,r[i].im,1e-7);});
   close(value(s,'Transition probability'),r[1].re**2+r[1].im**2,1e-6);
  }
- for(const n of [4,8,12])for(const graph of ['Complete','Cycle'])for(const g of [.5,1,2])for(const time of ['Optimal complete-graph time','0','1','2','4']){
-  const t=time.startsWith('Optimal')?Math.PI*Math.sqrt(n)/2:Number(time);
-  const h=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?(i===0?-1:0):graph==='Complete'||(i-j+n)%n===1||(j-i+n)%n===1?-g/n:0));
+ for(const n of [4,8,12])for(const graph of ['Complete','Cycle'])for(const g of [.5,1,2])for(const time of ['Reference time','0','1','2','4']){
+  const t=time==='Reference time'?(graph==='Cycle'?25.5:Math.PI*Math.sqrt(n)/2):Number(time);
+  const h=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?(i===0?-1:0):graph==='Complete'||(i-j+n)%n===1||(j-i+n)%n===1?-g*(graph==='Cycle'?1:1/n):0));
   const r=integrate(h,Array(n).fill(1/Math.sqrt(n)),t);
   const s=last('spatial-search',{n:String(n),graph,gamma:String(g),time});
   s.distribution!.p.forEach((p,i)=>close(p,r[i].re**2+r[i].im**2,1e-7));

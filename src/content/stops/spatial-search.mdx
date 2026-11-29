@@ -3,7 +3,7 @@ description: "Use a continuous-time walk plus a marked-vertex term to find a tar
 answer: "Quantum spatial search combines local graph hopping with a marked-vertex oracle; sufficiently high-dimensional grids admit the full square-root Grover speedup."
 myth:
   claim: "Every grid admits a search in Θ(√N) time."
-  truth: "Dimensionality, graph spectrum, oracle strength and model determine the search cost."
+  truth: "Aaronson–Ambainis reached O(√N) for d≥3 and O(√N log^(3/2) N) at d=2; Tulsi improved the two-dimensional grid bound to O(√(N log N)). The walk model matters."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -11,26 +11,26 @@ import WalkGraph from '../../components/tools/WalkGraph.astro';
 
 <Depth level="kid">
 
-Imagine a network of rooms with a secret target room. Unlike a search machine that can jump freely to any box, a wave moving through these rooms must follow the doors. You can make the target room slightly different so the wave responds to it. If the connections and the strength of the movement are just right, much of the wave ends up at that room after a chosen time. Try a complete network in the lab, where every room is connected to every other. Then switch to a ring and use the same settings. The target may no longer stand out as strongly. On grids with enough independent directions, this wave search can take time growing like a thousand for a million rooms, the square-root speed of Grover search. Flat grids and rings need different care.
+Imagine a network of rooms with a secret target room. Unlike a search machine that can jump freely to any box, a wave moving through these rooms must follow the doors. You can make the target room slightly different so the wave responds to it. With the right connections and hopping strength, much of the wave ends up at that room after a chosen time. Try a complete network in the lab, where every room is connected to every other. Then switch to a ring or a hypercube (rooms labelled by bits, connected when one bit differs). Each graph has its own reference hopping rate. The ring may have lower success. On grids with enough independent directions, this wave search can take time growing like a thousand for a million rooms, the square-root speed of Grover search. Flat grids and rings need different care.
 
 </Depth>
 
 <Depth level="student">
 
-Ordinary [Grover search](/learn/grover/) uses a diffusion reflection over all inputs. Spatial search instead uses a [continuous-time quantum walk](/learn/ctqw/) on graph connections. Give the target vertex w an energy shift and let a hopping term move amplitudes along graph edges.
+[Grover search](/learn/grover/) uses a diffusion reflection over all inputs. Spatial search instead uses a [continuous-time quantum walk](/learn/ctqw/) on graph connections. Shift the target vertex w’s energy and hop amplitudes along edges.
 
-For a complete graph with N vertices, choose the hopping rate γ = 1/N and start in the uniform state. The two-dimensional dynamics transfer the state to the marked vertex at time π√N/2. For example, on eight vertices the lab's optimal complete-graph time is about 4.44 model units. Change the graph to a cycle or alter the rate. The same time and rate need not give good success there. On periodic grids, the original hopping search achieves √N scaling for dimensions above four, with logarithmic overhead at four. Graph geometry and the access model determine the advantage.
+For a complete graph with N vertices, choose the hopping rate γ = 1/N and start in the uniform state. The two-dimensional dynamics transfer the state to the marked vertex at time π√N/2. On eight vertices the lab's optimal complete-graph time is about 4.44 model units. Switch to a cycle with rate 1, or a hypercube with its graph-specific rate. At the reference time 2√N the small hypercubes have about 80% success; try doubling the number of vertices. Even with a suitable rate, the cycle behaves differently. On periodic grids, the original hopping search achieves √N scaling for dimensions above four, with logarithmic overhead at four. Graph geometry and the access model determine the advantage.
 
 </Depth>
 
 <Depth level="engineer">
 
-For the complete graph A=J−I, the dynamics preserve the span of the uniform marked and unmarked components. Dropping a global energy shift, $H=-|s\rangle\langle s|-|w\rangle\langle w|$ at γ=1/N; starting in |s⟩, the marked probability equals $1/N+(1-1/N)\sin^2(t/\sqrt N)$. The lab compares complete and cycle graphs with the same hopping strength, not a general spatial-search performance proof.
+For the complete graph A=J−I, the dynamics preserve the span of the uniform marked and unmarked components. Dropping a global energy shift, $H=-|s\rangle\langle s|-|w\rangle\langle w|$ at γ=1/N; starting in |s⟩, the marked probability equals $1/N+(1-1/N)\sin^2(t/\sqrt N)$. The lab also uses a cycle with γ=1 and a d-dimensional hypercube with N=2^d and $\gamma=N^{-1}\sum_{k=1}^{d}{d\choose k}/(2k)$. The reference times are 25.5 on the cycle (an illustrative time, not a universal optimum) and 2√N on the hypercube. These small graphs do not prove asymptotic scaling.
 
-At the complete-graph coupling γ=1/N, evolution time π√N/2 reaches unit marked probability in the ideal model; classical unstructured oracle search takes Θ(N) queries. This comparison assumes a uniform initial state and the specified Hamiltonian access. For the original adjacency-based search on d-dimensional periodic lattices, [Childs and Goldstone (2004)](https://arxiv.org/abs/quant-ph/0306054) showed Θ(√N) search time with constant success for d>4, logarithmic overhead at d=4, and no comparable full speedup below four. [Childs–Goldstone’s Dirac walk (2004)](https://arxiv.org/abs/quant-ph/0405120) and [Childs–Ge (2014)](https://arxiv.org/abs/1403.2676) achieve O(√N) time for d>2 and O(√N log N) at d=2 using different local Hamiltonians; the latter needs no external coin memory.
+At the complete-graph coupling γ=1/N, evolution time π√N/2 reaches unit marked probability in the ideal model; classical unstructured oracle search takes Θ(N) queries. This comparison assumes a uniform initial state and the specified Hamiltonian access. [Aaronson–Ambainis (2003)](https://arxiv.org/abs/quant-ph/0303041) first reached O(√N) for grids with d≥3 and O(√N log^(3/2) N) at d=2 in their spatial-query model. [Tulsi (2008)](https://arxiv.org/abs/0801.0497) reached O(√(N log N)) in two dimensions, the best known standard square-grid search bound. For the original adjacency-based search on d-dimensional periodic lattices, [Childs and Goldstone (2004)](https://arxiv.org/abs/quant-ph/0306054) showed Θ(√N) search time with constant success for d>4, logarithmic overhead at d=4, and no comparable full speedup below four. [Childs–Goldstone’s Dirac walk (2004)](https://arxiv.org/abs/quant-ph/0405120) and [Childs–Ge (2014)](https://arxiv.org/abs/1403.2676) achieve O(√N) time for d>2 and O(√N log N) at d=2 using different local Hamiltonians; the latter needs no external coin memory.
 
 </Depth>
 
-<Lab title="Focus a graph walk" intro="Change graph, hopping strength and time; watch the marked-vertex probability.">
+<Lab title="Focus a graph walk" intro="Change graph, hopping multiplier and time; each graph has its own reference rate and time. Compare the marked probability for different hypercube sizes and a cycle.">
   <WalkGraph mode="spatial-search" />
 </Lab>
