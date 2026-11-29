@@ -8,7 +8,7 @@ export function treeTransmission(bits:number[],energy:number){
  const speedSquared=4-energy*energy;
  return speedSquared/(speedSquared+r[0]**2);
 }
-export const lab:Lab={controls:[choice('d','Tree depth',['2','3','4','5']),choice('pattern','Leaf pattern',['Alternating','All zero','All one','First half one']),choice('energy','Incident energy (hopping = 1)',['0.01','0.03','0.1','0.25'])],run:v=>{
+export const lab:Lab={controls:[choice('d','Tree depth',['2','3','4','5']),choice('pattern','Leaf pattern',['Alternating','All zero','All one','First half one']),choice('energy','Incident energy (hopping = 1)',['0.01','0.005','0.03','0.05'])],run:v=>{
  const N=2**+v.d;let s=range(N).map(i=>v.pattern==='Alternating'?i%2:v.pattern==='All zero'?0:v.pattern==='All one'?1:+(i<N/2));
  const energy=+(v.energy??'0.01'),transmission=treeTransmission(s,energy);
  const steps=[details('Leaves','Classical exact formula benchmark.',[row('Leaf bits',s.join('')),row('Leaf count',N),row('Quantum bounded-error query scale √N',Math.sqrt(N))])];
