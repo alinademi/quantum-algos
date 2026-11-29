@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/spatial-search.ts';
+import WalkGraph from '../../components/tools/WalkGraph.astro';
 
 <Depth level="kid">
 
-Imagine a connected map whose hidden target changes the way a wave moves. Starting evenly spread over the map, the wave can collect near the target at the right time. If the links are arranged poorly or the strength is wrong, it may not collect there.
+Imagine a network of rooms with a secret target room. Unlike a search machine that can jump freely to any box, a wave moving through these rooms must follow the doors. You can make the target room slightly different so the wave responds to it. If the connections and the strength of the movement are just right, much of the wave ends up at that room after a chosen time. Try a complete network in the lab, where every room is connected to every other. Then switch to a ring and use the same settings. The target may no longer stand out as strongly. The shape of the network matters, as does the way the target is marked.
 
 </Depth>
 
 <Depth level="student">
 
-Use a continuous-time Hamiltonian −γA−|w⟩⟨w|, starting in the uniform state. The mark changes the energy of one vertex. For a complete graph, γ=1/N gives a near-resonant two-state search and perfect transfer at time π√N/2. Other graphs can have very different behavior.
+Ordinary [Grover search](/learn/grover/) uses a diffusion reflection over all inputs. Spatial search instead uses a [continuous-time quantum walk](/learn/ctqw/) on graph connections. Give the target vertex w an energy shift and let a hopping term move amplitudes along graph edges.
+
+For a complete graph with N vertices, choose the hopping rate γ = 1/N and start in the uniform state. The two-dimensional dynamics transfer the state to the marked vertex at time π√N/2. For example, on eight vertices the lab's optimal complete-graph time is about 4.44 model units. Change the graph to a cycle or alter the rate. The same time and rate need not give good success there. Query and time advantages depend on graph geometry and the access model, not merely on using a quantum walk.
 
 </Depth>
 
@@ -29,5 +30,5 @@ For the complete graph A=J−I, the dynamics preserve the span of the uniform ma
 </Depth>
 
 <Lab title="Focus a graph walk" intro="Change graph, hopping strength and time; watch the marked-vertex probability.">
-  <GateLab id="spatial-search" lab={lab} />
+  <WalkGraph mode="spatial-search" />
 </Lab>
