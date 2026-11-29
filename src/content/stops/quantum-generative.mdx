@@ -12,15 +12,15 @@ import { lab } from '../../lib/sims/quantum-generative.ts';
 
 <Depth level="kid">
 
-Imagine a toy machine that hands you one of two pairs of cards. Both cards always match, but you can adjust how often the pair is black or white. Suppose you want the output to match a collection of examples where a quarter of the pairs are white. Turn a knob, collect samples, and compare the usual frequencies to the collection. A quantum circuit can similarly produce a distribution of bit strings when measured. In the lab, change the rotation to move probability between the two matching pairs. The target gives you something to aim for. Learning from finite samples is more difficult than seeing the exact probabilities in this small simulation.
+Imagine a toy machine that hands out pairs of cards. You want its output to match a set of examples. A quantum Born machine uses a circuit with adjustable knobs and learns by comparing its measured outputs with those examples. A quantum GAN adds a judge that tries to tell real examples from generated ones, while the maker tries to fool it. A quantum Boltzmann machine gives outputs weights based on their energy, like a system at a chosen temperature, and learns by changing those energies. In our lab, tune the circuit and the target chance of both cards being white. Compare the exact chances, then draw fresh samples. Learning from a limited set of examples is harder than seeing the ideal probabilities.
 
 </Depth>
 
 <Depth level="student">
 
-A quantum Born machine defines a probability distribution by preparing a parameterized state and measuring it in a chosen basis. Its goal is to match a target distribution by learning circuit parameters, rather than predict a label for each input.
+A quantum circuit Born machine learns a distribution by preparing a parameterized state and measuring it. Its model is the probability Pθ(x) = |⟨x|ψθ⟩|². A quantum GAN trains a generator against a discriminator that tries to tell real from generated data. A quantum Boltzmann machine instead samples a state with thermally weighted energy levels and learns its Hamiltonian parameters.
 
-In the lab, rotate one qubit and apply [CNOT](/learn/cnot/). Only strings 00 and 11 appear, with probabilities cos²(θ/2) and sin²(θ/2). Set θ to 60 degrees and the probability of 11 is 1/4. Compare the generated and target distributions using total variation distance, half the sum of absolute differences in their probabilities. In a real training loop both distributions may need sampling and the loss may be hard to evaluate. This simple [variational circuit](/learn/variational/) illustrates one generative model, not every quantum generative method.
+In the lab, rotate one qubit and apply [CNOT](/learn/cnot/). Only 00 and 11 appear, with probabilities cos²(θ/2) and sin²(θ/2). At θ = 60 degrees the probability of 11 is 1/4. Set the target and compare total variation distance (half the sum of absolute probability differences), or use shots to view sampled frequencies. A real [variational circuit](/learn/variational/) training loop may not know either distribution exactly; sampling and loss estimation can be costly.
 
 </Depth>
 
@@ -28,12 +28,12 @@ In the lab, rotate one qubit and apply [CNOT](/learn/cnot/). Only strings 00 and
 
 Apply $R_Y(\theta)$ followed by CNOT to two zero qubits. Only 00 and 11 occur, with probabilities $\cos^2(\theta/2)$ and $\sin^2(\theta/2)$. The lab compares with a target distribution by total variation distance, half the L1 difference.
 
-One ideal Born-machine sample costs one circuit preparation and measurement; estimating a bounded event probability to error ε needs O(1/ε²) independent samples without coherent amplitude estimation. Fitting a complete distribution may require exponentially many outcomes or training resources; classical generative models are strong baselines.
+For a general Born machine $p_\theta(x)=|\langle x|U(\theta)|0^n\rangle|^2$, and a common distance is $D_{TV}(p,q)=\frac12\sum_x|p(x)-q(x)|$. One ideal sample costs one circuit preparation and measurement; estimating a bounded event probability to absolute error ε at fixed confidence needs O(1/ε²) independent samples without coherent amplitude estimation. Fitting a complete distribution may require exponentially many outcomes or training resources; classical generative models are strong baselines.
 
-Prerequisites used by this method: [Measurement](/learn/measurement/). Other model families include quantum generative adversarial networks (GANs), trained against a discriminator, and quantum Boltzmann machines, which use thermal-state distributions.
+Prerequisites used by this method: [Measurement](/learn/measurement/). Other model families include quantum generative adversarial networks (GANs), with a generator and discriminator trained in competition (Lloyd and Weedbrook, 2018), and quantum Boltzmann machines, which learn a Hamiltonian H and sample from its Gibbs state $\rho=e^{-\beta H}/\operatorname{Tr}(e^{-\beta H})$ (Amin et al., 2018). Preparing such states or evaluating the adversarial loss adds separate costs.
 
 </Depth>
 
-<Lab title="Correlated sampler" intro="Tune a circuit parameter to approach a target frequency of 11.">
+<Lab title="Correlated sampler" intro="Choose a rotation (0 to 180 degrees) and target P(11) (0 to 1). Go to the final CNOT step to compare ideal probabilities and total variation distance; optional shots sample the generated bit strings.">
   <GateLab id="quantum-generative" lab={lab} />
 </Lab>
