@@ -12,7 +12,7 @@ import { lab } from '../../lib/sims/iterative-qpe.ts';
 
 <Depth level="kid">
 
-Suppose a mystery wheel spins a hidden fraction of a turn. A strange meter tells you one bit of that fraction at a time, starting with the smallest place. You use a long spin first, then shorter spins. After each result, write it on paper and adjust the next experiment to remove what you already learned. You do not need a whole row of meters sitting on the table at once. The same single meter is reset and used again. In the lab, compare a phase that fits the number of bits with one between grid points. In the second case different trails of answers are possible. Reusing the meter saves hardware, not necessarily time.
+Suppose a mystery wheel spins a hidden fraction of a turn. The same spare quantum bit reads a binary digit of that fraction at a time, starting at the end. You use a long spin first, then shorter spins. After each result, write it on paper and adjust the next experiment to remove what you already learned. You do not need a whole row of meters sitting on the table at once. The same single meter is reset and used again. In the lab, compare a fraction that fits the chosen digits with one between two possible answers. In the second case different trails of answers are possible. Reusing the meter saves hardware, not necessarily time.
 
 </Depth>
 
@@ -20,18 +20,18 @@ Suppose a mystery wheel spins a hidden fraction of a turn. A strange meter tells
 
 Ordinary [phase estimation](/learn/phase-estimation/) holds all the control bits in a register. In the iterative version, reset a single probe to |+⟩, apply a controlled power of U, compensate for the bits already observed with a phase rotation, then apply [Hadamard](/learn/hadamard/) and measure.
 
-For a phase with an exact t-bit expansion, the largest power, 2ᵗ⁻¹, makes the least significant bit determine whether the probe's phase is 0 or half a turn. Save that bit and move to the next smaller power. Feedback removes the fractional contribution of the saved bits so the next bit is readable. Repeat until all t bits are known. The lab includes off-grid phases and follows the probabilities of all feedback histories, not just a lucky path. Unlike a smaller circuit width, controlled evolution time and classical feedback still cost resources.
+For a phase with an exact t-bit expansion, the largest power, 2ᵗ⁻¹, makes the least significant bit determine whether the probe's phase is 0 or half a turn. Save that bit and move to the next smaller power. Feedback removes the fractional contribution of the saved bits so the next bit is readable. Repeat until all t bits are known. The lab includes off-grid phases and follows the probabilities of all feedback histories, not just a lucky path. Kitaev’s related single-probe method estimates sine and cosine of powered phases. Reuse saves controls, not coherent evolution time.
 
 </Depth>
 
 <Depth level="engineer">
 
-At round j (from t−1 down to 0), the probe starts at $|+\rangle$ and gains phase $2\pi 2^j\phi$. If r lower bits have been recorded as integer l, subtract $2\pi l/2^{r+1}$ before H. The chance of 1 is $\sin^2(\pi(2^j\phi-l/2^{r+1}))$. The lab branches over both results to show the full output distribution; no single sampled feedback path is mistaken for certainty.
+Assume an eigenstate $U|\psi\rangle=e^{2\pi i\phi}|\psi\rangle$. At round j (from t−1 down to 0), the probe starts at $|+\rangle$ and gains phase $2\pi 2^j\phi$. If r lower bits have been recorded as integer l, subtract $2\pi l/2^{r+1}$ before H. The chance of 1 is $\sin^2(\pi(2^j\phi-l/2^{r+1}))$. The lab branches over both results to show the full output distribution; no single sampled feedback path is mistaken for certainty.
 
-A t-bit exact-grid estimate uses one reusable control qubit, t controlled powers and t rounds of measurement/feedback; repeated base-U cost is 2^t−1. For off-grid estimates, extra precision or repetitions are needed for a confidence target. The full-register algorithm uses t controls and O(t²) inverse-QFT gates, trading width for feedback rather than improving the fundamental interrogation-time scaling.
+Dobšíček et al. (2007) give this iterative feedback circuit. A t-bit exact-grid estimate uses one reusable control qubit, t controlled powers and t rounds of measurement/feedback; repeated base-U cost is 2^t−1. For off-grid estimates, extra precision or repetitions are needed for a confidence target. The full-register algorithm uses t controls and O(t²) inverse-QFT gates, trading width for feedback rather than improving the fundamental interrogation-time scaling.
 
 </Depth>
 
-<Lab title="Recycle a probe" intro="Change the target phase and bit count; inspect the chronological bit probabilities and reconstructed phase distribution.">
+<Lab title="Recycle a probe" intro="Choose an eigenphase and two to five output bits; inspect ideal probabilities for the accumulated low bits after each feedback round, then the full phase distribution.">
   <GateLab id="iterative-qpe" lab={lab} />
 </Lab>
