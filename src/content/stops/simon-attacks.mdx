@@ -1,6 +1,6 @@
 ---
 description: "Illustrate a hidden XOR period in a toy block-cipher construction."
-answer: "Simon-based symmetric attacks recover hidden XOR periods of specially constructed cipher or MAC oracles using coherent queries, not ordinary classical access."
+answer: "Simon-based symmetric attacks recover hidden XOR periods in Even-Mansour and some MAC constructions using coherent queries, not ordinary classical access."
 myth:
   claim: "Simon's algorithm breaks every real cipher with ordinary classical access."
   truth: "The security result depends on cipher structure, promise and coherent query access."
@@ -12,7 +12,7 @@ import { lab } from '../../lib/sims/simon-attacks.ts';
 
 <Depth level="kid">
 
-Imagine a secret mask that flips some bits before a message goes through a public jumbling machine. A second hidden mask flips bits afterward. If you combine the jumbled message with what the public machine would do to the original input, pairs of messages can give the same result. A quantum period-finding method can look for the mask that pairs them. In the lab, change the secret mask and inspect how many inputs share each output. Some masks give exactly two per output; others have extra collisions, so the usual simple promise fails. This is a tiny made-up cipher and assumes a very powerful kind of access. It is not a method for breaking every password or real encryption system.
+Imagine a secret mask that flips some bits before a message goes through a public jumbling machine. A second hidden mask flips bits afterward. If you combine the jumbled message with what the public machine would do to the original input, pairs of messages can give the same result. This design is called Even-Mansour. Simon's quantum method can find the mask when allowed to ask about many inputs together as a wave. It can also break some tools for checking messages have not been changed, such as CBC-MAC. In the lab, change the secret mask and inspect how many inputs share each output. Some masks give exactly two per output; others have extra collisions, so the usual simple promise fails. This is a tiny made-up cipher and assumes a very powerful kind of access. Ordinary one-at-a-time access does not give the same attack.
 
 </Depth>
 
@@ -20,7 +20,7 @@ Imagine a secret mask that flips some bits before a message goes through a publi
 
 In the toy Even-Mansour form E(x) = P(x XOR k) XOR k₂, P is a public permutation, and k and k₂ are masks. Define f(x) = E(x) XOR P(x). Replacing x by x XOR k exchanges the two permutation terms, so f has XOR period k.
 
-With coherent access to E and P, [Simon's algorithm](/learn/simon/) can use an oracle for f. Each measured Fourier string must be orthogonal to k over binary arithmetic, although extra collisions may prevent the exact two-to-one guarantee. In the lab, inspect function fiber sizes separately from the Fourier sample probabilities. The default mask meets the promise, while some others do not. Real period-finding attacks depend on structure and the quantum query model, unlike [Grover-based searches](/learn/grover/).
+With coherent access to E and P, [Simon's algorithm](/learn/simon/) can use an oracle for f. Each measured Fourier string must be orthogonal to k over binary arithmetic, although extra collisions may prevent the exact two-to-one guarantee. In the lab, inspect function fiber sizes separately from the Fourier sample probabilities. This structure breaks Even-Mansour. Related coherent-query attacks break message authentication modes such as CBC-MAC and PMAC ([Kaplan et al., 2016](https://arxiv.org/abs/1602.05973)), unlike generic [Grover-based searches](/learn/grover/).
 
 </Depth>
 
@@ -28,12 +28,12 @@ With coherent access to E and P, [Simon's algorithm](/learn/simon/) can use an o
 
 For a nonzero three-bit mask, the lab computes $f$ on a fixed permutation, forms a joint input/output state and applies Hadamards to the input. The marginal Fourier distribution is supported on strings orthogonal to $k$ over GF(2); the displayed fibers check whether the stronger two-to-one promise holds. The toy is not a real cipher.
 
-Under coherent chosen-input access to the relevant reversible construction, an exact Simon promise gives O(n) quantum queries and polynomial binary algebra, versus exponential classical query cost for the hidden-mask oracle. Actual cipher attacks depend on the mode and oracle model; classical-only queries are a different and often harder setting.
+Under coherent chosen-input access to the relevant reversible construction, an exact Simon promise gives O(n) quantum queries and polynomial binary algebra, versus exponential classical query cost for the hidden-mask oracle. The function $f(x)=P(x\oplus k)\oplus P(x)\oplus k_2$ has period k. In the exact case, samples span the hyperplane orthogonal to k with high probability after sufficiently many queries; a chosen plaintext then supplies $k_2=E(x)\oplus P(x\oplus k)$. [Kaplan et al. (2016)](https://arxiv.org/abs/1602.05973) analyze approximate promises and attacks on structured MAC modes including CBC-MAC and PMAC with coherent chosen-message access. Classical-only access is a different setting.
 
 Prerequisites used by this method: [Grover and symmetric crypto](/map/#grover-symmetric).
 
 </Depth>
 
-<Lab title="Hidden-mask Fourier samples" intro="Change the mask and view the exact marginal plus the function-fiber sizes.">
+<Lab title="Hidden-mask Fourier samples" intro="Change Secret mask, inspect the function-fiber sizes, then press Next for the input Fourier marginal.">
   <GateLab id="simon-attacks" lab={lab} />
 </Lab>
