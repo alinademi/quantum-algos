@@ -1,6 +1,6 @@
 ---
 description: "Approximate the inverse of a matrix on a bounded spectral interval."
-answer: "A polynomial can approximate reciprocal eigenvalues without reading them individually."
+answer: "Modern quantum linear-system solvers use polynomial inverse approximations or adiabatic paths to prepare a state proportional to A⁻¹b, improving the condition-number and precision dependence of HHL."
 myth:
   claim: "A quantum linear solver produces a classical solution vector for free."
   truth: "Solution preparation and extracting a full classical vector are different tasks."
@@ -27,7 +27,7 @@ The lab uses the polynomial x times a finite sum of powers of (1−x²). At x = 
 
 For $0<a\le x\le1$, $p_d(x)=x\sum_{k=0}^{d-1}(1-x^2)^k=[1-(1-x^2)^d]/x$. The relative scalar inverse error is $(1-x^2)^d$. This polynomial approximation alone is not a complete bounded QSVT implementation; rescaling, access and success costs matter.
 
-The polynomial in this lab reaches relative error ε on [a,1] with d=O(a⁻² log(1/ε)); it is not the best inverse approximation. Modern quantum linear-system algorithms can approach linear κ dependence and polylogarithmic precision dependence with appropriate block/sparse access and fast state preparation. Classical CG for positive-definite explicit sparse A has roughly O(Ns√κ log(1/ε)) work; output and access caveats remain.
+The polynomial in this lab reaches relative error ε on [a,1] with d=O(a⁻² log(1/ε)); it is not the best inverse approximation. Modern quantum linear-system algorithms can approach linear κ dependence and polylogarithmic precision dependence with appropriate block/sparse access and fast state preparation. Classical CG for positive-definite explicit sparse A has roughly O(Ns√κ log(1/ε)) work; output and access caveats remain. Childs–Kothari–Somma improve precision dependence using Fourier/Chebyshev inverse approximations; later adiabatic and QSVT methods improve condition-number dependence under their access assumptions.
 
 </Depth>
 
