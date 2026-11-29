@@ -1,0 +1,28 @@
+---
+import AlgorithmControls from './AlgorithmControls.astro';
+import {lab} from '../../lib/sims/jones-polynomial.ts';
+---
+<qce-braid-evaluation class="tool algorithm-tool">
+ <AlgorithmControls lab={lab}/>
+ <svg class="algorithm-picture" data-braid role="img" aria-label="Two-strand braid and the two diagram types of the bracket algebra"></svg>
+ <svg class="algorithm-picture" data-value role="img" aria-label="The writhe-normalized Jones value on the complex plane"></svg>
+ <p class="algorithm-status tool-readout" aria-live="polite"></p><dl class="algorithm-data"></dl>
+ <p class="note">The braid sketch shows the repeated crossing pattern before closure. The complex-plane point is the classical normalized polynomial evaluation, not an amplitude of a simulated quantum circuit.</p>
+</qce-braid-evaluation>
+<script>
+ import {lab,bracket} from '../../lib/sims/jones-polynomial.ts';
+ import {deg} from '../../lib/sims/gate-lab.ts';
+ import {connect,select,put,textAt,signal,ink,paper,rows,fmt} from '../../lib/algorithm-ui.ts';
+ class BraidEvaluation extends HTMLElement{connectedCallback(){connect(this,lab,v=>{
+  const n=+v.n,s=select<SVGSVGElement>(this,'[data-braid]'),t=select<SVGSVGElement>(this,'[data-value]'),r=bracket(n,deg(v.phi)),a=lab.run(v);
+  s.setAttribute('viewBox','0 0 340 230');s.replaceChildren();textAt(s,90,15,n+' crossings');textAt(s,240,15,'Algebra basis');
+  for(let j=0;j<n;j++){const y=27+j*32;put(s,'path',{d:'M65 '+y+'L115 '+(y+32)+'M115 '+y+'L65 '+(y+32),stroke:ink,'stroke-width':3,fill:'none'});put(s,'path',{d:'M65 '+y+'L115 '+(y+32),stroke:paper,'stroke-width':8,fill:'none'});put(s,'path',{d:'M65 '+y+'L115 '+(y+32),stroke:ink,'stroke-width':3,fill:'none'});}
+  put(s,'path',{d:'M181 28V90M218 28V90',stroke:ink,'stroke-width':3,fill:'none'});
+  put(s,'path',{d:'M258 28Q277 65 296 28M258 90Q277 53 296 90',stroke:ink,'stroke-width':3,fill:'none'});
+  textAt(s,200,108,'I');textAt(s,277,108,'e');textAt(s,240,145,'Bⁿ = uI + ve');textAt(s,90,213,n%2?'Knot after closure':'2-component link');
+  t.setAttribute('viewBox','0 0 340 220');t.replaceChildren();const range=Math.max(1,Math.ceil(Math.max(Math.abs(r.jones.re),Math.abs(r.jones.im)))),x=(z:number)=>170+83*z/range,y=(z:number)=>105-83*z/range;
+  put(t,'path',{d:'M87 105H253M170 22V188',stroke:ink,fill:'none'});textAt(t,258,109,'Re','start');textAt(t,176,17,'Im','start');textAt(t,87,122,String(-range));textAt(t,253,122,String(range));textAt(t,164,26,String(range),'end');textAt(t,164,190,String(-range),'end');put(t,'line',{x1:170,y1:105,x2:x(r.jones.re),y2:y(r.jones.im),stroke:signal,'stroke-width':2});put(t,'circle',{cx:x(r.jones.re),cy:y(r.jones.im),r:5,fill:signal,stroke:ink});textAt(t,170,211,'Jones value');
+  select(this,'.algorithm-status').textContent='Jones value: real '+fmt(r.jones.re)+', imaginary '+fmt(r.jones.im)+'.';rows(select(this,'dl'),a.flatMap(q=>q.rows??[]));
+ });}}
+ if(!customElements.get('qce-braid-evaluation'))customElements.define('qce-braid-evaluation',BraidEvaluation);
+</script>

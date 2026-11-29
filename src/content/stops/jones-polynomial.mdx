@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/jones-polynomial.ts';
+import BraidEvaluation from '../../components/tools/BraidEvaluation.astro';
 
 <Depth level="kid">
 
-A knot can be described by crossings. A rule replaces each crossing with simpler diagrams, whose weights combine.
+Imagine a knot made by twisting two strings around one another and joining their ends. Two drawings can look very different while representing the same knot. Mathematicians use rules that replace crossings with simpler diagrams, assigning each replacement a weight. Combining these weights in a special way gives a quantity that stays the same under allowed changes of the knot. Quantum algorithms can estimate certain values of this quantity using wave operations related to braids. In the lab, choose a number of crossings and a phase for the weight. The simple calculation combines two diagram types exactly. It is an ordinary algebra benchmark, not a quantum device that prints the full knot polynomial.
 
 </Depth>
 
 <Depth level="student">
 
-The Jones polynomial is a knot and link invariant. Quantum algorithms such as Aharonov-Jones-Landau estimate suitably normalized evaluations at particular roots of unity, through braid representations.
+The Jones polynomial is an invariant of oriented knots and links. A computation can start with a braid diagram and use the Kauffman bracket, expanding crossings as weighted combinations of simpler diagrams. A correction using the diagram's writhe makes the result invariant under the appropriate knot moves.
+
+The lab treats a two-strand positive braid. Each crossing is a combination of an identity diagram and a joining diagram e. Products reduce to those same two diagrams because joining twice introduces a loop factor. Trace closure and writhe correction give the polynomial value at a chosen complex phase. Try one crossing: its closure is an unknot and the normalized value is one. Quantum algorithms such as Aharonov-Jones-Landau approximate suitably normalized evaluations via braid representations and [interference tests](/learn/hadamard-test/), not exact symbolic output. See [topological computation](/learn/topological-model/) and [quantum simulation](/learn/simulation/) for other uses of unitary representations.
 
 </Depth>
 
@@ -29,5 +30,5 @@ For a positive two-strand braid crossing $B=A I+A^{-1}e$ with $e^2=\delta e$, $\
 </Depth>
 
 <Lab title="Two-strand bracket" intro="Choose braid length and phase of A. See the closure bracket and writhe-normalized Jones value.">
-  <GateLab id="jones-polynomial" lab={lab} />
+  <BraidEvaluation />
 </Lab>

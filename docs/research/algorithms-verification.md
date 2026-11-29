@@ -29,3 +29,11 @@ The primary reading for each stop is in [references.md](../references.md). In pa
 - `python3 scripts/check-ref.py docs/references.md` checks bibliography metadata and pick rules. The weekly CI opens every link.
 
 The labs distinguish physical circuits from small numerical or classical benchmarks, and from experiments assuming coherent oracle access. They do not establish hardware performance or a complexity separation from small instances. The client script was also exercised using a DOM test harness; this is not layout, accessibility or real-browser testing. A real-browser pass is still required because Chromium was unavailable in the execution environment.
+
+## Teaching-standard rebuild
+
+The 90 stops were rewritten to the same teaching standard as the preceding regions. Kid and Student each have 80–150 words, and every stop has two or more valid stop links (including another Algorithms stop). The two forbidden pmatrix expressions have been replaced. The original numerical simulator modules and independently tested mathematics are unchanged.
+
+51 stops now use 36 dedicated visual tools; the remaining 39 retain the stepper because their sequence or distribution is the experiment. Shared code for the new tools is limited to controls, DOM/SVG drawing and formatting, not algorithm logic. Plots distinguish probabilities, signed amplitudes, eigenphases, errors, spectra, and classical benchmarks. Accessible names and accompanying numerical readouts are provided for the diagrams.
+
+The automated checks cover the teaching requirements, all legal simulator control combinations, and the custom client scripts (1,834 combinations and 313 button actions). The static build produces 198 pages, including all 90 rewritten stops, with no MathML errors in their generated HTML. These are not substitutes for a fresh real-browser and accessibility audit: the browser executable is missing in this environment. A separate scientific reviewer should review the revised prose and visual claims.

@@ -41,3 +41,20 @@ test('all 90 planned Algorithm stops have three depths, reading, and a working l
   }
  }
 });
+
+test('Algorithms teaching levels, links, and math notation follow the stop standard', () => {
+ const ids=[...stops.values()].filter(s=>s.region==='algorithms').map(s=>s.id);
+ for(const id of ids){
+  const source=readFileSync('src/content/stops/'+id+'.mdx','utf8');
+  for(const depth of ['kid','student']){
+   const prose=source.match(new RegExp('<Depth level="'+depth+'">([\\s\\S]*?)<\\/Depth>'))![1];
+   const words=prose.replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').trim().split(/\s+/).length;
+   assert.ok(words>=80 && words<=150,id+': '+depth+' word count '+words);
+  }
+  const links=[...source.matchAll(/\]\(\/learn\/([^/)]+)\/\)/g)].map(m=>m[1]);
+  assert.ok(new Set(links).size>=2,id+': two distinct stop links');
+  assert.ok(links.some(link=>ids.includes(link)&&link!==id),id+': link to another Algorithms stop');
+  for(const link of links)assert.ok(stops.has(link)&&link!==id,id+': valid stop link '+link);
+  assert.ok(!source.includes('\\begin{pmatrix}'),id+': forbidden matrix notation');
+ }
+});
