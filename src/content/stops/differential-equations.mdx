@@ -1,6 +1,6 @@
 ---
 description: "Encode a discretized differential equation as a system of linear equations."
-answer: "Quantum differential-equation solvers encode the discretized history in a linear system or simulate its dynamics, producing a solution state under suitable stability and access assumptions."
+answer: "Quantum differential-equation solvers use linear systems or quantum simulation to solve linear and some nonlinear ordinary or partial differential equations under suitable stability and access assumptions."
 myth:
   claim: "A quantum differential-equation solver returns the full trajectory at no cost."
   truth: "Encoding, conditioning, error, and extracting time samples all matter."
@@ -11,15 +11,15 @@ import OdeComparison from '../../components/tools/OdeComparison.astro';
 
 <Depth level="kid">
 
-Imagine watching a hot drink cool. You know the rule for how quickly its temperature difference from the room shrinks, but want to predict the whole curve. You can estimate its future one tiny step at a time. Each step uses the last value and the rule. Make the steps shorter and compare the prediction with the smooth solution. Quantum algorithms sometimes turn all these steps into one mathematical system of equations, then prepare a wave describing the solution history. The lab follows a small cooling-like rule with ordinary arithmetic so you can see discretization error. Even if a quantum method helps prepare a history state, reading every time value from it is a different task.
+Imagine watching a hot drink cool. You know the rule for how quickly its temperature difference from the room shrinks, but want to predict the whole curve. You can estimate its future one tiny step at a time. Each step uses the last value and the rule. Make the steps shorter and compare the prediction with the smooth solution. Quantum algorithms can turn those steps into one system of equations or directly imitate the motion. They work for linear rules, where separate effects add, and some more complex rules, even when things change in both space and time. The lab follows a small cooling-like rule with ordinary arithmetic so you can see discretization error. Even if a quantum method helps prepare a history state, reading every time value from it is a different task.
 
 </Depth>
 
 <Depth level="student">
 
-A differential equation specifies how a quantity changes with time, not its value at every time. For y′ = −ay and y(0) = 1, the exact answer is exp(−at). Forward Euler approximates this by steps yⱼ₊₁ = (1−ah)yⱼ, where h is the step length.
+An ordinary differential equation (ODE) gives a rule for change in one variable, such as time. A partial differential equation (PDE) can involve time and space. For the linear ODE y′ = −ay with y(0) = 1, the exact answer is exp(−at). Forward Euler approximates this by steps yⱼ₊₁ = (1−ah)yⱼ, where h is the step length.
 
-Stack these equations, including the initial condition, into one linear system with the discrete history as its unknown vector. In the lab, solve it by classical forward substitution, then compare to the exact curve. Coarser steps are less accurate and can be unstable for other settings. Quantum [linear-system methods](/learn/linear-solvers/) can prepare normalized history states under suitable conditions, and [simulation](/learn/simulation/) methods offer other routes. Discretization, conditioning, input preparation and reading useful output are all part of the cost.
+Stack these equations, including the initial condition, into one linear system with the discrete history as its unknown vector. In the lab, solve it by classical forward substitution, then compare to the exact curve. Coarser steps are less accurate and can be unstable for other settings. Quantum [linear-system methods](/learn/linear-solvers/) can prepare normalized history states under suitable conditions, and [simulation](/learn/simulation/) methods offer other routes. Selected nonlinear ODEs can be approximated by larger linear systems; discretizing space turns some PDEs into ODEs. Stability, input preparation, conditioning and reading the output matter.
 
 </Depth>
 
@@ -27,7 +27,7 @@ Stack these equations, including the initial condition, into one linear system w
 
 For $y'=-ay$, forward Euler gives $y_{j+1}=(1-ah)y_j$. The lower-bidiagonal system represents this recurrence with initial condition $y_0=1$. The lab computes the classical discrete solution and compares it with $e^{-at}$; it is not a quantum ODE solver. Accuracy and stability depend on step size.
 
-Forward Euler needs O(1/ε) steps for fixed smooth stable dynamics and fixed interval to achieve first-order global error ε. Quantum linear-ODE algorithms can be polylogarithmic in dimension and precision with efficient sparse/block access, controlled condition and suitably extractable solution state. Instability, nonlinear embedding/truncation and full-history readout may erase the advantage; no general fast nonlinear solver follows.
+Forward Euler needs O(1/ε) steps for fixed smooth stable dynamics and fixed interval to achieve first-order global error ε. Quantum linear-ODE algorithms can be polylogarithmic in dimension and inverse error with efficient sparse/block access, controlled condition and suitably extractable solution state. Instability, nonlinear embedding/truncation and full-history readout may erase the advantage; no general fast nonlinear solver follows.
 
 Selected nonlinear ODEs can be approximated by Carleman linearization under stability and truncation assumptions; suitable discretized PDEs can likewise be reduced to linear systems.
 
@@ -35,6 +35,6 @@ Prerequisites used by this method: [HHL (linear systems)](/learn/hhl/).
 
 </Depth>
 
-<Lab title="Discretization benchmark" intro="Vary decay rate and number of steps. Compare the discrete solution to the analytic value.">
+<Lab title="Discretization benchmark" intro="Vary decay rate (0.5–2) and 2–32 steps over time 0–1. Compare classical Euler points with the exact curve, not quantum samples.">
   <OdeComparison />
 </Lab>
