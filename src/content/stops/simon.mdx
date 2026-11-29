@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/simon.ts';
 
 <Depth level="kid">
 
-A box gives matching labels to pairs of switches. Every pair differs by the same hidden pattern of flipped bits. A quantum test yields a clue about that pattern: a parity equation that the pattern must satisfy. Collect enough different clues and only one nonzero pattern remains.
+Imagine a lock box with many numbered doors. Every door has exactly one partner, and the label inside both partners is identical. The same secret rule pairs every door: flip the bits where a hidden mask has a 1. You could open doors until you happen to find a pair, but that may take a long time. A quantum experiment does not usually hand you the mask in one try. It gives you a clue about which bit combinations fit the mask. Gather several independent clues and the secret becomes clear. In the lab, look at the allowed output strings after each choice of secret. Some clues repeat or say nothing. You need enough different clues, not just enough tries.
 
 </Depth>
 
 <Depth level="student">
 
-Assume f(x)=f(x⊕s), with no other collisions and s nonzero. Prepare equal input amplitudes, query into a zero output register and measure the output or ignore it. The input statistics after a Hadamard layer are uniform over strings y with s·y=0. Repeated shots then give a system of equations over binary arithmetic. Classical randomized bounded-error query cost is Ω(2^(n/2)); the quantum expected query count is O(n).
+The promise is that a function has exactly two inputs per output, paired by XOR with a fixed nonzero string s. For s = 101, input 011 is paired with 110. XOR flips just the positions selected by s.
+
+Use [Hadamard](/learn/hadamard/) gates to create uniform inputs, query f into a helper, then ignore the helper. Measuring it would leave a uniform pair of inputs with the same label. A second Hadamard layer lets their contributions interfere. The surviving input strings y have an even parity of shared 1 bits with s. Each measurement is one equation in [binary arithmetic](/learn/gf2/). Collect about n independent samples on average, then solve the equations to recover s. A zero clue gives no information. The exponential classical query lower bound applies under this promise. See [Bernstein-Vazirani](/learn/bernstein-vazirani/) for a simpler hidden string.
 
 </Depth>
 
