@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/shor.ts';
+import ModularOrbit from '../../components/tools/ModularOrbit.astro';
 
 <Depth level="kid">
 
-To split a large number into factors, try a number and watch its remainders repeat. Halfway around a suitable repeat, the remainder is special: its square is 1. The greatest common divisor can then reveal a factor. If this attempt fails, try a different base.
+A large number may have been made by multiplying two smaller secret numbers. Multiplying is easy, but taking the large number apart can be hard. Here is a surprising way to get a clue. Multiply around a circular clock, starting at one, until the result repeats. If the loop length is even, look halfway around the loop. Sometimes that halfway number helps split the large number into two factors. A quantum algorithm is useful for finding the length of such a loop quickly in terms of the number of bits. In the lab, try different starting multipliers. Some give a useful split, some give no split, and some reveal a factor immediately. A failed choice is not a broken algorithm.
 
 </Depth>
 
 <Depth level="student">
 
-Pick $1<a<N$. If gcd(a,N)>1, a classical gcd already finds a factor. Otherwise use quantum order finding. If r is even and x=a^(r/2) mod N is neither 1 nor −1, gcd(x−1,N) and gcd(x+1,N) give nontrivial factors. Retry when the conditions fail. Prime powers and even N can be handled classically first.
+[Order finding](/learn/order-finding/) supplies a period r for the powers of a modulo N, assuming a and N are coprime. Shor's factoring algorithm turns that period into a factor with ordinary arithmetic. First choose a; if its greatest common divisor with N is already greater than 1, you have a shortcut.
+
+For N = 15 and a = 2, the order is 4. Halfway around the loop, x = 2² = 4. The numbers x − 1 and x + 1 are 3 and 5; their greatest common divisors with 15 give the factors. If the period is odd, or the halfway residue is minus one modulo N, try again. Quantum [phase estimation](/learn/phase-estimation/) makes the expensive period step efficient in the ideal circuit model. The lab computes small orders directly and tests the classical reduction.
 
 </Depth>
 
@@ -29,5 +30,5 @@ From $a^r\equiv1\pmod N$, even r implies $(x-1)(x+1)\equiv0$ for $x=a^{r/2}$. Mi
 </Depth>
 
 <Lab title="Turn an order into factors" intro="Choose N and a; see the gcd shortcut, order and success or failure of the final classical split.">
-  <GateLab id="shor" lab={lab} />
+  <ModularOrbit mode="shor" />
 </Lab>
