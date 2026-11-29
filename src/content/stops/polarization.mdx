@@ -1,6 +1,6 @@
 ---
 description: "Photon polarization is a real qubit. Use polarizing filters to measure it, and see a third filter let light through two crossed ones."
-answer: "Photon polarization is the pattern in which light's electric field swings: along a line, round in a circle, or in between (an ellipse). For a single photon it is a qubit, and an ideal polarizing filter measures it: a linearly polarized photon at angle θ to the filter's axis passes with probability cos²θ and leaves polarized along the axis."
+answer: "For a fixed spatial mode and propagation direction, a single photon's polarization is a qubit in two transverse polarization modes. It is not a definite oscillating classical electric field. An ideal polarizing filter measures it: a linearly polarized photon at angle θ to the filter's axis passes with probability cos²θ and leaves polarized along the axis."
 myth:
   claim: "Adding another filter can only block more light."
   truth: "Two ideal crossed filters block all light, yet a third one at 45° between them lets 1 in 8 unpolarized lamp photons through. A filter does not just sort photons: each photon it passes leaves polarized along its axis."
@@ -11,7 +11,7 @@ import ThreeFilters from '../../components/tools/ThreeFilters.astro';
 
 <Depth level="kid">
 
-Shake a jump rope up and down, and a wave wiggles along it. Light wiggles too as it travels. The direction of the wiggle is its polarization.
+Shake a jump rope up and down, and a wave wiggles along it. Light wiggles too as it travels. For a classical light wave, the direction of the wiggle describes its polarization. A single photon instead has a quantum polarization state.
 
 A polarizing filter, like the ones in some sunglasses, works like a fence with thin slits. Light that wiggles along the slits gets through. Light that wiggles across them is stopped. The slits stand for the filter's pass direction; real filters are not slits.
 
@@ -23,7 +23,7 @@ Two ideal filters with slits at right angles stop all lamp light. Slip a third f
 
 <Depth level="student">
 
-Polarization is the pattern in which light's electric field swings: along a line, round in a circle, or in between (an ellipse). For one photon it is a qubit, with horizontal (H) and vertical (V) as basis states. A photon polarized along a line at angle θ from horizontal has amplitude cos θ for H and sin θ for V.
+Polarization is the pattern in which light's electric field swings: along a line, round in a circle, or in between (an ellipse). For a single photon in a fixed spatial mode and propagation direction, the two transverse polarizations form a qubit, with horizontal (H) and vertical (V) as basis states. The classical field picture is an analogy, not a definite electric field of that photon. A photon polarized along a line at angle θ from horizontal has amplitude cos θ for H and sin θ for V.
 
 A polarizing filter measures the photon: along its axis, or across? At angle θ to the axis, the photon passes with probability cos²θ, which is |amplitude|² for "along", and leaves polarized along the axis. Otherwise an ideal filter absorbs it.
 
@@ -35,7 +35,7 @@ With many photons, this is Malus's law for light. The quantum part: each photon 
 
 <Depth level="engineer">
 
-Write $|H\rangle \equiv |0\rangle$ and $|V\rangle \equiv |1\rangle$. Linear polarization at angle $\theta$ from horizontal is
+Fix one spatial mode and propagation direction; its two transverse polarizations span the one-photon polarization subspace. Write $|H\rangle \equiv |0\rangle$ and $|V\rangle \equiv |1\rangle$. Linear polarization at angle $\theta$ from horizontal is
 
 $$
 |\theta\rangle = \cos\theta\,|H\rangle + \sin\theta\,|V\rangle
