@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/lattice-gauge.ts';
 
 <Depth level="kid">
 
-Imagine two sites with a link between them. The link carries a field that must match the charges at both ends. A valid hop changes the particle and link together. Moving the particle alone can break the rule.
+Imagine a game played on a line of three switches. A rule says the first two switches must agree, and the last two must agree as well. If you flip just one switch, you can break a rule. If you flip every switch together, both rules are still satisfied. Some models of particle physics have similar local rules connecting particles and fields between them. A simulation should respect those rules, rather than let waves wander into impossible configurations. In the lab, compare a single flip-type evolution with one that changes all three switches together. Look at the chance of staying in the allowed set. The simple switch rules illustrate a constraint, not the full physics of any particular particle.
 
 </Depth>
 
 <Depth level="student">
 
-Use two matter bits and one link bit in a toy Z2 gauge sector. Take Gauss operators Z0 Z1 and Z1 Z2, with the selected physical sector having both signs +1. Flipping all three bits preserves both constraints; flipping one matter bit does not. This simplified parity model illustrates gauge-invariant dynamics rather than a full field theory.
+Lattice gauge theory describes matter on sites and gauge degrees of freedom on links. Physical states satisfy local gauge constraints, so a useful Hamiltonian must preserve the physical sector. A simulation that leaks out of this sector can give unphysical results.
+
+The lab uses a toy three-qubit parity model with two constraint operators: Z₀Z₁ and Z₁Z₂. Start with both eigenvalues +1, so |000⟩ is allowed. A three-qubit X product anticommutes with two factors in each constraint, so it commutes with both overall. A single X on wire 0 violates the first constraint. Compare the sector probability during these two evolutions. [Pauli strings](/learn/pauli-strings/) make these commutation rules explicit, and [Trotter simulation](/learn/trotter/) is one method for larger Hamiltonians. This parity toy is not a full lattice gauge theory.
 
 </Depth>
 
