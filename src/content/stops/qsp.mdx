@@ -27,8 +27,12 @@ Quantum signal processing interleaves signal uses with chosen [phase rotations](
 
 With $W(x)=xI+i\sqrt{1-x^2}X$, $\langle0|W(x)^d|0\rangle=T_d(x)=\cos(d\arccos x)$. General QSP interleaves W with Z phases to synthesize polynomial matrix entries satisfying unitarity and parity conditions. The lab interleaves $e^{-iφ Z}$ with W; the Chebyshev identity is shown for zero intermediate phase. It computes exact matrix products; it does not solve the general phase-finding problem.
 
+A degree-d admissible polynomial uses d signal calls and O(d) single-qubit phase operations. Selecting phases and supplying the signal unitary have separate costs. Classical evaluation of a degree-d scalar polynomial also takes O(d) arithmetic operations; the quantum value is transforming amplitudes coherently, not scalar arithmetic acceleration.
+
+Prerequisites used by this method: [Rotation gates](/learn/rotations/), [Phase kickback](/learn/phase-kickback/).
+
 </Depth>
 
-<Lab title="Build a signal polynomial" intro="Change x and signal applications; compare the encoded matrix entry with the Chebyshev polynomial.">
+<Lab title="Build a signal polynomial" intro="Change x, signal uses and intermediate phase; inspect the complex polynomial entry (Chebyshev at zero phase).">
   <SpectralCurve mode="qsp" />
 </Lab>
