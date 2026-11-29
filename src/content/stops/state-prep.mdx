@@ -11,7 +11,7 @@ import StatePreparationTree from '../../components/tools/StatePreparationTree.as
 
 <Depth level="kid">
 
-Imagine a tree of cups where you must divide one cup of water among four leaves. First decide how much goes to each of the two large branches. Then divide the water inside each branch between its two leaves. A quantum circuit can build a wave using a similar splitting idea, with probabilities deciding how large each rotation should be. If one branch gets no water, there is no need to split that branch further. In the lab, choose a target list of four probabilities and follow the controlled turns. The measured outcomes match those weights in the ideal example. A general quantum state also has phase information, and a long arbitrary list can take a long time to load.
+Imagine a tree of cups where you must divide one cup of water among four leaves. First decide how much goes to each of the two large branches. Then divide the water inside each branch between its two leaves. A quantum circuit can build a wave using a similar splitting idea, with probabilities deciding how large each rotation should be. If one branch gets no water, there is no need to split that branch further. This is state preparation: loading a list into the sizes of the wave. In the lab, choose four probabilities and follow the branch splits. The measured outcomes match those weights in the ideal example. Each extra qubit doubles the length of a general list, which also includes wave directions called phases. Lists with simple patterns may take far fewer gates.
 
 </Depth>
 
@@ -19,7 +19,7 @@ Imagine a tree of cups where you must divide one cup of water among four leaves.
 
 For a two-qubit state with real nonnegative amplitudes, specify four probabilities summing to one. Their square roots are the desired amplitudes. First rotate qubit 0 so its probability of 1 equals the sum of the last two probabilities. Then condition rotations of qubit 1 on the first bit.
 
-For each branch, choose the angle so the conditional probability of 1 is the probability of that branch's 1 leaf divided by the branch's total. If the total is zero, choose the identity; no amplitude reaches it. The lab implements the [controlled rotations](/learn/controlled-gates/) and reports final fidelity. General complex states require phases too, and arbitrary n-qubit data is exponentially large. Structured [data encodings](/learn/data-encoding/) may avoid such costs.
+On each branch, the RY rotation angle is twice the arcsine of the square root of its conditional 1-probability. Divide the branch's 1 leaf weight by its total to obtain that probability. If the total is zero, choose the identity; no amplitude reaches it. The lab implements the [controlled rotations](/learn/controlled-gates/) and reports final fidelity. General complex states require phases too, and arbitrary n-qubit data is exponentially large. Generic states require exponentially many gates, but structured [data encodings](/learn/data-encoding/) may avoid such costs.
 
 </Depth>
 
