@@ -1,0 +1,28 @@
+---
+ // Shared accessible controls only. Each algorithm tool supplies its own experiment and picture.
+ import type {Lab} from '../../lib/sims/gate-lab.ts';
+ interface Props { lab:Lab }
+ const {lab}=Astro.props;
+---
+<div class="algorithm-controls tool-controls">
+ {lab.controls.map(c=><label>{c.label}<select data-alg-control={c.key}>{c.options.map(o=><option value={o.value}>{o.label}</option>)}</select></label>)}
+</div>
+<style is:global>
+ .algorithm-tool {display:grid;gap:var(--s3);min-width:0}
+ .algorithm-controls {display:flex;flex-wrap:wrap;gap:var(--s3)}
+ .algorithm-controls label {display:grid;flex:1 1 8rem;min-width:0;gap:var(--s1);color:var(--ink-2)}
+ .algorithm-controls select {width:100%;min-width:0;min-height:2.75rem;padding:var(--s2);font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:var(--r)}
+ .algorithm-tool .algorithm-picture {display:block;width:100%;max-width:100%;height:auto;overflow:hidden;border:1px solid var(--rule);border-radius:var(--r);color:var(--ink);background:var(--paper)}
+ .algorithm-tool .algorithm-data {display:grid;gap:var(--s2);margin:0}
+ .algorithm-data div {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s2);padding:var(--s1) 0;border-bottom:1px dotted var(--rule)}
+ .algorithm-data dt,.algorithm-data dd {margin:0;min-width:0;overflow-wrap:anywhere;font-family:var(--mono);font-size:.875rem}
+ .algorithm-tool .note {color:var(--ink-2);font-size:.875rem}
+ .algorithm-tool .algorithm-legend {display:flex;gap:var(--s3);flex-wrap:wrap;font-size:.875rem}
+ .algorithm-tool .algorithm-legend span {display:inline-flex;gap:.35em;align-items:center}
+ .algorithm-tool .algorithm-legend i {display:inline-block;width:1.2em;border-top:3px solid var(--signal)}
+ .algorithm-tool .algorithm-legend i.other {border-top:3px dashed var(--hot)}
+ .algorithm-tool .algorithm-scroll {max-width:100%;overflow:auto;min-width:0}
+ .algorithm-tool table {width:100%;border-collapse:collapse;font-size:.875rem}
+ .algorithm-tool th,.algorithm-tool td {text-align:left;padding:var(--s1);border-bottom:1px dotted var(--rule);overflow-wrap:anywhere}
+ .algorithm-tool .algorithm-status {overflow-wrap:anywhere;min-width:0}
+</style>

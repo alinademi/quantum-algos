@@ -1,0 +1,51 @@
+---
+import AlgorithmControls from './AlgorithmControls.astro';
+import {lab as phase} from '../../lib/sims/phase-estimation.ts';
+import {lab as counting} from '../../lib/sims/quantum-counting.ts';
+import {lab as estimate} from '../../lib/sims/amplitude-estimation.ts';
+import {lab as pca} from '../../lib/sims/qpca.ts';
+import {lab as mc} from '../../lib/sims/mc-speedup.ts';
+import {lab as option} from '../../lib/sims/option-pricing.ts';
+const labs={'phase-estimation':phase,'quantum-counting':counting,'amplitude-estimation':estimate,qpca:pca,'mc-speedup':mc,'option-pricing':option};
+interface Props{mode:keyof typeof labs}
+const {mode}=Astro.props;
+---
+<qce-phase-grid class="tool algorithm-tool" data-mode={mode}>
+ <AlgorithmControls lab={labs[mode]}/>
+ <svg class="algorithm-picture" role="img" aria-label="Ideal probability of each integer phase bin" viewBox="0 0 340 210"></svg>
+ <p class="note">Each bar is the chance of one phase-register integer. A larger register has a finer grid, not a guarantee of exact estimation. The decoded value of a bin is listed below.</p>
+ <p class="algorithm-status tool-readout" aria-live="polite"></p>
+ <button type="button" class="btn btn-sm" data-measure>Measure one fresh register</button>
+ <p aria-live="polite" data-observed>No measurement yet.</p>
+ <details><summary>All decoded bins and probabilities</summary><dl class="algorithm-data"></dl></details>
+</qce-phase-grid>
+<script>
+ import {lab as phase} from '../../lib/sims/phase-estimation.ts';
+ import {lab as counting} from '../../lib/sims/quantum-counting.ts';
+ import {lab as estimate} from '../../lib/sims/amplitude-estimation.ts';
+ import {lab as pca} from '../../lib/sims/qpca.ts';
+ import {lab as mc} from '../../lib/sims/mc-speedup.ts';
+ import {lab as option} from '../../lib/sims/option-pricing.ts';
+ import {connect,select,put,textAt,ink,rule,signal,rows,fmt} from '../../lib/algorithm-ui.ts';
+ import {probs,sample} from '../../lib/quantum.ts';
+ import {row} from '../../lib/sims/gate-lab.ts';
+ const labs={'phase-estimation':phase,'quantum-counting':counting,'amplitude-estimation':estimate,qpca:pca,'mc-speedup':mc,'option-pricing':option};
+ class PhaseGrid extends HTMLElement{connectedCallback(){
+  const mode=this.dataset.mode as keyof typeof labs,lab=labs[mode],s=select<SVGSVGElement>(this,'svg'),observed=select(this,'[data-observed]');
+  let p:number[]=[],labels:string[]=[];
+  select(this,'[data-measure]').addEventListener('click',()=>{const y=sample(p,1,Math.random).findIndex(x=>x===1);observed.textContent='Measured integer '+y+'. '+labels[y]+'.';});
+  connect(this,lab,v=>{
+   const steps=lab.run(v),end=steps.at(-1)!;
+   p=end.distribution?.p??probs(end.state!);const n=p.length;
+   labels=mode==='qpca'?p.map((_,i)=>'Estimated eigenvalue '+i+'/'+n+' (phase in turns)'):end.distribution?.labels?.map(l=>mode==='option-pricing'?'Decoded option value '+l:mode==='mc-speedup'?'Decoded mean '+l:l)??p.map((_,i)=>'Estimated phase '+i+'/'+n+' turns');
+   s.replaceChildren();const left=40,right=330,top=25,bottom=174,w=(right-left)/n;
+   for(const h of [0,.25,.5,.75,1]){const y=bottom-(bottom-top)*h;put(s,'line',{x1:left,y1:y,x2:right,y2:y,stroke:rule});textAt(s,left-4,y+4,fmt(h),'end',10);}
+   p.forEach((a,i)=>{const h=a*(bottom-top);put(s,'rect',{x:left+i*w+.4,y:bottom-h,width:Math.max(1,w-.8),height:h,fill:signal});});
+   for(const i of [0,Math.floor(n/4),Math.floor(n/2),Math.floor(3*n/4),n-1])textAt(s,left+(i+.5)*w,188,String(i),'middle',10);
+   textAt(s,left,15,'Probability','start');textAt(s,185,205,'Phase-register integer y');
+   select(this,'.algorithm-status').textContent=(steps.length>1&&steps[0].rows?steps[0].rows.map(r=>r.label+' '+r.value).join('; ')+'. ':'')+(end.rows??[]).map(r=>r.label+': '+r.value).join('; ')+'.';
+   rows(select(this,'dl'),labels.map((l,i)=>row('Bin '+i+' · '+l,p[i])));observed.textContent='No measurement yet.';
+  });
+ }}
+ if(!customElements.get('qce-phase-grid'))customElements.define('qce-phase-grid',PhaseGrid);
+</script>

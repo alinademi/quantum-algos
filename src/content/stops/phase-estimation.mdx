@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/phase-estimation.ts';
+import PhaseGrid from '../../components/tools/PhaseGrid.astro';
 
 <Depth level="kid">
 
-Think of a clock whose tick size is hidden. A one-turn test is not enough to measure a tiny difference. Try one, two, four and more turns, then combine the relative phase clues. A quantum meter reports a nearby clock reading.
+Imagine a wheel that turns by an unknown amount every time you press a button. A little turn is hard to see. Press many times and the difference builds up, although after a full round it can wrap around. Several controlled turns of different sizes can help identify the original turn. A quantum version stores the turning information in the phase of a group of waves. A final wave mixing step turns these hidden angles into visible measurement odds. Choose a phase that fits the lab's grid, then choose one that falls between grid marks. Notice the nearby outputs. More bits make the marks closer together, but the longer turns can cost more work. The wheel picture is about phase, not a physical pointer.
 
 </Depth>
 
 <Depth level="student">
 
-A t-qubit control register starts in an equal superposition and the target is an eigenstate of U. Controlled powers U^(2^j) write phase e^(2πikφ) on input k. The inverse QFT concentrates the odds near k=2^t φ. Exactly representable phases give an exact bit string. Otherwise the peak has nearby side outcomes.
+If U acts on an eigenstate |u⟩, it multiplies that state by a phase measured in turns, φ. The target alone cannot reveal a global phase. With a superposition of control values we can use [phase kickback](/learn/phase-kickback/) to accumulate relative phases instead.
+
+For t control bits, apply controlled powers of U with exponents 1, 2, 4 and so on. The control component indexed by k gets k times the eigenphase. The inverse [QFT](/learn/qft/) combines those phases into a peak near 2ᵗφ. If the phase lies exactly on the grid the correct output is certain; otherwise nearby outcomes have nonzero chance. Try the lab at φ = 0.375 and then 0.7. More bits give a finer grid, typically requiring more base-U applications. [Iterative QPE](/learn/iterative-qpe/) trades control qubits for feedback.
 
 </Depth>
 
@@ -29,5 +30,5 @@ The control amplitude before the inverse QFT is $M^{-1/2}e^{2\pi ik\phi}$ for $M
 </Depth>
 
 <Lab title="Estimate an eigenphase" intro="Select an exact or off-grid phase and register width; inspect the phase register and inverse QFT outcomes.">
-  <GateLab id="phase-estimation" lab={lab} />
+  <PhaseGrid mode="phase-estimation" />
 </Lab>
