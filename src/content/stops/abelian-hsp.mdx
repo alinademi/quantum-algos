@@ -28,6 +28,10 @@ A coherent query followed by measuring or ignoring the function label prepares o
 
 With $G=\mathbb Z_N$ and $H=\{0,d,2d,\ldots\}$ for d dividing N, the coset $a+H$ Fourier amplitude is proportional to $e^{2\pi i ay/N}\sum_{h\in H}e^{2\pi i hy/N}$. It vanishes unless y is a multiple of N/d. More generally $H^\perp$ has size $|G|/|H|$; efficiently sampling enough generators and doing abelian group algebra recovers H. Requires an efficient group description and oracle.
 
+For efficiently presented finite abelian groups, polynomially many group/oracle operations in log |G| and polynomial abelian postprocessing suffice using efficient QFTs. Classical costs are problem-dependent: Simon's oracle has an exponential query separation, while integer factoring is compared to known classical methods rather than a proven time lower bound.
+
+Prerequisites used by this method: [Groups](/map/#groups).
+
 </Depth>
 
 <Lab title="Read the annihilator" intro="Select a cyclic subgroup and coset; compare the original support with its Fourier distribution.">
