@@ -1,6 +1,6 @@
 ---
 description: "Alternate cost-dependent phases and mixing to bias samples toward good solutions."
-answer: "QAOA searches over parameters of a circuit to improve an objective expectation."
+answer: "QAOA alternates a cost phase exp(−iγC) and a mixer exp(−iβB), with angles tuned by a classical optimizer, to sample good solutions to problems such as MaxCut."
 myth:
   claim: "QAOA guarantees the optimal bit string at small depth."
   truth: "Finite-depth performance depends on the instance and parameters; there is no general guarantee."
