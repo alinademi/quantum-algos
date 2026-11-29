@@ -1,9 +1,9 @@
 ---
 description: "Generate bit strings by measuring a small pseudo-random quantum circuit."
-answer: "Random circuit sampling asks for samples from a specified circuit distribution."
+answer: "Random circuit sampling draws bit strings from the Born distribution of randomly chosen quantum circuits, a benchmark for conditional quantum sampling advantage."
 myth:
-  claim: "A small random circuit proves quantum advantage."
-  truth: "Large-instance hardness assumptions, experimental quality and best classical methods matter."
+  claim: "Once a sampling experiment beats a classical estimate, its advantage is permanent."
+  truth: "Classical simulation methods improve, so advantage estimates must be revisited at matched sampling quality."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -29,6 +29,8 @@ The lab generates a small circuit from a deterministic pseudorandom seed. Apply 
 Exact probabilities are $p_U(z)=|\langle z|U|0\rangle|^2$. This lab uses four qubits, a deterministic pseudorandom gate-choice sequence and simultaneous layers of single-qubit rotations plus alternating entanglers. Exact classical simulation is easy at this size.
 
 For n qubits and circuit depth d, one ideal sample uses roughly O(nd) local gates before measurement in a regular layout. Exact classical state-vector simulation scales with 2^n amplitudes; tensor-network and approximate samplers may improve greatly for particular layouts/noise. Hardness results depend on complexity assumptions and distribution quality, not a proven wall-clock lower bound.
+
+Google’s 2019 Sycamore experiment used 53 qubits and 20 cycles; the 2024 [Willow processor](https://quantumai.google/static/site-assets/downloads/willow-spec-sheet.pdf) has 105 qubits and was benchmarked with RCS. [Pan, Chen and Zhang (2022)](https://arxiv.org/abs/2111.03011) later generated a million approximately sampled 53-qubit, 20-cycle Sycamore outputs using tensor networks, at estimated fidelity 0.0037.
 
 Prerequisites used by this method: [Reading a circuit](/learn/circuits/), [NISQ era](/map/#nisq), [Quantum advantage](/map/#advantage).
 
