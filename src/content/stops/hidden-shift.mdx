@@ -28,6 +28,10 @@ The lab uses f(x) = x₀ x₁, on two bits. Apply g as a [phase oracle](/learn/p
 
 Write $g(x)=f(x\oplus s)$ and $\widehat F(y)=2^{-n/2}\sum_x(-1)^{f(x)+x\cdot y}$. Translation multiplies the spectrum by $(-1)^{s\cdot y}$. For bent f, $\widehat F(y)=\pm1$; the known dual phase removes that sign, leaving $H^{\otimes n}|s\rangle$. The lab implements this exact small case, not an arbitrary hidden-shift solver.
 
+For a known even-variable bent Boolean f with efficiently computable dual sign, a single phase query to g plus O(n) Hadamards and one dual-phase application recover s exactly. Without efficient dual access that gate cost may dominate; classical exhaustive checking costs up to 2^n candidates, and no generic hidden-shift runtime comparison follows without a specified f/oracle. Legendre-symbol shifts and isogeny applications use different group structure.
+
+Prerequisites used by this method: [Quantum Fourier transform](/learn/qft/).
+
 </Depth>
 
 <Lab title="Shift a bent pattern" intro="Select the shift and compare the phase, spectral signs and decoded result.">
