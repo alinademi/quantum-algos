@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/qram.ts';
 
 <Depth level="kid">
 
-A memory has addresses and stored bits. A quantum address can be in a superposition, so the data becomes linked to the address.
+Imagine four mailboxes numbered by two bits. Each holds a single yes-or-no answer. Ordinarily you choose one address and read its contents. A coherent quantum lookup can keep a wave of different addresses alive while attaching the corresponding answer to each part. This can create a link between the address and the answer. To keep the lookup reversible, the machine flips an answer bit according to the stored bit rather than overwriting it. In the lab, choose the mailbox contents and a superposition of addresses. Look at the resulting pairs, then repeat the query to undo it. This does not let you read every mailbox in one measurement, and making a big physical memory is its own challenge.
 
 </Depth>
 
 <Depth level="student">
 
-The ideal lookup oracle is $|j\rangle|b\rangle\mapsto|j\rangle|b\oplus d_j\rangle$. The XOR makes it reversible and permits uncomputation.
+An ideal QRAM-style read oracle acts on an address j and a target bit b by mapping them to j and b XOR dⱼ. This is a reversible permutation: applying it twice returns every input, regardless of the starting target.
+
+The lab hard-codes four one-bit cells. Begin with a target at zero and either a basis address or equal address superposition. The first query creates a coherent state of addresses and stored bits. If the addresses have different bits, this state is entangled. Measuring samples one address-data pair. The second query uncomputes the data bit without learning it. Compare [oracles](/learn/oracles/) and [uncomputation](/learn/uncomputation/). The toy demonstrates an interface, not a fast physical QRAM. Loading, routing, storage and error correction are essential costs for [data encoding](/learn/data-encoding/).
 
 </Depth>
 
