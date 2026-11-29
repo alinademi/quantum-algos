@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/iqp.ts';
 
 <Depth level="kid">
 
-Apply many phase stamps whose order does not matter. The last interference step turns those phases into probabilities.
+Imagine stamping symbols onto a sheet using several stamps. The order of stamping does not matter because each stamp changes only its own color pattern in a consistent way. Yet if you mix the colors together afterward, the final picture can look quite complicated. A kind of quantum circuit uses operations that change only phase, so they commute and can be rearranged. The last wave mixing step turns those phase changes into measured probabilities. In the lab, switch the order of the phase operations and compare the final wave. The odds match even though intermediate pictures may differ. Order independence does not mean that predicting the final sample is easy for every large circuit.
 
 </Depth>
 
 <Depth level="student">
 
-IQP circuits may be written as Hadamards, mutually commuting diagonal gates, then Hadamards and computational measurement. Despite commuting gates, some sampling tasks have conditional complexity hardness.
+IQP stands for instantaneous quantum polynomial time. One presentation starts with Hadamards on all qubits, applies a family of mutually commuting gates diagonal in the computational basis, then applies Hadamards again and measures.
+
+Diagonal phase gates change amplitude directions but not their magnitudes in that basis. The last [Hadamard](/learn/hadamard/) layer combines those directions, creating interference in the output distribution. The lab uses single-wire Z and two-wire ZZ phase rotations. Switch the order of the diagonal operations; their full product is unchanged, so final states agree. This commutation is not a general efficient sampling method. Complexity results for certain IQP families require stated assumptions about classical simulation and approximation. [Random circuit sampling](/learn/rcs/) uses another family, often with noncommuting operations.
 
 </Depth>
 
