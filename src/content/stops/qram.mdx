@@ -28,6 +28,10 @@ The lab hard-codes four one-bit cells. Begin with a target at zero and either a 
 
 For four one-bit cells the lab implements the full eight-dimensional permutation on two address qubits plus a data qubit. Uniform addresses give an entangled state if cell values differ. The lab treats data as hard-coded; it does not construct an efficient physical QRAM.
 
+An ideal lookup oracle maps |i⟩|y⟩ to |i⟩|y⊕d_i⟩, not a free classical data structure. Tree-based routing may have O(log N) active-path depth with O(N) memory hardware for N cells; loading, coherence, reliability and circuit architecture matter. Classical random access can already be fast, so coherent query advantage is conditional.
+
+Prerequisites used by this method: [State preparation](/learn/state-prep/).
+
 </Depth>
 
 <Lab title="Coherent memory read" intro="Choose the stored table and input address. Inspect the output; a second query erases the data bit if it started at zero.">
