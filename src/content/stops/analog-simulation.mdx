@@ -11,7 +11,7 @@ import EvolutionCurve from '../../components/tools/EvolutionCurve.astro';
 
 <Depth level="kid">
 
-Imagine two tiny bowls connected by a narrow passage. A particle begins in bowl one, but quantum waves allow it to move between the two. If the bowls are the same depth, the particle can transfer completely. If one bowl has a different energy, that transfer can be weaker. Instead of programming a long list of gates, an experimenter can build a real system whose natural motion follows this rule. Then they adjust the coupling and energy difference and measure the results. In the lab, vary the hopping and detuning. Try turning hopping off entirely. The display is a mathematical model of such an experiment, not a reading from actual hardware.
+Imagine two tiny bowls connected by a narrow passage. A particle begins in bowl one, but quantum waves allow it to move between the two. If the bowls are the same depth, the particle can transfer completely. If one bowl has a different energy, that transfer can be weaker. Analog quantum simulation builds a real system whose natural motion follows the rule of interest, without programming its evolution as a list of gates. Then they adjust the coupling and energy difference and measure the results. In the lab, vary the hopping and detuning. Try turning hopping off entirely. The display is a mathematical model of such an experiment, not a reading from actual hardware.
 
 </Depth>
 
@@ -25,14 +25,14 @@ Starting on site 0, exact resonant hopping (Δ = 0 and J nonzero) transfers all 
 
 <Depth level="engineer">
 
-With $H=-JX+\Delta Z/2$ and start |0⟩, the probability at site 1 is $J^2\sin^2(t\sqrt{J^2+\Delta^2/4})/(J^2+\Delta^2/4)$. When both coefficients vanish, the Hamiltonian is zero and the transfer probability is zero. The ideal modeled odds illustrate resonant hopping and detuning suppression, not a calibrated experiment or an advantage claim.
+With $H=-JX+\Delta Z/2$, ℏ = 1 and start |0⟩, the probability at site 1 is $J^2\sin^2(t\sqrt{J^2+\Delta^2/4})/(J^2+\Delta^2/4)$. When both coefficients vanish, the Hamiltonian is zero and the transfer probability is zero. The ideal modeled odds illustrate resonant hopping and detuning suppression, not a calibrated experiment or an advantage claim.
 
-An analog device must build the couplings, prepare the state, evolve for physical time and repeat measurements to estimate observables (typically O(1/ε²) shots for bounded outcomes). Accuracy requires calibration and error control; exact small or noninteracting classical models may be cheap. No general advantage follows just from continuous operation.
+An analog device realizes the Hamiltonian directly instead of compiling its evolution into gates. It must build the couplings, prepare the state, evolve for physical time and repeat measurements to estimate observables (typically O(1/ε²) independent shots for additive error ε at fixed confidence with bounded outcomes). In [Bernien et al. (2017)](https://arxiv.org/abs/1707.04344), a programmable array of 51 atoms used controlled Rydberg interactions to study many-body dynamics. Accuracy requires calibration and error control; exact small or noninteracting classical models may be cheap. No general advantage follows just from continuous operation.
 
 Prerequisites used by this method: [Neutral atoms](/map/#neutral-atoms).
 
 </Depth>
 
-<Lab title="Tune two connected sites" intro="Choose hopping, detuning and time; compare site populations.">
+<Lab title="Tune two connected sites" intro="Choose hopping, detuning and time; compare ideal two-site populations and maximum transfer, not sampled hardware data.">
   <EvolutionCurve mode="analog-simulation" />
 </Lab>
