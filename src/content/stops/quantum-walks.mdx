@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/quantum-walks.ts';
+import WalkSpread from '../../components/tools/WalkSpread.astro';
 
 <Depth level="kid">
 
-Imagine a walker with a two-way coin. Instead of tossing and choosing one way each time, the quantum coin keeps both amplitudes. Paths meet and combine with signs. After several turns the places the walker can reach have very different odds from a real coin-toss walk.
+Imagine a person on a long straight path who tosses a fair coin before each step: left or right. After many steps most ordinary walkers remain near the start, because left and right moves often undo each other. Now imagine a wave travelling along that path, with a small quantum coin that can keep the different routes alive until you look. Routes that meet can reinforce or cancel, so the shape of the spread changes. In the lab, compare the quantum and ordinary position distributions for several steps. Changing the starting coin changes the quantum pattern. If you measure the coin and position after every step, you no longer have the same coherent walk.
 
 </Depth>
 
 <Depth level="student">
 
-Use a coin qubit with H and a position register around a cycle. Coin 0 moves left, coin 1 moves right. A step is a reversible shift after H. Read only the position by summing over the coin. On a long line with suitable initial coin, typical coherent spread grows linearly in steps rather than the square root for independent unbiased coin tosses.
+A coined quantum walk uses a position register and an extra coin qubit. Apply [Hadamard](/learn/hadamard/) to the coin, then shift the position left or right depending on the coin value. Unlike a fair coin toss, no measurement is required; both moves remain parts of one state.
+
+In the lab the walker starts at the middle of a 16-position cycle. At each displayed time, add probabilities over the two coin values to see the position distribution. The classical comparison instead uses independent fair steps. On an effectively infinite line, the classical standard deviation grows like √t, while suitable coherent walks have spread proportional to t. It is not just a faster random walk: interference creates a different distribution. See [continuous-time walks](/learn/ctqw/) for a model without a coin.
 
 </Depth>
 
@@ -29,5 +30,5 @@ The walk is $U=S(H\otimes I)$ with $S|0,x\rangle=|0,x-1\rangle$, $S|1,x\rangle=|
 </Depth>
 
 <Lab title="Walk with an amplitude coin" intro="Choose a step count and initial coin; compare the quantum position distribution with the ordinary random walk.">
-  <GateLab id="quantum-walks" lab={lab} />
+  <WalkSpread />
 </Lab>
