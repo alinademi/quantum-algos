@@ -12,7 +12,7 @@ import { lab } from '../../lib/sims/electronic-structure.ts';
 
 <Depth level="kid">
 
-A molecule is not a little solar system with electrons following neat circles. Quantum rules give the electrons many possible patterns and energy levels. Finding the lowest energy can help explain how atoms bind and how reactions happen. A quantum computer can try to represent the wave and learn its energy by watching how its phase changes under the molecular rules. The tricky part is preparing a wave that has some of the lowest-energy pattern in it. In the lab, use a tiny two-level model and change the mixing and starting state. The chances of reading the lower or upper energy change. This is a model of the energy-reading step, not a calculation of an actual molecule.
+A molecule is not a little solar system with electrons following neat circles. Quantum rules give the electrons many possible patterns and energy levels. Finding the lowest energy can help explain how atoms bind and how reactions happen. A quantum computer can try to represent the wave and learn its energy by watching how its phase changes under the molecular rules. The tricky part is preparing a wave that has some of the lowest-energy pattern in it; that chance can shrink exponentially as the system grows. In the lab, use a tiny two-level model and change the mixing and starting state. The chances of reading the lower or upper energy change. This is a model of the energy-reading step, not a calculation of an actual molecule.
 
 </Depth>
 
@@ -20,7 +20,7 @@ A molecule is not a little solar system with electrons following neat circles. Q
 
 Electronic-structure calculations seek the low-energy spectrum of an electronic Hamiltonian. [Fermion mappings](/learn/fermion-mapping/) express occupation and interaction terms in qubit operators. A trial state can then be evolved under that Hamiltonian. [Phase estimation](/learn/phase-estimation/) reads an eigenenergy through its evolution phase, provided the energy range and resolution allow decoding.
 
-For two orbitals with one electron, the toy Hamiltonian has a diagonal splitting a and hopping b. Its energies are ±√(a²+b²). Starting in one orbital does not usually give a single energy eigenstate. The lab calculates exact probabilities of each energy from its overlap with the initial state. Changing the input can improve the chance of the ground-state reading. Real molecular simulations include more orbitals, interactions, encoding costs and precision requirements, as [FeMoco estimates](/learn/femoco/) illustrate.
+For two orbitals with one electron, the toy Hamiltonian has a diagonal splitting a and hopping b. Its energies are ±√(a²+b²). Starting in one orbital does not usually give a single energy eigenstate. The lab calculates exact probabilities of each energy from its overlap with the initial state. Changing the input can improve the chance of the ground-state reading. The squared overlap of an easy trial state with the real ground state can decrease exponentially with system size, increasing repetition cost. Real molecular simulations include more orbitals, interactions, encoding costs and precision requirements, as [FeMoco estimates](/learn/femoco/) illustrate.
 
 </Depth>
 
@@ -28,7 +28,7 @@ For two orbitals with one electron, the toy Hamiltonian has a diagonal splitting
 
 For $H=aZ+bX$, the eigenvalues are ±r with $r=\sqrt{a^2+b^2}$. Projectors are $(I\pm H/r)/2$. Starting at |0⟩, the ground weight is $(1-a/r)/2$. The exact two-level spectral measurement in the lab is a benchmark for energy-estimation algorithms, not an ab initio molecular calculation.
 
-With normalized Hamiltonian block encoding H/α, resolving energies to additive ΔE takes coherent evolution time O(1/ΔE) at constant confidence (simulation/query costs depend on α). A trial ground overlap squared p means order 1/p repeated preparations without amplification. Full configuration interaction is exponential in general orbital count; classical methods such as coupled cluster or tensor networks may work well, and general chemistry speedup is not proved.
+With normalized Hamiltonian block encoding H/α, resolving energies to additive ΔE takes coherent evolution time O(1/ΔE) at constant confidence (simulation/query costs depend on α). A trial ground overlap squared p means order 1/p repeated preparations without amplification; for some families of systems, overlaps of practical trial states can fall exponentially with system size, as discussed by [Lee et al. (2023)](https://arxiv.org/abs/2208.02199). Full configuration interaction is exponential in general orbital count; classical methods such as coupled cluster or tensor networks may work well, and general chemistry speedup is not proved.
 
 Prerequisites used by this method: [Simulating physics](/learn/simulation/).
 
