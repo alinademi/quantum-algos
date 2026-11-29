@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/xeb.ts';
 
 <Depth level="kid">
 
-A score is higher when samples land on outputs the ideal circuit says are likely.
+Imagine a box that claims to imitate a special set of dice. You have a trusted chart of how often the ideal dice give each result. To score the imitation, give it more credit when a sample lands on a result the trusted chart says is likely. If every output were equally likely in the chart, there would be nothing for this score to distinguish. In the lab, choose an ideal circuit and a mixture of its distribution with uniform noise. Notice how both the mixture and the ideal chart affect the score. A high score is useful information about the outputs, but it is not automatically the same as knowing how close the quantum state is to the ideal state.
 
 </Depth>
 
 <Depth level="student">
 
-For an ideal distribution $p$ over $D$ bit strings and actual sampling distribution $q$, linear XEB has mean $D\sum_z q(z)p(z)-1$. A sample estimator averages $Dp(z)-1$.
+Linear XEB compares samples from an actual distribution q with ideal probabilities p over D bit strings. Give a sampled string z the score Dp(z)−1, then average the scores. Uniform sampling has mean zero; ideal sampling has mean D times the sum of squared ideal probabilities minus one.
+
+The lab obtains p from a small [random circuit](/learn/rcs/) and constructs q by mixing p with uniform probabilities. With mixture weight f, the expected score is f times the ideal mean. It equals f only when D times the squared-probability sum is two. Try different seeds: small circuits can have very different ideal scores. A finite-shot score fluctuates, like an [expectation value](/learn/expectation-values/), and does not universally equal quantum-state fidelity. This interpretation assumes the stated mixture model.
 
 </Depth>
 
