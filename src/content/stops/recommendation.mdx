@@ -1,6 +1,6 @@
 ---
 description: "Explore squared-norm sampling from a toy low-rank recommendation model."
-answer: "Fast recommendation algorithms rely on specific data-access and approximation assumptions."
+answer: "Kerenidis–Prakash sample recommendations from a low-rank approximation of a user-item matrix in time polylogarithmic in its dimensions, given efficient QRAM-style access and suitable rank and error assumptions; Tang (2019) matched that dimension scaling classically."
 myth:
   claim: "Quantum recommendation automatically has an exponential advantage."
   truth: "Classical sample-and-query algorithms can match important access assumptions; data loading is not free."
@@ -12,7 +12,7 @@ import { lab } from '../../lib/sims/recommendation.ts';
 
 <Depth level="kid">
 
-Imagine a music shop with many listeners and many records. Each listener has a short list of tastes, and each record has a short list of features. Instead of storing every listener's opinion of every record, combine the two small lists to predict a score. One kind of quantum proposal prepares a wave whose entries depend on a row of these scores, then samples the wave to suggest an item. In the lab, choose tastes and inspect the scores and the sampling chances. Negative scores can still give large chances when squared, so the rule is not the same as picking the highest score. Access to the data in the first place is part of the cost.
+Imagine a music shop with many listeners and many records. Each listener has a short list of tastes, and each record has a short list of features. Instead of storing every listener's opinion of every record, combine the two small lists to predict a score. One kind of quantum proposal prepares a wave whose entries depend on a row of these scores, then samples the wave to suggest an item. In the lab, choose tastes and inspect the scores and the sampling chances. Negative scores can still give large chances when squared, so the rule is not the same as picking the highest score. Access to the data in the first place is part of the cost. A later classical algorithm achieved similar scaling with a suitable data structure.
 
 </Depth>
 
