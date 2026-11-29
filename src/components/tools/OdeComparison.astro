@@ -17,7 +17,7 @@ import {lab} from '../../lib/sims/differential-equations.ts';
  class OdeComparison extends HTMLElement{connectedCallback(){const s=select<SVGSVGElement>(this,'svg');connect(this,lab,v=>{
   const q=lab.run(v),n=+v.n,a=+v.a;let val=1;const euler=q.map((_,i)=>{if(i)val*=1-a/n;return {x:i/n,y:val};}),exact=Array.from({length:101},(_,i)=>({x:i/100,y:Math.exp(-a*i/100)}));
   linePlot(s,[{points:exact},{points:euler,dash:true}],{x0:0,x1:1,y0:0,y1:1},'Time','Value',[euler.at(-1)!]);
-  select(this,'.algorithm-status').textContent='At t = 1, Euler '+fmt(val)+', exact '+fmt(Math.exp(-a))+', absolute error '+fmt(Math.abs(val-Math.exp(-a)))+'.';
+  select(this,'.algorithm-status').textContent='Classical initial value y(0) = 1. At t = 1, Euler '+fmt(val)+', exact '+fmt(Math.exp(-a))+', absolute error '+fmt(Math.abs(val-Math.exp(-a)))+'.';
   rows(select(this,'dl'),euler.map(p=>row('t = '+fmt(p.x),'Euler '+fmt(p.y)+'; exact '+fmt(Math.exp(-a*p.x)))));
  });}}
  if(!customElements.get('qce-ode-comparison'))customElements.define('qce-ode-comparison',OdeComparison);
