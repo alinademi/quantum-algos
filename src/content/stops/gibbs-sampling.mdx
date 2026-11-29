@@ -1,9 +1,9 @@
 ---
 description: "Prepare exact two-level Gibbs probabilities and compare hot and cold limits."
-answer: "A Gibbs state is proportional to exp(−βH); quantum thermal-state preparation algorithms aim to prepare or sample it efficiently under Hamiltonian and temperature assumptions."
+answer: "Quantum Gibbs sampling prepares the thermal state proportional to exp(−βH) at a chosen temperature, using methods such as quantum Metropolis and exact-target quantum samplers."
 myth:
   claim: "An isolated pure state simply becomes a Gibbs state under unitary evolution."
-  truth: "Unitary evolution preserves purity; mixed-state preparation needs a system, environment, randomization or discarding degrees of freedom."
+  truth: "Unitary evolution preserves purity; mixed-state preparation needs randomness or interaction with other degrees of freedom that are discarded."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -12,7 +12,7 @@ import { lab } from '../../lib/sims/gibbs-sampling.ts';
 
 <Depth level="kid">
 
-Imagine balls in two baskets, one lower than the other. At a very warm temperature, the system can fairly often have the higher energy. As it gets colder, the lower-energy basket becomes more likely. Quantum systems have energy levels too, and a thermal description gives weights to those levels based on temperature. If the levels are separated by a large gap, the higher one becomes unlikely more quickly. In the lab, change the gap and the inverse temperature. Notice that zero inverse temperature gives equal odds here, while large inverse temperature favors the lower level. The balls picture stands for a mixture of quantum states, not particles literally rolling downhill or solving an optimization problem for free.
+Imagine balls in two baskets, one lower than the other. At a very warm temperature, the system can fairly often have the higher energy. As it gets colder, the lower-energy basket becomes more likely. Quantum systems have energy levels too, and each level has a chance that depends on temperature. If the levels are separated by a large gap, the higher one becomes unlikely more quickly. Gibbs sampling aims to produce this mix at a chosen temperature. Quantum Metropolis is one method: try changes and accept them according to energy. Newer methods aim for exactly the right mix after enough time. In the lab, turn up the coldness setting or the gap to see the lower basket become more likely. The coldness setting means inverse temperature. At zero, both levels have equal chances.
 
 </Depth>
 
@@ -20,7 +20,7 @@ Imagine balls in two baskets, one lower than the other. At a very warm temperatu
 
 For a system in thermal equilibrium at inverse temperature β, the Gibbs state is proportional to exp(−βH). Normalize by the sum of those energy weights. With energies 0 and Δ, the ground and excited weights are 1 and exp(−βΔ), respectively.
 
-At β = 0, the two levels occur equally; with positive gap and large β, excitation becomes rare. The lab computes the exact diagonal [density matrix](/learn/density-matrix/), and shows its mean energy and purity. A mere energy histogram does not capture all possible features of a general quantum state in other measurement bases. Preparing a true Gibbs state of a large interacting Hamiltonian is the task; costs depend on access, precision, temperature and model. Compare [ground-state preparation](/learn/ground-state-prep/), which targets low-energy weight rather than a prescribed thermal distribution.
+At β = 0, the two levels occur equally; with positive gap and large β, excitation becomes rare. The lab computes the exact diagonal entries of the [density matrix](/learn/density-matrix/), and shows its mean energy and purity. A mere energy histogram does not capture all possible features of a general quantum state in other measurement bases. Quantum Metropolis proposes energy changes and accepts or rejects them. Newer exact-target samplers use a quantum evolution that has the Gibbs state as its fixed point; time to reach it still matters. Compare [ground-state preparation](/learn/ground-state-prep/), which targets low-energy weight rather than a prescribed thermal distribution.
 
 </Depth>
 
@@ -30,12 +30,12 @@ For finite H, $\rho_\beta=e^{-\beta H}/Z$ with $Z=\operatorname{tr}e^{-\beta H}$
 
 A classical diagonal Gibbs distribution over N energies can be sampled after computing N weights; general interacting systems need more sophisticated methods. Quantum Gibbs samplers have costs depending on β, Hamiltonian norm, access, mixing gap and accuracy. At low temperature even ground-state preparation can be hard, so there is no universal polynomial-time or exponential-speedup guarantee.
 
-Quantum Metropolis and newer quantum Gibbs samplers use different detailed-balance or Gibbs-preserving constructions; exact target stationarity does not imply that finite-time preparation is exact or fast.
+[Quantum Metropolis](https://arxiv.org/abs/0911.3635) uses energy-based proposals and coherent accept/reject steps. [Chen, Kastoryano and Gilyén (2023)](https://arxiv.org/abs/2311.09207) construct an exactly detailed-balanced Lindbladian for noncommuting H, with Hamiltonian-simulation time proportional to mixing time times β up to polylogarithmic factors. Exact stationarity does not make finite-time preparation exact or fast.
 
 Prerequisites used by this method: [Simulating physics](/learn/simulation/), [Quantum phase estimation](/learn/phase-estimation/), [Mixed states](/learn/mixed-states/).
 
 </Depth>
 
-<Lab title="Sample two thermal levels" intro="Change inverse temperature and energy gap; see the partition function and Boltzmann probabilities.">
+<Lab title="Sample two thermal levels" intro="Choose inverse temperature 0–5 and energy gap 0.25–2; compare ideal thermal probabilities and simulated shots.">
   <GateLab id="gibbs-sampling" lab={lab} />
 </Lab>
