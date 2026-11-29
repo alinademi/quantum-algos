@@ -1,6 +1,6 @@
 ---
 description: "Use a constraint-preserving mixer to restrict the variational search space."
-answer: "QAOA variants modify the starting state, cost layers, or mixer; a constraint-preserving mixer keeps a feasible initial state inside the allowed subspace."
+answer: "QAOA variants change mixers, warm-start states, angle choices or the recursive search process; constraint-preserving mixers keep feasible states inside the allowed subspace."
 myth:
   claim: "Every modified mixer improves QAOA."
   truth: "A constraint-preserving mixer may also be costly or fail to connect all feasible states."
@@ -12,26 +12,26 @@ import { lab } from '../../lib/sims/qaoa-variants.ts';
 
 <Depth level="kid">
 
-Suppose a puzzle says exactly one of two lamps must be on at all times. One way to move is to swap which lamp is on. Another way is to flip each lamp independently. The independent flips may leave both on or both off, breaking the puzzle's rule. Quantum optimization has the same kind of design choice. The circuit's mixing operation can respect rules that define valid answers, instead of wandering into invalid ones. In the lab, start with one lamp on and compare the two types of mixing. Watch the total probability that still satisfies the rule. A valid-only move is useful, but if it cannot reach some valid answers it may still be a bad choice.
+Suppose a puzzle says exactly one of two lamps must be on. Swapping the lamps follows the rule; flipping each alone can break it. The alternating operator version of QAOA alternates scoring answers and moves that can keep them valid, like swapping. Others start from a good guess made by an ordinary computer (a warm start). Recursive QAOA uses links between bits to shrink the puzzle, then solves the smaller one. Multi-angle QAOA lets each move have its own dial instead of one shared dial. In the lab, switch between the two lamp moves and change their strength. Check the chance that the rule holds. These tricks can help on some puzzles, but better valid answers or faster solutions are not guaranteed.
 
 </Depth>
 
 <Depth level="student">
 
-The usual [QAOA](/learn/qaoa/) mixer is a product of X rotations. A constraint-preserving alternating operator ansatz chooses a different mixer, alongside a feasible initial state and a cost operation that respects the feasible subspace.
+The usual [QAOA](/learn/qaoa/) alternates a cost operation with a product of X rotations. The alternating operator ansatz can choose a feasible initial state and mixer that respect constraints. With exactly one 1 in two bits, the exchange generator (XX+YY)/2 moves amplitudes between |01⟩ and |10⟩, while independent X rotations can leave this subspace.
 
-Take two bits with exactly one 1 allowed. The valid basis states are |01⟩ and |10⟩. The exchange generator (XX+YY)/2 moves amplitudes between them and leaves their span invariant. Independent X rotations can move amplitude into |00⟩ and |11⟩ instead. Change mixing time and method in the lab and compare feasible probability. Other variants include warm starts and more flexible parameter choices. A good [ansatz](/learn/ansatz/) must also connect useful valid states and be implementable. Keeping feasibility alone says nothing about the quality or cost of an optimum.
+Warm starts prepare a state from a classical approximate solution. Recursive QAOA uses correlations to fix relations and eliminate variables before solving a smaller problem. Multi-angle QAOA gives individual terms their own angles instead of shared layer angles. More freedom can improve the best reachable cost, but [ansatz](/learn/ansatz/) depth and training cost matter. Some variants improve specific benchmarks; no general advantage over classical solvers is proved. The lab compares only the two mixers.
 
 </Depth>
 
 <Depth level="engineer">
 
-On two qubits take the feasible space spanned by $|01\rangle,|10\rangle$. The exchange generator $(XX+YY)/2$ swaps these basis states within the subspace; independent X rotations need not preserve Hamming weight. The lab compares only mixers.
+For the alternating operator ansatz use a feasible input and mixer $U_B(\beta)$ preserving the feasible subspace, with a cost layer $e^{-i\gamma C}$ diagonal in the bit-string basis. For one-hot two-qubit inputs the exchange generator $(XX+YY)/2$ acts as X on the span of $|01\rangle,|10\rangle$ and is zero on the other basis states. The lab compares its evolution $e^{-i\beta(XX+YY)/2}$ with $R_X(2\beta)\otimes R_X(2\beta)$. Only the former guarantees feasibility.
 
-Cost per layer depends on the chosen mixer and problem graph; the exchange mixer can preserve feasibility but may need extra connectivity and depth. Warm starts, recursive and multi-angle variants change both classical optimization and parameter count. Classical approximation algorithms remain strong baselines; there is no general proved advantage for these variants.
+Cost per layer depends on the mixer and problem graph. Warm starts can encode a relaxed classical solution in the initial rotations and adjust the mixer. Recursive QAOA uses measured correlations to impose relations, reduces the problem one variable at a time, solves the remainder classically, then backtracks. For MaxCut on n vertices and m edges, multi-angle QAOA has p(n+m) rotation angles vs 2p shared angles at depth p. It contains the standard ansatz, but extra optimization can be costly. [Herrman et al. (2022)](https://doi.org/10.1038/s41598-022-10555-8) found one multi-angle layer comparable to three standard layers on a set of eight-vertex graphs. This is a benchmark, not a universal advantage; Bravyi et al. (2020) show constant-depth standard QAOA loses to Goemans-Williamson on certain MaxCut instances.
 
 </Depth>
 
-<Lab title="Stay feasible" intro="Compare an exchange mixer with independent X rotations from a one-hot input.">
+<Lab title="Stay feasible" intro="Choose exchange or independent X mixing from |01⟩ at one of four times (0 to π/2 radians). Go to the final step to compare ideal feasible probability; optional shots sample the displayed state.">
   <GateLab id="qaoa-variants" lab={lab} />
 </Lab>
