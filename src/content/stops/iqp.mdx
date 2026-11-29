@@ -3,7 +3,7 @@ description: "Use commuting phase operations between layers of Hadamard gates."
 answer: "Instantaneous quantum polynomial-time (IQP) circuits apply Hadamards, commuting diagonal gates, then Hadamards and measurement; exact classical sampling of all such distributions is believed hard."
 myth:
   claim: "Commuting gates imply their output probabilities are always easy to sample."
-  truth: "General IQP sampling hardness results require specified assumptions and circuit families."
+  truth: "Even exact sampling from commuting IQP circuits is believed hard in general; a fast classical sampler would collapse the polynomial hierarchy."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -12,7 +12,7 @@ import { lab } from '../../lib/sims/iqp.ts';
 
 <Depth level="kid">
 
-Imagine stamping symbols onto a sheet using several stamps. The order of stamping does not matter because each stamp changes only its own color pattern in a consistent way. Yet if you mix the colors together afterward, the final picture can look quite complicated. A kind of quantum circuit uses operations that change only phase, so they commute and can be rearranged. The last wave mixing step turns those phase changes into measured probabilities. In the lab, switch the order of the phase operations and compare the final wave. The odds match even though intermediate pictures may differ. Order independence does not mean that predicting the final sample is easy for every large circuit.
+Imagine stamping symbols onto a sheet using several stamps. The order of stamping does not matter because each stamp changes only its own color pattern in a consistent way. Yet if you mix the colors together afterward, the final picture can look quite complicated. IQP is a circuit that first mixes waves with Hadamard gates, then turns their directions without changing their sizes. These phase steps commute: their order does not matter. The final Hadamards mix the waves again to set the measurement chances. In the lab, switch the order of the phase operations and compare the final wave. The odds match even though intermediate pictures may differ. If a regular computer could quickly draw matching samples for all these circuits, a whole tower of hard problem classes (the polynomial hierarchy) would collapse.
 
 </Depth>
 
@@ -20,20 +20,20 @@ Imagine stamping symbols onto a sheet using several stamps. The order of stampin
 
 IQP stands for instantaneous quantum polynomial time. One presentation starts with Hadamards on all qubits, applies a family of mutually commuting gates diagonal in the computational basis, then applies Hadamards again and measures.
 
-Diagonal phase gates change amplitude directions but not their magnitudes in that basis. The last [Hadamard](/learn/hadamard/) layer combines those directions, creating interference in the output distribution. The lab uses single-wire Z and two-wire ZZ phase rotations. Switch the order of the diagonal operations; their full product is unchanged, so final states agree. This commutation is not a general efficient sampling method. Complexity results for certain IQP families require stated assumptions about classical simulation and approximation. [Random circuit sampling](/learn/rcs/) uses another family, often with noncommuting operations.
+Diagonal phase gates change amplitude directions but not their magnitudes in that basis. The last [Hadamard](/learn/hadamard/) layer combines those directions, creating interference in the output distribution. The lab uses single-wire Z and two-wire ZZ phase rotations. Switch the order of the diagonal operations; their full product is unchanged, so final states agree. This commutation is not a general efficient sampling method. Efficient classical exact sampling for every IQP circuit would collapse the polynomial hierarchy (a tower of complexity classes); approximate sampling requires additional assumptions depending on the error measure. [Random circuit sampling](/learn/rcs/) uses another family, often with noncommuting operations.
 
 </Depth>
 
 <Depth level="engineer">
 
-For a diagonal $D$, $U=H^{\otimes n}DH^{\otimes n}$. The lab uses Z and ZZ phase rotations, changes their order, and compares final states. It is an exact small simulation, not a demonstration of hardness.
+For a diagonal $D$, $U=H^{\otimes n}DH^{\otimes n}$. The lab uses rotations $e^{-iaZ}$ and $e^{-ibZZ}$, changes their order, and compares final states. It is an exact small simulation, not a demonstration of hardness.
 
-The quantum circuit uses Hadamards and polynomially many commuting diagonal gates when specified succinctly. Efficient classical exact sampling (or sufficiently small multiplicative error) for all such IQP distributions would collapse the polynomial hierarchy under the cited result. Additive-error approximate sampling needs stronger assumptions; some restricted IQP circuits are easy.
+The quantum circuit uses Hadamards and polynomially many commuting diagonal gates when specified succinctly. [Bremner, Jozsa and Shepherd](https://arxiv.org/abs/1005.1407) show that polynomial-time classical sampling for all uniform IQP circuit families, exactly or with multiplicative factor $c<\sqrt2$, would collapse the polynomial hierarchy to its third level. Additive-error approximate sampling needs stronger assumptions; some restricted IQP circuits are easy.
 
 Prerequisites used by this method: [Phase gates](/learn/phase-gates/).
 
 </Depth>
 
-<Lab title="Commuting phase layers" intro="Choose phase angles and reverse the commuting gate order. Compare exact output states.">
+<Lab title="Commuting phase layers" intro="Choose Z and ZZ phase angles from 0 to π/2 and either gate order. Compare ideal output states and simulated measurements.">
   <GateLab id="iqp" lab={lab} />
 </Lab>
