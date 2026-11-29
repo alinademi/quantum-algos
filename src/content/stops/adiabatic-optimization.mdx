@@ -11,7 +11,7 @@ import OptimizationPath from '../../components/tools/OptimizationPath.astro';
 
 <Depth level="kid">
 
-Imagine a ball at the bottom of a landscape that slowly changes shape. If the landscape changes gently enough, the ball may stay close to the moving lowest point. If the change is too fast, it may end up somewhere else. A quantum method starts with an easy energy ground state and slowly changes the rules until their lowest energy encodes an answer. The ball picture is limited: a quantum state evolves coherently rather than rolling downhill. In the lab, adjust how long the change takes and how strong the final rule is. Notice that short times can leave a poor answer. A narrow gap between energy levels can make the process particularly demanding.
+Imagine a ball at the bottom of a landscape that slowly changes shape. If the landscape changes gently enough, the ball may stay close to the moving lowest point. If the change is too fast, it may end up somewhere else. Adiabatic optimization starts in an easy lowest-energy state and slowly changes the energy rule until its lowest state encodes an answer. The ball picture is limited: a quantum state evolves coherently rather than rolling downhill. In the lab, adjust how long the change takes and how strong the final rule is. Notice that short times can leave a poor answer. A small gap between the lowest two energy levels can make the change take much longer.
 
 </Depth>
 
@@ -25,12 +25,12 @@ At each instant the two energy levels are separated by a gap. A small gap makes 
 
 <Depth level="engineer">
 
-The lab solves a one-qubit path $H(s)=-(1-s)X-sgZ$ by midpoint piecewise-constant propagation. The instantaneous gap is $2\sqrt{(1-s)^2+g^2s^2}$. The displayed minimum is $2g/\sqrt{1+g^2}$. This is an isolated coherent example, not an efficiency proof.
+Adiabatic optimization interpolates from an easy ground state to a Hamiltonian encoding the answer in its ground state. The lab approximates coherent evolution (ℏ = 1) along a one-qubit path $H(s)=-(1-s)X-sgZ$ by midpoint piecewise-constant propagation. The instantaneous gap is $2\sqrt{(1-s)^2+g^2s^2}$. For the positive g values in the lab, the displayed minimum is $2g/\sqrt{1+g^2}$. This is an isolated coherent example, not an efficiency proof.
 
-For smooth gapped paths, sufficient runtimes involve derivatives of H and inverse powers of the minimum spectral gap, often heuristically summarized by an inverse-gap-squared scale. Preparing the easy ground state and implementing the path are extra costs. Exponentially small gaps can require exponential time; no generic advantage over classical optimization is established.
+For smooth gapped paths, sufficient runtimes involve derivatives of H and inverse powers of the minimum spectral gap, often heuristically summarized by an inverse-gap-squared scale. The heuristic is not a universal theorem: the path, schedule and desired error matter. [Farhi et al.](https://arxiv.org/abs/quant-ph/0001106) apply this principle to satisfiability. Preparing the easy ground state and implementing the path are extra costs. Exponentially small gaps can require exponential time; no generic advantage over classical optimization is established.
 
 </Depth>
 
-<Lab title="Follow the ground state" intro="Change the final field and total evolution time; compare the instantaneous gap and fixed final-target probability.">
+<Lab title="Follow the ground state" intro="Change the final field and total evolution time; compare the exact instantaneous gap and numerically approximated ideal final-target probability (no sampled shots).">
   <OptimizationPath />
 </Lab>
