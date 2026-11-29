@@ -28,6 +28,8 @@ The lab uses a toy three-qubit parity model with two constraint operators: Z₀Z
 
 The commuting constraints are $G_L=Z\otimes Z\otimes I$ and $G_R=I\otimes Z\otimes Z$. The operator $X\otimes X\otimes X$ commutes with both, while a single X on the left matter wire anticommutes with GL. The lab evolves |000⟩ under either operator and measures the probability of remaining in the specified Gauss sector.
 
+Lattice simulations use local gauge-invariant operators and require a finite spatial lattice and, for infinite-dimensional gauge links, a truncation. Real-time gate simulation can scale polynomially in those regulated parameters and inverse error under efficient local access; classical Monte Carlo is often obstructed by oscillatory weights, not proven impossible for every model.
+
 </Depth>
 
 <Lab title="Stay in the gauge sector" intro="Choose a conserving three-bit term or a violating term; compare valid-state probability.">
