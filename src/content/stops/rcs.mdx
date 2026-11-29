@@ -28,6 +28,10 @@ The lab generates a small circuit from a deterministic pseudorandom seed. Apply 
 
 Exact probabilities are $p_U(z)=|\langle z|U|0\rangle|^2$. This lab uses four qubits, a deterministic pseudorandom gate-choice sequence and simultaneous layers of single-qubit rotations plus alternating entanglers. Exact classical simulation is easy at this size.
 
+For n qubits and circuit depth d, one ideal sample uses roughly O(nd) local gates before measurement in a regular layout. Exact classical state-vector simulation scales with 2^n amplitudes; tensor-network and approximate samplers may improve greatly for particular layouts/noise. Hardness results depend on complexity assumptions and distribution quality, not a proven wall-clock lower bound.
+
+Prerequisites used by this method: [Reading a circuit](/learn/circuits/), [NISQ era](/map/#nisq), [Quantum advantage](/map/#advantage).
+
 </Depth>
 
 <Lab title="Seeded circuits" intro="Change the seed and layer count. Explore the circuit and sample its exact distribution.">
