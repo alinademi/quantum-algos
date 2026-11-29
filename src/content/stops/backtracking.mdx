@@ -11,7 +11,7 @@ import PrunedTree from '../../components/tools/PrunedTree.astro';
 
 <Depth level="kid">
 
-Imagine making a path through a maze of choices. At each fork, try a rule that says: this path can still reach the goal, or this whole branch is hopeless. If a branch is hopeless, you can skip every choice below it. That trick is called backtracking. Some puzzles still have an enormous maze even after these shortcuts. A quantum method can explore the remaining tree using interference between connected paths. In the lab, look at a small tree and change the rejection rule. The number of branches you actually need to visit can shrink dramatically. The tool counts the classical tree and compares a quantum scale; it does not show a quantum machine solving the maze in real time.
+Imagine making a path through a maze of choices. At each fork, try a rule that says: this path can still reach the goal, or this whole branch is hopeless. If a branch is hopeless, you can skip every choice below it. That trick is called backtracking. Some puzzles still have an enormous maze even after these shortcuts. Quantum backtracking uses interference in a quantum walk to find out whether a solution exists. With short trees, its work scales roughly with the square root of the tree size. Related methods help skip branches that cannot beat the best answer, and speed up some problems solved by reusing smaller answers. In the lab, look at a small tree and change the rejection rule. Fewer nodes survive. The tool counts the classical tree and compares a quantum scale; it does not show a quantum machine solving the maze in real time.
 
 </Depth>
 
@@ -19,18 +19,18 @@ Imagine making a path through a maze of choices. At each fork, try a rule that s
 
 Backtracking represents partial assignments as vertices of a rooted tree. A local predicate rejects a partial assignment that cannot lead to a solution, and a second predicate recognizes a solution. The search tree contains only vertices reached before pruning. It can be much smaller than the set of every full assignment.
 
-Montanaro's algorithm constructs a [quantum walk](/learn/quantum-walks/) using local reflections on the tree, with [phase estimation](/learn/phase-estimation/) to distinguish the presence of marked vertices. In the appropriate oracle model, detection takes order √(TD) walk steps up to error factors, where T bounds the tree size and D the depth. Finding a particular marked vertex incurs additional overhead. The lab enumerates a tiny pruned tree classically and compares this scale, so its step counts are not measured quantum queries.
+Montanaro's algorithm constructs a [quantum walk](/learn/quantum-walks/) using local reflections on the tree, with [phase estimation](/learn/phase-estimation/) to distinguish the presence of marked vertices. In the appropriate oracle model, detection takes order √(TD) walk steps up to error factors, where T bounds the tree size and D the depth. Finding a particular marked vertex incurs extra overhead. Related methods accelerate branch and bound (pruning with objective bounds) and some exponential dynamic programs (reusing solutions of smaller problems). The lab enumerates a tiny pruned tree classically and compares this scale, so its step counts are not measured quantum queries.
 
 </Depth>
 
 <Depth level="engineer">
 
-Montanaro's detection algorithm uses $O(\sqrt{TD})$ walk steps up to error-dependent factors for a tree-size bound T and maximum depth D under the stated oracle model; finding an actual marked vertex has further overhead. The lab measures the exact classical pruned-tree size and computes this scale, not a measured quantum query count or a full backtracking walk.
+[Montanaro’s 2018 detection algorithm](https://arxiv.org/abs/1509.02374) uses $O(\sqrt{TD}\log(1/\delta))$ walk steps for failure probability δ, a tree-size bound T and maximum depth D under the local oracle model. The walk alternates local reflections; phase estimation tests for a marked vertex. For a bounded-degree tree, his general witness-finding bound at constant error is $O(\sqrt{T}D^{3/2}\log D)$. The lab measures the exact classical pruned-tree size and computes this scale, not a measured quantum query count or a full backtracking walk.
 
-Classical exploration can visit Θ(T) tree nodes; the quantum detection bound assumes reversible local tree/predicate access and known size/depth bounds. It approaches a square-root improvement when depth is small relative to T, not a generic speedup for every pruning heuristic or NP-complete problem. Related quantum methods also speed up some branch-and-bound and exponential dynamic programs, with separate bounds depending on tree structure or recurrence.
+If T is the actual tree size, full classical exploration visits Θ(T) nodes (early success can make a real run shorter); the quantum detection bound assumes reversible local tree/predicate access and known size/depth bounds. It approaches a square-root improvement when depth is small relative to T, not a generic speedup for every pruning heuristic or NP-complete problem. Related quantum methods give near-quadratic speedups for [branch and bound (Montanaro, 2020)](https://arxiv.org/abs/1906.10375) with coherent branching and lower-bound cost oracles. [Ambainis et al. (2019)](https://arxiv.org/abs/1807.05209) combine partial dynamic programming tables with quantum search to solve the n-dimensional directed hypercube path problem in O*(1.817ⁿ) time (O* suppresses polynomial factors). These are separate theorems, not consequences of the toy tree count.
 
 </Depth>
 
-<Lab title="Prune a binary search tree" intro="Change depth and a prefix constraint; compare exact tree size with the square-root tree-size factor.">
+<Lab title="Prune a binary search tree" intro="Change depth and a prefix constraint; compare exact classical tree size with the derived detection scale √(TD), not measured quantum queries.">
   <PrunedTree />
 </Lab>
