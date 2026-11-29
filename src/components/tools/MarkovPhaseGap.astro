@@ -1,0 +1,23 @@
+---
+import AlgorithmControls from './AlgorithmControls.astro';
+import {lab} from '../../lib/sims/markov-speedup.ts';
+---
+<qce-markov-phase-gap class="tool algorithm-tool">
+ <AlgorithmControls lab={lab}/>
+ <svg class="algorithm-picture" data-decay role="img" aria-label="Classical probability of staying in the starting room versus time"></svg>
+ <svg class="algorithm-picture" data-gap role="img" aria-label="Quantum eigenphase magnitude compared with classical spectral gap"></svg>
+ <p class="algorithm-status tool-readout" aria-live="polite"></p><dl class="algorithm-data"></dl>
+ <p class="note">The lower graph compares spectral scales, not elapsed times. The quantum phase is in radians; the classical gap is dimensionless. There is no quantum mixing curve.</p>
+</qce-markov-phase-gap>
+<script>
+ import {lab} from '../../lib/sims/markov-speedup.ts';
+ import {connect,select,linePlot,rows,fmt} from '../../lib/algorithm-ui.ts';
+ class MarkovPhaseGap extends HTMLElement{connectedCallback(){connect(this,lab,v=>{
+  const p=+v.p,t=+v.t,d=2*p,phase=2*Math.acos(1-d),f=(t:number)=>(1+(1-d)**t)/2;
+  linePlot(select(this,'[data-decay]'),[{points:Array.from({length:51},(_,i)=>({x:i,y:f(i)}))}],{x0:0,x1:50,y0:.5,y1:1},'Classical steps','Start-room probability',[{x:t,y:f(t)}]);
+  linePlot(select(this,'[data-gap]'),[{points:Array.from({length:101},(_,i)=>({x:i/100,y:2*Math.acos(1-i/100)}))}],{x0:0,x1:1,y0:0,y1:Math.PI},'Classical spectral gap','Eigenphase (radians)',[{x:d,y:phase}]);
+  select(this,'.algorithm-status').textContent='At gap '+fmt(d)+', phase magnitude '+fmt(phase)+' rad. Starting-room probability after '+t+' steps: '+fmt(f(t))+'.';
+  rows(select(this,'dl'),lab.run(v).flatMap(x=>x.rows??[]));
+ });}}
+ if(!customElements.get('qce-markov-phase-gap'))customElements.define('qce-markov-phase-gap',MarkovPhaseGap);
+</script>

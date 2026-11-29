@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/markov-speedup.ts';
+import MarkovPhaseGap from '../../components/tools/MarkovPhaseGap.astro';
 
 <Depth level="kid">
 
-A slow random walker forgets its starting point slowly. A quantum version has angles related to that forgetting rate.
+Imagine a walker switching between two rooms. If the doors rarely open, the walker takes many steps to forget where it started. The ordinary process has a number describing how quickly that memory fades. A quantum version builds a pair of mirrors from the same transition rules. The mirrors turn a wave by an angle related to that fading rate. When the fading rate is tiny, the angle can be much larger than the rate itself. In the lab, make the doors more or less likely to open and compare the two measures. The quantum walk does not simply settle into the ordinary room frequencies. A useful algorithm has to do something with its phases.
 
 </Depth>
 
 <Depth level="student">
 
-Szegedy walks use reflections about two subspaces associated with a reversible chain. Their eigenphases relate to singular values of the discriminant matrix.
+For a two-state symmetric Markov chain that switches rooms with probability p, the eigenvalues of the transition matrix are 1 and λ = 1−2p. For p between zero and one half, the classical spectral gap is δ = 2p. The probability of being in the starting room after t steps is (1+λᵗ)/2.
+
+A [Szegedy walk](/learn/szegedy-walk/) constructed using two reflections has a corresponding nontrivial eigenphase magnitude of 2 arccos λ in radians. For small δ it grows proportionally to √δ. The lab displays these quantities and the classical distance from stationarity. Quantum algorithms may exploit the larger phase scale using [phase estimation](/learn/phase-estimation/) for tasks such as search or preparing distributions. Unitary evolution itself does not behave like ordinary stochastic mixing, and speedups require task-specific access assumptions.
 
 </Depth>
 
@@ -29,5 +30,5 @@ For $P=[[1-p,p],[p,1-p]]$ with $0<p\le1/2$, nontrivial eigenvalue $\lambda=1-2p$
 </Depth>
 
 <Lab title="Phase gap" intro="Change the transition probability; compare classical and quantum spectral quantities.">
-  <GateLab id="markov-speedup" lab={lab} />
+  <MarkovPhaseGap />
 </Lab>
