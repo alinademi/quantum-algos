@@ -12,21 +12,21 @@ import { lab } from '../../lib/sims/bernstein-vazirani.ts';
 
 <Depth level="kid">
 
-Imagine a row of light switches behind a curtain. A secret mask tells the box which switches to pay attention to. You send in a row of bits, and the box answers whether an odd number of the chosen switches are on. Ordinary questions can find the mask one bit at a time: turn on one switch, ask, then move to the next. A quantum question can turn the secret pattern into a pattern of wave signs. When the waves join, the hidden mask comes out as a string of bits. Change the secret mask in the lab and see whether the measured string changes with it. The quantum box answers a special coherent question, not a pile of ordinary ones.
+Imagine a row of light switches behind a curtain. A secret mask tells the box which switches to pay attention to. You send in a row of bits, and the box answers whether an odd number of the chosen switches are on. Ordinary questions can find the mask one bit at a time: turn on one switch, ask, then move to the next. The Bernstein-Vazirani algorithm needs only one quantum question to learn the whole mask. It turns the secret into wave signs; combining those waves reveals the one matching pattern, a first example of Fourier sampling. Change the secret mask in the lab and see whether the measured string changes with it. The quantum box answers a special coherent question, not a pile of ordinary ones.
 
 </Depth>
 
 <Depth level="student">
 
-Suppose a secret n-bit string s defines f(x) as the parity of the positions where both x and s are 1. For s = 101, x = 110 gives 1, since exactly one shared position is on. A classical exact strategy needs n independent parity queries.
+In Bernstein-Vazirani a secret n-bit string s defines f(x) as the parity of the positions where both x and s are 1. For s = 101, x = 110 gives 1, since exactly one shared position is on. A classical exact strategy needs n independent parity queries.
 
-Start every input qubit in |+⟩ and the helper in |−⟩. The [phase oracle](/learn/phase-kickback/) multiplies each input amplitude by the corresponding parity sign. These signs are the [Hadamard](/learn/hadamard/) pattern for the secret itself. One Hadamard on each input reverses that pattern, giving s with certainty. Use the lab to toggle a secret bit and follow its effect on the final register. Unlike [Deutsch-Jozsa](/learn/deutsch-jozsa/), the output is the whole hidden string. One oracle call may contain many elementary gates.
+Start every input qubit in |+⟩ and the helper in |−⟩. The [phase oracle](/learn/phase-kickback/) multiplies each input amplitude by the corresponding parity sign. These signs are the [Hadamard](/learn/hadamard/) pattern for the secret itself. One Hadamard on each input reverses that pattern, giving s with certainty in a single oracle call. This is Fourier sampling over binary strings. Use the lab to toggle a secret bit and follow its effect on the final register. Unlike [Deutsch-Jozsa](/learn/deutsch-jozsa/), the output is the whole hidden string. One oracle call may contain many elementary gates.
 
 </Depth>
 
 <Depth level="engineer">
 
-The kickback state is $2^{-n/2}\sum_x(-1)^{s\cdot x}|x\rangle=H^{\otimes n}|s\rangle$. The last H layer produces $|s\rangle$ exactly by orthogonality of the binary characters. The oracle itself is a product of CNOTs from the selected input bits to the target, so one query need not be one elementary gate.
+For the [Bernstein-Vazirani hidden-string problem (1997)](https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf), the kickback state is $2^{-n/2}\sum_x(-1)^{s\cdot x}|x\rangle=H^{\otimes n}|s\rangle$. The last H layer produces $|s\rangle$ exactly by orthogonality of the binary characters. The oracle itself is a product of CNOTs from the selected input bits to the target, so one query need not be one elementary gate.
 
 One quantum query and O(n) Hadamards recover all n bits exactly under the linear promise; classical exact recovery needs n queries (each returns one bit). A random classical algorithm also needs Ω(n) for bounded-error full-string recovery. Oracle synthesis and output n bits still cost work. This is an exact binary Fourier sample: the character labelled s is the only nonzero Fourier component.
 
