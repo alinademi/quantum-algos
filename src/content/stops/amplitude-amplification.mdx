@@ -27,8 +27,10 @@ Flip the sign of the good part, then reflect about the starting state by using A
 
 For $0<p<1$ and normalized good and bad components, $A|0\rangle=\cos\theta|B\rangle+\sin\theta|G\rangle$, where $\theta=\arcsin\sqrt p$. The two reflections give angle $(2j+1)\theta$ after j iterations. This requires coherent reversible preparation, its adjoint and a good-state reflection, not just access to ordinary independent samples. At p=0 success stays zero, while at p=1 success stays one.
 
+For small positive known p, select j near π/(4 arcsin √p)−1/2: O(1/√p) coherent rounds reach high success, versus Θ(1/p) independent classical trials. Unknown p needs adaptive schedules; amplitude amplification is a query improvement, not free preparation or an arbitrary classical algorithm speedup.
+
 </Depth>
 
-<Lab title="Choose the initial chance" intro="Compare the two-dimensional reflection model with its exact rotation formula.">
+<Lab title="Choose the initial chance" intro="Choose good-state weight and rounds; inspect the signed amplitudes and exact success probability.">
   <GroverRotation mode="amplitude-amplification" />
 </Lab>
