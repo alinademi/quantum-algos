@@ -1,0 +1,24 @@
+---
+import AlgorithmControls from './AlgorithmControls.astro';
+import {lab} from '../../lib/sims/element-distinctness.ts';
+---
+<qce-subset-marks class="tool algorithm-tool">
+ <AlgorithmControls lab={lab}/>
+ <div class="algorithm-legend"><span><i></i>Marked subset</span><span>Open square: unmarked</span></div>
+ <svg class="algorithm-picture" role="img" aria-label="All subsets indexed in lexicographic order, marked when containing a duplicate"></svg>
+ <p class="algorithm-status tool-readout" aria-live="polite"></p><dl class="algorithm-data"></dl>
+ <p class="note">Each square is one vertex of the Johnson graph. Edges are omitted. A mark means at least two distinct indices in that subset hold the same value. This enumerates marks classically, not a quantum query algorithm.</p>
+</qce-subset-marks>
+<script>
+ import {lab} from '../../lib/sims/element-distinctness.ts';
+ import {subsets} from '../../lib/sims/algorithm-walks.ts';
+ import {connect,select,put,textAt,rows,fmt,signal,ink,paper} from '../../lib/algorithm-ui.ts';
+ class SubsetMarks extends HTMLElement{connectedCallback(){connect(this,lab,v=>{
+  const a=lab.run(v)[0],values=v.pattern==='One pair'?[0,0,2,3,4,5,6,7]:v.pattern==='Two pairs'?[0,0,2,2,4,5,6,7]:[0,1,2,3,4,5,6,7],all=subsets(8,+v.r),marked=all.map(t=>new Set(t.map(i=>values[i])).size<t.length),count=marked.filter(Boolean).length,s=select<SVGSVGElement>(this,'svg');
+  s.setAttribute('viewBox','0 0 340 220');s.replaceChildren();textAt(s,170,18,'Values: '+values.join('  '));
+  marked.forEach((m,i)=>put(s,'rect',{x:20+(i%10)*31,y:30+Math.floor(i/10)*26,width:21,height:19,rx:2,fill:m?signal:paper,stroke:m?signal:ink}));
+  select(this,'.algorithm-status').textContent=count+' of '+all.length+' subsets marked ('+fmt(count/all.length)+').';
+  rows(select(this,'dl'),a.rows!);
+ });}}
+ if(!customElements.get('qce-subset-marks'))customElements.define('qce-subset-marks',SubsetMarks);
+</script>
