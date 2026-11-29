@@ -12,7 +12,7 @@ import { lab } from '../../lib/sims/gibbs-sampling.ts';
 
 <Depth level="kid">
 
-Imagine balls in two baskets, one lower than the other. At a very warm temperature, the system can fairly often have the higher energy. As it gets colder, the lower-energy basket becomes more likely. Quantum systems have energy levels too, and each level has a chance that depends on temperature. If the levels are separated by a large gap, the higher one becomes unlikely more quickly. Gibbs sampling aims to produce this mix at a chosen temperature. Quantum Metropolis is one method: try changes and accept them according to energy. Newer methods aim for exactly the right mix after enough time. In the lab, turn up the coldness setting or the gap to see the lower basket become more likely. The coldness setting means inverse temperature. At zero, both levels have equal chances.
+Imagine balls in two baskets, one lower than the other. At a very warm temperature, the system can fairly often have the higher energy. As it gets colder, the lower-energy basket becomes more likely. Quantum systems have energy levels too, and each level has a chance that depends on temperature. If the levels are separated by a large gap, the higher one becomes unlikely more quickly. Gibbs sampling aims to produce this mix at a chosen temperature. Quantum Metropolis is one method: try changes and accept them according to energy. Newer methods aim for exactly the right mix after enough time. In the lab, turn up the coldness setting or the gap to see the lower basket become more likely. The coldness setting means inverse temperature. At zero, both levels have equal chances. Watch a simple classical accept/reject sampler approach those target chances with more steps.
 
 </Depth>
 
@@ -20,13 +20,13 @@ Imagine balls in two baskets, one lower than the other. At a very warm temperatu
 
 For a system in thermal equilibrium at inverse temperature β, the Gibbs state is proportional to exp(−βH). Normalize by the sum of those energy weights. With energies 0 and Δ, the ground and excited weights are 1 and exp(−βΔ), respectively.
 
-At β = 0, the two levels occur equally; with positive gap and large β, excitation becomes rare. The lab computes the exact diagonal entries of the [density matrix](/learn/density-matrix/), and shows its mean energy and purity. A mere energy histogram does not capture all possible features of a general quantum state in other measurement bases. Quantum Metropolis proposes energy changes and accepts or rejects them. Newer exact-target samplers use a quantum evolution that has the Gibbs state as its fixed point; time to reach it still matters. Compare [ground-state preparation](/learn/ground-state-prep/), which targets low-energy weight rather than a prescribed thermal distribution.
+At β = 0, the two levels occur equally; with positive gap and large β, excitation becomes rare. The lab computes the exact diagonal entries of the [density matrix](/learn/density-matrix/), and shows its mean energy and purity. Energy histograms alone do not describe general quantum states. Quantum Metropolis proposes energy changes and accepts or rejects them; compare the lab’s classical two-level version after a selected number of steps. Newer exact-target samplers use a quantum evolution that has the Gibbs state as its fixed point; time to reach it still matters. Compare [ground-state preparation](/learn/ground-state-prep/), which targets low-energy weight rather than a prescribed thermal distribution.
 
 </Depth>
 
 <Depth level="engineer">
 
-For finite H, $\rho_\beta=e^{-\beta H}/Z$ with $Z=\operatorname{tr}e^{-\beta H}$. The lab uses an exact diagonal two-level state and reports mean energy and purity. General Gibbs preparation may be difficult at low temperature; algorithmic cost depends on the access model and mixing or spectral properties.
+For finite H, $\rho_\beta=e^{-\beta H}/Z$ with $Z=\operatorname{tr}e^{-\beta H}$. The lab uses an exact diagonal two-level state and reports mean energy and purity. For a classical lazy Metropolis analogue, propose a level swap with probability 1/2, accept upward moves with probability exp(−βΔ), and accept downward moves with certainty. The resulting chain has the Gibbs state as stationary distribution; the lab compares its finite-step law from the ground state with that target. General Gibbs preparation may be difficult at low temperature; algorithmic cost depends on the access model and mixing or spectral properties.
 
 A classical diagonal Gibbs distribution over N energies can be sampled after computing N weights; general interacting systems need more sophisticated methods. Quantum Gibbs samplers have costs depending on β, Hamiltonian norm, access, mixing gap and accuracy. At low temperature even ground-state preparation can be hard, so there is no universal polynomial-time or exponential-speedup guarantee.
 
@@ -36,6 +36,6 @@ Prerequisites used by this method: [Simulating physics](/learn/simulation/), [Qu
 
 </Depth>
 
-<Lab title="Sample two thermal levels" intro="Choose inverse temperature 0–5 and energy gap 0.25–2; compare ideal thermal probabilities and simulated shots.">
+<Lab title="Sample two thermal levels" intro="Choose inverse temperature 0–5 and energy gap 0.25–2; compare ideal thermal probabilities and simulated shots from the Gibbs target, plus the finite-step distribution of a classical lazy Metropolis chain.">
   <GateLab id="gibbs-sampling" lab={lab} />
 </Lab>
