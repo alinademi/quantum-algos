@@ -4,6 +4,7 @@ import {checkLabs,close,matrix,value} from './gate-lab-checks.ts';
 import { I, X, Z, c,add,matMul,dagger,matVec,ket0,probs } from '../quantum.ts';
 import { eye } from './gate-lab.ts';
 import {twoEvolution,block,pow,walk} from './algorithm-hamiltonian.ts';
+import {transformedEntry} from './qsvt.ts';
 import {fermion} from './fermion-mapping.ts';
 const {last,run}=await checkLabs(['simulation','analog-simulation','trotter','qdrift','lcu','block-encoding','qsp','qubitization','qsvt','fermion-mapping','electronic-structure','ground-state-prep','early-ft-qpe','femoco','condensed-matter','lattice-gauge','gibbs-sampling','hamiltonian-learning']);
 test('exact Hamiltonian evolution and spin-exchange odds agree with analytic solutions',()=>{
@@ -50,9 +51,11 @@ test('first- and second-order Trotter vector errors converge with independent ex
 });
 test('phased QSVT selected block equals independent odd-polynomial expansion',()=>{
  for(const a of [0,.25,.5,.75,1])for(const b of [0,.5,.75,1])for(const phi of [0,.3,Math.PI/4,Math.PI/2])for(const input of ['0','1','+']){
-  const s=last('qsvt',{a:String(a),b:String(b),input,phi:String(phi)}).state!;
+  const step=last('qsvt',{a:String(a),b:String(b),input,phi:String(phi)}),s=step.state!;
+  close(value(step,'Helper 0 probability'),probs(s)[0]+probs(s)[1],1e-6);
   for(const [j,x] of [a,b].entries()){
    const coeff=input==='+'?1/Math.SQRT2:+(input===String(j));
+   const z=transformedEntry(x,phi);close(s[j].re,coeff*z.re);close(s[j].im,coeff*z.im);
    close(s[j].re,coeff*(4*x**3-3*x)*Math.cos(phi));
    close(s[j].im,-coeff*x*Math.sin(phi));
   }
@@ -88,5 +91,5 @@ test('electronic spectra, ground filters, Ramsey probes and Gibbs states obey in
 });
 test('qubitization return amplitude and FeMoco throughput benchmark',()=>{
  for(const x of [-1,-.5,0,.5,1])for(const d of [1,2,3,4,5])close(last('qubitization',{x:String(x),d:String(d)}).state![0].re,Math.cos(d*Math.acos(x)));
- for(const g of [1e9,1e11,1e14])for(const rate of [1e3,1e4,1e6])close(value(last('femoco',{g:String(g),rate:String(rate)}),'Seconds'),g/rate,.01);
+ for(const g of [5.3e9,3.2e10,1e14])for(const rate of [1e3,1e4,1e6])close(value(last('femoco',{g:String(g),rate:String(rate)}),'Seconds'),g/rate,.01);
 });
