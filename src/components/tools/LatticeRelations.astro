@@ -1,0 +1,33 @@
+---
+import AlgorithmControls from './AlgorithmControls.astro';
+import {lab} from '../../lib/sims/regev-factoring.ts';
+---
+<qce-lattice-relations class="tool algorithm-tool">
+ <AlgorithmControls lab={lab}/>
+ <svg class="algorithm-picture" role="img" aria-label="Grid of exponent pairs colored by modular root type" viewBox="0 0 340 340"></svg>
+ <p class="note">Each cell contains the residue aⁱ bʲ modulo N. A solid outline marks x² = 1; a double outline marks a useful root (neither 1 nor −1). The origin is excluded from the relation count. This is classical enumeration, not quantum lattice sampling.</p>
+ <p class="algorithm-status tool-readout" aria-live="polite"></p>
+ <dl class="algorithm-data"></dl>
+</qce-lattice-relations>
+<script>
+ import {lab} from '../../lib/sims/regev-factoring.ts';
+ import {powMod,gcd,range} from '../../lib/sims/algorithm-fourier.ts';
+ import {connect,select,put,textAt,signal,hot,rule,paper,rows} from '../../lib/algorithm-ui.ts';
+ import {row} from '../../lib/sims/gate-lab.ts';
+ class LatticeRelations extends HTMLElement{connectedCallback(){
+  const s=select<SVGSVGElement>(this,'svg');connect(this,lab,v=>{
+   const N=+v.N,B=+v.bound,[a,b]=v.bases.split(',').map(Number),cell=282/B,off=34;let relations=0,useful=0;const records=[];
+   s.replaceChildren();textAt(s,170,14,'Exponent j (base '+b+')');textAt(s,8,327,'i','start');
+   for(const i of range(B)){textAt(s,22,off+(i+.5)*cell+4,String(i));textAt(s,off+(i+.5)*cell,27,String(i));for(const j of range(B)){
+    const x=powMod(a,i,N)*powMod(b,j,N)%N,rel=!!(i||j)&&x*x%N===1,good=rel&&x!==1&&x!==N-1,X=off+j*cell,Y=off+i*cell;
+    if(rel)relations++;if(good){useful++;records.push(row('('+i+', '+j+') root '+x,gcd(x-1,N)+' and '+gcd(x+1,N)));}
+    put(s,'rect',{x:X+1,y:Y+1,width:cell-2,height:cell-2,fill:paper,stroke:good?hot:rel?signal:rule,'stroke-width':rel?2:1});
+    if(good)put(s,'rect',{x:X+4,y:Y+4,width:cell-8,height:cell-8,fill:'none',stroke:hot});
+    textAt(s,X+cell/2,Y+cell/2+4,String(x),'middle',B>8?9:12);
+   }}
+   select(this,'.algorithm-status').textContent=relations+' nonzero exponent pairs give square roots of 1; '+useful+' are useful for splitting '+N+'.';
+   rows(select(this,'dl'),[row('Exponent pairs',B*B),row('Relations',relations),row('Useful pairs',useful),...records]);
+  });
+ }}
+ if(!customElements.get('qce-lattice-relations'))customElements.define('qce-lattice-relations',LatticeRelations);
+</script>

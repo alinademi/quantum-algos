@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/regev-factoring.ts';
+import LatticeRelations from '../../components/tools/LatticeRelations.astro';
 
 <Depth level="kid">
 
-Instead of walking along one repeating row of remainders, move on a grid using several multipliers. Some paths return to the same remainder. The special paths form a lattice. A useful path can reveal a square root of 1 and hence a factor.
+Instead of walking around one number clock, imagine several knobs that multiply the clock value in different ways. Each knob position is a number of turns. Some combinations bring the value back to one. Draw the knob positions on a sheet of squared paper: the combinations that return to one form a repeating pattern of points. Regev's idea uses many knobs and learns about that pattern with quantum experiments. A classical calculation then tries to find a useful point and split the original number. Change the bases and size of the little grid in the lab. You can see which pairs of knob turns yield special residues. The full method needs larger grids and more sophisticated processing.
 
 </Depth>
 
 <Depth level="student">
 
-Choose invertible small bases modulo N. The map from an integer vector of exponents to the product of powers modulo N is a homomorphism. Its kernel is a relation lattice. Fourier information can reveal the lattice; classical lattice reduction and additional work seek useful relations. The lab enumerates small positive exponent vectors only to show the relation structure.
+In [Shor](/learn/shor/), one invertible base gives a one-dimensional period. Regev uses a set of bases that are invertible modulo N and looks at products of their powers. An integer vector of exponents maps to a residue. Vectors that give residue 1 form a relation lattice, since adding exponent vectors corresponds to multiplying residues.
+
+Instead of seeking one long period, the quantum procedure samples information about a higher-dimensional relation structure. Classical lattice processing seeks useful relations. If a product x has x² = 1 modulo N but is neither 1 nor minus one, greatest common divisors of x ± 1 with N give a split. The lab enumerates a tiny two-base grid and shows such roots, not the quantum sampling or lattice reduction. See [order finding](/learn/order-finding/). Resource improvements depend on the circuit construction and number-theoretic assumptions.
 
 </Depth>
 
@@ -29,5 +30,5 @@ For invertible bases $a_i$, $L=\{z\in\mathbb Z^d:\prod_i a_i^{z_i}=1\pmod N\}$ i
 </Depth>
 
 <Lab title="Inspect a relation grid" intro="Choose an odd composite and two small coprime bases; inspect relations and their nontrivial square roots.">
-  <GateLab id="regev-factoring" lab={lab} />
+  <LatticeRelations />
 </Lab>
