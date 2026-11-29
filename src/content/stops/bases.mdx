@@ -51,6 +51,6 @@ which holds for pure and mixed states. For a pure state $|\vec r| = 1$, so $p_0 
 To measure in $\{|b_0\rangle, |b_1\rangle\}$ with only a Z measurement, apply $U = |0\rangle\langle b_0| + |1\rangle\langle b_1|$ first, since $|\langle k|U|\psi\rangle|^2 = |\langle b_k|\psi\rangle|^2$. For X, $U = H$, the [Hadamard gate](/learn/hadamard/). For Y, $U = HS^\dagger$: first $S^\dagger$, then $H$. For the axis at polar angle $\theta$ and azimuth $\varphi$ (the lab's tilt and turn), $U = R_Y(-\theta)\,R_Z(-\varphi)$ works up to phases: first $R_Z(-\varphi)$, then $R_Y(-\theta)$. Apply $U^\dagger$ afterwards if you need the qubit left in $|b_k\rangle$.
 </Depth>
 
-<Lab title="Ask one qubit different questions" intro="Pick a start state and a basis, then measure fresh copies. Keep the state, change only the basis, and watch the odds change." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Ask one qubit different questions" intro="Pick a start state and a basis, then measure fresh copies. Keep the state, change only the basis, and watch the odds change." model="Sampled from ideal model">
   <BasisMeter />
 </Lab>
