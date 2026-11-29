@@ -1,6 +1,6 @@
 ---
 description: "Optimize a linear objective over positive semidefinite matrices with constraints."
-answer: "A density matrix is a natural positive semidefinite variable for some optimization formulations."
+answer: "Quantum SDP solvers optimize linear objectives under positive semidefinite matrix constraints using Gibbs sampling and multiplicative weights; sparse oracle access can improve dimension scaling at modest precision."
 myth:
   claim: "A quantum SDP solver returns a dense optimal matrix instantly."
   truth: "Oracle access, numerical precision, constraints and the output representation determine the cost."
@@ -27,10 +27,10 @@ In the lab, take a two-level density matrix with probability p on state 1. Maxim
 
 For $\rho\succeq0$, $\operatorname{Tr}\rho=1$, constrain $\rho_{11}\le c$ and maximize $\operatorname{Tr}(|1\rangle\langle1|\rho)$. The optimal value is exactly $c$, attained by $\operatorname{diag}(1-c,c)$. The inequality itself certifies the upper bound. This is a classical two-dimensional primal certificate, not a quantum SDP solver.
 
-General quantum SDP/LP solvers have query bounds in matrix dimension and constraint count that can be sublinear with oracle access, but also depend on sparsity, primal/dual norm bounds and inverse accuracy. Gibbs preparation and reading a classical optimizer can dominate. Classical explicit-input interior-point/first-order methods have different dimension and precision scaling; no uniform advantage is established.
+General quantum SDP/LP solvers have query bounds in matrix dimension and constraint count that can be sublinear with oracle access, but also depend on sparsity, primal/dual norm bounds and inverse accuracy. Gibbs preparation and reading a classical optimizer can dominate. Classical explicit-input interior-point/first-order methods have different dimension and precision scaling; no uniform advantage is established. Van Apeldoorn et al. (2020) use Gibbs sampling inside multiplicative weights, with $\widetilde O(\sqrt{nm}\,s^2(Rr/\epsilon)^8)$ queries and comparable gate cost for n-dimensional matrices, m constraints, row sparsity s, bounded input norms, primal trace bound R and dual ℓ₁ bound r. Brandão–Svore give an $\Omega(\sqrt n+\sqrt m)$ query lower bound for some constant-parameter instances; van Apeldoorn et al. show stronger bounds when R,r grow. LPs include zero-sum game formulations; [specialized quantum LP methods](https://arxiv.org/abs/1904.03180) improve precision scaling. These gains depend on size, precision and access, not all SDPs.
 
 </Depth>
 
-<Lab title="Primal bound" intro="Change the constraint and compare candidate mixtures with the certified objective bound.">
+<Lab title="Classical SDP feasibility certificate" intro="Change the constraint and compare candidate mixtures with the certified objective bound.">
   <FeasibleInterval />
 </Lab>
