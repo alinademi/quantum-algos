@@ -28,6 +28,8 @@ Read qubit 1. Its probability of 1 is (1−cos x cos θ)/2. If x = 0, the predic
 
 Encode $x$ with $R_Y(x)$ on qubit 0, apply CNOT to qubit 1, then $R_Y(\theta)$ on qubit 1. Its probability of outcome 1 is $(1-\cos x\cos\theta)/2$. Compare predictions against a chosen binary target. This is an exact noiseless forward pass, not evidence of learning advantage.
 
+A training step for p independent differentiable circuit parameters can require 2p shifted expectations plus forward passes, each needing state preparation and sampling. Convolutional quantum circuits may reduce parameter count for structured inputs; no general sample or runtime advantage over classical neural networks is proved.
+
 </Depth>
 
 <Lab title="Tiny classifier" intro="Choose input, parameter and target. Inspect the output probability and squared loss.">
