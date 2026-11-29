@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/iterative-qpe.ts';
 
 <Depth level="kid">
 
-A clock shows a secret binary fraction. First turn it many times to make the last digit easy to see. Use that digit to cancel the part you already know, then go to the next digit. The same test qubit can be reset and reused.
+Suppose a mystery wheel spins a hidden fraction of a turn. A strange meter tells you one bit of that fraction at a time, starting with the smallest place. You use a long spin first, then shorter spins. After each result, write it on paper and adjust the next experiment to remove what you already learned. You do not need a whole row of meters sitting on the table at once. The same single meter is reset and used again. In the lab, compare a phase that fits the number of bits with one between grid points. In the second case different trails of answers are possible. Reusing the meter saves hardware, not necessarily time.
 
 </Depth>
 
 <Depth level="student">
 
-For an eigenphase exactly k/2^t, begin with the power 2^(t−1). Measure the least significant bit, then work toward the most significant, using feedback to remove the fractional phase contributed by already measured bits. For an off-grid phase the bits are random and errors can propagate. Kitaev's related method uses repeated sine and cosine tests and classical estimation.
+Ordinary [phase estimation](/learn/phase-estimation/) holds all the control bits in a register. In the iterative version, reset a single probe to |+⟩, apply a controlled power of U, compensate for the bits already observed with a phase rotation, then apply [Hadamard](/learn/hadamard/) and measure.
+
+For a phase with an exact t-bit expansion, the largest power, 2ᵗ⁻¹, makes the least significant bit determine whether the probe's phase is 0 or half a turn. Save that bit and move to the next smaller power. Feedback removes the fractional contribution of the saved bits so the next bit is readable. Repeat until all t bits are known. The lab includes off-grid phases and follows the probabilities of all feedback histories, not just a lucky path. Unlike a smaller circuit width, controlled evolution time and classical feedback still cost resources.
 
 </Depth>
 
