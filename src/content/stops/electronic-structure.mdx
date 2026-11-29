@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/electronic-structure.ts';
 
 <Depth level="kid">
 
-Imagine two places an electron can occupy. They have different energies and the electron can hop between them. The lowest-energy wave can spread across both places. A quantum energy test can reveal one of the possible energies.
+A molecule is not a little solar system with electrons following neat circles. Quantum rules give the electrons many possible patterns and energy levels. Finding the lowest energy can help explain how atoms bind and how reactions happen. A quantum computer can try to represent the wave and learn its energy by watching how its phase changes under the molecular rules. The tricky part is preparing a wave that has some of the lowest-energy pattern in it. In the lab, use a tiny two-level model and change the mixing and starting state. The chances of reading the lower or upper energy change. This is a model of the energy-reading step, not a calculation of an actual molecule.
 
 </Depth>
 
 <Depth level="student">
 
-In a two-orbital one-electron model, a 2×2 Hermitian matrix describes mixing and diagonal energies. Diagonalize it to get two levels. QPE on an initial state samples these eigenlevels with probabilities given by overlaps, if the phase grid resolves them accurately. Real molecular calculations use many spin orbitals and interactions.
+Electronic-structure calculations seek the low-energy spectrum of an electronic Hamiltonian. [Fermion mappings](/learn/fermion-mapping/) express occupation and interaction terms in qubit operators. A trial state can then be evolved under that Hamiltonian. [Phase estimation](/learn/phase-estimation/) reads an eigenenergy through its evolution phase, provided the energy range and resolution allow decoding.
+
+For two orbitals with one electron, the toy Hamiltonian has a diagonal splitting a and hopping b. Its energies are ±√(a²+b²). Starting in one orbital does not usually give a single energy eigenstate. The lab calculates exact probabilities of each energy from its overlap with the initial state. Changing the input can improve the chance of the ground-state reading. Real molecular simulations include more orbitals, interactions, encoding costs and precision requirements, as [FeMoco estimates](/learn/femoco/) illustrate.
 
 </Depth>
 
