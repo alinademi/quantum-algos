@@ -27,6 +27,8 @@ For four leaves all equal to 1, the two gates directly above them output 0, then
 
 For two bits NAND(a,b)=1−ab. The lab computes each layer exactly for a small leaf assignment and gives the square-root-of-leaf-count scale for a balanced tree, not an implementation of the scattering or span-program quantum algorithm. General formula results require accounting for formula size, weighting and implementation cost.
 
+For balanced binary NAND formulas with N independent input leaves, bounded-error quantum query complexity is Θ(√N); classical deterministic evaluation uses N in the worst case, and randomized tree evaluation can improve on N but remains super-square-root for balanced trees. Span-program implementations and oracle access determine gate cost.
+
 </Depth>
 
 <Lab title="Read a formula from the leaves" intro="Choose a leaf pattern and depth; inspect intermediate NAND values and the final root.">
