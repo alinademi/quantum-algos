@@ -27,7 +27,7 @@ Montanaro's algorithm constructs a [quantum walk](/learn/quantum-walks/) using l
 
 Montanaro's detection algorithm uses $O(\sqrt{TD})$ walk steps up to error-dependent factors for a tree-size bound T and maximum depth D under the stated oracle model; finding an actual marked vertex has further overhead. The lab measures the exact classical pruned-tree size and computes this scale, not a measured quantum query count or a full backtracking walk.
 
-Classical exploration can visit Θ(T) tree nodes; the quantum detection bound assumes reversible local tree/predicate access and known size/depth bounds. It approaches a square-root improvement when depth is small relative to T, not a generic speedup for every pruning heuristic or NP-complete problem.
+Classical exploration can visit Θ(T) tree nodes; the quantum detection bound assumes reversible local tree/predicate access and known size/depth bounds. It approaches a square-root improvement when depth is small relative to T, not a generic speedup for every pruning heuristic or NP-complete problem. Related quantum methods also speed up some branch-and-bound and exponential dynamic programs, with separate bounds depending on tree structure or recurrence.
 
 </Depth>
 
