@@ -28,6 +28,10 @@ Reflect about the span of the outgoing edge states. Then reflect about the corre
 
 Let $\Pi_A=\sum_x|a_x\rangle\langle a_x|$ and analogously ΠB. The walk $W=(2\Pi_B-I)(2\Pi_A-I)$ has eigenphase relations governed by the singular values of the discriminant matrix; for reversible symmetric P these are absolute eigenvalues of P. The lab directly computes reflections of a coherent edge state for a four-cycle with configurable laziness.
 
+For marked stationary fraction ε and reversible ergodic chain spectral gap δ (use a lazy chain to avoid negative eigenvalue complications), MNRS search costs S+O((U/√δ+C)/√ε), where S prepares the coherent stationary state, U updates it and C checks marks. Corresponding classical walk hitting/search scales can be of order 1/(εδ) under suitable conditions. This is conditional on efficient coherent transitions and is not a generic mixing algorithm.
+
+Prerequisites used by this method: [Quantum walks](/learn/quantum-walks/), [Quantum phase estimation](/learn/phase-estimation/), [Random processes as matrices](/map/#stochastic-matrices).
+
 </Depth>
 
 <Lab title="Reflect on graph edges" intro="Choose stay probability and number of reflection pairs; inspect the joint edge distribution.">
