@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/recommendation.ts';
 
 <Depth level="kid">
 
-Predict what someone likes using a short list of tastes and item features. A sampling rule can suggest items without listing every score.
+Imagine a music shop with many listeners and many records. Each listener has a short list of tastes, and each record has a short list of features. Instead of storing every listener's opinion of every record, combine the two small lists to predict a score. One kind of quantum proposal prepares a wave whose entries depend on a row of these scores, then samples the wave to suggest an item. In the lab, choose tastes and inspect the scores and the sampling chances. Negative scores can still give large chances when squared, so the rule is not the same as picking the highest score. Access to the data in the first place is part of the cost.
 
 </Depth>
 
 <Depth level="student">
 
-Quantum-inspired and quantum recommendation methods can use low-rank structure and sample from a row-vector approximation. Sampling by squared magnitude is not ranking by signed score.
+A low-rank recommendation model approximates a large user-item matrix by factoring it into short feature vectors. Their dot products give predicted scores. Some quantum recommendation algorithms aim to sample from rows of such an approximation using particular data-access assumptions.
+
+The lab computes a row of four signed scores classically, then normalizes their squared magnitudes into a sampling distribution. A score of −2 has the same sampling weight as +2; this is not a sorted list of preferences. Efficient preparation of the corresponding [amplitude-encoded state](/learn/data-encoding/) would enable this sampling rule, but arbitrary data loading is expensive. Classical sample-and-query algorithms can reproduce important claimed advantages under related access assumptions. See [QRAM](/learn/qram/) and [quantum PCA](/learn/qpca/) for why the input representation is central.
 
 </Depth>
 
