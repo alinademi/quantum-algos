@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/condensed-matter.ts';
+import EvolutionCurve from '../../components/tools/EvolutionCurve.astro';
 
 <Depth level="kid">
 
-Imagine two tiny magnets that exchange their spin pattern. One begins up and the other down. Under a coupling, the amplitudes for the two patterns trade places. A larger lattice has many more ways to do this.
+Picture two tiny magnets next to each other. One points up and the other down. Quantum interactions can move the pattern of up and down between the magnets, without changing the total amount pointing up in this little model. If many magnets are connected, their combined behavior can become very hard to track. Quantum simulations may help explore such materials, from magnets to models of moving electrons. In the lab, change how strongly two spins interact and how long you let them evolve. Notice when the pattern transfers and returns. The simple pair has an exact solution; a large material has many more interacting directions and the same shortcut may not exist.
 
 </Depth>
 
 <Depth level="student">
 
-For two spins take H=J(XX+YY+ZZ)/4, using Pauli operators. The singlet and triplet have different energies. Starting in |01⟩, the flip-flop part exchanges probability with |10⟩. Real Hubbard models also have particle hopping and onsite repulsion.
+A spin model describes local quantum spins and their interactions. The lab uses a two-spin Heisenberg interaction H = J(XX + YY + ZZ)/4, with Pauli matrices on two wires. Start in |01⟩. The XX and YY terms exchange the two opposite-spin configurations, while the ZZ part gives a diagonal energy.
+
+The probability of |10⟩ oscillates as sin²(Jt/2); no population moves into |00⟩ or |11⟩ in this example. Try changing the sign or magnitude of J and observe the odds. A Hubbard model also includes particle hopping and onsite interaction, with [fermion mapping](/learn/fermion-mapping/) used for electrons. [Product formulas](/learn/trotter/) can approximate evolution in larger systems. The two-spin benchmark illustrates dynamics, not a complete materials calculation or proof of advantage.
 
 </Depth>
 
@@ -29,5 +30,5 @@ In the one-excitation sector, $H=-J I/4+JX/2$. Thus from |01⟩ the probability 
 </Depth>
 
 <Lab title="Exchange two spins" intro="Pick exchange strength and time; inspect all four basis-state probabilities.">
-  <GateLab id="condensed-matter" lab={lab} />
+  <EvolutionCurve mode="condensed-matter" />
 </Lab>
