@@ -1,6 +1,6 @@
 ---
 description: "Use one oracle call to decide whether a promised Boolean function is constant or balanced."
-answer: "Deutsch-Jozsa uses one quantum query to distinguish a constant Boolean function on n bits from one that is exactly balanced, under that promise."
+answer: "Deutsch-Jozsa uses one quantum query to distinguish a constant Boolean function on n bits from one that is exactly balanced, under that promise, versus 2^(n−1)+1 worst-case queries for an exact deterministic classical answer."
 myth:
   claim: "One quantum query lists the truth table."
   truth: "It decides only the promised property; the outcome is not a list of values."
@@ -12,7 +12,7 @@ import { lab } from '../../lib/sims/deutsch-jozsa.ts';
 
 <Depth level="kid">
 
-Picture a huge vending machine with a button for each secret code. Every code returns either a black or white token. Someone promises that either every button returns the same color, or exactly half return black and half white. With ordinary presses, it may take many tries to be certain of the answer. A quantum machine can ask a different kind of question: combine the effects of all the codes as waves. When all colors match, the waves meet in one place; when they split evenly, that place goes dark. Try the unusual case where only one button differs: the promise is broken, and the result no longer settles the question. The machine does not print a list of colors.
+Picture a huge vending machine with a button for each secret code. Every code returns either a black or white token. Someone promises that either every button returns the same color, or exactly half return black and half white. Ordinary presses can take half the buttons plus one to be sure. A quantum machine uses just one coherent query: it combines the effects of all the codes as waves. When all colors match, the waves meet in one place; when they split evenly, that place goes dark. Try the unusual case where only one button differs: the promise is broken, and the result no longer settles the question. The machine does not print a list of colors. This is the Deutsch-Jozsa test for many input bits.
 
 </Depth>
 
@@ -28,10 +28,10 @@ Prepare the input register in equal superposition and the helper in |−⟩. One
 
 With $N=2^n$, the final input amplitude at $z$ is $N^{-1}\sum_x(-1)^{f(x)+x\cdot z}$, with the dot product mod 2. At $z=0$ this is $1-2w/N$, where w is the number of ones. It is ±1 for a constant function and 0 for a balanced one. The lab includes an off-promise function to show why the conclusion then fails. This is a query-complexity statement, not a gate-count claim.
 
-One quantum query suffices under the constant-or-balanced promise, with O(n) additional single-qubit gates. Exact deterministic classical decision needs 2^(n−1)+1 queries in the worst case; randomized bounded-error sampling needs only O(1) at fixed confidence. Oracle construction is excluded.
+The modern exact version (Cleve et al., 1998) uses one quantum query under the constant-or-balanced promise, with O(n) additional single-qubit gates. Exact deterministic classical decision needs 2^(n−1)+1 queries in the worst case; randomized bounded-error sampling needs only O(1) at fixed confidence. Oracle construction is excluded.
 
 </Depth>
 
-<Lab title="Make the zero result disappear" intro="Choose the input width and function; compare the zero-string probability, including an off-promise case.">
+<Lab title="Make the zero result disappear" intro="Choose 2–4 input bits and a function; follow the one-query circuit, compare ideal zero-string odds, and sample outcomes, including an off-promise case.">
   <GateLab id="deutsch-jozsa" lab={lab} />
 </Lab>
