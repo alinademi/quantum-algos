@@ -4,18 +4,19 @@ import {lab} from '../../lib/sims/linear-solvers.ts';
 ---
 <qce-inverse-curve class="tool algorithm-tool">
  <AlgorithmControls lab={lab}/>
- <div class="algorithm-legend"><span><i></i>Exact reciprocal</span><span><i class="other"></i>Truncated polynomial</span></div>
- <svg class="algorithm-picture" role="img" aria-label="Reciprocal function and polynomial approximation over the selected positive interval"></svg>
+ <div class="algorithm-legend"><span><i></i>Exact reciprocal</span><span><i class="other"></i>Geometric series</span><span><i style="border-color:currentColor;border-top-style:dashed"></i>Chebyshev</span></div>
+ <svg class="algorithm-picture" role="img" aria-label="Reciprocal function, geometric series and Chebyshev truncation over the selected positive interval"></svg>
  <p class="algorithm-status tool-readout" aria-live="polite"></p><dl class="algorithm-data"></dl>
- <p class="note">The plotted polynomial is a classical spectral approximation, not a QSVT implementation. The open circle shows its value at the smallest eigenvalue.</p>
+ <p class="note">Both polynomials are evaluated classically, not implemented as quantum circuits. The Chebyshev curve retains the selected number of odd terms of a reference source series (or all its terms if fewer). Its source is chosen for 0.01 absolute inverse error before truncation.</p>
 </qce-inverse-curve>
 <script>
- import {lab,inversePolynomial} from '../../lib/sims/linear-solvers.ts';
- import {connect,select,linePlot,rows,fmt} from '../../lib/algorithm-ui.ts';
+ import {lab,inversePolynomial,chebyshevBase,chebyshevCoefficients,chebyshevInverse} from '../../lib/sims/linear-solvers.ts';
+ import {connect,select,linePlot,rows,fmt,ink} from '../../lib/algorithm-ui.ts';
  class InverseCurve extends HTMLElement{connectedCallback(){const s=select<SVGSVGElement>(this,'svg');connect(this,lab,v=>{
-  const a=+v.a,d=+v.d,end=lab.run(v).at(-1)!,x0=a===1?.99:a,xs=Array.from({length:61},(_,i)=>x0+(1-x0)*i/60);
-  linePlot(s,[{points:xs.map(x=>({x,y:1/x}))},{points:xs.map(x=>({x,y:inversePolynomial(x,d)})),dash:true}],{x0,x1:1,y0:0,y1:Math.max(1,1/x0)},'Eigenvalue x','Inverse coefficient',[{x:a,y:inversePolynomial(a,d)}]);
-  select(this,'.algorithm-status').textContent='Start: right-hand side |'+v.input+'⟩. At smallest eigenvalue '+a+', exact inverse '+fmt(1/a)+', polynomial '+fmt(inversePolynomial(a,d))+'. '+end.rows!.map(r=>r.label+': '+r.value).join('; ')+'.';rows(select(this,'dl'),end.rows!);
+  const a=+v.a,d=+v.d,steps=lab.run(v),x0=a===1?.99:a,xs=Array.from({length:61},(_,i)=>x0+(1-x0)*i/60);
+  const coeff=chebyshevCoefficients(chebyshevBase(a),d),g=(x:number)=>chebyshevInverse(x,coeff),cheb=xs.map(x=>({x,y:g(x)})),allRows=steps.flatMap(step=>step.rows??[]);
+  linePlot(s,[{points:xs.map(x=>({x,y:1/x}))},{points:xs.map(x=>({x,y:inversePolynomial(x,d)})),dash:true},{points:cheb,color:ink,dash:true}],{x0,x1:1,y0:Math.min(0,...cheb.map(p=>p.y)),y1:Math.max(1/x0,...cheb.map(p=>p.y))},'Eigenvalue x','Inverse coefficient');
+  select(this,'.algorithm-status').textContent='Start: right-hand side |'+v.input+'⟩. At smallest eigenvalue '+a+', exact inverse '+fmt(1/a)+', geometric '+fmt(inversePolynomial(a,d))+', Chebyshev '+fmt(g(a))+'.';rows(select(this,'dl'),allRows);
  });}}
  if(!customElements.get('qce-inverse-curve'))customElements.define('qce-inverse-curve',InverseCurve);
 </script>
