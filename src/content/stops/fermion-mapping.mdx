@@ -1,9 +1,9 @@
 ---
 description: "Apply Jordan-Wigner creation and annihilation operators and verify fermion signs."
-answer: "Fermion-to-qubit mappings encode occupation and fermionic anticommutation in qubit operators; Jordan-Wigner uses parity strings of Z gates."
+answer: "Fermion-to-qubit mappings turn electron Hamiltonians into sums of Pauli operators; Jordan-Wigner and Bravyi-Kitaev preserve fermionic signs using different parity encodings."
 myth:
   claim: "Fermion creation is an ordinary bit flip."
-  truth: "It can annihilate an already occupied input and includes a parity sign depending on earlier occupations."
+  truth: "It returns zero on an already occupied target and includes a parity sign depending on earlier occupations."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -11,7 +11,7 @@ import OccupationSigns from '../../components/tools/OccupationSigns.astro';
 
 <Depth level="kid">
 
-Imagine filling a row of marked seats. Each seat can hold at most one particle of a certain kind. Adding a particle to an empty seat sounds easy: flip its label from empty to full. But electrons have a strange rule. Exchanging two identical electrons changes the sign of their mathematical wave, so which earlier seats are filled matters when adding or removing one. A mapping to qubits must preserve that sign rule, not just the occupancy. In the lab, fill different seats and try adding a particle. Count the occupied seats before the target. Sometimes the sign changes; sometimes the operation gives zero. These signs are amplitudes, not negative chances of occupying a seat.
+Imagine filling a row of marked seats. Each seat can hold at most one particle of a certain kind. Adding a particle to an empty seat sounds easy: flip its label from empty to full. But electrons have a strange rule. Exchanging two identical electrons changes the sign of their mathematical wave, so which earlier seats are filled matters when adding or removing one. A rule called Jordan-Wigner stores a bit for each seat and counts earlier filled seats. Bravyi-Kitaev stores some of those counts as well. Both turn a molecule’s energy rules into sums of simple qubit operations called Pauli strings. In the lab, fill different seats and try adding a particle. Count the occupied seats before the target. Sometimes the sign changes; sometimes the operation gives zero. A minus sign changes the wave, not the chance of a seat being filled.
 
 </Depth>
 
@@ -19,7 +19,7 @@ Imagine filling a row of marked seats. Each seat can hold at most one particle o
 
 In an occupation-number description, each fermionic mode is empty or occupied. Represent those choices on qubits as 0 and 1. Fermion creation and annihilation operators must anticommute on different modes, unlike simple qubit flips on separate wires.
 
-The Jordan-Wigner mapping attaches a string of [Pauli Z](/learn/pauli/) operators on all earlier modes. The sign is minus when the number of occupied earlier modes is odd. On the selected mode, creation changes 0 to 1 and kills an already occupied state; annihilation reverses this. Test occupations in the lab and see the resulting algebraic vector. These are nonunitary operators, not legal gates alone. Combining them into Hermitian Hamiltonians yields sums of Pauli strings that can be simulated, as in [electronic structure](/learn/electronic-structure/). Other mappings redistribute the parity bookkeeping.
+The Jordan-Wigner mapping attaches a string of [Pauli Z](/learn/pauli/) operators on all earlier modes. The sign is minus when the number of occupied earlier modes is odd. On the selected mode, creation changes 0 to 1 and kills an already occupied state; annihilation reverses this. Test occupations in the lab and see the resulting algebraic vector. These are nonunitary operators, not legal gates alone. Combining them into molecular Hamiltonians yields sums of Pauli strings that can be simulated, as in [electronic structure](/learn/electronic-structure/). Bravyi-Kitaev distributes occupation and parity information across qubits to shorten the strings.
 
 </Depth>
 
@@ -27,12 +27,12 @@ The Jordan-Wigner mapping attaches a string of [Pauli Z](/learn/pauli/) operator
 
 The Jordan-Wigner map is $a_j^\dagger=(\prod_{k<j}Z_k)(X_j-iY_j)/2$ and $a_j=(a_j^\dagger)^\dagger$. It obeys $\{a_j,a_k^\dagger\}=\delta_{jk}I$ and $\{a_j,a_k\}=0$. The lab applies these nonunitary operators algebraically to basis states; it does not label the resulting zero or unnormalized vector as a physical prepared state.
 
-For m fermionic modes, Jordan–Wigner uses m qubits and strings of length O(m) per ladder operator; Bravyi–Kitaev can reduce individual parity support to logarithmic size. A general two-body electronic Hamiltonian has O(m^4) coefficients before compression. Classical occupation-space dimension is 2^m (or a binomial sector), but symmetries and approximations reduce it.
+For m fermionic modes, Jordan-Wigner uses m qubits and strings of length O(m) per ladder operator; [Bravyi-Kitaev](https://arxiv.org/abs/1208.5986) can reduce individual operator support to logarithmic size. A general two-body electronic Hamiltonian has O(m^4) coefficients before compression. Classical occupation-space dimension is 2^m (or a binomial sector), but symmetries and approximations reduce it.
 
 Prerequisites used by this method: [Many qubits](/learn/multi-qubit/).
 
 </Depth>
 
-<Lab title="Track occupation signs" intro="Choose an occupation string, mode and operator; inspect the exact output or zero result.">
+<Lab title="Track occupation signs" intro="Choose three occupations, a mode and an operator. Inspect the exact algebraic output, not a measured quantum state.">
   <OccupationSigns />
 </Lab>
