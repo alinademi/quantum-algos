@@ -12,7 +12,7 @@ import { lab } from '../../lib/sims/ansatz.ts';
 
 <Depth level="kid">
 
-Suppose you have two toy wheels and want them to move together in a special pattern. A recipe that turns the wheels separately can create many patterns, but it cannot make every possible linked pattern. Adding a connecting operation lets you reach new results. A quantum circuit recipe with adjustable knobs is called an ansatz. The recipe choice matters just as much as the knob settings. In the lab, start with two qubits and an adjustable turn, then compare with and without a connecting gate. See how closely each result fits a linked target. Extra gates may help you reach the target, but also give a real device more chances to make errors.
+Suppose you have two toy wheels and want them to move together in a special pattern. A recipe that turns the wheels separately can create many patterns, but it cannot make every possible linked pattern. Adding a connecting operation lets you reach new results. A quantum circuit recipe with adjustable knobs is called an ansatz. The recipe can match the gates a machine does easily, follow the way electrons move in chemistry, or obey the rules of the puzzle being solved. In the lab, start with two qubits and an adjustable turn, then compare with and without a connecting gate. See how closely each result fits a linked target. Extra gates may help you reach the target, but also give a real device more chances to make errors.
 
 </Depth>
 
@@ -20,7 +20,7 @@ Suppose you have two toy wheels and want them to move together in a special patt
 
 An ansatz is a family of trial quantum states described by a fixed pattern of gates and variable parameters. A good family should represent useful states for the task without an unnecessary circuit cost. Consider a two-qubit target, the Bell state (|00⟩ + |11⟩)/√2.
 
-The lab rotates the first qubit and optionally applies [CNOT](/learn/cnot/). With no CNOT, the state remains a product and cannot reach the target. With CNOT and the angle at 90 degrees, the exact Bell state is possible. Compare the squared overlap and gate count for each setting. On harder problems, chemistry-inspired or hardware-efficient patterns may trade expressivity against trainability and noise. [Variational circuits](/learn/variational/) optimize the angles, but the classical optimizer cannot repair a state family that excludes the solution.
+The lab rotates the first qubit and optionally applies [CNOT](/learn/cnot/). With no CNOT, the state remains a product and cannot reach the target. With CNOT and the angle at 90 degrees, the exact Bell state is possible. Compare the squared overlap and gate count for each setting. On harder problems, hardware-efficient patterns use native gates; chemistry-inspired unitary coupled cluster (UCC) uses electron excitation operators; problem-inspired patterns preserve task constraints. They trade expressivity against trainability and noise. [Variational circuits](/learn/variational/) optimize the angles, but the classical optimizer cannot repair a state family that excludes the solution.
 
 </Depth>
 
@@ -28,7 +28,7 @@ The lab rotates the first qubit and optionally applies [CNOT](/learn/cnot/). Wit
 
 Compare $R_Y(\theta)|0\rangle\otimes|0\rangle$ with the same preparation followed by CNOT. The target is $|\Phi^+\rangle$. The exact fidelity of the entangled family is $(\cos(\theta/2)+\sin(\theta/2))^2/2$, attaining 1 at $\theta=\pi/2$. Product states have fidelity at most 1/2 with this target.
 
-With p tunable gates the parameter count is p and each objective evaluation includes their preparation and measurement; expressivity alone says nothing about optimizer convergence. Preparing generic n-qubit states requires exponentially many parameters/gates, while problem-specific circuit or classical tensor-network representations may be compact. There is no universally best ansatz. Common choices include hardware-efficient layers matching available gates, chemistry-inspired unitary coupled cluster (UCC), and problem-inspired symmetry-preserving circuits.
+With p tunable gates the parameter count is p and each objective evaluation includes their preparation and measurement; expressivity alone says nothing about optimizer convergence. Preparing generic n-qubit states requires exponentially many independent parameters and bounded-size elementary gates, while problem-specific circuit or classical tensor-network representations may be compact. There is no universally best ansatz. Common choices include hardware-efficient layers matching available gates ([Kandala et al., 2017](https://arxiv.org/abs/1704.05018)), chemistry-inspired unitary coupled cluster (UCC), and problem-inspired symmetry-preserving circuits.
 
 </Depth>
 
