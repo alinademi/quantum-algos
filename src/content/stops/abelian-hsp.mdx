@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/abelian-hsp.ts';
 
 <Depth level="kid">
 
-Imagine identical labels on evenly spaced sets of positions on a clock. The labels hide a smaller repeating set. Fourier patterns reveal which rhythms fit that set exactly. Combine these compatible rhythms to find the hidden set.
+Imagine standing on a round necklace of beads. Some beads have identical colors, scattered in a repeating rhythm. You want to learn which moves around the necklace always keep the color unchanged. If the colors exactly match that rhythm, a quantum wave can reveal clues to the hidden moves. A wave with the right frequency adds up over those matching beads; waves with the wrong frequencies cancel out. Several problems that seemed unrelated turn out to have this shape, from hidden masks to repeating multiplication. Try different spacings in the lab. The peak spacing changes, and the starting point affects phases but not the peak locations. A large family of such puzzles uses the same mathematical idea.
 
 </Depth>
 
 <Depth level="student">
 
-The oracle promise means equal labels exactly on cosets of H. A uniform input, an oracle query and an output measurement create an equal coset superposition. Fourier sampling is uniform on characters that equal 1 on H. For a cyclic group the frequencies form a simple set of multiples.
+A group is a set of moves that can be composed and undone. If the moves commute, the group is abelian. The hidden subgroup promise says a function has the same value exactly on each coset of a subgroup H. For a cyclic group of size 12 and H consisting of multiples of 3, the function is constant on the set 0, 3, 6, 9, then on its shifted copies.
+
+A coherent query followed by measuring or ignoring the function label prepares or mixes uniform coset states. The [QFT](/learn/qft/) yields frequencies whose characters equal 1 on H. Here the peaks land at multiples of 4, whatever the coset shift. Repeated samples reveal the subgroup through group arithmetic. [Simon](/learn/simon/) and [discrete logarithm](/learn/discrete-log/) fit the same framework. Efficient group operations and a suitable oracle are part of the model.
 
 </Depth>
 
