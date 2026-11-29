@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/adapt-vqe.ts';
 
 <Depth level="kid">
 
-Try several possible next moves. Pick the one that most steeply lowers the energy nearby.
+Imagine building a recipe one instruction at a time. Rather than choosing a long list of moves in advance, you try to predict which new move would improve your current result most quickly. Pick that move, add it, and retune the recipe. Then repeat. A quantum energy method can choose from a pool of possible gates using their local slopes. In the lab, compare two possible rotations for a single qubit. Change the force in the Hamiltonian and see which rotation the rule chooses. There is a setting where both local slopes vanish even though the starting energy is not the best. So a greedy choice can sometimes get stuck.
 
 </Depth>
 
 <Depth level="student">
 
-ADAPT-VQE computes energy gradients for candidate operators appended to a trial circuit, selects a large-gradient operator, then reoptimizes its parameters.
+ADAPT-VQE grows the [ansatz](/learn/ansatz/) instead of fixing its full shape at the beginning. At each iteration estimate the energy derivative for each candidate operator appended with a zero angle. Pick an operator with a large magnitude gradient, append it, then reoptimize the circuit parameters.
+
+The lab starts at |0⟩ and compares X and Y rotations for H = Z + gX. The first derivative for the X rotation is zero; for Y it is g. When g is not zero, the selected Y angle is optimized analytically in this tiny example. At g = 0 both gradients vanish at the wrong eigenstate, illustrating a limitation. In real [VQE](/learn/vqe/), gradient measurement cost, pool completeness and local optimization all matter.
 
 </Depth>
 
