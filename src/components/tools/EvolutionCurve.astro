@@ -1,0 +1,32 @@
+---
+import AlgorithmControls from './AlgorithmControls.astro';
+import {lab as sim} from '../../lib/sims/simulation.ts';
+import {lab as analog} from '../../lib/sims/analog-simulation.ts';
+import {lab as spin} from '../../lib/sims/condensed-matter.ts';
+const labs={simulation:sim,'analog-simulation':analog,'condensed-matter':spin};
+interface Props{mode:keyof typeof labs}
+const {mode}=Astro.props;
+---
+<qce-evolution-curve class="tool algorithm-tool" data-mode={mode}>
+ <AlgorithmControls lab={labs[mode]}/>
+ <svg class="algorithm-picture" role="img" aria-label="Exact population versus time, with selected time marked"></svg>
+ <p class="algorithm-status tool-readout" aria-live="polite"></p>
+ <p class="note">The solid curve shows ideal population as a function of time. The open circle marks the chosen time, not a sampled result. All quantities use the model's dimensionless units.</p>
+ <dl class="algorithm-data"></dl>
+</qce-evolution-curve>
+<script>
+ import {lab as sim} from '../../lib/sims/simulation.ts';
+ import {lab as analog} from '../../lib/sims/analog-simulation.ts';
+ import {lab as spin} from '../../lib/sims/condensed-matter.ts';
+ import {connect,select,linePlot,rows,fmt} from '../../lib/algorithm-ui.ts';
+ import {probs,matVec,ket0} from '../../lib/quantum.ts';
+ import {twoEvolution} from '../../lib/sims/algorithm-hamiltonian.ts';
+ const labs={simulation:sim,'analog-simulation':analog,'condensed-matter':spin};
+ class EvolutionCurve extends HTMLElement{connectedCallback(){const mode=this.dataset.mode as keyof typeof labs,lab=labs[mode],s=select<SVGSVGElement>(this,'svg');connect(this,lab,v=>{
+  const end=lab.run(v).at(-1)!,t=+v.t,p=probs(end.state!),index=mode==='condensed-matter'?2:1;
+  const probability=(time:number)=>mode==='condensed-matter'?Math.sin(+v.J*time/2)**2:probs(matVec(twoEvolution(mode==='simulation'?+v.a:-Number(v.J),mode==='simulation'?+v.b:+v.delta/2,time),ket0()))[1];
+  const pts=Array.from({length:101},(_,i)=>({x:i*3/100,y:probability(i*3/100)}));
+  linePlot(s,[{points:pts}],{x0:0,x1:3,y0:0,y1:1},'Time','Transfer probability',[{x:t,y:p[index]}]);select(this,'.algorithm-status').textContent='Selected time '+t+': transfer probability '+fmt(p[index])+'. '+(end.rows??[]).map(r=>r.label+': '+r.value).join('; ')+'.';rows(select(this,'dl'),end.rows??[]);
+ });}}
+ if(!customElements.get('qce-evolution-curve'))customElements.define('qce-evolution-curve',EvolutionCurve);
+</script>
