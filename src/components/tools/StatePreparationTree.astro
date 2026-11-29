@@ -21,7 +21,7 @@ import {lab} from '../../lib/sims/state-prep.ts';
   mid.forEach((m,i)=>{edge(root,m,q[i],fmt(q[i]));for(let j=0;j<2;j++){const k=2*i+j,c=q[i]?target[k]/q[i]:0;edge(m,leaf[k],c,q[i]?fmt(c):'unused');}});
   for(const [a,label] of [[root,'1'],[mid[0],'0'],[mid[1],'1']] as const){put(s,'circle',{cx:a.x,cy:a.y,r:15,fill:paper,stroke:ink});textAt(s,a.x,a.y+4,label);}
   leaf.forEach((a,i)=>{put(s,'circle',{cx:a.x,cy:a.y,r:15,fill:paper,stroke:ink});textAt(s,a.x,a.y+4,i.toString(2).padStart(2,'0'));textAt(s,a.x,a.y+29,fmt(p[i]));});
-  select(this,'.algorithm-status').textContent='Target probabilities '+target.join(', ')+'. Prepared '+p.map(fmt).join(', ')+'. '+end.rows!.map(r=>r.label+': '+r.value).join('; ')+'.';
+  select(this,'.algorithm-status').textContent='Start: |00⟩. Target probabilities '+target.join(', ')+'. Prepared '+p.map(fmt).join(', ')+'. '+end.rows!.map(r=>r.label+': '+r.value).join('; ')+'.';
   rows(select(this,'dl'),[...p.map((x,i)=>row(i.toString(2).padStart(2,'0'),'target '+fmt(target[i])+'; prepared '+fmt(x))),...end.rows!]);
  });}}
  if(!customElements.get('qce-state-preparation-tree'))customElements.define('qce-state-preparation-tree',StatePreparationTree);

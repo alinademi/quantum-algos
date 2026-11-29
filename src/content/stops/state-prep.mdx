@@ -27,8 +27,12 @@ For each branch, choose the angle so the conditional probability of 1 is the pro
 
 For probabilities $p_{00},p_{01},p_{10},p_{11}$, rotate qubit 0 so its one-probability is $p_{10}+p_{11}$. On each first-bit branch, rotate qubit 1 with squared sine equal to the fraction assigned to its one-child. A zero-weight branch needs no rotation. General complex states also require phases.
 
+An arbitrary n-qubit pure state has 2^(n+1)−2 real parameters after normalization and global phase, so generic exact state preparation needs Ω(2^n) constant-arity parameterized gates; known constructions use O(2^n) up to synthesis details. Structured states may be much cheaper. An explicit classical vector already has 2^n entries.
+
+Prerequisites used by this method: [Rotation gates](/learn/rotations/), [CNOT](/learn/cnot/), [Multi-controlled gates](/learn/multi-controlled/).
+
 </Depth>
 
-<Lab title="Probability-tree preparation" intro="Choose a target probability vector and watch the controlled rotations construct its square-root amplitudes.">
+<Lab title="Probability-tree preparation" intro="Choose a target probability vector and inspect the conditional probability tree and verified output probabilities.">
   <StatePreparationTree />
 </Lab>
