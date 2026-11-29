@@ -7,18 +7,20 @@ import {lab} from '../../lib/sims/differential-equations.ts';
  <div class="algorithm-legend"><span><i></i>Exact exponential</span><span><i class="other"></i>Euler steps</span></div>
  <svg class="algorithm-picture" role="img" aria-label="Exact decay curve and discrete Euler approximation"></svg>
  <p class="algorithm-status tool-readout" aria-live="polite"></p>
- <details><summary>Discrete time points</summary><dl class="algorithm-data"></dl></details>
- <p class="note">The Euler history is computed by classical forward substitution. Connecting the discrete points is a visual aid, not additional computed time samples.</p>
+ <dl class="algorithm-data" data-system></dl>
+ <details><summary>Discrete time points and history probabilities</summary><dl class="algorithm-data"></dl></details>
+ <p class="note">The Euler history is computed by classical forward substitution. The stacked system has ones on the diagonal, −(1−a/n) just below it, and right-hand side (1, 0, …). History-state probabilities are squared amplitudes after normalization; no quantum solver or final-time postselection is simulated. Connecting the points is a visual aid.</p>
 </qce-ode-comparison>
 <script>
- import {lab} from '../../lib/sims/differential-equations.ts';
+ import {lab,eulerHistory} from '../../lib/sims/differential-equations.ts';
  import {connect,select,linePlot,rows,fmt} from '../../lib/algorithm-ui.ts';
  import {row} from '../../lib/sims/gate-lab.ts';
  class OdeComparison extends HTMLElement{connectedCallback(){const s=select<SVGSVGElement>(this,'svg');connect(this,lab,v=>{
-  const q=lab.run(v),n=+v.n,a=+v.a;let val=1;const euler=q.map((_,i)=>{if(i)val*=1-a/n;return {x:i/n,y:val};}),exact=Array.from({length:101},(_,i)=>({x:i/100,y:Math.exp(-a*i/100)}));
+  const q=lab.run(v),n=+v.n,a=+v.a;const history=eulerHistory(a,n),val=history.at(-1)!.y,euler=history.map(p=>({x:p.time,y:p.y})),exact=Array.from({length:101},(_,i)=>({x:i/100,y:Math.exp(-a*i/100)}));
   linePlot(s,[{points:exact},{points:euler,dash:true}],{x0:0,x1:1,y0:0,y1:1},'Time','Value',[euler.at(-1)!]);
   select(this,'.algorithm-status').textContent='Classical initial value y(0) = 1. At t = 1, Euler '+fmt(val)+', exact '+fmt(Math.exp(-a))+', absolute error '+fmt(Math.abs(val-Math.exp(-a)))+'.';
-  rows(select(this,'dl'),euler.map(p=>row('t = '+fmt(p.x),'Euler '+fmt(p.y)+'; exact '+fmt(Math.exp(-a*p.x)))));
+  rows(select(this,'[data-system]'),q.at(-1)!.rows!.slice(5));
+  rows(select(this,'details dl'),history.map(p=>row('t = '+fmt(p.time),'Euler '+fmt(p.y)+'; exact '+fmt(p.exact)+'; history probability '+fmt(p.weight))));
  });}}
  if(!customElements.get('qce-ode-comparison'))customElements.define('qce-ode-comparison',OdeComparison);
 </script>
