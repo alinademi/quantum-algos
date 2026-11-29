@@ -2,8 +2,8 @@
 description: "Use one oracle call to decide whether a promised Boolean function is constant or balanced."
 answer: "Deutsch-Jozsa uses one quantum query to distinguish a constant Boolean function on n bits from one that is exactly balanced, under that promise, versus 2^(n−1)+1 worst-case queries for an exact deterministic classical answer."
 myth:
-  claim: "One quantum query lists the truth table."
-  truth: "It decides only the promised property; the outcome is not a list of values."
+  claim: "Deutsch–Jozsa gives an exponential query advantage over randomized classical algorithms."
+  truth: "The exponential separation is for exact deterministic classical queries; bounded-error randomized sampling uses constant queries."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
