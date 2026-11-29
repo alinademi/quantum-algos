@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/quantum-data-advantage.ts';
 
 <Depth level="kid">
 
-Instead of measuring two specimens separately, compare them directly while their quantum properties are intact.
+Imagine receiving two identical preparations of a mysterious quantum object. If you measure each one immediately, you save only ordinary numbers. If you can store the objects until both are present, you can compare them directly with a joint quantum experiment. For some questions, that changes how many preparations you need. In the lab, choose a mixture and compare ordinary basis measurements with a test that checks how much two copies agree under exchange. The collective test reveals a property called purity. The diagonal example is easy enough to solve normally, so it is not itself a speedup demonstration. The important difference in harder examples is what you are allowed to do with the incoming objects.
 
 </Depth>
 
 <Depth level="student">
 
-Some learning tasks provably need fewer experiments with quantum memory and joint measurements than restricted single-copy measurements. The comparison must specify the allowed access.
+Some learning tasks have provable sample advantages when a device retains quantum data in memory and performs collective measurements, compared with specified strategies that measure copies separately and process only classical records. Such statements depend on the access model and task.
+
+For a state ρ, a two-copy SWAP observable has expectation Tr(ρ²), the state's purity. In the lab, ρ is diagonal with probabilities p and 1−p. The probability of the antisymmetric outcome is (1−purity)/2. Compare with separately measuring both copies in the known eigenbasis. This particular case has an easy classical solution, so it proves no separation. See [SWAP test](/learn/swap-test/) and [classical shadows](/learn/classical-shadows/) for two different approaches to estimating quantum properties. Memory reliability, preparation and joint measurement costs matter in actual experiments.
 
 </Depth>
 
