@@ -16,7 +16,7 @@ import {lab} from '../../lib/sims/markov-speedup.ts';
   const p=+v.p,t=+v.t,d=2*p,phase=2*Math.acos(1-d),f=(t:number)=>(1+(1-d)**t)/2;
   linePlot(select(this,'[data-decay]'),[{points:Array.from({length:51},(_,i)=>({x:i,y:f(i)}))}],{x0:0,x1:50,y0:.5,y1:1},'Classical steps','Start-room probability',[{x:t,y:f(t)}]);
   linePlot(select(this,'[data-gap]'),[{points:Array.from({length:101},(_,i)=>({x:i/100,y:2*Math.acos(1-i/100)}))}],{x0:0,x1:1,y0:0,y1:Math.PI},'Classical spectral gap','Eigenphase (radians)',[{x:d,y:phase}]);
-  select(this,'.algorithm-status').textContent='At gap '+fmt(d)+', phase magnitude '+fmt(phase)+' rad. Starting-room probability after '+t+' steps: '+fmt(f(t))+'.';
+  select(this,'.algorithm-status').textContent='Start: classical room 0; quantum spectrum calculated separately. At gap '+fmt(d)+', phase magnitude '+fmt(phase)+' rad. Starting-room probability after '+t+' steps: '+fmt(f(t))+'.';
   rows(select(this,'dl'),lab.run(v).flatMap(x=>x.rows??[]));
  });}}
  if(!customElements.get('qce-markov-phase-gap'))customElements.define('qce-markov-phase-gap',MarkovPhaseGap);
