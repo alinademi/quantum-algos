@@ -280,6 +280,6 @@ test('readout: no mark names the stripe gap from stripeGap; a mark says the stri
     assert.ok(free.includes('cancel') && !free.includes('vanish'));
     assert.ok(marked.includes('stripes vanish') && marked.includes('one slit alone') && !marked.includes(' mm apart:'));
   }
-  assert.ok(describe(0.1, false, 5000).startsWith('5,000 photons so far. '));
-  assert.ok(describe(0.1, true, 1).startsWith('1 photon so far. '));
+  assert.ok(describe(0.1, false, 5000).startsWith('5,000 simulated detections in window. '));
+  assert.ok(describe(0.1, true, 1).startsWith('1 simulated detection in window. '));
 });
