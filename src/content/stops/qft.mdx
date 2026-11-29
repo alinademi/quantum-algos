@@ -12,21 +12,21 @@ import { lab } from '../../lib/sims/qft.ts';
 
 <Depth level="kid">
 
-Listen to a short piece of music. At each moment there is a loudness and a wave direction, but it can be hard to tell which notes make up the whole sound. A Fourier transform changes the description from moments to frequencies. Quantum states have waves too, represented by numbers rather than sound. Imagine many little arrows pointing in different directions. The quantum Fourier transform combines them so that some patterns reinforce each other at particular outputs. Try a basis input in the lab, then a regular pattern. One spreads the odds evenly; the other can make clear peaks. We only get a sample when we measure the output, not a free copy of every frequency.
+Listen to a short piece of music. At each moment there is a loudness and a wave direction, but it can be hard to tell which notes make up the whole sound. A Fourier transform changes the description from moments to frequencies. Quantum states have waves too, represented by numbers rather than sound. Imagine many little arrows pointing in different directions. The quantum Fourier transform combines them so that some patterns reinforce each other at particular outputs. Try a basis input in the lab, then a regular pattern. One spreads the odds evenly; the other can make clear peaks. With n qubits the exact circuit needs about n squared simple gates. We only get a sample when we measure the output, not a free copy of every frequency.
 
 </Depth>
 
 <Depth level="student">
 
-The [Fourier transform](/learn/discrete-fourier/) changes a sequence into its frequency components. Its quantum form, QFT, applies the same normalized linear transformation to the amplitudes of an n-qubit register with N = 2ⁿ possible values.
+The [Fourier transform](/map/#discrete-fourier) changes a sequence into its frequency components. Its quantum form, QFT, applies the same normalized linear transformation to the amplitudes of an n-qubit register with N = 2ⁿ possible values.
 
-A single basis input transforms into an equal-magnitude state whose phases depend on the input. It does not produce a single frequency with certainty. In contrast, if an input has a regular periodic pattern of amplitudes, contributions can add at particular frequencies. Use the lab to compare these cases. The circuit uses [Hadamard](/learn/hadamard/) gates and controlled phase rotations, then swap gates to put the bits in order. It takes quadratic gate count in n for the standard exact circuit with those rotations. The inverse QFT is essential to [phase estimation](/learn/phase-estimation/). Measuring the register returns just one frequency label.
+A single basis input transforms into an equal-magnitude state whose phases depend on the input. It does not produce a single frequency with certainty. In contrast, if an input has a regular periodic pattern of amplitudes, contributions can add at particular frequencies. Use the lab to compare these cases. The circuit uses [Hadamard](/learn/hadamard/) gates and controlled [phase gates](/learn/phase-gates/), examples of [controlled gates](/learn/controlled-gates/), then swaps (three [CNOTs](/learn/cnot/) each). Peaks arise from [interference](/learn/interference/). It takes quadratic gate count in n for the standard exact circuit with those rotations. The inverse QFT is essential to [phase estimation](/learn/phase-estimation/). Measuring the register returns just one frequency label.
 
 </Depth>
 
 <Depth level="engineer">
 
-Use $F_N|x\rangle=N^{-1/2}\sum_{y=0}^{N-1}e^{2\pi ixy/N}|y\rangle$. On q0 as the leftmost bit the circuit runs H on each wire from q0 onward, then controlled P angles $2\pi/2^{j-i+1}$ with later controls j on target i, followed by reversal swaps. This uses n Hadamards, n(n−1)/2 controlled phases and floor(n/2) swaps. The inverse is its adjoint.
+Use $F_N|x\rangle=N^{-1/2}\sum_{y=0}^{N-1}e^{2\pi ixy/N}|y\rangle$. With q0 as the leftmost bit, visit wires i from q0 onward: apply H to i, then controlled P angles $2\pi/2^{j-i+1}$ with later controls j on target i, followed by reversal swaps. This uses n Hadamards, n(n−1)/2 controlled phases and floor(n/2) swaps. The inverse is its adjoint. If amplitudes repeat with period r dividing N, their Fourier support lies on multiples of N/r. The gate cost is $O(n^2)$ with controlled rotations supplied; an FFT produces all N classical coefficients in $O(N\log N)$ arithmetic operations, a different output task.
 
 </Depth>
 
