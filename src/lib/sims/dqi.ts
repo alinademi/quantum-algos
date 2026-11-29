@@ -10,6 +10,6 @@ export const lab:Lab={controls:[choice('b','Desired parity signs',['000','101','
  const erase=op('Decode XOR',permutation(32,i=>i^(decoder[i&3]<<2)),0,1,2,3,4);
  const steps=sequence(initial,[encode,erase,gate('H',3),gate('H',4)],'The first three bits have been erased; the syndrome register holds the objective weights.','sparse signed error-state amplitudes',[3,4]);
  const p=probs(steps.at(-1)!.state!),weight=Array.from({length:4},(_,x)=>{let f=0;for(let j=0;j<3;j++)f+=parity(x&(j+1))^((b>>(2-j))&1)?-1:1;return 1+a*f;});
- steps.push(distribution('Polynomial-weighted output','The error register is zero. Samples from the two-bit result are proportional to the squared polynomial weights.', ['00','01','10','11'],p.slice(0,4),[...weight.map((x,i)=>row('Polynomial at '+i.toString(2).padStart(2,'0'),x)),row('Erased-register probability',p.slice(0,4).reduce((s,x)=>s+x,0))]));
+ steps.push(distribution('Polynomial-weighted output','The error register is zero. Samples from the two-bit result are proportional to the squared polynomial weights.', ['00','01','10','11'],p.slice(0,4),[...weight.map((x,i)=>row('Polynomial at '+i.toString(2).padStart(2,'0'),x)),row('Erased-register probability',p.slice(0,4).reduce((s,x)=>s+x,0))],[3,4]));
  return steps;
 }};

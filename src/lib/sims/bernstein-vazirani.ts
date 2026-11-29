@@ -3,4 +3,4 @@ import { choice,product,gate,cx,sequence,distribution,bits,row,type Lab } from '
 import { range } from './algorithm-fourier.ts';
 export const lab:Lab={controls:[choice('secret','Hidden string',bits(3))],run:v=>{
  const n=v.secret.length,w=range(n+1),steps=sequence(product(...range(n).map(()=>'0'),'1'),[...w.map(i=>gate('H',i)),...range(n).filter(i=>v.secret[i]==='1').map(i=>cx(i,n)),...range(n).map(i=>gate('H',i))],'Read the input bits; the target remains |−⟩.',undefined,range(n)),p=probs(steps.at(-1)!.state!);
- return [...steps,distribution('Read hidden string','The CNOTs together are the one oracle query.',bits(n),range(2**n).map(i=>p[2*i]+p[2*i+1]),[row('Hidden string',v.secret),row('Oracle CNOT count',Array.from(v.secret).filter(x=>x==='1').length),row('Oracle queries',1)])];}};
+ return [...steps,distribution('Read hidden string','The CNOTs together are the one oracle query.',bits(n),range(2**n).map(i=>p[2*i]+p[2*i+1]),[row('Hidden string',v.secret),row('Oracle CNOT count',Array.from(v.secret).filter(x=>x==='1').length),row('Oracle queries',1)],range(n))];}};

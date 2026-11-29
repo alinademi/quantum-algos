@@ -6,7 +6,7 @@ export type Values = Record<string, string>;
 export type Control = { key: string; label: string; options: { value: string; label: string }[]; active?: (v: Values) => boolean };
 export type Row = { label: string; value: string };
 export type Diagram = { n: number; ops: { name: string; wires: number[] }[]; current: number; measureWires?: number[] };
-export type Step = { condition?: { outcome: string; p: number }; start?: string; diagram?: Diagram; title: string; note: string; state?: State; distribution?: { labels: string[]; p: number[] }; rows?: Row[]; estimate?: { label: string; values: number[] } };
+export type Step = { measuredWires?: number[]; condition?: { outcome: string; p: number }; start?: string; diagram?: Diagram; title: string; note: string; state?: State; distribution?: { labels: string[]; p: number[] }; rows?: Row[]; estimate?: { label: string; values: number[] } };
 export type Lab = { controls: Control[]; run: (v: Values) => Step[] };
 export type Op = { name: string; wires: number[]; matrix: Matrix };
 export const choice = (key: string, label: string, options: readonly (string | [string, string])[], active?: Control['active']): Control => ({
@@ -112,7 +112,7 @@ export function mixture(branches: { p: number; state: State }[]): number[] {
 }
 // Roundoff at the mathematical endpoints only; never hide an invalid model probability.
 const endpointProbability = (p:number) => p < 0 && p >= -1e-12 ? 0 : p > 1 && p <= 1+1e-12 ? 1 : p;
-export const distribution = (title: string, note: string, labels: string[], p: number[], rows?: Row[]): Step => ({ title, note, distribution: { labels, p: p.map(endpointProbability) }, rows });
+export const distribution = (title: string, note: string, labels: string[], p: number[], rows?: Row[], measuredWires?: number[]): Step => ({ title, note, distribution: { labels, p: p.map(endpointProbability) }, rows, ...(measuredWires ? {measuredWires} : {}) });
 export const densityRows = (s: State): Row[] => matrixRows(s.map(a => s.map(b => mul(a, conj(b)))));
 export const phaseRotation = (p: Matrix, theta: number): Matrix => p.map((r, i) => r.map((x, j) => add(c(i === j ? Math.cos(theta) : 0), mul(c(0, -Math.sin(theta)), x))));
 /** Squared pure-state fidelity F = |⟨ψ|φ⟩|². */
@@ -133,7 +133,9 @@ export function measurementDistribution(s: State, wires: number[]) {
 }
 export const partialReadout = (s: Step) => !!(!s.distribution && s.state && s.diagram?.measureWires?.length && s.diagram.measureWires.length < s.diagram.n);
 export const stepDistribution = (s: Step, allWires = false) => s.distribution ?? (s.state ? !allWires && partialReadout(s) ? measurementDistribution(s.state,s.diagram!.measureWires!) : stateDistribution(s.state) : undefined);
-export const readoutLabel = (s: Step, allWires = false) => s.state && s.diagram?.measureWires?.length && !allWires
+export const readoutLabel = (s: Step, allWires = false) => s.measuredWires?.length
+  ? 'Measured wires: '+s.measuredWires.map(w=>'q'+w).join(', ')
+  : s.state && s.diagram?.measureWires?.length && !allWires
   ? 'Circuit measurement wires: '+s.diagram.measureWires.map(w=>'q'+w).join(', ')+(partialReadout(s)?' (marginal probabilities)':'')
   : s.state ? 'Hypothetical all-wire readout (standard basis)' : 'Model outcomes';
 

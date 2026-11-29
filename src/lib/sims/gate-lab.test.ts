@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { basis } from '../quantum.ts';
-import { sequence,product,ket,gate,describeState,stateDistribution,choice,defaults,measurementDistribution,stepDistribution,readoutLabel } from './gate-lab.ts';
+import { sequence,product,ket,gate,describeState,stateDistribution,choice,defaults,measurementDistribution,stepDistribution,readoutLabel,distribution } from './gate-lab.ts';
 test('every circuit step retains the selected explicit start and carries its gate index',()=>{
  const steps=sequence(product('+','0'),[gate('X'),gate('X')]);
  assert.equal(steps[0].start,'|+⟩ |0⟩');
@@ -29,3 +29,5 @@ test('partial readout marginalizes unmeasured wires and preserves listed wire or
  assert.deepEqual(measurementDistribution(basis(3,5),[2,1]).p,[0,0,1,0]);
  assert.throws(()=>measurementDistribution(basis(2,0),[0,0]));
 });
+
+test('explicit measurement outcomes identify physical measured wires',()=>{const s=distribution('Read helper','Measure helper only',['0','1'],[.3,.7],undefined,[2]);assert.match(readoutLabel(s),/q2/);assert.deepEqual(stepDistribution(s)?.p,[.3,.7]);});
