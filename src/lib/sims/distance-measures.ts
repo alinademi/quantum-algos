@@ -1,9 +1,9 @@
 // Trace distance and fidelity stop: the pure math behind the TwoStatesApart tool. No DOM.
-// For two states ρ and σ, the trace distance is T = ½‖ρ − σ‖₁ and the fidelity is F = tr √(√ρ σ √ρ) = ‖√ρ √σ‖₁
+// For two states ρ and σ, the trace distance is T = ½‖ρ − σ‖₁ and the fidelity is F = (tr √(√ρ σ √ρ))² = ‖√ρ √σ‖₁²
 // (N&C 9.2; Watrous, Understanding Quantum Information and Computation, Fidelity; Watrous, Theory of Quantum Information 3.1.1).
-// F here is the unsquared "root fidelity": some authors call F² the fidelity.
+// F is squared fidelity throughout the site.
 // For one qubit, ρ = ½(I + r·σ) with Bloch vector r (length ≤ 1), and both numbers have closed forms:
-//   T = ½|r − s|   and   F² = tr(ρσ) + 2√(det ρ det σ) = ½(1 + r·s + √((1 − r²)(1 − s²))).
+//   T = ½|r − s|   and   F = tr(ρσ) + 2√(det ρ det σ) = ½(1 + r·s + √((1 − r²)(1 − s²))).
 // The first is half the distance between the two Bloch points. The second holds because √ρ σ √ρ is a 2x2 positive matrix M,
 // and for such a matrix tr √M = √(tr M + 2√(det M)), with tr M = tr(ρσ) and det M = det ρ det σ.
 // With equal chances of A and B, the best one-shot guess is right with chance ½ + ½T (Helstrom), reached by measuring
@@ -41,15 +41,15 @@ export const vecOf = (s: St): Vec3 => {
 /** Trace distance of two qubit states with Bloch vectors u and v: half the distance between the points. */
 export const traceDistance = (u: Vec3, v: Vec3): number => Math.min(1, clean(0.5 * Math.hypot(u[0] - v[0], u[1] - v[1], u[2] - v[2])));
 
-/** Fidelity of two qubit states: F² = ½(1 + u·v + √((1 − |u|²)(1 − |v|²))), then the square root. */
+/** Fidelity of two qubit states: F = ½(1 + u·v + √((1 − |u|²)(1 − |v|²))). */
 export function fidelity(u: Vec3, v: Vec3): number {
   const room = (w: Vec3) => Math.max(0, clean(1 - dot(w, w)));
-  const f2 = clean(0.5 * (1 + dot(u, v) + Math.sqrt(room(u) * room(v))));
-  return Math.sqrt(Math.min(1, Math.max(0, f2)));
+  const f = clean(0.5 * (1 + dot(u, v) + Math.sqrt(room(u) * room(v))));
+  return Math.min(1, Math.max(0, f));
 }
 
-/** Fuchs-van de Graaf: for every pair, 1 − F ≤ T ≤ √(1 − F²). Returns [lowest T, highest T] for this F. */
-export const boundsOnT = (f: number): [number, number] => [Math.max(0, clean(1 - f)), Math.sqrt(Math.max(0, clean(1 - f * f)))];
+/** Fuchs-van de Graaf: for every pair, 1 − √F ≤ T ≤ √(1 − F). Returns [lowest T, highest T] for this F. */
+export const boundsOnT = (f: number): [number, number] => [Math.max(0, clean(1 - Math.sqrt(f))), Math.sqrt(Math.max(0, clean(1 - f)))];
 
 /** Best chance to name the state right from one measurement, when A and B are equally likely (Helstrom): ½ + ½T. */
 export const bestGuess = (t: number): number => 0.5 + 0.5 * t;
@@ -112,10 +112,10 @@ export const traceNorm = (m: Matrix): number => tr2(sqrtPsd(matMul(dagger(m), m)
 export const traceDistanceMatrix = (rho: Matrix, sigma: Matrix): number =>
   0.5 * traceNorm(rho.map((row, i) => row.map((z, j) => sub(z, sigma[i][j]))));
 
-/** F = tr √(√ρ σ √ρ) from the matrices. */
+/** F = (tr √(√ρ σ √ρ))² from the matrices. */
 export const fidelityMatrix = (rho: Matrix, sigma: Matrix): number => {
   const r = sqrtPsd(rho);
-  return tr2(sqrtPsd(matMul(matMul(r, sigma), r))).re;
+  return tr2(sqrtPsd(matMul(matMul(r, sigma), r))).re ** 2;
 };
 
 /** The projector |m⟩⟨m| = ½(I + m·σ) onto the "+" outcome along a unit vector m (any vector in the x-z plane here). */

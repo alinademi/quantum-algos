@@ -55,7 +55,7 @@ test('SDP certificate, ansatz fidelity, optimizer update and ADAPT gradients mat
   const a=run('sdp-solvers',{c:String(c),p:String(p)});close(a[0].distribution!.p[1],p);close(a[1].distribution!.p[1],c);
  }
  for(const theta of [0,45,90,135,180,270])for(const entangle of ['yes','no']){
-  const a=theta*Math.PI/360,s=last('ansatz',{theta:String(theta),entangle});close(value(s,'Bell target fidelity'),(entangle==='yes'?(Math.cos(a)+Math.sin(a))**2:Math.cos(a)**2)/2,1e-6);
+  const a=theta*Math.PI/360,s=last('ansatz',{theta:String(theta),entangle});close(value(s,'Bell target fidelity |⟨ψ|φ⟩|²'),(entangle==='yes'?(Math.cos(a)+Math.sin(a))**2:Math.cos(a)**2)/2,1e-6);
  }
  for(const theta of [0,.5,1,2,Math.PI])for(const rate of [.1,.5,1,2.5]){
   const s=run('variational',{theta:String(theta),rate:String(rate)});let t=theta;

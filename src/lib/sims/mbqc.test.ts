@@ -11,8 +11,8 @@ test('magic-state injection and one-way measurement: corrected branches attain t
   const out=run(id,{input});for(const step of out.slice(-2))close(Number(step.rows!.at(-1)!.value),1);
  }
  assert.ok(Number(last('gate-teleportation',{input:'+',correct:'No'}).rows![0].value)<.99);
- assert.ok(value(last('mbqc',{input:'0',correct:'No',angle:'0'}),'Fidelity of displayed state')> .99); // X|+> = |+>
- assert.ok(value(last('mbqc',{input:'+',correct:'No',angle:'0'}),'Fidelity of displayed state')<.01);
+ assert.ok(value(last('mbqc',{input:'0',correct:'No',angle:'0'}),'Fidelity of displayed state |⟨ψ|φ⟩|²')> .99); // X|+> = |+>
+ assert.ok(value(last('mbqc',{input:'+',correct:'No',angle:'0'}),'Fidelity of displayed state |⟨ψ|φ⟩|²')<.01);
 });
 test('adaptive angle sign yields target in all branches; omission can fail',()=>{for(const input of g.kets)for(const a of [.37,.91]){const bs=chain(g.ket(input),a,.77,true);for(const b of bs){close(b.p,.25);close(b.fidelity,1);close(b.angle,b.m?-.77:.77);}}assert.ok(chain(g.ket('0'),.3,.77,false).some(b=>b.fidelity<.9));});
 test('at Clifford angles unadapted measurement requires only the tracked Pauli frame',()=>{for(const input of g.kets)for(const b of [0,Math.PI/2,Math.PI])for(const r of chain(g.ket(input),.37,b,false)){close(r.fidelity,1);assert.equal(r.frameK,r.k^(b===Math.PI/2?r.m:0));}});
@@ -24,8 +24,8 @@ test('every displayed MBQC state has its own fidelity to the intended target',()
   const branches=run('mbqc',{input,angle,correct,mode,beta,adapt}).slice(mode==='Two edges'?-4:-2);
   for(const step of branches){
    const expected=q.abs2(q.inner(target,step.state!));
-   close(value(step,'Fidelity of displayed state'),expected,1e-6);
-   close(value(step,correct==='Yes'?'Fidelity after interpreting Pauli frame':'Fidelity of raw physical state'),expected,1e-6);
+   close(value(step,'Fidelity of displayed state |⟨ψ|φ⟩|²'),expected,1e-6);
+   close(value(step,correct==='Yes'?'Fidelity after interpreting Pauli frame |⟨ψ|φ⟩|²':'Fidelity of raw physical state |⟨ψ|φ⟩|²'),expected,1e-6);
   }
  }
 });

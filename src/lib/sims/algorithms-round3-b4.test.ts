@@ -81,7 +81,7 @@ test('inverse solver agrees with truncated matrix-series corrections',()=>{
   const y=normalize(raw),steps=run('linear-solvers',{a:String(a),d:String(d),input:name});
   state(steps[0].state!,x);state(steps[1].state!,y);
   let re=0,im=0;for(let j=0;j<2;j++){re+=x[j].re*y[j].re+x[j].im*y[j].im;im+=x[j].re*y[j].im-x[j].im*y[j].re;}
-  close(value(steps[1],'Solution fidelity'),re*re+im*im,1e-6);
+  close(value(steps[1],'Solution fidelity |⟨ψ|φ⟩|²'),re*re+im*im,1e-6);
  }
 });
 

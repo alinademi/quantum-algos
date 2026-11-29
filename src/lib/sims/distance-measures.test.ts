@@ -58,20 +58,20 @@ test('trace distance: half the Bloch distance equals ½‖ρ − σ‖₁ from t
   for (const [u, v] of pairs) close(d.traceDistance(u, v), d.traceDistanceMatrix(d.rhoOf(u), d.rhoOf(v)));
 });
 
-test('fidelity: the qubit formula equals tr √(√ρ σ √ρ) and ‖√ρ √σ‖₁ from the matrices', () => {
+test('fidelity: the qubit formula equals (tr √(√ρ σ √ρ))² and ‖√ρ √σ‖₁² from the matrices', () => {
   for (const [u, v] of pairs) {
     const rho = d.rhoOf(u), sigma = d.rhoOf(v);
     close(d.fidelity(u, v), d.fidelityMatrix(rho, sigma), 1e-7);
-    close(d.fidelity(u, v), d.traceNorm(q.matMul(d.sqrtPsd(rho), d.sqrtPsd(sigma))), 1e-7);
+    close(d.fidelity(u, v), d.traceNorm(q.matMul(d.sqrtPsd(rho), d.sqrtPsd(sigma))) ** 2, 1e-7);
   }
 });
 
-test('F² = tr(ρσ) + 2√(det ρ det σ) for qubits', () => {
+test('F = tr(ρσ) + 2√(det ρ det σ) for qubits', () => {
   for (const [u, v] of pairs) {
     const rho = d.rhoOf(u), sigma = d.rhoOf(v);
     const det = (m: q.Matrix) => q.sub(q.mul(m[0][0], m[1][1]), q.mul(m[0][1], m[1][0])).re;
     const f2 = tr(q.matMul(rho, sigma)).re + 2 * Math.sqrt(Math.max(0, det(rho) * det(sigma)));
-    close(d.fidelity(u, v) ** 2, f2);
+    close(d.fidelity(u, v), f2);
   }
 });
 
@@ -80,20 +80,20 @@ test('F² = tr(ρσ) + 2√(det ρ det σ) for qubits', () => {
 test('known values: |0⟩ vs |+⟩, |0⟩ vs |1⟩, a pure state vs the center, and vs a mix on its axis', () => {
   const at = (a: d.St, b: d.St) => { const u = d.vecOf(a), v = d.vecOf(b); return [d.traceDistance(u, v), d.fidelity(u, v)]; };
   const [p0, p1, p2, p3, p4] = d.PRESETS.map((p) => at(p.a, p.b));
-  close(p0[0], Math.SQRT1_2); close(p0[1], Math.SQRT1_2);
+  close(p0[0], Math.SQRT1_2); close(p0[1], 0.5);
   close(p1[0], 1); close(p1[1], 0);
-  // 60° apart on the sphere: T = sin 30° = 1/2, F = cos 30°.
-  close(p2[0], 0.5); close(p2[1], Math.sqrt(3) / 2);
-  // Pure state vs the center: T = 1/2, F = 1/√2. Same T as the 60° pair, a different F (the myth on the page).
-  close(p3[0], 0.5); close(p3[1], Math.SQRT1_2);
+  // 60° apart on the sphere: T = sin 30° = 1/2, F = cos² 30°.
+  close(p2[0], 0.5); close(p2[1], 0.75);
+  // Pure state vs the center: T = 1/2, F = 1/2. Same T as the 60° pair, a different F (the myth on the page).
+  close(p3[0], 0.5); close(p3[1], 0.5);
   assert.ok(Math.abs(p2[1] - p3[1]) > 0.15);
-  // |0⟩ vs ¾|0⟩⟨0| + ¼|1⟩⟨1|: T = ¼ (a classical gap), F² = ½(1 + ½) = ¾.
-  close(p4[0], 0.25); close(p4[1], Math.sqrt(0.75));
+  // |0⟩ vs ¾|0⟩⟨0| + ¼|1⟩⟨1|: T = ¼ (a classical gap), F = ½(1 + ½) = ¾.
+  close(p4[0], 0.25); close(p4[1], 0.75);
   // Cross-check with the matrices: the second pair is diag(1,0) and diag(¾,¼).
   const rho = d.rhoOf(d.vecOf(d.PRESETS[4].a)), sigma = d.rhoOf(d.vecOf(d.PRESETS[4].b));
   closeC(sigma[0][0], q.c(0.75)); closeC(sigma[1][1], q.c(0.25));
   close(d.traceDistanceMatrix(rho, sigma), 0.25);
-  close(d.fidelityMatrix(rho, sigma), Math.sqrt(0.75));
+  close(d.fidelityMatrix(rho, sigma), 0.75);
 });
 
 test('the sliders reach the named states and the start is |0⟩ and |+⟩', () => {
@@ -126,25 +126,25 @@ test('T and F lie in [0, 1], are symmetric, and are 0/1 only where they should b
   assert.ok(d.fidelity(u, [u[0] * 0.999, u[1] * 0.999, u[2] * 0.999]) < 1);
 });
 
-test('pure states: F = |⟨ψ|φ⟩| and T = √(1 − F²) = sin(Δ/2) where Δ is the angle between the Bloch points', () => {
+test('pure states: F = |⟨ψ|φ⟩|² and T = √(1 − F) = sin(Δ/2) where Δ is the angle between the Bloch points', () => {
   for (const [u, v] of purePairs) {
-    const f = q.abs(q.inner(ket(u), ket(v)));
+    const f = q.abs2(q.inner(ket(u), ket(v)));
     close(d.fidelity(u, v), f, 1e-7);
-    close(d.traceDistance(u, v), Math.sqrt(1 - f * f), 1e-7);
+    close(d.traceDistance(u, v), Math.sqrt(1 - f), 1e-7);
     const delta = Math.acos(Math.max(-1, Math.min(1, dot(u, v))));
-    close(f, Math.cos(delta / 2), 1e-7);
+    close(f, Math.cos(delta / 2) ** 2, 1e-7);
     close(d.traceDistance(u, v), Math.sin(delta / 2), 1e-7);
   }
 });
 
-test('Fuchs-van de Graaf: 1 − F ≤ T ≤ √(1 − F²), and the top is reached by pure states', () => {
+test('Fuchs-van de Graaf: 1 − √F ≤ T ≤ √(1 − F), and the top is reached by pure states', () => {
   for (const [u, v] of pairs) {
     const t = d.traceDistance(u, v), f = d.fidelity(u, v), [lo, hi] = d.boundsOnT(f);
     assert.ok(lo <= t + 1e-9 && t <= hi + 1e-9, `${lo} ${t} ${hi}`);
   }
   for (const [u, v] of purePairs) close(d.traceDistance(u, v), d.boundsOnT(d.fidelity(u, v))[1], 1e-7);
   // Both ends are real: the pure/center pair is strictly inside, and a pure state vs a mix on its axis too.
-  const [lo, hi] = d.boundsOnT(Math.SQRT1_2);
+  const [lo, hi] = d.boundsOnT(0.5);
   assert.ok(lo < 0.5 && 0.5 < hi);
 });
 
@@ -206,10 +206,10 @@ test('Uhlmann: F = the largest |⟨Ψ_ρ|Ψ_σ⟩| over purifications, reached b
     for (let i = 0; i < 2; i++) for (let k = 0; k < 2; k++) closeC([0, 1].reduce((t, j) => q.add(t, q.mul(psi[2 * i + j], q.conj(psi[2 * k + j]))), q.c(0)), rho[i][k]);
     // Any unitary V on the helper gives another purification of σ, and its overlap never beats F.
     const V0 = q.matMul(q.RZ(rand() * 6), q.RY(rand() * 6));
-    const overlap = (V: q.Matrix) => q.abs(q.inner(psi, purify(mulM(ss, V))));
+    const overlap = (V: q.Matrix) => q.abs2(q.inner(psi, purify(mulM(ss, V))));
     assert.ok(overlap(V0) <= f + 1e-9);
     assert.ok(overlap(q.I) <= f + 1e-9);
-    // The best V: with A = √ρ √σ = P W (polar form, P = √(√ρ σ √ρ)), V = W†. Then tr(A V) = tr P = F.
+    // The best V: with A = √ρ √σ = P W (polar form, P = √(√ρ σ √ρ)), V = W†. Then |tr(A V)|² = (tr P)² = F.
     const A = mulM(sr, ss), P = d.sqrtPsd(mulM(mulM(sr, sigma), sr)), W = mulM(inv(P), A);
     closeM(mulM(W, q.dagger(W)), q.I, 1e-7); // W is unitary
     close(overlap(q.dagger(W)), f, 1e-7);
@@ -365,7 +365,7 @@ test('readout: names the start states, gives T and F, and agrees with the number
   const [a, b] = [d.START.a, d.START.b], u = d.vecOf(a), v = d.vecOf(b), mu = d.bestAxis(u, v);
   const s = d.describe(a, b, mu, true, 86);
   assert.match(s, /A started as \|0⟩, B as \|\+⟩\./);
-  assert.match(s, /T = 0\.707/); assert.match(s, /F = 0\.707/);
+  assert.match(s, /T = 0\.707/); assert.match(s, /F = 0\.500/);
   assert.match(s, /best axis \(315°\)/);
   assert.match(s, /A gives \+ with chance 85% and B with chance 15%/);
   assert.match(s, /right with chance 85%/);

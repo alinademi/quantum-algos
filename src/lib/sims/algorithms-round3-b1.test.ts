@@ -111,7 +111,7 @@ test('ansatz: actual amplitudes, entangling permutation and Bell overlap',()=>{
   const steps=ansatz.run(v),end=steps.at(-1)!;
   compare(steps[1].state!,re([c,0,s,0]));
   const expected=on?[c,0,0,s]:[c,0,s,0];compare(end.state!,re(expected));
-  close(read(end,'Bell target fidelity'),((expected[0]+expected[3])/Math.sqrt(2))**2,1e-6);
+  close(read(end,'Bell target fidelity |⟨ψ|φ⟩|²'),((expected[0]+expected[3])/Math.sqrt(2))**2,1e-6);
   assert.equal(read(end,'Gate count'),on?2:1);
  }
 });

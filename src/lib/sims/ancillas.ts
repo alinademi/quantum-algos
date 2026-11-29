@@ -28,7 +28,7 @@ export const lab:Lab={
   const complete=v.mode==='All four Toffolis';
   const note=complete?'The triple-controlled flip is correct and the borrowed register is restored.':v.scratch==='0'?'With a clean |0⟩ helper these three Toffolis already give CCCX (compute, use, uncompute). The fourth is the price of an unknown borrowed helper.':'Without the fourth Toffoli the target receives an extra flip controlled by the original helper and third control. It can give a wrong answer or alter correlations.';
   const steps=sequence(start,complete?borrowedOps:borrowedOps.slice(0,3),note,label);
-  steps.forEach(step=>{step.rows=[...(step.rows??[]),row('Borrowed register overlap with original',borrowedOverlap(step.state!,helper,bell?[3,5]:[3])),row('Whole-state fidelity to ideal CCCX',fidelity(step.state!,target))]});
+  steps.forEach(step=>{step.rows=[...(step.rows??[]),row('Borrowed register overlap with original',borrowedOverlap(step.state!,helper,bell?[3,5]:[3])),row('Whole-state fidelity to ideal CCCX |⟨ψ|φ⟩|²',fidelity(step.state!,target))]});
   return steps;
  }
 };

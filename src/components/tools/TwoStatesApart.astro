@@ -17,7 +17,7 @@ const states = [
 <qce-two-states-apart class="tool">
   <div class="cols">
     <canvas aria-hidden="true"></canvas>
-    <p class="key">A picture, not a photograph. The disc is a slice of the Bloch ball: the real states, with |0⟩ up and |+⟩ to the right. Pure states sit on the rim, mixes inside, the completely mixed state at the center. The dotted line from A to B is as long as 2T. The solid line is the measurement axis: its filled end is the outcome +, its open end is −, and the small marks on it are where A and B land when dropped straight onto it. The more A lands toward + than B does, the more their odds differ. Under the disc, one band shows T and the range 1 − F to √(1 − F²) that F allows for it. Under that, each dot is one fresh copy, measured once along the axis: filled gave +, open gave −. Each dot keeps its own random draw, so moving a slider flips dots instead of re-rolling them.</p>
+    <p class="key">A picture, not a photograph. The disc is a slice of the Bloch ball: the real states, with |0⟩ up and |+⟩ to the right. Pure states sit on the rim, mixes inside, the completely mixed state at the center. The dotted line from A to B is as long as 2T. The solid line is the measurement axis: its filled end is the outcome +, its open end is −, and the small marks on it are where A and B land when dropped straight onto it. The more A lands toward + than B does, the more their odds differ. Under the disc, one band shows T and the range 1 − √F to √(1 − F) that F allows for it. Under that, each dot is one fresh copy, measured once along the axis: filled gave +, open gave −. Each dot keeps its own random draw, so moving a slider flips dots instead of re-rolling them.</p>
 
     <div class="tool-controls">
       <fieldset>
@@ -58,7 +58,7 @@ const states = [
 
       <dl class="views">
         <div><dt class="label">Trace distance T</dt><dd><code data-v="t">{num(t0)}</code></dd></div>
-        <div><dt class="label">Fidelity F</dt><dd><code data-v="f">{num(f0)}</code></dd></div>
+        <div><dt class="label">Squared fidelity F</dt><dd><code data-v="f">{num(f0)}</code></dd></div>
         <div><dt class="label">Gap in the chance of +</dt><dd><code data-v="gap">{num(gap(u0, v0, mu0))}</code></dd></div>
         <div><dt class="label">Right guess</dt><dd><code data-v="guess">{pct(guessChance(u0, v0, mu0))}</code></dd></div>
       </dl>
@@ -68,7 +68,7 @@ const states = [
   </div>
 
   <p class="tool-readout" aria-live="polite">{describe(START.a, START.b, mu0, true)}</p>
-  <p class="note">The tool reaches only the real states, one slice of the ball: that is why the angle goes around one circle. T and F follow the same formulas on the whole ball. Length 100% is a pure state; at length 0% the angle makes no difference. Here F is the root fidelity, tr √(√ρ σ √ρ); some books call its square the fidelity. A guess uses one measurement, sees one copy, and is right half the time at worst because A and B are sent equally often. Ideal qubits, no noise.</p>
+  <p class="note">The tool reaches only the real states, one slice of the ball: that is why the angle goes around one circle. T and F follow the same formulas on the whole ball. Length 100% is a pure state; at length 0% the angle makes no difference. Here F = (tr √(√ρ σ √ρ))², or |⟨ψ|φ⟩|² for pure states. A guess uses one measurement, sees one copy, and is right half the time at worst because A and B are sent equally often. Ideal qubits, no noise.</p>
 </qce-two-states-apart>
 
 <script>

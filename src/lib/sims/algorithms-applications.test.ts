@@ -35,7 +35,7 @@ test('XEB exact mixture identity, Hong-Ou-Mandel dip, and squeezed-vacuum parity
  for(const r of ['0','0.25','0.5','1','1.5','2']){const p=last('gbs',{r}).distribution!.p;close(p[0],1/Math.cosh(+r));close(p[1],.5*Math.tanh(+r)**2/Math.cosh(+r));}
 });
 test('IQP diagonal order, exact state preparation, and QRAM uncomputation',()=>{
- for(const a of ['0','0.3','0.7','1.5707963267948966'])for(const b of ['0','0.4','0.7853981633974483','1.5707963267948966'])close(value(last('iqp',{a,b}),'Opposite order fidelity'),1);
+ for(const a of ['0','0.3','0.7','1.5707963267948966'])for(const b of ['0','0.4','0.7853981633974483','1.5707963267948966'])close(value(last('iqp',{a,b}),'Opposite order fidelity |⟨ψ|φ⟩|²'),1);
  for(const p of ['0.1,0.2,0.3,0.4','0,0,0.5,0.5','0.25,0.25,0.25,0.25','1,0,0,0','0,1,0,0','0,0,0,1'])probs(last('state-prep',{p}).state!).forEach((x,i)=>close(x,+p.split(',')[i]));
  for(const data of ['0101','1001','0000','1111','0010'])for(const address of ['++','00','01','10','11']){const a=run('qram',{data,address});close(fidelity(a[0].state!,a[2].state!),1);
   const expected=Array(8).fill(0);

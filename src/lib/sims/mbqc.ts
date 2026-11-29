@@ -16,9 +16,9 @@ export function chain(input:State,a:number,b:number,adaptive:boolean){
 }
 // Keep the physical output, the interpreted logical state and the displayed state distinct.
 const fidelityRows=(raw:number,logical:number,interpret:boolean)=>[
- row('Fidelity of raw physical state',raw),
- row('Fidelity after interpreting Pauli frame',logical),
- row('Fidelity of displayed state',interpret?logical:raw)
+ row('Fidelity of raw physical state |⟨ψ|φ⟩|²',raw),
+ row('Fidelity after interpreting Pauli frame |⟨ψ|φ⟩|²',logical),
+ row('Fidelity of displayed state |⟨ψ|φ⟩|²',interpret?logical:raw)
 ];
 const viewNote=(interpret:boolean)=>interpret
  ?' Displayed state and sampling interpret the Pauli frame; physical correction gates need not be applied.'

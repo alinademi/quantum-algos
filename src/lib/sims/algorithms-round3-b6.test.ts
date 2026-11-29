@@ -62,7 +62,7 @@ test('State preparation constructs the positive square-root vector, including ze
  for(const p of ['0.1,0.2,0.3,0.4','0,0,0.5,0.5','0.25,0.25,0.25,0.25','1,0,0,0','0,1,0,0','0,0,0,1']){
   const expected=p.split(',').map(x=>Math.sqrt(Number(x))),s=last('state-prep',{p});
   s.state!.forEach((z,i)=>{close(z.re,expected[i]);close(z.im,0);});
-  close(value(s,'Target fidelity'),1);
+  close(value(s,'Target fidelity |⟨ψ|φ⟩|²'),1);
  }
 });
 test('Subspace Ritz spectrum from the explicit projected 2x2 Hamiltonian',()=>{
