@@ -10,7 +10,7 @@ import {lab} from '../../lib/sims/classical-shadows.ts';
  <div class="algorithm-scroll" role="region" aria-label="Measurement record and estimator table" tabindex="0"><table>
  <thead><tr><th scope="col">Axis / sign</th><th scope="col">Ideal chance</th><th scope="col">Estimator</th><th scope="col">Count</th></tr></thead><tbody></tbody></table></div>
  <dl class="algorithm-data"></dl>
- <p class="note">Each record is a fresh copy measured along an independent uniformly chosen Pauli axis. A zero contribution means the requested axis was not measured, not that the result had eigenvalue zero.</p>
+ <p class="note">Each record is a fresh copy measured along an independent uniformly chosen Pauli axis. Changing the requested Pauli reuses the existing records; changing the prepared state clears them. A zero contribution means the requested axis was not measured, not that the result had eigenvalue zero.</p>
 </qce-shadow-records>
 <script>
  import {lab} from '../../lib/sims/classical-shadows.ts';
@@ -18,7 +18,7 @@ import {lab} from '../../lib/sims/classical-shadows.ts';
  import {connect,select,rows,fmt} from '../../lib/algorithm-ui.ts';
  import {row} from '../../lib/sims/gate-lab.ts';
  class ShadowRecords extends HTMLElement{connectedCallback(){
-  let preparation="",p:number[]=[],values:number[]=[],labels:string[]=[],counts=Array(6).fill(0),current:ReturnType<typeof lab.run>[number];
+  let preparedState="",preparation="",p:number[]=[],values:number[]=[],labels:string[]=[],counts=Array(6).fill(0),current:ReturnType<typeof lab.run>[number];
   const render=()=>{const n=counts.reduce((a,b)=>a+b,0),sum=counts.reduce((a,b,i)=>a+b*values[i],0),ideal=p.reduce((a,b,i)=>a+b*values[i],0);
    select(this,'tbody').replaceChildren(...labels.map((l,i)=>{const tr=document.createElement('tr');for(const t of [l,fmt(p[i]),String(values[i]),String(counts[i])]){const td=document.createElement('td');td.textContent=t;tr.append(td);}return tr;}));
    select(this,'.algorithm-status').textContent=preparation+(n?'Records '+n+'; observed estimator average '+fmt(sum/n)+'; ideal mean '+fmt(ideal)+'.':'No records yet. Ideal mean '+fmt(ideal)+'.');
@@ -26,7 +26,7 @@ import {lab} from '../../lib/sims/classical-shadows.ts';
   };
   select(this,'[data-add]').addEventListener('click',()=>{const a=sample(p,100,Math.random);counts=counts.map((x,i)=>x+a[i]);render();});
   select(this,'[data-reset]').addEventListener('click',()=>{counts=Array(6).fill(0);render();});
-  connect(this,lab,v=>{preparation="Start: fresh copies of |"+v.state+"⟩. ";current=lab.run(v).at(-1)!;p=current.distribution!.p;labels=current.distribution!.labels;values=current.estimate!.values;counts=Array(6).fill(0);render();});
+  connect(this,lab,v=>{if(v.state!==preparedState){counts=Array(6).fill(0);preparedState=v.state;}preparation="Start: fresh copies of |"+v.state+"⟩. ";current=lab.run(v).at(-1)!;p=current.distribution!.p;labels=current.distribution!.labels;values=current.estimate!.values;render();});
  }}
  if(!customElements.get('qce-shadow-records'))customElements.define('qce-shadow-records',ShadowRecords);
 </script>
