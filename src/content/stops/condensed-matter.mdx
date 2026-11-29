@@ -27,8 +27,10 @@ The probability of |10⟩ oscillates as sin²(Jt/2); no population moves into |0
 
 In the one-excitation sector, $H=-J I/4+JX/2$. Thus from |01⟩ the probability of |10⟩ at time t is $\sin^2(Jt/2)$. The full 4×4 Hamiltonian evolution in the lab preserves excitation number. This is a spin-dynamics example, not a many-body ground-state or Hubbard solver.
 
+For an n-site local spin or Hubbard model, local-term simulation can have polynomial gate cost in n, time and inverse accuracy (given efficient mapped terms). Dense state-vector storage grows exponentially, but integrable, free-fermion and low-entanglement systems admit efficient classical methods. A useful material prediction also needs state preparation and observable accuracy.
+
 </Depth>
 
-<Lab title="Exchange two spins" intro="Pick exchange strength and time; inspect all four basis-state probabilities.">
+<Lab title="Exchange two spins" intro="Pick exchange strength and time; inspect the ideal transfer probability from |01⟩ to |10⟩.">
   <EvolutionCurve mode="condensed-matter" />
 </Lab>
