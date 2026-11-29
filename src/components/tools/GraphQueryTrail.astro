@@ -1,0 +1,31 @@
+---
+import AlgorithmControls from './AlgorithmControls.astro';
+import {lab as queries} from '../../lib/sims/graph-queries.ts';
+import {lab as triangle} from '../../lib/sims/triangle-finding.ts';
+interface Props{mode:'graph-queries'|'triangle-finding'}
+const {mode}=Astro.props;
+---
+<qce-graph-query-trail class="tool algorithm-tool" data-mode={mode}>
+ <AlgorithmControls lab={mode==='graph-queries'?queries:triangle}/>
+ <svg class="algorithm-picture" role="img" aria-label="Graph with search target structures highlighted" viewBox="0 0 340 265"></svg>
+ <p class="note">Solid thick lines mark forest edges for connectivity or edges belonging to a triangle for triangle search. Thin lines show other existing edges. The graph is known here for the classical benchmark.</p>
+ <p class="algorithm-status tool-readout" aria-live="polite"></p><dl class="algorithm-data"></dl>
+</qce-graph-query-trail>
+<script>
+ import {lab as queries} from '../../lib/sims/graph-queries.ts';
+ import {lab as triangle} from '../../lib/sims/triangle-finding.ts';
+ import {graph,subsets} from '../../lib/sims/algorithm-walks.ts';
+ import {connect,select,put,textAt,signal,rule,ink,paper,rows} from '../../lib/algorithm-ui.ts';
+ class GraphQueryTrail extends HTMLElement{connectedCallback(){const isTriangle=this.dataset.mode==='triangle-finding',lab=isTriangle?triangle:queries,s=select<SVGSVGElement>(this,'svg');connect(this,lab,v=>{
+  const q=lab.run(v)[0],n=isTriangle?5:+v.n,a=graph(n,v.graph==='Two components'?'Path':v.graph==='Cycle plus chord'?'Cycle':v.graph);
+  if(v.graph==='Two components')a[n/2-1][n/2].re=a[n/2][n/2-1].re=0;
+  if(v.graph==='Cycle plus chord')a[0][2].re=a[2][0].re=1;
+  const edges=new Set<string>();if(isTriangle){for(const t of subsets(n,3)){const [i,j,k]=t;if(a[i][j].re&&a[i][k].re&&a[j][k].re)for(const [x,y] of [[i,j],[i,k],[j,k]])edges.add(x+'–'+y);}}
+  else for(const e of q.rows!.find(r=>r.label==='Forest edges')!.value.split(', ')){const [x,y]=e.split('–').map(Number);edges.add(Math.min(x,y)+'–'+Math.max(x,y));}
+  const points=Array.from({length:n},(_,i)=>({x:170+104*Math.sin(2*Math.PI*i/n),y:132-92*Math.cos(2*Math.PI*i/n)}));s.replaceChildren();
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(a[i][j].re){const bold=edges.has(i+'–'+j);put(s,'line',{x1:points[i].x,y1:points[i].y,x2:points[j].x,y2:points[j].y,stroke:bold?signal:rule,'stroke-width':bold?4:1.5});}
+  points.forEach((p,i)=>{put(s,'circle',{cx:p.x,cy:p.y,r:14,fill:paper,stroke:ink});textAt(s,p.x,p.y+4,String(i));});
+  textAt(s,170,253,isTriangle?'Triangle edges':'Breadth-first forest edges');select(this,'.algorithm-status').textContent=q.rows!.map(r=>r.label+': '+r.value).join('; ')+'.';rows(select(this,'dl'),q.rows!);
+ });}}
+ if(!customElements.get('qce-graph-query-trail'))customElements.define('qce-graph-query-trail',GraphQueryTrail);
+</script>

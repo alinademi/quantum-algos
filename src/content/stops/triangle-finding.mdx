@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/triangle-finding.ts';
+import GraphQueryTrail from '../../components/tools/GraphQueryTrail.astro';
 
 <Depth level="kid">
 
-Pick three points of a graph. They make a triangle only if all three links exist. A quantum search can amplify triples with all three links. More advanced methods reuse information about edges shared by many triples, so they ask fewer questions.
+Imagine a group of friends drawn as dots, with a line wherever two friends know each other. Your job is to find three dots that all connect to each other. You might try every group of three. If there are lots of dots, that is a big job. A quantum search can look for a winning triple using fewer tests. More clever approaches also reuse information about lines that they already checked, rather than learning each triangle from scratch. In the lab, select a graph and count the triples that really are triangles. Then change the round count of the simple search and see the chance of a hit. A graph without triangles needs a way to report failure.
 
 </Depth>
 
 <Depth level="student">
 
-For an undirected simple graph with n vertices, check a triple of distinct vertices with three adjacency queries. Grover over the roughly n³ triples uses O(n^(3/2)) queries for bounded-error detection. More advanced algorithms achieve better bounds, such as Le Gall's O(n^(5/4)) query algorithm up to logarithmic factors.
+In an undirected simple graph, a triple of distinct vertices i, j, k is a triangle if all three edge entries are 1. If edges are available through an adjacency oracle, one test of a triple uses three edge queries. There are on the order of n³ triples for n vertices.
+
+Naive [Grover search](/learn/grover/) gives an order n^(3/2) query bound for bounded-error detection. The lab enumerates triples in a small graph and computes the success probability of this basic search from the marked fraction. Advanced triangle algorithms use cached edge information and learning-graph or quantum-walk ideas related to [element distinctness](/learn/element-distinctness/); they can improve the exponent. Le Gall obtained a bound roughly n^(5/4) up to logarithmic factors. This counts oracle queries, not the cost of reading or building a full graph.
 
 </Depth>
 
@@ -29,5 +30,5 @@ The predicate for $i<j<k$ is $A_{ij}A_{jk}A_{ik}=1$. The lab enumerates all trip
 </Depth>
 
 <Lab title="Find closed triples" intro="Compare graphs with different triangle counts; watch the estimated Grover success by round.">
-  <GateLab id="triangle-finding" lab={lab} />
+  <GraphQueryTrail mode="triangle-finding" />
 </Lab>
