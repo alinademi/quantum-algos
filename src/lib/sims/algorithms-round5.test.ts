@@ -48,7 +48,7 @@ test('qDRIFT preserves the example sector when distinct Pauli terms are added',(
    p1+=u.p*w.p*p.slice(pieces).reduce((s,x)=>s+x,0);
    close(p.reduce((s,x,i)=>s+(i%pieces?x:0),0),0);
   }
-  const step=drift.run({a:String(a),b:String(b),terms:String(pieces),n:String(n),t:String(t)})[0];
+  const step=drift.run({a:String(a),b:String(b),terms:String(pieces),n:String(n),t:String(t)}).at(-1)!;
   close(step.distribution!.p[1],p1);assert.equal(value(step,'Hamiltonian Pauli terms'),2*pieces);
   close(value(step,'Per X term probability'),Math.abs(a)/(lambda*pieces),1e-6);
   close(value(step,'Random exponentials per sequence'),n);
@@ -89,4 +89,23 @@ test('Every offered NAND energy distinguishes the root on all offered trees',()=
   const steps=nand.run({d:d.value,pattern:pattern.value,energy:energy.value}),s=steps.at(-1)!;
   assert.equal(Number(value(s,'Ideal line transmission probability')>.5),value(s,'Parent bits'),JSON.stringify({d,pattern,energy}));
  }
+});
+
+test('qDRIFT shows a replayable sampled trajectory distinct from its ensemble',()=>{
+ const v={a:'-1',b:'2',terms:'4',n:'16',t:'0.5',seed:'17'};
+ const [one,avg]=drift.run(v);
+ const seq=one.rows!.find(r=>r.label==='Sequence (in applied order)')!.value.split(' → ');
+ assert.equal(seq.length,16);
+ const random=q.rng(17);
+ let state=q.ket0();
+ for(const term of seq){
+  const axis=random()<1/3?'−X':'Z',j=Math.floor(random()*4);
+  assert.equal(term,axis+j.toString(2).padStart(2,'0').replace(/0/g,'I').replace(/1/g,'Z'));
+  state=q.matVec(axis==='−X'?q.RX(-2*1.5/16):q.RZ(2*1.5/16),state);
+ }
+ state.forEach((z,i)=>{close(z.re,one.state![i].re);close(z.im,one.state![i].im);});
+ assert.equal(avg.title,'Average random circuit outcomes');
+ assert.deepEqual(drift.run(v),drift.run(v));
+ assert.notEqual(drift.run({...v,seed:'42'})[0].rows![0].value,one.rows![0].value);
+ assert.deepEqual(drift.run({...v,seed:'42'})[1],avg);
 });
