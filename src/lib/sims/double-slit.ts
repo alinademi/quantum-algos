@@ -104,7 +104,7 @@ export const mm = (x: number, digits: number): string => `${x.toFixed(digits)} m
 
 /** What the screen shows, in words. With `landed`, it starts with the photon count. */
 export function describe(d: number, marked: boolean, landed?: number): string {
-  const count = landed === undefined ? '' : `${landed.toLocaleString('en')} photon${landed === 1 ? '' : 's'} so far. `;
+  const count = landed === undefined ? '' : `${landed.toLocaleString('en')} simulated detection${landed === 1 ? '' : 's'} in window. `;
   return count + (marked
     ? `Slits ${mm(d, 2)} apart, and a marker records which slit each photon takes. The two paths can now be told apart, so their chances add, not their amplitudes. Nothing cancels, so the stripes vanish. What is left is the pattern of one slit alone: a broad band.`
     : `Slits ${mm(d, 2)} apart, and nothing records which slit each photon takes. The amplitudes for the two paths add, so they build up in some places and cancel in others: bright stripes about ${mm(stripeGap(d), 1)} apart.`);

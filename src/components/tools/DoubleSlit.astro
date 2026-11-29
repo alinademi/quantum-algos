@@ -14,14 +14,14 @@ const d0 = SPACING_UM.start / 1000;
     <canvas aria-hidden="true"></canvas>
     <figcaption>
       Simulated: green light ({Math.round(LAMBDA * 1e6)} nm), slits {WIDTH.toFixed(3)} mm wide, screen {SCREEN / 1000} m away, shown {Math.round(EDGE)} mm each side of center.
-      Each dot is one photon, landing at random with odds |amplitude|². Height only spreads the dots out.
-      Bars count photons per strip of screen; the line is the Born-rule prediction for that many. Only photons that land in this window are counted.
+      Equal coherent illumination of both slits, far-field and small-angle model; no real data. Each dot is a simulated detection sampled from the model, conditional on landing in this window. Vertical jitter is for display only.
+      Bars count detections per strip of screen; the line is the Born-rule prediction for that many.
     </figcaption>
   </figure>
 
-  <p class="count"><span class="doto" data-n>0</span> photons</p>
+  <p class="count"><span class="doto" data-n>0</span> detections in window</p>
   <div class="tool-controls">
-    <button class="btn btn-line" type="button" data-fire>Fire 1,000 more</button>
+    <button class="btn btn-line" type="button" data-fire>Sample 1,000 more</button>
     <label class="switch"><input type="checkbox" role="switch" data-mark /><span class="track" aria-hidden="true"></span>Mark which slit</label>
   </div>
   <div class="spacing">
@@ -123,7 +123,7 @@ const d0 = SPACING_UM.start / 1000;
       const controls = () => {
         const full = n + queue >= CAP;
         fire.disabled = full;
-        fire.textContent = n >= CAP ? 'The screen is full' : 'Fire 1,000 more';
+        fire.textContent = n >= CAP ? 'The screen is full' : 'Sample 1,000 more';
       };
 
       const finish = () => { busy = false; controls(); readout.textContent = describe(d, marked, n); };
