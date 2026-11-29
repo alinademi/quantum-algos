@@ -2,8 +2,8 @@
 description: "Find a spanning tree and count adjacency-oracle queries for a tiny graph."
 answer: "Quantum graph-query algorithms use search and minimum finding to reduce oracle calls for connectivity, minimum spanning trees and shortest paths, with costs depending on the graph access model."
 myth:
-  claim: "A quantum graph algorithm always runs faster on stored graph data."
-  truth: "Query savings depend on whether the input is an adjacency matrix or an adjacency list and on the costs of access and output."
+  claim: "The same quantum connectivity speedup applies to adjacency matrices and adjacency lists."
+  truth: "The two models have different query bounds; coherent access and output costs also matter."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -19,18 +19,18 @@ Imagine a map of towns whose roads are hidden. You can ask whether there is a ro
 
 With an adjacency-matrix oracle for an undirected graph, one query reveals whether an edge exists between two chosen vertices. Connectivity asks for the number of connected components, or just whether it is one. Breadth-first exploration maintains a set of visited vertices and queries for their unexplored neighbors.
 
-A classical breadth-first method can need order n² edge queries on n vertices. Using [Grover-style search](/learn/grover/) to find new neighbors can reduce the quantum query scale for connectivity to order n^(3/2). A minimum spanning tree selects edges of least total weight; single-source shortest paths minimize distances from one vertex. Quantum minimum finding helps choose cheap edges for both tasks. The lab counts exact classical edge queries and compares this scale. See [minimum finding](/learn/minimum-finding/) for a related search primitive. Changing to adjacency-list access changes the cost model.
+A classical breadth-first method can need order n² edge queries on n vertices. Using [Grover-style search](/learn/grover/) to find new neighbors can reduce the quantum query scale for connectivity to order n^(3/2). A minimum spanning tree selects edges of least total weight; single-source shortest paths minimize distances from one vertex. Quantum minimum finding helps choose cheap edges for both tasks. The lab counts exact classical edge queries, compares this scale, and shows an ideal Grover search for neighbors of vertex 0. See [minimum finding](/learn/minimum-finding/) for a related search primitive. Changing to adjacency-list access changes the cost model.
 
 </Depth>
 
 <Depth level="engineer">
 
-The lab runs a deterministic breadth-first exploration using a symmetric adjacency oracle and counts each queried entry, outputting a forest or connected spanning tree. It also reports the $n^{3/2}$ scale as a comparison for the quantum query model, not the measured cost of a quantum implementation. Outputting a full graph may require Ω(n²) bits.
+The lab runs a deterministic breadth-first exploration using a symmetric adjacency oracle and counts each queried entry, outputting a forest or connected spanning tree. It also reports the $n^{3/2}$ scale as a comparison for the quantum query model, not the measured cost of a quantum implementation. A separate ideal Grover neighbor search starts uniformly over the n−1 other vertices, marks those adjacent to vertex 0, and shows the success probability after a selected number of rounds. Outputting a full graph may require Ω(n²) bits.
 
 [Dürr et al. (2006)](https://arxiv.org/abs/quant-ph/0401091) give Θ(n^(3/2)) bounded-error quantum queries for connectivity and minimum spanning tree in the matrix model, versus Θ(n²) classical worst-case queries. For directed single-source shortest paths with nonnegative weights, they give O(n^(3/2) log^(3/2)n) queries and an Ω(n^(3/2)) lower bound. In the adjacency-array model with listed degrees and m edges, connectivity takes Θ(n), minimum spanning tree Θ(√(nm)), and the shortest-path upper bound is O(√(nm) log^(3/2)n). These are query counts, not end-to-end hardware runtimes.
 
 </Depth>
 
-<Lab title="Explore via edge queries" intro="Pick a graph with 4, 6 or 8 vertices; inspect classical forest edges, component count, actual queries and the theoretical quantum query scale.">
+<Lab title="Explore via edge queries" intro="Pick a graph with 4, 6 or 8 vertices; inspect classical forest edges, component count, actual queries and the theoretical quantum query scale; vary rounds in an ideal neighbor-search subproblem.">
   <GraphQueryTrail mode="graph-queries" />
 </Lab>
