@@ -1,6 +1,6 @@
 ---
 description: "Follow a quantum state evolving under a small Hamiltonian."
-answer: "Quantum Hamiltonian simulation approximates exp(−iHt) on a quantum device using resources that depend on the Hamiltonian access model, time and precision."
+answer: "Quantum Hamiltonian simulation approximates exp(−iHt) on a quantum device; bounded local interactions permit polynomial gate counts in system size, time and inverse error."
 myth:
   claim: "A simulator can print the entire wave function of a huge system."
   truth: "It evolves a quantum state; measurements estimate selected properties, not every amplitude."
@@ -11,15 +11,15 @@ import EvolutionCurve from '../../components/tools/EvolutionCurve.astro';
 
 <Depth level="kid">
 
-Imagine trying to predict how a tiny magnet will turn in a magnetic field. If another force pulls it in a different direction at the same time, the motion is no longer just one simple turn. A quantum computer can imitate the rules of the motion using its own quantum states. It can break a complicated change into many small steps, or use other clever ways to combine the rules. In the lab, pick the strengths of two forces and see how a single qubit changes over time. This example is small enough that we know the exact answer. Comparing to exact answers is how we learn whether a more complicated simulation can be trusted.
+Imagine trying to predict how a tiny magnet will turn in a magnetic field. If another force pulls it in a different direction at the same time, the motion is no longer just one simple turn. Feynman suggested using quantum machines to copy quantum motion. If forces only act on small groups of particles and are not too strong, a quantum computer can follow the motion with a gate count that may grow like the square or cube of the system size, instead of doubling for each extra particle. In the lab, pick the strengths of two forces and see how a single qubit changes over time. This small model has an exact solution, so it is a useful test.
 
 </Depth>
 
 <Depth level="student">
 
-A Hamiltonian H is a matrix encoding a system's energy and dynamics. For an isolated system with ħ = 1, the state changes by the unitary exp(−itH). The quantum simulation task is to implement this change approximately with a circuit, rather than calculate every amplitude on a classical machine.
+A Hamiltonian H is a matrix encoding a system's energy and dynamics. For an isolated system with ħ = 1, the state changes by the unitary exp(−itH). Feynman proposed using quantum systems to simulate other quantum systems; Lloyd showed that circuits can approximate this evolution for bounded local interactions using polynomially many gates in system size, time and inverse error.
 
-The lab uses H = aX + bZ. Each [Pauli operator](/learn/pauli/) creates rotation about a different axis. If b is zero, the probability of flipping a starting 0 state oscillates as sin²(at). Turning on b changes the frequency and can reduce the maximum transfer. Real many-body Hamiltonians have lots of terms. [Product formulas](/learn/trotter/) approximate their joint evolution using separate gates, while [qubitization](/learn/qubitization/) uses a different construction. Efficiency depends on access to H, time, accuracy and system structure.
+The lab uses H = aX + bZ. Each [Pauli operator](/learn/pauli/) creates rotation about a different axis. If b is zero, the probability of flipping a starting 0 state oscillates as sin²(at). Turning on b changes the oscillation rate and can reduce the maximum transfer. Real many-body Hamiltonians have lots of terms. [Product formulas](/learn/trotter/) approximate their joint evolution using separate gates, while [qubitization](/learn/qubitization/) uses a different construction. Efficiency depends on access to H, time, accuracy and system structure.
 
 </Depth>
 
@@ -27,7 +27,7 @@ The lab uses H = aX + bZ. Each [Pauli operator](/learn/pauli/) creates rotation 
 
 For $H=aX+bZ$, $H^2=(a^2+b^2)I$. Thus $e^{-itH}=\cos(rt)I-i\sin(rt)H/r$ with $r=\sqrt{a^2+b^2}$, using the identity at r=0. From |0⟩, the transition probability is $(a/r)^2\sin^2(rt)$. This is an exact toy model; generic many-body simulation requires approximations such as product formulas or qubitization.
 
-For H a sum of polynomially many bounded local terms, product-formula simulation is polynomial in qubit count, time and inverse error when each term evolution is efficient. A general n-qubit classical state vector has 2^n entries; special Hamiltonians and limited observables can be much easier. BQP-complete simulation instances do not prove an unconditional exponential runtime separation.
+[Lloyd (1996)](https://doi.org/10.1126/science.273.5278.1073) established Feynman's local simulation idea. For H a sum of polynomially many bounded local terms, product-formula simulation is polynomial in qubit count, time and inverse error when each term evolution is efficient. A general n-qubit classical state vector has 2^n entries; special Hamiltonians and limited observables can be much easier. BQP-complete simulation instances do not prove an unconditional exponential runtime separation.
 
 Prerequisites used by this method: [Rotation gates](/learn/rotations/), [Reading a circuit](/learn/circuits/), [Time evolution and Hamiltonians](/learn/time-evolution/).
 
