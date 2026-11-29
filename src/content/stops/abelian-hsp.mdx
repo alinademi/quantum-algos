@@ -1,6 +1,6 @@
 ---
 description: "See how Fourier sampling identifies the annihilator of a hidden subgroup."
-answer: "For a finite abelian group, the hidden subgroup problem asks for a subgroup H given a function constant on its cosets and distinct between cosets; Fourier samples generate its annihilator."
+answer: "The abelian hidden subgroup problem uses Fourier sampling to recover hidden symmetries of a function on a finite abelian group: the function is constant on each coset and distinct between cosets, and repeated samples generate its annihilator (the characters equal to one on the subgroup)."
 myth:
   claim: "Fourier sampling always outputs a generator of the hidden subgroup itself."
   truth: "It outputs characters trivial on the subgroup; classical algebra recovers the subgroup from enough samples."
@@ -12,28 +12,28 @@ import { lab } from '../../lib/sims/abelian-hsp.ts';
 
 <Depth level="kid">
 
-Imagine standing on a round necklace of beads. Some beads have identical colors, scattered in a repeating rhythm. You want to learn which moves around the necklace always keep the color unchanged. If the colors exactly match that rhythm, a quantum wave can reveal clues to the hidden moves. A wave with the right frequency adds up over those matching beads; waves with the wrong frequencies cancel out. Several problems that seemed unrelated turn out to have this shape, from hidden masks to repeating multiplication. Try different spacings in the lab. The peak spacing changes, and the starting point affects phases but not the peak locations. A large family of such puzzles uses the same mathematical idea.
+Imagine standing on a round necklace of beads. Some beads have identical colors, scattered in a repeating rhythm. You want to learn which moves around the necklace always keep the color unchanged. If the colors exactly match that rhythm, a quantum wave can reveal clues to the hidden moves. A wave with the right frequency adds up over matching beads; others cancel out. Reading these frequencies is Fourier sampling. Combine enough clues and you recover the hidden moves. This is the abelian hidden subgroup method. It unites Simon’s hidden bit mask, Shor’s factoring method, discrete logarithms (finding a hidden power), and Kitaev’s problem of finding moves that leave an object unchanged. Try different spacings in the lab. The peak spacing changes, and the starting point affects phases but not the peak locations. All these puzzles ask which moves leave a result unchanged.
 
 </Depth>
 
 <Depth level="student">
 
-A group is a set of moves that can be composed and undone. If the moves commute, the group is abelian. The hidden subgroup promise says a function has the same value exactly on each coset of a subgroup H. For a cyclic group of size 12 and H consisting of multiples of 3, the function is constant on the set 0, 3, 6, 9, then on its shifted copies.
+An abelian group is a set of reversible moves that commute. The hidden subgroup promise says a function has the same value exactly on each coset of a subgroup H. For a cyclic group of size 12 and H consisting of multiples of 3, the function is constant on the set 0, 3, 6, 9, and its shifts.
 
-A coherent query followed by measuring or ignoring the function label prepares or mixes uniform coset states. The [QFT](/learn/qft/) yields frequencies whose characters equal 1 on H. Here the peaks land at multiples of 4, whatever the coset shift. Repeated samples reveal the subgroup through group arithmetic. [Simon](/learn/simon/) and [discrete logarithm](/learn/discrete-log/) fit the same framework. Efficient group operations and a suitable oracle are part of the model.
+A coherent query followed by measuring or ignoring the function label prepares or mixes uniform coset states. The [QFT](/learn/qft/) yields frequencies whose characters equal 1 on H. Here the peaks land at multiples of 4, whatever the coset shift. Repeated samples reveal the subgroup through group arithmetic. [Simon](/learn/simon/), [Shor](/learn/shor/) (through order finding), [discrete logarithm](/learn/discrete-log/) and Kitaev’s abelian stabilizer problem fit this framework: they reveal moves preserving a function or object. Efficient group operations and a suitable oracle are part of the model.
 
 </Depth>
 
 <Depth level="engineer">
 
-With $G=\mathbb Z_N$ and $H=\{0,d,2d,\ldots\}$ for d dividing N, the coset $a+H$ Fourier amplitude is proportional to $e^{2\pi i ay/N}\sum_{h\in H}e^{2\pi i hy/N}$. It vanishes unless y is a multiple of N/d. More generally $H^\perp$ has size $|G|/|H|$; efficiently sampling enough generators and doing abelian group algebra recovers H. Requires an efficient group description and oracle.
+With $G=\mathbb Z_N$ and $H=\{0,d,2d,\ldots\}$ for d dividing N, the coset $a+H$ Fourier amplitude is proportional to $e^{2\pi i ay/N}\sum_{h\in H}e^{2\pi i hy/N}$. It vanishes unless y is a multiple of N/d. More generally, the Fourier sample is uniform on $H^\perp=\{\chi:\chi(h)=1\text{ for all }h\in H\}$, with size $|G|/|H|$. Taking O(log |G|) independent samples suffices with constant success probability to generate it; taking its annihilator recovers H. Requires an efficient group description and oracle.
 
 For efficiently presented finite abelian groups, polynomially many group/oracle operations in log |G| and polynomial abelian postprocessing suffice using efficient QFTs. Classical costs are problem-dependent: Simon's oracle has an exponential query separation, while integer factoring is compared to known classical methods rather than a proven time lower bound.
 
-Prerequisites used by this method: [Groups](/map/#groups). Simon, Shor’s order finding and discrete logarithms are special cases of the abelian HSP framework; Kitaev’s abelian stabilizer problem also uses character/phase sampling.
+Prerequisites used by this method: [Groups](/map/#groups). Simon hides the two-element subgroup generated by s under XOR. Shor’s order finding hides the period subgroup rℤ (with a finite Fourier register approximating its frequencies). For a cyclic group generated by g, discrete log h = gˢ hides the kernel of (a,b) ↦ gᵃh⁻ᵇ. [Kitaev’s abelian stabilizer algorithm (1995)](https://arxiv.org/abs/quant-ph/9511026) likewise finds the subgroup of actions leaving an object fixed.
 
 </Depth>
 
-<Lab title="Read the annihilator" intro="Select a cyclic subgroup and coset; compare the original support with its Fourier distribution.">
+<Lab title="Read the annihilator" intro="Select a cyclic subgroup and coset. The model starts after coset selection and displays ideal support and Fourier probabilities. Run shots to sample either distribution.">
   <GateLab id="abelian-hsp" lab={lab} />
 </Lab>
