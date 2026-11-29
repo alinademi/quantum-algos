@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/differential-equations.ts';
+import OdeComparison from '../../components/tools/OdeComparison.astro';
 
 <Depth level="kid">
 
-A moving dot can be predicted by taking tiny steps. Smaller steps often make a better forecast.
+Imagine watching a hot drink cool. You know the rule for how quickly its temperature difference from the room shrinks, but want to predict the whole curve. You can estimate its future one tiny step at a time. Each step uses the last value and the rule. Make the steps shorter and compare the prediction with the smooth solution. Quantum algorithms sometimes turn all these steps into one mathematical system of equations, then prepare a wave describing the solution history. The lab follows a small cooling-like rule with ordinary arithmetic so you can see discretization error. Even if a quantum method helps prepare a history state, reading every time value from it is a different task.
 
 </Depth>
 
 <Depth level="student">
 
-Quantum ODE algorithms can encode a history of time steps into a linear system, then use quantum linear-system methods. A normalized history state is not a classical time series.
+A differential equation specifies how a quantity changes with time, not its value at every time. For y′ = −ay and y(0) = 1, the exact answer is exp(−at). Forward Euler approximates this by steps yⱼ₊₁ = (1−ah)yⱼ, where h is the step length.
+
+Stack these equations, including the initial condition, into one linear system with the discrete history as its unknown vector. In the lab, solve it by classical forward substitution, then compare to the exact curve. Coarser steps are less accurate and can be unstable for other settings. Quantum [linear-system methods](/learn/linear-solvers/) can prepare normalized history states under suitable conditions, and [simulation](/learn/simulation/) methods offer other routes. Discretization, conditioning, input preparation and reading useful output are all part of the cost.
 
 </Depth>
 
@@ -29,5 +30,5 @@ For $y'=-ay$, forward Euler gives $y_{j+1}=(1-ah)y_j$. The lower-bidiagonal syst
 </Depth>
 
 <Lab title="Discretization benchmark" intro="Vary decay rate and number of steps. Compare the discrete solution to the analytic value.">
-  <GateLab id="differential-equations" lab={lab} />
+  <OdeComparison />
 </Lab>
