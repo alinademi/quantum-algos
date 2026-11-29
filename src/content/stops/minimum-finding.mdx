@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/minimum-finding.ts';
 
 <Depth level="kid">
 
-Keep one number from a list as your best guess. Ask the quantum search to look only for numbers smaller than it. If one is found, replace your guess. Over time the threshold drops. A failed search is not automatically proof that the guess is the minimum.
+Imagine a long row of sealed envelopes, each containing a number. Pick one envelope and remember its number. Now search for an envelope containing a smaller number. If you find one, replace your remembered number and search again. Your target changes every time you improve the answer. Soon there may be very few smaller numbers left, which makes the search harder. A quantum search can help find a smaller number without checking every envelope. In the lab, pick a starting number and see which positions beat it. Try starting at a minimum: no position can improve it. The difficult part of the full algorithm is knowing how to schedule searches when you do not know how many better choices remain.
 
 </Depth>
 
 <Depth level="student">
 
-The minimum finder starts from a random index and repeatedly uses quantum search over indices whose values are strictly below the current value. A randomized search schedule handles the unknown number of smaller items. The lab shows one threshold search over eight values with ties.
+The goal is to find an index of the minimum value in an unsorted list using a value oracle. Start from a random candidate y. Define a new phase test that marks every i whose value is strictly smaller than the value at y. Use [Grover search](/learn/grover/) to look for one of them, then measure and check it.
+
+For an example with tied minima, once either minimum is selected no index is marked. Before that happens, the number of marks changes with the threshold, so the search cannot assume it knows the best round count. A randomized search schedule is needed, as in [amplitude amplification](/learn/amplitude-amplification/). Durr and Hoyer's procedure has bounded error and expected query cost of order √N. The lab shows one threshold search, not its complete adaptive scheduling.
 
 </Depth>
 
