@@ -28,6 +28,8 @@ Unlike a [Trotter formula](/learn/trotter/), a step does not have to visit every
 
 The one-step channel is $\mathcal E(\rho)=\sum_j |h_j|U_j\rho U_j^\dagger/\lambda$, with $U_j=\exp[-i\,\mathrm{sgn}(h_j)P_j\lambda t/N]$. Under the usual norm assumptions, the diamond-norm error scales as $O(\lambda^2t^2/N)$; term count is absent from that bound but λ and sampling implementation matter. Averages may be mixed.
 
+To target diamond-norm error ε, N=O(λ²t²/ε) random term exponentials suffice in the averaged-channel model; each sampled term must be generated and implemented efficiently. Deterministic first-order formulas scale with term count and commutators; neither bound alone guarantees better wall-clock cost or classical advantage.
+
 </Depth>
 
 <Lab title="Sample Hamiltonian terms" intro="Change weights and random-step count; compare the exact averaged channel with ideal evolution.">
