@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/gibbs-sampling.ts';
 
 <Depth level="kid">
 
-Think of two energy shelves. When the temperature is high the shelves are almost equally likely. When it is low, the lower shelf dominates. A thermal-state sampler should produce those odds without claiming that one pure qubit becomes mixed by itself.
+Imagine balls in two baskets, one lower than the other. At a very warm temperature, the system can fairly often have the higher energy. As it gets colder, the lower-energy basket becomes more likely. Quantum systems have energy levels too, and a thermal description gives weights to those levels based on temperature. If the levels are separated by a large gap, the higher one becomes unlikely more quickly. In the lab, change the gap and the inverse temperature. Notice that zero inverse temperature gives equal odds here, while large inverse temperature favors the lower level. The balls picture stands for a mixture of quantum states, not particles literally rolling downhill or solving an optimization problem for free.
 
 </Depth>
 
 <Depth level="student">
 
-For energies 0 and Δ and inverse temperature β≥0, the excited probability is exp(−βΔ)/(1+exp(−βΔ)). At zero inverse temperature both levels are equally likely. At large βΔ excitation is suppressed. Quantum algorithms must reproduce the full thermal state, not just one outcome histogram.
+For a system in thermal equilibrium at inverse temperature β, the Gibbs state is proportional to exp(−βH). Normalize by the sum of those energy weights. With energies 0 and Δ, the ground and excited weights are 1 and exp(−βΔ), respectively.
+
+At β = 0, the two levels occur equally; with positive gap and large β, excitation becomes rare. The lab computes the exact diagonal [density matrix](/learn/density-matrix/), and shows its mean energy and purity. A mere energy histogram does not capture all possible features of a general quantum state in other measurement bases. Preparing a true Gibbs state of a large interacting Hamiltonian is the task; costs depend on access, precision, temperature and model. Compare [ground-state preparation](/learn/ground-state-prep/), which targets low-energy weight rather than a prescribed thermal distribution.
 
 </Depth>
 
