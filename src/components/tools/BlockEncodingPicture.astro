@@ -1,0 +1,26 @@
+---
+import AlgorithmControls from './AlgorithmControls.astro';
+import {lab} from '../../lib/sims/block-encoding.ts';
+---
+<qce-block-encoding-picture class="tool algorithm-tool">
+ <AlgorithmControls lab={lab}/>
+ <svg class="algorithm-picture" role="img" aria-label="Four-by-four block unitary with encoded top-left block outlined" viewBox="0 0 340 290"></svg>
+ <p class="algorithm-status tool-readout" aria-live="polite"></p><dl class="algorithm-data"></dl>
+ <p class="note">Upper-left block: desired diagonal matrix A. Other blocks keep the full operation unitary. The helper-zero probability is not generally one; the displayed block action is unnormalized.</p>
+</qce-block-encoding-picture>
+<script>
+ import {lab} from '../../lib/sims/block-encoding.ts';
+ import {block} from '../../lib/sims/algorithm-hamiltonian.ts';
+ import {connect,select,put,textAt,signal,hot,ink,rule,paper,rows,fmt} from '../../lib/algorithm-ui.ts';
+ import {row,complex} from '../../lib/sims/gate-lab.ts';
+ class BlockEncodingPicture extends HTMLElement{connectedCallback(){const s=select<SVGSVGElement>(this,'svg');connect(this,lab,v=>{
+  const u=block(+v.a,+v.b),end=lab.run(v).at(-1)!;s.replaceChildren();const cell=55,L=62,T=40;
+  for(let i=0;i<4;i++){textAt(s,L+(i+.5)*cell,T-9,i.toString(2).padStart(2,'0'));textAt(s,L-8,T+(i+.5)*cell+4,i.toString(2).padStart(2,'0'),'end');
+   for(let j=0;j<4;j++){put(s,'rect',{x:L+j*cell,y:T+i*cell,width:cell,height:cell,fill:paper,stroke:rule});textAt(s,L+(j+.5)*cell,T+(i+.5)*cell+4,fmt(u[i][j].re));}}
+  put(s,'rect',{x:L,y:T,width:2*cell,height:2*cell,fill:'none',stroke:signal,'stroke-width':4});textAt(s,170,15,'Blue outline: encoded A');
+  const info=end.rows!.filter(r=>!r.label.startsWith('Matrix row'));
+  select(this,'.algorithm-status').textContent='A has diagonal entries '+v.a+' and '+v.b+'. '+info.map(r=>r.label+': '+r.value).join('; ')+'.';
+  rows(select(this,'dl'),[...info,...u.map((r,i)=>row('Unitary row '+i,r.map(complex).join(', ')))]);
+ });}}
+ if(!customElements.get('qce-block-encoding-picture'))customElements.define('qce-block-encoding-picture',BlockEncodingPicture);
+</script>

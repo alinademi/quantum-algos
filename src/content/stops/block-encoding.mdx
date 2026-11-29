@@ -7,27 +7,28 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
-import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/block-encoding.ts';
+import BlockEncodingPicture from '../../components/tools/BlockEncodingPicture.astro';
 
 <Depth level="kid">
 
-Imagine a larger reversible machine with two exits. One exit carries exactly the transformed wave you wanted, scaled down so that all exits together keep total probability. A small matrix can be hidden inside a larger reversible matrix.
+Imagine a machine that makes two separate parts of a wave weaker by different amounts. A normal quantum operation cannot just make the wave disappear, because it must preserve its total size. Add a helper wire, though, and the missing part can move into a second section instead. Looking only at the first section reveals the original weakening rule. The whole machine still preserves the total wave. In the lab, set one of the two entries to zero and inspect where its part goes. When you measure the helper, some outcomes may not give the desired action. The trick is to store the smaller rule inside a bigger legal operation, not to ignore the missing part.
 
 </Depth>
 
 <Depth level="student">
 
-For a real diagonal contraction A with entries between −1 and 1, let B be diagonal with entries √(1−a_i²). Use the block matrix with rows (A,B) and (B,−A). It is unitary. Start the helper at 0; the 0 block applies A.
+Many algorithms need a matrix A that is not unitary. A block encoding embeds a scaled A into part of a larger unitary U. Prepare extra helper qubits at zero. The block connecting helper-zero input to helper-zero output equals A divided by a normalization α.
+
+For the lab's real diagonal A with entries between −1 and 1, let each complementary entry be √(1−aᵢ²). Pair the two amounts so the full unitary preserves probability. Inspect the helper-zero sector: its amplitudes are exactly A times the input amplitudes with α = 1. Seeing that sector is not the same as preparing its normalized state with certainty. A [linear combination of unitaries](/learn/lcu/) can construct block encodings; [qubitization](/learn/qubitization/) and [QSVT](/learn/qsvt/) turn them into powerful polynomial transformations.
 
 </Depth>
 
 <Depth level="engineer">
 
-The defining equation is $(\langle0^a|\otimes I)U(|0^a\rangle\otimes I)=A/\alpha$ for an exact encoding. Here α=1, $U=\begin{pmatrix}A&B\\B&-A\end{pmatrix}$ with $B^2=I-A^2$ and [A,B]=0. The probability of helper 0 is the squared norm of the encoded action. The lab shows the whole state, including the other block.
+The defining equation is $(\langle0^a|\otimes I)U(|0^a\rangle\otimes I)=A/\alpha$ for an exact encoding. Here α=1, $U\text{ has block rows }(A,B)\text{ and }(B,-A)$ with $B^2=I-A^2$ and [A,B]=0. The probability of helper 0 is the squared norm of the encoded action. The lab shows the whole state, including the other block.
 
 </Depth>
 
 <Lab title="Hide a diagonal contraction" intro="Choose both diagonal entries and an input; verify the larger matrix and helper odds.">
-  <GateLab id="block-encoding" lab={lab} />
+  <BlockEncodingPicture />
 </Lab>
