@@ -12,13 +12,15 @@ import { lab } from '../../lib/sims/szegedy-walk.ts';
 
 <Depth level="kid">
 
-An ordinary walker chooses a neighbor using odds. A quantum version keeps the square roots of those odds as amplitudes. Reflect about the ways one step could start, then about the ways it could end. This produces a reversible wave on pairs of positions.
+Imagine a map where a walker has a different menu of next moves depending on the room. Some rooms offer two equal choices, others often tell the walker to stay. Instead of picking a move and forgetting the choices, make a wave on the set of possible directed moves. A mirror can reflect the wave about the pattern of moves leaving a room; a second mirror uses moves coming into that room. The two mirrors together make a quantum walk. In the lab, change how often the ordinary walker stays in place, then look at the coherent edge probabilities. They do not behave like ordinary repeated coin tosses. The mirror construction is useful because it connects two kinds of walk mathematically.
 
 </Depth>
 
 <Depth level="student">
 
-For a symmetric transition matrix P, prepare |a_x⟩=|x⟩Σ_y√Pxy|y⟩, and |b_y⟩ with registers exchanged. Their overlaps are Pxy. Apply reflections about the spans of these sets. The product is unitary; measuring position after every step is not the original classical chain.
+A Markov chain has a transition matrix P, whose row entries give probabilities of the next state. For the symmetric case used here, form a normalized quantum state for each starting vertex, using square roots of that row's probabilities as amplitudes on an edge register.
+
+Reflect about the span of the outgoing edge states. Then reflect about the corresponding span formed by exchanging the two registers. These two reflections define the Szegedy walk, a unitary built from a classical chain rather than a classical step with hidden measurements. Its eigenphases depend on the singular values of the chain's discriminant matrix. Try different stay probabilities in the four-cycle lab. This spectral connection supports [quantum walk search](/learn/spatial-search/) and [Markov-chain speedups](/learn/markov-speedup/), under suitable preparation, update and checking costs.
 
 </Depth>
 
