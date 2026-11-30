@@ -1,0 +1,35 @@
+---
+description: "Explain cryptographic tests of quantum computational ability."
+answer: "Proofs of quantumness let a classical verifier distinguish a capable quantum prover from efficient classical provers under stated computational assumptions or oracle models."
+myth:
+  claim: "Passing a proof of quantumness verifies every computation the device runs."
+  truth: "It tests a specific challenge protocol, not every result."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/proofs-of-quantumness.ts';
+
+<Depth level="kid">
+
+A locked pair of boxes hides two matching keys. A judge gives a challenge that a wave-based solver can answer without opening both boxes. A regular solver should struggle, provided the locks are strong. The picture breaks because security depends on a precise computational assumption and challenge protocol, not magic locks.
+
+</Depth>
+
+<Depth level="student">
+
+Brakerski and colleagues use trapdoor claw-free functions: two hard-to-find inputs map to the same output. A quantum prover can prepare a superposition of the pair and answer certain interference challenges. A classical verifier can use its trapdoor to check them. A toy pair 0011 and 1010 gives XOR 1001; challenge 1000 has dot product 1 modulo two. Classical guessing this bit succeeds half the time if it is uniform and hidden. Actual security is subtler than a guess. Yamakawa and Zhandry give verifiable advantage in a random-oracle model. Neither is a general guarantee that a quantum program was run correctly; see [sampling arguments](/learn/supremacy-arguments/).
+
+</Depth>
+
+<Depth level="engineer">
+
+A proof of quantumness specifies completeness for an efficient honest quantum prover and a soundness bound against efficient classical provers, in an explicit security model. Brakerski et al. use trapdoor claw-free functions based on hardness of Learning With Errors; a superposition over a claw (x₀,x₁) supports a Hadamard-basis relation involving d·(x₀⊕x₁) mod 2. The actual adaptive-hardcore-bit condition, basis challenge, good-set restrictions and statistical analysis are essential ([Brakerski et al.](https://arxiv.org/abs/1804.00640)). Yamakawa–Zhandry (2022) construct classically checkable relation tasks and proofs relative to a random oracle; concrete hash instantiations are not unconditional. The lab only computes a toy parity relation given the secret pair, not secure functions, soundness or a proof protocol.
+
+</Depth>
+
+<Lab title="Check a toy parity challenge" intro="Choose one known claw pair and a challenge. Compute its binary dot product." model="Classical demo" notShown="A trapdoor claw-free function, quantum prover or security guarantee.">
+  <Guess {...guess} />
+  <MathLab id="proofs-of-quantumness" lab={mathLab} />
+</Lab>
