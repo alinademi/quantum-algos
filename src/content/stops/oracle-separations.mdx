@@ -1,0 +1,35 @@
+---
+description: "Separate black-box complexity results from ordinary class separations."
+answer: "Oracle worlds exist where BQP is not contained in BPP or even PH, but the corresponding unrelativized separations remain open."
+myth:
+  claim: "An oracle separation proves BQP is outside NP without an oracle."
+  truth: "An oracle is extra black-box access shared by both models."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/oracle-separations.ts';
+
+<Depth level="kid">
+
+Two players ask a mystery machine questions. One can ask with quantum waves. Some special machines let that player win with many fewer calls, but say nothing definite about playing without the machine. The picture breaks because queries are coherent operations, not spoken questions.
+
+</Depth>
+
+<Depth level="student">
+
+[Simon](/learn/simon/) hides a nonzero XOR mask on n-bit inputs. Quantum sampling needs order n calls while classical randomized search needs order 2^(n/2) calls for constant success. At n=8, seven independent samples have full rank with probability about 0.29. Recursive Fourier sampling gives another superpolynomial oracle separation from BPP. Raz and Tal proved an oracle where BQP is outside PH, which contains NP and BPP. This is not a separation of ordinary classes.
+
+</Depth>
+
+<Depth level="engineer">
+
+Classes BQPᴼ, BPPᴼ and PHᴼ permit access to the same oracle O. Bernstein and Vazirani (1997) give a superpolynomial separation with recursive Fourier sampling, Simon (1997) an exponential query separation under a two-to-one XOR promise. For nonzero mask s, each Fourier sample is uniform on s⊥ over F₂, dimension d=n−1. With m≥d samples, full-rank probability is $\prod_{j=0}^{d-1}(1-2^{j-m})$; it is zero for m &lt; d. For k uniformly random distinct classical inputs, no collision has probability ∏ⱼ(N−2j)/(N−j) for j=0,…,k−1 until k>N/2, N=2ⁿ. This compares one random strategy, not a proof of the lower bound. Raz and Tal (2019) construct O with BQPᴼ not contained in PHᴼ; the result implies separation from NPᴼ and BPPᴼ. The ordinary relations remain open. See de Wolf §3.3.2 and Bernstein–Vazirani §8.4.
+
+</Depth>
+
+<Lab title="Compare Simon sampling chances" intro="Compute full-rank and random distinct-input collision probabilities." model="Ideal probabilities" notShown="An actual oracle or the classical lower-bound proof.">
+  <Guess {...guess} />
+  <MathLab id="oracle-separations" lab={mathLab} />
+</Lab>
