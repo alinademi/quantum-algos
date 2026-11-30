@@ -1,0 +1,85 @@
+---
+description: "Chips read a qubit with a resonator and amplifiers; ions and atoms by the light they scatter. Compare overlap error, decay and readout time."
+answer: "Readout turns a qubit state into a classical signal: a resonator shift read through amplifiers on superconducting chips, scattered photons (fluorescence) for ions and atoms. Readout error is not gate error, and it has separate parts: signal overlap, decay or pumping during the readout, and flips caused by the readout itself."
+myth:
+  claim: "The longer you read out a qubit, the more accurate the result."
+  truth: "Longer averaging shrinks the overlap of the two signals, but the qubit can decay while you look. In the lab at signal strength 60, raising the readout time from 0.01 T1 to 0.02 T1 lowers the fidelity from about 99.2% to about 99.0%."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/readout.ts';
+
+<Depth level="kid">
+
+A qubit is far too small to look at. So we let it nudge something bigger, and then we listen to that.
+
+On a chip, the qubit sits next to a tiny microwave box, a bit like a bell. If the qubit is 0, the bell rings at one pitch. If it is 1, the pitch is a little different. We send in a very faint tone and listen to what comes back. The change is so faint that special amplifiers must boost it first.
+
+An ion or an atom is read in another way. We shine light that the particle scatters only when it is in one of the two states. In that state it glows, and a camera or detector counts the light. In the other state it stays dark.
+
+The picture breaks in three places. The signal is noisy, so a short look can give the wrong answer. A qubit that starts as 1 can fall to 0 while you are still listening. And the probe itself can push the qubit. Looking longer helps with the noise, but gives the qubit more time to fall. This is a different problem from a mistake in a gate.
+
+</Depth>
+
+<Depth level="student">
+
+**Chips (superconducting qubits).** A transmon is coupled to a microwave resonator. The two are kept far apart in frequency, which is called the dispersive regime. Then the resonator frequency depends on the qubit state: it sits at $\omega_r+\chi$ for one state and $\omega_r-\chi$ for the other, so the two differ by $2\chi$. A probe tone near the resonator frequency comes back with a different phase for each state. This signal is weak, so it passes through a quantum-limited parametric amplifier first. The apparatus averages the amplified signal over a time $\tau$ to get one number. The numbers for $|0\rangle$ and $|1\rangle$ form two noisy blobs, and a threshold between them assigns the result. See [Blais et al. (2021), §V.C](https://arxiv.org/abs/2005.12667) and [Krantz et al. (2019), §V](https://arxiv.org/abs/1904.06560).
+
+**Ions and atoms.** A laser scatters photons from the qubit state that is "bright", while the "dark" state scatters almost none. The detector counts photons for a set time and a threshold on the count assigns the result ([Bruzewicz et al. (2019), §III.C](https://arxiv.org/abs/1904.04178)). Small example, using the Poisson counts of their Fig. 7: a bright ion gives 20 photons on average and a dark ion gives 1 from background. Call the ion bright if the count is 7 or more. Then a dark ion is called bright with chance about 0.008%, and a bright ion is called dark with chance about 0.026%. Neutral atoms are also read by fluorescence imaging. [Bluvstein et al. (2023)](https://arxiv.org/abs/2312.03982) first push out atoms in one hyperfine state, then image the rest (about 50 photons per atom). A lost atom then reads like a pushed-out one, so loss counts as a readout error: a fit gives over 99.9%, but they quote about 99.8% because loss is hidden (Methods).
+
+**Three kinds of readout error, kept apart.**
+
+1. Assignment error from overlap: the two blobs (or count distributions) overlap. It shrinks as you collect more signal.
+2. Error from readout time: during the readout a chip qubit in $|1\rangle$ can decay to $|0\rangle$ (energy decay, time [T1](/learn/t1-t2/)), and a bright ion can be pumped into a dark state. This error grows with the readout time.
+3. Measurement-induced state change: a stronger probe gives signal faster, but can itself flip the qubit or push it out of the two-level space.
+
+Small example from the lab model. Take a gap of 6 noise widths between the two averages and a threshold in the middle. Each state is then 3 widths from the threshold, and the chance of a noise tail beyond it is about 0.135%. Now let the readout last 0.01 T1. A qubit in $|1\rangle$ decays before the end with chance $1-e^{-0.01}\approx 0.995\%$. It is mostly misread if it decays in the first half, about 0.5%. Decay is the larger error here.
+
+**Fidelity has two common definitions.** [Walter et al. (2017)](https://arxiv.org/abs/1701.06933) use $F=1-P(e|g)-P(g|e)$, where $P(x|y)$ is the chance of reading $x$ when $y$ was prepared. Here g is $|0\rangle$ and e is $|1\rangle$. Other papers quote the average assignment fidelity $1-\tfrac12[P(e|g)+P(g|e)]$, which is higher unless $F=1$. In Walter et al. a readout with $F=98.42\%$ has average assignment fidelity about $99.2\%$, a number the paper quotes too. Check which one a number means.
+
+**Examples (dated, not records).** Walter et al. (2017, ETH Zurich): one transmon with $T_1=7.6\ \mu$s, a Purcell filter and a parametric amplifier gave $F=98.25\pm0.05\%$ in 48 ns, and $F=99.2\%$ in 88 ns with higher amplifier gain. Harty et al. (2014): a $^{43}$Ca$^+$ ion in a room-temperature surface trap had a combined state preparation and readout error of $6.8(5)\times10^{-4}$. [Bluvstein et al. (2023)](https://arxiv.org/abs/2312.03982): $^{87}$Rb atoms were imaged for 500 µs with readout fidelity about 99.8%, in a separate readout zone, with error probability of order $10^{-3}$ on the other qubits that were not read.
+
+A readout error is not a gate error. It is paid when a qubit is measured, not when a gate runs. It can be measured and partly undone in the counts: see [readout error mitigation](/learn/readout-mitigation/).
+
+</Depth>
+
+<Depth level="engineer">
+
+**Superconducting qubit, dispersive readout.** In the dispersive limit the qubit and resonator Hamiltonian reduces to a resonator frequency pulled by $\pm\chi$ by the qubit state. For a transmon with detuning $\Delta=\omega_q-\omega_r$, coupling $g$ and anharmonicity $\alpha$, [Walter et al. (2017), Eq. 3](https://arxiv.org/abs/1701.06933) give, to leading order and for $g\ll|\Delta|$ and $g\ll|\Delta+\alpha|$ (outside the straddling regime),
+
+$$
+\chi=\frac{g^2}{\Delta}\,\frac{\alpha}{\Delta+\alpha},\qquad n_{\rm crit}=\frac{\Delta^2}{4g^2}.
+$$
+
+The dispersive treatment holds for mean photon number $\bar n\ll n_{\rm crit}$. Their device had $g/2\pi=208$ MHz, $\Delta/2\pi\approx1.56$ GHz and $\alpha/2\pi=-340$ MHz, so $n_{\rm crit}\approx14$, and the optimal drive was $\bar n=2.5$ photons. They report $\chi/2\pi=-7.9$ MHz; the leading-order Eq. 3 gives $-7.7$ MHz with these numbers. The signal rate depends on the ratio $|\chi|/\kappa_{\rm eff}$ with $\kappa_{\rm eff}$ the effective resonator linewidth. In their Fig. 4 a ratio of 0.5 gives more signal for integration times above about 50 ns, so they chose 0.2 for shorter ones. The signal passes through a phase-sensitive parametric amplifier (a Josephson parametric dimer) with measurement efficiency $\eta$ of 0.66 in the main runs and 0.75 at the higher gain used for the 99.2% result. A Purcell filter suppresses the qubit's decay through the resonator's own loss.
+
+**Neutral atoms.** State-selective readout first removes atoms in one hyperfine state with resonant light, then images those that remain. Loss and push-out look the same, so atom loss sets a floor on readout fidelity ([Bluvstein et al. (2023)](https://arxiv.org/abs/2312.03982), Methods).
+
+**Lab model (toy, not a device).** The averaged signal $q$ has Gaussian noise of equal width for both states. Let $D$ be the gap between the two means in noise widths. For white noise $D=D_1\sqrt{\tau/T_1}$, where $D_1$ is the gap after a time $T_1$. A midpoint threshold gives, with $Q$ the normal tail and $a=\tau/T_1$,
+
+$$
+P(1|0)=Q(D/2),\qquad
+P(0|1)=e^{-a}\,Q(D/2)+\int_0^{a}e^{-s}\,\Phi\!\big(D(\tfrac12-\tfrac sa)\big)\,ds,
+$$
+
+where $\Phi=1-Q$ is the normal cumulative distribution. In the integral, a qubit decays at time $s$ (in units of $T_1$) and the average then has mean $D\,s/a$ above the ground mean. Then $F=1-P(1|0)-P(0|1)$. For large $D$ the second error tends to $1-e^{-a/2}\approx \tau/2T_1$: the qubit must survive to the middle of the window. For $\tau=0.01\,T_1$ and $D_1=60$ the lab gives $F\approx99.23\%$. At $0.002\,T_1$ it gives $81.95\%$ (overlap dominates) and at $0.3\,T_1$ it gives $86.07\%$ (decay dominates). Assumptions: boxcar average, white noise, no thermal population, ideal preparation, one decay at most, no measurement-induced flips. A weighted or nonlinear filter does better: [Gambetta et al. (2007)](https://arxiv.org/abs/cond-mat/0701078) show that to reach 90% fidelity a boxcar filter needs a signal-to-noise ratio of about 30 in a time $T_1$, but the optimal nonlinear filter about 18.
+
+**Measurement-induced state change.** Dispersive readout is meant to be close to quantum non-demolition, but a strong drive breaks that. [Sank et al. (2016)](https://arxiv.org/abs/1606.05721) found transitions that can push a transmon out of the two-level subspace, at particular photon numbers. They explain them by level crossings in the Jaynes-Cummings ladder, driven by terms the rotating-wave approximation drops. Walter et al. see the same trade-off: the overlap error falls steadily with drive power, but the total error has a minimum at $\bar n=2.5$ and then rises. At 56 ns they attribute 76% of the excited-state error to $T_1$ and the rest to measurement-induced mixing, as an upper bound. The lab does not model this effect.
+
+**Ion fluorescence.** With bright and dark Poisson means $\lambda_b$ and $\lambda_d$ and a threshold $k$ (call bright if the count is at least $k$), the two errors are
+
+$$
+P(\text{bright}\,|\,\text{dark})=1-\sum_{j<k}\frac{e^{-\lambda_d}\lambda_d^{\,j}}{j!},\qquad
+P(\text{dark}\,|\,\text{bright})=\sum_{j<k}\frac{e^{-\lambda_b}\lambda_b^{\,j}}{j!}.
+$$
+
+For $\lambda_b=20$, $\lambda_d=1$, $k=7$ these are $8.3\times10^{-5}$ and $2.6\times10^{-4}$. They fall quickly with more photons, but a longer exposure raises the chance of decay or pumping out of the bright cycle ([Bruzewicz et al. (2019), §III.C](https://arxiv.org/abs/1904.04178)). In [Harty et al. (2014)](https://arxiv.org/abs/1403.1524) the qubit state is moved by microwave pulses and optical shelving before fluorescence is counted. This readout is not quantum non-demolition, so preparation and readout error cannot be separated by repeating it. The authors measured the combined error $6.8(5)\times10^{-4}$ over 150 000 preparations of each state, and estimated about $2\times10^{-4}$ for preparation and $5\times10^{-4}$ for readout from their error budget.
+
+</Depth>
+
+<Lab title="Overlap error against decay" intro="Choose a readout time and a signal strength. See the overlap error fall and the decay error grow as you read for longer." model="Math calculation" notShown="Not a device. No measurement-induced state change, thermal population, drawn shots, ion or atom fluorescence, or amplifier model. A boxcar average with white noise and one possible decay.">
+  <Guess {...guess} />
+  <MathLab id="readout" lab={mathLab} />
+</Lab>
