@@ -241,12 +241,12 @@ test('order line: |q0 q1 q2> on the left, |q2 q1 q0> on the right', () => {
 });
 
 test('state line: product form, then written out with zero terms left out', () => {
-  assert.equal(m.stateText(['1', '0', '+'], 'left'), '|1⟩|0⟩|+⟩ = 0.71|100⟩ + 0.71|101⟩');
-  assert.equal(m.stateText(['1', '0', '+'], 'right'), '|+⟩|0⟩|1⟩ = 0.71|001⟩ + 0.71|101⟩');
+  assert.equal(m.stateText(['1', '0', '+'], 'left'), '|1⟩|0⟩|+⟩ ≈ 0.71|100⟩ + 0.71|101⟩');
+  assert.equal(m.stateText(['1', '0', '+'], 'right'), '|+⟩|0⟩|1⟩ ≈ 0.71|001⟩ + 0.71|101⟩');
   assert.equal(m.stateText(['+', '+'], 'left'), '|+⟩|+⟩ = 0.50|00⟩ + 0.50|01⟩ + 0.50|10⟩ + 0.50|11⟩');
   assert.equal(m.stateText(['1', '1'], 'left'), '|1⟩|1⟩ = |11⟩');
   assert.equal(m.stateText(['0'], 'left'), '|0⟩');
-  assert.equal(m.stateText(['+'], 'right'), '|+⟩ = 0.71|0⟩ + 0.71|1⟩');
+  assert.equal(m.stateText(['+'], 'right'), '|+⟩ ≈ 0.71|0⟩ + 0.71|1⟩');
   every((s, o) => {
     const st = m.registerState(s, o);
     assert.equal(m.ketText(st).split(' + ').length, st.filter((a) => !m.isZero(a)).length);
@@ -288,3 +288,6 @@ test('readout always states the right number of amplitudes, and says "None gave"
     assert.ok(!/NaN|undefined|Infinity/.test(t));
   });
 });
+
+import { guess as auditGuess } from "./multi-qubit.ts";
+test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "8"));

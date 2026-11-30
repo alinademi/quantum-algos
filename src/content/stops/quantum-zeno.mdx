@@ -3,9 +3,11 @@ description: "Measure a slowly turning qubit often and it barely changes. That i
 answer: "The quantum Zeno effect is the slowing of a quantum change by frequent projective measurement. A qubit that slowly turns from 0 to 1, checked often with 0 or 1 measurements, almost always reads 0, and each such result puts it back at 0, so it stays near where it started."
 myth:
   claim: "A qubit freezes because someone is watching it."
-  truth: "No eyes or minds are needed: any interaction that records 0 or 1, often enough, does it. Even then, a small chance to change remains, and in some systems, checks can speed change up instead (the anti-Zeno effect)."
+  truth: "No eyes or minds are needed: frequent ideal projective checks that leave the measured state in its outcome do it for this fixed drive. Even then, a small chance to change remains, and in some systems, checks can speed change up instead (the anti-Zeno effect)."
 ---
 import Depth from '../../components/stop/Depth.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/quantum-zeno.ts';
 import Lab from '../../components/stop/Lab.astro';
 import ZenoFreeze from '../../components/tools/ZenoFreeze.astro';
 
@@ -16,7 +18,7 @@ Now check it again and again. A check can only answer "up" or "down", nothing in
 
 Check often enough and it almost never gets to down. This is the quantum Zeno effect: checking a slowly changing qubit often, this way, almost always keeps it where it started.
 
-The arrow is only a picture. A real arrow points somewhere in between, and you could see where. A qubit only gives answers, 0 or 1, at random, with odds set by its amplitudes. And no eyes are needed: anything that records the answer does it.
+The arrow is only a picture. A real arrow points somewhere in between, and you could see where. A qubit only gives answers, 0 or 1, at random, with odds set by its amplitudes. And no eyes are needed: these ideal checks leave the qubit in the state corresponding to the answer.
 </Depth>
 
 <Depth level="student">
@@ -34,7 +36,7 @@ $$
 |\psi(t)\rangle = \cos\tfrac{\Omega t}{2}\,|0\rangle + \sin\tfrac{\Omega t}{2}\,|1\rangle .
 $$
 
-A π pulse, $\Omega T = \pi$, ends in $|1\rangle$. After a short time $\tau$ the chance to still read 0 is $\cos^2(\Omega\tau/2) \approx 1 - (\Omega\tau/2)^2$. It falls quadratically, with no linear term. In general, the chance to stay in the start state is $S(\tau) \approx 1 - (\Delta H)^2\tau^2/\hbar^2$ at short times, where $\Delta H$ is the state's energy spread. That is the root of the effect.
+A π pulse, $\Omega T = \pi$, ends in $|1\rangle$. After a short time $\tau$ the chance to still read 0 is $\cos^2(\Omega\tau/2) \approx 1 - (\Omega\tau/2)^2$. It falls quadratically, with no linear term. For a pure initial state with finite energy variance evolving under a time-independent Hamiltonian, the chance to stay in the start state is $S(\tau) \approx 1 - (\Delta H)^2\tau^2/\hbar^2$ at short times, where $\Delta H$ is the state's energy spread. That is the root of the effect.
 
 Now make $n$ ideal measurements in the standard basis at $T/n, 2T/n, \dots, T$. Each step turns the state by $\pi/n$ on the Bloch sphere, so each measurement flips the last result with probability $q = \sin^2(\pi/2n)$, from 0 or from 1. Then
 
@@ -45,7 +47,7 @@ $$
 
 For the second: averaged over results, each projection wipes the Bloch vector's $x$ and $y$ parts, so its $z$ part shrinks by a factor $\cos(\pi/n)$ per step. This gives $1, \tfrac12, \tfrac38$ for $n = 1, 2, 4$, and about $0.037$ at $n = 64$.
 
-Misra and Sudarshan (1977) showed that in the limit of ever more frequent ideal measurements, a system stays in its initial state. Itano, Heinzen, Bollinger and Wineland (1990) saw $\Pr(\text{end at } 1)$ fall with $n$, close to the formula (closer still once the pulse length is counted), using trapped beryllium ions, an rf π pulse, and $n = 1, 2, 4, \dots, 64$ short laser pulses as the measurements. No detector counted the light from those pulses; what matters is that each acts like a projection.
+Misra and Sudarshan (1977) showed that in the limit of ever more frequent ideal measurements, evolution can be confined to the repeatedly measured subspace under their theorem’s hypotheses; for a rank-one projector this freezes the initial pure state up to phase. Itano, Heinzen, Bollinger and Wineland (1990) saw $\Pr(\text{end at } 1)$ fall with $n$, close to the formula (closer still once finite pulse duration and optical pumping are included), using trapped beryllium ions, an rf π pulse, and $n = 1, 2, 4, \dots, 64$ short laser pulses as the measurements. No detector counted the light from those pulses; what matters is that each acts like a projection.
 
 Freezing holds for these repeated projective checks and this drive, not for every system: in some decaying systems, frequent checks speed decay instead (the anti-Zeno effect, which depends on the system's details).
 
@@ -53,5 +55,6 @@ Aaronson's notes call this freezing the "watched pot effect", and use the Zeno n
 </Depth>
 
 <Lab title="Freeze a turning qubit" intro="Each qubit starts as 0 and turns toward 1. Set how many times each one is measured on the way, then count how many still read 0 at the end." model="Sampled from ideal model">
+  <Guess {...guess} />
   <ZenoFreeze />
 </Lab>

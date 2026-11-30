@@ -82,7 +82,7 @@ const cols = [
     ))}
   </div>
 
-  <p class="tool-readout" aria-live="polite">Exact chances for a live bomb and one photon: {share(b0)} boom, {share(s0)} dark click, {share(o0)} bright click.</p>
+  <p class="tool-readout" aria-live="polite">Model chances (rounded) for a live bomb and one photon: {share(b0)} boom, {share(s0)} dark click, {share(o0)} bright click.</p>
 
   <p class="note">Each dot is one bomb, tested by one photon. Every result is a random draw that follows the Born rule. The dashed line is where the exact chance says each pile should reach. Ideal parts: no photon is lost. No real bombs: labs test the idea with photons and no bombs.</p>
 </qce-bomb-tester>
@@ -150,13 +150,13 @@ const cols = [
         if (method === 'basic') {
           const head = t ? `${t} ${what} tested, one photon each: ${b} went off, ${s} gave a dark click, ${o} gave a bright click. ` : '';
           readout.textContent = head + (bomb === 'live'
-            ? `Exact chances: ${share(pb)} boom, ${share(ps)} dark click (proof the bomb is live, and it did not go off), ${share(po)} bright click (no answer).`
-            : `A dud changes nothing, so the two amplitudes at the dark detector cancel and it never clicks. Exact chances: ${share(pb)} boom, ${share(ps)} dark click, ${share(po)} bright click.`);
+            ? `Model chances (rounded): ${share(pb)} boom, ${share(ps)} dark click (proof the bomb is live, and it did not go off), ${share(po)} bright click (no answer).`
+            : `A dud changes nothing, so the two amplitudes at the dark detector cancel and it never clicks. Model chances (rounded): ${share(pb)} boom, ${share(ps)} dark click, ${share(po)} bright click.`);
         } else {
           const head = t ? `${t} ${what} tested, each by one photon making ${rounds(n)} with a turn of ${turnDeg(n)} (${blochDeg(n)} on the Bloch sphere): ${b} went off, ${s} ended as 0, ${o} ended as 1. ` : '';
           readout.textContent = head + (bomb === 'live'
-            ? `Each check sets a live bomb off with chance ${share(checkRisk(n))}. Exact chances: ${share(ps)} it passes ${n === 1 ? 'the check' : `all ${n} checks`} and ends as 0 (proof it is live, and it did not go off), ${share(pb)} boom.`
-            : `With a dud the ${n === 1 ? 'turn is' : `${n} turns add up to`} 90°, so the photon always ends as 1. 90° here is the photon's polarization turn, 180° on the Bloch sphere. Exact chances: ${share(pb)} boom, ${share(ps)} ends as 0, ${share(po)} ends as 1.`);
+            ? `Each check sets a live bomb off with chance ${share(checkRisk(n))}. Model chances (rounded): ${share(ps)} it passes ${n === 1 ? 'the check' : `all ${n} checks`} and ends as 0 (proof it is live, and it did not go off), ${share(pb)} boom.`
+            : `With a dud the ${n === 1 ? 'turn is' : `${n} turns add up to`} 90°, so the photon always ends as 1. 90° here is the photon's polarization turn, 180° on the Bloch sphere. Model chances (rounded): ${share(pb)} boom, ${share(ps)} ends as 0, ${share(po)} ends as 1.`);
         }
       };
 

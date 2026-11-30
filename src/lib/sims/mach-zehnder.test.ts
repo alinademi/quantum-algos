@@ -45,7 +45,7 @@ test('markTurn leaves the two arms\' marker states with overlap <m0|m1> equal to
     close(q.inner(q.ket0(), m1).re, v); close(q.inner(q.ket0(), m1).im, 0);
   }
   close(markTurn(1), 0); close(markTurn(0), Math.PI);
-  close(markTurn(-0.5), Math.PI); close(markTurn(2), 0);
+  assert.throws(() => markTurn(-0.5), RangeError); assert.throws(() => markTurn(2), RangeError);
 });
 
 // ---- Born rule
@@ -402,3 +402,6 @@ test('layout: from a 320 px phone (240 px of tool) to desktop, everything fits, 
     }
   }
 });
+
+import { guess as auditGuess } from "./mach-zehnder.ts";
+test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "0%"));

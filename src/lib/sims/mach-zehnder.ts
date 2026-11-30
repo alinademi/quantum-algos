@@ -22,11 +22,13 @@ export const PRESETS: readonly number[] = [0, 90, 180];
 
 export type Port = 0 | 1;
 
-// Float dust: cos(pi/2) is 6e-17, not 0. Below this we call a chance exactly 0.
-const DUST = 1e-12;
+
 
 /** The marker's turn, in radians, that leaves overlap <m0|m1> = cos(theta/2) between the two arms' records. */
-export const markTurn = (overlap: number): number => 2 * Math.acos(Math.min(1, Math.max(0, overlap)));
+export const markTurn = (overlap: number): number => {
+  if (!Number.isFinite(overlap) || overlap < 0 || overlap > 1) throw new RangeError("Expected marker overlap in [0,1]");
+  return 2 * Math.acos(overlap);
+};
 
 /** The path inside the arms, after the first beam splitter: H|0> = (|0> + |1>)/sqrt2. */
 export const inArms = (): State => apply1(basis(1, 0), H, 0);
@@ -43,18 +45,21 @@ export function atDetectors(deg: number, overlap = 1): State {
   return apply1(s, H, 0);
 }
 
-/** Born rule: chances that D0 and D1 click, summed over the marker. They add to 1, and float dust is set to 0. */
+/** Born rule: chances that D0 and D1 click, summed over the marker. They add to 1; analytically exact dark ports are handled explicitly. */
 export function chances(deg: number, overlap = 1): [number, number] {
   const p = probs(atDetectors(deg, overlap));
   const raw = [p[0] + p[1], p[2] + p[3]], t = raw[0] + raw[1];
-  const [a, b] = raw.map((x) => (x / t < DUST ? 0 : x / t));
-  return a === 0 ? [0, 1] : b === 0 ? [1, 0] : [a, b];
+  const d = Math.abs(deg % 360);
+  if (overlap === 1 && d === 0) return [1, 0];
+  if (overlap === 1 && d === 180) return [0, 1];
+  return [raw[0]/t, raw[1]/t];
 }
 
 /** The closed form: p(D0) = (1 + v cos phi)/2 and p(D1) = (1 - v cos phi)/2, with v the overlap <m0|m1>. */
 export const formula = (deg: number, overlap = 1): [number, number] => {
-  const k = overlap * Math.cos(deg * RAD);
-  return [(1 + k) / 2, (1 - k) / 2];
+  markTurn(overlap);
+  const d = Math.abs(deg % 360), base = (1-overlap)/2;
+  return [base + overlap*(d===180 ? 0 : Math.cos(d*RAD/2)**2), base + overlap*(d===0 ? 0 : Math.sin(d*RAD/2)**2)];
 };
 
 /** With no mark, the amplitudes at D0 and D1: (1 + e^{i phi})/2 and (1 - e^{i phi})/2. */
@@ -157,3 +162,6 @@ export function layout(w: number, n = SHOTS): Layout {
   const tray = (k: number): Tray => ({ ...g, x: PAD, y: top + GAP + k * (th + GAP), w: inner });
   return { w, h: top + 2 * (GAP + th) + PAD, u, ox: w / 2, oy: PAD + HALF_H * u, trays: [tray(0), tray(1)] };
 }
+
+import { makeGuess } from "../guess.ts";
+export const guess = makeGuess({question: "With phase 0° and no path marker, what is the chance of D1?", choices: ["0%", "50%", "100%"], answer: chances(0,1)[1]===0 ? 0 : 1, why: "The matched Hadamards undo each other."});

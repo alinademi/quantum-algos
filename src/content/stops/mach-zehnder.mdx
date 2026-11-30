@@ -1,11 +1,13 @@
 ---
 description: "Simulate ideal single-photon interference in a Mach–Zehnder interferometer. Tune its phase and compare detection odds with and without a path marker."
-answer: "A Mach-Zehnder interferometer splits a photon's path into two arms with a beam splitter and joins them at a second one. With two matched beam splitters, the right phase and no record of the path, the two amplitudes to reach one detector cancel, so every photon leaves by the other detector. Equal arms alone are not enough."
+answer: "A Mach-Zehnder interferometer splits a photon's path into two arms with a beam splitter and joins them at a second one. With two matched beam splitters, the right phase, coherent paths and no record of the path, the two amplitudes to reach one detector cancel, so every photon leaves by the other detector. Equal arms alone are not enough."
 myth:
   claim: "The photon really takes one arm. We just don't know which."
   truth: "A particle that took one arm, with no wave, would reach each detector half the time. In a tuned setup with no record of the path, D1 never clicks: the amplitudes from the two arms cancel there. Pilot-wave theory gives a particle a path too, but guides it with a wave in both arms."
 ---
 import Depth from '../../components/stop/Depth.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/mach-zehnder.ts';
 import Lab from '../../components/stop/Lab.astro';
 import MachZehnder from '../../components/tools/MachZehnder.astro';
 
@@ -23,7 +25,7 @@ Where the wave picture breaks: a wave spreads out, but each photon comes out at 
 
 <Depth level="student">
 
-The photon starts in the upper input. Here we take each beam splitter as a [Hadamard gate](/learn/hadamard/), $H$, and the arms as matched. Many optics books put an $i$ on reflection instead. Then, in this picture, D0 is the dark one at 0°. Which detector is dark depends on the parts and the phase setting. But with matched splitters, some phase setting always leaves one port dark. The first beam splitter gives each arm amplitude $1/\sqrt{2} \approx 0.71$.
+The photon starts in the upper input. Here we take each beam splitter as a [Hadamard gate](/learn/hadamard/), $H$, and the arms as matched. For example, using $B=(I+iX)/\sqrt2$ for both splitters instead, D0 is the dark one at 0°. Which detector is dark depends on the parts and the phase setting. But with matched splitters, some phase setting always leaves one port dark. The first beam splitter gives each arm amplitude $1/\sqrt{2} \approx 0.71$.
 
 The second beam splitter splits each arm again. There are two ways to reach D0, each with amplitude $\tfrac{1}{\sqrt{2}} \times \tfrac{1}{\sqrt{2}} = \tfrac{1}{2}$. They add: $\tfrac{1}{2} + \tfrac{1}{2} = 1$. Two ways reach D1 too, but one picks up a minus sign: $\tfrac{1}{2} - \tfrac{1}{2} = 0$. Probability is $|\text{amplitude}|^2$, so D0 gets 100% and D1 gets 0%. It is the same sum as in [interference](/learn/interference/).
 
@@ -52,12 +54,13 @@ $$
 
 A full record, $\langle m_0|m_1\rangle = 0$, gives $\tfrac{1}{2}$ at every $\varphi$. A partial record leaves fringes of visibility $|\langle m_0|m_1\rangle|$. Nobody has to read the marker.
 
-Real beam splitters can add fixed phases at their ports. Any balanced (50/50), lossless two-port splitter is $H$ with phases before and after. So the fringe only shifts by a constant: at $\varphi = 0$ the dark port may move, or neither port may be dark. With reflectances $R_1, R_2$, some $\varphi$ darkens a port only if $R_2 = R_1$, or $R_2 = 1 - R_1$ (then the other port). Block one arm instead, and the photon is absorbed half the time and reaches each detector a quarter of the time, so D1 now clicks. That is the start of the [bomb tester](/learn/bomb-tester/).
+Real beam splitters can add fixed phases at their ports. Any balanced (50/50), lossless two-port splitter is $H$ with phases before and after. So the fringe only shifts by a constant: at $\varphi = 0$ the dark port may move, or neither port may be dark. With reflectances $R_1, R_2$, some $\varphi$ darkens a port only if $R_2 = R_1$, or $R_2 = 1 - R_1$ (then the other port). With balanced splitters, block one arm instead, and the photon is absorbed half the time and reaches each detector a quarter of the time, so D1 now clicks. That is the start of the [bomb tester](/learn/bomb-tester/).
 
 The 50/50 split is what a classical particle that picks an arm, with no wave, would give. It does not rule out pilot-wave theory, which sends a wave down both arms and also predicts a dark D1.
 
 </Depth>
 
 <Lab title="Send photons, then mark the path" intro="With equal arms and no mark, D1 stays dark. Turn the phase, or mark which path each photon takes, and see the odds change." model="Sampled from ideal model">
+  <Guess {...guess} />
   <MachZehnder />
 </Lab>

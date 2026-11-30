@@ -8,7 +8,7 @@
 // - Zeno version (Aaronson, Lecture 4.4): start at |0>, then N rounds of "turn by eps = pi/2N, bomb checks",
 //   then measure. The turn R_eps = [[cos eps, -sin eps], [sin eps, cos eps]] is RY(2 eps).
 // - Every result the tool shows is one of three: 0 boom, 1 safe proof (live bomb, no boom), 2 the rest.
-import { c, H, RY, ket0, matVec, probs, abs2, normalize, measureQubit, draw, type Matrix, type State } from '../quantum.ts';
+import { c, H, RY, ket0, matVec, probs, abs2, measureQubit, draw, type Matrix, type State } from '../quantum.ts';
 
 export type Bomb = 'live' | 'dud';
 export type Method = 'basic' | 'zeno';
@@ -36,10 +36,9 @@ export function mzOdds(bomb: Bomb, bs1: Matrix = H, bs2: Matrix = H): Odds {
     const [p0, p1] = probs(matVec(bs2, arms));
     return [0, p0, p1];
   }
-  const boom = abs2(arms[1]);
-  if (boom >= 1) return [1, 0, 0];
-  const [p0, p1] = probs(matVec(bs2, normalize([arms[0], c(0)])));
-  return [boom, (1 - boom) * p0, (1 - boom) * p1];
+  const boom = abs2(arms[1]), survive = abs2(arms[0]);
+  const [p0,p1] = probs(matVec(bs2,ket0()));
+  return [boom, survive*p0, survive*p1];
 }
 
 /** One photon through the interferometer, with Born-rule draws. Returns 0 boom, 1 port 0, 2 port 1. */
@@ -56,13 +55,17 @@ export function mzShot(bomb: Bomb, rand: () => number, bs1: Matrix = H, bs2: Mat
 /** A matched pair of unbalanced splitters: the first sends the photon into the bomb arm with chance r,
  *  the second undoes the first, so a dud still never reaches the dark port. r = 1/2 gives the same odds as H, H. */
 export function splitters(r: number): [Matrix, Matrix] {
-  const t = 2 * Math.asin(Math.sqrt(r));
-  return [RY(t), RY(-t)];
+  if (!Number.isFinite(r) || r<0 || r>1) throw new RangeError("Invalid reflectivity");
+  const a = Math.sqrt(1-r), b = Math.sqrt(r);
+  return [[[c(a),c(-b)],[c(b),c(a)]], [[c(a),c(b)],[c(-b),c(a)]]];
 }
 
 /** Keep sending photons after each no-answer (bright) click: the share of live bombs found safely,
  *  dark / (dark + boom). For balanced splitters it is 1/4 + 1/16 + ... = 1/3. */
-export const resendSafe = ([boom, , dark]: Odds): number => dark / (dark + boom);
+export const resendSafe = ([boom, , dark]: Odds): number => {
+  if (dark + boom === 0) throw new RangeError("No conclusive outcome");
+  return dark / (dark + boom);
+};
 
 // ---- The Zeno version: N small turns, the bomb checks after each
 
@@ -70,7 +73,7 @@ export const resendSafe = ([boom, , dark]: Odds): number => dark / (dark + boom)
 export const turnAngle = (n: number): number => Math.PI / (2 * n);
 
 /** R_eps: maps |0> to cos(eps)|0> + sin(eps)|1>. Same matrix as RY(2 eps). */
-export const turn = (n: number): Matrix => RY(2 * turnAngle(n));
+export const turn = (n: number): Matrix => n===1 ? [[c(0),c(-1)],[c(1),c(0)]] : RY(2 * turnAngle(n));
 
 /** Chance that one check sets a live bomb off: |sin eps|^2. */
 export const checkRisk = (n: number): number => Math.sin(turnAngle(n)) ** 2;
@@ -110,7 +113,7 @@ export function zenoShot(bomb: Bomb, n: number, rand: () => number): 0 | 1 | 2 {
       s = m.state;
     }
   }
-  return measureQubit(s, 0, rand).result === 0 ? 1 : 2;
+  return bomb === "dud" ? 2 : measureQubit(s, 0, rand).result === 0 ? 1 : 2;
 }
 
 // ---- What the tool shows: [boom, safe proof, other]
@@ -164,3 +167,6 @@ export function pile(w: number, h: number, cap = CAP, max = 8): { pitch: number;
 /** Center of dot k in a pile laid out by pile(), in a box h tall. */
 export const dotAt = (k: number, g: { pitch: number; cols: number; x0: number }, h: number): [number, number] =>
   [g.x0 + ((k % g.cols) + 0.5) * g.pitch, h - (Math.floor(k / g.cols) + 0.5) * g.pitch];
+
+import { makeGuess } from "../guess.ts";
+export const guess = makeGuess({question: "For a live bomb and two balanced splitters, what is the chance of a safe dark click per incident photon?", choices: ["0%", "25%", "50%"], answer: Math.round(mzOdds("live")[2]*100)===25 ? 1 : 0, why: "Half survive the bomb and half of those reach the dark port."});

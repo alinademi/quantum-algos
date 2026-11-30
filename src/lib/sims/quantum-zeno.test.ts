@@ -255,3 +255,6 @@ test('text: angles, counts and readouts', () => {
   assert.equal(summary(1, tally([[1], [0]])), '1 check, at the end: 1 of 2 qubits read 1. Theory: all read 1.');
   assert.equal(summary(1, tally(batch(1, q.rng(1)))), `1 check, at the end: all ${QUBITS} qubits read 1. Theory: all read 1.`);
 });
+
+import { guess as auditGuess } from "./quantum-zeno.ts";
+test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "100%"));

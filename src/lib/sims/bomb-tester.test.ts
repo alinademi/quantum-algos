@@ -210,3 +210,6 @@ test('dot piles: up to CAP dots always fit inside the box', () => {
     }
   }
 });
+
+import { guess as auditGuess } from "./bomb-tester.ts";
+test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "25%"));

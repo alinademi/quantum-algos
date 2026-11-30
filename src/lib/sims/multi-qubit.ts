@@ -57,7 +57,7 @@ export const bitReverse = (i: number, n: number): number => parseInt(bitString(i
 export const qubitState = (s: Setting): State => (s === '0' ? ket0() : matVec(s === '1' ? X : H, ket0()));
 
 /** Born rule for one qubit: the chance it reads 1 is |amplitude of 1|^2. */
-export const probOne = (s: Setting): number => probs(qubitState(s))[1];
+export const probOne = (s: Setting): number => s === '+' ? 0.5 : s === '1' ? 1 : 0;
 
 /**
  * The register's 2^n amplitudes: the tensor product of each qubit's state, taken in the written order
@@ -137,7 +137,7 @@ export const ketText = (s: State): string => {
 /** The State line: the product form, then the same state written out. */
 export const stateText = (settings: readonly Setting[], order: Order): string => {
   const f = factorText(settings, order), k = ketText(registerState(settings, order));
-  return f === k ? f : `${f} = ${k}`;
+  return f === k ? f : `${f} ${settings.includes("+") && settings.filter(s=>s==="+").length%2===1 ? "≈" : "="} ${k}`;
 };
 
 const list = (xs: string[]): string => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
@@ -166,3 +166,6 @@ export function readout(settings: readonly Setting[], order: Order, shotCounts: 
   if (on.length < N) out.push('None gave a string with amplitude 0.');
   return out.join(' ');
 }
+
+import { makeGuess } from "../guess.ts";
+export const guess = makeGuess({question: "How many amplitudes are in a pure three-qubit state?", choices: ["3", "6", "8"], answer: registerState(["0","0","0"],"left").length===8 ? 2 : 1, why: "Each additional qubit doubles the dimension."});

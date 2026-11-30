@@ -6,6 +6,8 @@ myth:
   truth: "Writing down a general 50-qubit state takes 2⁵⁰ amplitudes, but measuring the 50 qubits gives just one string of 50 bits. The amplitudes are not read out; they set the odds."
 ---
 import Depth from '../../components/stop/Depth.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/multi-qubit.ts';
 import Lab from '../../components/stop/Lab.astro';
 import QubitRegister from '../../components/tools/QubitRegister.astro';
 
@@ -16,7 +18,7 @@ Qubits have patterns too: 000, 001, 010 and so on, up to 111 for three qubits. I
 
 People must also agree which qubit is written first. Think of a date: in some countries 3/4 means March 4, in others April 3. This site writes qubit 0 on the left. Qiskit, a kit for programming quantum computers, writes it on the right.
 
-The coins are only a picture. Three coins are always in one of the 8 patterns. Three qubits are not secretly in one pattern: their amplitudes can add up or cancel, which plain odds never do.
+The coins are only a picture. Three coins are always in one of the 8 patterns. A coherent three-qubit state is not an ordinary probability mixture of those patterns: its amplitudes can interfere.
 </Depth>
 
 <Depth level="student">
@@ -50,5 +52,6 @@ That takes only $2n$ amplitudes, 2 per qubit, fewer than $2^n$ once $n \ge 3$. A
 </Depth>
 
 <Lab title="Set the qubits, flip the order" intro="Set each qubit, then flip the bit order. See the same 100 shots move to new entries of the vector." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <QubitRegister />
 </Lab>
