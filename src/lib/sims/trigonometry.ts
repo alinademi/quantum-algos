@@ -1,17 +1,34 @@
 import { makeGuess } from '../guess.ts';
 // A signed angle and its point on the real unit circle.
-import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, numericInput, type MathLab } from './math-lab.ts';
+
+const DECIMAL_SCALE = 10n ** 16n;
+// floor(4π × 10^16): exact cutoff for decimals with at most 16 places.
+const RADIAN_LIMIT_SCALED = 125663706143591729n;
 
 export function angleDetails(value: string, unit: string) {
-  const limit = unit === 'degrees' ? 720 : unit === 'radians' ? 4 * Math.PI : 0;
-  if (!limit) throw new InputError('Choose degrees or radians.');
-  const text = value.trim();
-  const pi = unit === 'radians' ? /^([+-]?)(?:(\d{1,6})\*?)?(?:π|pi)(?:\/(\d{1,6}))?$/i.exec(text.replace(/\s+/g, '')) : null;
-  if (!pi && !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(text))
-    throw new InputError('Enter a real number for the angle' + (unit === 'radians' ? ', or a multiple of π like π/2.' : '.'));
-  const input = pi ? (pi[1] === '-' ? -1 : 1) * Number(pi[2] || '1') * Math.PI / Number(pi[3] || '1') : Number(text);
-  if (!Number.isFinite(input) || Math.abs(input) > limit)
-    throw new InputError('Use an angle no larger than two full turns in either direction.');
+  if (unit !== 'degrees' && unit !== 'radians') throw new InputError('Choose degrees or radians.');
+  const text = numericInput(value);
+  // Allow spaces only between complete tokens, never inside a number or "pi".
+  const pi = unit === 'radians' ? /^([+-]?)\s*(?:(\d{1,6})\s*\*?\s*)?(?:π|pi)(?:\s*\/\s*(\d{1,6}))?$/i.exec(text) : null;
+  const rangeError = 'Use an angle no larger than two full turns in either direction.';
+  let input: number;
+  if (pi) {
+    const numerator = Number(pi[2] || '1'), denominator = Number(pi[3] || '1');
+    if (!denominator) throw new InputError('The denominator must be nonzero.');
+    if (numerator > 4 * denominator) throw new InputError(rangeError);
+    input = (pi[1] === '-' ? -1 : 1) * (numerator / denominator) * Math.PI;
+  } else {
+    const decimal = /^[+-]?(?:(\d+)(?:\.(\d{0,16}))?|\.(\d{1,16}))$/.exec(text);
+    if (!decimal) throw new InputError('Enter a decimal angle with at most 16 decimal places' +
+      (unit === 'radians' ? ', or a multiple of π like π/2.' : '.'));
+    const whole = (decimal[1] || '0').replace(/^0+(?=\d)/, '');
+    if (whole.length > 3) throw new InputError(rangeError);
+    const magnitude = BigInt(whole + (decimal[2] ?? decimal[3] ?? '').padEnd(16, '0'));
+    if (magnitude > (unit === 'degrees' ? 720n * DECIMAL_SCALE : RADIAN_LIMIT_SCALED))
+      throw new InputError(rangeError);
+    input = Number(text); // Convert only after the exact range check.
+  }
   const theta = unit === 'degrees' ? input * Math.PI / 180 : input;
   const degrees = unit === 'degrees' ? input : input * 180 / Math.PI;
   const cos = Math.cos(theta), sin = Math.sin(theta);
@@ -23,7 +40,7 @@ const approx = (x: number) => '≈ ' + (Number(x.toFixed(10))).toString();
 
 export const mathLab: MathLab = {
   controls: [
-    { key: 'angle', label: 'Angle', initial: '90', hint: 'Enter a decimal angle within two full turns. In radians, you can also use π or π/2.' },
+    { key: 'angle', label: 'Angle', initial: '90', hint: 'Enter a decimal angle within two full turns (up to 16 decimal places). In radians, you can also use π or π/2.' },
     { key: 'unit', label: 'Unit', initial: 'degrees', options: [
       { value: 'degrees', label: 'Degrees' }, { value: 'radians', label: 'Radians' },
     ] },
@@ -39,7 +56,7 @@ export const mathLab: MathLab = {
       { label: 'sin(θ/2)', value: approx(a.halfSin) },
       { label: 'cos²(θ/2) from (1 + cos θ)/2', value: approx(a.cosSquared) },
       { label: 'sin²(θ/2) from (1 − cos θ)/2', value: approx(a.sinSquared) },
-      { label: 'Numerical precision', value: 'Rounded to 10 decimal places; absolute tolerance 0.000000001.' },
+      { label: 'Numerical precision', value: 'Rounded to 10 decimal places; tested absolute tolerance 0.000000001 (runtime-dependent).' },
     ];
   },
 };

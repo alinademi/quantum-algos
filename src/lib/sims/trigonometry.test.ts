@@ -62,6 +62,37 @@ test('All controls, boundaries, output labels and bad inputs', () => {
   assert.throws(() => angleDetails('1', 'turns'), RangeError);
 });
 
+test('Pi tokens cannot merge digits; exact decimal and rational bounds precede rounding', () => {
+  for (const bad of ['π/1 2', '1 2π/4', 'p i', 'π/0', '400001π/100000'])
+    assert.throws(() => angleDetails(bad, 'radians'), RangeError);
+  for (const bad of ['720.0000000000000001', '-720.0000000000000001', '720.00000000000000000001'])
+    assert.throws(() => angleDetails(bad, 'degrees'), RangeError);
+  for (const bad of ['12.5663706143591730', '-12.5663706143591730'])
+    assert.throws(() => angleDetails(bad, 'radians'), RangeError);
+  close(angleDetails('2 π / 3', 'radians').degrees, 120);
+  close(angleDetails('- π / 2', 'radians').degrees, -90);
+  close(angleDetails('400000π/100000', 'radians').degrees, 720);
+  close(angleDetails('12.5663706143591729', 'radians').degrees, 720);
+  close(angleDetails('0000090', 'degrees').degrees, 90);
+  close(angleDetails('.5', 'radians').theta, .5);
+  assert.deepEqual(angleDetails('−90', 'degrees'), angleDetails('-90', 'degrees'));
+  assert.deepEqual(angleDetails('−π/2', 'radians'), angleDetails('-π/2', 'radians'));
+});
+
+test('High-precision reference coordinates for negative and nearly complete turns', () => {
+  // Independent 60-digit values for the exact decimal inputs (mpmath).
+  const fixtures = [
+    ['359.999999999999', 'degrees', 1, -1.7453292519943295e-14, -1, 8.726646259971647e-15],
+    ['-0.000000000001', 'degrees', 1, -1.7453292519943295e-14, 1, -8.726646259971647e-15],
+    ['-3.141592653589793', 'radians', -1, -2.384626433832795e-16, 1.1923132169163976e-16, -1],
+  ] as const;
+  for (const [angle, unit, cos, sin, halfCos, halfSin] of fixtures) {
+    const a = angleDetails(angle, unit);
+    close(a.cos, cos, 1e-12); close(a.sin, sin, 1e-12);
+    close(a.halfCos, halfCos, 1e-12); close(a.halfSin, halfSin, 1e-12);
+  }
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "≈ 0.5");
 });
