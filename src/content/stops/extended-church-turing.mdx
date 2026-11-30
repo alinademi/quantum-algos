@@ -1,0 +1,37 @@
+---
+description: "Explain the efficient classical simulation thesis and why quantum computation challenges it."
+answer: "The extended Church–Turing thesis says that any physically realizable computation can be efficiently simulated by a probabilistic classical Turing machine. Quantum algorithms challenge this efficiency claim, not the original thesis about what is computable."
+myth:
+  claim: "Quantum computers refute the original Church–Turing thesis."
+  truth: "A quantum circuit can be simulated by a classical computer. The question is whether simulation can always be done with polynomial overhead, not whether it is computable."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/extended-church-turing.ts';
+
+<Depth level="kid">
+
+Think of two people who follow different rule books to do sums. If either can copy the other’s steps without an enormous slowdown, their books are alike in power. The extended claim says ordinary computer rules are enough to copy any real computer without a huge slowdown. Quantum computers may challenge that. Writing down the full wave pattern for ten qubits takes 1,024 complex entries, but the quantum computer holds ten qubits. This is not a proof that clever ordinary methods cannot do the job faster. The rule-book picture breaks because a quantum machine returns random results, so matching it means matching the right odds or answer.
+
+</Depth>
+
+<Depth level="student">
+
+The original Church–Turing thesis is about computability. Its extended version (also called the strong or efficient thesis in this context) concerns efficiency: a physical computational model should be simulable by a probabilistic classical computer with polynomial overhead. [BQP](/learn/bqp/) is the bounded-error polynomial-time quantum decision class; BPP is its randomized classical counterpart. If BQP contains a language outside BPP and scalable quantum computation is physical, that form of the thesis fails. An explicit state-vector simulation of ten qubits stores 2¹⁰ amplitudes, but a simulator that only needs certain outcomes may take shortcuts. Simon's oracle problem gives a proved query separation with a promise, while Shor's polynomial-time factoring algorithm beats the best known general classical methods asymptotically, not a proved lower bound. The unrelativized BQP vs BPP separation is open.
+
+</Depth>
+
+<Depth level="engineer">
+
+Bernstein and Vazirani (1997) formulate the efficiency issue and give a relativized separation via recursive Fourier sampling. Write the probabilistic version of the extended thesis as an efficient classical simulation of any realizable bounded-error computation under comparable inputs and answer quality. BPP is contained in BQP; an unconditional BQP not contained in BPP result would refute the corresponding decision-computation thesis assuming scalable quantum circuits are realizable. Oracle separations establish this only relative to the specified black-box access. Factoring is in quantum polynomial time with efficient reversible arithmetic and bounded error; the best known general classical factoring time is heuristic subexponential, not a proven separation.
+
+A direct pure state-vector representation of n qubits uses $2^n$ complex amplitudes. At 16 bytes per complex number it uses $16\cdot 2^n$ bytes before overhead. This is a storage estimate for one simulation method, not a lower bound on BPP or every simulator. Stabilizer methods and tensor networks exploit structure. The original computability thesis is untouched by finite quantum circuits with computable gate entries. See Aaronson, Lecture 1, and [Bernstein and Vazirani (1997)](https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=1).
+
+</Depth>
+
+<Lab title="Count one explicit simulation representation" intro="Choose a register size and a numerical representation. Count state-vector entries and storage." model="Resource model" notShown="A measurement simulation, actual speed, tensor-network costs or a proof that every classical simulation needs this memory.">
+  <Guess {...guess} />
+  <MathLab id="extended-church-turing" lab={mathLab} />
+</Lab>
