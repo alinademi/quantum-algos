@@ -1,0 +1,59 @@
+---
+description: "See why protecting quantum information works only when the physical noise is low enough for the chosen code and recovery."
+answer: "An error-correction threshold is a noise level for a specified code family, noise model and decoder. Below it, increasing protection can suppress logical errors; above it, increasing the code distance need not help. The fault-tolerance threshold theorem gives conditions for arbitrarily reliable quantum computation."
+myth:
+  claim: "Adding more physical qubits always lowers the logical error rate."
+  truth: "A larger code has more locations where faults can occur. With excessive noise and the same recovery, error rates can rise rather than fall. A finite code below threshold still makes errors."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/threshold.ts';
+
+<Depth level="kid">
+
+Imagine sending the same yes-or-no answer to three friends. Each friend might get it wrong. You take the answer that most friends give. If each is wrong only one time in ten and mistakes happen separately, a group of seven friends gives better protection than a group of three.
+
+If each friend is wrong most of the time, taking the majority instead makes things worse as the group grows. If everyone makes the same mistake together, adding friends might not help at all. The cutoff depends on how mistakes happen and how you decide what to repair.
+
+Quantum computers protect one piece of information with many fragile parts. They read clues about mistakes without reading the secret answer. If faults are rare enough for their chosen repair system, making the protection larger can make mistakes rarer. It does not make them disappear on a finite machine. Unlike the friends, quantum information cannot just be copied, and it has more than one kind of error.
+
+In 2024, Google's Willow experiment found that a larger quantum memory made fewer mistakes per repair cycle. This shows protection working in that experiment, not that every quantum machine is ready for large calculations.
+
+</Depth>
+
+<Depth level="student">
+
+A physical error is a fault in a device or operation. A logical error changes the information encoded across many devices even after the decoder uses the error checks to choose a recovery. A code's distance d tells us the minimum number of physical changes needed for an undetectable logical change, for the relevant error model.
+
+Try the simple [repetition code](/learn/repetition-code/). Encode one bit in three bits and repair by majority vote. For independent bit flips of chance p, failure means two or three flips. Its probability is $3p^2(1-p)+p^3$. At p = 0.1 this is 0.028, or 2.8%, compared with 10% for one unprotected bit. At p = 0.5 every odd block fails half the time. At p = 0.75 longer blocks fail more often with this same majority rule. This toy code protects only bit flips and assumes perfect recovery.
+
+In a [surface code](/learn/surface-code/), both bit and phase faults and noisy checks matter. The threshold depends on the noise model, the check circuits and the decoder. Below the appropriate threshold, larger distances suppress the logical error rate; above it, distance scaling does not provide that protection. There is no single physical gate error rate that works as the threshold for every machine.
+
+The fault-tolerance theorem says that under suitable local noise assumptions below a fixed threshold, we can in principle do a computation of any finite size to a chosen accuracy, with extra gates and qubits. A finite experiment is not a proof of a universal quantum computer. Google's 2024 Willow distance-seven memory used 101 physical qubits and reported 0.143% ± 0.003% logical error per cycle. Raising distance by two suppressed the error by a factor of 2.14 ± 0.02 in their measured range.
+
+</Depth>
+
+<Depth level="engineer">
+
+Fix an encoding family, syndrome circuit, recovery rule and a family of noise distributions indexed by physical fault rate $p$. For a below-threshold regime, the logical failure probability $p_L(d,p)$ tends to zero as the protection distance d grows within the model. The threshold is not a universal number, and finite-size crossings are estimates, not by themselves a proof of an asymptotic threshold. With a fixed decoder above its threshold, larger blocks may increase failure or fail to suppress it.
+
+For the lab's ideal odd-length classical repetition code, write $d=2t+1$. Independent Bernoulli bit flips and perfect majority recovery give
+
+$$
+p_L(d,p)=\sum_{k=t+1}^{d}\binom{d}{k}p^k(1-p)^{d-k}.
+$$
+
+For $0<p<1/2$ it decreases with odd d and tends to zero; at $p=1/2$ it equals $1/2$, and for $1/2<p<1$ it rises toward one. At p = 0 and p = 1 it is constant at zero and one respectively. The majority decoder is held fixed: if p is known to exceed 1/2 one could invert its result, so this crossing is not a fundamental channel limit. The quantum repetition code in a chosen basis protects only one Pauli error type. It is not a numerical surface-code threshold.
+
+For fault-tolerant circuits, a threshold theorem (see [Gottesman, §5](https://arxiv.org/abs/0904.2557) and Watrous, Threshold theorem) under an appropriate local stochastic noise bound establishes that for any ideal circuit size N and target error $\epsilon>0$, below a nonzero threshold there is a fault-tolerant implementation with overhead polynomial in $\log(N/\epsilon)$ per ideal location. In a simple concatenation proof with gadgets that correct any single fault, counting bad pairs can give a bound $p_{j+1}\le C p_j^2$ (not a general equality); if $Cp_0<1$, then $p_j\le (Cp_0)^{2^j}/C$. Locality and fault-tolerant gadgets are essential. Unbounded correlated faults are not covered by an independent-noise argument.
+
+For a particular circuit noise model and minimum-weight matching recovery, [Fowler et al., Fig. 4](https://arxiv.org/abs/1208.0928) estimated a surface-code threshold of about 0.57% per circuit step. This is model-specific. In [Google Quantum AI's 2024 experiment](https://arxiv.org/abs/2408.13687), increasing distance by two reduced the logical memory error per cycle by $\Lambda=2.14\pm0.02$ over the tested distances. The distance-seven 101-qubit memory had $p_L=(0.143\pm0.003)\%$ per cycle. The experiment shows below-threshold memory scaling, not indefinitely error-free operation or a complete fault-tolerant algorithm.
+
+</Depth>
+
+<Lab title="Find the crossing with a fixed majority decoder" intro="Change the independent bit-flip chance. Compare the exact logical flip odds for one bit and longer odd repetition blocks." model="Ideal probabilities" notShown="Phase errors, noisy syndrome checks, a surface-code circuit, threshold estimation for quantum hardware or a decoder that changes with the noise. This is an independent classical bit-flip example.">
+  <Guess {...guess} />
+  <MathLab id="threshold" lab={mathLab} />
+</Lab>
