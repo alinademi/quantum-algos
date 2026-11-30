@@ -3,7 +3,7 @@ description: "Learn the reliable secret classical bit rate of a quantum channel 
 answer: "Private capacity is the largest asymptotic classical bit rate that can be decoded reliably by Bob while remaining secret from the channel environment. It is generally regularized; the matching secret-key capacity refers to the unassisted or forward-public model."
 myth:
   claim: "The private capacity of every quantum channel equals its quantum capacity."
-  truth: "Quantum communication implies private classical communication, but the two rates can differ. More public interaction can also change secret-key capacity."
+  truth: "Quantum communication implies private classical communication, but the two rates can differ. Some private Horodecki channels have Q=0 but P>0: secret key can come from bound entanglement (Horodecki, Horodecki, Horodecki and Oppenheim 2005), and Smith and Yard (2008) used such channels. More public interaction can also change secret-key capacity."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/private-capacity.ts';
 
 <Depth level="kid">
 
-Alice needs to send secret messages through a courier whose lost envelopes go to a spy. Bob needs to read the whole message and the spy should learn almost nothing. Codes can exploit the difference between what Bob and the spy receive. They may provide a secret key too. Letting Bob send public replies is a different game with different possible rates.
+Alice needs to send secret messages through a courier whose lost envelopes go to a spy. Bob needs to read the whole message and the spy should learn almost nothing. Codes can exploit the difference between what Bob and the spy receive. They may provide a secret key too. Letting Bob send public replies is a different game with different possible rates. Real quantum key lines have limits too: a lossy line caps how many secret bits each sent pulse can give. The picture breaks in two places: a quantum channel can carry fragile superpositions, not just letters, and the "spy" is the whole environment, which may hold everything Bob misses.
 
 </Depth>
 
@@ -25,17 +25,17 @@ Private capacity P counts reliable private classical bits per channel use, with 
 
 <Depth level="engineer">
 
-For a memoryless channel $\mathcal N:A\to B$ with complementary channel to E, [Devetak (2005)](https://arxiv.org/abs/quant-ph/0304127v6) gives
+For a memoryless channel $\mathcal N:A\to B$ with complementary channel to E, [Devetak (2005)](https://arxiv.org/abs/quant-ph/0304127v6) and Cai, Winter and Yeung (2004) give
 
 $$
 P(\mathcal N)=\lim_{n\to\infty}\frac1n\max_{\{p_x,\rho_x\}}[I(X:B^n)-I(X:E^n)].
 $$
 
-The inputs can be mixed codewords across n uses, X is a classical label and the mutual informations refer to the channel outputs. The unassisted code has asymptotically vanishing decoding error and privacy leakage, no preshared secret key or entanglement. Its capacity equals the rate of key generation in the corresponding model, also allowing forward public communication, not unrestricted interactive discussion. See [Wilde §23.2](https://arxiv.org/pdf/1106.1445v8#page=642). Q≤P≤C since faithful quantum transmission permits private bits and private transmission permits ordinary bits. For the qubit erasure channel ([Bennett, DiVincenzo and Smolin 1997](https://arxiv.org/abs/quant-ph/9701015)) with e≤1/2 it is degradable, making P=Q=1−2e, and e≥1/2 is antidegradable with P=Q=0. Alice's equiprobable orthogonal encoding has I(X:B)=1−e and I(X:E)=e; a negative difference is not a negative capacity. With two-way authenticated public discussion Alice and Bob can keep the independently flagged successful positions, producing secret bits at rate 1−e. This is not the unassisted capacity formula.
+The inputs can be mixed codewords across n uses, X is a classical label and the mutual informations refer to the channel outputs. The unassisted code has asymptotically vanishing decoding error and privacy leakage, no preshared secret key or entanglement. P is also the best secret-key rate when only forward public communication is allowed, not unrestricted interactive discussion. See [Wilde §23.2](https://arxiv.org/pdf/1106.1445v8#page=642). Q≤P≤C since faithful quantum transmission permits private bits and private transmission permits ordinary bits. For the qubit erasure channel ([Bennett, DiVincenzo and Smolin 1997](https://arxiv.org/abs/quant-ph/9701015)) with e≤1/2 it is degradable, so P=Q=1−2e ([Smith 2008](https://arxiv.org/abs/0705.3838): P=Q for every degradable channel), and e≥1/2 is antidegradable with P=Q=0. Alice's equiprobable orthogonal encoding has I(X:B)=1−e and I(X:E)=e; a negative difference is not a negative capacity. With two-way authenticated public discussion Alice and Bob can keep the independently flagged successful positions, producing secret bits at rate 1−e. This is not the unassisted capacity formula. For the erasure channel 1−e is the two-way capacity ([Bennett, DiVincenzo and Smolin 1997](https://arxiv.org/abs/quant-ph/9701015) for quantum, [Pirandola et al. 2017](https://arxiv.org/abs/1510.08863) for key). Two-way limits also bound QKD over a lossy link. For a pure-loss optical channel with transmissivity η (fraction of light that arrives), the two-way key capacity is −log₂(1−η), about 1.44η bits per use at high loss, and no repeaterless protocol beats it (proven; Pirandola et al. 2017).
 
 </Depth>
 
-<Lab title="Compare Bob and the environment" intro="Change the erasure rate and compare private, classical, quantum and ideal two-way key rates." model="Math calculation" notShown="Known qubit erasure model, not a QKD implementation or generic private capacity calculation.">
+<Lab title="Compare Bob and the environment" intro="Change the erasure rate and compare private, classical, quantum and two-way key capacity of the erasure channel." model="Math calculation" notShown="Known qubit erasure model, not a QKD implementation or generic private capacity calculation.">
   <Guess {...guess} />
   <MathLab id="private-capacity" lab={mathLab} />
 </Lab>
