@@ -1,0 +1,71 @@
+---
+description: "See how a continuous qubit rotation becomes a few discrete error-check outcomes, and when those outcomes allow exact repair."
+answer: "The ability to correct a set of Pauli errors also allows correction of any error in their linear span. Syndrome measurements separate errors with distinct syndromes, and the Knill-Laflamme condition tells whether a code can restore every encoded state for a given set of errors."
+myth:
+  claim: "Quantum error correction must estimate the exact angle of every unwanted qubit rotation."
+  truth: "A code that corrects both I and X can correct any coherent combination of them, such as an X rotation, without knowing its angle. But a bit-flip code alone cannot correct every rotation."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/error-discretization.ts';
+
+<Depth level="kid">
+
+Think of a dial that can turn by any angle. How could a repair shop keep that dial safe without finding the angle of every unwanted turn? With quantum bits, a change to one bit can be made of four basic parts: no change, swapping 0 and 1, changing the sign between them, or doing both. These parts can act together as waves, not just as separate random events.
+
+A good code spreads a secret across bits. It checks which kinds of damage need repair without reading the secret. A small unwanted turn can give a check result for a swap or for no swap. Repair for that result. You do not need to know the original turn's size. There is a rule for when this always works: damage must not confuse two different secrets, and the way the damaged versions overlap must be the same for each secret.
+
+The shop picture is not exact. Two kinds of damage can give the same check result. In the three-bit swap repair, a sign change can hide behind the no-swap result and still spoil the secret. A stronger code must handle sign changes too. The trick only works for errors the code can handle. Small, separate faults on few bits are easier to protect against than faults hitting many bits at once.
+
+</Depth>
+
+<Depth level="student">
+
+The four basic operations on a qubit are I (do nothing), X (swap 0 and 1), Z (change the sign of the 1 amplitude) and Y (both, with an overall phase). Any single-qubit operation used to describe an error can be written as a weighted sum of these Pauli matrices. This includes the operators in a [noise channel](/learn/noise-channels/), not just rotations. The weights can be complex amplitudes. They are not in general separate classical probabilities.
+
+Use the [syndrome](/learn/syndrome/) checks of the three-qubit bit-flip code. A 90° X rotation on the middle qubit is $(I-iX)/\sqrt{2}$. It produces a wave with two error terms, each with ideal probability 1/2 for its distinct check result. The I term gives 00 and the X term gives 11, whatever the encoded state. Repair does nothing for 00 and applies X for 11; either branch restores the state up to a global phase. The same repair works at any rotation angle around X.
+
+Now choose the diagonal axis $(X+Z)/\sqrt{2}$ at 90° instead. With the logical input plus, the I and Z terms share syndrome 00, with total ideal probability 3/4, but the check cannot tell them apart. The X term gives 11 with probability 1/4. The bit-flip repair for 00 no longer restores plus perfectly. It is not enough to detect some errors or to assume a no-error result means nothing happened.
+
+The Knill-Laflamme condition is the exact test for whether one recovery can correct a given error set. Damaged versions of distinct logical basis states must be orthogonal. For any pair of errors, their overlap on a logical basis state must not depend on which basis state it was. If the same recovery corrects all four Pauli operations on any one of its physical qubits, it corrects any noise acting on at most one physical qubit. It need not estimate every rotation. This assumes ideal recovery; small independent local faults favor a few affected qubits, but several correlated faults may lie outside what the code can correct.
+
+</Depth>
+
+<Depth level="engineer">
+
+The Pauli matrices $I,X,Y,Z$ form an orthogonal basis of complex $2\times2$ matrices, with $\operatorname{tr}(P_a^\dagger P_b)=2\delta_{ab}$. Here $P_a$ denotes a Pauli matrix and $\delta_{ab}$ equals 1 when $a=b$ and 0 otherwise. Thus an error operator $E$ on one qubit has the expansion
+
+$$
+E=e_I I+e_X X+e_Y Y+e_Z Z,\qquad e_a=\tfrac12\operatorname{tr}(P_a^\dagger E).
+$$
+
+For unitary $E$, $\sum_a |e_a|^2=1$. Tensor products of Paulis give the corresponding expansion on multiple qubits. More generally a noise channel has the form $\mathcal N(\rho)=\sum_j E_j\rho E_j^\dagger$, where $\sum_j E_j^\dagger E_j=I$. Each Kraus operator $E_j$ admits a Pauli expansion; this does not say the channel was a random Pauli channel before the checks.
+
+Let $|\phi\rangle=\alpha|000\rangle+\beta|111\rangle$ be a unit encoded state for the bit-flip code and let $Q_s$ project onto the joint check eigenspace for syndrome $s=(s_1,s_2)$, where
+
+$$
+Q_s=\frac{I+(-1)^{s_1}Z_0Z_1}{2}\frac{I+(-1)^{s_2}Z_1Z_2}{2}.
+$$
+
+For a coherent unitary error $U$ on wire q1, syndrome $s$ has ideal probability $p_s=\|Q_s U_1|\phi\rangle\|^2$. If $p_s>0$, the conditional state after the syndrome is $Q_s U_1|\phi\rangle/\sqrt{p_s}$. Here the subscript 1 denotes the middle wire. Errors with distinct syndromes separate upon this projection. Errors sharing a syndrome need not separate: terms at the same syndrome remain coherent. In a degenerate stabilizer code, distinct correctable Pauli errors can act identically on the code up to a phase, so it need not distinguish them.
+
+For the lab's rotation about a unit direction $n=(n_x,n_y,n_z)$, define $D=n_xX+n_yY+n_zZ$. The rotation is $U=\cos(\theta/2)I-i\sin(\theta/2)D$. The lab computes all four projected branches and performs the corresponding bit-flip repair. For a repaired normalized branch $|\phi'_s\rangle$, its squared fidelity with the encoded input is $F_s=|\langle\phi|\phi'_s\rangle|^2$; ignoring the syndrome gives the weighted fidelity $\sum_{s:p_s>0}p_s F_s$. For the X axis, I gives syndrome 00 and X on q1 gives 11, with probabilities $\cos^2(\theta/2)$ and $\sin^2(\theta/2)$, independently of the encoded amplitudes. For a 90° rotation around $(X+Z)/\sqrt{2}$, $U=I/\sqrt{2}-i(X+Z)/2$. On the encoded plus state the I and Z contributions are orthogonal, giving $p_{00}=3/4$ and $p_{11}=1/4$; the squared fidelities with the starting encoded state after repair are $2/3$ and 1 respectively. A Y fault also has syndrome 11 but repairing the bit flip leaves a phase fault.
+
+The Knill-Laflamme theorem ([Knill and Laflamme, Theorem 3.2, Eqs. 19–20](https://arxiv.org/abs/quant-ph/9604034)) states that a code subspace with projector $P$ admits exact quantum error correction for a channel with Kraus operators $\{E_j\}$ if and only if
+
+$$
+P E_j^\dagger E_k P = c_{jk} P
+$$
+
+for scalars $c_{jk}$ independent of the logical state. In any orthonormal basis of the code, this gives vanishing off-diagonal elements and equal diagonal elements of each restricted overlap operator. The condition holds for every linear combination of the correctable error operators, by linearity in $E_k$ and conjugate linearity in $E_j$. So a code that corrects all weight-at-most-one Pauli errors can recover from a channel with Kraus operators in their span. In particular, an arbitrary error on one wire, not just a small rotation, is covered by such a code with ideal recovery. Distinct syndromes are sufficient for many Pauli error sets, but not necessary: correctable errors can be degenerate. In the bit-flip code, $PZ_1P$ acts as logical Z, not as a scalar times $P$, so the set $\{I,Z_1\}$ fails the condition. See Watrous, Discretization of errors, and Gottesman §2.2.
+
+These are exact conditions on the permitted error span. They are not a statement that arbitrary weak noise on arbitrarily many wires vanishes. In a small independent local fault model, multiple faults are less probable than single faults; correlated or higher-weight faults can evade the decoder. Imperfect error checks and recovery require their own fault-tolerant protection.
+
+</Depth>
+
+<Lab title="Separate a coherent error into check outcomes" intro="Choose a logical input and rotate its middle encoded qubit. See the four Pauli coefficients, ideal check probabilities, and squared fidelity after the three-qubit bit-flip repair for each possible outcome." model="Exact simulation" notShown="Actual shots, recovery circuitry, arbitrary Kraus channels, and correction of all Pauli errors by a stronger code. Only an ideal coherent one-wire rotation and bit-flip repair are simulated.">
+  <Guess {...guess} />
+  <MathLab id="error-discretization" lab={mathLab} />
+</Lab>
