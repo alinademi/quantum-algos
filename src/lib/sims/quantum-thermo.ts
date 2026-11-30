@@ -12,9 +12,10 @@ const T=+v.T,p=+v.p,n=+v.n,h=binaryEntropy(p),heat=1.380649e-23*T*Math.LN2*h*n;
     return [row('Start','n independent degenerate bits; reset all to 0'),row('Initial entropy (bits)',fmt(n*h)),row('Heat lower bound (J)',heat.toExponential(9)),row('Fair one-bit scale kBT ln 2 (J)',(1.380649e-23*T*Math.LN2).toExponential(9)),row('Precision','Nine decimal places for bits; ten significant digits for nonzero joules.')];
   },
 };
-const choices=["Yes", "No"] as const;
-const starting=runMathLab(mathLab,defaults(mathLab));
+const choices=["81% of the fair-bit cost", "75% of the fair-bit cost", "The same as a fair bit"] as const;
+const biased=Object.fromEntries(runMathLab(mathLab,{T:'300',p:'0.75',n:'1'}).map(r=>[r.label,r.value]));
+const pct=Math.round(100*+biased['Heat lower bound (J)']/+biased['Fair one-bit scale kBT ln 2 (J)']);
 export const guess=makeGuess({
-  question:"Does a fair bit at 300 K have a positive minimum reset heat?",choices,answer:+starting.find(r=>r.label==='Heat lower bound (J)')!.value>0?0:1,
-  why:"A fair bit loses one bit of entropy on reset. The bath must receive at least kBT ln 2 of heat.",
+  question:"A bit is 0 with chance 3/4 and the bias is known. How does its minimum reset heat compare with a fair bit at the same temperature?",choices,answer:choices.findIndex(c=>c.startsWith(pct+'%')),
+  why:"Set the initial probability of 0 to 0.75. The cost follows the entropy h₂(3/4)≈0.811, not the probability 0.75.",
 });

@@ -17,7 +17,9 @@ test('entropy loss with natural logarithms, known SI Boltzmann constant and scal
   close(+r['Heat lower bound (J)'],q,Math.max(1e-30,Math.abs(q)*1e-9));
   close(+r['Fair one-bit scale kBT ln 2 (J)'],1.380649e-23*T*Math.log(2),1e-30);
  }
- assert.equal(guess.choices[guess.answer],'Yes');
+ // independent: h2(3/4) from natural logs
+ const h=-(.75*Math.log(.75)+.25*Math.log(.25))/Math.LN2;assert.equal(Math.round(100*h),81);
+ assert.equal(guess.choices[guess.answer],'81% of the fair-bit cost');
 });
 test('rejects settings outside the listed options',()=>{
   for(const c of mathLab.controls)assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),[c.key]:'invalid'}),InputError);
