@@ -19,7 +19,7 @@ A courier takes one quantum envelope at a time. Some envelopes get lost, and the
 
 <Depth level="student">
 
-A memoryless noisy quantum channel is used many times to send classical messages with error approaching zero. Its unassisted classical capacity C is the largest reliable number of bits per use. For a qubit erasure channel the receiver sees the original qubit with probability 1−e or a distinct erasure flag with probability e. Send orthogonal |0⟩ and |1⟩ with equal odds: at e=1/4, the received flag leaves 3/4 bit of mutual information per use. Classical erasure codes attain this asymptotically. For general quantum channels joint encodings across uses may beat the best one-use Holevo value.
+A memoryless noisy quantum channel is used many times to send classical messages with error approaching zero. Its unassisted classical capacity C is the largest reliable number of bits per use. For a qubit erasure channel the receiver sees the original qubit with probability 1−e or a distinct erasure flag with probability e. Send orthogonal |0⟩ and |1⟩ with equal odds: at e=1/4, averaging over survival and erasure gives 3/4 bit of mutual information per use; an erasure conveys no bit. Classical erasure codes attain this asymptotically. For general quantum channels joint encodings across uses may beat the best one-use Holevo value.
 
 </Depth>
 
@@ -31,7 +31,7 @@ $$
 C(\mathcal N)=\lim_{n\to\infty}\frac{\chi^*(\mathcal N^{\otimes n})}{n}.
 $$
 
-See [Watrous §8.1.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=484) and [Holevo (1998)](https://arxiv.org/abs/quant-ph/9611023). For a qubit erasure channel, each output is a direct sum $(1-e)\rho\oplus e|\bot\rangle\langle\bot|$. The entropy difference cancels the flag entropy, giving $(1-e)\chi$ of the input ensemble. Across n independent uses the erasure pattern is independent of the message; conditioned on k survivors the Holevo bound is k bits. Hence C=1−e, attained with orthogonal codewords and classical erasure codes. This single-letter result is special, not a general additivity claim.
+See [Watrous §8.1.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=484) and [Holevo (1998)](https://arxiv.org/abs/quant-ph/9611023). For a qubit erasure channel ([Bennett, DiVincenzo and Smolin 1997](https://arxiv.org/abs/quant-ph/9701015)), each output is a direct sum $(1-e)\rho\oplus e|\bot\rangle\langle\bot|$. The entropy difference cancels the flag entropy, giving $(1-e)\chi$ of the input ensemble. Across n independent uses the erasure pattern is independent of the message; conditioned on k survivors the Holevo bound is k bits. Hence C=1−e, attained with orthogonal codewords and classical erasure codes. This single-letter result is special, not a general additivity claim.
 
 </Depth>
 

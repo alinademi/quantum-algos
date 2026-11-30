@@ -25,13 +25,25 @@ Suppose one box gives 1 with probability 3/4 and the other with probability 1/4.
 
 <Depth level="engineer">
 
-Choose ρ as null hypothesis and σ as alternative. A test effect $0\le T_n\le I$ accepts ρ on n copies. False rejection is $\alpha_n=\operatorname{tr}[(I-T_n)\rho^{\otimes n}]$; false acceptance is $\beta_n=\operatorname{tr}(T_n\sigma^{\otimes n})$. Quantum Stein's lemma (Hiai and Petz 1991, Ogawa and Nagaoka 2000) states that for fixed $0<\epsilon<1$,
+Choose ρ as null hypothesis and σ as alternative. A test effect $0\le T_n\le I$ accepts ρ on n copies. False rejection is $\alpha_n=\operatorname{tr}[(I-T_n)\rho^{\otimes n}]$; false acceptance is $\beta_n=\operatorname{tr}(T_n\sigma^{\otimes n})
+
+$$
+. Quantum Stein's lemma (Hiai and Petz 1991, [Ogawa and Nagaoka 2000](https://arxiv.org/abs/quant-ph/9906090)) states that for fixed 
+$$
+
+0<\epsilon<1$,
 
 $$
 \lim_{n\to\infty}-\frac{1}{n}\log_2\beta_n^*(\epsilon)=D(\rho\|\sigma),
 $$
 
-where β* is minimized with α≤ε. For equal priors the optimal average error $P_e^*=(\alpha_n+\beta_n)/2$ has exponent $-\log_2\min_{0\le s\le1}\operatorname{tr}(\rho^s\sigma^{1-s})$ ([Audenaert et al. 2007](https://arxiv.org/abs/quant-ph/0610027v1)). These are asymptotic statements, not exact finite-n error formulas. See [Tomamichel §7.1](https://arxiv.org/pdf/1504.00233v5#page=113). The lab's commuting Bernoulli states have $D=\tfrac12\log_2 3$ and Chernoff information $-\log_2(\sqrt3/2)$ by symmetry. It calculates α, β for count thresholds; majority is optimal for equal priors and odd n.
+where β* is minimized with α≤ε. For equal priors the optimal average error $P_e^*=(\alpha_n+\beta_n)/2$ has exponent $-\log_2\min_{0\le s\le1}\operatorname{tr}(\rho^s\sigma^{1-s})
+
+$$
+ ([Audenaert et al. 2007](https://arxiv.org/abs/quant-ph/0610027v1)). These are asymptotic statements, not exact finite-n error formulas. See [Tomamichel §7.1](https://arxiv.org/pdf/1504.00233v5#page=113). The lab's commuting Bernoulli states have 
+$$
+
+D=\tfrac12\log_2 3$ and Chernoff information $-\log_2(\sqrt3/2)$ by symmetry. It calculates α, β for count thresholds; majority is optimal for equal priors and odd n.
 
 </Depth>
 

@@ -25,13 +25,13 @@ Quantum capacity is the reliable long-run qubit rate, including preserving entan
 
 <Depth level="engineer">
 
-For a memoryless CPTP channel $\mathcal N$ with complementary channel $\mathcal N^c$ from a Stinespring isometry, define coherent information $I_c(\rho,\mathcal N)=S(\mathcal N(\rho))-S(\mathcal N^c(\rho))=-S(R|B)$ for a purification R of the input. The Lloyd–Shor–Devetak theorem gives
+For a memoryless CPTP channel $\mathcal N$ with complementary channel $\mathcal N^c$ from a Stinespring isometry, define coherent information $I_c(\rho,\mathcal N)=S(\mathcal N(\rho))-S(\mathcal N^c(\rho))=-S(R|B)$ for a purification R of the input. The [Lloyd (1997)](https://arxiv.org/abs/quant-ph/9604015)–Shor–Devetak theorem gives
 
 $$
 Q(\mathcal N)=\lim_{n\to\infty}\frac1n\max_{\rho}I_c(\rho,\mathcal N^{\otimes n}).
 $$
 
-Rates are qubits/use and error tends to zero while preserving reference entanglement. See [Devetak (2005)](https://arxiv.org/abs/quant-ph/0304127v6) and [Watrous §8.2.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=529). For the erasure channel the receiver sees ρ with probability 1−e or a flag, while the complement receives ρ with probability e or a flag. Thus $I_c=(1-2e)S(\rho)$. The channel is degradable for e≤1/2, yielding single-letter Q, and antidegradable for e≥1/2, yielding zero Q. Therefore Q=max(0,1−2e) for a qubit. The lab compares optimized rate with coherent information for selected diagonal inputs; negative coherent information for a particular input is not negative capacity.
+Rates are qubits/use and error tends to zero while preserving reference entanglement. See [Devetak (2005)](https://arxiv.org/abs/quant-ph/0304127v6) and [Watrous §8.2.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=529). For the erasure channel ([Bennett, DiVincenzo and Smolin 1997](https://arxiv.org/abs/quant-ph/9701015)) the receiver sees ρ with probability 1−e or a flag, while the complement receives ρ with probability e or a flag. Thus $I_c=(1-2e)S(\rho)$. The channel is degradable for e≤1/2, yielding single-letter Q, and antidegradable for e≥1/2, yielding zero Q. Therefore Q=max(0,1−2e) for a qubit. The lab compares optimized rate with coherent information for selected diagonal inputs; negative coherent information for a particular input is not negative capacity.
 
 </Depth>
 

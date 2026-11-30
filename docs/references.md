@@ -17,6 +17,14 @@ Rules:
 
 | key | Authors | Year | Title | Venue | Type | Level | DOI | arXiv | URL | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
+| lloyd-1997-capacity | Lloyd | 1997 | The capacity of the noisy quantum channel | Physical Review A | Paper | Research | 10.1103/PhysRevA.55.1613 | arXiv:quant-ph/9604015 | https://arxiv.org/abs/quant-ph/9604015 | - |
+| chuang-1997-qpt | Chuang and Nielsen | 1997 | Prescription for experimental determination of the dynamics of a quantum black box | Journal of Modern Optics | Paper | Research | 10.1080/09500349708231894 | arXiv:quant-ph/9610001 | https://arxiv.org/abs/quant-ph/9610001 | - |
+| gorini-1976-semigroups | Gorini, Kossakowski and Sudarshan | 1976 | Completely positive dynamical semigroups of N-level systems | Journal of Mathematical Physics | Paper | Research | 10.1063/1.522979 | - | - | Derivation in Lidar §IX |
+| lindblad-1976-generator | Lindblad | 1976 | On the generators of quantum dynamical semigroups | Communications in Mathematical Physics | Paper | Research | 10.1007/BF01608499 | - | - | Derivation in Lidar §IX |
+| ogawa-2000-stein | Ogawa and Nagaoka | 2000 | Strong converse and Stein’s lemma in quantum hypothesis testing | IEEE Transactions on Information Theory | Paper | Research | 10.1109/18.887855 | arXiv:quant-ph/9906090 | https://arxiv.org/abs/quant-ph/9906090 | arXiv title: "Strong Converse and Stein’s Lemma in the Quantum Hypothesis Testing" |
+| hiai-1991-stein | Hiai and Petz | 1991 | The proper formula for relative entropy and its asymptotics in quantum probability | Communications in Mathematical Physics | Paper | Research | 10.1007/BF02100287 | - | - | See Tomamichel §7.1 |
+| schumacher-1997-classical | Schumacher and Westmoreland | 1997 | Sending classical information via noisy quantum channels | Physical Review A | Paper | Research | 10.1103/PhysRevA.56.131 | - | - | Proof available in Watrous §8.1.2 |
+| bennett-1997-erasure | Bennett, DiVincenzo and Smolin | 1997 | Capacities of Quantum Erasure Channels | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.78.3217 | arXiv:quant-ph/9701015 | https://arxiv.org/abs/quant-ph/9701015 | - |
 | barnum-1996-broadcast | Barnum et al. | 1996 | Noncommuting Mixed States Cannot Be Broadcast | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.76.2818 | arXiv:quant-ph/9511010 | https://arxiv.org/abs/quant-ph/9511010 | - |
 | holevo-1998-capacity | Holevo | 1998 | The capacity of the quantum channel with general signal states | IEEE Transactions on Information Theory | Paper | Research | 10.1109/18.651037 | arXiv:quant-ph/9611023 | https://arxiv.org/abs/quant-ph/9611023 | arXiv title: "The Capacity of Quantum Channel with General Signal States" |
 | faisal-2026-npt | Faisal | 2026 | Bound Entanglement with Negative Partial Transpose Exists | arXiv | Preprint | Research | - | arXiv:2611.34921 | https://arxiv.org/abs/2611.34921v1 | Posted 25 November 2026; unconfirmed claim |
@@ -110,7 +118,7 @@ Rules:
 | arute-2019-supplementary | Arute et al. | 2019 | Supplementary information for "Quantum supremacy using a programmable superconducting processor" | arXiv | Paper | Research | - | arXiv:1910.11333 | https://arxiv.org/abs/1910.11333 | - |
 | arute-2019-sycamore | Arute et al. | 2019 | Quantum supremacy using a programmable superconducting processor | Nature | Paper | Research | 10.1038/s41586-019-1666-5 | - | https://research.google/pubs/quantum-supremacy-using-a-programmable-superconducting-processor/ | - |
 | aspuruguzik-2005-energies | Aspuru-Guzik et al. | 2005 | Simulated Quantum Computation of Molecular Energies | Science | Paper | Research | 10.1126/science.1113479 | arXiv:quant-ph/0604193 | https://arxiv.org/abs/quant-ph/0604193 | - |
-| audenaert-2007-chernoff | Audenaert et al. | 2007 | Discriminating States: The Quantum Chernoff Bound | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.98.160501 | arXiv:quant-ph/0610027 | - | - |
+| audenaert-2007-chernoff | Audenaert et al. | 2007 | Discriminating States: The Quantum Chernoff Bound | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.98.160501 | arXiv:quant-ph/0610027 | - | arXiv title: "The Quantum Chernoff Bound" |
 | azuma-2023-repeaters | Azuma et al. | 2023 | Quantum repeaters: From quantum networks to the quantum internet | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.95.045006 | arXiv:2212.10820 | - | - |
 | azure-estimator-docs | Microsoft | - | Azure Quantum Resource Estimator | Official docs | Docs | Graduate | - | - | https://learn.microsoft.com/azure/quantum/intro-to-resource-estimation | - |
 | babbush-2018-spectra | Babbush et al. | 2018 | Encoding Electronic Spectra in Quantum Circuits with Linear T Complexity | Physical Review X | Paper | Research | 10.1103/PhysRevX.8.041015 | arXiv:1805.03662 | https://arxiv.org/abs/1805.03662 | - |
@@ -1280,10 +1288,10 @@ Rules:
 | proving-advantage | lanes-2025-framework | Section II, Definition of quantum advantage | https://arxiv.org/abs/2506.20658 |
 | proving-advantage | hoefler-2023-disentangling | Full article: compare with the best classical method | https://arxiv.org/abs/2307.00523 |
 | no-go-theorems | aaronson-2018-qclec | Lecture 6, Mixed States: the No-Communication Theorem | https://www.scottaaronson.com/qclec.pdf#page=46 |
-| no-go-theorems | scarani-2005-cloning | Section I.C, History of the no-cloning theorem | https://arxiv.org/abs/quant-ph/0511088v1 |
-| no-go-theorems | pati-2000-deleting | Full paper: no-deleting theorem | https://arxiv.org/abs/quant-ph/9911090v2 |
-| hypothesis-testing | tomamichel-2016-finite | Section 7.1, Binary Quantum Hypothesis Testing | https://arxiv.org/abs/1504.00233v5 |
-| hypothesis-testing | khatri-2020-principles | Section 5.3, Quantum Hypothesis Testing | https://arxiv.org/abs/2011.04672v3 |
+| no-go-theorems | barnum-1996-broadcast | Full paper: no broadcasting of noncommuting mixed states | https://arxiv.org/abs/quant-ph/9511010 |
+| no-go-theorems | pati-2000-deleting | Full paper: no-deleting theorem | https://arxiv.org/abs/quant-ph/9911090 |
+| hypothesis-testing | tomamichel-2016-finite | Section 7.1, Binary Quantum Hypothesis Testing | https://arxiv.org/pdf/1504.00233v5#page=113 |
+| hypothesis-testing | khatri-2020-principles | Section 5.3, Quantum Hypothesis Testing | https://arxiv.org/pdf/2011.04672v3#page=246 |
 | hypothesis-testing | audenaert-2007-chernoff | Full paper: quantum Chernoff bound | https://arxiv.org/abs/quant-ph/0610027v1 |
 | shannon-entropy | ocw-2008-entropy | Chapter 5, Section 5.6, Information | https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/9921b96adbff86032bdf478cabe5d187_MIT6_050JS08_chapter5.pdf#page=7 |
 | shannon-entropy | duchi-2023-information | Section 2.4.2, Theorems 2.4.2 and 2.4.3 (Kraft-McMillan and entropy bound) | https://web.stanford.edu/class/stats311/lecture-notes.pdf#page=36 |
@@ -1300,13 +1308,14 @@ Rules:
 | data-processing | watrous-tqi | Section 5.2.3, Monotonicity of quantum relative entropy | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=288 |
 | data-processing | wilde-qit | Section 11.9.2, Quantum Data Processing | https://arxiv.org/pdf/1106.1445v8#page=351 |
 | data-processing | preskill-2016-shannon | Section 10.2.4, Monotonicity of mutual information | https://arxiv.org/pdf/1604.07450v5#page=25 |
-| one-shot-entropies | tomamichel-2016-finite | Section 6.1, Min- and Max-Entropy | https://arxiv.org/abs/1504.00233v5 |
+| one-shot-entropies | tomamichel-2016-finite | Section 6.1, Min- and Max-Entropy | https://arxiv.org/pdf/1504.00233v5#page=91 |
+| one-shot-entropies | tomamichel-2016-finite | Section 6.2, Smooth min- and max-entropies | https://arxiv.org/pdf/1504.00233v5#page=98 |
 | one-shot-entropies | konig-2009-operational | Full paper: operational meaning of min- and max-entropy | https://arxiv.org/abs/0807.1338v2 |
 | entropic-uncertainty | preskill-2016-shannon | Section 10.2.7, Entropic uncertainty relations | https://arxiv.org/pdf/1604.07450v5#page=28 |
 | entropic-uncertainty | coles-2017-entropic | Section IV, Uncertainty given a memory system | https://qutech.nl/wp-content/uploads/2017/03/Entropic-uncertainty-relations-and-their-applications-1.pdf#page=21 |
 | entropic-uncertainty | berta-2010-memory | Full paper: uncertainty with quantum memory | https://arxiv.org/abs/0909.0950 |
-| open-systems | manzano-2020-lindblad | Full paper: a short introduction to the Lindblad master equation | https://arxiv.org/abs/1906.04478v3 |
-| open-systems | lidar-2019-open | Section IX, Derivation of the Lindblad equation from a short time expansion of quantum maps | https://arxiv.org/abs/1902.00967v2 |
+| open-systems | manzano-2020-lindblad | Full paper: a short introduction to the Lindblad master equation | https://arxiv.org/abs/1906.04478 |
+| open-systems | lidar-2019-open | Section IX, Derivation of the Lindblad equation from a short time expansion of quantum maps | https://arxiv.org/pdf/1902.00967v2#page=45 |
 | holevo-bound | dewolf-notes | Section 15.2, Quantum encodings and their limits (Holevo's theorem) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=140 |
 | holevo-bound | preskill-2016-shannon | Section 10.6.2, Holevo bound | https://arxiv.org/pdf/1604.07450v5#page=47 |
 | holevo-bound | watrous-tqi | Section 5.3.3, Holevo's theorem (Theorem 5.49) | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=307 |
@@ -1316,11 +1325,11 @@ Rules:
 | schumacher | preskill-2016-shannon | Section 10.3.2, Schumacher compression in general | https://arxiv.org/abs/1604.07450v5 |
 | schumacher | wilde-qit | Section 18.2, The Quantum Data-Compression Theorem | https://arxiv.org/abs/1106.1445v8 |
 | schumacher | watrous-tqi | Section 5.3.2, Quantum source coding | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=297 |
-| classical-capacity | wilde-qit | Section 20.3, The Classical Capacity Theorem | https://arxiv.org/abs/1106.1445v8 |
-| classical-capacity | preskill-2016-shannon | Section 10.6.5, Classical capacity of a quantum channel | https://arxiv.org/abs/1604.07450v5 |
+| classical-capacity | wilde-qit | Section 20.3, The Classical Capacity Theorem | https://arxiv.org/pdf/1106.1445v8#page=564 |
+| classical-capacity | preskill-2016-shannon | Section 10.6.5, Classical capacity of a quantum channel | https://arxiv.org/pdf/1604.07450v5#page=52 |
 | classical-capacity | watrous-tqi | Section 8.1.2, The Holevo-Schumacher-Westmoreland theorem | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=484 |
-| quantum-capacity | preskill-2016-shannon | Section 10.7.1, Coherent information and the quantum channel capacity | https://arxiv.org/abs/1604.07450v5 |
-| quantum-capacity | wilde-qit | Section 24.3, The Quantum Capacity Theorem | https://arxiv.org/abs/1106.1445v8 |
+| quantum-capacity | preskill-2016-shannon | Section 10.7.1, Coherent information and the quantum channel capacity | https://arxiv.org/pdf/1604.07450v5#page=57 |
+| quantum-capacity | wilde-qit | Section 24.3, The Quantum Capacity Theorem | https://arxiv.org/pdf/1106.1445v8#page=661 |
 | quantum-capacity | watrous-tqi | Section 8.2.2, The quantum capacity theorem | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=529 |
 | ea-capacity | wilde-qit | Section 21.3, Entanglement-Assisted Capacity Theorem | https://arxiv.org/abs/1106.1445v8 |
 | ea-capacity | watrous-tqi | Section 8.1.3, The entanglement-assisted classical capacity | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=501 |
@@ -1357,9 +1366,9 @@ Rules:
 | quantum-thermo | goold-2016-thermo | Section III, Example 3: Landauer's principle | https://arxiv.org/abs/1505.07835v3 |
 | quantum-thermo | goold-2016-thermo | Section VI, Quantum thermal machines | https://arxiv.org/abs/1505.07835v3 |
 | process-tomography | nielsen-2021-gst | Section 2.2, State, Process, and Measurement Tomography | https://quantum-journal.org/papers/q-2021-10-05-557/pdf/#page=9 |
-| process-tomography | greenbaum-2015-gst | Section 3.2, Quantum process tomography | https://arxiv.org/abs/1509.02921v1 |
+| process-tomography | greenbaum-2015-gst | Section 3.2, Quantum process tomography | https://arxiv.org/pdf/1509.02921v1#page=19 |
 | gate-set-tomography | nielsen-2021-gst | Full paper: gate set tomography | https://quantum-journal.org/papers/q-2021-10-05-557/pdf/ |
-| gate-set-tomography | greenbaum-2015-gst | Section 3.3, Gate set tomography | https://arxiv.org/abs/1509.02921v1 |
+| gate-set-tomography | greenbaum-2015-gst | Section 3.3, Gate set tomography | https://arxiv.org/pdf/1509.02921v1#page=19 |
 | randomized-benchmarking | kliesch-2021-certification | Section III.C, Randomized benchmarking | https://arxiv.org/abs/2010.05925v3 |
 | randomized-benchmarking | magesan-2011-rb | Full paper: scalable and robust randomized benchmarking | https://arxiv.org/abs/1009.3639v1 |
 | randomized-benchmarking | helsen-2022-rb | Full paper: general framework for randomized benchmarking | https://arxiv.org/abs/2010.07974v2 |
