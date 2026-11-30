@@ -1,0 +1,35 @@
+---
+description: "Distinguish distillable entanglement, bound entanglement and the partial-transpose test."
+answer: "Bound entanglement is entanglement from which no Bell pairs can be distilled at positive rate by local operations and classical communication. Positive-partial-transpose entangled states are bound; whether negative-partial-transpose bound entanglement exists remains open."
+myth:
+  claim: "If the partial transpose is positive, the state must be separable."
+  truth: "This works in 2×2 and 2×3 systems, but larger systems can have positive partial transpose and still be entangled."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/bound-entanglement.ts';
+
+<Depth level="kid">
+
+Some linked objects have a usable link you can clean up into perfect pairs. Others have a real link, but no amount of local cleaning and comparing messages can turn it into perfect pairs. A special mirror test can show why some links are trapped. Passing that test does not always mean there was no link.
+
+</Depth>
+
+<Depth level="student">
+
+Distillation can extract Bell pairs from some mixtures, but [bound entanglement](/learn/entanglement-distillation/) cannot be distilled at positive rate by LOCC. The partial transpose of one side is called PPT when it stays positive. All separable states are PPT, but a 3×3 pair constructed from the space orthogonal to five special product vectors is PPT and entangled: its range contains no product vector. The lab compares this state with I/9. Both pass the PPT test, yet only the first has entanglement. For two qubits every entangled state is distillable; whether an NPT bound state exists in larger dimensions is open.
+
+</Depth>
+
+<Depth level="engineer">
+
+A PPT state satisfies $\rho^{T_B}\succeq0$. [Horodecki et al. (1998)](https://arxiv.org/abs/quant-ph/9801069v1) prove distillable states must be NPT (negative partial transpose). PPT is preserved by LOCC and tensor products, so PPT entangled states have zero distillable entanglement. Every entangled two-qubit state is distillable ([Horodecki et al., 1997](https://arxiv.org/abs/quant-ph/9607009)); the existence of NPT bound entanglement remains open. [Bennett et al. (1999)](https://arxiv.org/abs/quant-ph/9808030) construct a 3×3 unextendible product basis (UPB) of five normalized real product vectors: |0⟩(|0⟩−|1⟩)/√2, (|0⟩−|1⟩)|2⟩/√2, |2⟩(|1⟩−|2⟩)/√2, (|1⟩−|2⟩)|0⟩/√2, and |s⟩|s⟩ with |s⟩=(|0⟩+|1⟩+|2⟩)/√3. They are orthonormal and their orthogonal complement contains no product vector. With P their projector sum, ρ=(I−P)/4 is a rank-four density operator; any separable decomposition of ρ would require product vectors in its range. The real product projectors are invariant under partial transpose on B, hence ρ is PPT. The lab checks trace, purity and partial transpose invariance for this construction and the separable I/9, not a general separability test.
+
+</Depth>
+
+<Lab title="Unextendible Product Bases and Bound Entanglement" intro="Compare a UPB complement and a maximally mixed two-qutrit state." model="Math calculation" notShown="Entanglement follows from the UPB theorem, not from a numerical PPT test. No arbitrary-state separability or NPT distillation test.">
+  <Guess {...guess} />
+  <MathLab id="bound-entanglement" lab={mathLab} />
+</Lab>

@@ -17,6 +17,7 @@ Rules:
 
 | key | Authors | Year | Title | Venue | Type | Level | DOI | arXiv | URL | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
+| bennett-1999-upb | Bennett et al. | 1999 | Unextendible Product Bases and Bound Entanglement | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.82.5385 | arXiv:quant-ph/9808030 | https://arxiv.org/abs/quant-ph/9808030 | - |
 | bennett-1996-mixed | Bennett, DiVincenzo, Smolin and Wootters | 1996 | Mixed State Entanglement and Quantum Error Correction | Physical Review A | Paper | Research | 10.1103/PhysRevA.54.3824 | arXiv:quant-ph/9604024 | https://arxiv.org/abs/quant-ph/9604024 | - |
 | flammia-2011-dfe | Flammia and Liu | 2011 | Direct Fidelity Estimation from Few Pauli Measurements | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.106.230501 | arXiv:1104.4695 | https://arxiv.org/abs/1104.4695 | - |
 | nagaj-2010-railroad-switch | Nagaj | 2010 | Fast universal quantum computation with railroad-switch local Hamiltonians | Journal of Mathematical Physics | Paper | Research | 10.1063/1.3384661 | arXiv:0908.4219 | https://arxiv.org/abs/0908.4219 | Sections I–II, Feynman’s Hamiltonian computer and local construction |
