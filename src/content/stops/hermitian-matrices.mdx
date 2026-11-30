@@ -1,0 +1,74 @@
+---
+description: "Check when a complex square matrix equals its adjoint, and find its real eigenvalues and orthogonal eigenvectors."
+answer: "A finite complex square matrix H is Hermitian if H = H†. Its eigenvalues are real, and eigenvectors with different eigenvalues are orthogonal."
+myth:
+  claim: "Any two eigenvectors of a Hermitian matrix are orthogonal."
+  truth: "For the identity matrix both (1,0) and (1,1) have eigenvalue 1. Their inner product is 1, not 0. Different eigenvalues are what force orthogonality."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/hermitian-matrices.ts';
+
+<Depth level="kid">
+
+Picture a square table of numbers whose entries obey a mirror rule. Each number across the main diagonal matches the number on the other side, with the sign of its imaginary part switched. Numbers on the diagonal have no imaginary part.
+
+For such a table, the special scale factors of its eigenvectors are always real. Two arrows belonging to different scale factors are at right angles in the sense of the inner product. If the scale factors are the same, the arrows need not be at right angles.
+
+An easy example is the table with rows (2, 1) and (1, 2). It satisfies the mirror rule. It gives the arrow (1, 1) a scale factor of 3 and the arrow (1, -1) a scale factor of 1. These arrows are at right angles. The mirror picture helps with the entries, but an ordinary mirror by itself cannot switch the imaginary signs.
+
+</Depth>
+
+<Depth level="student">
+
+A square matrix H of complex numbers is Hermitian when taking its [dagger](/learn/conjugate-transpose/) leaves it unchanged: $H=H^\dagger$. Its diagonal entries must be real, and entries on opposite sides of the diagonal must be complex conjugates.
+
+For example, $H=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ is Hermitian. Its eigenvectors $(1,1)^T$ and $(1,-1)^T$ have the real eigenvalues 3 and 1. Their inner product is $1-1=0$, so they are orthogonal.
+
+Every eigenvalue of a Hermitian matrix is real, and eigenvectors belonging to distinct eigenvalues have inner product zero. Eigenvectors belonging to the same eigenvalue need not be orthogonal: the identity matrix acts as multiplication by 1 on every vector, including $(1,0)^T$ and $(1,1)^T$.
+
+The distinction matters for quantum mechanics, where a Hermitian observable has real possible measurement outcomes.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $H\in\mathbb C^{n\times n}$, $n\ge1$, with the standard complex inner product, Hermiticity means $H=H^\dagger$. Equivalently, $H_{jk}=\overline{H_{kj}}$ for all j,k. In particular $H_{jj}\in\mathbb R$.
+
+If $Hv=\lambda v$ with $v\ne0$, then
+
+$$
+\lambda\langle v|v\rangle=\langle v|Hv\rangle
+=\langle Hv|v\rangle=\overline\lambda\langle v|v\rangle.
+$$
+
+Because $\langle v|v\rangle>0$, this implies $\lambda=\overline\lambda\in\mathbb R$. For eigenvectors $Hu=\mu u$ and $Hv=\lambda v$, the same adjoint identity gives
+
+$$
+\lambda\langle u|v\rangle
+=\langle u|Hv\rangle
+=\langle Hu|v\rangle=\mu\langle u|v\rangle.
+$$
+
+Thus $\langle u|v\rangle=0$ if $\lambda\ne\mu$. For repeated eigenvalues we can choose orthogonal vectors of unit length within the eigenspace, but arbitrary vectors in it need not be orthogonal.
+
+For $H=\begin{pmatrix}a&b\\\overline b&d\end{pmatrix}$ with $a,d\in\mathbb R$ and $b\in\mathbb C$, the eigenvalues are
+
+$$
+\lambda_\pm=\frac{a+d\pm\sqrt{(a-d)^2+4|b|^2}}2.
+$$
+
+For $b\ne0$ corresponding eigenvectors are $(b,\lambda_\pm-a)^T$. If $b=0$, the coordinate vectors work. If the eigenvalues are equal, then $b=0$ and $a=d$, and every nonzero vector is an eigenvector. The lab's example $H=\begin{pmatrix}2&i\\-i&2\end{pmatrix}$ has eigenvalues 3 and 1 and eigenvectors $(i,1)^T$ and $(i,-1)^T$ with inner product 0.
+
+Without Hermiticity these conclusions can both fail. The matrix $\begin{pmatrix}i&1\\0&0\end{pmatrix}$ has eigenvalues i and 0, with corresponding eigenvectors $(1,0)^T$ and $(1,-i)^T$. Their inner product is 1, not 0.
+
+See Zwiebach, *Linear algebra: vector spaces and operators*, §7, Theorems 1 and 2.
+
+</Depth>
+
+Hermitian matrices describe [observables](/learn/observables/) and [time evolution and Hamiltonians](/learn/time-evolution/).
+
+<Lab title="Check Hermiticity" intro="Enter a complex matrix of whole-number parts. Compare it with its adjoint. For Hermitian matrices, inspect the exact eigenvalues and eigenvectors." model="Math calculation">
+  <MathLab id="hermitian-matrices" lab={mathLab} />
+</Lab>
