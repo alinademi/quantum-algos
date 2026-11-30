@@ -1,0 +1,35 @@
+---
+description: "Hide an arbitrary qubit using two private random bits."
+answer: "A uniformly random Pauli XᵃZᵇ encrypts any qubit into the maximally mixed state for someone without the key. The receiver reverses the Pauli using the same key."
+myth:
+  claim: "One secret bit is sufficient to hide every qubit perfectly."
+  truth: "Two uniform independent bits randomize all three Bloch components."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/quantum-one-time-pad.ts';
+
+<Depth level="kid">
+
+A drawing sits inside a box that may be flipped in two secret ways. Without knowing both choices, the reader cannot tell the original drawing. The owner can undo the flips. The picture breaks because a qubit has wave relationships as well as ordinary up/down values.
+
+</Depth>
+
+<Depth level="student">
+
+Start with |0⟩ or |+⟩. Choose independent random key bits a,b and apply Zᵇ followed by Xᵃ. For |+⟩ half of the keys produce |+⟩ and half |−⟩, up to phase. The mixed output is I/2, just like encrypting |0⟩ gives half |0⟩ and half |1⟩. To decrypt, apply Xᵃ then Zᵇ. [Pauli gates](/learn/pauli/) and [mixed states](/learn/mixed-states/) explain why. The key must stay secret, uniform and fresh; the pad alone does not detect tampering.
+
+</Depth>
+
+<Depth level="engineer">
+
+Any qubit density operator is ρ=(I+rₓX+rᵧY+r_zZ)/2, ‖r‖≤1. With independent uniform bits a,b, U=XᵃZᵇ, the channel $\frac14\sum_{a,b}U\rho U^\dagger=I/2$ because each nonidentity Pauli changes sign for half the keys. For a joint state with a reference R the channel on Q gives I_Q/2⊗ρ_R. Decryption uses U†=ZᵇXᵃ. This gives perfect secrecy for a one-time key, not authentication. See Boykin–Roychowdhury (2003) and de Wolf Chapter 18. The lab applies Bloch sign changes r→((−1)ᵇrₓ,(−1)^{a+b}rᵧ,(−1)ᵃr_z) and averages four keys.
+
+</Depth>
+
+<Lab title="Hide and recover a Bloch direction" intro="Choose one axis state and private key; calculate encrypted, key-averaged and decrypted Bloch vectors." model="Exact simulation" notShown="Key distribution or authentication.">
+  <Guess {...guess} />
+  <MathLab id="quantum-one-time-pad" lab={mathLab} />
+</Lab>
