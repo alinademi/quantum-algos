@@ -1,0 +1,87 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { c, matMul, matVec, dagger, I, X, H, type Matrix } from '../quantum.ts';
+import { g, multiply, adjoint, type GMatrix } from './conjugate-transpose.ts';
+import { isNormal, spectralDecomposition, parseSpectralMatrix, fromSpectrum, toNumeric, matrixSum, matrixGap, scaleMatrix, spectralTolerance, mathLab } from './spectral-theorem.ts';
+
+const close=(a:Matrix,b:Matrix)=>assert.ok(matrixGap(a,b)<=spectralTolerance,JSON.stringify({a,b}));
+const get=(s:string)=>parseSpectralMatrix(s);
+const zero=scaleMatrix(c(0),I);
+test('worked spectral example: X has eigenvalues +1 and -1, Hadamard eigenvectors and weighted projectors',()=>{
+  const s=spectralDecomposition(get('0 1;1 0'))!;
+  assert.equal(s.pieces.length,2);
+  close(s.d,[[c(1),c(0)],[c(0),c(-1)]]);
+  close(s.u,H);
+  close(s.pieces[0].projector,[[c(.5),c(.5)],[c(.5),c(.5)]]);
+  close(s.pieces[1].projector,[[c(.5),c(-.5)],[c(-.5),c(.5)]]);
+  close(fromSpectrum(s),X);
+});
+
+test('counterexamples: diagonalizable nonsymmetric matrix is nonnormal; nilpotent matrix is defective',()=>{
+  const a=get('1 1;0 2'), j=get('0 1;0 0');
+  assert.equal(isNormal(a),false);
+  assert.notDeepEqual(multiply(a,adjoint(a)),multiply(adjoint(a),a));
+  assert.equal(spectralDecomposition(a),null);
+  const A=toNumeric(a);
+  assert.deepEqual(matVec(A,[c(1),c(0)]),[c(1),c(0)]);
+  assert.deepEqual(matVec(A,[c(1),c(1)]),[c(2),c(2)]);
+  // Distinct eigenvalues and independent eigenvectors establish ordinary diagonalizability.
+  assert.equal(isNormal(j),false);
+  const J=toNumeric(j);
+  close(matMul(J,J),zero);
+  assert.deepEqual(matVec(J,[c(1),c(0)]),[c(0),c(0)]);
+  assert.deepEqual(matVec(J,[c(0),c(1)]),[c(1),c(0)]);
+  assert.equal(spectralDecomposition(j),null);
+  assert.match(mathLab.run({a:'0 1;0 0'}).at(-1)!.value,/impossible/);
+});
+
+test('repeated eigenvalues use one projector onto the whole eigenspace',()=>{
+  for(const a of [get('4 0;0 4'),get('2,3 0;0 2,3'),get('0 0;0 0')]){
+    const s=spectralDecomposition(a)!;
+    assert.equal(s.pieces.length,1);
+    close(s.pieces[0].projector,I);
+    close(s.u,I);
+    close(s.d,toNumeric(a));
+    close(fromSpectrum(s),toNumeric(a));
+  }
+});
+
+test('normal spectral reconstruction, unitary diagonalization and orthogonal completeness over random complex matrices',()=>{
+  let seed=913;
+  const r=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return BigInt(seed%19-9);};
+  for(let k=0;k<100;k++){
+    const a=r(),d=r(),b=r(),im=r();
+    const hermitian:GMatrix=[[g(a),g(b,im)],[g(b,-im),g(d)]];
+    // Both H and iH+(2+3i)I are normal; the latter need not be Hermitian.
+    const normal=hermitian.map((row,i)=>row.map((z,j)=>g(-z.im+(i===j?2n:0n),z.re+(i===j?3n:0n))));
+    const other=hermitian.map((row,i)=>row.map((z,j)=>g(2n*z.re-3n*z.im+(i===j?2n:0n),3n*z.re+2n*z.im-(i===j?3n:0n))));
+    for(const m of [hermitian,normal,other]){
+      const s=spectralDecomposition(m)!;
+      assert.ok(s);
+      const M=toNumeric(m);
+      close(matMul(dagger(s.u),s.u),I);
+      close(matMul(s.u,dagger(s.u)),I);
+      close(matMul(dagger(s.u),matMul(M,s.u)),s.d);
+      close(matMul(M,s.u),matMul(s.u,s.d));
+      close(fromSpectrum(s),M);
+      close(s.pieces.reduce((sum,p)=>matrixSum(sum,p.projector),zero),I);
+      for(const p of s.pieces){
+        close(dagger(p.projector),p.projector);
+        close(matMul(p.projector,p.projector),p.projector);
+        close(matMul(M,p.projector),scaleMatrix(p.value,p.projector));
+      }
+      if(s.pieces.length===2)close(matMul(s.pieces[0].projector,s.pieces[1].projector),zero);
+    }
+  }
+});
+
+test('normalization near bounds, invalid shape and entries',()=>{
+  for(const m of [get('100 1;1 100'),get('100 0,1;0,-1 99'),get('100,100 0;0 99,100')]){
+    const s=spectralDecomposition(m)!;
+    close(fromSpectrum(s),toNumeric(m));
+    close(matMul(dagger(s.u),matMul(toNumeric(m),s.u)),s.d);
+  }
+  assert.equal(isNormal(get('100 1;0 100')),false);
+  for(const s of ['', '1 2 3', '101 0;0 1', '1.5 0;0 1'])assert.throws(()=>parseSpectralMatrix(s));
+  assert.ok(mathLab.run({a:'0 1;1 0'}).some(r=>r.label==='Normal?'&&r.value.startsWith('Yes')));
+});

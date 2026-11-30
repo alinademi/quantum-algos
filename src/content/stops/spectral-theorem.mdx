@@ -1,0 +1,54 @@
+---
+description: "Identify normal matrices, find their orthogonal eigenspaces and rebuild them from eigenvalues using a unitary basis change."
+answer: "A finite square complex matrix A is normal (AA† = A†A) exactly when it has an orthonormal eigenbasis. It is the sum of its distinct eigenvalues times the orthogonal projectors onto their eigenspaces."
+myth:
+  claim: "Every square matrix can be diagonalized."
+  truth: "The matrix with rows (0, 1) and (0, 0) has only one independent eigenvector, not enough for a basis."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/spectral-theorem.ts';
+
+<Depth level="kid">
+
+Imagine a rule that acts on a grid of arrows. The exact test is to swap the rows and columns of the number grid and reverse the sign on each imaginary part. The original rule and this new rule must give the same result in either order. For those rules you can turn the coordinate lines to find directions along which the action only stretches, shrinks or reverses arrows. When these directions form a complete set of perpendicular unit arrows, you can split any input into its parts along the lines, scale each part by its own number, then add the results. That gives the same action as the original rule.
+
+The rule that swaps the horizontal and vertical coordinates keeps arrows along the rising diagonal unchanged and reverses arrows along the falling diagonal. Not every rule has enough such directions, even if you let the numbers describe phases as well as lengths. The picture breaks for complex numbers: a scale factor may also turn a phase, and perpendicularity is tested with complex conjugation, not just drawn angles. For example, a rule that sends every arrow to its vertical coordinate along the horizontal line has only that horizontal line of special directions. It cannot give a full set of perpendicular lines in a plane.
+
+</Depth>
+
+<Depth level="student">
+
+A square complex matrix is called normal if $AA^\dagger=A^\dagger A$, where the dagger takes the conjugate transpose. Normal matrices have a full basis of perpendicular unit eigenvectors. Project a vector onto each eigenspace, multiply each part by its eigenvalue, then add the pieces. The result is exactly the action of the matrix. If an eigenvalue repeats, use one projector onto its entire eigenspace.
+
+For the swap matrix $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, the eigenvalues are $+1$ and $-1$. Its two unit eigenvectors are $|+\rangle=(1,1)^T/\sqrt2$ and $|-\rangle=(1,-1)^T/\sqrt2$. If $P_+$ and $P_-$ project onto these lines, then $X=P_+-P_-$. Put those vectors in the columns of a unitary matrix and it changes to the basis where $X$ is diagonal.
+
+A non-normal matrix cannot be diagonalized this way. For example, the matrix with rows (0, 1) and (0, 0) does not have enough independent eigenvectors even for ordinary diagonalization.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Spectral theorem (de Wolf, Appendix A.5).** For any $A\in\mathbb C^{n\times n}$ with finite $n\ge1$, the following are equivalent: $AA^\dagger=A^\dagger A$ (normality), an orthonormal basis of eigenvectors, and a factorization $A=UDU^\dagger$ where $U$ is square unitary and $D$ diagonal. In that factorization $U^\dagger AU=D$. Both Hermitian and unitary matrices are normal.
+
+For a normal $A$, writing the distinct eigenvalues as $\lambda$ and the orthogonal eigenspace projectors as $P_\lambda$,
+
+$$
+A=\sum_\lambda \lambda P_\lambda,\qquad
+P_\lambda^2=P_\lambda=P_\lambda^\dagger,\quad
+P_\lambda P_\mu=0\ (\lambda\ne\mu),\quad
+\sum_\lambda P_\lambda=I.
+$$
+
+For a repeated eigenvalue, the projector onto the whole eigenspace is unique even though its orthonormal basis need not be. For instance, if $A=\lambda I$, there is a single eigenspace with projector $I$.
+
+Why normality matters: $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$ has two independent eigenvectors $(1,0)^T$ and $(1,1)^T$ for eigenvalues 1 and 2, respectively; they are not orthogonal. In fact $AA^\dagger\ne A^\dagger A$, so ordinary diagonalization is possible but unitary diagonalization is not. The matrix $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ is worse: $N^2=0$ and $N\ne0$, so its only eigenvalue is zero and its eigenspace is the line spanned by $(1,0)^T$. It has no eigenbasis.
+
+</Depth>
+
+Used in [Phase estimation](/learn/phase-estimation/): the unitary's eigenbasis separates phases that the algorithm estimates.
+
+<Lab title="Rebuild a normal matrix" intro="Enter a 2 by 2 matrix. Check normality and see its eigenvalues, projectors and unitary diagonalization when they exist." model="Math calculation" notShown="The calculation handles 2 by 2 complex integer matrices, not general-size eigensolvers.">
+  <MathLab id="spectral-theorem" lab={mathLab} />
+</Lab>
