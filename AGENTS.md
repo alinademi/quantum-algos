@@ -29,6 +29,7 @@ This is a quantum computing learning site. It is not a SimpliCity project: skip 
 - The owner decides scope and order.
 - GPT builds and fixes. Claude audits. No one signs off their own work.
 - An audit finding is a claim to check, not an order. If it is wrong, say why.
+- Read the actual audit file, not a summary. Track every finding individually. When fixing an audit file, report every item: done with its commit, or not done with the reason. If an audit file is missing, say so; never report its fixes as complete.
 
 ## Order of work
 
@@ -76,17 +77,6 @@ Files: `src/content/stops/<id>.mdx`, `src/lib/sims/<id>.ts`, a tool in `src/comp
 | Angles | Formulas and math functions use radians unless explicitly marked with ° or degrees. Convert degrees before calling the math engine. A phase `φ` in `e^(2πiφ)` is measured in turns, modulo 1. |
 | Fidelity | Fidelity is squared: F = \|⟨ψ\|φ⟩\|², and F(ρ,σ) = (tr√(√ρ σ √ρ))². Label it with its formula. |
 | Units and rotations | ħ = 1 unless stated. R_P(θ) = e^(−iθP/2). |
-
-Completed lesson notation follow-ups (inventory of 193 built stops; corrections now applied):
-
-- `pell-number-fields.mdx:28,34`: the regulator and log spacing use unbased log outside asymptotic bounds; specify ln.
-- `hadamard.mdx:28`, `measurement-problem.mdx:28`: rounded 0.71 amplitudes are stated without an approximation marker.
-- `purification.mdx:28,32`, `no-cloning.mdx:28`: rounded coefficients are used as exact kets; keep the radicals or mark the ket approximate (especially “one exact state” in the purification example).
-- `decoherence.mdx:28`: the per-bump stripe factor 0.924 rounds cos(π/8), so mark the factor itself approximate.
-- `distance-measures.mdx:28`: T = 0.71 is rounded; use T ≈ 0.71 or T = 1/√2.
-- `discrete-log.mdx:23`, `regev-factoring.mdx:22,28`, `bell-test.mdx:46`: write congruences with ≡ rather than = (the existing wording is modulo the stated modulus, not ordinary equality).
-- `shor.mdx:28`: add the modulus to the congruence (x−1)(x+1) ≡ 0.
-
 
 ## Labs
 
