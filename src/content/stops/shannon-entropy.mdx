@@ -1,0 +1,81 @@
+---
+description: "Measure surprise from probabilities and see how it sets the average length of a lossless binary code."
+answer: "Shannon entropy is the average surprise of a symbol drawn from a known probability distribution. In bits it is H = −Σ p log₂ p, the lower bound on mean binary code length for lossless, uniquely decodable coding and the achievable limiting rate for independent identical draws."
+myth:
+  claim: "A source that sends a 0 or a 1 always produces exactly one bit of information per symbol."
+  truth: "Only a fair binary source has one bit of entropy per symbol. A biased source has less; a source that always sends 0 has none. A single code word still has a whole number of digits."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/shannon-entropy.ts';
+
+<Depth level="kid">
+
+Imagine a bag with eight cards: four A, two B, one C and one D. Draw one, then put it back. Seeing A surprises you less than seeing D, because A is more likely. The surprise of seeing A is one bit. For B it is two bits, and for either C or D it is three. Average these with their chances and the surprise is one and three quarters bits. This average is called entropy. If the bag held only A cards, seeing A would tell you nothing new.
+
+Send each letter to a friend using digits 0 and 1. Two digits for every letter would work. But you could send A as 0, B as 10, C as 110 and D as 111. No word starts with another full word, so your friend can find each letter in the string even without spaces. The more common letter gets a shorter word. The average length is the same one and three quarters digits, and no code that can recover every stream of letters from the digits alone can do better on average for this bag.
+
+The picture breaks if you think you can send part of a digit. Each word has whole digits. For other bags the best codes may need more than the average surprise. By coding several independent draws together, you can approach that average per letter. The bag's chances must be known to both people, and we ignore the cost of sending the rules or dealing with a broken link. This same idea helps us understand the uncertainty of a quantum measurement result.
+
+</Depth>
+
+<Depth level="student">
+
+The surprise of one result x depends on its [probability](/learn/probability/) p(x). Use the [base-two log](/learn/powers-and-logs/): for p(x) > 0 the surprise, also called self-information, is
+
+$$
+I(x)=-\log_2 p(x).
+$$
+
+A result of probability 1/8 carries 3 bits of surprise, while a certain result carries 0. Shannon entropy H is the probability-weighted average of these surprises, not the number of digits in any one result. Impossible results are excluded from the average.
+
+For the four-letter source with chances 1/2, 1/4, 1/8 and 1/8, the entropy is
+
+$$
+H=\tfrac12(1)+\tfrac14(2)+\tfrac18(3)+\tfrac18(3)=\tfrac74\ \text{bits}.
+$$
+
+A fixed-length code uses two digits per letter, but code words A = 0, B = 10, C = 110, D = 111 have mean length 7/4. They form a **prefix code**: no word is an initial part of a different word. The receiver can decode a stream without separators. A lossless binary code that allows unique decoding of every concatenated stream without separators cannot have a smaller mean length than H. In this example the bound is attained exactly (Shannon 1948, §10).
+
+For a known source with at least two possible letters, the shortest mean code length is at least H and less than H+1. A biased coin with chances 3/4 and 1/4 has entropy about 0.811278 bits but needs a full digit per flip if the two outcomes must be coded individually. Coding a block of n independent draws gives an average per letter between H and H+1/n. The lab constructs one possible code, called the Shannon code, not necessarily the shortest one. A certain source needs no digits if the number of letters is known. These limits assume the code is already shared and do not count headers or transmission errors.
+
+The formula for H also applies to the classical probabilities of outcomes of a quantum measurement. A different entropy, introduced later, describes the quantum state itself.
+
+</Depth>
+
+<Depth level="engineer">
+
+Let X be a classical random variable on a finite alphabet with probabilities p_x ≥ 0 and sum 1. Its self-information is $I(x)=-\log_2 p_x$ for $p_x>0$. The surprise of an impossible outcome is not finite; the entropy contribution is defined by continuity as $0\log_2 0=0$. The Shannon entropy, in bits, is
+
+$$
+H(X)=\mathbb E[I(X)]=-\sum_{x:p_x>0}p_x\log_2 p_x.
+$$
+
+If m is the size of the positive-probability support, then $0\le H(X)\le\log_2 m$. The upper bound is reached by the uniform distribution; a certain source has entropy zero (MIT Information and Entropy, §§5.6–5.7).
+
+Assume at least two possible symbols and known probabilities. Let $\ell_x$ be the integer binary code word lengths of a lossless, uniquely decodable code. Its expected length is $L=\sum_x p_x\ell_x$. The Kraft-McMillan inequality gives $K=\sum_x 2^{-\ell_x}\le1$ (Duchi, Theorem 2.4.2). Put $q_x=2^{-\ell_x}/K$. Nonnegativity of relative entropy, from concavity of the log, gives $\sum_xp_x\log_2(p_x/q_x)\ge0$. Thus
+
+$$
+L-H(X)=\sum_xp_x\log_2(p_x/q_x)-\log_2 K\ge0.
+$$
+
+For an upper bound choose Shannon lengths $\ell_x=\lceil-\log_2 p_x\rceil$. Since $2^{-\ell_x}\le p_x$, the Kraft inequality holds and a prefix code with these lengths exists. Shannon's construction (§9, second proof) sorts symbols by decreasing probability, then takes the first $\ell_x$ binary fractional digits of the cumulative probability before each symbol. Later cumulative probabilities differ by at least $p_x\ge2^{-\ell_x}$, so no later word can begin with the earlier word. The code is prefix-free and hence uniquely decodable. By the ceiling definition the mean length $L_S$ of this code satisfies $H(X)\le L_S < H(X)+1$. If $L_*$ denotes the minimum over all uniquely decodable codes, then
+
+$$
+H(X)\le L_*\le L_S < H(X)+1.
+$$
+
+For p = (1/2, 1/4, 1/8, 1/8), the Shannon words 0, 10, 110 and 111 give lengths 1, 2, 3, 3, so $L_*=H(X)=7/4$ bits per symbol (Shannon, §10). This equality does not hold for every distribution. A certain source can use the empty word only when the receiver knows the number of symbols to recover.
+
+For n independent identically distributed draws, the probability of a block is the product of the letter probabilities, so $H(X_1,\ldots,X_n)=nH(X)$. Applying the same construction to blocks gives $H(X)\le L_{S,n}/n < H(X)+1/n$, where $L_{S,n}$ is the expected binary length of a block. This proves achievability of the entropy rate in the limit without losing any block. Dependence changes the joint entropy; the simple product rule then fails. The code model excludes headers and noise. The lab uses exact integer weights and computes logarithms numerically, displayed to six decimals with absolute tolerance $10^{-6}$ bits.
+
+Shannon entropy is classical. It measures uncertainty in a probability distribution, such as a fixed quantum measurement's outcome distribution, not the entropy of an arbitrary quantum state.
+
+</Depth>
+
+<Lab title="Surprise and code length" intro="Choose a known distribution of letters and a block size. Compare each letter's surprise and its Shannon code, then see the entropy and exact mean code lengths for one-letter and block coding." model="Math calculation" notShown="A stream encoder or decoder, shortest-code optimization, code headers, noise, or a quantum measurement. Blocks use independent draws from the selected distribution.">
+  <Guess {...guess} />
+  <MathLab id="shannon-entropy" lab={mathLab} />
+</Lab>
