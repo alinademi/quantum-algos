@@ -7,8 +7,10 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/rcs.ts';
+import { guess } from '../../lib/sims/rcs.ts';
 
 <Depth level="kid">
 
@@ -32,10 +34,11 @@ For n qubits and circuit depth d, one ideal sample uses roughly O(nd) local gate
 
 Google’s 2019 Sycamore experiment used 53 qubits and 20 cycles; the 2024 [Willow processor](https://quantumai.google/static/site-assets/downloads/willow-spec-sheet.pdf#page=1) has 105 qubits and was benchmarked with RCS. [Pan, Chen and Zhang (2022)](https://arxiv.org/abs/2111.03011) later generated a million approximately sampled 53-qubit, 20-cycle Sycamore outputs using tensor networks, with approximate pure-state squared fidelity 0.0037.
 
-Prerequisites used by this method: [Reading a circuit](/learn/circuits/), [NISQ era](/map/#nisq), [Quantum advantage](/map/#advantage).
+Prerequisites used by this method: [Reading a circuit](/learn/circuits/), [NISQ era](/learn/nisq/), [Quantum advantage](/learn/advantage/).
 
 </Depth>
 
 <Lab title="Seeded circuits" intro="Change the seed and layer count. Explore the circuit and sample its exact distribution." model={["Exact simulation", "Sampled from ideal model"]} notShown="Hardware, noise or empirical advantage; the ideal small circuit is simulated classically. Sampling-hardness comparisons depend on assumptions and classical methods.">
+  <Guess {...guess} />
   <GateLab id="rcs" lab={lab} />
 </Lab>
