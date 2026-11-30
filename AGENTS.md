@@ -94,6 +94,7 @@ Existing lesson notation follow-ups (inventory of 193 built stops; do not change
   - **Exact simulation:** a state or channel evolved from gates or a Hamiltonian.
   - **Ideal probabilities:** closed-form odds, no shots.
   - **Sampled from ideal model:** software draws from theoretical odds.
+  - **Math calculation:** an exact or numerical mathematical calculation, with the numerical tolerance stated where applicable.
   - **Classical demo:** a classical calculation that shows the idea.
   - **Resource model:** calculated cost estimates.
   - **Real data:** sourced measurements (needs `source`).
