@@ -17,6 +17,7 @@ Rules:
 
 | key | Authors | Year | Title | Venue | Type | Level | DOI | arXiv | URL | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
+| shannon-1949-secrecy | Shannon | 1949 | Communication Theory of Secrecy Systems | Bell System Technical Journal | Paper | Research | 10.1002/j.1538-7305.1949.tb00928.x | - | https://dkrizanc.web.wesleyan.edu/courses/351/papers/Communication_Theory_of_Secrecy_Systems_Shannon_1949.pdf#page=25 | Section 10, perfect secrecy |
 | kadowaki-1998-annealing | Kadowaki and Nishimori | 1998 | Quantum annealing in the transverse Ising model | Physical Review E | Paper | Research | 10.1103/PhysRevE.58.5355 | arXiv:cond-mat/9804280 | https://arxiv.org/abs/cond-mat/9804280 | - |
 | munoz-bauza-2025-annealing | Munoz-Bauza and Lidar | 2025 | Scaling Advantage in Approximate Optimization with Quantum Annealing | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.134.160601 | arXiv:2401.07184 | https://arxiv.org/abs/2401.07184 | - |
 | reichardt-2010-reflections | Reichardt | 2010 | Reflections for quantum query algorithms | arXiv | Paper | Research | - | arXiv:1005.1601 | https://arxiv.org/abs/1005.1601 | - |

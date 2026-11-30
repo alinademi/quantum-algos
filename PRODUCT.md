@@ -30,6 +30,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 - Gap audit follow-up: Quantum utility uses the scale test from Kim et al.; advantage distinguishes random sampling and Quantum Echoes experiments from proofs.
 - Gap audit follow-up: Surface code describes the 2024 memory experiment at each depth and the exact X-parity extraction circuit.
 - Gap audit follow-up: Annealing credits the transverse Ising model and the narrow 2025 approximate-optimization scaling result.
+- Gap audit follow-up: Crypto basics explains Shannon’s perfectly secret cipher key-size bound and the assumptions behind fresh pads.
 - Needs met: 287/287 built stops have every immediate prerequisite built; 0 still miss a prerequisite.
 - Existing stops now with all Needs met thanks to math: `abelian-hsp`, `bell-test`, `circuit-cost`, `classical-gates`, `classical-simulation`, `density-matrix`, `distance-measures`, `entanglement-entropy`, `expectation-values`, `gottesman-knill`, `measurement`, `observables`, `order-finding`, `partial-trace`, `pauli-rotations`, `pauli-strings`, `postulates`, `povm`, `probabilistic-bits`, `qft`, `qtm`, `qudits`, `schmidt`, `shots`, `simon`, `single-qubit-unitary`, `solovay-kitaev`, `state-discrimination`, `swap-test`, `szegedy-walk`, `time-evolution`, `topological-model`, `uncertainty`.
 - First stop: probabilistic-bits.
