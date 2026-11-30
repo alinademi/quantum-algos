@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
-import { g, adjoint, multiply, parseGaussianMatrix, formatMatrix, mathLab } from './conjugate-transpose.ts';
+import { guess, g, adjoint, multiply, parseGaussianMatrix, formatMatrix, mathLab } from './conjugate-transpose.ts';
 import type { GMatrix } from './conjugate-transpose.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 
@@ -17,8 +17,10 @@ test('worked example: transpose plus conjugation, 5i becomes -5i', () => {
   assert.deepEqual(multiply(adjoint(B),adjoint(A)), [[g(0n,-5n)]]);
   assert.deepEqual(multiply(adjoint(A),adjoint(B)).map(row=>row.length), [2,2]);
   assert.deepEqual(adjoint([[g(2n)]]), [[g(2n)]]);
-  assert.equal(2*2,4); // adjoint times original is not 1; inverse is 1/2
-  assert.equal(2*(1/2),1);
+  const two = [[g(2n)]];
+  assert.deepEqual(multiply(adjoint(two), two), [[g(4n)]]); // adjoint is not inverse
+  const inverse = q.matMul(num(two), [[q.c(1/2)]]);
+  assert.deepEqual(inverse, [[q.c(1)]]);
   assert.throws(()=>multiply(A,A), /columns/);
   assert.equal(formatMatrix(multiply(A,B)), '[5i]');
 });
@@ -46,7 +48,21 @@ test('lab parses valid integers and rejects nonrectangular, oversized and incomp
   assert.equal(rows.find(r=>r.label==='(AB)†')?.value,'[-5i]');
   assert.equal(rows.find(r=>r.label==='B†A†')?.value,'[-5i]');
   assert.deepEqual(parseGaussianMatrix('-1000,1000 +2; 0 1,-2'),[[g(-1000n,1000n),g(2n)],[g(0n),g(1n,-2n)]]);
-  for(const input of ['','1 2; 3','1.5','1001','1,1001','i','1 2 3 4','1;1;1;1']) assert.throws(()=>parseGaussianMatrix(input));
+  assert.deepEqual(parseGaussianMatrix('i 2-i; -i 1'),[[g(0n,1n),g(2n,-1n)],[g(0n,-1n),g(1n)]]);
+  assert.throws(()=>runMathLab(mathLab,{a:'1',b:'bad'}),/Matrix B, row 1, column 1/);
+  for(const input of ['','1 2; 3','1.5','1001','1,1001','1 2 3 4','1;1;1;1']) assert.throws(()=>parseGaussianMatrix(input));
   assert.throws(()=>runMathLab(mathLab,{a:'1 2',b:'1 2'}),/columns/);
   assert.throws(()=>adjoint([]),/matrix/);
+});
+
+test('rational complex readouts reduce common factors without rounding', async()=>{
+  const {formatGOver}=await import('./conjugate-transpose.ts');
+  assert.equal(formatGOver(g(50n),4n),'25/2');
+  assert.equal(formatGOver(g(45n),81n),'5/9');
+  assert.equal(formatGOver(g(6n,-3n),9n),'(2-i)/3');
+  assert.equal(formatGOver(g(0n,-4n),2n),'-2i');
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "[-5i]");
 });

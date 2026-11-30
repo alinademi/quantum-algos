@@ -1,4 +1,6 @@
-import { InputError, type MathLab } from './math-lab.ts';
+import { makeGuess } from '../guess.ts';
+import { defaults, runMathLab, InputError, parseComplexParts, type MathLab } from './math-lab.ts';
+import { gcd } from './modular-arithmetic.ts';
 
 // Gaussian integers (complex numbers with integer real and imaginary parts).
 export type G = { re: bigint; im: bigint };
@@ -14,17 +16,15 @@ function shape(matrix: GMatrix): [number, number] {
   return [matrix.length, matrix[0].length];
 }
 
-export function parseGaussianMatrix(text: string): GMatrix {
-  if (text.length > 200) throw new InputError('Use at most three rows and three columns.');
-  const rows = text.trim().split(';').map(row => row.trim().split(/\s+/).map(entry => {
-    if (!/^[+-]?\d+(?:,[+-]?\d+)?$/.test(entry)) throw new InputError('Enter whole numbers, or real,imaginary pairs like 2,-1.');
-    const [r, im = 0n] = entry.split(',').map(BigInt);
-    if (r < -1000n || r > 1000n || im < -1000n || im > 1000n)
-      throw new InputError('Keep each real and imaginary part between -1000 and 1000.');
-    return g(r, im);
+export function parseGaussianMatrix(text: string, label = 'Matrix'): GMatrix {
+  if (text.length > 200) throw new InputError(label + ': use at most three rows and three columns.');
+  const rows = text.trim().split(';').map((row, i) => row.trim().split(/\s+/).map((entry, j) => {
+    const [re, im] = parseComplexParts(entry, label + ', row ' + (i + 1) + ', column ' + (j + 1), 200, true, 1000n);
+    return g(re, im);
   }));
-  const [m, n] = shape(rows);
-  if (m > 3 || n > 3) throw new InputError('Use at most three rows and three columns.');
+  if (!rows.length || !rows[0].length || rows.some(row => row.length !== rows[0].length))
+    throw new InputError(label + ': use equal-length nonempty rows.');
+  if (rows.length > 3 || rows[0].length > 3) throw new InputError(label + ': use at most three rows and three columns.');
   return rows;
 }
 
@@ -44,15 +44,22 @@ export function formatG(z: G): string {
   const imaginary = (mag === 1n ? '' : String(mag)) + 'i';
   return z.re === 0n ? (z.im < 0n ? '-' : '') + imaginary : String(z.re) + (z.im < 0n ? '-' : '+') + imaginary;
 }
+export function formatGOver(z: G, d: bigint): string {
+
+  const divisor = gcd(gcd(z.re, z.im), d);
+  const num = g(z.re / divisor, z.im / divisor), den = d / divisor;
+  if (den === 1n) return formatG(num);
+  return (num.re !== 0n && num.im !== 0n ? '(' + formatG(num) + ')' : formatG(num)) + '/' + den;
+}
 export const formatMatrix = (a: GMatrix): string => a.map(row => '[' + row.map(formatG).join(', ') + ']').join(' ');
 
 export const mathLab: MathLab = {
   controls: [
-    { key: 'a', label: 'Matrix A', initial: '0,1 2', hint: 'Whole numbers or real,imaginary pairs. Space between entries, semicolon between rows.' },
-    { key: 'b', label: 'Matrix B', initial: '3; 0,1', hint: 'Use at most three rows and columns; keep each part from -1000 to 1000.' },
+    { key: 'a', label: 'Matrix A', initial: 'i 2', hint: 'Whole numbers or complex integers like 2-i. Space between entries, semicolon between rows.' },
+    { key: 'b', label: 'Matrix B', initial: '3; i', hint: 'Use at most three rows and columns; keep each part from -1000 to 1000.' },
   ],
   run: ({a,b}) => {
-    const A = parseGaussianMatrix(a), B = parseGaussianMatrix(b);
+    const A = parseGaussianMatrix(a, "Matrix A"), B = parseGaussianMatrix(b, "Matrix B");
     const ad = adjoint(A), bd = adjoint(B), product = multiply(A, B);
     return [
       { label: 'A†', value: formatMatrix(ad) },
@@ -64,3 +71,12 @@ export const mathLab: MathLab = {
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "(AB)†")?.value;
+const guessChoices = ["[-5i]", "[5i]", "[-i]"] as const;
+export const guess = makeGuess({
+  question: "With A = (i, 2) and B = (3, i)ᵀ, what is (AB)†?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "At these starting matrices, AB = 5i, and the conjugate transpose of that one-entry matrix is −5i.",
+});

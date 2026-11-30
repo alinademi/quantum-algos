@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/conjugate-transpose.ts';
+import { mathLab, guess } from '../../lib/sims/conjugate-transpose.ts';
 
 <Depth level="kid">
 
@@ -54,5 +55,6 @@ See Zwiebach, *Dirac's bra and ket notation*, §2.2, for the adjoint rule with t
 This is used in the [uncomputation](/learn/uncomputation/), [density matrices](/learn/density-matrix/) and [observables](/learn/observables/) lessons.
 
 <Lab title="Multiply, then dagger" intro="Enter compatible matrices of whole-number complex entries. Compare taking the dagger of the product with reversing the order." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="conjugate-transpose" lab={mathLab} />
 </Lab>
