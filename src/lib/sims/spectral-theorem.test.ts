@@ -1,10 +1,20 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { c, matMul, matVec, dagger, I, X, H, type Matrix } from '../quantum.ts';
+import { c, add, matMul, matVec, dagger, I, X, H, type Matrix } from '../quantum.ts';
 import { g, multiply, adjoint, type GMatrix } from './conjugate-transpose.ts';
-import { guess, isNormal, spectralDecomposition, parseSpectralMatrix, fromSpectrum, toNumeric, matrixSum, matrixGap, scaleMatrix, spectralTolerance, checkErrorText, mathLab } from './spectral-theorem.ts';
+import { guess, isNormal, spectralDecomposition, parseSpectralMatrix, fromSpectrum, toNumeric, matrixGap, spectralTolerance, checkErrorText, mathLab } from './spectral-theorem.ts';
 
-const close=(a:Matrix,b:Matrix)=>assert.ok(matrixGap(a,b)<=spectralTolerance,JSON.stringify({a,b}));
+// Independent coordinate oracles, not the spectral implementation's helpers.
+const gap=(a:Matrix,b:Matrix)=>{
+  assert.equal(a.length,b.length);
+  return Math.max(...a.flatMap((row,i)=>{
+    assert.equal(row.length,b[i].length);
+    return row.map((z,j)=>Math.hypot(z.re-b[i][j].re,z.im-b[i][j].im));
+  }));
+};
+const close=(a:Matrix,b:Matrix)=>assert.ok(gap(a,b)<=spectralTolerance,JSON.stringify({a,b}));
+const matrixSum=(a:Matrix,b:Matrix):Matrix=>a.map((r,i)=>r.map((z,j)=>add(z,b[i][j])));
+const scaleMatrix=(s:ReturnType<typeof c>,a:Matrix):Matrix=>a.map(r=>r.map(z=>c(s.re*z.re-s.im*z.im,s.re*z.im+s.im*z.re)));
 const get=(s:string)=>parseSpectralMatrix(s);
 const zero=scaleMatrix(c(0),I);
 test('worked spectral example: X has eigenvalues +1 and -1, Hadamard eigenvectors and weighted projectors',()=>{
@@ -15,6 +25,18 @@ test('worked spectral example: X has eigenvalues +1 and -1, Hadamard eigenvector
   close(s.pieces[0].projector,[[c(.5),c(.5)],[c(.5),c(.5)]]);
   close(s.pieces[1].projector,[[c(.5),c(-.5)],[c(-.5),c(.5)]]);
   close(fromSpectrum(s),X);
+});
+test('complex matrix distance and high-magnitude normal spectral fixtures',()=>{
+  assert.equal(matrixGap([[c(0,1)]],[[c(0)]]),1);
+  assert.equal(matrixGap([[c(3,4)]],[[c(0)]]),5);
+  const s=spectralDecomposition(get('60+70i 30+20i;30+20i 60+70i'))!;
+  assert.equal(s.pieces.length,2);
+  // A=(60+70i)I+(30+20i)X; the + and - eigenvectors are (1,±1)/sqrt(2).
+  const plus=s.pieces.find(p=>Math.hypot(p.value.re-90,p.value.im-90)<spectralTolerance)!;
+  const minus=s.pieces.find(p=>Math.hypot(p.value.re-30,p.value.im-50)<spectralTolerance)!;
+  assert.ok(plus&&minus);
+  close(plus.projector,[[c(.5),c(.5)],[c(.5),c(.5)]]);
+  close(minus.projector,[[c(.5),c(-.5)],[c(-.5),c(.5)]]);
 });
 
 test('counterexamples: diagonalizable nonsymmetric matrix is nonnormal; nilpotent matrix is defective',()=>{

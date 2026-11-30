@@ -98,6 +98,17 @@ test('lab defaults, exact large entries, invalid shapes and zero vector',()=>{
   assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),a:'bad'}));
 });
 
+test('complex eigenvector checks use both real and imaginary coordinates',()=>{
+  const y=M('0 -i;i 0');
+  assert.equal(isEigenvector(y,M('1;i')),true);
+  assert.equal(isEigenvector(y,M('1;-i')),true);
+  assert.equal(isEigenvector(y,M('1;1')),false);
+  assert.equal(isEigenvector(M('2+i 0;0 2+i'),M('1;1-i')),true);
+  assert.equal(isEigenvector(M('0 0;0 1'),M('1;0')),true);
+  const p=commutators(M('1 0;0 0'),M('0 0;0 1'));
+  assert.deepEqual(p.commutator,M('0 0;0 0'));
+  assert.deepEqual(p.anticommutator,M('0 0;0 0'));
+});
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "No");
 });
