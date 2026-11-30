@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { defaults, runMathLab, calculationError, type MathLab } from './math-lab.ts';
+
+const lab: MathLab = {
+  controls: [
+    { key: 'n', label: 'Count', initial: '3' },
+    { key: 'operation', label: 'Operation', initial: 'double', options: [
+      { value: 'double', label: 'Double' },
+      { value: 'triple', label: 'Triple' },
+    ] },
+  ],
+  run: values => {
+    if (!/^\d+$/.test(values.n)) throw new RangeError('Enter a whole number for Count.');
+    return [{ label: 'Answer', value: String(BigInt(values.n) * (values.operation === 'double' ? 2n : 3n)) }];
+  },
+};
+
+test('math lab runs initial and custom inputs without changing the starting values', () => {
+  assert.deepEqual(defaults(lab), { n: '3', operation: 'double' });
+  assert.deepEqual(runMathLab(lab, defaults(lab)), [{ label: 'Answer', value: '6' }]);
+  assert.deepEqual(runMathLab(lab, { n: '9007199254740993', operation: 'triple' }), [{ label: 'Answer', value: '27021597764222979' }]);
+  assert.deepEqual(defaults(lab), { n: '3', operation: 'double' });
+});
+
+test('math lab checks the control contract and lets the lesson explain invalid input', () => {
+  assert.throws(() => runMathLab(lab, { n: '4', operation: 'square' }), /Choose a listed value for Operation/);
+  assert.throws(() => runMathLab(lab, { operation: 'triple' }), /Enter a value for Count/);
+  assert.throws(() => runMathLab(lab, { ...defaults(lab), extra: '4' }), /Unknown setting/);
+  assert.throws(() => runMathLab(lab, { n: '4.5', operation: 'double' }), /Enter a whole number for Count/);
+  assert.throws(() => runMathLab(lab, { n: '4', operation: 'triple', ['__proto__']: 'x' }), /Unknown setting/);
+});
+
+test('a lab must define distinct controls, valid defaults and meaningful rows', () => {
+  assert.throws(() => defaults({ ...lab, controls: [lab.controls[0], lab.controls[0]] }), /repeated/);
+  assert.throws(() => defaults({ ...lab, controls: [{ ...lab.controls[1], initial: 'square' }] }), /starting value/);
+  assert.throws(() => runMathLab({ ...lab, run: () => [] }, defaults(lab)), /did not return results/);
+  assert.throws(() => runMathLab({ ...lab, run: () => [{ label: ' ', value: '1' }] }, defaults(lab)), /did not return results/);
+  assert.equal(calculationError(new RangeError('Use a real number.')), 'Use a real number.');
+  assert.match(calculationError(undefined), /Check your inputs/);
+});
