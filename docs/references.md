@@ -769,6 +769,20 @@ Rules:
 | busch-2013-disturbance | Busch, Lahti and Werner | 2013 | Proof of Heisenberg's error-disturbance relation | arXiv | Paper | Research | - | arXiv:1306.1565 | https://arxiv.org/abs/1306.1565 | First arXiv version 2013 |
 | nakanishi-2018-subspace | Nakanishi, Mitarai and Fujii | 2018 | Subspace-search variational quantum eigensolver for excited states | arXiv | Paper | Research | - | arXiv:1810.09434 | https://arxiv.org/abs/1810.09434 | First arXiv version 2018 |
 | leditzky-2017-low-noise | Leditzky, Leung and Smith | 2017 | Quantum and private capacities of low-noise channels | arXiv | Paper | Research | - | arXiv:1705.04335 | https://arxiv.org/abs/1705.04335 | First arXiv version 2017 |
+| tonomura-1989-single | Tonomura et al. | 1989 | Demonstration of single-electron buildup of an interference pattern | American Journal of Physics | Paper | Research | 10.1119/1.16104 | - | https://kapitza.ras.ru/~glazkov/students/hitachi_experiment.pdf#page=2 | Electron biprism; sections II–III, Fig. 5 |
+| bach-2013-double | Bach et al. | 2013 | Controlled double-slit electron diffraction | New Journal of Physics | Paper | Research | 10.1088/1367-2630/15/3/033018 | arXiv:1210.6243 | https://moodle2.units.it/pluginfile.php/373507/mod_resource/content/0/DoubleSlits_Paper_2013.pdf#page=3 | Published dimensions differ from preprint |
+| gerlach-1922-quantization | Gerlach and Stern | 1922 | Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld | Zeitschrift für Physik | Paper | Research | 10.1007/BF01326983 | - | https://arxiv.org/abs/2301.11343 | English translation by Bauer (2023); Results |
+| jennewein-2000-random | Jennewein et al. | 2000 | A fast and compact quantum random number generator | Review of Scientific Instruments | Paper | Research | 10.1063/1.1150518 | arXiv:quant-ph/9912118 | https://arxiv.org/abs/quant-ph/9912118 | Sections II–IV |
+| bierhorst-2018-random | Bierhorst et al. | 2018 | Experimentally generated randomness certified by the impossibility of superluminal signals | Nature | Paper | Research | 10.1038/s41586-018-0019-0 | arXiv:1803.06219 | https://arxiv.org/abs/1803.06219 | Main results and supplementary security model |
+| itano-1990-zeno | Itano et al. | 1990 | Quantum Zeno effect | Physical Review A | Paper | Research | 10.1103/PhysRevA.41.2295 | - | https://tf.nist.gov/general/pdf/858.pdf#page=4 | Table I and comparison with experiment |
+| misra-1977-zeno | Misra and Sudarshan | 1977 | The Zeno’s paradox in quantum theory | Journal of Mathematical Physics | Paper | Research | 10.1063/1.523304 | - | https://web2.ph.utexas.edu/~gsudama/pub/1977_005.pdf#page=4 | Theorem 1 |
+| kwiat-1995-ifm | Kwiat et al. | 1995 | Interaction-free measurement | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.74.4763 | - | https://www.if.ufrj.br/~carlos/fismod/seminarios/medidaSemInteracao/IFM_Experiment_KwiatPRL1995.pdf#page=4 | Fig. 5; loss-dependent efficiency |
+| epr-1935 | Einstein, Podolsky and Rosen | 1935 | Can quantum-mechanical description of physical reality be considered complete? | Physical Review | Paper | Research | 10.1103/PhysRev.47.777 | - | https://s2.smu.edu/~mitch/class/5395/papers/EPR.pdf#page=1 | Original paper |
+| bell-1964-epr | Bell | 1964 | On the Einstein Podolsky Rosen paradox | Physics Physique Fizika | Paper | Research | 10.1103/PhysicsPhysiqueFizika.1.195 | - | https://quantum.country/assets4/Bell1964.pdf#page=1 | Original Bell theorem |
+| chsh-1969 | Clauser, Horne, Shimony and Holt | 1969 | Proposed experiment to test local hidden-variable theories | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.23.880 | - | https://quantum.country/assets4/Clauser1969.pdf#page=1 | Original CHSH paper, full text inspected in audit |
+| giustina-2015-bell | Giustina et al. | 2015 | Significant-loophole-free test of Bell’s theorem with entangled photons | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.115.250401 | arXiv:1511.03190 | https://arxiv.org/abs/1511.03190 | Experimental design, statistical evaluation |
+| shalm-2015-bell | Shalm et al. | 2015 | Strong loophole-free test of local realism | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.115.250402 | arXiv:1511.03189 | https://arxiv.org/abs/1511.03189 | arXiv title: "A strong loophole-free test of local realism"; experimental design and statistical evaluation |
+| bohm-1957-epr | Bohm and Aharonov | 1957 | Discussion of experimental proof for the paradox of Einstein, Rosen, and Podolsky | Physical Review | Paper | Research | 10.1103/PhysRev.108.1070 | - | https://www.informationphilosopher.com/solutions/scientists/bohm/Bohm_Aharonov.pdf#page=1 | Section I and footnote 2 cite 1951 spin formulation |
 
 ## Learn more
 
@@ -880,8 +894,9 @@ Rules:
 | statistics | brown-2001-binomial | Section 4.2.1, The Clopper-Pearson interval | https://www.math.kth.se/matstat/gru/sf1901/S/binomial_estimation.pdf#page=13 |
 | probabilistic-bits | watrous-2025-understanding | Single systems: Classical states and probability vectors | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/classical-information#classical-states-and-probability-vectors |
 | probabilistic-bits | aaronson-2018-qclec | Section 2.1, Linear Algebra Approach to Probability Theory | https://www.scottaaronson.com/qclec.pdf#page=15 |
-| double-slit | ling-2016-up3 | Section 6.6, Wave-Particle Duality | https://openstax.org/books/university-physics-volume-3/pages/6-6-wave-particle-duality |
-| double-slit | vazirani-2009-cs294 | Lecture 1, Section 0.1, Young's double-slit experiment | https://people.eecs.berkeley.edu/~vazirani/s09quantum/notes/lecture1.pdf#page=1 |
+| double-slit | ling-2016-up3 | Section 4.3, Double-Slit Diffraction, Example 4.4 | https://openstax.org/books/university-physics-volume-3/pages/4-3-double-slit-diffraction |
+| double-slit | tonomura-1989-single | Sections II–III, Fig. 5 | https://kapitza.ras.ru/~glazkov/students/hitachi_experiment.pdf#page=2 |
+| double-slit | bach-2013-double | Sections 2–3, Figs. 2–3 | https://moodle2.units.it/pluginfile.php/373507/mod_resource/content/0/DoubleSlits_Paper_2013.pdf#page=3 |
 | qubit | watrous-2025-understanding | Single systems: Quantum state vectors | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information#quantum-state-vectors |
 | qubit | dewolf-notes | Section 1.3, Qubits and quantum memory | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=19 |
 | qubit | aaronson-2018-qclec | Section 3.1, Quantum States and The Ket Notation | https://www.scottaaronson.com/qclec.pdf#page=19 |
@@ -891,11 +906,12 @@ Rules:
 | measurement | watrous-2025-understanding | Single systems: Measuring quantum states | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information#measuring-quantum-states |
 | measurement | dewolf-notes | Section 1.2.2, Measurement | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=16 |
 | measurement | vazirani-2009-cs294 | Lecture 1, Section 0.5, Measurement Principle | https://people.eecs.berkeley.edu/~vazirani/s09quantum/notes/lecture1.pdf#page=4 |
+| quantum-random | jennewein-2000-random | Sections II–IV | https://arxiv.org/abs/quant-ph/9912118 |
+| quantum-random | bierhorst-2018-random | Experimental results and security assumptions | https://arxiv.org/abs/1803.06219 |
 | quantum-random | watrous-2025-understanding | Single systems: Measuring quantum states | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information#measuring-quantum-states |
-| quantum-random | aaronson-2018-qclec | Section 15.1, Guaranteed Random Numbers | https://www.scottaaronson.com/qclec.pdf#page=116 |
-| quantum-random | w3c-2017-webcrypto | Sections 10.1 and 10.2.1, getRandomValues | https://www.w3.org/TR/2017/REC-WebCryptoAPI-20170126/#Crypto-method-getRandomValues |
 | polarization | vazirani-2009-cs294 | Lecture 1, Section 0.7, Examples of Qubits: photon polarization | https://people.eecs.berkeley.edu/~vazirani/s09quantum/notes/lecture1.pdf#page=5 |
 | polarization | ling-2016-up3 | Section 1.7, Polarization | https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization |
+| stern-gerlach | gerlach-1922-quantization | Results, translated original | https://arxiv.org/abs/2301.11343 |
 | stern-gerlach | zwiebach-2013-805 | Spin notes, Section 1, The Stern-Gerlach Experiment | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/a56c316e4ec548d8bd0a554fac9a74e8_MIT8_05F13_Chap_02.pdf#page=1 |
 | stern-gerlach | ling-2016-up3 | Section 8.3, Electron Spin | https://openstax.org/books/university-physics-volume-3/pages/8-3-electron-spin |
 | bloch | watrous-2025-understanding | Density matrices: Bloch sphere | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/bloch-sphere |
@@ -909,10 +925,11 @@ Rules:
 | bases | dewolf-notes | Section 1.2.2, Measurement | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=16 |
 | bases | watrous-2025-understanding | Quantum circuits: Projective measurements | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/inner-products-and-projections#projective-measurements |
 | mach-zehnder | zwiebach-2016-804 | Chapter 2, Section 1, Mach-Zehder Interferometer | https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/afaef4b8271759d352ac75c4e85eaee6_MIT8_04S16_LecNotes2.pdf#page=1 |
-| bomb-tester | zwiebach-2016-804 | Chapter 2, Section 2, Elitzur-Vaidman Bombs | https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/afaef4b8271759d352ac75c4e85eaee6_MIT8_04S16_LecNotes2.pdf#page=6 |
-| bomb-tester | aaronson-2018-qclec | Section 4.4, The Elitzur-Vaidman Bomb | https://www.scottaaronson.com/qclec.pdf#page=32 |
-| bomb-tester | elitzur-1993-bomb | Full paper | https://arxiv.org/abs/hep-th/9305002 |
-| quantum-zeno | aaronson-2018-qclec | Section 4.3, Quantum Zeno Effect | https://www.scottaaronson.com/qclec.pdf#page=32 |
+| bomb-tester | elitzur-1993-bomb | Section 4 | https://arxiv.org/abs/hep-th/9305002 |
+| bomb-tester | kwiat-1995-ifm | Fig. 5 | https://www.if.ufrj.br/~carlos/fismod/seminarios/medidaSemInteracao/IFM_Experiment_KwiatPRL1995.pdf#page=4 |
+| bomb-tester | kwiat-1999-interrogation | Fig. 3 | https://arxiv.org/abs/quant-ph/9909083 |
+| quantum-zeno | misra-1977-zeno | Theorem 1 | https://web2.ph.utexas.edu/~gsudama/pub/1977_005.pdf#page=4 |
+| quantum-zeno | itano-1990-zeno | Table I and experiment | https://tf.nist.gov/general/pdf/858.pdf#page=4 |
 | quantum-zeno | itano-2006-zeno | Section 4, The IHBW Experiment | https://arxiv.org/abs/quant-ph/0612187 |
 | multi-qubit | watrous-2025-understanding | Multiple systems: Quantum states | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information#quantum-states |
 | multi-qubit | watrous-2025-understanding | Multiple systems: Ordering Cartesian product state sets | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/classical-information#ordering-cartesian-product-state-sets |
@@ -922,12 +939,12 @@ Rules:
 | entanglement | watrous-2025-understanding | Multiple systems: Entangled states | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information#entangled-states |
 | entanglement | aaronson-2018-qclec | Section 5.3.2, Entanglement | https://www.scottaaronson.com/qclec.pdf#page=40 |
 | entanglement | zwiebach-2013-805 | Tensor product notes, Section 2, Entangled States | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/ffe665c0cba2eae19a83e88dec42925c_MIT8_05F13_Chap_08.pdf#page=8 |
-| epr | fine-2017-epr | Section 1.2, The argument in the text | https://plato.stanford.edu/entries/qt-epr/#ArguText |
-| epr | zwiebach-2013-805 | Tensor product notes, Section 5, EPR and Bell Inequalities | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/ffe665c0cba2eae19a83e88dec42925c_MIT8_05F13_Chap_08.pdf#page=16 |
-| epr | vazirani-2009-cs294 | Lecture 1, Section 1.2, EPR Paradox | https://people.eecs.berkeley.edu/~vazirani/s09quantum/notes/lecture1.pdf#page=10 |
-| bell-test | watrous-2025-understanding | Entanglement in action: CHSH game | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/chsh-game |
+| epr | epr-1935 | Original argument, pp. 777–780 | https://s2.smu.edu/~mitch/class/5395/papers/EPR.pdf#page=1 |
+| epr | bohm-1957-epr | Section I, spin formulation | https://www.informationphilosopher.com/solutions/scientists/bohm/Bohm_Aharonov.pdf#page=1 |
+| epr | bell-1964-epr | Original theorem | https://quantum.country/assets4/Bell1964.pdf#page=1 |
 | bell-test | dewolf-notes | Section 17.2, CHSH: Clauser-Horne-Shimony-Holt | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=159 |
-| bell-test | aaronson-2018-qclec | Section 14.1.3, Tsirelson's Inequality | https://www.scottaaronson.com/qclec.pdf#page=108 |
+| bell-test | hensen-2015-loophole | Experimental setup and results | https://arxiv.org/abs/1508.05949 |
+| bell-test | shalm-2015-bell | Experimental design and results | https://arxiv.org/abs/1511.03189 |
 | ghz-w | watrous-2025-understanding | Multiple systems: GHZ and W states | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information#ghz-and-w-states |
 | ghz-w | aaronson-2018-qclec | Section 10.1.2, The GHZ State and Monogamy of Entanglement | https://www.scottaaronson.com/qclec.pdf#page=73 |
 | ghz-w | dur-2000-three | Full paper | https://arxiv.org/abs/quant-ph/0005115 |
