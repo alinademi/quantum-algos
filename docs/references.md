@@ -17,6 +17,8 @@ Rules:
 
 | key | Authors | Year | Title | Venue | Type | Level | DOI | arXiv | URL | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
+| ambainis-2000-private | Ambainis, Mosca, Tapp and de Wolf | 2000 | Private Quantum Channels | FOCS | Paper | Research | 10.1109/SFCS.2000.892142 | - | https://homepages.cwi.nl/~rdewolf/publ/qc/AMTW00.pdf#page=1 | 2n bits necessary and sufficient |
+| barak-2021-spoof | Barak, Chou and Gao | 2020 | Spoofing Linear Cross-Entropy Benchmarking in Shallow Quantum Circuits | arXiv | Paper | Research | - | arXiv:2005.02421 | https://arxiv.org/abs/2005.02421 | ITCS 2021 |
 | marriott-2005-amplify | Marriott and Watrous | 2005 | Quantum Arthur-Merlin Games | arXiv | Paper | Research | - | arXiv:cs/0506068 | https://arxiv.org/abs/cs/0506068 | QMA amplification |
 | freedman-2003-topological | Freedman et al. | 2001 | Topological Quantum Computation | arXiv | Paper | Research | - | arXiv:quant-ph/0101025 | https://arxiv.org/abs/quant-ph/0101025 | Published 2003 |
 | freedman-2002-universal | Freedman, Larsen and Wang | 2002 | A modular functor which is universal for quantum computation | Communications in Mathematical Physics | Paper | Research | 10.1007/s002200200645 | arXiv:quant-ph/0001108 | https://arxiv.org/abs/quant-ph/0001108 | Published 2002 |
