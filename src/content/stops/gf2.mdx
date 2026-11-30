@@ -53,7 +53,7 @@ $$
 
 There are $2^{n-r}$ solutions because each choice of free coordinates gives exactly one vector. In our worked example $r=2$, $x_0=010$, and the null-space basis is 111. For example, $010\oplus111=101$.
 
-For Simon's problem with a promised nonzero XOR period $s\in\mathbb F_2^n$, ideal measured strings y obey $y\cdot s=0$ over this field. If we obtain $n-1$ linearly independent rows, their homogeneous system has exactly the two solutions $0$ and $s$. Fewer independent rows do not uniquely identify the nonzero period. In stabilizer tables the X and Z bit columns of Pauli products combine by XOR; the phase must be updated separately (Aaronson and Gottesman, 2004, §III).
+For Simon's problem assume a nonzero XOR period $s\in\mathbb F_2^n$ with the collision promise $f(x)=f(z)$ exactly when $x=z$ or $x\oplus z=s$. Then ideal measured strings y obey $y\cdot s=0$ over this field. If we obtain $n-1$ linearly independent rows, their homogeneous system has exactly the two solutions $0$ and $s$. Fewer independent rows do not uniquely identify the nonzero period. In stabilizer tables the X and Z bit columns of Pauli products combine by XOR; the phase must be updated separately (Aaronson and Gottesman, 2004, §III).
 
 See de Wolf, *Quantum Computing: Lecture Notes*, §3.2, for the linear equations in Simon's algorithm.
 

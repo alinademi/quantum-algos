@@ -17,7 +17,7 @@ Imagine you know a length is 7/3 units. First take two whole units. You have one
 
 You can do this with any fraction: take a whole-number part (round down), then turn the leftover fraction upside down. Stop if the leftover is zero. Each step gives a new whole number in a list. Reading the list back as nested fractions gives your original number; reading just the beginning gives an approximation.
 
-This matters when you nearly know a fraction but not quite. A fraction with a small bottom number is often easier to identify than the long input fraction. Do not assume the closest fraction with a small bottom number always appears in the list of partial answers. There are other fractions to check, too.
+This matters when you nearly know a fraction but not quite. A fraction with a small bottom number is often easier to identify than the long input fraction. Do not assume the closest fraction with a small bottom number always appears in the list of partial answers. There are other fractions to check, too. Shor’s algorithm uses the bottom number of a nearby fraction to propose a hidden repeat length. Reducing a fraction can hide the true length, so check the proposal and try again if needed.
 
 </Depth>
 
@@ -37,13 +37,13 @@ $$
 \frac{171}{1024}=[0;5,1,84,2].
 $$
 
-Its convergents are $0/1,1/5,1/6,85/509,171/1024$. One of them, $1/6$, differs from the input by just $1/3072$. The final convergent equals the input. For a general denominator bound, restricting yourself to convergents need not give the closest fraction: for $2/7=[0;3,2]$ and denominator at most 2, $1/2$ is the closest, a fraction missing from the convergents.
+Its convergents are $0/1,1/5,1/6,85/509,171/1024$. One of them, $1/6$, differs from the input by just $1/3072$. The final convergent equals the input. For a general denominator bound, restricting yourself to convergents need not give the closest fraction: for $2/7=[0;3,2]$ and denominator at most 2, $1/2$ is the closest, a fraction missing from the convergents. In Shor’s order finding, the denominator of a sufficiently close convergent proposes the order. If reducing the fraction makes its denominator too small, verify the candidate and use more samples as needed.
 
 </Depth>
 
 <Depth level="engineer">
 
-For $x\in\mathbb Q$ written as $n/d$ with integers n and $d>0$, the floor step is $a=\lfloor n/d\rfloor$. Set $s=n-ad$. If $s=0$, stop; otherwise replace the pair $(n,d)$ by $(d,s)$. Since $0<s<d$, the positive denominators strictly decrease and the algorithm terminates. This is the same division process as [Euclid's algorithm](/learn/modular-arithmetic/), tracking quotients instead of just the gcd. An integer x gives $[x]$. The unique canonical finite expansion has final coefficient at least 2 when it has more than one coefficient; the alternate ending replaces a final $a>1$ by $a-1,1$.
+For $x\in\mathbb Q$ written as $n/d$ with integers n and $d>0$, the floor step is $a=\lfloor n/d\rfloor$. Set $s=n-ad$. If $s=0$, stop; otherwise replace the pair $(n,d)$ by $(d,s)$. Since $0<s<d$, the positive denominators strictly decrease and the algorithm terminates. This is the same division process as [Euclid's algorithm](/learn/modular-arithmetic/), tracking quotients instead of just the gcd. An integer x gives $[x]$. The unique canonical finite expansion has final coefficient at least 2 when it has more than one coefficient; the alternate ending replaces a final $a>1$ by $a-1,1$. For a one-term integer $[a_0]$, the alternate expansion is $[a_0-1;1]$.
 
 For a simple continued fraction of a real x (finite for rational x, infinite for irrational x), initialize $p_{-2}=0,p_{-1}=1,q_{-2}=1,q_{-1}=0$ and use
 
@@ -52,7 +52,7 @@ p_k=a_kp_{k-1}+p_{k-2},\qquad
 q_k=a_kq_{k-1}+q_{k-2}.
 $$
 
-Its kth convergent is $p_k/q_k$ with positive denominator and is reduced, since $p_kq_{k-1}-p_{k-1}q_k=(-1)^{k-1}$. Convergents satisfy $|x-p_k/q_k|<1/q_k^2$ (de Wolf §5.4). For a rational x use the canonical expansion. The [converse in Legendre's theorem](https://crypto.stanford.edu/pbc/notes/contfrac/converge.html) is stronger: any reduced $p/q$, $q>0$, satisfying $|x-p/q|<1/(2q^2)$ is a convergent. Integer shifts preserve the error and denominator, so this holds for negative x as well. The strict inequality matters: for $x=1/2$, $p/q=1/1$ has error exactly $1/(2q^2)=1/2$ but is not a convergent of $[0;2]$.
+Its kth convergent is $p_k/q_k$ with positive denominator and is reduced, since $p_kq_{k-1}-p_{k-1}q_k=(-1)^{k-1}$. Convergents satisfy $|x-p_k/q_k|<1/q_k^2$ (de Wolf §5.4). For a rational x use the canonical expansion. A sufficient condition in the reverse direction is [Legendre's theorem](https://crypto.stanford.edu/pbc/notes/contfrac/converge.html): any reduced $p/q$, $q>0$, satisfying $|x-p/q|<1/(2q^2)$ is a convergent. Integer shifts preserve the error and denominator, so this holds for negative x as well. The strict inequality matters: for $x=1/2$, $p/q=1/1$ has error exactly $1/(2q^2)=1/2$ but is not a convergent of $[0;2]$.
 
 For an arbitrary integer denominator bound $D>0$ and rational x, an exact nearest fraction $p/q$ with $1\le q\le D$ can be found by comparing the absolute errors for $p=\lfloor qx\rfloor$ and $p=\lfloor qx\rfloor+1$ for each q. One of those numerators minimizes the error for that q. The lab enumerates denominators for small D, compares errors by exact integer cross-products, and breaks ties by the smaller reduced denominator, then smaller fraction. This is not the efficient algorithm used in large instances of Shor.
 

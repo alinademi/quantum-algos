@@ -829,7 +829,7 @@ Rules:
 | spectral-theorem | dewolf-notes | Appendix A.5, Diagonalization and singular values | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=207 |
 | matrix-functions | aaronson-2018-qclec | Section 25.2.1, Matrix Exponentiation | https://www.scottaaronson.com/qclec.pdf#page=209 |
 | matrix-functions | zwiebach-2013-805 | Quantum Dynamics notes, Section 2.3, Calculation of the unitary time evolution operator | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/79a8091ef4f18d8e3ff76a097e8db33c_MIT8_05F13_Chap_06.pdf#page=15 |
-| commutators | wilde-qit | Section 3.3.2, Commutators and Anticommutators | https://arxiv.org/abs/1106.1445 |
+| commutators | wilde-qit | Section 3.3.2, Commutators and Anticommutators | https://arxiv.org/pdf/1106.1445v8#page=81 |
 | commutators | zwiebach-2013-805 | Spin notes, Section 3, Properties of Pauli matrices and index notation | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/a56c316e4ec548d8bd0a554fac9a74e8_MIT8_05F13_Chap_02.pdf#page=12 |
 | commutators | zwiebach-2013-805 | Uncertainty notes, Section 7, Simultaneous Diagonalization of Hermitian Operators | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/005979fa741c3ea2e0430456b70caf93_MIT8_05F13_Chap_05.pdf#page=16 |
 | trace | dewolf-notes | Appendix A.7, Trace | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=209 |
@@ -858,6 +858,7 @@ Rules:
 | groups | dewolf-notes | Section 20.1, Stabilizer states (Pauli group) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=185 |
 | gf2 | watrous-2025-understanding | Simon's algorithm: Classical post-processing | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm#classical-post-processing |
 | gf2 | dewolf-notes | Section 3.2, The quantum algorithm (Simon) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=35 |
+| gf2 | aaronson-2004-stabilizer | Section III, Tableau algorithm (rowsum) | https://arxiv.org/pdf/quant-ph/0406196v5#page=4 |
 | continued-fractions | dewolf-notes | Section 5.4, Continued fractions | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=53 |
 | continued-fractions | aaronson-2018-qclec | Section 21.1, Continued Fraction Algorithm | https://www.scottaaronson.com/qclec.pdf#page=170 |
 | continued-fractions | lynn-continued-fractions | Convergence, Bounds (Legendre’s theorem) | https://crypto.stanford.edu/pbc/notes/contfrac/converge.html |
