@@ -15,3 +15,23 @@ const { level } = Astro.props;
   :global(main:has([name="depth"][value="student"]:checked)) [data-depth="student"],
   :global(main:has([name="depth"][value="engineer"]:checked)) [data-depth="engineer"] { display: block }
 </style>
+
+<script>
+  // Display equations can scroll on small screens. Give only overflowing ones
+  // a keyboard stop, including when a different reading level is shown.
+  const equations = document.querySelectorAll<HTMLElement>('.depth .katex:has(> math[display="block"])');
+  const update = (el: HTMLElement) => {
+    if (el.clientWidth > 0 && el.scrollWidth > el.clientWidth) {
+      el.tabIndex = 0;
+      el.setAttribute('role', 'region');
+      el.setAttribute('aria-label', 'Scrollable equation');
+    } else {
+      el.removeAttribute('tabindex');
+      el.removeAttribute('role');
+      el.removeAttribute('aria-label');
+    }
+  };
+  const resize = new ResizeObserver(entries => entries.forEach(({ target }) => update(target as HTMLElement)));
+  equations.forEach(el => { resize.observe(el); update(el); });
+  document.fonts.ready.then(() => equations.forEach(update));
+</script>
