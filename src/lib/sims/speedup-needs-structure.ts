@@ -14,5 +14,5 @@ const choices=["1", "4", "5"] as const;
 const starting=runMathLab(mathLab,defaults(mathLab));
 export const guess=makeGuess({
   question:"Eight values need how many exact classical calls worst case?",choices,answer:choices.indexOf(starting[1].value),
-  why:"Four equal values fit both promises.",
+  why:"With eight values, four equal answers fit both promises, so an exact classical algorithm needs five calls in the worst case.",
 });

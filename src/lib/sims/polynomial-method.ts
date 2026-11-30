@@ -9,12 +9,12 @@ const n=+v.n,N=1<<n,pc=(x:number)=>x.toString(2).split('1').length-1;
 const a=Array.from({length:N},(_,x)=>pc(x)%2);
 for(let i=0;i<n;i++)for(let s=0;s<N;s++)if(s&(1<<i))a[s]-=a[s^(1<<i)];
 const degree=Math.max(...a.map((x,s)=>x===0?0:pc(s)));
-return [row('Degree',degree),row('Full coefficient',a[N-1]),row('Query lower bound',Math.ceil(degree/2)),row('Nonzero terms',a.filter(Boolean).length)];
+return [row('Degree',degree),row('Full coefficient',a[N-1]),row('Exact-degree bound',Math.ceil(degree/2)),row('Nonzero terms',a.filter(Boolean).length)];
   },
 };
 const choices=["1", "2", "4"] as const;
 const starting=runMathLab(mathLab,defaults(mathLab));
 export const guess=makeGuess({
   question:"Four-bit parity requires at least how many queries?",choices,answer:choices.indexOf(starting[2].value),
-  why:"Degree four forces at least two queries.",
+  why:"Set n = 4; exact degree four forces at least two queries, also for bounded-error parity.",
 });

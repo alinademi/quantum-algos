@@ -14,5 +14,5 @@ const choices=["1", "2", "4"] as const;
 const starting=runMathLab(mathLab,defaults(mathLab));
 export const guess=makeGuess({
   question:"Four equal edges give which ratio?",choices,answer:choices.indexOf(String(+starting[2].value)),
-  why:"The star norm is 2 and each masked norm is 1.",
+  why:"Set four marked possibilities and uniform weights: the star norm is 2 and each masked norm is 1.",
 });

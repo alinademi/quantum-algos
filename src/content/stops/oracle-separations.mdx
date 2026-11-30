@@ -3,7 +3,7 @@ description: "Separate black-box complexity results from ordinary class separati
 answer: "Oracle worlds exist where BQP is not contained in BPP or even PH, but the corresponding unrelativized separations remain open."
 myth:
   claim: "An oracle separation proves BQP is outside NP without an oracle."
-  truth: "An oracle is extra black-box access shared by both models."
+  truth: "Baker, Gill and Solovay (1975) gave oracles where P = NP and where P ≠ NP. Fortnow and Sipser (1988) gave an oracle with coNP not contained in IP, yet Shamir (1992) proved IP = PSPACE without an oracle. Oracle separations do not settle ordinary class relations."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/oracle-separations.ts';
 
 <Depth level="kid">
 
-Two players ask a mystery machine questions. One can ask with quantum waves. Some special machines let that player win with many fewer calls, but say nothing definite about playing without the machine. The picture breaks because queries are coherent operations, not spoken questions.
+Two players ask a mystery machine questions. One can ask with quantum waves. Some special machines let that player win with many fewer calls, but say nothing definite about playing without the machine. Simon’s special box and another box found by Raz and Tal separate quantum methods even from whole families of ordinary proof-checking methods (including NP and its higher levels, PH). The picture breaks because queries are coherent operations, not spoken questions.
 
 </Depth>
 
@@ -25,7 +25,7 @@ Two players ask a mystery machine questions. One can ask with quantum waves. Som
 
 <Depth level="engineer">
 
-Classes BQPᴼ, BPPᴼ and PHᴼ permit access to the same oracle O. Bernstein and Vazirani (1997) give a superpolynomial separation with recursive Fourier sampling, Simon (1997) an exponential query separation under a two-to-one XOR promise. For nonzero mask s, each Fourier sample is uniform on s⊥ over F₂, dimension d=n−1. With m≥d samples, full-rank probability is $\prod_{j=0}^{d-1}(1-2^{j-m})$; it is zero for m &lt; d. For k uniformly random distinct classical inputs, no collision has probability ∏ⱼ(N−2j)/(N−j) for j=0,…,k−1 until k>N/2, N=2ⁿ. This compares one random strategy, not a proof of the lower bound. Raz and Tal (2019) construct O with BQPᴼ not contained in PHᴼ; the result implies separation from NPᴼ and BPPᴼ. The ordinary relations remain open. See de Wolf §3.3.2 and Bernstein–Vazirani §8.4.
+Classes BQPᴼ, BPPᴼ and PHᴼ permit access to the same oracle O. Bernstein and Vazirani (1997) give a superpolynomial separation with recursive Fourier sampling, Simon (1997) an exponential query separation under a two-to-one XOR promise. For nonzero mask s, each Fourier sample is uniform on s⊥ over F₂, dimension d=n−1. With m≥d samples, full-rank probability is $\prod_{j=0}^{d-1}(1-2^{j-m})$; it is zero for m &lt; d. For k uniformly random distinct classical inputs, no collision has probability ∏ⱼ(N−2j)/(N−j) for j=0,…,k−1 for k ≤ N/2, N=2ⁿ; it is zero for k>N/2. This compares one random strategy, not a proof of the lower bound. Raz and Tal (2019) construct O with BQPᴼ not contained in PHᴼ; the result implies separation from NPᴼ and BPPᴼ. The ordinary relations remain open. [Baker, Gill and Solovay (1975)](https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P%3DNP%20Question%20%28Original%29.pdf#page=1) construct oracles A and B with $P^A=NP^A$ and $P^B\ne NP^B$. [Fortnow and Sipser (1988)](https://lance.fortnow.com/papers/files/conpipl.pdf#page=1) exhibit an oracle with coNP outside interactive polynomial-time proofs (IP), whereas [Shamir (1992)](https://crypto.cs.mcgill.ca/~crepeau/COMP647/2007/TOPIC01/Shamir-IP%3DPSPACE.pdf#page=1) proves IP = PSPACE without the oracle. See de Wolf §3.3.2 and Bernstein–Vazirani §8.4.
 
 
 Prerequisites: [Query complexity](/learn/query-model/), [BQP](/learn/bqp/).
@@ -35,7 +35,7 @@ Decimal lab readouts round to the digits shown (absolute rounding error at most 
 
 </Depth>
 
-<Lab title="Compare Simon sampling chances" intro="Compute full-rank and random distinct-input collision probabilities." model="Ideal probabilities" notShown="An actual oracle or the classical lower-bound proof.">
+<Lab title="Compare Simon sampling chances" intro="Compute full-rank and random distinct-input collision probabilities." model="Ideal probabilities" notShown="Counts oracle queries, not time; An actual oracle or the classical lower-bound proof.">
   <Guess {...guess} />
   <MathLab id="oracle-separations" lab={mathLab} />
 </Lab>

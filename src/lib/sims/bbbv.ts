@@ -7,7 +7,7 @@ export const mathLab:MathLab={
     {key:"t",label:"Queries",initial:"1",options:[{"value": "0", "label": "0"}, {"value": "1", "label": "1"}, {"value": "2", "label": "2"}, {"value": "4", "label": "4"}, {"value": "8", "label": "8"}]}],
   run:v=>{
 const N=+v.N,T=+v.t,theta=Math.asin(1/Math.sqrt(N)),dist=2*Math.abs(Math.sin(T*theta));
-    return [row('Euclidean state distance per mark',dist.toFixed(9)),row('Sum of squared distances',(N*dist**2).toFixed(9)),row('Hybrid upper bound',4*T*T),row('One-query distance',(2/Math.sqrt(N)).toFixed(9)),row('Precision','Nine decimals; absolute tolerance 10⁻⁸')];
+    return [row('Euclidean state distance per mark',dist.toFixed(9)),row('Sum of squared distances',(N*dist**2).toFixed(9)),row('Hybrid bound on sum of squares',4*T*T),row('One-query distance',(2/Math.sqrt(N)).toFixed(9)),row('Precision','Nine decimals; absolute tolerance 10⁻⁸')];
   },
 };
 const choices=["0.500000000", "1.000000000", "2.000000000"] as const;

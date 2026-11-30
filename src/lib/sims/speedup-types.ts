@@ -7,7 +7,7 @@ export const mathLab:MathLab={
     {key:"q",label:"Quantum call cost in classical units",initial:"20",options:[{"value": "1", "label": "1"}, {"value": "4", "label": "4"}, {"value": "20", "label": "20"}, {"value": "100", "label": "100"}]}],
   run:v=>{
 const n=+v.n,q=+v.q,N=2**n,Q=2**(n/2);
-    return [row('Input length (bits)',n),row('Item count',N),row('Quadratic query proxies',N+' vs '+Q),row('Other polynomial proxies',n**3+' vs '+n),row('Exponential vs linear proxies',N+' vs '+n),row('No-saving example',n+' vs '+n),row('Classical modeled cost',N),row('Quantum modeled cost',q*Q),row('Lower modeled cost',q*Q<N?'Quantum':q*Q>N?'Classical':'Equal')];
+    return [row('Input length (bits)',n),row('Item count',N),row('Quadratic query proxies',N+' vs '+Q),row('Other polynomial proxies',n**3+' vs '+n),row('Exponential vs linear proxies',N+' vs '+n),row('No-saving example',n+' vs '+n),row('Growth, not one size','A single equal count or crossover does not identify the growth class; compare increasing n.'),row('Classical modeled cost',N),row('Quantum modeled cost',q*Q),row('Lower modeled cost',q*Q<N?'Quantum':q*Q>N?'Classical':'Equal')];
   },
 };
 const choices=["Quantum", "Classical", "Equal"] as const;

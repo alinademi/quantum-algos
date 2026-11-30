@@ -17,6 +17,16 @@ Rules:
 
 | key | Authors | Year | Title | Venue | Type | Level | DOI | arXiv | URL | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
+| shamir-1992-ip | Shamir | 1992 | IP = PSPACE | Journal of the ACM | Paper | Research | 10.1145/146585.146609 | - | https://crypto.cs.mcgill.ca/~crepeau/COMP647/2007/TOPIC01/Shamir-IP%3DPSPACE.pdf#page=1 | - |
+| fortnow-1988-conp | Fortnow and Sipser | 1988 | Are there interactive protocols for co-NP languages? | Information Processing Letters | Paper | Research | 10.1016/0020-0190(88)90199-8 | - | https://lance.fortnow.com/papers/files/conpipl.pdf#page=1 | - |
+| baker-1975-relativizations | Baker, Gill and Solovay | 1975 | Relativizations of the P =? NP Question | SIAM Journal on Computing | Paper | Research | 10.1137/0204037 | - | https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P%3DNP%20Question%20%28Original%29.pdf#page=1 | - |
+| bravyi-2021-forrelation | Bravyi et al. | 2021 | Classical algorithms for Forrelation | arXiv | Paper | Research | - | arXiv:2102.06963 | https://arxiv.org/abs/2102.06963 | - |
+| aaronson-2014-structure | Aaronson and Ambainis | 2009 | The Need for Structure in Quantum Speedups | arXiv | Paper | Research | - | arXiv:0911.0996 | https://arxiv.org/abs/0911.0996 | Theory of Computing 2014 |
+| aaronson-2021-degree | Aaronson et al. | 2020 | Degree vs. Approximate Degree and Quantum Implications of Huang’s Sensitivity Theorem | arXiv | Paper | Research | - | arXiv:2010.12629 | https://arxiv.org/abs/2010.12629 | STOC 2021 |
+| belovs-2012-distinct | Belovs | 2012 | Adversary Lower Bound for Element Distinctness | arXiv | Paper | Research | - | arXiv:1204.5074 | https://arxiv.org/abs/1204.5074 | - |
+| ambainis-2002-lower | Ambainis | 2000 | Quantum lower bounds by quantum arguments | arXiv | Paper | Research | - | arXiv:quant-ph/0002066 | https://arxiv.org/abs/quant-ph/0002066 | Journal version 2002 |
+| aaronson-2016-cheats | Aaronson, Ben-David and Kothari | 2015 | Separations in query complexity using cheat sheets | arXiv | Paper | Research | - | arXiv:1511.01937 | https://arxiv.org/abs/1511.01937 | STOC 2016 |
+| farhi-1998-parity | Farhi et al. | 1998 | A Limit on the Speed of Quantum Computation in Determining Parity | arXiv | Paper | Research | - | arXiv:quant-ph/9802045 | https://arxiv.org/abs/quant-ph/9802045 | - |
 | zalka-1999-optimal | Zalka | 1999 | Grover’s quantum searching algorithm is optimal | Physical Review A | Paper | Research | 10.1103/PhysRevA.60.2746 | arXiv:quant-ph/9711070 | https://arxiv.org/abs/quant-ph/9711070 | - |
 | adleman-1997-computability | Adleman, DeMarrais and Huang | 1997 | Quantum Computability | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539795293639 | - | - | Historical attribution; proof also in Watrous, Lecture 22 |
 | bouwmeester-1997-teleportation | Bouwmeester et al. | 1997 | Experimental quantum teleportation | Nature | Paper | Research | 10.1038/37539 | - | https://qudev.phys.ethz.ch/static/website-2008-2015/content/courses/QSIT11/pdfs/Bouwmeester1997.pdf#page=1 | - |

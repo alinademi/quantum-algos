@@ -2,8 +2,8 @@
 description: "Explain why promises matter for quantum query savings."
 answer: "For total Boolean functions classical and quantum bit-query complexities are polynomially related. Superpolynomial gaps need promises or another task or access model."
 myth:
-  claim: "All functions gain exponential quantum query speedups."
-  truth: "Total Boolean functions cannot have such a gap under standard bit queries."
+  claim: "Deutsch–Jozsa proves an exponential bounded-error quantum query speedup."
+  truth: "A randomized classical method uses only a constant number of calls at fixed error for Deutsch–Jozsa. In the standard bit-query model total Boolean functions have at most a polynomial separation."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,19 +13,19 @@ import { mathLab, guess } from '../../lib/sims/speedup-needs-structure.ts';
 
 <Depth level="kid">
 
-Guess whether all coins match or exactly half are heads. A promise rules out the messy cases. Quantum shortcuts often need special rules like this. The picture breaks because a quantum query can combine choices, unlike picking up one coin.
+Guess whether all coins match or exactly half are heads. A promise rules out the messy cases. When an answer must be given for every possible list of bits, ordinary and quantum query counts can differ only by a fixed power, not by an exponential. Quantum shortcuts often need special rules like this. The picture breaks because a quantum query can combine choices, unlike picking up one coin.
 
 </Depth>
 
 <Depth level="student">
 
-A total function answers every input; a partial function only answers promised ones. [Simon](/learn/simon/) has a special paired oracle and an exponential randomized versus quantum query gap in address width. For Deutsch-Jozsa on eight values, exact classical calls need five in the worst case, quantum needs one. Two distinct random classical calls miss a balanced input with probability 3/7. Bounded-error classical sampling takes constant calls, so Deutsch-Jozsa is not an exponential bounded-error gap. Promises are not guarantees of speedup.
+A total function answers every input; a partial function only answers promised ones. For total Boolean functions, the proven deterministic classical query cost is at most polynomial in the bounded-error quantum query cost. [Simon](/learn/simon/) has a special paired oracle and an exponential randomized versus quantum query gap in address width. For Deutsch-Jozsa on eight values, exact classical calls need five in the worst case, quantum needs one. Two distinct random classical calls miss a balanced input with probability 3/7. Bounded-error classical sampling takes constant calls, so Deutsch-Jozsa is not an exponential bounded-error gap. Promises are not guarantees of speedup.
 
 </Depth>
 
 <Depth level="engineer">
 
-Beals et al. show D(f)=O(Q₂(f)^6) for total Boolean f and standard bit queries (D deterministic, Q₂ bounded-error quantum; [§5](https://arxiv.org/abs/quant-ph/9802049)). This sufficient bound is not necessarily the best exponent and says nothing about time. Under the Deutsch-Jozsa promise N=2ⁿ values are constant or balanced. The quantum phase-oracle circuit has zero-state amplitude Σₓ(−1)^f(x)/N, exactly ±1 or 0. Exact deterministic cost N/2+1 contrasts with one quantum call. For k distinct random classical calls the balanced miss probability is $2\binom{N/2}{k}/\binom Nk$, zero if k>N/2. Constant error needs O(1) calls. Simon's exponential gap instead uses a different promised oracle and output.
+Beals et al. (2001) proved a sixth-power bound for total Boolean f and standard bit queries. [Aaronson, Ben-David, Kothari, Rao and Tal (2021)](https://arxiv.org/abs/2010.12629) improved this to $D(f)=O(Q_2(f)^4)$, tight up to logarithmic factors by the pointer-function separation of Ambainis et al. (2017). D is deterministic and Q₂ bounded-error quantum query complexity. [Aaronson and Ambainis (2014)](https://arxiv.org/abs/0911.0996) also study polynomial limits for symmetric promise problems. These bounds concern query complexity, not running time. Under the Deutsch-Jozsa promise N=2ⁿ values are constant or balanced. The quantum phase-oracle circuit has zero-state amplitude Σₓ(−1)^f(x)/N, exactly ±1 or 0. Exact deterministic cost N/2+1 contrasts with one quantum call. For k distinct random classical calls the balanced miss probability is $2\binom{N/2}{k}/\binom Nk$, zero if k>N/2. Constant error needs O(1) calls. Simon's exponential gap instead uses a different promised oracle and output.
 
 
 Prerequisites: [Polynomial method](/learn/polynomial-method/).

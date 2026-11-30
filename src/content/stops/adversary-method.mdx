@@ -3,7 +3,7 @@ description: "Bound queries by comparing inputs with different answers."
 answer: "The general signed-weight adversary bound characterizes bounded-error quantum query complexity up to constants and matches optimal span-program complexity."
 myth:
   claim: "Only positive weights are useful in a query lower bound."
-  truth: "Signed weights give a tight general characterization."
+  truth: "Positive weights cannot surpass the certificate barrier √(C₀C₁). For element distinctness they give at most order √n, but negative weights yield the order n^(2/3) lower bound (Belovs, 2012)."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/adversary-method.ts';
 
 <Depth level="kid">
 
-A detective compares an empty row of boxes with rows each hiding one coin. A peek can settle only one difference. Weighting all the possible pairs shows how difficult telling them apart is. The picture breaks because in the real math even negative weights help.
+A detective compares an empty row of boxes with rows each hiding one coin. A peek can settle only one difference. Weighting all the possible pairs shows how difficult telling them apart is. With the right signed weights, this bound is tight up to fixed factors and can also tell us how to make a best-order quantum algorithm. The picture breaks because in the real math even negative weights help.
 
 </Depth>
 
@@ -25,7 +25,7 @@ Compare quantum states resulting from inputs with different answers. For OR on f
 
 <Depth level="engineer">
 
-For f on a subset of &#123;0,1&#125;ⁿ let Γ be real symmetric with Γₓᵧ=0 whenever f(x)=f(y), and Δᵢ[x,y]=1 if xᵢ≠yᵢ, else 0. The general bound is $\operatorname{Adv}^{\pm}(f)=\max_{\Gamma\ne0}\|\Gamma\|/\max_i\|\Gamma\circ\Delta_i\|$, with operator norm and entrywise product ◦. For constant bounded error Q(f)=Θ(Adv±(f)), equivalent to optimal span-program complexity (de Wolf §12.1, Reichardt 2011). On an OR star with edge vector w, Γ has off-diagonal blocks w and wᵀ, eigenvalues ±‖w‖₂ and zeros. Γ◦Δᵢ retains edge i, norm |wᵢ|. The ratio is ≤√n, attained by equal nonzero weights. The restricted star gives a lower bound; it is not a general optimizer.
+For f on a subset of &#123;0,1&#125;ⁿ let Γ be real symmetric with Γₓᵧ=0 whenever f(x)=f(y), and Δᵢ[x,y]=1 if xᵢ≠yᵢ, else 0. The general bound is $\operatorname{Adv}^{\pm}(f)=\max_{\Gamma\ne0}\|\Gamma\|/\max_i\|\Gamma\circ\Delta_i\|$, with operator norm and entrywise product ◦. [Ambainis (2002)](https://arxiv.org/abs/quant-ph/0002066) developed the positive-weight method; [Høyer, Lee and Špalek (2007)](https://arxiv.org/abs/quant-ph/0611054) introduced negative weights. The positive-weight bound is limited by the certificate barrier $\sqrt{C_0 C_1}$, where $C_b$ is the largest minimum certificate size over inputs with answer b. For element distinctness the two certificate sizes are n and 2, so positive weights yield at most order √n, while [Belovs (2012)](https://arxiv.org/abs/1204.5074) gives an adversary lower bound of order $n^{2/3}$ for sufficiently large alphabets. Here the adversary definition extends from bits to symbol queries. For constant bounded error Q(f)=Θ(Adv±(f)), equivalent to optimal span-program complexity (de Wolf §12.1, Reichardt 2011). On an OR star with edge vector w, Γ has off-diagonal blocks w and wᵀ, eigenvalues ±‖w‖₂ and zeros. Γ◦Δᵢ retains edge i, norm |wᵢ|. The ratio is ≤√n, attained by equal nonzero weights. The restricted star gives a lower bound; it is not a general optimizer.
 
 
 Decimal lab readouts round to the digits shown (absolute rounding error at most half a unit in the last displayed place).
