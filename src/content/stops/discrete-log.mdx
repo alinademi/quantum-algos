@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/discrete-log.ts';
+import { lab, guess } from '../../lib/sims/discrete-log.ts';
 
 <Depth level="kid">
 
@@ -20,7 +21,7 @@ Imagine a dial with moves that never stop cycling. You know the starting mark an
 
 In a cyclic group of known order r, take generator g and target h = gˢ. The discrete logarithm is s modulo r. We can query the joint function F(a,b) = gᵃ h⁻ᵇ. Because h = gˢ, two input pairs with the same a − sb modulo r yield the same output.
 
-In particular, moving by (s,1) leaves F unchanged. On uniformly superposed inputs, measuring F leaves a uniform coset; ignoring F gives a mixture with the same Fourier odds. Fourier sampling constrains the measured frequencies (u,v) by su + v = 0 modulo r. For prime r, any nonzero u gives s by ordinary modular inversion. The lab enumerates a tiny example: change the secret and inspect the surviving frequency pairs. This is [Shor's](/learn/shor/) discrete-log algorithm, an [abelian hidden subgroup](/learn/abelian-hsp/) problem. It breaks Diffie-Hellman and elliptic-curve cryptography given a large fault-tolerant computer.
+In particular, moving by (s,1) leaves F unchanged. On uniformly superposed inputs, measuring F leaves a uniform coset; ignoring F gives a mixture with the same Fourier odds. Fourier sampling constrains the measured frequencies (u,v) by su + v ≡ 0 (mod r). For prime r, any nonzero u gives s by ordinary modular inversion. The lab enumerates a tiny example: change the secret and inspect the surviving frequency pairs. This is [Shor's](/learn/shor/) discrete-log algorithm, an [abelian hidden subgroup](/learn/abelian-hsp/) problem. It breaks Diffie-Hellman and elliptic-curve cryptography given a large fault-tolerant computer.
 
 </Depth>
 
@@ -33,5 +34,6 @@ With efficient reversible group operations, abelian Fourier sampling and polynom
 </Depth>
 
 <Lab title="Read the modular relation" intro="Choose prime group order 3, 5 or 7 and secret exponent 0–2. Inspect the ideal Fourier odds and sample pairs; any nonzero first coordinate determines the secret." model="Sampled from ideal model" notShown="Coherent group operation construction or general DLP solving; Fourier odds assume a known prime-order kernel coset. Polynomial quantum gate claims assume efficient cyclic-group arithmetic, versus classical discrete-log algorithms.">
+  <Guess {...guess} />
   <GateLab id="discrete-log" lab={lab} />
 </Lab>

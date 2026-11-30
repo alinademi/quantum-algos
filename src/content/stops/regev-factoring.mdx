@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/regev-factoring.ts';
 import LatticeRelations from '../../components/tools/LatticeRelations.astro';
 
 <Depth level="kid">
@@ -19,18 +21,19 @@ Instead of walking around one number clock, imagine several knobs that multiply 
 
 In [Shor](/learn/shor/), one invertible base gives a one-dimensional period. Regev uses a set of bases that are invertible modulo N and looks at products of their powers. An integer vector of exponents maps to a residue. Vectors that give residue 1 form a relation lattice, since adding exponent vectors corresponds to multiplying residues.
 
-Instead of seeking one long period, the quantum procedure samples information about a higher-dimensional relation structure. Classical lattice processing seeks useful relations. If a product x has x² = 1 modulo N but is neither 1 nor minus one, greatest common divisors of x ± 1 with N give a split. The lab enumerates a tiny two-base grid for squared-residue relations x² = 1 and shows such roots, not the quantum sampling or lattice reduction. See [order finding](/learn/order-finding/). Resource improvements depend on the circuit construction and number-theoretic assumptions.
+Instead of seeking one long period, the quantum procedure samples information about a higher-dimensional relation structure. Classical lattice processing seeks useful relations. If a product x has x² ≡ 1 (mod N) but is neither 1 nor minus one, greatest common divisors of x ± 1 with N give a split. The lab enumerates a tiny two-base grid for squared-residue relations x² ≡ 1 (mod N) and shows such roots, not the quantum sampling or lattice reduction. See [order finding](/learn/order-finding/). Resource improvements depend on the circuit construction and number-theoretic assumptions.
 
 </Depth>
 
 <Depth level="engineer">
 
-For invertible bases $a_i$, $L=\{z\in\mathbb Z^d:\prod_i a_i^{z_i}=1\pmod N\}$ is a full-rank lattice. The lab marks nonzero z with $2z\in L$ (a squared-residue relation), not only z in L. If a squared-residue relation is found with $x=\prod_i a_i^{z_i}$ a nontrivial square root of 1, gcd(x±1,N) gives factors. Regev's algorithm uses short quantum circuits and multiple samples, with number-theoretic assumptions in its analysis; this exact toy lattice enumeration does not implement the quantum sampling or lattice reduction.
+For invertible bases $a_i$, $L=\{z\in\mathbb Z^d:\prod_i a_i^{z_i}\equiv1\pmod N\}$ is a full-rank lattice. The lab marks nonzero z with $2z\in L$ (a squared-residue relation), not only z in L. If a squared-residue relation is found with $x=\prod_i a_i^{z_i}$ a nontrivial square root of 1, gcd(x±1,N) gives factors. Regev's algorithm uses short quantum circuits and multiple samples, with number-theoretic assumptions in its analysis; this exact toy lattice enumeration does not implement the quantum sampling or lattice reduction.
 
 Regev's cited construction uses roughly √n independent quantum runs of Õ(n^(3/2)) gates each for n-bit N, followed by polynomial classical postprocessing (under its number-theoretic assumption). The original uses O(n^(3/2)) qubits, versus linear space for standard Shor variants; per-run gate savings are not the same as total runtime savings. Fast classical number-field sieve remains a heuristic subexponential comparison. Fast multiplication gives Shor Õ(n²) gates per run; Ragavan–Vaikuntanathan (2023 preprint) reduce Regev’s space to O(n log n) qubits with the same asymptotic gate count (linear space with quantum Toom–Cook multiplication, at gate cost $O_\eta(n^{3/2+\eta})$ for fixed η>0). [Pilatte (2024 preprint)](https://arxiv.org/abs/2404.16450) proves correctness unconditionally for an appropriately modified algorithm on RSA-type integers, with random small primes and an additional uniform modular unit.
 
 </Depth>
 
 <Lab title="Inspect a relation grid" intro="Choose an odd composite and two small coprime bases; inspect relations and their nontrivial square roots." model="Classical demo" notShown="Quantum arithmetic, lattice postprocessing or complete factoring. The classical relation grid is not execution of the algorithm; gate estimates assume reversible arithmetic and include separate runs, versus known classical factoring methods.">
+  <Guess {...guess} />
   <LatticeRelations />
 </Lab>

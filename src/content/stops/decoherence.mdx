@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/decoherence.ts';
 import FadingStripes from '../../components/tools/FadingStripes.astro';
 
 <Depth level="kid">
@@ -25,7 +27,7 @@ Start a qubit as 0, then a Hadamard gate: equal amplitudes, about 0.71, for 0 an
 
 Now particles bump it between the gates. A bump turns a particle only if the qubit is 1. With amplitudes for both, the two become [entangled](/learn/entanglement/): the particle holds a record.
 
-At strength 45°, each bump keeps $0.924$ of the stripes: $0.924^{10} \approx 0.45$ after 10 bumps, about $0.02$ after 50. The 0/1 odds stay even. In this equal-population example only, complete loss of coherence leaves the completely mixed state. Partial coherence can remain; other starting populations need not become equal. Random phase noise also weakens interference when averaged.
+At strength 45°, each bump keeps $\cos(\pi/8)\approx0.924$ of the stripes: $\cos^{10}(\pi/8)\approx 0.45$ after 10 bumps, about $0.02$ after 50. The 0/1 odds stay even. In this equal-population example only, complete loss of coherence leaves the completely mixed state. Partial coherence can remain; other starting populations need not become equal. Random phase noise also weakens interference when averaged.
 
 The bumps alone pick no result: qubit and particles share one state. Undo every bump and the stripes return. With real air you would have to catch every particle, which is hopeless in practice.
 
@@ -60,5 +62,6 @@ Classical noise on the qubit also fades fringes on average. If it is known or sl
 </Depth>
 
 <Lab title="Bump a qubit, fade its stripes" intro="Add particles that bump the qubit and see the stripes fade toward coin-flip odds. Then undo every bump and see them come back." model="Sampled from ideal model">
+  <Guess {...guess} />
   <FadingStripes />
 </Lab>

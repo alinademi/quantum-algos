@@ -1,3 +1,4 @@
+import { makeGuess } from '../guess.ts';
 // Decoherence: the pure math behind the FadingStripes tool. No DOM. Core math comes from ../quantum.ts.
 // Sources: Schlosshauer, Phys. Rep. 831, 1 (2019), arXiv:1911.06282: eqs. (1), (4), (5) and (7), Secs. 2.3, 2.6 and 4.4;
 // Bacciagaluppi, SEP "The Role of Decoherence in Quantum Mechanics" (2025), Sec. 1.
@@ -212,3 +213,5 @@ export const xOf = (L: Layout, phiDeg: number): number => L.x0 + (phiDeg / 15 + 
 /** y of the middle of slot k (0 at the bottom) in a column, and y of a count of shots. */
 export const ySlot = (L: Layout, k: number): number => L.base - (k + 0.5) * L.pitch;
 export const yCount = (L: Layout, count: number): number => L.base - count * L.pitch;
+
+export const guess=makeGuess({question:'With the bump strength at 45° and ten bumps, how much of the initial interference remains?',choices:['About 45%','100%','0%'],answer:[0.45,1,0].findIndex(x=>Math.abs(x-overlap(10,45))<0.01),why:'Set ten bumps at 45°. Each multiplies the interference by cos(π/8), so the remaining stripes are about 45%.'});

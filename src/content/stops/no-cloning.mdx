@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/no-cloning.ts';
 import CopyMachine from '../../components/tools/CopyMachine.astro';
 
 <Depth level="kid">
@@ -25,7 +27,7 @@ If you know how a qubit was made, just make another. If you know it is 0 or 1, c
 
 A qubit copy machine would take a qubit in any state, plus a blank qubit set to 0, and return two qubits in that state. The no-cloning theorem says no single machine can do this for every state.
 
-A CNOT gate flips the blank when the input is 1, so it copies 0 and 1: $|0\rangle|0\rangle$ becomes $|00\rangle$ and $|1\rangle|0\rangle$ becomes $|11\rangle$. Gates act on each part of a superposition and add the results. Take an input that started as 0, then a Hadamard gate: $|{+}\rangle$, with amplitude $1/\sqrt{2} \approx 0.707$ for 0 and for 1. The CNOT gives $0.707|00\rangle + 0.707|11\rangle$. Two copies of $|{+}\rangle$ would be $0.5|00\rangle + 0.5|01\rangle + 0.5|10\rangle + 0.5|11\rangle$.
+A CNOT gate flips the blank when the input is 1, so it copies 0 and 1: $|0\rangle|0\rangle$ becomes $|00\rangle$ and $|1\rangle|0\rangle$ becomes $|11\rangle$. Gates act on each part of a superposition and add the results. Take an input that started as 0, then a Hadamard gate: $|{+}\rangle$, with amplitude $1/\sqrt{2} \approx 0.707$ for 0 and for 1. The CNOT gives $(|00\rangle+|11\rangle)/\sqrt2$. Two copies of $|{+}\rangle$ would be $0.5|00\rangle + 0.5|01\rangle + 0.5|10\rangle + 0.5|11\rangle$.
 
 Every machine fails somewhere. Copies need products of amplitudes, like $\tfrac{1}{\sqrt{2}} \times \tfrac{1}{\sqrt{2}} = 0.5$, but each output amplitude of a gate is a sum of input amplitudes times fixed numbers.
 
@@ -53,5 +55,6 @@ In the tool, the 0/1 copier (a CNOT) on $\cos\tfrac{\theta}{2}|0\rangle + \sin\t
 </Depth>
 
 <Lab title="Try to copy a qubit" intro="Run the 0/1 copier on |0⟩, then on |+⟩, and check whether each pile of dots ends at its dashed line, where two true copies would put it." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <CopyMachine />
 </Lab>

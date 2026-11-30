@@ -1,3 +1,4 @@
+import { makeGuess } from '../guess.ts';
 // Purification: the pure math behind the HiddenPartner tool. No DOM.
 // Sources: Watrous, Understanding Quantum Information and Computation, "Purifications" (definition, existence, the
 // theorem on unitary equivalence of purifications, and the Hughston-Jozsa-Wootters theorem); Nielsen and Chuang 2.5
@@ -236,3 +237,5 @@ export function batchText(t: Tally, odds: number, deg: number): string {
   const l0 = fromPercent(odds), psi = turned(l0, turnRad(deg)), [p0] = partnerChances(psi);
   return `Of ${t.n} new pairs, A alone read 0 in ${t.a0} (the odds say ${chanceText(l0)}) and the partner read 0 in ${t.r0} (the odds say ${chanceText(p0)}).`;
 }
+
+export const guess=makeGuess({question:'At the starting 80/20 odds, turn only the partner by 90°. What is the ideal chance that A reads 0?',choices:['50%','80%','100%'],answer:[0.5,0.8,1].findIndex(x=>Math.abs(x-aChance0(turned(fromPercent(ODDS.start),turnRad(90))))<1e-10),why:'The partner turn changes the pair, but after the turn A alone still has the starting 80/20 odds.'});

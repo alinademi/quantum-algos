@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/purification.ts';
 import HiddenPartner from '../../components/tools/HiddenPartner.astro';
 
 <Depth level="kid">
@@ -25,11 +27,11 @@ A gate on the partner changes the pair, not the first qubit's odds. Measure the 
 
 Say qubit A gives 0 with chance 80% and 1 with chance 20%, as plain odds: a [mixed state](/learn/mixed-states/).
 
-Build a pair. Start as 00. Turn the first qubit so its amplitudes are $\sqrt{0.8} \approx 0.89$ for 0 and $\sqrt{0.2} \approx 0.45$ for 1, then flip the second if the first is 1. The pair is $0.89\,|00\rangle + 0.45\,|11\rangle$, one exact state. Yet every test on A alone gives the same odds as that plain 80/20 coin over $|0\rangle$ and $|1\rangle$: 80/20 in the 0/1 test, 50/50 in the +/− test. This is a purification; the second qubit is the partner.
+Build a pair. Start as 00. Turn the first qubit so its amplitudes are $\sqrt{0.8} \approx 0.89$ for 0 and $\sqrt{0.2} \approx 0.45$ for 1, then flip the second if the first is 1. The pair is $\sqrt{0.8}\,|00\rangle + \sqrt{0.2}\,|11\rangle$, one exact state. Yet every test on A alone gives the same odds as that plain 80/20 coin over $|0\rangle$ and $|1\rangle$: 80/20 in the 0/1 test, 50/50 in the +/− test. This is a purification; the second qubit is the partner.
 
 A gate on the partner alone changes the pair, never A alone.
 
-Measure the partner and A is left in an exact state. With no gate: 0 (chance 80%) leaves A as $|0\rangle$, 1 (chance 20%) leaves $|1\rangle$. After a Hadamard gate on the partner, each result has chance 50%, and A is $0.89\,|0\rangle + 0.45\,|1\rangle$ or $0.89\,|0\rangle - 0.45\,|1\rangle$. (The tool's quarter turn gives the same two states, with the results swapped.) Different lists, same A alone.
+Measure the partner and A is left in an exact state. With no gate: 0 (chance 80%) leaves A as $|0\rangle$, 1 (chance 20%) leaves $|1\rangle$. After a Hadamard gate on the partner, each result has chance 50%, and A is $\sqrt{0.8}\,|0\rangle + \sqrt{0.2}\,|1\rangle$ or $\sqrt{0.8}\,|0\rangle - \sqrt{0.2}\,|1\rangle$. (The tool's quarter turn gives the same two states, with the results swapped.) Different lists, same A alone.
 
 Any two pairs that purify the same A with a partner of the same size differ by a gate on the partner alone.
 
@@ -60,5 +62,6 @@ Example: started as $\sqrt{0.8}\,|00\rangle + \sqrt{0.2}\,|11\rangle$, with no g
 </Depth>
 
 <Lab title="Turn the partner, keep A the same" intro="Turn the gate on the partner and watch the pair change while A alone stays put. Then measure many pairs: A's odds stay the same at every turn, while the partner's odds change." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <HiddenPartner />
 </Lab>

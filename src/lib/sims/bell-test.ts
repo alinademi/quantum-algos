@@ -1,3 +1,4 @@
+import { makeGuess } from '../guess.ts';
 // The CHSH game, the simplest Bell test: the pure math behind the Bell test tool. No DOM.
 // Conventions:
 // - Alice gets question x, Bob gets question y; they answer a and b. All four are bits.
@@ -207,3 +208,5 @@ export function pileGrid(w: number, h: number, n: number, max = 7): { pitch: num
 /** Room each question pair's pile should have for a run of n planned rounds: a pair gets n/4 rounds on average,
  *  plus four standard deviations (sqrt(n * 3/16)) so a pile rarely outgrows it. */
 export const pileRoom = (n: number): number => Math.ceil(n / 4 + 4 * Math.sqrt((3 * n) / 16)) + 4;
+
+export const guess=makeGuess({question:'With the starting optimal dials, can the entangled pair win more often than any fixed local hidden plan?',choices:['Yes','No'],answer:winChance('quantum',BEST)>CLASSICAL_MAX?0:1,why:'At the starting dials, ideal success is about 85.4%, above the local 75% bound. A small batch may fluctuate.'});

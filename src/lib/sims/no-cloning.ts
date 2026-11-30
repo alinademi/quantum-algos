@@ -1,3 +1,4 @@
+import { makeGuess } from '../guess.ts';
 // Pure math for the No-cloning stop: two copy machines built from gates, what they give for an input state,
 // what two true copies would be, how close the two are, and the odds of each readout. No DOM.
 // Core math comes from ../quantum.ts. Two qubits: qubit 0 (left digit of |ab⟩) is the input,
@@ -198,3 +199,5 @@ export function reportText(deg: number, m: Machine, check: Check, counts: number
     : `Two true copies would read 00 ${N === 1 ? 'every time' : `all ${times(N)}`}. This machine's squared overlap, ${pct(p.match)}, predicts 00 about ${about(N * p.match)} ${N * p.match === 1 ? 'time' : 'times'}.`;
   return `${head} ${rest} ${tail}`;
 }
+
+export const guess=makeGuess({question:'At the starting + input, with the 0/1 copier, can its output give 01 when read in the 0/1 basis?',choices:['Yes','No'],answer:predict(90,'z','read').pOut[1]>0?0:1,why:'The starting copier gives only 00 and 11. Two independent + copies would also give 01 and 10.'});

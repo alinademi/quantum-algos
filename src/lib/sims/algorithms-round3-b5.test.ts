@@ -47,8 +47,8 @@ test('Pell: fundamental solution from convergents and powers from binomial expan
    }
    const get=(name:string)=>s[k-1].rows!.find(r=>r.label===name)!.value;
    assert.equal(get('x'),String(x));assert.equal(get('y'),String(y));assert.equal(x*x-d*y*y,1n);
-   rounded(value(s[k-1],'log(x+y√D)'),Math.log(Number(x)+Number(y)*Math.sqrt(D)));
-   rounded(value(s[k-1],'Fundamental log period'),Math.log(Number(u1)+Number(v1)*Math.sqrt(D)));
+   rounded(value(s[k-1],'ln(x+y√D)'),Math.log(Number(x)+Number(y)*Math.sqrt(D)));
+   rounded(value(s[k-1],'Fundamental ln period'),Math.log(Number(u1)+Number(v1)*Math.sqrt(D)));
   }
  }
 });

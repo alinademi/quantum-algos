@@ -1,3 +1,4 @@
+import { makeGuess } from '../guess.ts';
 // Trace distance and fidelity stop: the pure math behind the TwoStatesApart tool. No DOM.
 // For two states ρ and σ, the trace distance is T = ½‖ρ − σ‖₁ and the fidelity is F = (tr √(√ρ σ √ρ))² = ‖√ρ √σ‖₁²
 // (N&C 9.2; Watrous, Understanding Quantum Information and Computation, Fidelity; Watrous, Theory of Quantum Information 3.1.1).
@@ -195,3 +196,5 @@ export function describe(a: St, b: St, mu: number, best: boolean, right?: number
   const shots = right === undefined ? '' : ` In the ${2 * SHOTS} copies shown, ${right} guesses were right.`;
   return `${head} T = ${num(t)}, F = ${num(f)}. ${bound} Along ${axis}, A gives + with chance ${pct(pa)} and B with chance ${pct(pb)}, a gap of ${num(g)}. ${verdict}${shots}`;
 }
+
+export const guess=makeGuess({question:'For the starting states 0 and +, what is the largest possible gap in the two measurement probabilities?',choices:['50%','About 71%','100%'],answer:[0.5,Math.SQRT1_2,1].findIndex(x=>Math.abs(x-traceDistance(vecOf(START.a),vecOf(START.b)))<1e-10),why:'At the starting pair the best tilted axis gives a gap equal to the trace distance, 1/√2. The ordinary 0/1 axis gives just 50%.'});

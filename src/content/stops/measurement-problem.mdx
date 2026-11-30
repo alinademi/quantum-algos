@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/measurement-problem.ts';
 import UndoMeasure from '../../components/tools/UndoMeasure.astro';
 
 <Depth level="kid">
@@ -25,7 +27,7 @@ Air bumping the machine hides the clues of that superposition, but by itself pic
 
 Standard quantum mechanics has two rules for change. Gates change amplitudes smoothly, with no randomness, and can be undone. A measurement gives one random result, with probability |amplitude|², and the state jumps to it: a collapse. The textbook rules do not say which processes count.
 
-Start a qubit as 0, then a Hadamard gate: equal amplitudes, 0.71 each, for 0 and 1. A meter is made of atoms too. Let it record the qubit by the gate rule, and you get 0.71|0, reads 0⟩ + 0.71|1, reads 1⟩, not one reading. Reading the meter gives 0 or 1 with 50% each, collapse or not. Only gates that make the readings interfere, then a measurement, can tell.
+Start a qubit as 0, then a Hadamard gate: equal amplitudes, 1/√2 each, for 0 and 1. A meter is made of atoms too. Let it record the qubit by the gate rule, and you get (|0, reads 0⟩ + |1, reads 1⟩)/√2, not one reading. Reading the meter gives 0 or 1 with 50% each, collapse or not. Only gates that make the readings interfere, then a measurement, can tell.
 
 Air molecules bump a real meter, each keeping a tiny record: [decoherence](/learn/decoherence/). After many, tests on the qubit and meter alone can barely tell collapse from no collapse, yet the smooth rule alone picks no reading. Why we see one result is open; [interpretations](/learn/interpretations/) differ.
 
@@ -52,5 +54,6 @@ Bell (1987): "Either the wavefunction, as given by the Schrödinger equation, is
 </Depth>
 
 <Lab title="Try to undo a measurement" intro="Run each test in both stories. Reading the pointer cannot tell them apart. Undoing the record can, until the air molecules pile up." model={["Exact simulation", "Sampled from ideal model"]} notShown="A physical collapse mechanism; coherent undo and discarded records are ideal models.">
+  <Guess {...guess} />
   <UndoMeasure />
 </Lab>

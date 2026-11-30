@@ -77,7 +77,7 @@ Files: `src/content/stops/<id>.mdx`, `src/lib/sims/<id>.ts`, a tool in `src/comp
 | Fidelity | Fidelity is squared: F = \|⟨ψ\|φ⟩\|², and F(ρ,σ) = (tr√(√ρ σ √ρ))². Label it with its formula. |
 | Units and rotations | ħ = 1 unless stated. R_P(θ) = e^(−iθP/2). |
 
-Existing lesson notation follow-ups (inventory of 193 built stops; do not change them in the math round):
+Completed lesson notation follow-ups (inventory of 193 built stops; corrections now applied):
 
 - `pell-number-fields.mdx:28,34`: the regulator and log spacing use unbased log outside asymptotic bounds; specify ln.
 - `hadamard.mdx:28`, `measurement-problem.mdx:28`: rounded 0.71 amplitudes are stated without an approximation marker.

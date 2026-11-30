@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/distance-measures.ts';
 import TwoStatesApart from '../../components/tools/TwoStatesApart.astro';
 
 <Depth level="kid">
@@ -25,7 +27,7 @@ Fidelity is a second score, for overlap: 1 for the same state, 0 for states that
 
 Measure a qubit and each result has a chance. Two states can give different chances. The trace distance T is the biggest gap in the chance of one result that any way of measuring can make: 0 for the same state, 1 when a measurement tells the two apart every time.
 
-Say A started as 0, and B started as 0, then a Hadamard gate. Measured as 0 or 1, A gives 0 every time and B gives 0 with chance 50%: a gap of 0.50. Tilting the measurement toward |−⟩ widens the gap, up to T = 0.71 at 45°. No measurement goes past it. If a fair coin picks A or B, the best guess is right with chance ½ + ½T, about 85%.
+Say A started as 0, and B started as 0, then a Hadamard gate. Measured as 0 or 1, A gives 0 every time and B gives 0 with chance 50%: a gap of 0.50. Tilting the measurement toward |−⟩ widens the gap, up to $T=1/\sqrt2\approx 0.71$ at 45°. No measurement goes past it. If a fair coin picks A or B, the best guess is right with chance ½ + ½T, about 85%.
 
 Fidelity F scores overlap: 1 for the same state, 0 for states a measurement tells apart every time. For pure states, F = |⟨ψ|φ⟩|², here 0.50. If A is pure, F is the chance that B passes the test "is it A?", 50% here.
 
@@ -64,5 +66,6 @@ The second follows because $\operatorname{tr}\sqrt M=\sqrt{\operatorname{tr}M+2\
 </Depth>
 
 <Lab title="Tell two states apart" intro="Set states A and B, then send 50 copies of each through one measurement: no axis gives a gap above T, and the best axis gives a right guess with chance ½ + ½T." model="Sampled from ideal model">
+  <Guess {...guess} />
   <TwoStatesApart />
 </Lab>

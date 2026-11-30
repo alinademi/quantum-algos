@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/bell-test.ts';
 import ChshGame from '../../components/tools/ChshGame.astro';
 
 <Depth level="kid">
@@ -43,7 +45,7 @@ $$
 
 so that $P_{\text{win}} = \tfrac12 + S/8$.
 
-A local hidden variable model sets $a = a(x, \lambda)$ and $b = b(y, \lambda)$, with $\lambda$ independent of $(x, y)$; local randomness can be folded into $\lambda$. Each $\lambda$ is a fixed plan, and its four win conditions add up to $0 = 1 \pmod 2$, so one or three fail. Hence $\tfrac14 \le P_{\text{win}} \le \tfrac34$, that is $|S| \le 2$: the CHSH inequality.
+A local hidden variable model sets $a = a(x, \lambda)$ and $b = b(y, \lambda)$, with $\lambda$ independent of $(x, y)$; local randomness can be folded into $\lambda$. Each $\lambda$ is a fixed plan, and its four win conditions add up to $0 \equiv 1 \pmod 2$, so one or three fail. Hence $\tfrac14 \le P_{\text{win}} \le \tfrac34$, that is $|S| \le 2$: the CHSH inequality.
 
 Both qubits started as 0; $H$ then CNOT gives $|\Phi^+\rangle = (|00\rangle + |11\rangle)/\sqrt2$. A dial at $\theta$ measures $A(\theta) = \cos 2\theta\, Z + \sin 2\theta\, X$, whose $+1$ eigenvector is $\cos\theta\,|0\rangle + \sin\theta\,|1\rangle$. Then $\langle\Phi^+|A(\alpha) \otimes A(\beta)|\Phi^+\rangle$ is
 
@@ -60,5 +62,6 @@ The bound assumes locality, measurement independence and single outcomes (many-w
 </Depth>
 
 <Lab title="Play the CHSH game" intro="Play rounds with the entangled pair, then switch to the hidden plan with the same dials. Turn the dials and see which one can beat 75%." model="Sampled from ideal model">
+  <Guess {...guess} />
   <ChshGame />
 </Lab>

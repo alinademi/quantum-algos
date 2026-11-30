@@ -1,3 +1,4 @@
+import { makeGuess } from '../guess.ts';
 // The measurement problem: the pure math behind the UndoMeasure tool. No DOM.
 // Sources: Myrvold, SEP "Philosophical Issues in Quantum Theory" (2022), Section 4.1: a ready state |R> and
 // a|0>|"0"> + b|1>|"1"> after a linear (Schrödinger) measurement. Bell's dilemma: Section 4.2. Schlosshauer, Phys. Rep. 831, 1 (2019), Section 2.1:
@@ -278,3 +279,5 @@ export const cell = (g: Grid, k: number): [number, number] =>
 
 /** Where a row of `count` dots ends, for the tick that marks the predicted count. */
 export const tickX = (g: Grid, count: number): number => g.x + (count / g.rows) * g.pitch;
+
+export const guess=makeGuess({question:'With no air bumps, choose Undo the record. In the unitary story, what is the ideal chance of reading 0?',choices:['0%','50%','100%'],answer:Math.round(chances('undo','unitary',0)[0]*2),why:'With the air at zero and Undo selected, the record can interfere again. The unitary story returns to 0, while the collapse story gives 50%.'});
