@@ -1,0 +1,35 @@
+---
+description: "Learn how free states and free operations define quantum resources and restrict transformations."
+answer: "A quantum resource theory specifies free states and allowed free operations. Resource monotones cannot increase under those operations; entanglement, coherence, magic and thermal athermality use different choices of free resources."
+myth:
+  claim: "There is one universal number that measures all quantum resources."
+  truth: "The allowed operations and useful properties differ by task. A state free in one resource theory may be costly in another."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/resource-theories.ts';
+
+<Depth level="kid">
+
+Imagine a workshop with a set of free machines and free supplies. Anything those machines cannot make from the supplies has special value. Changing the rules changes what is valuable. For far-away partners the valuable thing is a strong link; for other jobs it can be a wave, special quantum states, or a supply of energy away from heat balance.
+
+</Depth>
+
+<Depth level="student">
+
+Resource theories define what is free and what operations are allowed. For entanglement, shared separable states and LOCC are free. For coherence in a chosen basis, diagonal states and incoherent operations are free. For magic, mixtures of stabilizer states and stabilizer circuits are free; for thermodynamics, Gibbs states and thermal operations at a fixed temperature are free. A resource measure cannot grow under free deterministic operations. For pure two-qubit entanglement, a Bell pair can be changed deterministically by LOCC to a pair with Schmidt weights 3/4,1/4, but not the reverse. The lab checks this ordering.
+
+</Depth>
+
+<Depth level="engineer">
+
+A state resource theory specifies free states F and a class of free CPTP operations O that maps F into F (with additional closure assumptions as appropriate). A monotone M satisfies $M(\mathcal E(\rho))\le M(\rho)$ for $\mathcal E\in O$; particular theories may demand monotonicity on average for selective operations. Examples: entanglement has separable states and LOCC; coherence has basis-diagonal states and incoherent operations (each Kraus branch preserves diagonality); magic has the stabilizer convex hull and stabilizer operations (Cliffords, stabilizer ancillas, Pauli measurements, feed-forward and discard); the thermal theory has Gibbs states and thermal operations (Gibbs ancillas, energy-conserving unitaries, discard at fixed temperature and Hamiltonian). See [Chitambar and Gour §III](https://arxiv.org/pdf/1806.06107v3#page=6). Conversion ordering need not be total. For bipartite pure states, [Nielsen (1999)](https://arxiv.org/abs/quant-ph/9811053) shows deterministic LOCC conversion ψ→φ iff ψ's sorted Schmidt probabilities are majorized by φ's. For $\sqrt p|00\rangle+\sqrt{1-p}|11\rangle$, p≥1/2, conversion to q≥1/2 is possible exactly when p≤q. The entropy h₂(p) cannot increase here. The lab tests this special pure-state criterion, not arbitrary mixed-state conversion.
+
+</Depth>
+
+<Lab title="Can this free conversion work?" intro="Compare two sorted Schmidt weights and their entropies under deterministic LOCC." model="Math calculation" notShown="Pure two-qubit states, exact majorization rule; no explicit protocol or mixed-state optimizer.">
+  <Guess {...guess} />
+  <MathLab id="resource-theories" lab={mathLab} />
+</Lab>
