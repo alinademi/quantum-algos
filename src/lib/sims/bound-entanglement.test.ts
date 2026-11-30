@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mathLab, guess } from './bound-entanglement.ts';
+import { mathLab, guess, boundState } from './bound-entanglement.ts';
 import { defaults, runMathLab, InputError } from './math-lab.ts';
 const out=(v:Record<string,string>)=>Object.fromEntries(runMathLab(mathLab,v).map(r=>[r.label,r.value]));
 const close=(a:number,b:number,tol=1e-9)=>assert.ok(Math.abs(a-b)<=tol,a+' != '+b);
@@ -21,4 +21,15 @@ test('trace and purity from ranks, PPT invariance from real product projectors',
 });
 test('rejects settings outside the listed options',()=>{
   for(const c of mathLab.controls)assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),[c.key]:'invalid'}),InputError);
+});
+
+test('Tiles complement is the normalized positive rank-four projector',()=>{
+  const r=boundState('upb'),vectors=[
+    [1,-1,0,0,0,0,0,0,0],[0,0,1,0,0,-1,0,0,0],
+    [0,0,0,0,0,0,0,1,-1],[0,0,0,1,0,0,-1,0,0],Array(9).fill(1)];
+  for(let i=0;i<9;i++)for(let j=0;j<9;j++){
+    close(r[i][j],r[j][i]);close(16*r[i].reduce((a,x,k)=>a+x*r[k][j],0),4*r[i][j]);
+    close(r[i][j],((i===j?1:0)-vectors.reduce((a,v)=>a+v[i]*v[j]/v.reduce((s,x)=>s+x*x,0),0))/4);
+  }
+  for(const z of vectors)for(const row of r)close(row.reduce((s,x,i)=>s+x*z[i],0),0);
 });
