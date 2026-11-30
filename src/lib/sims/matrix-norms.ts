@@ -1,5 +1,6 @@
+import { makeGuess } from '../guess.ts';
 // Schatten infinity (induced Euclidean operator) and trace (Schatten one) norms.
-import type { MathLab } from './math-lab.ts';
+import { defaults, runMathLab, type MathLab } from './math-lab.ts';
 import { g, gadd, formatG, type GMatrix } from './conjugate-transpose.ts';
 import { c, matVec, norm2 } from '../quantum.ts';
 import { toNumeric, formatApprox } from './spectral-theorem.ts';
@@ -18,7 +19,7 @@ export function matrixNorms(a:GMatrix){
 const number=(x:number)=>formatApprox(c(x));
 export const mathLab:MathLab={
   controls:[
-    {key:'a',label:'Matrix A',initial:'3 0; 0 -4',hint:'Use one to three rows and columns, with at most two in the smaller dimension. Integers or real,imaginary pairs (2,-1); spaces between entries, semicolon between rows. Parts from -100 to 100.'},
+    {key:'a',label:'Matrix A',initial:'3 0; 0 -4',hint:'Use one to three rows and columns, with at most two in the smaller dimension. Integers or complex integers (2-i); spaces between entries, semicolon between rows. Parts from -100 to 100.'},
   ],
   run:({a:text})=>{
     const a=parseSvdMatrix(text),n=matrixNorms(a), square=a.length===a[0].length;
@@ -38,3 +39,12 @@ export const mathLab:MathLab={
     return rows;
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Operator norm (approx.)")?.value;
+const guessChoices = ["7", "-4", "4"] as const;
+export const guess = makeGuess({
+  question: "For A = diag(3, −4), what is its operator norm?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "With the diagonal entries 3 and −4, the largest stretching factor is 4, not the signed entry or the sum of singular values.",
+});

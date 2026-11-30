@@ -4,7 +4,7 @@ import { c, norm2, abs2, sub, mul, matVec, matMul, dagger, I, scale, probs, type
 import { g, gadd, gmul, multiply, type GMatrix } from './conjugate-transpose.ts';
 import { toNumeric } from './spectral-theorem.ts';
 import { parseSvdMatrix, svd2, svdTolerance } from './svd-polar.ts';
-import { matrixNorms, mathLab } from './matrix-norms.ts';
+import { guess, matrixNorms, mathLab } from './matrix-norms.ts';
 
 const get=(s:string)=>parseSvdMatrix(s);
 const near=(a:number,b:number)=>assert.ok(Math.abs(a-b)<=svdTolerance,`${a} != ${b}`);
@@ -109,4 +109,37 @@ test('lab displays computed norms and supports or rejects shape appropriately',(
   assert.match(rectangular.find(r=>r.label.startsWith('Ordinary trace'))!.value,/Undefined/);
   assert.equal(rectangular.find(r=>r.label.startsWith('Operator norm'))!.value,'5');
   for(const s of ['','1 2 3;4 5 6;7 8 9','101','2.5'])assert.throws(()=>mathLab.run({a:s}));
+});
+
+test('submultiplicativity and accumulated unitary gate error bound',()=>{
+  const a=get('1 2;3 4'),b=get('2 i; -i 1');
+  assert.ok(matrixNorms(multiply(a,b)).operator<=matrixNorms(a).operator*matrixNorms(b).operator+svdTolerance);
+  const gates=['1 0;0 1','0 1;1 0','0 -i;i 0','1 0;0 -1','1 0;0 i'].map(get);
+  const diff=(a:GMatrix,b:GMatrix)=>a.map((r,j)=>r.map((z,k)=>g(z.re-b[j][k].re,z.im-b[j][k].im)));
+  for(const u1 of gates)for(const u2 of gates)for(const v1 of gates)for(const v2 of gates){
+    const actual=matrixNorms(diff(multiply(u2,u1),multiply(v2,v1))).operator;
+    const bound=matrixNorms(diff(u1,v1)).operator+matrixNorms(diff(u2,v2)).operator;
+    assert.ok(actual<=bound+svdTolerance);
+  }
+});
+
+test('trace distance equals the optimal two-outcome probability difference',()=>{
+  const trace=(m:ReturnType<typeof toNumeric>)=>m.reduce((s,r,j)=>s+r[j].re,0);
+  const delta=get('2 1+i;1-i -2'),d=toNumeric(delta);
+  const s=Math.sqrt(6); // eigenvalues are ±sqrt(2²+|1+i|²)
+  const normalized=d.map(r=>r.map(z=>scale(z,1/s)));
+  // rho=(I+D/s)/2 and sigma=(I-D/s)/2 are orthogonal rank-one states.
+  const E=normalized.map((r,i)=>r.map((z,j)=>scale(c(z.re+I[i][j].re,z.im),1/2)));
+  near(trace(matMul(E,d)),s);
+  near(matrixNorms(delta).trace/2,s);
+  for(let k=0;k<50;k++){
+    const theta=k*Math.PI/49, phi=2*k*Math.PI/49;
+    const v=[c(Math.cos(theta/2)),c(Math.sin(theta/2)*Math.cos(phi),Math.sin(theta/2)*Math.sin(phi))];
+    const e=v.map(x=>v.map(y=>mul(x,c(y.re,-y.im))));
+    assert.ok(trace(matMul(e,d))<=matrixNorms(delta).trace/2+svdTolerance);
+  }
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "4");
 });

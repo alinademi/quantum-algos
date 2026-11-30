@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/matrix-norms.ts';
+import { mathLab, guess } from '../../lib/sims/matrix-norms.ts';
 
 <Depth level="kid">
 
@@ -16,7 +17,7 @@ Imagine a machine that stretches or shrinks arrows. Begin with an arrow of lengt
 
 If the machine stretches a horizontal arrow by 3 and sends a vertical arrow the other way with 4 times the length, its stretch numbers are 3 and 4. The first score is 4, and the second is 7. Adding the signed numbers on the table's diagonal would instead give -1. Those are different ways to read the table.
 
-We can apply these scores to the difference of two rules: the first score tells the largest change in a unit input's output, and the second helps tell two quantum state grids apart. The arrow picture breaks when a rule takes different numbers of inputs and outputs, or uses numbers with imaginary parts. The scores still work, even when there is no single flat picture of the arrows.
+We can apply these scores to the difference of two rules: the first score tells the largest change in a unit input's output, and the second helps tell two quantum state grids apart. Two gate mistakes in a row can change the output by at most the sum of their separate sizes. Half the second score for the difference of two state grids gives the biggest difference in chance of a single measurement result. The arrow picture breaks when a rule takes different numbers of inputs and outputs, or uses numbers with imaginary parts. The scores still work, even when there is no single flat picture of the arrows.
 
 </Depth>
 
@@ -26,7 +27,7 @@ For a finite real or complex matrix, its singular values are the nonnegative str
 
 For the matrix with diagonal entries 3 and -4 and zero off the diagonal, the norms are 4 and 7, respectively, though its trace is -1. Zero has both norms zero. The scores also work for a rectangular matrix: a row with entries (3, 4) has one singular value 5, so both norms are 5, and its ordinary trace is undefined.
 
-For an ideal gate and another gate intended to approximate it, the operator norm of their difference gives the largest length of the difference between their output vectors on the same unit input. For density matrices $\rho$ and $\sigma$ of the same system, half the trace norm of $\rho-\sigma$ is their trace distance. The norms measure different things and are not generally equal.
+For an ideal gate and another gate intended to approximate it, the operator norm of their difference gives the largest length of the difference between their output vectors on the same unit input. For density matrices $\rho$ and $\sigma$ of the same system, half the trace norm of $\rho-\sigma$ is their trace distance. For two unitary gates in sequence, the operator-norm error is at most the sum of their individual operator-norm errors. Trace distance is the largest difference in probability of a single outcome over all two-outcome measurements. The norms measure different things and are not generally equal.
 
 </Depth>
 
@@ -39,7 +40,7 @@ $$
 \|A\|_1=\operatorname{tr}\sqrt{A^\dagger A}=\sum_j s_j .
 $$
 
-In the maximum, $v\in\mathbb C^n$. The trace is of the square positive semidefinite root of $A^\dagger A$, even when $A$ itself is rectangular. Here $\|A\|_1$ denotes the trace norm, not the induced matrix norm from the vector 1-norm. The unitary factors in the SVD preserve lengths, so the maximum stretch is achieved by a right singular vector for $s_1$.
+In the maximum, $v\in\mathbb C^n$. The trace is of the positive semidefinite square root of $A^\dagger A$, even when $A$ itself is rectangular. Here $\|A\|_1$ denotes the trace norm, not the induced matrix norm from the vector 1-norm. The unitary factors in the SVD preserve lengths, so the maximum stretch is achieved by a right singular vector for $s_1$.
 
 For each of these norms $\|\cdot\|$, on matrices $A,B$ of matching shape and complex scalar $c$, we have $\|A\|\ge0$ with equality only for $A=0$, $\|cA\|=|c|\,\|A\|$, and $\|A+B\|\le\|A\|+\|B\|$ (Watrous, Section 1.1.3). Because the singular values are nonnegative,
 
@@ -51,10 +52,26 @@ For Hermitian $A$, the trace norm is the sum of the absolute values of its real 
 
 For equally sized ideal and implemented gate matrices $U,V$, and unit input $v$, $\|(U-V)v\|_2\le\|U-V\|_\infty$. This compares actual vectors, including global phase: $I$ and $-I$ differ by operator norm 2 but implement the same quantum channel when applied unconditionally. For density matrices on the same finite-dimensional system, the trace distance is $T=\frac12\|\rho-\sigma\|_1$. The difference of the two orthogonal basis-state density matrices has diagonal entries 1 and -1, so their trace distance is 1.
 
+For compatible matrices, $\|AB\|_\infty\le\|A\|_\infty\|B\|_\infty$ by applying the stretch bound twice. For unitary gates $U_1,U_2,V_1,V_2$ of the same size, split the difference into $(U_2-V_2)U_1+V_2(U_1-V_1)$. Since unitary matrices have norm one,
+
+$$
+\|U_2U_1-V_2V_1\|_\infty
+\le\|U_2-V_2\|_\infty+\|U_1-V_1\|_\infty .
+$$
+
+Thus errors in a sequence add at most their sum. For density matrices $\rho,\sigma$, the maximum difference in the probability of one outcome of a two-outcome measurement is
+
+$$
+T=\max_{0\preceq E\preceq I}\operatorname{tr}(E(\rho-\sigma)).
+$$
+
+In the eigenbasis of the Hermitian difference, each diagonal entry of the effect $E$ lies in $[0,1]$. The maximum is the sum of the positive eigenvalues, attained by the projector onto those eigenvectors. The difference has trace zero, so that sum is half the trace norm (Wilde, Section 9.1.3, Lemma 9.1.1).
+
 </Depth>
 
 Used in [Universal gates](/learn/universal/) for gate approximation and [Distance measures](/learn/distance-measures/) for state comparisons.
 
 <Lab title="Measure the size of a matrix" intro="Enter a matrix to see its singular values, operator norm, trace norm and ordinary trace when defined." model="Math calculation" notShown="The lab accepts dimensions from one to three, with at most two in the smaller dimension; a maximizing input is shown for 2 by 2 matrices.">
+  <Guess {...guess} />
   <MathLab id="matrix-norms" lab={mathLab} />
 </Lab>
