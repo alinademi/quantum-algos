@@ -1,0 +1,69 @@
+---
+description: "Describe a quantum code by commuting signed Pauli checks, count the states that fit them, and distinguish detectable from logical errors."
+answer: "A stabilizer code is the common +1 eigenspace of a commuting subgroup of Pauli operators that does not contain −I. On n qubits, r independent stabilizer generators define a space of dimension 2^(n−r), encoding n−r logical qubits."
+myth:
+  claim: "If a fault sets off none of the stabilizer checks, it must be harmless."
+  truth: "In the three-qubit bit-flip code, Z on one wire passes both checks but changes the relative phase of the logical state. It is an undetected logical error."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/stabilizers.ts';
+
+<Depth level="kid">
+
+Imagine describing a house using a few rules instead of drawing every part. The first rule says two lights must agree, the second says another pair must agree. Together the rules are much shorter than a list of every allowed picture. A quantum code can also be described by rules that leave its allowed states unchanged.
+
+Some rules repeat what earlier rules already say. Some rules would fight each other, and some would leave no possible state at all. Only compatible rules with new information shrink the room for the secret. Enough rules can pin down a single shared state instead of a whole room of states.
+
+A change may break a rule, or it may pass all the rules while still changing the message. The house picture cannot capture this: the shared quantum state can contain a relative wave sign, which ordinary light switches do not have. To protect information, we need the right rules, not just many rules.
+
+</Depth>
+
+<Depth level="student">
+
+In [syndrome measurement](/learn/syndrome/) and the [Shor code](/learn/shor-code/), checks tell us which errors need repair without reading the logical state. A stabilizer is a Pauli operator (a string of I, X, Y or Z operators, with a sign) that leaves every code state unchanged. The checks must commute, so we can assign all their check outcomes at once. They cannot imply −I, since that would demand a state be equal to its own negative.
+
+Take the bit-flip repetition code on three qubits. The checks ZZI and IZZ give +1 whenever neighboring bits agree. Here a string like ZZI means Z on q0 and q1, and identity on q2. States that pass both checks are all the states $\alpha|000\rangle+\beta|111\rangle$. This describes the code with two short rules, rather than a full eight-entry state vector. Adding ZIZ is redundant: it is the product of those two checks, and adds no new information.
+
+Three qubits have dimension 8. Each independent compatible check halves the dimension, so the two repetition checks leave dimension $8/2^2=2$, encoding one logical qubit. Add the independent commuting check XXX, which swaps $|000\rangle$ with $|111\rangle$. Their common +1 space has dimension 1, containing only the GHZ state $(|000\rangle+|111\rangle)/\sqrt2$ up to global phase. That is a stabilizer state rather than a code storing an unknown logical qubit.
+
+The syndrome shows which checks an error flips. In the repetition code, X on q0 flips the first check, Z on q0 and q1 together does nothing to any code state, and Z on q0 alone flips neither check but changes the sign of $\beta$. The checks describe the protected space; they do not, by themselves, guarantee correction of every fault. Not every quantum state or code is a stabilizer state or code.
+
+</Depth>
+
+<Depth level="engineer">
+
+The $n$-qubit Pauli group $\mathcal P_n$ consists of operators $i^m P_0\otimes\cdots\otimes P_{n-1}$ with $m\in\{0,1,2,3\}$ and $P_j\in\{I,X,Y,Z\}$. Strings use leftmost wire q0. A stabilizer group $S$ is an abelian subgroup of $\mathcal P_n$ with $-I\notin S$, where identity denotes the full $n$-wire identity. All its elements are Hermitian and square to identity: a Pauli with phase $\pm i$ would have square $-I$. Two Pauli strings commute exactly when the number of sites where their factors anticommute is even. Signs matter: for the Bell state $(|00\rangle+|11\rangle)/\sqrt2$, checks XX and ZZ generate $S=\{II,XX,ZZ,-YY\}$, since $XZ=-iY$.
+
+The stabilizer code is the subspace
+
+$$
+\mathcal C=\{|\psi\rangle:\ g|\psi\rangle=|\psi\rangle\ \text{for all }g\in S\}.
+$$
+
+Here the subspace includes unnormalized vectors, and physical pure states are its unit vectors. If $g_1,\ldots,g_r$ generate $S$ independently (no nonempty product equals identity), then $|S|=2^r$. Their common +1 projector is
+
+$$
+\Pi=\prod_{j=1}^r\frac{I+g_j}{2}=\frac{1}{2^r}\sum_{g\in S}g.
+$$
+
+Each factor is a projector and all commute. In the group sum, only identity has nonzero trace, because $-I$ is absent and all other Paulis are traceless. Thus
+
+$$
+\dim\mathcal C=\operatorname{tr}\Pi=2^{n-r}.
+$$
+
+So $k=n-r$ logical qubits fit the code, and $r=n$ gives a stabilizer state, with a one-dimensional space. The bound $r\le n$ follows from the nonzero integer rank of $\Pi$. Dependent checks do not further reduce dimension. For example, adding ZIZ to ZZI and IZZ leaves the same two-dimensional space spanned by $|000\rangle$ and $|111\rangle$.
+
+For a Pauli error $E$ and code state $|\psi\rangle$, write $g_jE=(-1)^{s_j}Eg_j$. Then $g_j E|\psi\rangle=(-1)^{s_j}E|\psi\rangle$. The syndrome bits $s_j$ are independent of the logical amplitudes. A nonzero syndrome puts the damaged state in a space orthogonal to the code. The Pauli normalizer is $N_{\mathcal P_n}(S)=\{E\in\mathcal P_n:ESE^{-1}=S\}$. Within the Pauli group, it equals the centralizer of $S$: if conjugation changed the sign of a member of $S$, closure under multiplication would put $-I$ in $S$. Its elements preserve the code. Those proportional to a stabilizer act trivially up to global phase; the others act nontrivially on logical information even with zero syndrome. In the latter case, $\operatorname{tr}(\Pi E)=0$ because no product $gE$ is proportional to identity. Since $E$ preserves the nonzero code and is unitary, it cannot restrict to a scalar multiple of identity there.
+
+The three-qubit bit-flip code has checks ZZI and IZZ. Here XII gives syndrome 10, ZZI is a stabilizer, and ZII is a nontrivial logical Z, despite syndrome 00. The nine-qubit Shor example instead uses eight independent checks to store one logical qubit and correct all single-wire faults. A description in terms of stabilizer generators is valid for stabilizer codes; it does not imply an arbitrary non-stabilizer state can be represented by such checks, or that arbitrary error correction is efficient or fault tolerant. See Watrous, Stabilizer codes: Definition of stabilizer codes, and Gottesman, Section 2.3.
+
+</Depth>
+
+<Lab title="Find the space defined by Pauli checks" intro="Choose a group of checks and a Pauli action. Multiply the signed Pauli generators to find their group, count the independent checks and common +1 dimensions, and see whether the selected action changes a check or acts within the code." model="Math calculation" notShown="The examples enumerate signed Pauli products on two or three qubits, not a general large-code implementation or a noisy correction circuit.">
+  <Guess {...guess} />
+  <MathLab id="stabilizers" lab={mathLab} />
+</Lab>
