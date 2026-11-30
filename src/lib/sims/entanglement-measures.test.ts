@@ -9,6 +9,7 @@ const close=(a:number,b:number)=>assert.ok(Math.abs(a-b)<1e-10,a+' != '+b);
 const ket=(xs:number[]):State=>xs.map(x=>c(x));
 const bell=[ket([Math.SQRT1_2,0,0,Math.SQRT1_2]),ket([Math.SQRT1_2,0,0,-Math.SQRT1_2]),ket([0,Math.SQRT1_2,Math.SQRT1_2,0]),ket([0,Math.SQRT1_2,-Math.SQRT1_2,0])];
 const outer=(s:State):Matrix=>s.map(x=>s.map(y=>c(x.re*y.re)));
+const independentEntropy=(xs:number[])=>xs.reduce((sum,x)=>x>0?sum-x*Math.log(x)/Math.LN2:sum,0);
 test('all settings agree with independent spin flip and partial-transpose eigenvectors',()=>{
   const yy=kron(Y,Y);
   for(const f of mathLab.controls[0].options!)for(const pc of mathLab.controls[1].options!){
@@ -25,16 +26,38 @@ test('all settings agree with independent spin flip and partial-transpose eigenv
     });
     close(ptEigen.reduce((a,x)=>a+x,0),1);
     close(s.negativity,ptEigen.reduce((a,x)=>a+Math.max(0,-x),0));
-    if(family==='pure')close(s.concurrence,abs(inner(psi,matVec(yy,psi.map(conj)))));
+    let concurrence:number;
+    if(family==='pure')concurrence=abs(inner(psi,matVec(yy,psi.map(conj))));
     else {
       const spin=matMul(yy,matMul(rho.map(row=>row.map(conj)),yy));
       const product=matMul(rho,spin);
       const roots=bell.map(e=>Math.sqrt(Math.max(0,inner(e,matVec(product,e)).re))).sort((a,b)=>b-a);
-      close(s.concurrence,Math.max(0,roots[0]-roots[1]-roots[2]-roots[3]));
+      concurrence=Math.max(0,roots[0]-roots[1]-roots[2]-roots[3]);
+    }
+    close(s.concurrence,concurrence);
+    // Published Wootters formula, evaluated with concurrence from spin-flip matrices.
+    const q=(1+Math.sqrt(Math.max(0,1-concurrence**2)))/2;
+    const formation=independentEntropy([q,1-q]);
+    close(s.formation,formation);
+    const local=independentEntropy([rho[0][0].re+rho[1][1].re,rho[2][2].re+rho[3][3].re]);
+    close(s.localEntropy,local);
+    const square=matMul(rho,rho),pure=Math.abs(square.reduce((a,row,i)=>a+row[i].re,0)-1)<1e-10;
+    assert.equal(s.pure,pure);
+    const separable=ptEigen.every(x=>x>=-1e-10);
+    if(pure)close(s.pureEntropy!,local);else assert.equal(s.pureEntropy,null);
+    for(const value of [s.distillable,s.squashed]){
+      if(pure)close(value!,local);else if(separable)assert.equal(value,0);else assert.equal(value,null);
     }
     assert.ok(s.concurrence>=0&&s.concurrence<=1&&s.formation>=0&&s.formation<=1);
     assert.equal(s.entangled,ptEigen.some(x=>x< -1e-10));
-    assert.equal(runMathLab(mathLab,{family:f.value,p:pc.value}).find(x=>x.label==='Entangled?')?.value,s.entangled?'Yes':'No');
+    const rows=runMathLab(mathLab,{family:f.value,p:pc.value});
+    const read=(label:string)=>rows.find(x=>x.label===label)?.value;
+    assert.equal(read('Entangled?'),s.entangled?'Yes':'No');
+    for(const [label,expected] of [['Entropy of either reduced state',local],['Concurrence',concurrence],['Negativity (not logarithmic)',ptEigen.reduce((a,x)=>a+Math.max(0,-x),0)],['Entanglement of formation',formation]] as const)
+      assert.ok(Math.abs(Number(read(label)?.split(' ')[1])-expected)<=5e-7);
+    for(const label of ['Distillable entanglement','Squashed entanglement'])
+      if(pure||separable)assert.ok(Math.abs(Number(read(label)?.split(' ')[1])-(pure?local:0))<=5e-7);
+      else assert.match(read(label)!,/^Not computed/);
   }
 });
 test('product, Bell, partial entanglement and PPT boundary; bounds are not claimed as unknown values',()=>{

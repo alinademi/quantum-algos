@@ -15,7 +15,7 @@ import { mathLab, guess } from '../../lib/sims/entanglement-measures.ts';
 
 Imagine two people sharing sets of puzzle pieces. They want to know how much of their shared collection is truly linked in a special quantum way, rather than just containing matching pictures from the same factory. One number is not enough to answer every question.
 
-If the whole pair is in one exact quantum state, the uncertainty in one part counts how strongly the two are linked. A perfectly linked pair counts as one Bell pair. Concurrence is another score for two qubits, going from zero for an unlinked pair to one for a perfectly linked pair. Negativity uses a mathematical test: it counts how far below zero some numbers go when we reverse the matrix entries for just one part.
+If the whole pair is in one exact quantum state, the uncertainty in one part counts how strongly the two are linked. A perfectly linked pair counts as one Bell pair. Concurrence is another score for two qubits, going from zero for an unlinked pair to one for a perfectly linked pair. Negativity uses a mathematical test: it counts how far below zero some numbers go when we swap the row and column indices for just one part.
 
 Distillable entanglement asks how many perfect Bell pairs the two people could pull out of many imperfect pairs while working separately and sending ordinary messages. Squashed entanglement asks how much quantum link remains when we give an extra system every chance to explain away their shared correlations. It gives an upper bound on what they can distill. These questions have different answers for mixed states.
 
@@ -46,7 +46,7 @@ $$
 E(|\psi\rangle)=S(\operatorname{tr}_B|\psi\rangle\langle\psi|).
 $$
 
-The Schmidt probabilities are its spectrum. This measure is invariant under local unitaries. On pure bipartite states the asymptotic Bell-pair concentration and dilution rates are E. For mixed states an average over a decomposition is not unique.
+The Schmidt probabilities are the nonzero eigenvalues of either reduced density matrix. This measure is invariant under local unitaries. On pure bipartite states the asymptotic Bell-pair concentration and dilution rates are E. For mixed states an average over a decomposition is not unique.
 
 For two qubits define $\tilde\rho=(Y\otimes Y)\rho^*(Y\otimes Y)$, with elementwise conjugate in the computational basis. Order the nonnegative square roots $s_1\ge s_2\ge s_3\ge s_4$ of the eigenvalues of $\rho\tilde\rho$. [Wootters (1998), Eqs. 9–10](https://arxiv.org/abs/quant-ph/9709029) gives
 

@@ -5,6 +5,7 @@ import { entropyStudy, mathLab, guess } from './von-neumann-entropy.ts';
 import { runMathLab, defaults } from './math-lab.ts';
 
 const close=(a:number,b:number)=>assert.ok(Math.abs(a-b)<1e-10,a+' != '+b);
+const independentEntropy=(xs:number[])=>xs.reduce((sum,x)=>x>0?sum-x*Math.log(x)/Math.LN2:sum,0);
 test('all lab cases: physical spectrum agrees with trace and purity of independently built density matrix',()=>{
   for(const pc of mathLab.controls[0].options!) for(const rc of mathLab.controls[1].options!){
     const p=+pc.value,r=+rc.value,s=entropyStudy(p,r);
@@ -14,7 +15,8 @@ test('all lab cases: physical spectrum agrees with trace and purity of independe
     const square=matMul(rho,rho);
     close(rho.reduce((a,row,i)=>a+row[i].re,0),1);
     close(s.spectrum.reduce((a,x)=>a+x,0),1);
-    close(s.spectrum.reduce((a,x)=>a+x*x,0),square.reduce((a,row,i)=>a+row[i].re,0));
+    const purity=square.reduce((a,row,i)=>a+row[i].re,0);
+    close(s.spectrum.reduce((a,x)=>a+x*x,0),purity);
     assert.ok(s.spectrum.every(x=>x>=0&&x<=1));
     close(s.localSpectrum[0],rho[0][0].re+rho[1][1].re);
     close(s.localSpectrum[1],rho[2][2].re+rho[3][3].re);
@@ -22,7 +24,22 @@ test('all lab cases: physical spectrum agrees with trace and purity of independe
     assert.ok(s.jointEntropy>=0&&s.jointEntropy<=1+1e-10);
     assert.ok(s.jointEntropy<=s.zEntropy+1e-10);
     const rows=runMathLab(mathLab,{p:pc.value,r:rc.value});
-    assert.ok(rows.some(row=>row.label==='Joint von Neumann entropy'));
+    // Rank at most two and trace one: purity determines both eigenvalues.
+    const gap=Math.sqrt(Math.max(0,Math.min(1,2*purity-1)));
+    const joint=independentEntropy([(1+gap)/2,(1-gap)/2]);
+    const local=independentEntropy([rho[0][0].re+rho[1][1].re,rho[2][2].re+rho[3][3].re]);
+    const z=independentEntropy(rho.map((row,i)=>row[i].re));
+    close(s.jointEntropy,joint);close(s.localEntropy,local);close(s.zEntropy,z);
+    const read=(label:string)=>rows.find(row=>row.label===label)?.value;
+    for(const [label,expected] of [['Joint von Neumann entropy',joint],['Entropy of either reduced state',local],['Shannon entropy of both Z-basis outcomes',z]] as const)
+      assert.ok(Math.abs(Number(read(label)?.split(' ')[1])-expected)<=5e-7);
+    if(s.pure) {
+      close(s.entanglement!,local);
+      assert.ok(Math.abs(Number(read('Entropy of entanglement')?.split(' ')[1])-local)<=5e-7);
+    } else {
+      assert.equal(s.entanglement,null);
+      assert.match(read('Entropy of entanglement')!,/^Not defined/);
+    }
   }
 });
 test('pure Bell, dephased pair, partially coherent pair and product boundary',()=>{
