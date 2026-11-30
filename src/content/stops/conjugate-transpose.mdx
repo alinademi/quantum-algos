@@ -1,6 +1,6 @@
 ---
 description: "Flip and conjugate a complex matrix, then see why taking the adjoint of a product reverses the order."
-answer: "The adjoint of a finite complex matrix swaps its rows and columns and takes the complex conjugate of every entry. For compatible products, (AB)† = B†A†."
+answer: "The dagger of a finite complex matrix swaps its rows and columns and takes the complex conjugate of every entry. In orthonormal bases it represents the adjoint. For compatible products, (AB)† = B†A†."
 myth:
   claim: "Taking the dagger always undoes a matrix."
   truth: "The matrix [2] has adjoint [2], not its inverse [1/2]. Being equal to the inverse is a special property of unitary matrices."
@@ -23,7 +23,7 @@ This is a picture of the arrangement of the numbers, not an ordinary mirror. The
 
 <Depth level="student">
 
-For a matrix A with real or complex entries, the dagger A†, also called its adjoint, takes the transpose and conjugates each entry. Transpose alone only moves the entries; conjugation changes the sign of each imaginary part.
+For a matrix A with real or complex entries, the dagger A† takes the transpose and conjugates each entry. In orthonormal bases (unit, mutually perpendicular basis vectors), this is the matrix of the adjoint. Transpose alone only moves the entries; conjugation changes the sign of each imaginary part.
 
 Let $A=(i,2)$ and $B=(3,i)^T$. Then $A^\dagger=(-i,2)^T$ and $B^\dagger=(3,-i)$. Their original product is the one-entry matrix $AB=(5i)$. Taking its dagger gives $(-5i)$. The reversed product $B^\dagger A^\dagger=(-5i)$ agrees exactly, whereas $A^\dagger B^\dagger$ has a different shape.
 
