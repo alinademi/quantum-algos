@@ -1,0 +1,41 @@
+---
+description: "Learn the reliable secret classical bit rate of a quantum channel and its relation to quantum and key capacity."
+answer: "Private capacity is the largest asymptotic classical bit rate that can be decoded reliably by Bob while remaining secret from the channel environment. It is generally regularized; the matching secret-key capacity refers to the unassisted or forward-public model."
+myth:
+  claim: "The private capacity of every quantum channel equals its quantum capacity."
+  truth: "Quantum communication implies private classical communication, but the two rates can differ. More public interaction can also change secret-key capacity."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/private-capacity.ts';
+
+<Depth level="kid">
+
+Alice needs to send secret messages through a courier whose lost envelopes go to a spy. Bob needs to read the whole message and the spy should learn almost nothing. Codes can exploit the difference between what Bob and the spy receive. They may provide a secret key too. Letting Bob send public replies is a different game with different possible rates.
+
+</Depth>
+
+<Depth level="student">
+
+Private capacity P counts reliable private classical bits per channel use, with leakage to the environment tending to zero. It lies between quantum capacity Q and classical capacity C. For a qubit erasure channel with e=1/4, Bob gets the bit with probability 3/4 and the environment with probability 1/4, giving a private rate 1/2 bit/use. For the unassisted erasure channel this is optimal. With authenticated two-way public discussion, Bob can report which qubits arrived, allowing a secret-key rate of 3/4 in this ideal example. The extra communication is a different model.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a memoryless channel $\mathcal N:A\to B$ with complementary channel to E, [Devetak (2005)](https://arxiv.org/abs/quant-ph/0304127v6) gives
+
+$$
+P(\mathcal N)=\lim_{n\to\infty}\frac1n\max_{\{p_x,\rho_x\}}[I(X:B^n)-I(X:E^n)].
+$$
+
+The inputs can be mixed codewords across n uses, X is a classical label and the mutual informations refer to the channel outputs. The unassisted code has asymptotically vanishing decoding error and privacy leakage, no preshared secret key or entanglement. Its capacity equals the rate of key generation in the corresponding model, also allowing forward public communication, not unrestricted interactive discussion. See [Wilde §23.2](https://arxiv.org/pdf/1106.1445v8#page=642). Q≤P≤C since faithful quantum transmission permits private bits and private transmission permits ordinary bits. For the qubit erasure channel with e≤1/2 it is degradable, making P=Q=1−2e, and e≥1/2 is antidegradable with P=Q=0. Alice's equiprobable orthogonal encoding has I(X:B)=1−e and I(X:E)=e; a negative difference is not a negative capacity. With two-way authenticated public discussion Alice and Bob can keep the independently flagged successful positions, producing secret bits at rate 1−e. This is not the unassisted capacity formula.
+
+</Depth>
+
+<Lab title="Compare Bob and the environment" intro="Change the erasure rate and compare private, classical, quantum and ideal two-way key rates." model="Math calculation" notShown="Known qubit erasure model, not a QKD implementation or generic private capacity calculation.">
+  <Guess {...guess} />
+  <MathLab id="private-capacity" lab={mathLab} />
+</Lab>
