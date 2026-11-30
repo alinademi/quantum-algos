@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/continued-fractions.ts';
+import { mathLab, guess } from '../../lib/sims/continued-fractions.ts';
 
 <Depth level="kid">
 
@@ -62,5 +63,6 @@ In [order finding](/learn/order-finding/) (de Wolf §§5.3–5.4; Aaronson §21.
 Used in [Shor's algorithm](/learn/shor/), where classical fraction recovery processes the measured value to propose the period.
 
 <Lab title="Recover a nearby small fraction" intro="Enter a signed numerator and a positive denominator. See the exact continued fraction, each convergent, and the closest fraction with a limited denominator." model="Math calculation" notShown="For the closest bounded fraction this lab enumerates up to 10000 denominators. It does not implement Shor's efficient classical postprocessing or verify an order candidate.">
+  <Guess {...guess} />
   <MathLab id="continued-fractions" lab={mathLab} />
 </Lab>

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { continuedFraction, convergents, closestFraction, floorDiv, mathLab } from './continued-fractions.ts';
+import { guess, continuedFraction, convergents, closestFraction, floorDiv, mathLab } from './continued-fractions.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 import { orderOrbit } from './modular-arithmetic.ts';
 
@@ -117,4 +117,8 @@ test('large exact integer arithmetic, default lab readouts, malformed and out-of
   assert.throws(()=>closestFraction(1n,2n,10_001n));
   for (const bad of [{num:'1.5'}, {num:'1'.repeat(41)}, {den:'0'}, {limit:'-1'}, {limit:'10001'}])
     assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),...bad}));
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "1/6");
 });

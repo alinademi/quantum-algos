@@ -1,5 +1,6 @@
+import { makeGuess } from '../guess.ts';
 // Exact simple continued fractions of rational numbers and nearest bounded fractions.
-import { InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { absInteger, mod, parseInteger } from './modular-arithmetic.ts';
 import { fraction, type Fraction } from './matrices.ts';
 
@@ -73,8 +74,17 @@ export const mathLab: MathLab = {
       { label: 'Canonical continued fraction', value: '[' + a[0] + (a.length > 1 ? '; ' + a.slice(1).join(', ') : '') + ']' },
       { label: 'Convergents in order', value: c.map(text).join(' → ') },
       { label: 'Closest fraction with denominator ≤ ' + limit, value: text(best) },
-      { label: 'Exact absolute error', value: text(err) },
+      { label: 'Exact absolute error', value: err.numerator===0n?'0':text(err) },
       { label: 'Is the nearest fraction a convergent?', value: c.some(f => f.numerator === best.numerator && f.denominator === best.denominator) ? 'Yes' : 'No' },
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Closest fraction with denominator ≤ 21")?.value;
+const guessChoices = ["1/6", "1/5", "3/17"] as const;
+export const guess = makeGuess({
+  question: "Which fraction is closest to 171/1024 among fractions with denominator at most 21?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "With the starting limit 21, 1/6 differs by only 1/3072; any other reduced fraction is at least 1/126 away from 1/6, so is farther from the target.",
+});
