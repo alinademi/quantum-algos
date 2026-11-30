@@ -1,0 +1,78 @@
+---
+description: "See why qubit-by-qubit gates cannot spread errors inside a block, which ones three small codes allow, and what Eastin-Knill says about universality."
+answer: "A transversal gate acts on each qubit of a block, or on matching qubits of two blocks, so one fault cannot spread inside a block. The Eastin-Knill theorem (2009) says that for any code that detects an arbitrary error on any single qubit, the logical unitaries that transversal gates can implement are not universal. Magic states, code switching and other non-transversal steps supply the rest."
+myth:
+  claim: "A good enough code could do every logical gate qubit by qubit, so fault-tolerant computing would need no extra tricks."
+  truth: "No code that detects every single-qubit error can. The Steane code does H, S and CNOT qubit by qubit, but T on all seven qubits sends 7/16 of the state out of the code. The 15-qubit Reed-Muller code does T on all 15 qubits, but not H."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/transversal-gates.ts';
+
+<Depth level="kid">
+
+Picture a choir where each singer holds their own page of the song. To change the song, every singer follows the same instruction, but each one touches only their own page. A slip by one singer stays with that singer. It cannot spread to the other singers in the same choir. That is what "qubit by qubit" means, and it is why such changes are safe.
+
+Some changes to the song can be done this way. Others would need singers to look at each other's pages, and then one slip can spread to many. In a well-known choir of seven singers, a "quarter turn" works page by page, but an "eighth turn" does not: part of the song leaks out of the choir. In a choir of fifteen singers the eighth turn works, but another change does not.
+
+A theorem says more. For any choir that can notice one damaged singer, the page-by-page changes can never be enough for every possible change. The missing changes need another trick. One trick is to prepare a special practice song far from the choir and feed it in. Another is to move the choir's song into a second kind of choir that can do the missing change, and move it back.
+
+The choir picture hides which changes can be split. It can suggest that any change can be split into pages, and for real codes that is false. The theorem also has conditions, such as using exact page-by-page changes, on one choir or across several.
+
+</Depth>
+
+<Depth level="student">
+
+A gate on a code block is transversal when it is a tensor product of one-qubit gates, one on each qubit of the block. A two-block gate is transversal when it acts only between qubit j of one block and qubit j of the other, for each j. A fault on one qubit then touches at most one qubit per block afterwards, so the number of faults in a block does not grow. Error correction is still needed between gates. See [fault-tolerant circuits](/learn/fault-tolerance/).
+
+Take the [Steane code](/learn/steane-code/). The S gate multiplies a 1 by i, and the T gate multiplies a 1 by e^(iπ/4). Applying X on all seven qubits is logical X, and Z on all seven is logical Z. H on all seven qubits is logical H. S on all seven qubits is logical S†, the inverse of S, so S† on all seven is logical S. CNOT between matching qubits of two blocks is logical CNOT. These generate the [Clifford group](/learn/clifford-group/), which a classical computer can simulate ([Gottesman-Knill](/learn/gottesman-knill/)), so it is not enough for a quantum advantage.
+
+Try T. The logical state 0 is the equal sum of eight words: the all-zero word and seven words with four 1s. T on every qubit multiplies a word by e^(iπ/4) for each 1 in it. The all-zero word gets 1. A word with four 1s gets e^(iπ) = −1. So the state becomes (|0000000⟩ − the seven other words) / √8. Its overlap with logical 0 is (1 − 7)/8 = −3/4, and its overlap with logical 1 is 0. Only (3/4)² = 9/16 of the weight stays in the code. Then 7/16 = 0.4375 leaves it. T on all seven qubits is not a logical gate. The lab shows 0.4375.
+
+A different code has T. In the 15-qubit Reed-Muller code, the logical 0 uses words with zero or eight 1s, which get phase 1. The logical 1 uses words with 15 or seven 1s, which all get e^(−iπ/4). So T on all 15 qubits is logical T†. But H on all 15 qubits sends 63/64 of the weight out of the code. So H works on the Steane code, T works on the 15-qubit code, and no code in these examples has both.
+
+That is not an accident. The Eastin-Knill theorem says no code that detects any single-qubit error has a universal transversal gate set. To get the rest, two main ways are used. One is a magic state: prepare a special state with extra checks, then use measurement and a gate teleportation to apply T. The other is code switching: move the data between the Steane code (for H, S and CNOT) and the 15-qubit code (for T), as in Anderson et al. (2014).
+
+The five-qubit code does less. Of the gates in the lab, only X, Z, the order-three gate SH and its inverse work on all five qubits. SH cycles the Paulis X, Y, Z. CNOT between matching qubits of two blocks fails on the five-qubit code, because part of the state leaves the code. The lab lets you test one gate on one block.
+
+</Depth>
+
+<Depth level="engineer">
+
+A set of physical subsystems of finite dimension is partitioned into parts, each part holding one subsystem from every code block. A unitary is transversal if it is a product of unitaries acting within single parts ([Eastin and Knill 2009](https://arxiv.org/pdf/0811.4262v2#page=1)). A code is local-error-detecting if an arbitrary error $E$ on any single subsystem satisfies $PEP\propto P$, where $P$ projects onto the code. For qubit stabilizer codes this means distance at least 2. Faults stay in single parts under conjugation by a transversal unitary, so no block gains more than one fault per input fault ([Gottesman 2009, Sec. 4.3](https://arxiv.org/pdf/0904.2557v1#page=22)). The lab applies the same one-qubit gate $U$ to every qubit, a common special case.
+
+**Theorem** (Eastin and Knill, 2009, [Corollary 1](https://arxiv.org/pdf/0811.4262v2#page=3)). For any nontrivial local-error-detecting code, the set of logical unitaries implemented by transversal unitaries is not universal: it cannot approximate every logical unitary as closely as we like.
+
+The proof idea: the transversal logical unitaries form a compact Lie group $G$. Its Lie algebra consists of sums of single-subsystem Hermitian operators $H_j$, and $PH_jP\propto P$ makes the identity component act trivially on the code. So $G$ gives only finitely many distinct logical gates, which cannot approximate every logical unitary. The result was proved first for GF(4)-additive stabilizer codes by [Zeng, Cross and Chuang (2007)](https://arxiv.org/abs/0706.1382). It does not forbid a non-unitary step such as measurement with feed-forward, a non-transversal fault-tolerant gate, a code that misses some single-qubit errors, or a change of code between gates. These are the exits the theorem leaves open.
+
+For diagonal gates the numbers are closed forms. Let $D=\mathrm{diag}(1,e^{i\varphi})$ on every qubit, and let $|j_L\rangle$ be the equal sum over a word set $W_j$ of size $N$. Then $\langle j_L|D^{\otimes n}|j_L\rangle=N^{-1}\sum_{w\in W_j}e^{i\varphi\,\mathrm{wt}(w)}$ and the cross overlap is 0.
+
+| code | $W_0$ weights | $W_1$ weights | $\varphi=\pi/4$ (T) | $\varphi=\pi/2$ (S) |
+|---|---|---|---|---|
+| Steane $[[7,1,3]]$ | 0 (1 word), 4 (7) | 7 (1), 3 (7) | overlaps of size $3/4$ on both, leakage $7/16$ | $1$ and $-i$: logical S† |
+| Reed-Muller $[[15,1,3]]$ | 0 (1), 8 (15) | 15 (1), 7 (15) | $1$ and $e^{-i\pi/4}$: logical T† | $1$ and $-i$: logical S† |
+
+For H, the X-type and Z-type checks of the Steane code are the same strings, so $H^{\otimes7}$ swaps the two sets, keeps the stabilizer group, and is logical H. For the Reed-Muller code, $H^{\otimes15}$ sends the sum over the 16 words of the simplex code to a uniform sum over all 2048 Hamming words. Only 32 of them appear in $|0_L\rangle$ or $|1_L\rangle$, so the weight inside is $32/2048=1/64$. The lab results for the same-gate-on-every-qubit family, from X, Z, H, S, S†, SH, (SH)†, T and T†, are:
+
+| code | preserved | leaves the code |
+|---|---|---|
+| $[[5,1,3]]$ | X, Z, SH, (SH)† | H, S, S†, T, T† |
+| Steane $[[7,1,3]]$ | X, Z, H, S, S†, SH, (SH)† | T, T† |
+| Reed-Muller $[[15,1,3]]$ | X, Z, S, S†, T, T† | H, SH, (SH)† |
+
+Here SH means H first, then S. These are statements about this gate family on one block, not about every transversal operation. The theorem is what rules out any code having a universal set.
+
+For two blocks, CNOT between matching qubits maps $X\otimes I\to X\otimes X$ and $I\otimes Z\to Z\otimes Z$. Every CSS stabilizer generator then maps to a product of generators of the two blocks, so a CSS code keeps its code space, and the logical action is CNOT ([Gottesman 2009, Sec. 4.3](https://arxiv.org/pdf/0904.2557v1#page=23)). For the [five-qubit code](/learn/five-qubit-code/) the check XZZXI on block 1 would produce XIIXI on block 2. That has weight 2 and is not in the stabilizer, so the code space is not kept. See [CSS codes](/learn/css-codes/).
+
+What supplies the missing gate. Magic-state injection prepares a state such as $(|0\rangle+e^{i\pi/4}|1\rangle)/\sqrt2$ inside the code, then applies T with a logical CNOT, a measurement and a Clifford fix-up ([Gottesman 2009, Sec. 4.5](https://arxiv.org/pdf/0904.2557v1#page=30) and its [Fig. 6](https://arxiv.org/pdf/0904.2557v1#page=32), the injection circuit; [Bravyi and Kitaev 2005](https://arxiv.org/abs/quant-ph/0403025) for distillation). This is non-unitary, so the theorem allows it. Its cost is the preparation of the magic states, which is paid per T gate. Code switching converts between the Steane code and the 15-qubit Reed-Muller code fault-tolerantly, giving the Clifford gates from one and T and CCZ from the other ([Anderson, Duclos-Cianci and Poulin 2014](https://arxiv.org/pdf/1403.2734v1#page=1)). Their abstract adds that both codes can be seen as the same subsystem code in different gauges.
+
+Dated experiment: in 2022, Postler et al. ([Nature 605, 675](https://arxiv.org/pdf/2111.12654v3#page=1)) on a trapped-ion computer did a logical CNOT between two seven-qubit color-code blocks (the Steane code), prepared a logical magic state, and applied a logical T by injecting it with teleportation. The T gate there is not transversal.
+
+</Depth>
+
+<Lab title="Gates on every qubit of one block" intro="Choose a code and a one-qubit gate, applied to every qubit of one block. See how much of the state leaves the code space, and if none, which logical gate results. Start with T on the Steane code, then try H and S, and then the Reed-Muller code." model="Exact simulation" notShown="Only the same gate on every qubit of one block. Gates that differ from qubit to qubit, two-block gates, faults inside a gate, and error-correction rounds are not simulated.">
+  <Guess {...guess} />
+  <MathLab id="transversal-gates" lab={mathLab} />
+</Lab>
