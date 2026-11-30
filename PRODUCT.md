@@ -22,6 +22,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Science audit P1-08: differentiates historical H-type and T-type magic-state protocols and rotations.
 - Science audit P1-07: separates signed stabilizers from scalar phases and uses the correct gauge quotient.
 - Science audit P1-06: geometric locality and code distance delimit the Bravyi–König theorem; magic-state injection is one route.
 - Science audit P1-05: ion heating names the one-sided spectrum and its two-sided conversion.
