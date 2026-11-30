@@ -103,7 +103,12 @@ def external_link_problem(link):
         return 'invalid URL'
     if url.scheme != 'https' or not host or url.username or url.password:
         return 'link must be https with a host and no credentials'
-    if host in ('doi.org', 'dx.doi.org') or host == 'arxiv.org' and url.path.startswith(('/pdf/', '/html/')):
+    # A version-pinned arXiv PDF with a valid page anchor is a precise
+    # destination for textbook/lecture material; bare PDFs remain disallowed.
+    anchored_pdf = (host == 'arxiv.org' and
+                    re.fullmatch(r'/pdf/(?:[a-z-]+/)?[0-9.]+v[1-9]\d*(?:\.pdf)?', url.path) and
+                    re.fullmatch(r'page=[1-9]\d*', url.fragment))
+    if host in ('doi.org', 'dx.doi.org') or host == 'arxiv.org' and url.path.startswith(('/pdf/', '/html/')) and not anchored_pdf:
         return f'use the arXiv abstract page or the exact page, not {link}'
     # Block publisher sites that commonly require a subscription. A known
     # open-access journal is allowed; other links need a verified free copy.

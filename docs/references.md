@@ -6,7 +6,7 @@ Rules:
 
 - Free to read: no paywall, no login, no paid books.
 - Each link opens at the topic: a chapter, section or lecture page, a PDF at `#page=N`, or a paper about exactly that stop. `Part` says where to look.
-- arXiv papers link to the abstract page (it offers HTML and PDF). Never a doi.org landing page or a site home page.
+- arXiv papers link to the abstract page (it offers HTML and PDF). A version-pinned textbook or lecture PDF may link directly to a verified positive page number. Never a doi.org landing page or a site home page.
 - University level or better: lecture notes, free textbooks, encyclopedias, peer-reviewed papers, standards. Official docs only for software stops.
 - Right level: beginner stops get beginner reading.
 - When the free arXiv copy has another title than the journal version, the Note says `arXiv title: "..."`.
@@ -643,11 +643,11 @@ Rules:
 | svd-polar | watrous-tqi | Section 1.1.3, Polar decompositions | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=38 |
 | svd-polar | dewolf-notes | Appendix A.5, Diagonalization and singular values | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=207 |
 | matrix-norms | watrous-tqi | Section 1.1.3, Norms of operators | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=39 |
-| matrix-norms | wilde-qit | Section 9.1.1, Trace Norm | https://www.markwilde.com/qit-notes.pdf#page=248 |
-| matrix-norms | wilde-qit | Section 9.1.3, Trace Distance as a Probability Difference | https://www.markwilde.com/qit-notes.pdf#page=252 |
+| matrix-norms | wilde-qit | Section 9.1.1, Trace Norm | https://arxiv.org/pdf/1106.1445v8#page=250 |
+| matrix-norms | wilde-qit | Section 9.1.3, Trace Distance as a Probability Difference | https://arxiv.org/pdf/1106.1445v8#page=254 |
 | spherical-coordinates | strang-2016-calculus | Calculus Volume 3, Section 2.7, Cylindrical and Spherical Coordinates | https://openstax.org/books/calculus-volume-3/pages/2-7-cylindrical-and-spherical-coordinates |
 | spherical-coordinates | watrous-2025-understanding | Density matrices: Qubit states as points on a sphere | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/bloch-sphere#qubit-states-as-points-on-a-sphere |
-| su2 | wilde-qit | Section 3.3.5, Rotation Operators | https://www.markwilde.com/qit-notes.pdf#page=81 |
+| su2 | wilde-qit | Section 3.3.5, Rotation Operators | https://arxiv.org/pdf/1106.1445v8#page=83 |
 | su2 | aaronson-2018-qclec | Section 7.1.1, Quantum Gates in the Bloch Sphere Representation | https://www.scottaaronson.com/qclec.pdf#page=54 |
 | su2 | branson-2003-quantum | Derive Spin 1/2 Rotation Matrices | https://quantummechanics.ucsd.edu/ph130a/130_notes/node279.html |
 | modular-arithmetic | lehman-2015-mcs | Section 8.6, Modular Arithmetic | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf#page=272 |

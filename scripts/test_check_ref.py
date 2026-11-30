@@ -79,6 +79,15 @@ class LessonLinks(unittest.TestCase):
         ]:
             self.assertIsNone(refs.external_link_problem(url))
 
+    def test_pinned_pdf_page_links(self):
+        for page in (83, 250, 254):
+            self.assertIsNone(refs.external_link_problem(f'https://arxiv.org/pdf/1106.1445v8#page={page}'))
+        for url in ('https://arxiv.org/pdf/1106.1445v8',
+                    'https://arxiv.org/pdf/1106.1445#page=83',
+                    'https://arxiv.org/pdf/1106.1445v8#page=0',
+                    'https://arxiv.org/html/1106.1445v8#page=83'):
+            self.assertIsNotNone(refs.external_link_problem(url))
+
     def test_live_fragment(self):
         rows = [{'where': 'example.mdx:1', 'link': 'https://example.org/topic#present', 'part': ''},
                 {'where': 'example.mdx:2', 'link': 'https://example.org/topic#absent', 'part': ''},
