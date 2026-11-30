@@ -636,6 +636,20 @@ Rules:
 | renner-2005-thesis | Renner | 2005 | Security of Quantum Key Distribution | PhD thesis, ETH Zurich | Paper | Research | - | arXiv:quant-ph/0512258 | https://arxiv.org/abs/quant-ph/0512258 | Min- and max-entropy: Section 3.1; H_max is log rank |
 | poyatos-1997-qpt | Poyatos, Cirac and Zoller | 1997 | Complete Characterization of a Quantum Process: The Two-Bit Quantum Gate | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.78.390 | arXiv:quant-ph/9611013 | https://arxiv.org/abs/quant-ph/9611013 | arXiv title: "Complete Characterization of a Quantum Process: the Two-Bit Quantum Gate" |
 | blume-kohout-2017-gst | Blume-Kohout et al. | 2017 | Demonstration of qubit operations below a rigorous fault tolerance threshold with gate set tomography | Nature Communications | Paper | Research | 10.1038/ncomms14485 | arXiv:1605.07674 | https://arxiv.org/abs/1605.07674 | - |
+| cai-2004-wiretap | Cai, Winter and Yeung | 2004 | Quantum privacy and quantum wiretap channels | Problems of Information Transmission | Paper | Research | 10.1007/s11122-005-0002-x | - | - | No free copy found; cited by name in private-capacity, no link |
+| smith-2008-private | Smith | 2008 | Private classical capacity with a symmetric side channel and its application to quantum cryptography | Physical Review A | Paper | Research | 10.1103/PhysRevA.78.022306 | arXiv:0705.3838 | https://arxiv.org/abs/0705.3838 | arXiv title: "The private classical capacity with a symmetric side channel and its application to quantum cryptography" ; P=Q for degradable channels (abstract)|
+| emerson-2005-twirl | Emerson, Alicki and Życzkowski | 2005 | Scalable noise estimation with random unitary operators | Journal of Optics B: Quantum and Semiclassical Optics | Paper | Research | 10.1088/1464-4266/7/10/021 | arXiv:quant-ph/0503243 | https://arxiv.org/abs/quant-ph/0503243 | arXiv title: "Scalable Noise Estimation with Random Unitary Operators" |
+| magesan-2012-interleaved | Magesan et al. | 2012 | Efficient Measurement of Quantum Gate Error by Interleaved Randomized Benchmarking | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.109.080505 | arXiv:1203.4550 | https://arxiv.org/abs/1203.4550 | - |
+| hayashi-2006-qrac | Hayashi et al. | 2006 | (4,1)-Quantum random access coding does not exist—one qubit is not enough to recover one of four bits | New Journal of Physics | Paper | Research | 10.1088/1367-2630/8/8/129 | arXiv:quant-ph/0604061 | https://arxiv.org/abs/quant-ph/0604061 | arXiv title: "(4,1)-Quantum Random Access Coding Does Not Exist"; also credits Chuang for the 3-to-1 code |
+| winter-2016-coherence | Winter and Yang | 2016 | Operational Resource Theory of Coherence | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.116.120404 | arXiv:1506.07975 | https://arxiv.org/abs/1506.07975 | - |
+| streltsov-2015-entanglement | Streltsov et al. | 2015 | Measuring Quantum Coherence with Entanglement | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.115.020403 | arXiv:1502.05876 | https://arxiv.org/abs/1502.05876 | - |
+| koashi-2001-mixed | Koashi and Imoto | 2001 | Compressibility of Quantum Mixed-State Signals | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.87.017902 | arXiv:quant-ph/0103128 | https://arxiv.org/abs/quant-ph/0103128 | arXiv title: "Compressibility of Mixed-State Signals" |
+| reeb-2014-landauer | Reeb and Wolf | 2014 | An improved Landauer principle with finite-size corrections | New Journal of Physics | Paper | Research | 10.1088/1367-2630/16/10/103011 | arXiv:1306.4352 | https://arxiv.org/abs/1306.4352 | - |
+| brandao-2015-second | Brandão et al. | 2015 | The second laws of quantum thermodynamics | Proceedings of the National Academy of Sciences | Paper | Research | 10.1073/pnas.1411728112 | arXiv:1305.5278 | https://arxiv.org/abs/1305.5278 | - |
+| ambainis-2008-sr | Ambainis, Leung, Mančinska and Ozols | 2008 | Quantum Random Access Codes with Shared Randomness | arXiv | Paper | Research | - | arXiv:0810.2937 | https://arxiv.org/abs/0810.2937 | - |
+| horodecki-2005-bound-key | Horodecki, Horodecki, Horodecki and Oppenheim | 2005 | Secure key from bound entanglement | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.94.160502 | arXiv:quant-ph/0309110 | https://arxiv.org/abs/quant-ph/0309110 | - |
+| campbell-2010-bound | Campbell and Browne | 2010 | Bound States for Magic State Distillation in Fault-Tolerant Quantum Computation | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.104.030503 | arXiv:0908.0836 | https://arxiv.org/abs/0908.0836 | - |
+| veitch-2012-negativity | Veitch et al. | 2012 | Negative quasi-probability as a resource for quantum computation | New Journal of Physics | Paper | Research | 10.1088/1367-2630/14/11/113011 | arXiv:1201.1256 | https://arxiv.org/abs/1201.1256 | arXiv title: "Negative Quasi-Probability as a Resource for Quantum Computation" |
 
 ## Learn more
 
@@ -1355,6 +1369,7 @@ Rules:
 | ea-capacity | bennett-2002-ea | Full paper: entanglement-assisted capacity | https://arxiv.org/abs/quant-ph/0106052v2 |
 | private-capacity | wilde-qit | Section 23.2, The Private Classical Capacity Theorem | https://arxiv.org/pdf/1106.1445v8#page=642 |
 | private-capacity | devetak-2005-private | Full paper: private classical capacity and quantum capacity | https://arxiv.org/abs/quant-ph/0304127v6 |
+| private-capacity | pirandola-2017-limits | Full paper: two-way capacities and the repeaterless QKD bound | https://arxiv.org/abs/1510.08863 |
 | superactivation | wilde-qit | Section 24.8.2, Superactivation of Quantum Capacity | https://arxiv.org/abs/1106.1445v8 |
 | superactivation | watrous-tqi | Section 8.3.2, Super-activation of quantum channel capacity | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=553 |
 | superactivation | smith-2008-superactivation | Full paper: superactivation of zero-capacity channels | https://arxiv.org/abs/0807.4935v2 |
@@ -1382,10 +1397,12 @@ Rules:
 | resource-theories | brandao-2015-reversible | Full paper: general structure of quantum resource theories | https://arxiv.org/abs/1502.03149 |
 | coherence-resource | streltsov-2017-coherence | Section II, Resource theories of quantum coherence | https://arxiv.org/pdf/1609.02439v3#page=3 |
 | coherence-resource | baumgratz-2014-coherence | Full paper: quantifying coherence | https://arxiv.org/abs/1311.0275v3 |
+| coherence-resource | winter-2016-coherence | Full paper: distillable coherence and coherence cost | https://arxiv.org/abs/1506.07975 |
 | magic | dewolf-notes | Section 20.4, T-gates and magic states | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=188 |
 | magic | veitch-2014-magic | Full paper: resource theory of stabilizer computation | https://arxiv.org/abs/1307.7171v1 |
 | quantum-thermo | goold-2016-thermo | Section III, Example 3: Landauer's principle | https://arxiv.org/pdf/1505.07835v3#page=16 |
 | quantum-thermo | goold-2016-thermo | Section VI, Quantum thermal machines | https://arxiv.org/pdf/1505.07835v3#page=24 |
+| quantum-thermo | reeb-2014-landauer | Full paper: Landauer's principle with finite-size corrections | https://arxiv.org/abs/1306.4352 |
 | process-tomography | nielsen-2021-gst | Section 2.2, State, Process, and Measurement Tomography | https://quantum-journal.org/papers/q-2021-10-05-557/pdf/#page=9 |
 | process-tomography | greenbaum-2015-gst | Section 3.2, Quantum process tomography | https://arxiv.org/pdf/1509.02921v1#page=19 |
 | process-tomography | poyatos-1997-qpt | Full paper: two-qubit gate process tomography | https://arxiv.org/abs/quant-ph/9611013 |
