@@ -122,17 +122,39 @@ export const fullMatrix = (n: number, ops: Op[]): Matrix => eye(2 ** n).map((_, 
   col.forEach((x, i) => { m[i][j] = x; }); return m;
 }, eye(2 ** n));
 export const maxColumnGap = (a: Matrix, b: Matrix) => matrixGap(a, b);
-export const stateDistribution = (s: State) => ({ labels: s.map((_, i) => label(i, Math.log2(s.length))), p: probs(s) });
+export const stateDistribution = (s: State) => {
+  const n=Math.log2(s.length);
+  if (!Number.isInteger(n) || n < 0 || n > 30) throw new RangeError('invalid state dimension');
+  return { labels: s.map((_, i) => label(i,n)), p: probs(s) };
+};
 /** Joint Born distribution on the measured wires, in their listed order. */
 export function measurementDistribution(s: State, wires: number[]) {
   const n = Math.log2(s.length);
+  if (!Number.isInteger(n) || n < 1 || n > 30) throw new RangeError('invalid state dimension');
   if (!wires.length || new Set(wires).size !== wires.length || wires.some(w => !Number.isInteger(w) || w < 0 || w >= n)) throw new RangeError('invalid measured wires');
   const p = Array(2 ** wires.length).fill(0) as number[];
   probs(s).forEach((x,i) => { const k = wires.reduce((k,w) => 2*k + ((i >> (n-1-w)) & 1),0); p[k] += x; });
   return {labels: bits(wires.length), p: p.map(endpointProbability)};
 }
 export const partialReadout = (s: Step) => !!(!s.distribution && s.state && s.diagram?.measureWires?.length && s.diagram.measureWires.length < s.diagram.n);
-export const stepDistribution = (s: Step, allWires = false) => s.distribution ?? (s.state ? !allWires && partialReadout(s) ? measurementDistribution(s.state,s.diagram!.measureWires!) : stateDistribution(s.state) : undefined);
+// A subset or a full permutation needs a readout distinct from standard basis order.
+export const alternateReadout = (s: Step) => !!(!s.distribution && s.state && s.diagram?.measureWires &&
+  (partialReadout(s) || s.diagram.measureWires.some((w,i)=>w!==i)));
+export function stepDistribution(s: Step, allWires = false) {
+  if (s.distribution || !s.state) return s.distribution;
+  const wires=s.diagram?.measureWires;
+  if (!allWires && wires!==undefined) {
+    if (s.diagram!.n!==Math.log2(s.state.length)) throw new RangeError('invalid diagram dimension');
+    const d=measurementDistribution(s.state,wires);
+    if (alternateReadout(s)) return d;
+  }
+  return stateDistribution(s.state);
+}
+// Amplitudes are only shown in the standard basis order, never alongside a marginal or reordered readout.
+export const stepAmplitude = (s: Step, i: number, allWires = false) =>
+  !s.distribution && s.state && (allWires || !alternateReadout(s)) ? s.state[i] : undefined;
+// An estimate belongs to its declared outcome order, not a hypothetical alternate order.
+export const stepEstimate = (s: Step, allWires = false) => allWires && alternateReadout(s) ? undefined : s.estimate;
 export const readoutLabel = (s: Step, allWires = false) => s.measuredWires?.length
   ? 'Measured wires: '+s.measuredWires.map(w=>'q'+w).join(', ')
   : s.state && s.diagram?.measureWires?.length && !allWires

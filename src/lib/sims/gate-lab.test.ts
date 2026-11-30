@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { basis } from '../quantum.ts';
-import { sequence,product,ket,gate,describeState,stateDistribution,choice,defaults,measurementDistribution,stepDistribution,readoutLabel,distribution } from './gate-lab.ts';
+import { basis, c, sample } from '../quantum.ts';
+import { sequence,product,ket,gate,describeState,stateDistribution,choice,defaults,measurementDistribution,stepDistribution,readoutLabel,distribution,alternateReadout,stepAmplitude,stepEstimate } from './gate-lab.ts';
 test('every circuit step retains the selected explicit start and carries its gate index',()=>{
  const steps=sequence(product('+','0'),[gate('X'),gate('X')]);
  assert.equal(steps[0].start,'|+⟩ |0⟩');
@@ -31,3 +31,32 @@ test('partial readout marginalizes unmeasured wires and preserves listed wire or
 });
 
 test('explicit measurement outcomes identify physical measured wires',()=>{const s=distribution('Read helper','Measure helper only',['0','1'],[.3,.7],undefined,[2]);assert.match(readoutLabel(s),/q2/);assert.deepEqual(stepDistribution(s)?.p,[.3,.7]);});
+
+test('full readout in reversed wire order uses that order for probabilities and shots',()=>{
+ const s=sequence(basis(2,2),[],undefined,undefined,[1,0])[0];
+ const d=stepDistribution(s)!;
+ assert.deepEqual(d.labels,['00','01','10','11']);
+ assert.deepEqual(d.p,[0,1,0,0]);
+ assert.deepEqual(sample(d.p,10,()=>0.5),[0,10,0,0]);
+ assert.deepEqual(stepDistribution(s,true)!.p,[0,0,1,0]);
+ assert.match(readoutLabel(s),/q1, q0/);
+ assert.match(readoutLabel(s,true),/Hypothetical all-wire/);
+ assert.equal(alternateReadout(s),true);
+ assert.equal(stepAmplitude(s,1),undefined);
+ s.estimate={label:'outcome score',values:[0,1,2,3]};
+ assert.deepEqual(stepEstimate(s),s.estimate);
+ assert.equal(stepEstimate(s,true),undefined);
+ assert.deepEqual(stepAmplitude(s,2,true),c(1));
+ const ordinary=sequence(basis(2,2),[],undefined,undefined,[0,1])[0];
+ assert.equal(alternateReadout(ordinary),false);
+ assert.deepEqual(stepDistribution(ordinary),stateDistribution(ordinary.state!));
+ assert.deepEqual(stepAmplitude(ordinary,2),c(1));
+});
+
+test('measurement readout rejects incorrect dimensions and wire lists',()=>{
+ assert.throws(()=>measurementDistribution([c(1),c(0),c(0)],[0]),RangeError);
+ assert.throws(()=>stateDistribution([c(1),c(0),c(0)]),RangeError);
+ const s=sequence(basis(2,2),[],undefined,undefined,[0,0])[0];
+ assert.throws(()=>stepDistribution(s),RangeError);
+ assert.throws(()=>stepDistribution(sequence(basis(2,2),[],undefined,undefined,[])[0]),RangeError);
+});

@@ -1,6 +1,6 @@
 ---
 // An accessible step-by-step lab shared by circuit stops: each stop supplies its own math and controls.
-import { defaults, complex, stepDistribution, partialReadout, readoutLabel, type Lab } from '../../lib/sims/gate-lab.ts';
+import { defaults, complex, stepDistribution, alternateReadout, stepAmplitude, readoutLabel, type Lab } from '../../lib/sims/gate-lab.ts';
 import { pct } from '../../lib/draw.ts';
 import { displayProbability } from '../../lib/sims/gate-lab.ts';
 interface Props { id: string; lab: Lab }
@@ -37,12 +37,12 @@ const d = stepDistribution(first);
     <p data-note>{first.note}</p>
     <dl data-details>{first.rows?.map(r => <div><dt>{r.label}</dt><dd>{r.value}</dd></div>)}</dl>
     <div data-distribution hidden={!d}>
-      <label data-readout-mode hidden={!partialReadout(first)}>Readout <select data-readout><option value="measured">Circuit measurement wires</option><option value="all">Hypothetical all-wire readout</option></select></label>
+      <label data-readout-mode hidden={!alternateReadout(first)}>Readout <select data-readout><option value="measured">Circuit measurement wires</option><option value="all">Hypothetical all-wire readout</option></select></label>
       <p class="label" data-readout-label>{readoutLabel(first)}</p>
       <p class="label">Outcome · amplitude (if shown) · ideal probability</p>
       <div class="outcomes" data-outcomes tabindex="0" role="region" aria-label="Outcome amplitudes and probabilities">
         {d?.labels.map((name, i) => <div class="outcome">
-          <span>{name}</span><span>{first.state && !partialReadout(first) ? complex(first.state[i]) : ''}</span><span>{pct(displayProbability(d.p[i]))}</span>
+          <span>{name}</span><span>{stepAmplitude(first,i) ? complex(stepAmplitude(first,i)!) : ''}</span><span>{pct(displayProbability(d.p[i]))}</span>
           <div class="meter" aria-hidden="true"><i style={`width: ${d.p[i] * 100}%`}></i></div>
         </div>)}
       </div>
@@ -56,12 +56,12 @@ const d = stepDistribution(first);
     <canvas data-piles aria-hidden="true" hidden></canvas>
     <p data-pile-key class="note" hidden>Each dot is one measured fresh copy, grouped by its outcome; the counts below each label are observed, not exact probabilities.</p>
   </div>
-  <p class="note" data-quantum-note hidden={!initial.some(s=>s.state||s.distribution)}>This is an ideal mathematical model, not a quantum device. Shots at a state step simulate standard-basis measurements of the selected wires at that step, not extra measurements in the circuit. When only some wires are measured, the default shows their marginal; the hypothetical all-wire readout is separate. At a measurement step shots sample only the listed outcomes. Each shot uses a fresh preparation; conditional steps count only runs with the specified earlier result. Change a setting or step to clear old counts.</p>
+  <p class="note" data-quantum-note hidden={!initial.some(s=>s.state||s.distribution)}>This is an ideal mathematical model, not a quantum device. Shots at a state step simulate standard-basis measurements of the selected wires at that step, not extra measurements in the circuit. When the measured wires are a subset or in a different order, the default follows that list; the hypothetical standard-order all-wire readout is separate. At a measurement step shots sample only the listed outcomes. Each shot uses a fresh preparation; conditional steps count only runs with the specified earlier result. Change a setting or step to clear old counts.</p>
   <p data-status class="tool-readout" aria-live="polite"></p>
 </qce-gate-lab>
 
 <script>
-  import { complex, stepDistribution, partialReadout, readoutLabel, describeState, estimateShots, num, displayProbability, shotDescription, type Lab, type Values, type Step, type Diagram } from '../../lib/sims/gate-lab.ts';
+  import { complex, stepDistribution, alternateReadout, stepAmplitude, stepEstimate, readoutLabel, describeState, estimateShots, num, displayProbability, shotDescription, type Lab, type Values, type Step, type Diagram } from '../../lib/sims/gate-lab.ts';
   import { sample } from '../../lib/quantum.ts';
   import { pct, fit, palette, dot, onResize, onTheme, onSeen } from '../../lib/draw.ts';
   // Lazy imports: only the current lab is loaded into the browser.
@@ -281,8 +281,8 @@ const d = stepDistribution(first);
         drawCircuit(s.diagram);
         $('[data-title]').textContent = 'Step '+(index+1)+': '+s.title; $('[data-note]').textContent = s.note.startsWith('Started as ')?s.note:'Start or preparation: '+startLabel()+'. '+s.note;
         details.replaceChildren(...(s.rows ?? []).map(r => { const d = el('div'); d.append(el('dt', r.label), el('dd', r.value)); return d; }));
-        $<HTMLElement>('[data-readout-mode]').hidden=!partialReadout(s);
-        if (!partialReadout(s)) readout.value='measured';
+        $<HTMLElement>('[data-readout-mode]').hidden=!alternateReadout(s);
+        if (!alternateReadout(s)) readout.value='measured';
         const d = stepDistribution(s,allWires());
         $('[data-readout-label]').textContent=readoutLabel(s,allWires());
         dist.hidden = shots.hidden = !d; counts.textContent = 'No shots yet.'; measured=undefined;canvas.hidden=key.hidden=true;
@@ -297,7 +297,7 @@ const d = stepDistribution(first);
           const p = displayProbability(d!.p[i]);
           const item = el('div', undefined, 'outcome'), meter = el('div', undefined, 'meter'), bar = el('i');
           meter.setAttribute('aria-hidden', 'true'); bar.style.width = p * 100 + '%'; meter.append(bar);
-          item.append(el('span', name), el('span', s.state && (!partialReadout(s)||allWires()) ? complex(s.state[i]) : ''), el('span', pct(p)), meter); return item;
+          item.append(el('span', name), el('span', stepAmplitude(s,i,allWires()) ? complex(stepAmplitude(s,i,allWires())!) : ''), el('span', pct(p)), meter); return item;
         }));
       };
       const update = (announce=true) => {
@@ -332,9 +332,10 @@ const d = stepDistribution(first);
         measured={labels:d.labels,counts:got,p:d.p};canvas.hidden=key.hidden=false;drawPiles();
         counts.textContent = 'Started as '+startLabel()+'. '+shotDescription(s,n)+': '+d.labels.map((v,i)=>v+' = '+got[i]).join('; ')+'.';
         let estimate='';
-        if(s.estimate && s.estimate.values.length===d.p.length){
-          const e=estimateShots(d.p,got,s.estimate.values);
-          estimate=' Observed '+s.estimate.label+': '+num(e.sample)+' (ideal '+num(e.exact)+', ideal standard error '+num(e.standardError)+').';
+        const spec=stepEstimate(s,allWires());
+        if(spec && spec.values.length===d.p.length){
+          const e=estimateShots(d.p,got,spec.values);
+          estimate=' Observed '+spec.label+': '+num(e.sample)+' (ideal '+num(e.exact)+', ideal standard error '+num(e.standardError)+').';
           counts.textContent+=estimate;
         }
         status.textContent='Started as '+startLabel()+'. '+shotDescription(s,n)+' at step '+(index+1)+'. '+(d.labels.length<=4?d.labels.map((v,i)=>v+' '+got[i]).join(', '):'Counts listed by outcome')+'.'+estimate;

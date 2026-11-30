@@ -22,6 +22,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Science audit P2-08: full and partial readouts follow the listed wire order, hide mismatched amplitudes and estimates, and reject invalid shapes.
 - Science audit P2-07: injection consumption and published classical simulation bounds carry their architecture and task assumptions.
 - Science audit P2-06: exact CHSH self-testing does not assume i.i.d. repetitions; finite inference does require a statistical model.
 - Science audit P2-05: separates decoupled idle internal coherence from motional-state-dependent spin dephasing.
