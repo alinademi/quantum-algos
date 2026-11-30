@@ -19,8 +19,7 @@ test('worked example: transpose plus conjugation, 5i becomes -5i', () => {
   assert.deepEqual(adjoint([[g(2n)]]), [[g(2n)]]);
   const two = [[g(2n)]];
   assert.deepEqual(multiply(adjoint(two), two), [[g(4n)]]); // adjoint is not inverse
-  // Independently, the inverse of [2] is [1/2], whereas the sim's adjoint is [2].
-  assert.notEqual(Number(adjoint(two)[0][0].re), 1/2);
+
   assert.throws(()=>multiply(A,A), /columns/);
   assert.equal(formatMatrix(multiply(A,B)), '[5i]');
 });
@@ -55,6 +54,13 @@ test('lab parses valid integers and rejects nonrectangular, oversized and incomp
   assert.throws(()=>adjoint([]),/matrix/);
 });
 
+test('lab readout equals hand-built nonunitary conjugate transpose',()=>{
+  const r=runMathLab(mathLab,{a:'2+i 3; -i 4-2i',b:'1 0; 0 1'});
+  const expected='[2-i, i] [3, 4+2i]';
+  assert.equal(r.find(x=>x.label==='A†')?.value,expected);
+  assert.equal(r.find(x=>x.label==='(AB)†')?.value,expected);
+  assert.equal(r.find(x=>x.label==='B†A†')?.value,expected);
+});
 test('rational complex readouts reduce common factors without rounding', async()=>{
   const {formatGOver}=await import('./conjugate-transpose.ts');
   assert.equal(formatGOver(g(50n),4n),'25/2');

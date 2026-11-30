@@ -7,10 +7,16 @@ import { c, add, sub, mul, scale, conj, abs, matMul, dagger, I, type C, type Mat
 
 export const spectralTolerance=1e-8;
 export const checkErrorText=(error:number)=>{
-  const [mantissa, exponent] = error.toExponential(1).split('e');
+  const passes = error <= spectralTolerance;
+  // Keep the readout on the same side of the limit as the unrounded value.
+  let scientific = error.toExponential(2);
+  if ((Number(scientific) <= spectralTolerance) !== passes) scientific = error.toExponential();
+  const rounded = Number(scientific) !== error;
+  const [mantissa, exponent] = scientific.split('e');
   const superscript = String(Number(exponent)).replace(/[-0-9]/g, x => x === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(x)]);
-  const value = error === 0 ? '0' : Number(mantissa) + ' × 10' + superscript;
-  return value+' (≤ 10⁻⁸: '+(error<=spectralTolerance?'Yes':'No')+')';
+  const value = error === 0 ? '0' : (rounded ? '≈ ' : '') + Number(mantissa) +
+    (Number(exponent) === 0 ? '' : ' × 10' + superscript);
+  return value+' (≤ 10⁻⁸: '+(passes?'Yes':'No')+')';
 };
 
 function checkShape(a:GMatrix,label="Matrix A"):void {

@@ -92,14 +92,19 @@ test('lab reports both computed numerical reconstruction checks',()=>{
     const r=rows.find(r=>r.label===label);
     assert.ok(r);
     assert.match(r.value,/Yes\)$/);
-    assert.match(r.value,/^(?:0|[0-9.]+ × 10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+) \(≤ 10⁻⁸: Yes\)$/);
+    assert.match(r.value,/^(?:0|(?:≈ )?[0-9.]+ × 10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+) \(≤ 10⁻⁸: Yes\)$/);
   }
 });
 
 test('numerical check reads zero exactly and uses compact scientific notation', () => {
   assert.equal(checkErrorText(0),'0 (≤ 10⁻⁸: Yes)');
-  assert.equal(checkErrorText(4.441e-16),'4.4 × 10⁻¹⁶ (≤ 10⁻⁸: Yes)');
+  assert.equal(checkErrorText(4.441e-16),'≈ 4.44 × 10⁻¹⁶ (≤ 10⁻⁸: Yes)');
   assert.match(checkErrorText(1e-7),/No\)$/);
+  assert.equal(checkErrorText(1.04e-8),'1.04 × 10⁻⁸ (≤ 10⁻⁸: No)');
+  assert.equal(checkErrorText(3),'3 (≤ 10⁻⁸: No)');
+  assert.equal(checkErrorText(1e-8),'1 × 10⁻⁸ (≤ 10⁻⁸: Yes)');
+  assert.equal(checkErrorText(1.000001e-8),'1.000001 × 10⁻⁸ (≤ 10⁻⁸: No)');
+  assert.equal(checkErrorText(0.999999e-8),'≈ 1 × 10⁻⁸ (≤ 10⁻⁸: Yes)');
 });
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "[1, 0] [0, -1]");

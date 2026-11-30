@@ -106,7 +106,7 @@ test('lab uses independent power and exponential paths; rejects invalid inputs',
   assert.equal(rows.filter(r=>r.label.startsWith('max |')).length,3);
   const nontrivial=mathLab.run({h:'2 i; -i 3',t:'1.234'}).filter(r=>r.label.startsWith('max |'));
   assert.equal(nontrivial.length,3);
-  for(const r of nontrivial){assert.match(r.value,/Yes\)$/);assert.match(r.value,/^(?:0|[0-9.]+ × 10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+) \(≤ 10⁻⁸: Yes\)$/);}
+  for(const r of nontrivial){assert.match(r.value,/Yes\)$/);assert.match(r.value,/^(?:0|(?:≈ )?[0-9.]+ × 10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+) \(≤ 10⁻⁸: Yes\)$/);}
   for(const t of ['','11','nan','1e100','Infinity']) assert.throws(()=>mathLab.run({h:'0 1;1 0',t}));
   assert.throws(()=>mathLab.run({h:'1 1;0 1',t:'0'}),/Hermitian|conjugate transpose/);
 });
