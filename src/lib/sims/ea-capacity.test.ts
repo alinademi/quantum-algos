@@ -130,6 +130,13 @@ test('lab: every setting runs, matches the closed forms and ends with the right 
     close(+r['Entanglement-assisted capacity C_E (bits per use)'], 2 - h2(+p) - +p * Math.log2(3));
     close(+r['Classical capacity C, no shared entanglement (bits per use)'], 1 - h2(2 * +p / 3));
     close(+r['Coherent information S(B) − S(AB) for this input (bits)'], f.b - f.ab);
+    const hashing = 1 - h2(+p) - +p * Math.log2(3);
+    close(+r['Coherent information at the maximally mixed input (bits)'], hashing);
+    close(+r['Achievable quantum rate lower bound (qubits per use)'], Math.max(0, hashing));
+    const status = r['Quantum capacity Q of this channel'];
+    if (+p === 0) assert.equal(status, '1 qubit/use (exact)');
+    else if (+p >= 0.25) assert.equal(status, '0 qubits/use (antidegradable; exact)');
+    else assert.match(status, /not known exactly/);
     assert.ok(+r['Mutual information I(A:B) for this input (bits per use)'] <= +r['Entanglement-assisted capacity C_E (bits per use)'] + 1e-9);
   }
   assert.equal(guess.choices[guess.answer], 'About 0.21 bit per use: more than double');
