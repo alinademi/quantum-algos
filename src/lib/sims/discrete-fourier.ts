@@ -5,7 +5,7 @@ import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { c, add, sub, mul, scale, expi, norm2, abs, type C } from '../quantum.ts';
 import { parseComplex, lengthSquared } from './vectors.ts';
 
-export const isPowerOfTwo = (n: number) => Number.isInteger(n) && n > 0 && Number.isInteger(Math.log2(n));
+export const isPowerOfTwo = (n: number) => Number.isSafeInteger(n) && n > 0 && (BigInt(n) & (BigInt(n) - 1n)) === 0n;
 
 function validate(x: C[]) {
   if (x.length < 1 || x.length > 16) throw new InputError('The list must have from 1 to 16 entries.');
@@ -25,6 +25,8 @@ export function directDFT(x: C[], inverse = false) {
     }
     return scale(sum, 1 / Math.sqrt(n));
   });
+  if (values.some(z => !Number.isFinite(z.re) || !Number.isFinite(z.im)))
+    throw new InputError('The transform exceeded the numerical range.');
   return { values, multiplies, adds, normalization: n };
 }
 
@@ -47,7 +49,10 @@ export function radixTwoFFT(x: C[], inverse = false) {
     return w;
   }
   const n = x.length;
-  return { values: recurse(x).map(z => scale(z, 1 / Math.sqrt(n))), multiplies, adds, normalization: n };
+  const values = recurse(x).map(z => scale(z, 1 / Math.sqrt(n)));
+  if (values.some(z => !Number.isFinite(z.re) || !Number.isFinite(z.im)))
+    throw new InputError('The transform exceeded the numerical range.');
+  return { values, multiplies, adds, normalization: n };
 }
 
 const fmt = (x: number) => Number(x.toFixed(10)).toString();
@@ -89,7 +94,7 @@ export const mathLab: MathLab = {
     }
     rows.push(
       { label: 'Scalar normalization multiplications per transform', value: String(dft.normalization) },
-      { label: 'Numerical precision', value: 'Rounded to 10 decimal places; absolute tolerance 0.00000001.' },
+      { label: 'Numerical precision', value: 'Rounded to 10 decimal places; tested absolute tolerance 0.00000001 (runtime-dependent).' },
     );
     return rows;
   },

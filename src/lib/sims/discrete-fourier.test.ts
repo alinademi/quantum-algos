@@ -40,6 +40,10 @@ test('Worked examples and myth checked by exact Gaussian arithmetic; FFT and DFT
   // An off-origin impulse distinguishes the sign, unlike the alternating example.
   vclose(directDFT([c(0),c(1),c(0),c(0)]).values, [c(.5),c(0,.5),c(-.5),c(0,-.5)]);
   vclose(directDFT([c(0),c(1),c(0),c(0)], true).values, [c(.5),c(0,-.5),c(-.5),c(0,.5)]);
+  // Off-origin three-point impulse: omega=-1/2+i√3/2, scaled by 1/√3.
+  const a=1/Math.sqrt(3);
+  vclose(directDFT([c(0),c(1),c(0)]).values,[c(a),c(-a/2,.5),c(-a/2,-.5)]);
+  vclose(directDFT([c(0),c(1),c(0)],true).values,[c(a),c(-a/2,-.5),c(-a/2,.5)]);
   vclose(directDFT([c(5,-3)]).values, [c(5,-3)]);
   vclose(radixTwoFFT([c(5,-3)]).values, [c(5,-3)]);
 });
@@ -105,6 +109,14 @@ test('Lab exact and approximate output and operation counts; nonpower lengths; i
     assert.throws(() => runMathLab(mathLab, { x }));
 });
 
+test('power-of-two predicate is exact for safe integers; overflowing transforms reject',()=>{
+  assert.equal(isPowerOfTwo(2**52),true);
+  assert.equal(isPowerOfTwo(2**53-1),false);
+  assert.equal(isPowerOfTwo(2**53),false);
+  const oversized=[c(1e308),c(1e308)];
+  assert.throws(()=>directDFT(oversized),/numerical range/);
+  assert.throws(()=>radixTwoFFT(oversized),/numerical range/);
+});
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "≈ 4");
 });
