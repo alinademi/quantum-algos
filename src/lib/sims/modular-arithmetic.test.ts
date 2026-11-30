@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {guess, mod, gcd, euclid, orderOrbit, parseInteger, mathLab} from './modular-arithmetic.ts';
 import {defaults, runMathLab} from './math-lab.ts';
+const refMod=(a:bigint,N:bigint)=>((a%N)+N)%N;
 
 test('worked examples and all boundary conventions',()=>{
   assert.equal(mod(7n,5n),2n);
@@ -34,24 +35,24 @@ test('signed residues and gcd agree with independent small integer enumeration',
     for(let n=1;n<=16;n++){
       const N=BigInt(n), r=BigInt(x-n*Math.floor(x/n)), s=BigInt(y-n*Math.floor(y/n));
       assert.equal(mod(a,N),r);
-      assert.equal(mod(a+b,N),mod(r+s,N));
-      assert.equal(mod(a*b,N),mod(r*s,N));
+      assert.equal(mod(a+b,N),refMod(r+s,N));
+      assert.equal(mod(a*b,N),refMod(r*s,N));
     }
   }
 });
 
 test('first return exists exactly for units, checked by independently computing integer powers',()=>{
   for(let N=1n;N<=32n;N++)for(let a=-N;a<=N;a++){
-    const isUnit=Array.from({length:Number(N)},(_,j)=>BigInt(j)).some(j=>mod(a*j,N)===mod(1n,N));
+    const isUnit=Array.from({length:Number(N)},(_,j)=>BigInt(j)).some(j=>refMod(a*j,N)===refMod(1n,N));
     assert.equal(gcd(a,N)===1n,isUnit);
-    const powers=Array.from({length:Number(N)+1},(_,j)=>mod(a**BigInt(j),N));
+    const powers=Array.from({length:Number(N)+1},(_,j)=>refMod(a**BigInt(j),N));
     const r=powers.findIndex((x,j)=>j>0&&x===powers[0]);
     assert.equal(r>0,isUnit);
     if(isUnit){
       const orbit=orderOrbit(a,N);
       assert.deepEqual(orbit,powers.slice(0,r+1));
       assert.equal(new Set(orbit.slice(0,-1)).size,r);
-      for(let j=0n;j<3n;j++)assert.equal(mod(a**(j+BigInt(r)),N),mod(a**j,N));
+      for(let j=0n;j<3n;j++)assert.equal(mod(a**(j+BigInt(r)),N),refMod(a**j,N));
     }else assert.throws(()=>orderOrbit(a,N),/gcd/);
   }
 });
@@ -62,6 +63,7 @@ test('integer values beyond Number safe range stay exact, and invalid inputs are
   assert.equal(gcd(x*3n,x*7n),x);
   assert.equal(mod(-x,10n),0n);
   assert.equal(mod(-x-2n,10n),8n);
+  assert.equal(mod(-x-2n,97n),refMod(-x-2n,97n));
   assert.throws(()=>parseInteger('1e9','x'),/integer/);
   assert.throws(()=>parseInteger('9'.repeat(41),'x'),/40/);
   const d=defaults(mathLab);
