@@ -68,6 +68,7 @@ Rules:
 | barry-2020-nv | Barry et al. | 2020 | Sensitivity optimization for NV-diamond magnetometry | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.92.015004 | arXiv:1903.08176 | - | - |
 | baumgratz-2014-coherence | Baumgratz, Cramer and Plenio | 2014 | Quantifying Coherence | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.113.140401 | arXiv:1311.0275 | - | - |
 | beals-2001-polynomials | Beals et al. | 2001 | Quantum lower bounds by polynomials | Journal of the ACM | Paper | Research | 10.1145/502090.502097 | arXiv:quant-ph/9802049 | https://arxiv.org/abs/quant-ph/9802049 | - |
+| bennett-1993-teleportation | Bennett et al. | 1993 | Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.70.1895 | - | https://people.umass.edu/~bvs/teleportation_paper.pdf#page=2 | - |
 | bennett-1997-strengths | Bennett et al. | 1997 | Strengths and Weaknesses of Quantum Computing | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539796300933 | arXiv:quant-ph/9701001 | https://arxiv.org/abs/quant-ph/9701001 | - |
 | bennett-2001-rsp | Bennett et al. | 2001 | Remote State Preparation | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.87.077902 | arXiv:quant-ph/0006044 | - | - |
 | bennett-2002-ea | Bennett et al. | 2002 | Entanglement-assisted capacity of a quantum channel and the reverse Shannon theorem | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2002.802612 | arXiv:quant-ph/0106052 | - | - |
@@ -99,6 +100,7 @@ Rules:
 | brassard-2002-amplification | Brassard et al. | 2002 | Quantum amplitude amplification and estimation | Contemporary Mathematics | Paper | Research | 10.1090/conm/305/05215 | arXiv:quant-ph/0005055 | https://arxiv.org/abs/quant-ph/0005055 | - |
 | brassard-2004-telepathy | Brassard, Broadbent and Tapp | 2004 | Quantum Pseudo-Telepathy | arXiv | Review | Graduate | - | arXiv:quant-ph/0407221 | - | - |
 | braunstein-2005-cv | Braunstein and van Loock | 2005 | Quantum information with continuous variables | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.77.513 | arXiv:quant-ph/0410100 | - | - |
+| bravyi-1998-lattice | Bravyi and Kitaev | 1998 | Quantum codes on a lattice with boundary | arXiv | Paper | Research | - | arXiv:quant-ph/9811052 | https://arxiv.org/abs/quant-ph/9811052 | - |
 | bravyi-2005-magic | Bravyi and Kitaev | 2005 | Universal quantum computation with ideal Clifford gates and noisy ancillas | Physical Review A | Paper | Research | 10.1103/PhysRevA.71.022316 | arXiv:quant-ph/0403025 | - | - |
 | bravyi-2016-clifford | Bravyi and Gosset | 2016 | Improved classical simulation of quantum circuits dominated by Clifford gates | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.116.250501 | arXiv:1601.07601 | https://arxiv.org/abs/1601.07601 | - |
 | bravyi-2022-future | Bravyi et al. | 2022 | The future of quantum computing with superconducting qubits | Journal of Applied Physics | Review | University | 10.1063/5.0082975 | arXiv:2209.06841 | - | - |
@@ -309,6 +311,7 @@ Rules:
 | kivlichan-2020-trotter | Kivlichan et al. | 2020 | Improved Fault-Tolerant Quantum Simulation of Condensed-Phase Correlated Electrons via Trotterization | Quantum | Paper | Research | 10.22331/q-2020-07-16-296 | arXiv:1902.10673 | https://quantum-journal.org/papers/q-2020-07-16-296/ | - |
 | kjaergaard-2020-superconducting | Kjaergaard et al. | 2020 | Superconducting Qubits: Current State of Play | Annual Review of Condensed Matter Physics | Review | University | 10.1146/annurev-conmatphys-031119-050605 | arXiv:1905.13641 | - | - |
 | kliesch-2021-certification | Kliesch and Roth | 2021 | Theory of Quantum System Certification | PRX Quantum | Review | Graduate | 10.1103/PRXQuantum.2.010201 | arXiv:2010.05925 | - | - |
+| knill-1997-qec | Knill and Laflamme | 1997 | Theory of quantum error-correcting codes | Physical Review A | Paper | Research | 10.1103/PhysRevA.55.900 | arXiv:quant-ph/9604034 | https://arxiv.org/abs/quant-ph/9604034 | arXiv title: "A Theory of Quantum Error-Correcting Codes" |
 | knill-1998-dqc1 | Knill and Laflamme | 1998 | Power of One Bit of Quantum Information | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.81.5672 | arXiv:quant-ph/9802037 | https://arxiv.org/abs/quant-ph/9802037 | - |
 | knill-2001-linear | Knill, Laflamme and Milburn | 2001 | A scheme for efficient quantum computation with linear optics | Nature | Paper | Research | 10.1038/35051009 | arXiv:quant-ph/0006088 | - | arXiv title: "Efficient Linear Optics Quantum Computation" |
 | koch-2007-transmon | Koch et al. | 2007 | Charge-insensitive qubit design derived from the Cooper pair box | Physical Review A | Paper | Graduate | 10.1103/PhysRevA.76.042319 | arXiv:cond-mat/0703002 | - | - |
@@ -471,6 +474,7 @@ Rules:
 | shannon-1948-communication | Shannon | 1948 | A Mathematical Theory of Communication | Bell System Technical Journal | Paper | Research | 10.1002/j.1538-7305.1948.tb01338.x | - | https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=17 | - |
 | shapiro-2020-illumination | Shapiro | 2020 | The Quantum Illumination Story | IEEE Aerospace and Electronic Systems Magazine | Review | University | 10.1109/MAES.2019.2957870 | arXiv:1910.12277 | - | - |
 | shepherd-2009-iqp | Shepherd and Bremner | 2009 | Temporally unstructured quantum computation | Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences | Paper | Research | 10.1098/rspa.2008.0443 | arXiv:0809.0847 | https://arxiv.org/abs/0809.0847 | arXiv title: "Instantaneous Quantum Computation" |
+| shor-1995-memory | Shor | 1995 | Scheme for reducing decoherence in quantum computer memory | Physical Review A | Paper | Research | 10.1103/PhysRevA.52.R2493 | - | https://www.cs.miami.edu/home/burt/learning/Csc670.052/pR2493_1.pdf#page=1 | - |
 | shor-2000-simple | Shor and Preskill | 2000 | Simple Proof of Security of the BB84 Quantum Key Distribution Protocol | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.85.441 | arXiv:quant-ph/0003004 | - | - |
 | shor-2008-dqc1 | Shor and Jordan | 2008 | Estimating Jones polynomials is a complete problem for one clean qubit | Quantum Information and Computation | Paper | Research | 10.26421/QIC8.8-9-1 | arXiv:0707.2831 | https://arxiv.org/abs/0707.2831 | - |
 | sivarajah-2020-tket | Sivarajah et al. | 2020 | t\\|ket⟩: a retargetable compiler for NISQ devices | Quantum Science and Technology | Paper | Research | 10.1088/2058-9565/ab8e92 | arXiv:2003.10611 | - | - |
@@ -1295,7 +1299,7 @@ Rules:
 | crypto-basics | dewolf-notes | Section 18.2, Quantum key distribution (one-time pad versus RSA) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=167 |
 | teleportation | watrous-2025-understanding | Quantum teleportation, Protocol | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation#protocol |
 | teleportation | dewolf-notes | Section 1.5, Example: quantum teleportation | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=22 |
-| teleportation | aaronson-2018-qclec | Section 10.1, Quantum Teleportation | https://www.scottaaronson.com/qclec.pdf#page=68 |
+| teleportation | bennett-1993-teleportation | Equation (5), Bell-basis decomposition and correction | https://people.umass.edu/~bvs/teleportation_paper.pdf#page=2 |
 | superdense | watrous-2025-understanding | Superdense coding, Protocol | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/superdense-coding#protocol |
 | superdense | aaronson-2018-qclec | Section 9.1, Superdense Coding | https://www.scottaaronson.com/qclec.pdf#page=66 |
 | entanglement-swapping | aaronson-2018-qclec | Section 10.1.1, Multi-Qubit Teleportation and Entanglement Swapping | https://www.scottaaronson.com/qclec.pdf#page=71 |
@@ -1533,7 +1537,7 @@ Rules:
 | divincenzo | preskill-2021-forty | Section 4.3, Quantum hardware | https://arxiv.org/abs/2106.10522 |
 | divincenzo | divincenzo-2000-physical | Five (plus two) requirements | https://arxiv.org/abs/quant-ph/0002077 |
 | t1-t2 | ibm-course-toolsadvantage | Noise and errors: Observing errors and their accumulation | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/noise-and-errors#observing-errors-and-their-accumulation |
-| t1-t2 | krantz-2019-guide | Section III.B.2, Bloch-Redfield model of decoherence | https://arxiv.org/abs/1904.06560 |
+| t1-t2 | krantz-2019-guide | Section III.B.2, equations 41–42 and Figure 5 | https://arxiv.org/abs/1904.06560 |
 | t1-t2 | ibm-course-utilityscale | Hardware: 3. Qubit properties | https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing/hardware#3-qubit-properties |
 | noise-sources | krantz-2019-guide | Section III.C, Common examples of noise | https://arxiv.org/abs/1904.06560 |
 | noise-sources | bruzewicz-2019-ions | Section II.C.2, Anomalous motional heating | https://arxiv.org/abs/1904.04178 |
@@ -1643,11 +1647,11 @@ Rules:
 | code-distance | gottesman-2009-intro | Section 2.2, General properties of QEC codes | https://arxiv.org/abs/0904.2557 |
 | code-distance | watrous-2025-understanding | Stabilizer codes: 5-qubit code | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes#5-qubit-code |
 | error-discretization | watrous-2025-understanding | Discretization of errors | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/discretization-of-errors |
-| error-discretization | dewolf-notes | Section 21.3, Quantum errors | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=196 |
+| error-discretization | knill-1997-qec | Theorem 3.2, necessary and sufficient recovery conditions (Eqs. 19–20) | https://arxiv.org/abs/quant-ph/9604034 |
 | error-discretization | gottesman-2009-intro | Section 2.2, General properties of QEC codes | https://arxiv.org/abs/0904.2557 |
 | shor-code | watrous-2025-understanding | The 9-qubit Shor code | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/shor-code |
 | shor-code | aaronson-2018-notes | Section 27.2.1, The Shor 9-qubit code | https://www.scottaaronson.com/qclec.pdf#page=242 |
-| shor-code | eczoo | Shor code: Description | https://errorcorrectionzoo.org/c/shor_nine#description |
+| shor-code | shor-1995-memory | Original nine-qubit encoding and recovery | https://www.cs.miami.edu/home/burt/learning/Csc670.052/pR2493_1.pdf#page=1 |
 | steane-code | watrous-2025-understanding | Stabilizer codes: 7-qubit Steane code | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes#7-qubit-steane-code |
 | steane-code | watrous-2025-understanding | CSS codes: The [7,4,3] Hamming code | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/quantum-code-constructions/css-codes#example-the-743-hamming-code |
 | steane-code | eczoo | Steane code: Description | https://errorcorrectionzoo.org/c/steane#description |
@@ -1664,8 +1668,8 @@ Rules:
 | subsystem-codes | terhal-2015-qec | Section II.C, Subsystem stabilizer codes | https://arxiv.org/abs/1302.3428 |
 | subsystem-codes | bacon-2006-subsystem | Full paper: Bacon-Shor code | https://arxiv.org/abs/quant-ph/0506023 |
 | surface-code | watrous-2025-understanding | Other code families: Surface codes | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/quantum-code-constructions/other-code-families#surface-codes |
-| surface-code | fowler-2012-surface | Section III, The surface code | https://arxiv.org/abs/1208.0928 |
-| surface-code | eczoo | Kitaev surface code: Description | https://errorcorrectionzoo.org/c/surface#description |
+| surface-code | fowler-2012-surface | Sections III and VII, error detection and Figure 4 | https://arxiv.org/abs/1208.0928 |
+| surface-code | bravyi-1998-lattice | Full paper: local checks and boundaries | https://arxiv.org/abs/quant-ph/9811052 |
 | toric-code | watrous-2025-understanding | Toric code | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/quantum-code-constructions/toric-code |
 | toric-code | eczoo | Kitaev toric code: Description | https://errorcorrectionzoo.org/c/toric#description |
 | toric-code | dennis-2002-memory | Section III.A, Toric codes | https://arxiv.org/abs/quant-ph/0110143 |
