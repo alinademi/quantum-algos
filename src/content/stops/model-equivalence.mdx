@@ -1,0 +1,35 @@
+---
+description: "Compare universal models of quantum computation."
+answer: "Circuit, suitable adiabatic, measurement-based, topological and quantum-walk models can implement universal quantum computation with polynomial overhead."
+myth:
+  claim: "Only gates in the circuit model can perform quantum computation."
+  truth: "Several universal models encode and implement the same class of computations."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/model-equivalence.ts';
+
+<Depth level="kid">
+
+A song can be played on a piano, a guitar, or by a choir. Different tools can make the same song with a reasonable amount of work. Quantum gates, slow changes of energy, measurements, braids and walks are different ways to do a calculation. The picture breaks because a quantum computer must preserve precise wave relationships, not just the tune.
+
+</Depth>
+
+<Depth level="student">
+
+[BQP](/learn/bqp/) describes computational power, not a specific device. A suitable adiabatic model changes a Hamiltonian slowly; measurement-based computation measures a prepared entangled graph; topological computation braids suitable anyons; quantum walks propagate on engineered graphs. Each can simulate universal circuits with polynomial overhead, and vice versa under efficient specifications. A two-qubit measurement gadget illustrates one step: for input |+⟩, the remaining qubit becomes |0⟩ for outcome 0 and |1⟩ for outcome 1. An X correction gives the same desired H|+⟩=|0⟩. Not every walk or adiabatic path is efficient.
+
+</Depth>
+
+<Depth level="engineer">
+
+Universal models are polynomially equivalent for the bounded-error decision class BQP with efficiently specified operations and appropriate accuracy. The adiabatic equivalence uses constructed local Hamiltonian paths with inverse-polynomial gap and controlled evolution ([Aharonov et al. 2007](https://arxiv.org/abs/quant-ph/0405098)); it does not imply every optimization path is efficient. Cluster-state measurements with adaptive bases, suitable universal anyon braid sets, and engineered continuous-time walks implement universal gates (Raussendorf–Briegel 2001, Childs 2009). For a measurement-based step, start α|0⟩+β|1⟩ and |+⟩, apply CZ and measure the first qubit in X basis. Outcome m has probability 1/2 and leaves XᵐH|ψ⟩, with Xᵐ undoing the byproduct. Explicitly the two amplitudes are (α+(−1)ᵐβ)/√2 and (α−(−1)ᵐβ)/√2. The lab computes this gadget, not a simulation of all five models.
+
+</Depth>
+
+<Lab title="One measurement-based gate" intro="Choose a real input state and branch; calculate corrected probabilities." model="Ideal probabilities" notShown="A universal cluster computation, adiabatic evolution, braids or a walk.">
+  <Guess {...guess} />
+  <MathLab id="model-equivalence" lab={mathLab} />
+</Lab>
