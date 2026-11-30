@@ -180,5 +180,5 @@ export const guess = makeGuess({
   question: 'The private Horodecki channel N_H cannot send any qubits, however it is used. Neither can the 50% erasure channel A_e. What can they send used side by side as one channel?',
   choices,
   answer: together > 0.5 ? 2 : together > 1e-9 ? 1 : 0,
-  why: 'Choose "Both together". The coherent information is about 0.0107 bit, above 0, so qubits can be sent at that rate or better. Each channel alone gives 0 or less. Capacities do not simply add.',
+  why: 'Choose "Both together". The coherent information is about 0.0107 bit, above 0, so qubits can be sent at a positive rate (at least the unrounded coherent information). Each channel alone gives 0 or less. Capacities do not simply add.',
 });

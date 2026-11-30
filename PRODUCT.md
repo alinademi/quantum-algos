@@ -22,6 +22,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Science audit: Correct superactivation bounds and PPT scope.
+
 - Science audit: Distinguish uncertainty from measurement disturbance.
 
 - Science audit: Correct exact depolarizing capacity regimes.
