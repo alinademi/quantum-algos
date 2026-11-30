@@ -104,11 +104,11 @@ test('different seeds give different bit lists (seeds 1 to 100)', () => {
   assert.equal(seen.size, 100);
 });
 
-test('finite seed search: 32 bits (one press) from a seeded program name their seed among seeds 1 to 100, and fresh qubit bits match none', () => {
+test('finite seed search: 32 bits (one press) from a seeded program name their seed among seeds 1 to 100, and a fixed simulated-bit fixture matches none', () => {
   // A small known seed set is a weakness: the data picks out the seed. This is a teaching example, not a randomness test.
   const find = (bits: Bit[]) => { const hit: number[] = []; for (let s = 1; s <= 100; s++) if (matches(lcgBits(s, bits.length), bits) === bits.length) hit.push(s); return hit; };
   for (const seed of [1, 42, 100]) assert.deepEqual(find(lcgBits(seed, BATCH)), [seed]);
-  // A fresh run of the simulated qubit equals a given list with chance 2^-32 per seed, so no seed fits.
+  // For independent fair bits a match has probability 2^-32 per seed, hence at most 100/2^32 over these seeds. The fixed RNG fixture below happens to have no match.
   assert.deepEqual(find(flips(BATCH, q.rng(77))), []);
 });
 
@@ -186,3 +186,6 @@ test('run the qubit again from the same start: about half the bits match, unlike
   assert.ok(Math.abs(total - n / 2) < 5 * Math.sqrt(n) / 2, `${total} matches of ${n}`);
   assert.ok(inRange / trials > 0.93, `${inRange} of ${trials} in range`);
 });
+
+import { guess as auditGuess } from "./quantum-random.ts";
+test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "All 32"));

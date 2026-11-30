@@ -59,3 +59,6 @@ export function usualRange(n: number): { lo: number; hi: number } {
   const half = n / 2, spread = Math.sqrt(n);
   return { lo: Math.max(0, Math.ceil(half - spread)), hi: Math.min(n, Math.floor(half + spread)) };
 }
+
+import { makeGuess } from "../guess.ts";
+export const guess = makeGuess({question: "Generate 32 bits twice with the same exposed seed. How many match?", choices: ["None", "About 16", "All 32"], answer: matches(lcgBits(1,32),lcgBits(1,32))===32 ? 2 : 1, why: "The teaching generator is deterministic."});

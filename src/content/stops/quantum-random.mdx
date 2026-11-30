@@ -6,6 +6,8 @@ myth:
   truth: "A good pseudo-random program makes bits that pass common tests, yet anyone who knows its rule and seed can predict every one. No list of bits proves by its looks how it was made."
 ---
 import Depth from '../../components/stop/Depth.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/quantum-random.ts';
 import Lab from '../../components/stop/Lab.astro';
 import QuantumCoins from '../../components/tools/QuantumCoins.astro';
 
@@ -23,7 +25,7 @@ The lab uses two classical generators, one with hidden state and one with an exp
 
 <Depth level="student">
 
-Start a qubit as 0 and apply a Hadamard gate. Now it has amplitude $1/\sqrt{2}$ for 0 and $1/\sqrt{2}$ for 1. Measure it, and each result has probability $|1/\sqrt{2}|^2 = 1/2$. That is one fair random bit from an ideal qubit: standard quantum theory gives only the odds, not a rule for which bit. Measuring the same qubit again repeats the bit, so each new bit needs a fresh qubit, or the same one reset to 0.
+Start a qubit as 0 and apply a Hadamard gate. Now it has amplitude $1/\sqrt{2}$ for 0 and $1/\sqrt{2}$ for 1. Measure it, and each result has probability $|1/\sqrt{2}|^2 = 1/2$. That is one fair random bit from an ideal qubit: standard quantum theory gives only the odds, not a rule for which bit. Measuring the same qubit again repeats the bit, so one can generate independent bits by preparing independent copies, or resetting and preparing the qubit anew.
 
 A pseudo-random generator is a program. It starts from a seed and applies one fixed rule over and over. Its bits look fair, but the seed decides them all: same seed, same bits.
 
@@ -41,7 +43,7 @@ $$
 H|0\rangle = |+\rangle = \tfrac{1}{\sqrt{2}}\big(|0\rangle + |1\rangle\big).
 $$
 
-A standard basis measurement gives $b \in \{0,1\}$ with probability $|\langle b|+\rangle|^2 = \tfrac12$ and leaves the qubit in $|b\rangle$, so measuring again repeats $b$. Fresh qubits give independent bits: each $n$-bit string has probability $2^{-n}$.
+A standard basis measurement gives $b \in \{0,1\}$ with probability $|\langle b|+\rangle|^2 = \tfrac12$ and leaves the qubit in $|b\rangle$, so measuring again repeats $b$. Independently prepared, isolated qubits in the product state $|+\rangle^{\otimes n}$ give independent bits: each $n$-bit string has probability $2^{-n}$.
 
 A pseudo-random generator is a fixed map from a seed. The tool's program is a linear congruential generator,
 
@@ -49,14 +51,15 @@ $$
 X_{k+1} = (aX_k + c) \bmod m,
 $$
 
-with $a = 1103515245$, $c = 12345$, $m = 2^{31}$, seed $X_0$, and output bit $\lfloor X_k / 2^{30} \rfloor$ for $k \ge 1$. These are the C standard's sample `rand()` constants, weak and for teaching only: each $X_k$ is the whole state. They give the full period $2^{31}$, but any deterministic generator with finite memory repeats. Statistical tests judge only the output: no bit string alone certifies quantum origin, though data can expose a weak generator or a small known seed set. Standard quantum theory gives only the odds from $|+\rangle$ (deterministic interpretations give the same odds). Certifying quantum randomness needs either a trusted physical entropy model plus extraction, or a Bell-based device test with its security assumptions and extraction.
+with $a = 1103515245$, $c = 12345$, $m = 2^{31}$, seed $X_0$, and output bit $\lfloor X_k / 2^{30} \rfloor$ for $k \ge 1$. The C standard's sample `rand()` uses the same multiplier and increment; our modulus and output-bit choice are teaching design choices, not a required C algorithm: each $X_k$ is the whole state. They give the full period $2^{31}$, but any autonomous deterministic generator with finite memory eventually cycles. Statistical tests judge only the output: no bit string alone certifies quantum origin, though data can expose a weak generator or a small known seed set. Standard quantum theory gives only the odds from $|+\rangle$ (deterministic interpretations give the same odds). Certifying quantum randomness needs either a trusted physical entropy model plus extraction, or a Bell-based device test with its security assumptions and extraction.
 
-A classic device sends one photon to a balanced beam splitter with a detector on each path. Unequal efficiencies, dead time and dark counts add bias and correlations, so raw bits go through a randomness extractor ([Extracting and testing randomness](/learn/randomness-extraction/)). Bell tests can certify new randomness from untrusted devices, given a little seed randomness and devices that cannot signal each other ([Device-independent randomness](/learn/di-randomness/)).
+A classic device sends one photon to a balanced beam splitter with a detector on each path. Unequal efficiencies, dead time and dark counts add bias and correlations, so raw bits go through a randomness extractor ([Extracting and testing randomness](/learn/randomness-extraction/)). Bell tests can certify new randomness from untrusted devices, under a security proof with independent seed/settings, separated devices, stated adversary assumptions and a suitable randomness extractor ([Device-independent randomness](/learn/di-randomness/)).
 
 Here each outcome compares a browser cryptographic random number with the ideal Born probability $\tfrac12$. The [Web Cryptography API standard](https://www.w3.org/TR/2017/REC-WebCryptoAPI-20170126/#Crypto-method-getRandomValues) recommends a cryptographic pseudo-random generator seeded from high-entropy sources. Its state is hidden from this page; unlike the LCG, it is not restarted with an exposed seed. The demonstration does not certify quantum origin.
 
 </Depth>
 
 <Lab title="Compare two classical generators" intro="Generate bits in both rows, then generate again and see which row comes back bit for bit." model={["Classical demo", "Sampled from ideal model"]} notShown="Quantum hardware or entropy certification; both streams are classical software, with hidden versus exposed state.">
+  <Guess {...guess} />
   <QuantumCoins />
 </Lab>

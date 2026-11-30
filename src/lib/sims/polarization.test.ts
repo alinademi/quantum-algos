@@ -9,6 +9,14 @@ const sum = (xs: number[]) => xs.reduce((t, x) => t + x, 0);
 const S2 = Math.SQRT1_2;
 const circular: q.State = [q.c(S2), q.c(0, S2)]; // (|H> + i|V>)/sqrt2
 const angles = [0, 10, 30, 45, 60, 71.6, 90, 120, 135, 170, 180, 222, -35];
+test('exact crossed and aligned filter endpoints, including a zero random draw',()=>{
+  assert.deepEqual(pol.fates([0,90]),[.5,.5,0]);
+  assert.deepEqual(pol.fates([8,8]),[.5,0,.5]);
+  assert.equal(pol.shoot([0,90],()=>0),1);
+  assert.equal(pol.shoot([17,107],()=>0),1);
+  assert.equal(pol.shoot([8,188],()=>0),2);
+  assert.ok(pol.malus(89.999)>0);
+});
 
 test('H, V and 45 degrees are |0>, |1> and |+>; every linear state is normalized', () => {
   const v = (s: q.State) => s.map((x) => [Math.round(x.re * 1e12) / 1e12 + 0, Math.round(x.im * 1e12) / 1e12 + 0]);
@@ -179,3 +187,6 @@ test('pileGrid fits n dots in the box', () => {
   }
 });
 
+
+import { guess as auditGuess } from "./polarization.ts";
+test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "1 in 8"));

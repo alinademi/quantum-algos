@@ -148,6 +148,13 @@ test('one magnet: two spots, half up and half down', () => {
   const p = sg.predict(sg.chain('one', 0, 'up'));
   closeAll(p.blocked, [0]); close(p.up, 0.5); close(p.down, 0.5); close(sg.screenUp(p)!, 0.5);
 });
+test('a final blocked port is counted, and opposite axes have exactly impossible branches',()=>{
+  assert.deepEqual(sg.predict([{tilt:0,keep:'up'}]),{blocked:[.5],up:.5,down:0});
+  let i=0; const us=[.9,.3,0];
+  assert.deepEqual(sg.fire(sg.chain('three',Math.PI,'down'),()=>us[i++]),{ports:['up','down','up'],blockedAt:-1});
+  assert.throws(()=>sg.predict([]),RangeError);
+  assert.throws(()=>sg.fire([],()=>0),RangeError);
+});
 
 test('Z then Z: the answer repeats, every atom up again', () => {
   const p = sg.predict(sg.chain('two', 0, 'up'));
@@ -261,3 +268,6 @@ test('labels name the turn of magnet 2', () => {
   assert.equal(sg.turnName(0), 'upright, Z'); assert.equal(sg.turnName(90), 'on its side, X');
   assert.equal(sg.turnName(180), 'upside down'); assert.equal(sg.turnName(30), 'turned 30°');
 });
+
+import { guess as auditGuess } from "./stern-gerlach.ts";
+test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "Half"));

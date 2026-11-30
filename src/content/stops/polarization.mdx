@@ -6,6 +6,8 @@ myth:
   truth: "Two ideal crossed filters block all light, yet a third one at 45° between them lets 1 in 8 unpolarized lamp photons through. A filter does not just sort photons: each photon it passes leaves polarized along its axis."
 ---
 import Depth from '../../components/stop/Depth.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/polarization.ts';
 import Lab from '../../components/stop/Lab.astro';
 import ThreeFilters from '../../components/tools/ThreeFilters.astro';
 
@@ -15,9 +17,9 @@ Shake a jump rope up and down, and a wave wiggles along it. Light wiggles too as
 
 A polarizing filter, like the ones in some sunglasses, works like a fence with thin slits. Light that wiggles along the slits gets through. Light that wiggles across them is stopped. The slits stand for the filter's pass direction; real filters are not slits.
 
-Light comes in tiny bits called photons. A photon with a tilted wiggle is never cut into parts: it goes through whole or not at all, at random. The closer its wiggle is to the slits, the better its chance. Here the fence picture breaks: a fence lets part of a tilted rope wave through.
+Light comes in tiny bits called photons. A photon in a tilted linear polarization state is never cut into parts: it goes through whole or not at all, at random. The closer its polarization axis is to the pass axis, the better its chance. Here the fence picture breaks: a fence lets part of a tilted rope wave through.
 
-Two ideal filters with slits at right angles stop all lamp light. Slip a third filter between them, tilted halfway, and some light gets through! Each photon that passes a filter leaves wiggling along that filter's slits.
+Two ideal filters with slits at right angles stop all lamp light. Slip a third filter between them, tilted halfway, and some light gets through! Each photon that passes a filter leaves polarized along that filter's axis.
 
 </Depth>
 
@@ -62,5 +64,6 @@ This peaks at $\tfrac18$ for $\varphi = 45^\circ$ or $135^\circ$; without the mi
 </Depth>
 
 <Lab title="Slip a filter between crossed filters" intro="Fire photons at two crossed filters, then put filter B between them and turn it. See which filter stops each photon." model="Sampled from ideal model">
+  <Guess {...guess} />
   <ThreeFilters />
 </Lab>

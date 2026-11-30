@@ -24,8 +24,9 @@ export const turn = (b: number): number => 2 * Math.asin(clamp1(b));
 
 /** Born rule for a standard basis measurement: [P(0), P(1)] = [|a|^2, |b|^2]. */
 export function born(s: State): [number, number] {
-  const [p0, p1] = probs(s);
-  return [p0, p1];
+  const [p0, p1] = probs(s), total = p0 + p1;
+  if (s.length !== 2 || !Number.isFinite(total) || Math.abs(total - 1) > 1e-12) throw new RangeError("Expected a normalized qubit");
+  return [p0 / total, p1 / total];
 }
 
 /**
@@ -34,6 +35,8 @@ export function born(s: State): [number, number] {
  * 'fresh' measures a new copy of s each time, so each result is a new Born rule draw.
  */
 export function run(s: State, mode: Mode, rand: () => number, times = 3): Bit[] {
+  born(s);
+  if ((mode !== "same" && mode !== "fresh") || !Number.isSafeInteger(times) || times < 1) throw new RangeError("Invalid measurement run");
   const out: Bit[] = [];
   let q = s;
   for (let k = 0; k < times; k++) {
@@ -63,6 +66,7 @@ export type Tally = { runs: number; zeros: number; ones: number; repeats: number
 export function tally(runs: Bit[][]): Tally {
   const t: Tally = { runs: runs.length, zeros: 0, ones: 0, repeats: 0, matches: 0 };
   for (const r of runs) {
+    if (!r.length || r.some(b => b !== 0 && b !== 1)) throw new RangeError("Invalid measurement results");
     if (r[0] === 0) t.zeros++; else t.ones++;
     for (let k = 1; k < r.length; k++) { t.repeats++; if (r[k] === r[0]) t.matches++; }
   }
