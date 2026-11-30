@@ -1,0 +1,70 @@
+---
+description: "Define bounded-error quantum polynomial time and compare it with classical classes. Calculate how majority voting lowers the error of independent runs."
+answer: "BQP is the class of decision problems solvable by uniform polynomial-size quantum circuits with error at most one third on every input. BPP is contained in BQP, which is contained in PP and PSPACE."
+myth:
+  claim: "If a quantum computer can test a witness quickly, it can solve any NP-complete problem in polynomial time."
+  truth: "Quick checking is not quick finding. BQP is not known to contain NP, and no polynomial-time quantum algorithm for an NP-complete problem is known."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/bqp.ts';
+
+<Depth level="kid">
+
+Think of a machine that must say yes or no to a puzzle. It may get the answer wrong, but for each puzzle its chance of being right must be at least two out of three. Its number of steps, including the work needed to set it up, must grow no faster than a fixed power of the written puzzle's length. The collection of problems for which such a quantum method exists is called BQP.
+
+If a fresh run is right with chance 2/3, three independent runs followed by a vote give a better chance: 20 out of 27. Both two correct answers and three correct answers win. That uses three runs, not one. A machine that just guesses with a fair coin will still have only a one-half chance. The picture misses how quantum gates change amplitudes before we read one answer.
+
+The class BPP from the [previous lesson](/learn/complexity-basics/) uses an ordinary computer with random bits instead. Every problem in BPP is in BQP. In turn, every problem in BQP is in PP (an ordinary machine with random bits says yes more than half the time on yes inputs, and at most half on no inputs, in polynomial time), and every problem in PP is in PSPACE (an ordinary machine uses polynomial memory). These are proven inclusions; the ordinary method need not be useful in practice. We do not know whether BPP equals BQP. We also do not know whether all NP puzzles, including the hardest ones in NP, admit a fast quantum method, or whether every BQP puzzle has the short, easy-to-check yes proof that NP requires.
+
+</Depth>
+
+<Depth level="student">
+
+BQP means bounded-error quantum polynomial time. It is a class of yes/no problems, not a label for all things a quantum computer can do. For every input of length n, run a quantum circuit whose description can be generated in deterministic polynomial time, with a number of [elementary gates](/learn/universal/) bounded by a polynomial in n. Prepare the usual input bits as a basis state and any work qubits in zero. [Measure](/learn/measurement/) an answer bit. For each yes input the chance of reading 1 must be at least 2/3; for each no input it must be at most 1/3. If the problem has a promise, those rules apply only to promised inputs.
+
+Suppose one ideal run of a particular circuit answers a particular input correctly with chance 2/3. Reset the entire machine and run it three times independently, then take the majority. The chance of exactly two correct runs is $3(2/3)^2(1/3)=12/27$. The chance of three is $8/27$. These cases are disjoint, so the chance the vote is correct is $20/27$ and the error is $7/27$. Repeating more times with odd run counts lowers the error when the starting chance is strictly between 1/2 and 1. Perfect runs remain perfect. This is called amplification; it takes more gates and only works with the stated independent runs. Repeating a fair guess does not help.
+
+A quantum circuit can carry out a classical reversible computation and make fair random bits using Hadamard gates and measurement. Thus BPP is contained in BQP. It is also proven that BQP is contained in PP, the classical polynomial-time random class where yes inputs are accepted with probability strictly above 1/2 and no inputs at most 1/2, without a fixed gap. PP is contained in PSPACE, which only bounds memory, not time. BPP versus BQP is open. Neither direction of containment between BQP and NP is known. In particular, solving an NP-complete problem quickly would be a major result, not a consequence of having a quantum device.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a language $L\subseteq\{0,1\}^*$, a BQP algorithm is a polynomial-time uniform family of polynomial-size quantum circuits $C_n$, where $n=|x|$. A deterministic classical machine generates the circuit description from $1^n$ in polynomial time. Fix the finite universal gate set H, T and CNOT and polynomially many zero-initialized ancillas. There is an output qubit whose standard basis measurement obeys
+
+$$
+x\in L\implies \Pr(C_n(x)=1)\ge 2/3,\qquad
+x\notin L\implies \Pr(C_n(x)=1)\le 1/3.
+$$
+
+Here $C_n(x)$ denotes the measured output bit, with classical input x encoded in the computational basis. The probabilities are for each input, not averages over instances. For a promise problem with disjoint yes and no sets, require the same two bounds only on those sets. Uniformity prevents an answer hidden in a different hard-to-compute circuit description at each length.
+
+If independent identical runs on a fixed input have success probability $p\ge 2/3$, the ideal majority of an odd number r of runs succeeds with probability
+
+$$
+P_r(p)=\sum_{k=(r+1)/2}^{r}{r\choose k}p^k(1-p)^{r-k}.
+$$
+
+For r = 3 and p = 2/3, $P_3=3p^2(1-p)+p^3=20/27$. The error is at most $2e^{-2r(p-1/2)^2}\le 2e^{-r/18}$ by the two-sided Chernoff-Hoeffding bound for independent bounded trials (de Wolf, Appendix B.2). Thus $O(\log(1/\epsilon))$ runs suffice for error at most $\epsilon$ when $0<\epsilon<1/3$. With s(n) gates per circuit the gate count of these runs is $r\,s(n)$, plus classical majority processing in O(r) time on a standard unit-cost bit model with polynomial overhead if implemented reversibly. No general speed claim follows from this probability calculation.
+
+The proven chain for languages is
+
+$$
+P\subseteq BPP\subseteq BQP\subseteq PP\subseteq PSPACE.
+$$
+
+The BPP inclusion comes from reversible classical simulation with quantum-generated fair bits. BQP is contained in PP by counting contributions to quantum circuit amplitudes with signs, which permits a classical accepting probability on the correct side of a majority cut, possibly with a very small gap (Watrous, Lecture 22, “BQP”). PP consists of languages where a polynomial-time random algorithm accepts yes inputs with probability greater than 1/2 and no inputs with probability at most 1/2; enumerate its polynomial-length random strings and tally acceptance in polynomial space to obtain $PP\subseteq PSPACE$.
+
+Whether BQP strictly exceeds BPP, whether $NP\subseteq BQP$, and whether $BQP\subseteq NP$ are unresolved for languages without oracles. If any NP-complete language were in BQP, polynomial-time classical reductions would imply $NP\subseteq BQP$. That is not established; quantum computers are not known to decide NP-complete problems in polynomial time. The ideal class assumes uniform circuits with well-controlled gates, not particular noisy hardware or an experiment at a fixed input size.
+
+See de Wolf, *Quantum Computing: Lecture Notes*, §13.2 (including the uniformity requirement and amplification), and Watrous, Lecture 22, “BQP,” for the complexity definitions and containments.
+
+</Depth>
+
+<Lab title="Vote on repeated runs" intro="Choose a single-run correctness chance and an odd number of fresh independent runs. Calculate the majority vote's exact ideal chances and how many times the original circuit must be run." model="Ideal probabilities" notShown="A quantum algorithm, hardware performance, correlated errors or proof of any complexity-class membership. The gate-count multiplier excludes majority-processing costs.">
+  <Guess {...guess} />
+  <MathLab id="bqp" lab={mathLab} />
+</Lab>
