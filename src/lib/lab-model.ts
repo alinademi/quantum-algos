@@ -3,6 +3,7 @@ export const labModels = {
   'Exact simulation': 'State or channel evolved from gates or a Hamiltonian (finite numerical approximation stated where applicable).',
   'Ideal probabilities': 'Theoretical odds, with no observed shots in this part.',
   'Sampled from ideal model': 'Software-generated draws from theoretical probabilities.',
+  'Math calculation': 'An exact or numerical mathematical calculation, with numerical tolerance stated where applicable.',
   'Classical demo': 'A classical calculation illustrating the idea.',
   'Resource model': 'Calculated resource estimates, not measured performance.',
   'Real data': 'Sourced experimental measurements.',
