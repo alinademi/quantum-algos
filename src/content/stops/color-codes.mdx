@@ -1,5 +1,5 @@
 ---
-description: "See how a code with an X check and a Z check on every face of a three-coloured lattice gets easy Clifford gates in two dimensions, and what Google measured on distance 3 and 5."
+description: "Learn how color codes, with X and Z checks on every face of a three-colored lattice, get transversal Clifford gates in 2D, and what Google measured."
 answer: "A 2D color code is a stabilizer code on a three-colourable lattice with an X check and a Z check on every face. The triangular hexagonal-lattice version stores one logical qubit in (3d² + 1)/4 qubits at distance d. Since X and Z checks share supports, H and CNOT are transversal, and S is too when S acts on one honeycomb sublattice and S† on the other. For a local stabilizer code in 2D with large distance, constant-depth circuits give only Clifford gates (Bravyi and König 2013), so T needs magic states. Google reported in December 2024 (Nature 2025) a drop of logical error per cycle by a factor 1.56(4) from distance 3 to 5."
 myth:
   claim: "Color codes have transversal gates, so a color code gives a universal gate set without magic states."
