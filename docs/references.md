@@ -734,6 +734,9 @@ Rules:
 | erhard-2021-surgery | Erhard et al. | 2021 | Entangling logical qubits with lattice surgery | Nature | Paper | Research | 10.1038/s41586-020-03079-6 | arXiv:2006.03071 | https://arxiv.org/abs/2006.03071 | Nature 589, 220 |
 | wang-2026-surgery | Wang et al. | 2026 | A superconducting surface-code processor with lattice-surgery logical operations | arXiv | Preprint | Research | - | arXiv:2606.06598 | https://arxiv.org/abs/2606.06598 | Preprint (June 2026) |
 | lin-2026-surface | Lin et al. | 2026 | Surface code logical operations on a superconducting quantum processor | arXiv | Preprint | Research | - | arXiv:2607.01473 | https://arxiv.org/abs/2607.01473 | Preprint (July 2026) |
+| muller-2019-tls | Müller, Cole and Lisenfeld | 2019 | Towards understanding two-level-systems in amorphous solids: insights from quantum circuits | Reports on Progress in Physics | Review | Graduate | 10.1088/1361-6633/ab3a7e | arXiv:1705.01108 | https://arxiv.org/abs/1705.01108 | arXiv title: "Towards understanding two-level-systems in amorphous solids -- Insights from quantum circuits" |
+| paladino-2014-1f | Paladino et al. | 2014 | 1/f noise: Implications for solid-state quantum information | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.86.361 | arXiv:1304.7925 | https://arxiv.org/abs/1304.7925 | - |
+| harty-2014-spam | Harty et al. | 2014 | High-Fidelity Preparation, Gates, Memory, and Readout of a Trapped-Ion Quantum Bit | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.113.220501 | arXiv:1403.1524 | https://arxiv.org/abs/1403.1524 | arXiv title: "High-fidelity preparation, gates, memory and readout of a trapped-ion quantum bit" |
 
 ## Learn more
 
