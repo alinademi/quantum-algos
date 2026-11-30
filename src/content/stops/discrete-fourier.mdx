@@ -1,0 +1,90 @@
+---
+description: "Change a finite list into frequency coefficients with a unitary matrix, and compute the same transform by the FFT."
+answer: "The unitary discrete Fourier transform expresses a finite complex vector as coefficients of discrete waves. It preserves the squared length and is reversed by its adjoint. The FFT computes the same mathematical transform with fewer arithmetic operations; the radix-two version divides a list of power-of-two length into even and odd indices."
+myth:
+  claim: "The FFT is a different transform from the DFT."
+  truth: "Both compute the same Fourier coefficients. With the normalization used here, the input (1, −1, 1, −1) gives (0, 0, 2, 0) by either method. Only the computation changes."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/discrete-fourier.ts';
+
+<Depth level="kid">
+
+Think of a row of numbers that might repeat a pattern. A Fourier transform changes the row into a list that tells us how much of each repeating wave we need to build it. A slow wave and a fast wave have different coefficients. A square grid of mixing numbers, called a matrix, tells how each input contributes to each output.
+
+For example, the row $(1,-1,1,-1)$ alternates at every step. Its Fourier coefficients are $(0,0,2,0)$ with the scaling used here. All the weight is at the index for that alternating wave.
+
+This is a way of describing the same numbers, not a machine that hears sound. We work with complex numbers, which can describe both the size and angle of a wave. Nothing is lost in the transform; it can be undone, and the sum of the squared sizes of the numbers stays the same. This is what unitary means for this change of description.
+
+There is a faster way to get the same list, called the fast Fourier transform (FFT). When the length is a power of two, it can split the row into even and odd positions, work on both shorter rows, then combine the results.
+
+</Depth>
+
+<Depth level="student">
+
+For a positive integer $N$, take any vector $x\in\mathbb C^N$, with entries $x_0,\ldots,x_{N-1}$. The normalized discrete Fourier transform (DFT) is the vector $y=F_N x$ with
+
+$$
+y_k=\frac1{\sqrt N}\sum_{j=0}^{N-1}x_j e^{2\pi i jk/N},\qquad k=0,\ldots,N-1.
+$$
+
+We use a positive exponent, matching the quantum Fourier transform on this site. Some texts use a negative exponent for the forward transform instead. The coefficients $y_k$ here are the weights of the waves whose entries are $e^{-2\pi i jk/N}/\sqrt N$ as $j$ varies.
+
+For $N=4$, the root $e^{2\pi i/4}=i$. The entries of each matrix row, before scaling by $1/2$, are successive powers of $i^k$. For an alternating input,
+
+$$
+F_4\begin{pmatrix}1\\-1\\1\\-1\end{pmatrix}
+=\frac12\begin{pmatrix}
+1&1&1&1\\
+1&i&-1&-i\\
+1&-1&1&-1\\
+1&-i&-1&i
+\end{pmatrix}
+\begin{pmatrix}1\\-1\\1\\-1\end{pmatrix}
+=\begin{pmatrix}0\\0\\2\\0\end{pmatrix}.
+$$
+
+The squared length is $4$ before and after. This holds for every input, not just unit vectors: the normalized DFT is unitary. The inverse uses the same formula but with the negative exponent. For $N=1$ the transform is the identity.
+
+The fast Fourier transform computes the same coefficients. For a power-of-two length, its radix-two version splits the entries by even and odd indices and reuses the results. Counting complex arithmetic with the root factors supplied, the four-entry example uses 16 multiplications to form the direct sums, or four by the FFT. Both then scale each output by $1/2$. The math is the same; the number of operations is not.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $N\in\mathbb Z_{>0}$, define $\omega=e^{2\pi i/N}$. Set $(F_N)_{kj}=\omega^{kj}/\sqrt N$ for indices $0\le j,k<N$. Conjugation replaces $\omega$ by $\omega^{-1}$. The roots-of-unity sum gives
+
+$$
+(F_N^\dagger F_N)_{j\ell}
+=\frac1N\sum_{k=0}^{N-1}\omega^{k(\ell-j)}
+=\begin{cases}1&j=\ell,\\0&j\ne\ell.\end{cases}
+$$
+
+The indices are in the stated range, so $N$ divides $\ell-j$ exactly when $j=\ell$. Thus $F_N^\dagger F_N=I$, and the square matrix is unitary. This implies $\|F_Nx\|^2=\|x\|^2$ and $F_N^{-1}=F_N^\dagger$. Its inverse basis columns are the waves $b_k$, with $(b_k)_j=\omega^{-jk}/\sqrt N$; the coefficient is $y_k=\langle b_k|x\rangle$ and $x=\sum_k y_k b_k$.
+
+The factor $1/\sqrt N$ matters. For $N=4$, the input $(1,0,0,0)^T$ has squared length one and maps to $(1/2,1/2,1/2,1/2)^T$. Without that factor it would map to $(1,1,1,1)^T$, of squared length four, so the unnormalized transform is not unitary.
+
+The fast Fourier transform (FFT) is an algorithm for computing the DFT, not a different transformation. To describe the radix-two FFT, take $N=2^p$ with integer $p\ge0$. Let $D(x)$ denote the DFT sum without normalization. For $N\ge2$, let $E,O$ be the length-$N/2$ unnormalized sums of the vectors of even and odd entries, respectively. Since $\omega^2=e^{2\pi i/(N/2)}$ and $\omega^{N/2}=-1$, splitting the sum gives
+
+$$
+\begin{aligned}
+D(x)_k&=E_k+\omega^k O_k,\\
+D(x)_{k+N/2}&=E_k-\omega^k O_k,\quad 0\le k<N/2.
+\end{aligned}
+$$
+
+The recursion stops at length one and the final result is scaled by $1/\sqrt N$. The negative-exponent transform follows by using $\omega^{-1}$ in place of $\omega$ throughout.
+
+In a unit-cost complex arithmetic model with the root factors supplied, direct summation uses $N^2$ complex multiplications and $N(N-1)$ complex additions before normalization. The radix-two recurrence uses one multiplication and two additions or subtractions per pair of outputs at each of $p=\log_2 N$ levels, or $(N/2)\log_2 N$ multiplications and $N\log_2 N$ additions or subtractions. Both methods then use $N$ scalar multiplications to normalize. Thus direct summation takes $O(N^2)$ arithmetic operations while the FFT takes $O(N\log N)$ for powers of two as $N$ grows. These are arithmetic counts, not timings or bit costs. Other FFT algorithms exist for other lengths; padding an input with zeros changes the transform length and is not the same DFT.
+
+See de Wolf's Quantum Computing lecture notes, sections 4.1 and 4.2, and Aaronson's Introduction to Quantum Information Science lecture notes, section 20.1.
+
+</Depth>
+
+Used in the [quantum Fourier transform](/learn/qft/): for $N=2^n$ the same $F_N$ acts on the amplitudes of $n$ qubits, but measurement does not return a classical list of all the coefficients.
+
+<Lab title="Direct DFT and fast FFT" intro="Enter a real or complex integer list and compare the direct DFT and its inverse. For a power-of-two length, also compute its FFT and compare arithmetic counts and the two outputs." model="Math calculation" notShown="The operation counts assume supplied root factors and unit-cost complex arithmetic; they do not count bit precision, computing root factors, or wall-clock time.">
+  <MathLab id="discrete-fourier" lab={mathLab} />
+</Lab>
