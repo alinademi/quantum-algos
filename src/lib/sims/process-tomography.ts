@@ -10,7 +10,7 @@ export const mathLab:MathLab={
 const p=+v.p,vis=+v.vis,probes=[[0,0,1],[0,0,-1],[1,0,0],[0,1,0]];
     const data=probes.map(([x,y,z])=>[vis*x,vis*(1-2*p)*y,vis*(1-2*p)*z]);
     const t=data[0].map((x,i)=>(x+data[1][i])/2),z=data[0].map((x,i)=>(x-data[1][i])/2),x=data[2].map((x,i)=>x-t[i]),y=data[3].map((x,i)=>x-t[i]),f=(a:number[])=>a.map(fmt).join(', ');
-    return [row('Input probes','|0⟩, |1⟩, |+⟩, |+i⟩'),...data.map((r,i)=>row('Probe '+(i+1)+' output (X,Y,Z)',f(r))),row('Translation',f(t)),row('Column X',f(x)),row('Column Y',f(y)),row('Column Z',f(z)),row('Precision','Rounded to nine decimal places.')];
+    return [row('Input probes','|0⟩, |1⟩, |+⟩, |+i⟩'),...data.map((r,i)=>row('Ideal-model probe '+(i+1)+' output (X,Y,Z)',f(r))),row('Translation',f(t)),row('Column X',f(x)),row('Column Y',f(y)),row('Column Z',f(z)),row('Precision','Rounded to nine decimal places.')];
   },
 };
 const choices=["Unchanged", "Halved", "Reversed"] as const;

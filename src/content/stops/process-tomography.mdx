@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/process-tomography.ts';
 
 <Depth level="kid">
 
-A mystery box changes quantum coins. Testing just one coin position cannot tell everything the box does. Try enough different starting positions and read every outgoing direction. From those results you can build a map of the box. If the coin maker or reader is faulty, your map can blame the wrong part.
+A mystery box changes quantum coins. Testing just one coin position cannot tell everything the box does. Try enough different starting positions and read the result in several directions. Each reading gives one yes or no, so repeat every test many times. From those results you can build a map of the box. If the coin maker or reader is faulty, your map can blame the wrong part.
 
 </Depth>
 
@@ -25,7 +25,7 @@ For a qubit, prepare |0⟩, |1⟩, |+⟩ and |+i⟩, and estimate X, Y and Z at 
 
 <Depth level="engineer">
 
-Represent a trace-preserving qubit map as $r\mapsto Mr+t$ on real Bloch vectors. The +Z and −Z probes give t=(r₀'+r₁')/2 and column $M_z=(r'_0-r'_1)/2$. The +X and +Y probes give columns $M_x=r'_+-t$ and $M_y=r'_{+i}-t$. [Chuang and Nielsen (1997)](https://arxiv.org/abs/quant-ph/9610001) give a reconstruction procedure. The Choi operator of a d-to-d channel is Hermitian of size d² with d⁴ real parameters; trace preservation imposes d² independent constraints, leaving d⁴−d² real degrees in the interior of the CPTP set. Tomography estimates these from a spanning set and output observables; unconstrained linear inversion can violate complete positivity with finite or biased data. See [Nielsen et al. (2021), §2.2](https://quantum-journal.org/papers/q-2021-10-05-557/pdf/#page=9) and [Greenbaum §3.2](https://arxiv.org/pdf/1509.02921v1#page=19). The lab derives the Bloch map from ideal probes of $\mathcal N(\rho)=(1-p)\rho+pX\rho X$; a separate readout scaling error shows how bad measurement calibration biases the reconstruction.
+Represent a trace-preserving qubit map as $r\mapsto Mr+t$ on real Bloch vectors. The +Z and −Z probes give t=(r₀'+r₁')/2 and column $M_z=(r'_0-r'_1)/2$. The +X and +Y probes give columns $M_x=r'_+-t$ and $M_y=r'_{+i}-t$. [Chuang and Nielsen (1997)](https://arxiv.org/abs/quant-ph/9610001) and [Poyatos, Cirac and Zoller (1997)](https://arxiv.org/abs/quant-ph/9611013) each gave a reconstruction procedure. The Choi operator of a d-to-d channel is Hermitian of size d² with d⁴ real parameters; trace preservation imposes d² independent constraints, leaving d⁴−d² real degrees in the interior of the CPTP set. Tomography estimates these from a spanning set and output observables; unconstrained linear inversion can violate complete positivity with finite or biased data. See [Nielsen et al. (2021), §2.2](https://quantum-journal.org/papers/q-2021-10-05-557/pdf/#page=9) and [Greenbaum §3.2](https://arxiv.org/pdf/1509.02921v1#page=19). The lab derives the Bloch map from ideal-model probe values (no shots) of $\mathcal N(\rho)=(1-p)\rho+pX\rho X$; a separate readout scaling error shows how bad measurement calibration biases the reconstruction.
 
 </Depth>
 

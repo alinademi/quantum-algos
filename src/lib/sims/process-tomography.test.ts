@@ -13,9 +13,9 @@ function all():Record<string,string>[] {
 test('mixture of direct Pauli rotations and inversion on spanning probes',()=>{
  const vec=(s:string)=>s.split(', ').map(Number),ps=[[0,0,1],[0,0,-1],[1,0,0],[0,1,0]];
  for(const v of all()){
-  const p=+v.p,vis=+v.vis,r=out(v);ps.forEach((s,i)=>vec(r['Probe '+(i+1)+' output (X,Y,Z)']).forEach((x,j)=>close(x,vis*((1-p)*s[j]+p*s[j]*(j===0?1:-1)))));
+  const p=+v.p,vis=+v.vis,r=out(v);ps.forEach((s,i)=>vec(r['Ideal-model probe '+(i+1)+' output (X,Y,Z)']).forEach((x,j)=>close(x,vis*((1-p)*s[j]+p*s[j]*(j===0?1:-1)))));
   const t=vec(r.Translation),cols=['X','Y','Z'].map(k=>vec(r['Column '+k]));
-  ps.forEach((s,i)=>t.forEach((x,j)=>close(x+s.reduce((a,k,l)=>a+k*cols[l][j],0),vec(r['Probe '+(i+1)+' output (X,Y,Z)'])[j])));
+  ps.forEach((s,i)=>t.forEach((x,j)=>close(x+s.reduce((a,k,l)=>a+k*cols[l][j],0),vec(r['Ideal-model probe '+(i+1)+' output (X,Y,Z)'])[j])));
   close(cols[0][0],vis);close(cols[1][1],vis*(1-2*p));close(cols[2][2],vis*(1-2*p));t.forEach(x=>close(x,0));
  }
  assert.equal(guess.choices[guess.answer],'Unchanged');
