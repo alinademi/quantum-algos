@@ -4,6 +4,25 @@ export class InputError extends RangeError {
   constructor(message: string) { super(message); this.name = 'InputError'; }
 }
 
+/** Shared Gaussian-integer syntax. Legacy coordinate pairs remain accepted
+ * where a comma is not the separator between vector entries. */
+export function parseComplexParts(text: string, label: string, digits: number, allowPair = false, bound?: bigint): [bigint, bigint] {
+  const s = text.trim(), integer = '[+-]?\\d{1,' + digits + '}';
+  const both = s.match(new RegExp('^(' + integer + ')\\s*([+-])\\s*(\\d{0,' + digits + '})i$'));
+  const imag = s.match(new RegExp('^([+-]?)(\\d{0,' + digits + '})i$'));
+  const pair = allowPair ? s.match(new RegExp('^(' + integer + ')\\s*,\\s*(' + integer + ')$')) : null;
+  const result: [bigint, bigint] | null =
+    new RegExp('^' + integer + '$').test(s) ? [BigInt(s), 0n] :
+    both ? [BigInt(both[1]), BigInt(both[2] + (both[3] || '1'))] :
+    imag ? [0n, BigInt(imag[1] + (imag[2] || '1'))] :
+    pair ? [BigInt(pair[1]), BigInt(pair[2])] : null;
+  const range = bound === undefined ? 'at most ' + digits + ' digits per part' : 'parts from -' + bound + ' to ' + bound;
+  if (!result) throw new InputError(label + ': enter whole-number coordinates such as 3, i or 3-2i (' + range + ').');
+  if (bound !== undefined && result.some(x => x < -bound || x > bound))
+    throw new InputError(label + ': use real and imaginary parts from -' + bound + ' to ' + bound + '.');
+  return result;
+}
+
 export type MathValues = Record<string, string>;
 export type MathRow = { label: string; value: string };
 export type MathControl = {

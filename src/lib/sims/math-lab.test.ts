@@ -42,3 +42,17 @@ test('a lab must define distinct controls, valid defaults and meaningful rows', 
   assert.match(calculationError(new RangeError('Internal range error')), /^Could not finish/);
   assert.match(calculationError(undefined), /Check your inputs/);
 });
+
+test('every math lab reports only author-written input errors on invalid controls', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const dir = new URL('../../content/stops/', import.meta.url);
+  const files = readdirSync(dir).filter(f => f.endsWith('.mdx') && readFileSync(new URL(f, dir), 'utf8').includes('<MathLab '));
+  assert.ok(files.length >= 40);
+  for (const file of files) {
+    const { mathLab } = await import('./' + file.replace(/\.mdx$/, '.ts'));
+    const start = defaults(mathLab);
+    for (const control of mathLab.controls) {
+      assert.throws(() => runMathLab(mathLab, { ...start, [control.key]: 'not-a-number!?' }), InputError, file + ': ' + control.key);
+    }
+  }
+});
