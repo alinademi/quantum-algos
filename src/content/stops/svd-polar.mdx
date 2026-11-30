@@ -1,0 +1,72 @@
+---
+description: "Factor a complex matrix into unitary changes of basis and nonnegative stretches, and identify its polar factors."
+answer: "Every finite complex matrix A has a singular value decomposition A = UΣV† with unitary U and V and a rectangular nonnegative diagonal Σ. Its polar decomposition separates a positive stretch and a partial isometry."
+myth:
+  claim: "Only diagonalizable square matrices have a singular value decomposition."
+  truth: "The matrix with rows (0, 2) and (0, 0) has only eigenvalue zero and is not diagonalizable, yet its singular values are 2 and 0 and it has an SVD."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/svd-polar.ts';
+
+<Depth level="kid">
+
+Imagine a machine that changes a grid of arrows. Every rule that combines the input numbers by fixed weights can be split into simpler steps. First line up the useful perpendicular directions on the way in. Stretch each by a nonnegative amount, perhaps zero, then line up the output directions. The changes of directions use unit arrows and keep lengths; the stretch numbers tell how much length changes. Even a grid with a different number of input and output slots can be split this way.
+
+For example, a rule taking the vertical coordinate and doubling it into the horizontal slot, with zero in the other slot, has stretch numbers 2 and 0. It loses one direction entirely. Some rules do not have enough special directions to use a single common set of input and output lines, but can still use this split with two different sets.
+
+You can also combine the steps so that the first rule stretches along the special input directions and the next rule just moves the surviving directions without changing their lengths. This is the polar split. The first split, with two sets of directions and stretch numbers, is also how we turn the grid of numbers for two quantum parts into pairs of special directions, one for each part, with shared weights. The arrow picture breaks with complex numbers: the changes of directions can include phase changes, not just turns of arrows on a floor.
+
+</Depth>
+
+<Depth level="student">
+
+For any finite matrix $A$ with complex (including real) entries, the singular value decomposition (SVD) writes $A=U\Sigma V^\dagger$. The unitary matrices $V$ and $U$ contain orthonormal input and output directions; $\Sigma$ contains the nonnegative singular values on its diagonal and zeros elsewhere. This works for rectangular matrices, with $U$ sized for the output and $V$ sized for the input. The singular values are the square roots of the eigenvalues of $A^\dagger A$, keeping the appropriate number of values for the rectangular shape.
+
+For $A=\begin{pmatrix}0&2\\0&0\end{pmatrix}$, an SVD is
+
+$$
+A=I\begin{pmatrix}2&0\\0&0\end{pmatrix}
+\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+$$
+
+This example uses different input and output bases, unlike an ordinary diagonalization. Both eigenvalues of $A$ are zero, but the nonzero matrix cannot be similar to the zero diagonal. It has no eigenbasis, yet its singular values are 2 and 0. The number of nonzero singular values is its rank.
+
+In the polar decomposition $A=WP$, the positive stretch matrix is $P=\sqrt{A^\dagger A}$. The matrix $W$ moves the surviving directions without changing their lengths, and can be chosen to send the lost directions to zero. Here $P$ has rows (0, 0), (0, 2), and this choice of $W$ has rows (0, 1), (0, 0). For a square invertible matrix, $W$ is unitary. For a square singular matrix, it is possible to extend its action on the surviving directions to a unitary matrix, but the extension is not unique.
+
+If a two-part pure state has coefficient matrix $A$ (rows for the first part, columns for the second), its SVD gives the Schmidt decomposition. The singular values are the nonnegative amplitudes of matched pairs of directions; their squares sum to one for a normalized state. The paired directions are the columns of $U$ and the complex-conjugated columns of $V$.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Singular value theorem (Watrous, Section 1.1.3).** For $A\in\mathbb C^{m\times n}$ with finite positive dimensions, there is a full SVD $A=U\Sigma V^\dagger$, with $U\in\mathbb C^{m\times m}$ and $V\in\mathbb C^{n\times n}$ unitary and $\Sigma\in\mathbb R^{m\times n}$ rectangular diagonal. Its $\min(m,n)$ diagonal entries are the singular values $s_1\ge\cdots\ge s_{\min(m,n)}\ge0$. They are the square roots of the eigenvalues of $A^\dagger A$ in descending order, discarding extra zeros if $n>m$.
+
+Indeed $A^\dagger A$ is positive semidefinite. Take an orthonormal eigenbasis $v_j$ of this Gram matrix. For $s_j>0$, define $u_j=Av_j/s_j$; these vectors are orthonormal because $\langle Av_j|Av_k\rangle=\langle v_j|A^\dagger A|v_k\rangle$. This gives the SVD on the nonzero directions. Complete the left basis orthonormally to obtain square $U$. The rank equals the number of positive singular values. Zero singular values must not be used as denominators; the zero matrix has all singular values zero. The singular values are unique in sorted order, but the singular vectors in a repeated eigenspace are not.
+
+The canonical right polar decomposition is
+
+$$
+A=WP,\qquad
+P=(A^\dagger A)^{1/2}=V(\Sigma^\dagger\Sigma)^{1/2}V^\dagger,
+\qquad W=UJ V^\dagger ,
+$$
+
+where $J$ is an $m\times n$ rectangular diagonal matrix with entry one for each positive singular value and zero otherwise. The square root of a positive semidefinite matrix is its unique positive semidefinite square root. Then $W^\dagger W$ is the orthogonal projector onto $(\ker A)^\perp$, so $W$ is a partial isometry, isometric on that subspace and zero on the kernel. If $A$ is square and invertible, $P$ is invertible and $W=AP^{-1}$ is the unique unitary factor. If $A$ is singular and square, a unitary extension of $W$ can act arbitrarily by a unitary between the missing input and output subspaces; for the zero matrix, any unitary works with $P=0$.
+
+For the two-part state $|\psi\rangle=\sum_{ij} A_{ij}|i\rangle|j\rangle$ with unit length, its coefficient matrix SVD gives
+
+$$
+|\psi\rangle=\sum_k s_k|u_k\rangle\otimes|\overline{v_k}\rangle,qquad \sum_k s_k^2=1 .
+$$
+
+The bar means entrywise conjugation in the stated bases. This is the Schmidt decomposition; the complex conjugation on the second factor comes from $V^\dagger$.
+
+</Depth>
+
+Used in [Schmidt decomposition](/learn/schmidt/): the singular values of the coefficient matrix give the matched-pair weights.
+
+<Lab title="Factor a matrix twice" intro="Enter your own 2 by 2 matrix. See its SVD, its canonical polar factors, and the matrix rebuilt both ways." model="Math calculation" notShown="The calculation uses 2 by 2 complex integer matrices; general rectangular SVDs are covered in the text.">
+  <MathLab id="svd-polar" lab={mathLab} />
+</Lab>
