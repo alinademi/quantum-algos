@@ -1097,7 +1097,6 @@ Rules:
 | hamiltonian-learning | anshu-2021-learning | Full paper: sample-efficient learning of many-body systems | https://arxiv.org/abs/2004.07266 |
 | hhl | harrow-2009-linear-systems | Full paper: Quantum algorithm for solving linear systems of equations | https://arxiv.org/abs/0811.3171 |
 | hhl | dewolf-notes | Section 10.2, The basic HHL algorithm for linear systems | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=96 |
-| hhl | lin-2022-notes | Section 4.3, HHL algorithm for solving linear systems of equations | https://arxiv.org/abs/2201.08309 |
 | hhl | aaronson-2015-fineprint | Full article: the caveats of HHL | https://www.scottaaronson.com/papers/qml.pdf |
 | linear-solvers | dalzell-2023-survey | Section 18, Quantum linear system solvers | https://arxiv.org/abs/2310.03011 |
 | linear-solvers | lin-2022-notes | Section 8.4, Application: Solve linear systems of equations | https://arxiv.org/abs/2201.08309 |
@@ -1222,7 +1221,6 @@ Rules:
 | polynomial-method | beals-2001-polynomials | Full paper: quantum lower bounds by polynomials | https://arxiv.org/abs/quant-ph/9802049 |
 | adversary-method | spalek-2006-adversary | Certificate complexity barrier for total functions | https://arxiv.org/abs/quant-ph/0409116 |
 | adversary-method | hoyer-2006-weights | Full paper: Signed adversary weights | https://arxiv.org/abs/quant-ph/0611054 |
-| adversary-method | reichardt-2010-reflections | Full paper: Tight general adversary bound | https://arxiv.org/abs/1005.1601 |
 | adversary-method | dewolf-notes | Section 12.1, The generalized adversary bound | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=111 |
 | speedup-needs-structure | beals-2001-polynomials | Section 5, Polynomial relation between classical and quantum complexity | https://arxiv.org/abs/quant-ph/9802049 |
 | oracle-separations | bernstein-1997-complexity | Section 8.4, Fourier Sampling and the power of QTMs | https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=45 |
@@ -1235,7 +1233,6 @@ Rules:
 | model-equivalence | aharonov-2007-adiabatic | Full paper: adiabatic equals circuit model | https://arxiv.org/abs/quant-ph/0405098 |
 | bqp-complete | lloyd-1996-simulation | Efficient simulation of local quantum systems | https://fab.cba.mit.edu/classes/862.22/notes/computation/Lloyd-1996.pdf#page=1 |
 | bqp-complete | wocjan-2006-bqpcomplete | Full paper: several natural BQP-complete problems | https://arxiv.org/abs/quant-ph/0606179 |
-| bqp-complete | childs-notes | Section 16.6, Quality of approximation (Jones polynomial is BQP-complete) | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=77 |
 | bqp-complete | aharonov-2009-jones | Full paper: Jones polynomial algorithm | https://arxiv.org/abs/quant-ph/0511096 |
 | dqc1 | complexity-zoo | DQC1: Deterministic Quantum Computing with 1 Clean Bit | https://complexityzoo.net/Complexity_Zoo:D#dqc1 |
 | dqc1 | knill-1998-dqc1 | Full paper: the power of one bit of quantum information | https://arxiv.org/abs/quant-ph/9802037 |
@@ -1250,7 +1247,6 @@ Rules:
 | postbqp | complexity-zoo | PostBQP: BQP With Postselection | https://complexityzoo.net/Complexity_Zoo:P#postbqp |
 | postbqp | bremner-2011-iqp | Full paper: postselection and IQP sampling hardness | https://arxiv.org/abs/1005.1407 |
 | supremacy-arguments | aaronson-2013-linear-optics | Exact boson sampling and the polynomial hierarchy | https://arxiv.org/abs/1011.3245 |
-| supremacy-arguments | harrow-2017-supremacy | Section: Complexity-theoretic basis for quantum supremacy | https://arxiv.org/abs/1809.07442 |
 | supremacy-arguments | hangleiter-2023-sampling | Full review: computational advantage of quantum random sampling | https://arxiv.org/abs/2206.04079 |
 | supremacy-arguments | bouland-2019-rcs | Full paper: complexity of random circuit sampling | https://arxiv.org/abs/1803.04402 |
 | proofs-of-quantumness | brakerski-2021-quantumness | Full paper: cryptographic test of quantumness | https://arxiv.org/abs/1804.00640 |
