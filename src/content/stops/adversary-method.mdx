@@ -1,0 +1,35 @@
+---
+description: "Bound queries by comparing inputs with different answers."
+answer: "The general signed-weight adversary bound characterizes bounded-error quantum query complexity up to constants and matches optimal span-program complexity."
+myth:
+  claim: "Only positive weights are useful in a query lower bound."
+  truth: "Signed weights give a tight general characterization."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/adversary-method.ts';
+
+<Depth level="kid">
+
+A detective compares an empty row of boxes with rows each hiding one coin. A peek can settle only one difference. Weighting all the possible pairs shows how difficult telling them apart is. The picture breaks because in the real math even negative weights help.
+
+</Depth>
+
+<Depth level="student">
+
+Compare quantum states resulting from inputs with different answers. For OR on four bits, compare 0000 with each single-one string. Four edges of weight 1 have a combined matrix norm of 2; each bit query sees only one edge, norm 1. The ratio 2 generalizes to √n, matching [search](/learn/bbbv/). Signed weights extend this to a tight bound up to constants and an equivalent span-program measure. This is not a runtime bound.
+
+</Depth>
+
+<Depth level="engineer">
+
+For f on a subset of {0,1}ⁿ let Γ be real symmetric with Γₓᵧ=0 whenever f(x)=f(y), and Δᵢ[x,y]=1 if xᵢ≠yᵢ, else 0. The general bound is $\operatorname{Adv}^{\pm}(f)=\max_{\Gamma\ne0}\|\Gamma\|/\max_i\|\Gamma\circ\Delta_i\|$, with operator norm and entrywise product ◦. For constant bounded error Q(f)=Θ(Adv±(f)), equivalent to optimal span-program complexity (de Wolf §12.1, Reichardt 2011). On an OR star with edge vector w, Γ has off-diagonal blocks w and wᵀ, eigenvalues ±‖w‖₂ and zeros. Γ◦Δᵢ retains edge i, norm |wᵢ|. The ratio is ≤√n, attained by equal nonzero weights. The restricted star gives a lower bound; it is not a general optimizer.
+
+</Depth>
+
+<Lab title="Weigh the OR star" intro="Compute the spectral norm ratio for two weight choices." model="Exact calculation" notShown="A general adversary optimizer or span-program construction.">
+  <Guess {...guess} />
+  <MathLab id="adversary-method" lab={mathLab} />
+</Lab>
