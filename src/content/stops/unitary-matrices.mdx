@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/unitary-matrices.ts';
+import { mathLab, guess } from '../../lib/sims/unitary-matrices.ts';
 
 <Depth level="kid">
 
@@ -35,7 +36,7 @@ $$
 
 Their product is the identity. Apply $U$ to $(3,4)^T$ to get $(3,4i)^T$: both have length $5$. Apply $U^\dagger$ to the result to get the original vector back. The inner product with $(1,0)^T$ before the map is $3$; the inner product of the two transformed vectors is still $3$.
 
-Unitary maps preserve every inner product, not just every length. So they preserve the angles defined by those products too. The zero vector has length zero and no angle with another vector. A square matrix whose columns each have length one but are not orthogonal can fail this test.
+Unitary maps preserve every inner product, not just every length. So they preserve the angles defined by those products too. The zero vector has length zero and no angle with another vector. A square matrix whose columns each have length one but are not orthogonal fails this test.
 
 </Depth>
 
@@ -64,5 +65,6 @@ See de Wolf's Quantum Computing lecture notes, Appendix A.4, and Zwiebach's Line
 Used in [gates](/learn/gates/) and [rotation gates](/learn/rotations/), where ideal gate matrices preserve the state vector's length and their conjugate transposes undo them.
 
 <Lab title="Check and undo a matrix" intro="Enter a complex integer numerator matrix, a positive common denominator and two columns. Check U†U, apply U and U†, and compare lengths and inner products exactly." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="unitary-matrices" lab={mathLab} />
 </Lab>

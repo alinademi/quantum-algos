@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { adjoint, g, multiply, type GMatrix } from './conjugate-transpose.ts';
-import { unitaryStudy, mathLab } from './unitary-matrices.ts';
+import { guess, unitaryStudy, mathLab } from './unitary-matrices.ts';
 import { runMathLab, defaults } from './math-lab.ts';
 import { rng } from '../quantum.ts';
 
@@ -66,4 +66,8 @@ test('Controls accept varied sizes and zero vectors, reject bad denominators and
   for (const a of ['1 1', '1 2; 3', 'a'])
     assert.throws(() => runMathLab(mathLab, { ...defaults(mathLab), a }));
   assert.throws(() => runMathLab(mathLab, { ...defaults(mathLab), x: '1 2' }), RangeError);
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "25");
 });

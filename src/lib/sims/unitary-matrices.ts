@@ -1,6 +1,7 @@
+import { makeGuess } from '../guess.ts';
 // Check a rational complex matrix exactly using a Gaussian integer numerator A.
-import { InputError, type MathLab } from './math-lab.ts';
-import { type G, type GMatrix, adjoint, multiply, g, formatG, formatMatrix, parseGaussianMatrix } from './conjugate-transpose.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
+import { type G, type GMatrix, adjoint, multiply, g, formatG, formatGOver, formatMatrix, parseGaussianMatrix } from './conjugate-transpose.ts';
 
 export function unitaryStudy(a: GMatrix, d: bigint, x: GMatrix, y: GMatrix) {
   if (d <= 0n) throw new InputError('The common denominator must be a positive whole number.');
@@ -20,12 +21,11 @@ export function unitaryStudy(a: GMatrix, d: bigint, x: GMatrix, y: GMatrix) {
 }
 
 const matrixOver = (m: GMatrix, d: bigint) => d === 1n ? formatMatrix(m) : '(' + formatMatrix(m) + ') / ' + d;
-const complexOver = (z: G, d: bigint) =>
-  z.re % d === 0n && z.im % d === 0n ? formatG(g(z.re / d, z.im / d)) : '(' + formatG(z) + ') / ' + d;
+const complexOver = formatGOver;
 
 export const mathLab: MathLab = {
   controls: [
-    { key: 'a', label: 'Numerator matrix A', initial: '3 -4; 4 3', hint: 'Square matrix, up to three rows. Space between entries, semicolon between rows. Use real,imaginary for complex entries.' },
+    { key: 'a', label: 'Numerator matrix A', initial: '3 -4; 4 3', hint: 'Square matrix, up to three rows. Space between entries, semicolon between rows. Use complex integers such as i or 2-i.' },
     { key: 'd', label: 'Denominator d (U = A/d)', initial: '5', hint: 'A positive whole number up to 1000.' },
     { key: 'x', label: 'Vector x (column)', initial: '3; 4', hint: 'Semicolons between entries. Same number of rows as U.' },
     { key: 'y', label: 'Vector y (column)', initial: '1; 0', hint: 'A second complex integer column of the same size.' },
@@ -33,7 +33,7 @@ export const mathLab: MathLab = {
   run: ({ a, d, x, y }) => {
     if (!/^\d{1,4}$/.test(d.trim()) || BigInt(d) < 1n || BigInt(d) > 1000n)
       throw new InputError('Enter a whole denominator from 1 to 1000.');
-    const A = parseGaussianMatrix(a), X = parseGaussianMatrix(x), Y = parseGaussianMatrix(y), D = BigInt(d);
+    const A = parseGaussianMatrix(a, "Numerator matrix A"), X = parseGaussianMatrix(x, "Vector x"), Y = parseGaussianMatrix(y, "Vector y"), D = BigInt(d);
     const s = unitaryStudy(A, D, X, Y);
     return [
       { label: 'U = A/d', value: matrixOver(A, D) },
@@ -49,3 +49,12 @@ export const mathLab: MathLab = {
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Squared length after U")?.value;
+const guessChoices = ["625", "25", "5"] as const;
+export const guess = makeGuess({
+  question: "Starting with x = (3, 4)ᵀ, what is the squared length after applying U = A/5?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "The starting U is unitary: dividing A by 5 removes its stretching, so the squared length stays 3² + 4² = 25.",
+});
