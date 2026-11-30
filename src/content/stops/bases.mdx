@@ -1,18 +1,20 @@
 ---
 description: "Learn how the measurement basis changes a qubit’s outcome probabilities, including the X and Y bases."
-answer: "Measuring a qubit in another basis asks it a different two-answer question. The result is one of two opposite points on the Bloch sphere, such as |+⟩ or |−⟩ instead of |0⟩ or |1⟩, and the same state gives different odds in different bases."
+answer: "An ideal two-outcome projective measurement in another orthonormal basis asks a qubit a different two-answer question. The result is one of two opposite points on the Bloch sphere, such as |+⟩ or |−⟩ instead of |0⟩ or |1⟩, and the same state gives different odds in different bases."
 myth:
   claim: "Measuring a qubit tells you what state it was in."
-  truth: "It gives one of the two answers your basis allows, nothing more. A qubit started as |0⟩ and one started as |+⟩ can both give 0, so one shot cannot tell them apart."
+  truth: "An ideal basis measurement gives one of the two answers your basis allows, nothing more. A qubit started as |0⟩ and one started as |+⟩ can both give 0, so one shot cannot tell them apart."
 ---
 import Depth from '../../components/stop/Depth.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/bases.ts';
 import Lab from '../../components/stop/Lab.astro';
 import BasisMeter from '../../components/tools/BasisMeter.astro';
 
 <Depth level="kid">
 A measurement is a question with only two answers. "Up or down?" is one question. "Left or right?" is another. Picking the question is picking a basis.
 
-Picture a qubit that started as 0 as an arrow pointing up. Ask "up or down?" and it says up, every time. Ask "left or right?" and it says left or right at random, half and half. After it answers, it points the way it said.
+Picture a qubit that started as 0 as an arrow pointing up. Ask "up or down?" and it says up, every time. Ask "left or right?" and it says left or right at random, half and half. In an ideal projective measurement, after it answers, it points the way it said.
 
 In a quantum circuit, the usual question is "up or down?". To ask another one, you turn the qubit first, then ask. Turn it back after, if you want it to point the way it said.
 
@@ -30,7 +32,7 @@ A circuit's standard measurement is in the Z basis and reads 0 or 1. To measure 
 </Depth>
 
 <Depth level="engineer">
-A measurement in an orthonormal basis $\{|b_0\rangle, |b_1\rangle\}$ gives outcome $k$ with probability $p_k = |\langle b_k|\psi\rangle|^2$ and leaves the qubit in $|b_k\rangle$. The [standard measurement](/learn/measurement/) is the Z basis $\{|0\rangle, |1\rangle\}$. The X and Y bases are the eigenbases of the Pauli matrices $X$ and $Y$:
+An ideal projective (Lüders) measurement of a pure state in an orthonormal basis $\{|b_0\rangle, |b_1\rangle\}$ gives outcome $k$ with probability $p_k = |\langle b_k|\psi\rangle|^2$ and, for a possible outcome, leaves the qubit in $|b_k\rangle$. The [standard measurement](/learn/measurement/) is the Z basis $\{|0\rangle, |1\rangle\}$. The X and Y bases are the eigenbases of the Pauli matrices $X$ and $Y$:
 
 $$
 |{\pm}\rangle = \tfrac{1}{\sqrt{2}}\left(|0\rangle \pm |1\rangle\right),
@@ -40,7 +42,7 @@ $$
 |{\pm i}\rangle = \tfrac{1}{\sqrt{2}}\left(|0\rangle \pm i|1\rangle\right).
 $$
 
-Orthogonal states sit at opposite points of the [Bloch sphere](/learn/bloch/), so every orthonormal qubit basis is an axis, with unit vector $\hat n$ pointing to $|b_0\rangle$. (A general measurement, a [POVM](/learn/povm/), need not be an axis.) For a state with Bloch vector $\vec r$,
+Orthogonal states sit at opposite points of the [Bloch sphere](/learn/bloch/), so every orthonormal qubit basis is an axis, with unit vector $\hat n$ pointing to $|b_0\rangle$. (A general measurement, a [POVM](/learn/povm/), need not be an axis or have two outcomes; the post-measurement state depends on its instrument.) For a state with Bloch vector $\vec r$,
 
 $$
 p_0 = \frac{1 + \vec r \cdot \hat n}{2},
@@ -52,5 +54,6 @@ To measure in $\{|b_0\rangle, |b_1\rangle\}$ with only a Z measurement, apply $U
 </Depth>
 
 <Lab title="Ask one qubit different questions" intro="Pick a start state and a basis, then measure fresh copies. Keep the state, change only the basis, and watch the odds change." model="Sampled from ideal model">
+  <Guess {...guess} />
   <BasisMeter />
 </Lab>

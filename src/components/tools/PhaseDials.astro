@@ -23,7 +23,7 @@ const sliders = [
       <figcaption>Bloch sphere from above</figcaption>
     </figure>
   </div>
-  <p class="ket"><code>|ψ⟩ = <span data-size-a>0.71</span>·e<sup>i<span data-ket-a>0</span>°</sup>|0⟩ + <span data-size-b>0.71</span>·e<sup>i<span data-ket-b>0</span>°</sup>|1⟩</code></p>
+  <p class="ket"><code>|ψ⟩ ≈ <span data-size-a>0.71</span>·e<sup>i<span data-ket-a>0</span>°</sup>|0⟩ + <span data-size-b>0.71</span>·e<sup>i<span data-ket-b>0</span>°</sup>|1⟩</code></p>
   <p class="key">These are pictures of the state, not things you can measure. Each amplitude is an arrow on the complex plane: right is +1, up is +i, and the ring is size 1. On the second dial, the faint arrow copies the amplitude of 0, and the arc from it is the relative phase. On the Bloch sphere seen from above (from the 0 pole), the right edge is |+⟩, the left edge is |−⟩ and the top edge is |+i⟩.</p>
 
   <div class="tool-controls">
@@ -60,7 +60,7 @@ const sliders = [
 
 <script>
   import { arg, type C } from '../../lib/quantum.ts';
-  import { SHOTS, prepare, oddsNow, oddsAfterH, blochTop, polar, relativeDeg, zeros, pileGrid, globalText, relativeText, readout } from '../../lib/sims/phase.ts';
+  import { SHOTS, prepare, sliderOdds, blochTop, polar, relativeDeg, zeros, pileGrid, globalText, relativeText, readout } from '../../lib/sims/phase.ts';
   import { fit, palette, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
   type Pane = { c: HTMLCanvasElement; ctx: CanvasRenderingContext2D | null; w: number; h: number };
@@ -158,7 +158,7 @@ const sliders = [
       }
 
       function update() {
-        const s = prepare(g, r), pNow = oddsNow(s)[0], pH = oddsAfterH(s)[0];
+        const s = prepare(g, r), pNow = 0.5, pH = sliderOdds(r)[0];
         const zNow = zeros(usNow, pNow, shown), zH = zeros(usH, pH, shown);
         const a = polar(s[0]), b = polar(s[1]);
         $('[data-deg-a]').textContent = `${a.deg}°`; $('[data-deg-b]').textContent = `${b.deg}°`;
@@ -179,7 +179,7 @@ const sliders = [
         timer = window.setTimeout(() => {
           if (shown < SHOTS) return;
           const s = prepare(g, r);
-          say.textContent = readout(g, r, zeros(usNow, oddsNow(s)[0]), zeros(usH, oddsAfterH(s)[0]));
+          say.textContent = readout(g, r, zeros(usNow, 0.5), zeros(usH, sliderOdds(r)[0]));
         }, 350);
       };
 

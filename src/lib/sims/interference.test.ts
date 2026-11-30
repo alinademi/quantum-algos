@@ -285,3 +285,6 @@ test('one way blocked: zero the other middle amplitude (no renormalizing), then 
     for (const x of results) close(p[x], s.alone(d, x, open));
   }
 });
+
+import { guess as auditGuess } from "./interference.ts";
+test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "1"));

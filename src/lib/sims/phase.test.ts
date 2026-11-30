@@ -279,3 +279,6 @@ test('Text: controlled RZ(p) = controlled P(p), then P(-p/2) on the control, for
     viaRz.forEach((a, i) => closeC(a, viaP[i]));
   }
 });
+
+import { guess as auditGuess } from "./phase.ts";
+test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "Always 1"));

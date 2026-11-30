@@ -138,7 +138,7 @@ export const expected = (n: number, p: number): number => n * p;
 
 /** Whole-percent odds of b0 and b1. They add to 100, and never show a false 0% or 100%. */
 export function oddsText(p0: number): [string, string] {
-  const p = clean(p0);
+  const p = p0;
   if (p === 1) return ['100%', '0%'];
   if (p === 0) return ['0%', '100%'];
   if (p > 0.99) return ['over 99%', 'under 1%'];
@@ -193,3 +193,6 @@ export function arc(u: Vec3, w: Vec3, k: number): Vec3[] {
 
 /** Bloch vector of a start state, for the picture. */
 export const point = (id: StateId): Vec3 => bloch(startState(id));
+
+import { makeGuess } from "../guess.ts";
+export const guess = makeGuess({question: "Start in |0⟩ and measure in the X basis. What is the chance of the + result?", choices: ["0%", "50%", "100%"], answer: Math.round(odds(startState("0"),NAMED.X)[0]*100)===50 ? 1 : 0, why: "The squared overlap with |+⟩ is one half."});

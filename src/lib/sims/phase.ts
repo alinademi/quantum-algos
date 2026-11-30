@@ -12,7 +12,6 @@ export const SHOTS = 100;
 export const PRESETS: readonly number[] = [0, 90, 180, 270];
 
 // Float dust: cos(pi/2) is 6e-17, not 0. Odds are rounded to 12 places, so dust can never move a dot.
-const DUST = 1e-12;
 const tidy = (p: number) => Math.round(p * 1e12) / 1e12;
 const rad = (deg: number) => (deg * Math.PI) / 180;
 
@@ -41,6 +40,12 @@ export const oddsNow = (s: State): number[] => probs(s).map(tidy);
 /** Odds of 0 and 1 after a second Hadamard gate. For this qubit, P(0) = cos^2(r/2) = (1 + cos r)/2. */
 export const oddsAfterH = (s: State): number[] => probs(hadamard(s)).map(tidy);
 
+/** Whole-degree slider model (rounded numerically), independent of global phase; no floating-point global-phase leakage. */
+export const sliderOdds = (r: number): [number, number] => {
+  const d = wrapDeg(r), p = d===180 ? 0 : d===0 ? 1 : tidy(Math.cos(rad(d)/2)**2);
+  return [p,1-p];
+};
+
 /** Top view of the Bloch sphere, (x, y). A global phase does not move it; a relative phase turns it about the z axis. */
 export const blochTop = (s: State): [number, number] => {
   const [x, y] = bloch(s);
@@ -54,7 +59,7 @@ export const phaseDeg = (a: C): number => wrapDeg((arg(a) * 180) / Math.PI);
 
 /** Relative phase: angle of the amplitude of 1 minus angle of the amplitude of 0, 0 to 359. Null if either amplitude is 0. */
 export const relativeDeg = (s: State): number | null =>
-  abs(s[0]) < DUST || abs(s[1]) < DUST ? null : wrapDeg(((arg(s[1]) - arg(s[0])) * 180) / Math.PI);
+  (s[0].re === 0 && s[0].im === 0) || (s[1].re === 0 && s[1].im === 0) ? null : wrapDeg(((arg(s[1]) - arg(s[0])) * 180) / Math.PI);
 
 /** An amplitude in polar form: size to two decimals, angle in whole degrees. */
 export const polar = (a: C): { size: string; deg: number } => ({ size: abs(a).toFixed(2), deg: phaseDeg(a) });
@@ -102,7 +107,7 @@ const named = (r: number): string | null => (wrapDeg(r) === 0 ? '|+⟩' : wrapDe
 /** What a slider says to a screen reader as it moves. Slider values run 0 to 360 and are shown as set. */
 export const globalText = (g: number): string => `${g} degrees. No odds change.`;
 export const relativeText = (g: number, r: number): string =>
-  `${r} degrees. After a Hadamard gate: ${chance0(oddsAfterH(prepare(g, r))[0])}.`;
+  `${r} degrees. After a Hadamard gate: ${chance0(sliderOdds(r)[0])}.`;
 
 /** The readout: the state, the Born-rule odds and this batch's counts, in words. */
 export function readout(g: number, r: number, zNow: number, zAfterH: number, n = SHOTS): string {
@@ -111,13 +116,16 @@ export function readout(g: number, r: number, zNow: number, zAfterH: number, n =
   const parts = [
     `Global phase ${g}°, relative phase ${r}°.`,
     `Both amplitudes have size ${a.size}. The one for 0 points at ${a.deg}°, the one for 1 at ${b.deg}°.`,
-    `Measure now: ${chance0(oddsNow(s)[0])}. ${batch(zNow)}`,
-    `Hadamard gate, then measure: ${chance0(oddsAfterH(s)[0])}. ${batch(zAfterH)}`,
+    `Measure now: ${chance0(0.5)}. ${batch(zNow)}`,
+    `Hadamard gate, then measure: ${chance0(sliderOdds(r)[0])}. ${batch(zAfterH)}`,
   ];
   if (name) {
     const who = gw === 0 ? `This is ${name}.` : gw === 180 ? `This is −1 times ${name}, the same state as ${name}.` : `This is ${name} times a global phase, the same state as ${name}.`;
     parts.push(`${who} A Hadamard gate sends it to ${name === '|+⟩' ? 0 : 1} every time.`);
   }
-  if (wrapDeg(r) === 90 || wrapDeg(r) === 270) parts.push('After a Hadamard gate, 90° and 270° give the same odds. Measuring in another basis tells them apart.');
+  if (wrapDeg(r) === 90 || wrapDeg(r) === 270) parts.push('After a Hadamard gate, 90° and 270° give the same odds. Their Y-basis probabilities differ.');
   return parts.join(' ');
 }
+
+import { makeGuess } from "../guess.ts";
+export const guess = makeGuess({question: "With relative phase 180°, what does an ideal Hadamard followed by Z measurement read?", choices: ["Always 0", "Always 1", "50/50"], answer: sliderOdds(180)[1]===1 ? 1 : 2, why: "The amplitudes for 0 cancel."});

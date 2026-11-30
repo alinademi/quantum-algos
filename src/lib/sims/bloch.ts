@@ -18,7 +18,7 @@ export const wrap = (deg: number): number => ((deg % 360) + 360) % 360;
 
 /** The state at polar angle theta (0 to 180, down from |0⟩) and azimuth phi (around from |+⟩ toward |+i⟩), in degrees. */
 export const stateAt = (theta: number, phi: number): State =>
-  fromBloch(theta * RAD, phi * RAD).map((a) => c(clean(a.re), clean(a.im)));
+  theta === 0 ? [c(1),c(0)] : theta === 180 ? [c(0),c(Math.cos(phi*RAD),Math.sin(phi*RAD))] : fromBloch(theta*RAD,phi*RAD);
 
 /** The point for (theta, phi) in degrees, from the angles: (sin θ cos φ, sin θ sin φ, cos θ). */
 export function point(theta: number, phi: number): Vec {
@@ -37,9 +37,9 @@ export const odds = (theta: number, phi: number): [number, number] => {
 
 /** The angles of any one-qubit pure state, in degrees, after its global phase is dropped. At a pole phi has no meaning; it is set to 0. */
 export function angles(s: State): Angles {
-  const [a, b] = normalize(s), ra = abs(a), rb = abs(b);
+  const [a, b] = normalize(s), ra = Math.hypot(a.re,a.im), rb = Math.hypot(b.re,b.im);
   const theta = (2 * Math.atan2(rb, ra)) / RAD;
-  return { theta, phi: ra < 1e-9 || rb < 1e-9 ? 0 : wrap((arg(b) - arg(a)) / RAD) };
+  return { theta, phi: ra === 0 || rb === 0 ? 0 : wrap((arg(b) - arg(a)) / RAD) };
 }
 
 /** The six states on the axes. */
@@ -93,7 +93,7 @@ export function amp(z: C): string {
 /** The ket, e.g. "|ψ⟩ = 0.87|0⟩ + (0.35 + 0.35i)|1⟩". The amplitude of 0 is cos(θ/2), never negative. */
 export function ket(theta: number, phi: number): string {
   const [a, b] = stateAt(theta, phi), B = amp(b), neg = B.startsWith(MINUS);
-  return `|ψ⟩ = ${amp(a)}|0⟩ ${neg ? MINUS : '+'} ${neg ? B.slice(1) : B}|1⟩`;
+  return `|ψ⟩ ≈ ${amp(a)}|0⟩ ${neg ? MINUS : '+'} ${neg ? B.slice(1) : B}|1⟩`;
 }
 
 /** The point as text: "(0.61, 0.61, 0.50)". */
@@ -101,8 +101,8 @@ export const vecText = (v: Vec): string => `(${v.map(num).join(', ')})`;
 
 /** Whole-percent odds of 0 and of 1. They add to 100, and a real chance is never shown as 0% or 100%. */
 export function percents(p0: number): [string, string] {
-  if (p0 >= 1 - DUST) return ['100%', '0%'];
-  if (p0 <= DUST) return ['0%', '100%'];
+  if (p0 >= 1) return ['100%', '0%'];
+  if (p0 <= 0) return ['0%', '100%'];
   if (p0 > 0.99) return ['over 99%', 'under 1%'];
   if (p0 < 0.01) return ['under 1%', 'over 99%'];
   const a = Math.round(p0 * 100);
@@ -166,3 +166,6 @@ export function spherePoints(n: number): Vec[] {
     return [r * Math.cos(k * turn), r * Math.sin(k * turn), z] as Vec;
   });
 }
+
+import { makeGuess } from "../guess.ts";
+export const guess = makeGuess({question: "What is the chance of 0 for a pure state on the equator?", choices: ["0%", "50%", "100%"], answer: Math.round(odds(90,0)[0]*100)===50 ? 1 : 0, why: "The height is zero and the two squared amplitudes are equal."});

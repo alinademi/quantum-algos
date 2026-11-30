@@ -235,7 +235,7 @@ test('odds text: adds to 100, never a false 0% or 100%', () => {
   assert.deepEqual(b.oddsText(1), ['100%', '0%']);
   assert.deepEqual(b.oddsText(0), ['0%', '100%']);
   assert.deepEqual(b.oddsText(0.5), ['50%', '50%']);
-  assert.deepEqual(b.oddsText(1 - 1e-16), ['100%', '0%']);
+  assert.deepEqual(b.oddsText(1 - 1e-16), ['over 99%', 'under 1%']);
   assert.deepEqual(b.oddsText(0.995), ['over 99%', 'under 1%']);
   assert.deepEqual(b.oddsText(0.004), ['under 1%', 'over 99%']);
   assert.deepEqual(b.oddsText(0.125), ['13%', '87%']);
@@ -333,3 +333,6 @@ test('Text: measure |0> in X, then in Z: the Z result is now 50/50', () => {
     close(p[0], 0.5); close(p[1], 0.5);
   }
 });
+
+import { guess as auditGuess } from "./bases.ts";
+test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "50%"));

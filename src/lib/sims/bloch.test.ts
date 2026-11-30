@@ -207,15 +207,15 @@ test('amp: real, imaginary and complex amplitudes', () => {
 });
 
 test('ket: known states', () => {
-  assert.equal(b.ket(0, 0), '|ψ⟩ = 1.00|0⟩ + 0.00|1⟩');
-  assert.equal(b.ket(0, 200), '|ψ⟩ = 1.00|0⟩ + 0.00|1⟩');
-  assert.equal(b.ket(180, 0), '|ψ⟩ = 0.00|0⟩ + 1.00|1⟩');
-  assert.equal(b.ket(90, 0), '|ψ⟩ = 0.71|0⟩ + 0.71|1⟩');
-  assert.equal(b.ket(90, 180), '|ψ⟩ = 0.71|0⟩ − 0.71|1⟩');
-  assert.equal(b.ket(90, 90), '|ψ⟩ = 0.71|0⟩ + 0.71i|1⟩');
-  assert.equal(b.ket(90, 270), '|ψ⟩ = 0.71|0⟩ − 0.71i|1⟩');
-  assert.equal(b.ket(60, 45), '|ψ⟩ = 0.87|0⟩ + (0.35 + 0.35i)|1⟩');
-  assert.equal(b.ket(120, 225), '|ψ⟩ = 0.50|0⟩ + (−0.61 − 0.61i)|1⟩');
+  assert.equal(b.ket(0, 0), '|ψ⟩ ≈ 1.00|0⟩ + 0.00|1⟩');
+  assert.equal(b.ket(0, 200), '|ψ⟩ ≈ 1.00|0⟩ + 0.00|1⟩');
+  assert.equal(b.ket(180, 0), '|ψ⟩ ≈ 0.00|0⟩ + 1.00|1⟩');
+  assert.equal(b.ket(90, 0), '|ψ⟩ ≈ 0.71|0⟩ + 0.71|1⟩');
+  assert.equal(b.ket(90, 180), '|ψ⟩ ≈ 0.71|0⟩ − 0.71|1⟩');
+  assert.equal(b.ket(90, 90), '|ψ⟩ ≈ 0.71|0⟩ + 0.71i|1⟩');
+  assert.equal(b.ket(90, 270), '|ψ⟩ ≈ 0.71|0⟩ − 0.71i|1⟩');
+  assert.equal(b.ket(60, 45), '|ψ⟩ ≈ 0.87|0⟩ + (0.35 + 0.35i)|1⟩');
+  assert.equal(b.ket(120, 225), '|ψ⟩ ≈ 0.50|0⟩ + (−0.61 − 0.61i)|1⟩');
 });
 
 test('vecText: the point to two decimals', () => {
@@ -310,3 +310,6 @@ test('spherePoints: n points on the unit sphere, spread with no lean to one side
   const mean = [0, 1, 2].map((k) => ps.reduce((t, v) => t + v[k], 0) / ps.length);
   mean.forEach((m) => assert.ok(Math.abs(m) < 0.01));
 });
+
+import { guess as auditGuess } from "./bloch.ts";
+test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "50%"));

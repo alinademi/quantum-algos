@@ -6,6 +6,8 @@ myth:
   truth: "That holds only for a global phase. |+⟩ and |−⟩ differ by a relative phase and both give 50/50, yet after a Hadamard gate |+⟩ always gives 0 and |−⟩ always gives 1."
 ---
 import Depth from '../../components/stop/Depth.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/phase.ts';
 import Lab from '../../components/stop/Lab.astro';
 import PhaseDials from '../../components/tools/PhaseDials.astro';
 
@@ -39,7 +41,7 @@ On the [Bloch sphere](/learn/bloch/), changing the relative phase turns the poin
 
 A one-qubit state is $|\psi\rangle = \alpha|0\rangle + \beta|1\rangle$ with $|\alpha|^2 + |\beta|^2 = 1$.
 
-**Global phase.** For any real $\gamma$, the state $e^{i\gamma}|\psi\rangle$ gives $|\langle a|e^{i\gamma}\psi\rangle|^2 = |\langle a|\psi\rangle|^2$ for every outcome $a$ of every measurement, and no gate removes the factor: $U e^{i\gamma}|\psi\rangle = e^{i\gamma} U|\psi\rangle$. No experiment tells the two apart, so they are the same physical state. Pull out the phase of $\alpha$:
+**Global phase.** For any real $\gamma$, the state $e^{i\gamma}|\psi\rangle$ gives $|\langle a|e^{i\gamma}\psi\rangle|^2 = |\langle a|\psi\rangle|^2$ for every rank-one projective outcome $a$, and no gate removes the factor: $U e^{i\gamma}|\psi\rangle = e^{i\gamma} U|\psi\rangle$. For general POVM effects $E_a$, the probability $\langle\psi|E_a|\psi\rangle$ is also unchanged because the phases cancel. No experiment tells the two apart, so they are the same physical state. When $\alpha\ne 0$, pull out its phase (otherwise use the phase of $\beta$):
 
 $$
 |\psi\rangle = e^{i\gamma}\left(\cos\tfrac{\theta}{2}\,|0\rangle + e^{i\varphi}\sin\tfrac{\theta}{2}\,|1\rangle\right)
@@ -53,12 +55,13 @@ $$
 \Pr(0) = \left|\frac{1 + e^{i\varphi}}{2}\right|^2 = \cos^2\frac{\varphi}{2}
 $$
 
-So $\varphi = 0$ ($|+\rangle$) always gives 0 and $\varphi = \pi$ ($|-\rangle$) always gives 1. This $X$-basis test sees only $\cos\varphi$, so $\varphi$ and $-\varphi$ give the same odds. The $Y$ basis tells them apart: measured in the $Y$ basis, this state gives $|{+i}\rangle = (|0\rangle + i|1\rangle)/\sqrt{2}$ with probability $(1 + \sin\varphi)/2$ ([other bases](/learn/bases/)).
+So $\varphi = 0$ ($|+\rangle$) always gives 0 and $\varphi = \pi$ ($|-\rangle$) always gives 1. This $X$-basis test sees only $\cos\varphi$, so $\varphi$ and $-\varphi$ give the same odds. The $Y$ basis distinguishes their probabilities when $\sin\varphi\ne0$ (not necessarily a single shot): measured in the $Y$ basis, this state gives $|{+i}\rangle = (|0\rangle + i|1\rangle)/\sqrt{2}$ with probability $(1 + \sin\varphi)/2$ ([other bases](/learn/bases/)).
 
 A phase on a whole gate is global too: $R_z(\varphi) = e^{-i\varphi/2}P(\varphi)$ acts just like $P(\varphi)$. Control that gate, though, and its phase turns relative on the control qubit ([phase kickback](/learn/phase-kickback/)).
 
 </Depth>
 
 <Lab title="Turn the phases" intro="The qubit started as 0, then a Hadamard gate: turn each phase and see which batch of shots, if any, changes." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <PhaseDials />
 </Lab>
