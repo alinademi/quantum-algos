@@ -1,0 +1,80 @@
+---
+description: "Link real noise sources to T1 and dephasing on each platform, and see why the noise spectrum decides whether an echo pulse helps."
+answer: "Noise that couples transversely, with power at the qubit frequency, causes T1 relaxation, while slow low-frequency noise mainly causes dephasing; which sources matter depends on the platform and the device, and no one source dominates everywhere."
+myth:
+  claim: "An echo pulse removes dephasing noise, whatever its cause."
+  truth: "An echo cancels only noise that stays nearly the same during one run. Fast, white-like noise, such as photon shot noise in a readout resonator, is not cancelled. In the lab, set the correlation time to 0.01 and the echo gains almost nothing."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/noise-sources.ts';
+
+<Depth level="kid">
+
+Think of a singer holding a note while the room is noisy. Different noises hurt in different ways. A sudden loud bang can make the singer stop singing. That is like losing energy. A slow wobble in the floor can make the pitch drift, so the singer is no longer in tune with a friend. That is like losing phase.
+
+Real qubits have many noise makers. In a chip, tiny flaws in the materials can wobble the electric field, and stray magnetic spots can wobble the magnetic field. In a trapped ion, a laser can drift a little in its rhythm, and nearby metal can shake the ion's motion. Neighbouring qubits can also be touched by a control meant for another qubit; this is called crosstalk.
+
+The picture breaks because the noise makers are not one noise. Each device has its own mix, and the mix changes with the design and with the year. Slow noise and fast noise also behave differently: a well-timed flip halfway through can undo slow drift, but not fast jitter.
+
+</Depth>
+
+<Depth level="student">
+
+Noise has two jobs to separate, on the [T1 and T2](/learn/t1-t2/) page. Noise that can give or take the qubit's energy, so it has power at the qubit's own frequency, causes relaxation (T1). Noise that only shifts the qubit's frequency back and forth causes dephasing, and it can have power at any frequency, though in superconducting qubits slow 1/f noise often matters most (Krantz et al. 2019, §III.B.2). Quasi-static means nearly constant during one run.
+
+Here is where common noise comes from, platform by platform.
+
+Superconducting chips. Charged and magnetic defects in the oxide layers and on the metal surfaces act like two-level fluctuators. These two-level defects limit aluminium and niobium circuits, and in the 2019 review of Müller, Cole and Lisenfeld what they physically are was still an open question. Charge noise and magnetic flux noise both have a spectrum that rises toward low frequency, called 1/f noise. Which one gives T1 and which gives dephasing depends on how it couples (Krantz et al. 2019, §III.C):
+
+- Charge noise in a transmon. The electric field of the defects pushes the qubit sideways, so it is mainly a T1 source. It also dephases the qubit only if the ratio EJ/EC is small (about 60 or less); transmons are built with a large ratio to avoid this.
+- Flux noise. In a tunable transmon it shifts the qubit frequency, so it causes dephasing, and at the sweet spot (zero flux offset) it has no first-order effect. In a flux qubit it can also cause T1.
+- Residual photons in the readout resonator add white-like dephasing.
+- Unpaired electrons (quasiparticles) can add both relaxation and dephasing.
+
+Trapped ions. The ion's motion is heated by electric-field noise from the trap electrodes, whose origin is not well understood; cooling the electrodes from room temperature to about 4 K lowered it by roughly two orders of magnitude in the experiments reviewed by Bruzewicz et al. (2019, §II.C.2). This heating spoils the two-qubit gates that use the shared motion. It does not shorten the coherence of an idle qubit. Idle coherence is set by other noise. A qubit made from magnetic-field-sensitive levels dephases from magnetic-field noise, while clock levels are first-order insensitive at the right field. An optical qubit dephases from the phase noise of its laser. Measured example: a ⁴³Ca⁺ clock qubit in a room-temperature surface trap kept coherence with T2* = 50(10) s (Harty et al. 2014).
+
+Neighbours. Crosstalk means an operation on one qubit also changes another. It is a separate cause from the environment, and it can be tested for (Sarovar et al. 2020).
+
+In the lab, slow noise (a long correlation time) hurts a Ramsey run but an echo cancels most of it. Fast noise hurts both about equally.
+
+Worked example. Take a correlation time of 10 times the wait T, and an rms frequency offset times T of 1 radian. The phase variance is 0.97 rad² for Ramsey and 0.016 rad² for the echo. The coherence is exp(−variance/2): about 0.62 for Ramsey and about 0.99 for the echo. The echo keeps almost all of it. Now take a correlation time of 0.01 T and a strength of 10. The coherence is about 0.37 for Ramsey and about 0.38 for the echo, so the echo does not help.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a classical, stationary, zero-mean noise $\lambda(t)$ with correlation $c(\tau)=\langle\lambda(\tau)\lambda(0)\rangle$, the two-sided power spectral density is $S(\omega)=\int_{-\infty}^{\infty}c(\tau)e^{+i\omega\tau}d\tau$. With this sign, positive $\omega$ means the environment takes energy (the qubit decays) and negative $\omega$ means it gives energy. Weakly coupling to a qubit through $H_{\rm int}=\nu\,\hat O_q\lambda$, transverse noise gives energy relaxation. Restoring $\hbar$, with $\hat O_q$ transverse (such as X), $|1\rangle$ the excited state and $\omega_q$ the qubit angular frequency, Fermi's golden rule gives the two rates
+
+$$
+\Gamma_\downarrow=\frac{1}{\hbar^2}\left|\langle 0|\frac{\partial H_q}{\partial\lambda}|1\rangle\right|^2 S_\lambda(\omega_q),\qquad
+\Gamma_\uparrow=\frac{1}{\hbar^2}\left|\langle 0|\frac{\partial H_q}{\partial\lambda}|1\rangle\right|^2 S_\lambda(-\omega_q),
+$$
+
+and $\Gamma_1=\Gamma_\downarrow+\Gamma_\uparrow$. For classical noise $S$ is even, so $\Gamma_1=\frac{2}{\hbar^2}|\langle 0|\partial H_q/\partial\lambda|1\rangle|^2S_\lambda(\omega_q)$. This is the golden-rule form of Krantz et al. (2019, §III.D.1, Eq. 54), but their Eq. 54 has one term and no factor 2, and their sign convention for $S$ is opposite to the one here, so do not copy it as written. For a quantum environment the spectrum need not be even: at low temperature $\Gamma_\uparrow$ is small, and $\Gamma_1\approx\Gamma_\downarrow$. Longitudinal noise (coupling through Z) changes the qubit frequency and gives pure dephasing. It is not resonant, so noise at any frequency can contribute.
+
+For Gaussian longitudinal frequency noise $\delta(t)$ and a run with filter $s(t)$, the off-diagonal element is multiplied by $e^{-\langle\varphi^2\rangle/2}$ with $\varphi=\int_0^T s(t)\delta(t)\,dt$. Ramsey has $s=1$. A Hahn echo has $s=+1$ on $[0,T/2)$ and $-1$ on $[T/2,T]$. A static offset gives $\varphi=0$ for the echo. In frequency space $\langle\varphi^2\rangle=\int\frac{d\omega}{2\pi}S(\omega)|F(\omega)|^2$, where $F$ is the Fourier transform of $s$, so the echo suppresses low frequencies. For $1/f$-type noise the Ramsey decay is Gaussian in time rather than exponential, so $1/T_2=1/(2T_1)+1/T_\phi$ holds only for exponential decays (Krantz et al. 2019, §III.B.3).
+
+The lab uses exponentially correlated noise, $c(\tau)=\sigma^2e^{-|\tau|/\tau_c}$, with $x=T/\tau_c$. Direct integration gives
+
+$$
+\langle\varphi^2\rangle_R=2\sigma^2\tau_c^2\,(x-1+e^{-x}),\qquad
+\langle\varphi^2\rangle_E=2\sigma^2\tau_c^2\,(x-3+4e^{-x/2}-e^{-x}).
+$$
+
+For $\tau_c\gg T$ the first tends to $\sigma^2T^2$ (quasi-static) and the second to a much smaller value. For $\tau_c\ll T$ both tend to $2\sigma^2\tau_cT$ (white noise, exponential decay, and no gain from the echo). Sums of such Lorentzian noise sources are a standard model of $1/f$ noise from ensembles of two-state fluctuators, when the switching rates are spread log-uniformly over many decades (Paladino et al. 2014). The lab has no $T_1$ channel, no non-Gaussian noise, no finite pulse time and no $1/f$ spectrum itself.
+
+Reported spectra, with the source and its limits. For superconducting qubits, Krantz et al. (2019, §III.C.1 and III.C.2, Eqs. 49–50) quote quasi-universal charge noise of about $(10^{-3}e)^2/\mathrm{Hz}$ at 1 Hz with exponent $\gamma\approx 1$, which turns ohmic (rising with frequency) near 1 GHz, and flux noise of about $(1\,\mu\Phi_0)^2/\mathrm{Hz}$ at 1 Hz with exponent about 0.8 to 1.0. Only the flux-noise result is reported over a range from below a millihertz to beyond a gigahertz. These are literature summaries, not a measurement of any one device. How each source couples (Krantz et al. 2019, §III.C.1 and III.C.2): charge noise is transverse in a transmon, so it mainly gives $T_1$, and it dephases only if $E_J/E_C$ is below about 60. Flux noise is longitudinal in a tunable transmon, so it gives dephasing, with no first-order effect at the sweet spot; in a flux qubit it can also give $T_1$. Residual resonator photons give $\Gamma_\phi=\eta\,(4\chi^2/\kappa)\,\bar n$ with $\eta=\kappa^2/(\kappa^2+4\chi^2)$, a spectrum flat up to about $\kappa$ (Krantz et al. 2019, §III.C.3, Eqs. 51–52). For this white dephasing, an echo does not help. Observed quasiparticle densities, about $10^{-8}$ to $10^{-6}$ per Cooper pair, are well above the equilibrium expectation, and the cause is unclear (§III.C.4).
+
+Trapped ions. Electric-field noise heats a motional mode at a rate $\dot{\bar n}=\frac{q^2}{4m\hbar\omega}S_E(\omega)$, with ion charge $q$, mass $m$, mode angular frequency $\omega$ and field noise $S_E$ at $\omega$ (Bruzewicz et al. 2019, §VI.B.3, Eq. 10; the origin of the anomalous part is described in §II.C.2). Measured $S_E(\omega)$ falls as about $\omega^{-1}$ to $\omega^{-1.5}$, so $\dot{\bar n}$ falls as $\omega^{-2}$ to $\omega^{-2.5}$. The two-qubit gate error from heating is proportional to $\dot{\bar n}$ when the heating is slow compared with the gate. Heating acts on the shared motion, so it hurts motion-mediated two-qubit gates, not the idle internal qubit. For the idle qubit the sources are different. Laser phase noise dephases an optical qubit, because the laser is the phase reference. Magnetic-field noise dephases a Zeeman qubit, and a clock-state qubit has no first-order sensitivity to the field at the right field setting (Bruzewicz et al. 2019, §II.B).
+
+Crosstalk is defined by Sarovar et al. (2020) as errors that break a model of a crosstalk-free processor; their detection protocol needs a number of experiments that grows at most cubically with qubit number.
+
+</Depth>
+
+<Lab title="Slow noise versus fast noise" intro="Choose how long the noise stays correlated and how strong it is. Compare a Ramsey run with a Hahn echo of the same total wait." model="Math calculation" notShown="No device data, no energy relaxation (T1), no 1/f spectrum, no non-Gaussian noise, no pulse errors. It does not show which source is present in a given device. Only the effect of noise speed on dephasing is shown.">
+  <Guess {...guess} />
+  <MathLab id="noise-sources" lab={mathLab} />
+</Lab>
