@@ -1,0 +1,35 @@
+---
+description: "Explain why promises matter for quantum query savings."
+answer: "For total Boolean functions classical and quantum bit-query complexities are polynomially related. Superpolynomial gaps need promises or another task or access model."
+myth:
+  claim: "All functions gain exponential quantum query speedups."
+  truth: "Total Boolean functions cannot have such a gap under standard bit queries."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/speedup-needs-structure.ts';
+
+<Depth level="kid">
+
+Guess whether all coins match or exactly half are heads. A promise rules out the messy cases. Quantum shortcuts often need special rules like this. The picture breaks because a quantum query can combine choices, unlike picking up one coin.
+
+</Depth>
+
+<Depth level="student">
+
+A total function answers every input; a partial function only answers promised ones. [Simon](/learn/simon/) has a special paired oracle and an exponential randomized versus quantum query gap in address width. For Deutsch-Jozsa on eight values, exact classical calls need five in the worst case, quantum needs one. Two distinct random classical calls miss a balanced input with probability 3/7. Bounded-error classical sampling takes constant calls, so Deutsch-Jozsa is not an exponential bounded-error gap. Promises are not guarantees of speedup.
+
+</Depth>
+
+<Depth level="engineer">
+
+Beals et al. show D(f)=O(Q₂(f)^6) for total Boolean f and standard bit queries (D deterministic, Q₂ bounded-error quantum; [§5](https://arxiv.org/abs/quant-ph/9802049)). This sufficient bound is not necessarily the best exponent and says nothing about time. Under the Deutsch-Jozsa promise N=2ⁿ values are constant or balanced. The quantum phase-oracle circuit has zero-state amplitude Σₓ(−1)^f(x)/N, exactly ±1 or 0. Exact deterministic cost N/2+1 contrasts with one quantum call. For k distinct random classical calls the balanced miss probability is $2\binom{N/2}{k}/\binom Nk$, zero if k>N/2. Constant error needs O(1) calls. Simon's exponential gap instead uses a different promised oracle and output.
+
+</Depth>
+
+<Lab title="Compare exact and random tests" intro="Change the number of values and calls. Calculate the balanced-input miss chance." model="Ideal probabilities" notShown="Oracle construction or a generic exponential speedup.">
+  <Guess {...guess} />
+  <MathLab id="speedup-needs-structure" lab={mathLab} />
+</Lab>
