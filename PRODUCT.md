@@ -22,6 +22,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Science audit P2-05: separates decoupled idle internal coherence from motional-state-dependent spin dephasing.
 - Science audit P2-04: the 1/f Ramsey law states the Gaussian assumption, finite cutoffs and leading-log regime.
 - Science audit P2-03: transmon charge dispersion falls exponentially without a hard ratio cutoff.
 - Science audit P2-02: classical PSD symmetry and quantum bath frequency signs are stated separately.
