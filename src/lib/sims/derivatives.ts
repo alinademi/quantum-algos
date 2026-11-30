@@ -23,7 +23,7 @@ export const mathLab:MathLab={
   controls:[
     {key:'curve',label:'One-variable curve',initial:'square',options:[{value:'square',label:'f(x) = x²'},{value:'absolute',label:'f(x) = |x|'}]},
     {key:'x',label:'Position x',initial:'2',hint:'Whole number with at most nine digits.'},
-    {key:'k',label:'Step denominator k (step = 1/k)',initial:'2',hint:'Positive whole number; try a larger value.'},
+    {key:'k',label:'Step denominator k (step = 1/k)',initial:'2',hint:'Positive whole number with at most nine digits; try a larger value.'},
     {key:'y',label:'Second coordinate y (for the gradient)',initial:'1',hint:'Whole number with at most nine digits.'},
   ],
   run:({curve,x,k,y})=>{

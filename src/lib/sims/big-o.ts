@@ -5,7 +5,7 @@ export const MAX_SIZE=128n;
 
 export function parseSize(text:string):bigint{
   const value=text.trim();
-  if(!/^\d{1,3}$/.test(value))throw new InputError('Enter a whole number of bits from 1 to 128.');
+  if(!/^\d{1,3}$/.test(value))throw new InputError('Enter a whole number of bits from 1 to 128 (up to three digits).');
   const n=BigInt(value);
   if(n<1n||n>MAX_SIZE)throw new InputError('Enter a whole number of bits from 1 to 128.');
   return n;
@@ -15,7 +15,7 @@ export function counts(n:bigint){
   return {linear:n,quadratic:n*n,exponential:2n**n,linearWithFactor:100n*n};
 }
 export const mathLab:MathLab={
-  controls:[{key:'n',label:'Input size n (bits)',initial:'8',hint:'Whole number from 1 to 128.'}],
+  controls:[{key:'n',label:'Input size n (bits)',initial:'8',hint:'Whole number from 1 to 128 (up to three digits).'}],
   run:({n:text})=>{
     const n=parseSize(text), here=counts(n), doubled=counts(2n*n);
     return [

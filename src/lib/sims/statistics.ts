@@ -109,7 +109,7 @@ export const mathLab:MathLab={
   controls:[
     {key:'n',label:'Number of shots n',initial:'10',hint:'1 to '+MAX_SHOTS+' independent shots with the same probability.'},
     {key:'k',label:'Count of ones k',initial:'10',hint:'A whole number from 0 to n.'},
-    {key:'p0',label:'Claimed probability p₀',initial:'1/2',hint:'A decimal or fraction between 0 and 1.'},
+    {key:'p0',label:'Claimed probability p₀',initial:'1/2',hint:'Enter a probability from 0 to 1, as a decimal (up to eight places) or fraction (up to eight digits per part).'},
     {key:'confidence',label:'Confidence level',initial:'95',options:[{value:'90',label:'90%'},{value:'95',label:'95%'},{value:'99',label:'99%'}]},
   ],
   run:values=>{

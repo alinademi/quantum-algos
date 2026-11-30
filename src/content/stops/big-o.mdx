@@ -44,7 +44,7 @@ For instance $3n+5\in O(n)$ with $C=8$ and $n_0=1$. Because n ≤ n² for n ≥ 
 
 In contrast, $2^n\notin O(n^k)$ for any fixed such k. For $r_n=2^n/n^k$, the ratio of consecutive terms is $r_{n+1}/r_n=2(n/(n+1))^k$, which tends to 2. It is eventually at least $3/2$, so the positive sequence grows without bound. The assumption that k is fixed matters; the power $n^n$ is at least $2^n$ for all $n\ge2$.
 
-Always say which resource is counted, for example elementary gates, oracle queries or time under a stated model. The size n of a binary input is not its number of possible values, $N=2^n$. A count linear in N is exponential in n. The lab compares mathematical count functions only, so it makes no speed or accuracy claim about any quantum algorithm.
+Always say which resource is counted, for example elementary gates, oracle queries or time under a stated model. The size n of a fixed-width binary input is not the number of possible n-bit strings, $N=2^n$. A count linear in N is exponential in n. The lab compares mathematical count functions only, so it makes no speed or accuracy claim about any quantum algorithm.
 
 See Lehman, Leighton and Meyer, *Mathematics for Computer Science*, §13.7.2, and Watrous, *Measuring computational cost*, Asymptotic notation.
 
