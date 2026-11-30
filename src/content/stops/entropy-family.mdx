@@ -1,0 +1,35 @@
+---
+description: "Compare relative entropy, conditional entropy and mutual information for correlated quantum states."
+answer: "Quantum relative entropy measures distinguishability, conditional entropy measures information given another system, and mutual information measures total correlations. Unlike classical conditional entropy, quantum conditional entropy can be negative."
+myth:
+  claim: "All entropy quantities must be nonnegative."
+  truth: "Quantum conditional entropy can be negative: a pure Bell pair has S(A|B)=−1 bit."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/entropy-family.ts';
+
+<Depth level="kid">
+
+Three questions about a message are different. How different are two possible messages? How much is still missing if a friend has part of it? How much do the two parts share? Quantum objects can be linked so strongly that having the friend’s part gives a negative answer to the second question. In a state-sharing task this can mean gaining linked pairs instead of using them.
+
+</Depth>
+
+<Depth level="student">
+
+For two systems A and B, conditional entropy is S(AB)−S(B); mutual information is S(A)+S(B)−S(AB). A pure Bell pair has S(AB)=0 and S(A)=S(B)=1, so S(A|B)=−1 bit and I(A:B)=2 bits. Relative entropy D(ρ‖σ) measures how distinguishable the two state descriptions are. For a Bell state versus I/4 it is 2 bits, but D(I/4‖Bell) is infinite. It is not a symmetric distance. Negative conditional entropy means a gain of shared entanglement in the asymptotic state-merging task, not negative uncertainty about a measured bit.
+
+</Depth>
+
+<Depth level="engineer">
+
+Using logs base 2, $D(\rho\|\sigma)=\operatorname{tr}[\rho(\log_2\rho-\log_2\sigma)]$ if supp ρ ⊆ supp σ, and +∞ otherwise. D≥0 with equality only for identical density operators. Write $S(A|B)=S(AB)-S(B)$ and $I(A:B)=S(A)+S(B)-S(AB)=D(\rho_{AB}\|\rho_A\otimes\rho_B)$. [Watrous, §5.2.1](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=273) defines these functions. By [Horodecki, Oppenheim and Winter (2005)](https://arxiv.org/abs/quant-ph/0505062v1), S(A|B) is the net entanglement cost per copy of asymptotic i.i.d. state merging using LOCC; a negative value yields ebits. The lab uses $\rho=p|\Phi^+\rangle\langle\Phi^+|+(1-p)I/4$, whose eigenvalues are (1+3p)/4 and (1−p)/4 three times. Marginals are I/2. Relative entropy to I/4 is 2−S(AB), conditional entropy S(AB)−1, mutual information 2−S(AB). The reverse relative entropy diverges at p=1.
+
+</Depth>
+
+<Lab title="Three entropy questions" intro="Change the Bell weight and compare entropy, relative entropy, conditional entropy and mutual information." model="Math calculation" notShown="Closed forms for a Bell-plus-white-noise family; not a state-merging protocol or general spectral solver.">
+  <Guess {...guess} />
+  <MathLab id="entropy-family" lab={mathLab} />
+</Lab>
