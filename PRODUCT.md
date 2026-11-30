@@ -2,6 +2,8 @@
 
 <!-- impeccable:product-schema 1 -->
 
+A living document. When a piece is built or changed, update this file in the same change.
+
 ## Platform
 
 web
@@ -16,25 +18,42 @@ Quantum Computing Era teaches quantum computing from A to Z: principles, algorit
 
 ## Positioning
 
-Learn by doing, not reading: every lesson runs a live simulator in the browser, a depth dial retells the same lesson for Kid, Student or Engineer, and a metro map shows how topics connect.
+Learn by doing, not reading: lessons come with interactive labs in the browser, each lab says honestly what it is (exact simulation, ideal odds, classical demo, resource model), three reading levels retell the same lesson, and a map shows how topics connect.
 
 ## Operating Context
 
-- Lessons sit on 5 lines (Physics, Gates, Algorithms, Hardware, Crypto) with 16 stops. Superposition is the first open stop.
-- Lesson kit: depth dial, four ways (words, ket, matrix, circuit), guess then run, scrubber, gate golf, myth trap.
+- Curriculum (`docs/curriculum.md`): 12 regions, 62 lines, 530 planned stops.
+- Built: 193 stops. Foundations (51), Gates and circuits (52), Algorithms (90). The other 337 show as planned on the map.
+- Next: Math toolkit (40), because most built lessons need it.
+- First stop: probabilistic-bits.
 - A blog sits beside the courses.
+
+## Lesson kit
+
+| Piece | Status |
+|---|---|
+| Three reading levels (kid, student, engineer) with a depth dial | Built |
+| Answer and myth (claim, then the truth) | Built |
+| Lab with a model badge and a "Not shown" line | Built |
+| Step through a circuit (GateLab Back and Next) | Built |
+| Learn more links (free, open at the exact part) | Built |
+| Map of regions and lines | Built |
+| Four ways to see one state (words, ket, matrix, circuit) | Planned |
+| Guess then run (predict before the lab answers) | Planned |
+| Gate golf (reach a target with the fewest gates) | Planned |
 
 ## Capabilities and Constraints
 
-- Free. No accounts or backend yet; progress lives in localStorage.
-- Stack: Astro + MDX, React islands for widgets, deployed by GitHub Actions to Cloudflare Pages.
-- Mobile first. SEO, AEO and GEO matter: all depth levels stay in the HTML.
+- Free. No accounts or backend yet. Only the chosen reading level is saved, in localStorage.
+- Stack: Astro + MDX. Labs are plain web components with TypeScript math, no React.
+- CI runs tests, the build and the reference check. No deploy workflow in the repo yet.
+- Mobile first. SEO, AEO and GEO matter: all reading levels stay in the HTML.
 - The home page will later become a company page; courses become secondary. Sections stay self-contained.
 
 ## Brand Commitments
 
 - Name: Quantum Computing Era.
-- Voice: plain, short, small words. No em-dashes.
+- Voice: plain, short, small words. No em dashes.
 
 ## Evidence on Hand
 
@@ -43,8 +62,9 @@ Lesson and post content in `src/content/`. No testimonials, customers, user coun
 ## Product Principles
 
 - Show the idea working before the math.
+- Exact science. Every lab says what it is.
 - One concept graph, many views.
-- Same content for every depth; only the telling changes.
+- Same content for every level; only the telling changes.
 - Small and fast beats clever.
 
 ## Accessibility & Inclusion
