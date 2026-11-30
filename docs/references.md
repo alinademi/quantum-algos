@@ -17,6 +17,10 @@ Rules:
 
 | key | Authors | Year | Title | Venue | Type | Level | DOI | arXiv | URL | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
+| maassen-1988-uncertainty | Maassen and Uffink | 1988 | Generalized entropic uncertainty relations | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.60.1103 | - | https://www.math.ru.nl/~maassen/papers/EntrUncert.pdf#page=1 | - |
+| lindblad-1975-entropy | Lindblad | 1975 | Completely positive maps and entropy inequalities | Communications in Mathematical Physics | Paper | Research | 10.1007/BF01609396 | - | - | Monotonicity proof in Watrous §5.2.3 |
+| uhlmann-1977-entropy | Uhlmann | 1977 | Relative entropy and the Wigner-Yanase-Dyson-Lieb concavity in an interpolation theory | Communications in Mathematical Physics | Paper | Research | 10.1007/BF01609834 | - | https://www.physik.uni-leipzig.de/~uhlmann/PDF/Uh77a.pdf#page=1 | - |
+| holevo-1973-bound | Holevo | 1973 | Bounds for the Quantity of Information Transmitted by a Quantum Communication Channel | Problems of Information Transmission | Paper | Research | - | - | https://www.mathnet.ru/eng/ppi/v9/i3/p3 | English bibliographic entry; proof in Watrous §5.3.3 |
 | berta-2010-memory | Berta et al. | 2010 | The uncertainty principle in the presence of quantum memory | Nature Physics | Paper | Research | 10.1038/nphys1734 | arXiv:0909.0950 | https://arxiv.org/abs/0909.0950 | - |
 | bennett-1999-upb | Bennett et al. | 1999 | Unextendible Product Bases and Bound Entanglement | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.82.5385 | arXiv:quant-ph/9808030 | https://arxiv.org/abs/quant-ph/9808030 | - |
 | bennett-1996-mixed | Bennett, DiVincenzo, Smolin and Wootters | 1996 | Mixed State Entanglement and Quantum Error Correction | Physical Review A | Paper | Research | 10.1103/PhysRevA.54.3824 | arXiv:quant-ph/9604024 | https://arxiv.org/abs/quant-ph/9604024 | - |
@@ -1285,23 +1289,23 @@ Rules:
 | von-neumann-entropy | preskill-2016-shannon | Section 10.2, Von Neumann Entropy | https://arxiv.org/abs/1604.07450v5 |
 | von-neumann-entropy | wilde-qit | Section 11.1, Quantum Entropy | https://arxiv.org/abs/1106.1445v8 |
 | entropy-family | watrous-tqi | Section 5.2.1, Definitions of quantum entropic functions | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=273 |
-| entropy-family | wilde-qit | Section 11.4.2, Negative Conditional Quantum Entropy | https://arxiv.org/abs/1106.1445v8 |
+| entropy-family | wilde-qit | Section 11.4.2, Negative Conditional Quantum Entropy | https://arxiv.org/pdf/1106.1445v8#page=330 |
 | entropy-family | horodecki-2005-partial | Full paper: negative quantum information | https://arxiv.org/abs/quant-ph/0505062v1 |
 | strong-subadditivity | watrous-tqi | Section 5.2.3, Strong subadditivity of von Neumann entropy | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=289 |
 | strong-subadditivity | preskill-2016-shannon | Section 10.2.3, Strong subadditivity | https://arxiv.org/abs/1604.07450v5 |
 | strong-subadditivity | nielsen-2004-ssa | Full paper: a simple proof of strong subadditivity | https://arxiv.org/abs/quant-ph/0408130v3 |
 | data-processing | watrous-tqi | Section 5.2.3, Monotonicity of quantum relative entropy | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=288 |
-| data-processing | wilde-qit | Section 11.9.2, Quantum Data Processing | https://arxiv.org/abs/1106.1445v8 |
-| data-processing | preskill-2016-shannon | Section 10.2.4, Monotonicity of mutual information | https://arxiv.org/abs/1604.07450v5 |
+| data-processing | wilde-qit | Section 11.9.2, Quantum Data Processing | https://arxiv.org/pdf/1106.1445v8#page=351 |
+| data-processing | preskill-2016-shannon | Section 10.2.4, Monotonicity of mutual information | https://arxiv.org/pdf/1604.07450v5#page=25 |
 | one-shot-entropies | tomamichel-2016-finite | Section 6.1, Min- and Max-Entropy | https://arxiv.org/abs/1504.00233v5 |
 | one-shot-entropies | konig-2009-operational | Full paper: operational meaning of min- and max-entropy | https://arxiv.org/abs/0807.1338v2 |
-| entropic-uncertainty | preskill-2016-shannon | Section 10.2.7, Entropic uncertainty relations | https://arxiv.org/abs/1604.07450v5 |
-| entropic-uncertainty | coles-2017-entropic | Section IV, Uncertainty given a memory system | https://arxiv.org/abs/1511.04857v2 |
-| entropic-uncertainty | tomamichel-2016-finite | Section 7.2, Entropic Uncertainty Relations | https://arxiv.org/abs/1504.00233v5 |
+| entropic-uncertainty | preskill-2016-shannon | Section 10.2.7, Entropic uncertainty relations | https://arxiv.org/pdf/1604.07450v5#page=28 |
+| entropic-uncertainty | coles-2017-entropic | Section IV, Uncertainty given a memory system | https://qutech.nl/wp-content/uploads/2017/03/Entropic-uncertainty-relations-and-their-applications-1.pdf#page=21 |
+| entropic-uncertainty | berta-2010-memory | Full paper: uncertainty with quantum memory | https://arxiv.org/abs/0909.0950 |
 | open-systems | manzano-2020-lindblad | Full paper: a short introduction to the Lindblad master equation | https://arxiv.org/abs/1906.04478v3 |
 | open-systems | lidar-2019-open | Section IX, Derivation of the Lindblad equation from a short time expansion of quantum maps | https://arxiv.org/abs/1902.00967v2 |
 | holevo-bound | dewolf-notes | Section 15.2, Quantum encodings and their limits (Holevo's theorem) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=140 |
-| holevo-bound | preskill-2016-shannon | Section 10.6.2, Holevo bound | https://arxiv.org/abs/1604.07450v5 |
+| holevo-bound | preskill-2016-shannon | Section 10.6.2, Holevo bound | https://arxiv.org/pdf/1604.07450v5#page=47 |
 | holevo-bound | watrous-tqi | Section 5.3.3, Holevo's theorem (Theorem 5.49) | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=307 |
 | random-access-codes | dewolf-notes | Section 15.2, Random access codes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=141 |
 | random-access-codes | ambainis-2002-dense | Full paper: dense quantum coding | https://arxiv.org/abs/quant-ph/9804043v2 |
@@ -1326,10 +1330,10 @@ Rules:
 | entanglement-measures | plenio-2005-measures | Full paper: an introduction to entanglement measures | https://arxiv.org/abs/quant-ph/0504163v3 |
 | entanglement-measures | horodecki-2009-entanglement | Section XV, Quantifying entanglement | https://arxiv.org/abs/quant-ph/0702225v2 |
 | entanglement-measures | preskill-2016-shannon | Section 10.5, Quantifying Mixed-State Entanglement | https://arxiv.org/abs/1604.07450v5 |
-| entanglement-distillation | horodecki-2009-entanglement | Section XII, Distillation and bound entanglement | https://arxiv.org/abs/quant-ph/0702225v2 |
+| entanglement-distillation | horodecki-2009-entanglement | Section XII, Distillation and bound entanglement | https://arxiv.org/pdf/quant-ph/0702225v2#page=41 |
 | entanglement-distillation | watrous-tqi | Section 6.2.2, Distillable entanglement and entanglement cost | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=353 |
-| entanglement-distillation | wilde-qit | Section 24.9, Entanglement Distillation | https://arxiv.org/abs/1106.1445v8 |
-| bound-entanglement | horodecki-2009-entanglement | Section XII.G, Bound entanglement: when distillability fails | https://arxiv.org/abs/quant-ph/0702225v2 |
+| entanglement-distillation | bennett-1996-mixed | Full paper: recurrence purification | https://arxiv.org/abs/quant-ph/9604024 |
+| bound-entanglement | horodecki-2009-entanglement | Section XII.G, Bound entanglement: when distillability fails | https://arxiv.org/pdf/quant-ph/0702225v2#page=44 |
 | bound-entanglement | watrous-tqi | Section 6.2.3, Bound entanglement and partial transposition | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=360 |
 | bound-entanglement | horodecki-1998-bound | Full paper: bound entanglement | https://arxiv.org/abs/quant-ph/9801069v1 |
 | tsirelson | aaronson-2018-qclec | Section 14.1.3, Tsirelson's Inequality | https://www.scottaaronson.com/qclec.pdf#page=108 |
@@ -1339,7 +1343,7 @@ Rules:
 | steering | wiseman-2007-steering | Full paper: steering, entanglement and nonlocality | https://arxiv.org/abs/quant-ph/0612147v3 |
 | self-testing | supic-2020-selftesting | Full paper: self-testing review | https://quantum-journal.org/papers/q-2020-09-30-337/pdf/ |
 | self-testing | mayers-2003-selftesting | Full paper: self testing quantum apparatus | https://arxiv.org/abs/quant-ph/0307205v3 |
-| discord | modi-2012-discord | Section II.A, Quantum discord | https://arxiv.org/abs/1112.6238v3 |
+| discord | modi-2012-discord | Section II.A, Quantum discord | https://www.tomasz.paterek.info/physics/34_discord_review.pdf#page=3 |
 | discord | ollivier-2001-discord | Full paper: introducing quantum discord | https://arxiv.org/abs/quant-ph/0105072v3 |
 | resource-theories | chitambar-2019-resource | Section III, The general structure of quantum resource theories | https://arxiv.org/abs/1806.06107v3 |
 | resource-theories | brandao-2015-reversible | Full paper: general structure of quantum resource theories | https://arxiv.org/abs/1502.03149v2 |
@@ -1356,6 +1360,7 @@ Rules:
 | randomized-benchmarking | kliesch-2021-certification | Section III.C, Randomized benchmarking | https://arxiv.org/abs/2010.05925v3 |
 | randomized-benchmarking | magesan-2011-rb | Full paper: scalable and robust randomized benchmarking | https://arxiv.org/abs/1009.3639v1 |
 | randomized-benchmarking | helsen-2022-rb | Full paper: general framework for randomized benchmarking | https://arxiv.org/abs/2010.07974v2 |
+| certification | flammia-2011-dfe | Full paper: direct fidelity estimation | https://arxiv.org/abs/1104.4695 |
 | certification | kliesch-2021-certification | Full paper: theory of quantum system certification (tutorial) | https://arxiv.org/abs/2010.05925v3 |
 | certification | eisert-2020-certification | Full paper: quantum certification and benchmarking | https://arxiv.org/abs/1910.06343v2 |
 | crypto-basics | aaronson-2018-qclec | Section 8.2, Quantum Key Distribution (the one-time pad) | https://www.scottaaronson.com/qclec.pdf#page=62 |
