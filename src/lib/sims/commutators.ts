@@ -1,5 +1,6 @@
+import { makeGuess } from '../guess.ts';
 // Exact calculations with complex integer matrix entries.
-import { InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { type G, type GMatrix, g, gadd, gmul, adjoint, multiply, parseGaussianMatrix, formatMatrix } from './conjugate-transpose.ts';
 
 const eq = (a: G, b: G): boolean => a.re === b.re && a.im === b.im;
@@ -34,12 +35,12 @@ export function isEigenvector(a: GMatrix, v: GMatrix): boolean {
 
 export const mathLab: MathLab = {
   controls: [
-    {key:'a',label:'Matrix A',initial:'0 1; 1 0',hint:'Whole numbers or real,imaginary pairs. Separate entries by spaces and rows by semicolons. Up to 3 by 3.'},
+    {key:'a',label:'Matrix A',initial:'0 1; 1 0',hint:'Whole numbers or complex integers like 2-i. Separate entries by spaces and rows by semicolons. Up to 3 by 3.'},
     {key:'b',label:'Matrix B',initial:'1 0; 0 -1',hint:'Same square shape as A. Each real or imaginary part must be from -1000 to 1000.'},
     {key:'v',label:'Candidate eigenvector v (column)',initial:'1; 0',hint:'One entry per row, separated by semicolons. Must be nonzero.'},
   ],
   run: ({a,b,v}) => {
-    const A = parseGaussianMatrix(a), B = parseGaussianMatrix(b), V = parseGaussianMatrix(v);
+    const A = parseGaussianMatrix(a, "Matrix A"), B = parseGaussianMatrix(b, "Matrix B"), V = parseGaussianMatrix(v, "Vector v");
     const r = commutators(A,B);
     const common = isEigenvector(A,V) && isEigenvector(B,V);
     return [
@@ -54,3 +55,12 @@ export const mathLab: MathLab = {
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Commute?")?.value;
+const guessChoices = ["Yes", "No"] as const;
+export const guess = makeGuess({
+  question: "For the starting A = X and B = Z, do they commute?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "With X and Z, AB = −BA and AB is nonzero, so swapping their order changes the product.",
+});

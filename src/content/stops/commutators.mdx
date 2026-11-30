@@ -1,20 +1,21 @@
 ---
 description: "Multiply matrices in both orders, compare their sum and difference, and explore shared eigenvectors."
-answer: "The commutator AB − BA vanishes when two square matrices of the same size commute; the anticommutator AB + BA vanishes when they anticommute. Commuting Hermitian matrices have a common orthonormal eigenbasis."
+answer: "The commutator AB − BA vanishes exactly when two square matrices of the same size commute; the anticommutator AB + BA vanishes exactly when they anticommute. Commuting Hermitian matrices have a common orthonormal eigenbasis."
 myth:
   claim: "Any two matrices that commute must have a full common set of eigenvectors."
   truth: "Commuting Hermitian matrices do, but the identity commutes with every square matrix, including matrices with no full eigenbasis."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/commutators.ts';
+import { mathLab, guess } from '../../lib/sims/commutators.ts';
 
 <Depth level="kid">
 
 Imagine a pair of numbers on a board. One rule X swaps the numbers; another rule Z flips the sign of the second number. Start with (1,0). Z then X gives (0,1), but X then Z gives (0,−1). So order matters. These are two of the three special Pauli rules used for qubits.
 
-To compare two rules, calculate what both orders do to every possible input, then subtract the results. This new rule is the commutator. Here its effect on (1,0) is (0,2). Add the two results instead to get the anticommutator; for X and Z this gives zero on every input. Each of the three Pauli rules undoes itself when applied twice. Any two different ones give opposite results in opposite orders. This includes Y, a rule that uses the number i, not just the real sign flips in our board picture.
+To compare two rules, calculate what both orders do to every possible input, then subtract what X then Z does from what Z then X does, to form XZ − ZX. This new rule is the commutator. Here its effect on (1,0) is (0,2). Add the two results instead to get the anticommutator; for X and Z this gives zero on every input. Each of the three Pauli rules undoes itself when applied twice. Any two different ones give opposite results in opposite orders. This includes Y, a rule that uses the number i, not just the real sign flips in our board picture.
 
 An eigenvector is a nonzero arrow that a rule only scales: the scale may be negative or zero. For two rules of the special Hermitian kind (rules whose matrices match their conjugate-transpose rows and columns), if swapping the order makes no difference, there are enough perpendicular arrows that both scale to describe every input. For example, X scales (1,1) and (1,−1), and the do-nothing rule keeps both unchanged. General rules need not have enough of these arrows, even if order does not matter.
 
@@ -60,5 +61,6 @@ Drop commutation: X and Z have no complete shared basis. Drop Hermitian structur
 Used in [Pauli strings](/learn/pauli-strings/), [observables](/learn/observables/), [uncertainty](/learn/uncertainty/) and [Trotter formulas](/learn/trotter/), where the order of operations matters.
 
 <Lab title="Compare both orders" intro="Enter square matrices and a nonzero column vector. Compute both products, their difference and sum, and check whether the vector is an eigenvector of both." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="commutators" lab={mathLab} />
 </Lab>

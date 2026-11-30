@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
 import { type GMatrix, g, multiply, parseGaussianMatrix as M } from './conjugate-transpose.ts';
-import { commutators, isEigenvector, mathLab } from './commutators.ts';
+import { guess, commutators, isEigenvector, mathLab } from './commutators.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 
 const X=M('0 1;1 0'), Y=M('0 0,-1;0,1 0'), Z=M('1 0;0 -1'), I=M('1 0;0 1'), O=M('0 0;0 0');
@@ -96,4 +96,8 @@ test('lab defaults, exact large entries, invalid shapes and zero vector',()=>{
   assert.throws(()=>isEigenvector(X,M('0;0')),/zero vector/);
   assert.throws(()=>isEigenvector(X,M('1')),/column vector/);
   assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),a:'bad'}));
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "No");
 });
