@@ -3,12 +3,13 @@ description: "Read binary place values, count with bits and calculate XOR and th
 answer: "Binary writes nonnegative integers using powers of two and bits 0 and 1. XOR adds bits modulo 2; the binary dot product counts shared ones modulo 2."
 myth:
   claim: "The binary string 10 means ten."
-  truth: "In base two, 10 means two. Its left digit is worth twice the right one."
+  truth: "In base two, 10 means two. Its left place is worth twice the right place."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/binary.ts';
+import { mathLab, guess } from '../../lib/sims/binary.ts';
 
 <Depth level="kid">
 
@@ -37,5 +38,6 @@ For Boolean arithmetic, regard equal-length strings as vectors over $\mathbb F_2
 Used in [classical gates](/learn/classical-gates/), [register order](/learn/multi-qubit/) and [Bernstein-Vazirani](/learn/bernstein-vazirani/), where parity decides wave signs.
 
 <Lab title="Read and combine bits" intro="Enter two strings of the same length. Read their integer values, count one higher, and see both XOR and the products whose parity gives their dot product." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="binary" lab={mathLab} />
 </Lab>

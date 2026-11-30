@@ -1,6 +1,7 @@
+import { makeGuess } from '../guess.ts';
 // Exact binary arithmetic for strings of bits. The leftmost bit carries
 // the largest place value, in the same order as the simulator's basis labels.
-import { InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 
 const MAX_BITS = 128;
 function bits(value: string): string {
@@ -43,3 +44,12 @@ export const mathLab: MathLab = {
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "A XOR B (different bits)")?.value;
+const guessChoices = ["011", "100", "111"] as const;
+export const guess = makeGuess({
+  question: "What is 101 XOR 110?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "In the starting strings A = 101 and B = 110, XOR marks the two positions where the bits differ.",
+});

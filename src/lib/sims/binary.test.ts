@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readBinary, nextBinary, compareBits, mathLab } from './binary.ts';
+import { guess, readBinary, nextBinary, compareBits, mathLab } from './binary.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 
 test('worked examples, counting, leading zeros and myth', () => {
@@ -50,4 +50,8 @@ test('reject invalid symbols, mismatched lengths, empty and over-limit input; la
   assert.throws(() => compareBits('10', '1'), /same length/);
   assert.deepEqual(runMathLab(mathLab, defaults(mathLab)).map(r => r.value), ['5', '6', '110', '011', '100', '1']);
   assert.throws(() => runMathLab(mathLab, { a: '1', b: '01' }));
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "011");
 });
