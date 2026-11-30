@@ -1,0 +1,51 @@
+---
+description: "Write a vector as a column, add and scale vectors, and use their entries to find their length."
+answer: "In a finite coordinate space, a vector is a column of real or complex numbers. Addition and scaling work entry by entry; length is the square root of the sum of the squared entry sizes."
+myth:
+  claim: "Vectors with the same length are the same vector."
+  truth: "The columns (3, 4) and (-3, -4) have length 5, but their entries differ."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/vectors.ts';
+
+<Depth level="kid">
+
+Imagine arrows on a floor with a square grid. Each arrow starts at the same mark. Write how far it goes across, then how far up, in a column. These numbers form a vector.
+
+Add arrows by placing the start of the next one at the tip of the first. Add 3 across and 4 up to 1 across and 2 up: you end 4 across and 6 up. Stretch the first arrow by 2 and it goes 6 across and 8 up. Only the change in position between the ends matters, not where the arrow starts.
+
+The length of the first arrow is 5, from the square rule for a right triangle. An arrow that goes nowhere has length zero. The picture breaks for longer lists and numbers that have a real part and an imaginary part. You can still add and stretch the lists, and find their length by adding the square of each entry's size, then taking the square root.
+
+</Depth>
+
+<Depth level="student">
+
+A coordinate vector over the real or complex numbers is a list of a fixed finite number of entries, usually written as a column. For the real vectors $v=(3,4)^T$ and $w=(1,2)^T$, the superscript $T$ turns the row into a column.
+
+Add corresponding entries: $v+w=(4,6)^T$. Multiply each entry by the same scalar: $2v=(6,8)^T$. The vectors must have the same number of entries to add them, and the scalar must come from their number field.
+
+The length of $v$ is $\sqrt{3^2+4^2}=5$. If entries are complex, square their magnitudes instead of the entries themselves. The zero vector has every entry zero and length zero, and cannot be scaled to a vector of length one.
+
+</Depth>
+
+<Depth level="engineer">
+
+Fix a field $\mathbb{F}=\mathbb{R}$ or $\mathbb{C}$ and a positive integer $n$. In the coordinate space $\mathbb{F}^n$, a vector $v$ has column entries $v_j$ for $1\le j\le n$. Addition and scalar multiplication are $(v+w)_j=v_j+w_j$ for $w\in\mathbb{F}^n$, and $(sv)_j=sv_j$ for $s\in\mathbb{F}$. This is not an addition rule for unequal dimensions.
+
+The Euclidean (2-) norm is
+
+$$
+\|v\|=\sqrt{\sum_{j=1}^n|v_j|^2}.
+$$
+
+Here $|z|$ is ordinary absolute value over $\mathbb{R}$ or complex modulus over $\mathbb{C}$. Since every summand is nonnegative and is zero only for a zero entry, the norm vanishes exactly for the zero vector. Since $|sv_j|=|s||v_j|$, the length obeys $\|sv\|=|s|\|v\|$ even when $s$ is complex. For $v\ne0$, $v/\|v\|$ has norm one; the formula is undefined at zero.
+
+</Depth>
+
+Used in [Qubits](/learn/qubit/): the pure state is a complex vector with length one.
+
+<Lab title="Add and stretch vectors" intro="Enter your own vectors and scalar. See the sum, scaled vector and exact lengths. All coordinates in this lab are integers or complex numbers with integer parts." model="Math calculation">
+  <MathLab id="vectors" lab={mathLab} />
+</Lab>
