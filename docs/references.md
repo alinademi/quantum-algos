@@ -17,6 +17,8 @@ Rules:
 
 | key | Authors | Year | Title | Venue | Type | Level | DOI | arXiv | URL | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
+| kitaev-2002-computation | Kitaev, Shen and Vyalyi | 2002 | Classical and Quantum Computation | American Mathematical Society | Book | Graduate | 10.1090/gsm/047 | - | https://fenix.tecnico.ulisboa.pt/downloadFile/1407993358931418/Classical%20and%20Quantum%20Computation%20%5BKitaev-Shen-Vyalyi%5D%20%282002%29.pdf | Sections 14.2 and 14.4; BQNP is the original terminology for QMA |
+| ambainis-2017-pointer | Ambainis et al. | 2015 | Separations in Query Complexity Based on Pointer Functions | arXiv | Paper | Research | - | arXiv:1506.04719 | https://arxiv.org/abs/1506.04719 | Journal version 2017 |
 | chia-2018-linear | Chia, Lin and Wang | 2018 | Quantum-inspired sublinear classical algorithms for solving low-rank linear systems | arXiv | Paper | Research | - | arXiv:1811.04852 | https://arxiv.org/abs/1811.04852 | Rank, condition number, Frobenius norm and precision dependence |
 | ambainis-2000-private | Ambainis, Mosca, Tapp and de Wolf | 2000 | Private Quantum Channels | FOCS | Paper | Research | 10.1109/SFCS.2000.892142 | - | https://homepages.cwi.nl/~rdewolf/publ/qc/AMTW00.pdf#page=1 | 2n bits necessary and sufficient |
 | barak-2021-spoof | Barak, Chou and Gao | 2020 | Spoofing Linear Cross-Entropy Benchmarking in Shallow Quantum Circuits | arXiv | Paper | Research | - | arXiv:2005.02421 | https://arxiv.org/abs/2005.02421 | ITCS 2021 |
@@ -96,7 +98,7 @@ Rules:
 | azuma-2023-repeaters | Azuma et al. | 2023 | Quantum repeaters: From quantum networks to the quantum internet | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.95.045006 | arXiv:2212.10820 | - | - |
 | azure-estimator-docs | Microsoft | - | Azure Quantum Resource Estimator | Official docs | Docs | Graduate | - | - | https://learn.microsoft.com/azure/quantum/intro-to-resource-estimation | - |
 | babbush-2018-spectra | Babbush et al. | 2018 | Encoding Electronic Spectra in Quantum Circuits with Linear T Complexity | Physical Review X | Paper | Research | 10.1103/PhysRevX.8.041015 | arXiv:1805.03662 | https://arxiv.org/abs/1805.03662 | - |
-| babbush-2021-focus | Babbush et al. | 2021 | Focus beyond Quadratic Speedups for Error-Corrected Quantum Advantage | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.2.010103 | arXiv:2011.04149 | - | - |
+| babbush-2021-focus | Babbush et al. | 2021 | Focus beyond Quadratic Speedups for Error-Corrected Quantum Advantage | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.2.010103 | arXiv:2011.04149 | https://arxiv.org/abs/2011.04149 | Table I and Eqs. (6–10) |
 | babbush-2023-oscillators | Babbush et al. | 2023 | Exponential quantum speedup in simulating coupled classical oscillators | Physical Review X | Paper | Research | 10.1103/PhysRevX.13.041041 | arXiv:2303.13012 | https://arxiv.org/abs/2303.13012 | - |
 | bacciagaluppi-2025-decoherence | Bacciagaluppi | 2025 | The Role of Decoherence in Quantum Mechanics | Stanford Encyclopedia of Philosophy | Encyclopedia | University | - | - | https://plato.stanford.edu/entries/qm-decoherence/ | - |
 | backes-2021-axions | Backes et al. | 2021 | A quantum enhanced search for dark matter axions | Nature | Paper | Research | 10.1038/s41586-021-03226-7 | arXiv:2008.01853 | - | - |
@@ -460,7 +462,7 @@ Rules:
 | oh-2024-gbs | Oh et al. | 2024 | Classical algorithm for simulating experimental Gaussian boson sampling | Nature Physics | Paper | Research | 10.1038/s41567-024-02535-8 | arXiv:2306.03709 | https://arxiv.org/abs/2306.03709 | - |
 | ollivier-2001-discord | Ollivier and Zurek | 2001 | Quantum Discord: A Measure of the Quantumness of Correlations | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.88.017901 | arXiv:quant-ph/0105072 | - | arXiv title: "Introducing Quantum Discord" |
 | openqasm-3-spec | OpenQASM contributors | 2022 | OpenQASM 3.0 Specification: Gates | OpenQASM | Standard | University | - | - | https://openqasm.com/versions/3.0/language/gates.html | - |
-| pan-2022-sycamore | Pan, Chen and Zhang | 2022 | Solving the Sampling Problem of the Sycamore Quantum Circuits | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.129.090502 | arXiv:2111.03011 | - | - |
+| pan-2022-sycamore | Pan, Chen and Zhang | 2022 | Solving the Sampling Problem of the Sycamore Quantum Circuits | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.129.090502 | arXiv:2111.03011 | https://arxiv.org/abs/2111.03011 | - |
 | pant-2019-routing | Pant et al. | 2019 | Routing entanglement in the quantum internet | npj Quantum Information | Paper | Research | 10.1038/s41534-019-0139-x | arXiv:1708.07142 | - | - |
 | pati-2000-deleting | Kumar Pati and Braunstein | 2000 | Impossibility of deleting an unknown quantum state | Nature | Paper | Research | 10.1038/35004532 | arXiv:quant-ph/9911090 | - | - |
 | pednault-2019-sycamore | Pednault et al. | 2019 | Leveraging Secondary Storage to Simulate Deep 54-qubit Sycamore Circuits | arXiv | Paper | Research | - | arXiv:1910.09534 | - | - |
