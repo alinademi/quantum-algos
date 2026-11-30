@@ -14,5 +14,5 @@ const choices=["Yes", "No"] as const;
 const starting=runMathLab(mathLab,defaults(mathLab));
 export const guess=makeGuess({
   question:"Will accepted pairs from F = 3/4 have a higher fidelity?",choices,answer:choices.indexOf(starting.find(r=>r.label==='Fidelity improves?')!.value as typeof choices[number]),
-  why:"At 3/4, the pass check raises fidelity to about 0.7885, discarding failures. The 1/2 threshold does not improve.",
+  why:"At 3/4, the pass check raises fidelity to about 0.7885, discarding failures. At F = 1/2 it stays 1/2.",
 });
