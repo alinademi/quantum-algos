@@ -1,0 +1,55 @@
+---
+description: "Two channels that cannot send qubits alone can send them together, so quantum capacity is not additive. Minimum output entropy is not additive either."
+answer: "Superactivation (Smith and Yard 2008): two channels, each with zero quantum capacity, can have positive quantum capacity used together, so quantum capacity is not additive. Hastings (2009) showed a different failure: minimum output entropy, and so the Holevo capacity, is not additive."
+myth:
+  claim: "If two channels each carry nothing, then used side by side they still carry nothing."
+  truth: "For quantum capacity this is false. A four-level private Horodecki channel and a 50% erasure channel both have quantum capacity 0, yet one input to the pair gives coherent information of about 0.0107 bit per use of the pair."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/superactivation.ts';
+
+<Depth level="kid">
+
+Two broken bridges each carry nothing across a river. Put them side by side and, strangely, a little can cross. With ordinary phone lines this never happens: two dead lines stay dead. Quantum messages are different. The two bridges are broken for different reasons, and one bridge's weak point can cover for the other's. The effect is small in this example. The picture breaks down because a quantum channel does not carry cargo you can see. The story only shows how two different faults can cover for each other.
+
+</Depth>
+
+<Depth level="student">
+
+The quantum capacity Q of a channel is the number of qubits per use it can carry with vanishing error. For ordinary channels capacities add: two channels used side by side carry the sum. Smith and Yard found, in 2008, that quantum capacity does not add. They found two channels with Q = 0 whose pair has Q above 0. This is called superactivation.
+
+The two channels fail in different ways. A_e is the 50% erasure channel on four levels: the input arrives half of the time, and otherwise Bob gets a flag saying "erased". What Bob gets and what the environment gets play symmetric roles, so any capacity would let both of them hold a copy of the same quantum state. No-cloning forbids that, so Q = 0. N_H is a four-level "private Horodecki" channel. Its outputs can only be weakly entangled, in a way that cannot be turned into good entanglement (a PPT state), so Q = 0, although it can send secret bits.
+
+The lab compares one use of each, with a fixed input, using coherent information S(output) − S(environment). N_H alone gives 2 − 2.5644 = −0.5644 bits. A_e alone gives 2 − 2 = 0. Both together, with a special input, give 3.7822 − 3.7716 = +0.0107 bit. A positive coherent information shows the pair can send qubits at that rate or better. The limit: this is tiny, and the number is a lower bound for one input, not the capacity of the pair.
+
+</Depth>
+
+<Depth level="engineer">
+
+Define $Q(\mathcal N)=\lim_{n\to\infty}\tfrac1n\max_\rho I_c(\rho,\mathcal N^{\otimes n})$, with $I_c=S(\text{output})-S(\text{environment})$ (see [Quantum capacity](/learn/quantum-capacity/)). Additivity would mean $Q(\mathcal N_1\otimes\mathcal N_2)=Q(\mathcal N_1)+Q(\mathcal N_2)$. [Smith and Yard (2008)](https://arxiv.org/abs/0807.4935) showed it fails: there are channels with $Q(\mathcal N_1)=Q(\mathcal N_2)=0$ and $Q(\mathcal N_1\otimes\mathcal N_2)>0$.
+
+The two channels. A_e is a symmetric channel: the output and the environment receive the same state, so $Q=0$. N_H is a private Horodecki channel: its Choi state is PPT, so every output is PPT and has no distillable entanglement, hence $Q=0$, yet its private capacity is above 0. The key relation of the paper is $\tfrac12 P(\mathcal N)\le Q_A(\mathcal N)=Q(\mathcal N\otimes\mathcal A)$, where P is the private capacity, $Q_A$ the capacity assisted by symmetric channels of [Smith, Smolin and Winter (2008)](https://arxiv.org/abs/quant-ph/0607039) and $\mathcal A$ a symmetric channel of unbounded dimension. A finite example: for an ensemble $\{p_x,\rho_x\}$, the 50% erasure channel with input dimension equal to the sum of the ranks, and a purified input $\rho_{AC}$, their Theorem gives
+
+$$
+I_c(\mathcal N\otimes\mathcal A_e,\rho_{AC})=\tfrac12\,[\,I(X\!:\!B)-I(X\!:\!E)\,].
+$$
+
+For the four-level channel and $\rho_x=|x\rangle\langle x|\otimes I/2$ this is $(1-h_2(q))/2\approx0.0107$ with $q=\sqrt2/(1+\sqrt2)=2-\sqrt2$, so $Q(\mathcal N_H\otimes\mathcal A_e)\ge0.0107>0.01$. Smith and Yard state only the bound $I_c>0.01$ and $I(X;B)-I(X;E)>0.02$ ([supporting material, PDF p. 16 of arXiv v2](https://arxiv.org/pdf/0807.4935v2#page=16)); the closed form is our computation. The lab computes this directly from the 6 Kraus operators of N_H and the 5 of A_e (30 joint operators on a 16-dimensional input), and also the PPT test of the Choi state and the two sides of that identity. It checks one input and one use of the pair. It does not give the capacity of the pair, which is unknown, and the zero capacities of the two channels are by theory, not by the lab.
+
+A note on one sign. N_H is the channel whose Choi state is the PPT state of [Horodecki, Pankowski, Horodecki and Horodecki (2008, eq. 15)](https://arxiv.org/abs/quant-ph/0506203), so $M_1=\tfrac12\operatorname{diag}(\sqrt{2-\sqrt2},-\sqrt{2+\sqrt2})$. The arXiv supporting material of Smith and Yard prints no minus sign. With a plus sign the Kraus operators are still trace preserving, but the Choi state is not PPT and the environment learns the key bit, $I(X;E)\approx0.165$. The lab uses the minus sign.
+
+The same paper shows that Q is not convex and that Q⁽¹⁾, the best coherent information of one use, $Q^{(1)}(\mathcal N)=\max_\rho I_c(\rho,\mathcal N)$, can be far below Q. The effect is small in this example, and a complete characterization of zero-capacity channels is not known (Smith and Yard).
+
+A different failure: [Hastings (2009)](https://arxiv.org/abs/0809.3972) constructed, by a random argument, channels with $S_{\min}(\mathcal N_1\otimes\mathcal N_2)<S_{\min}(\mathcal N_1)+S_{\min}(\mathcal N_2)$, where $S_{\min}(\mathcal N)=\min_\psi S(\mathcal N(\psi))$ over pure inputs. By [Shor (2004)](https://arxiv.org/abs/quant-ph/0305035) this implies that the Holevo capacity χ is not additive. The channels are random unitary channels in large dimension and the violation is small. The proof gives no explicit pair, so the lab does not show it. So the Holevo quantity of several uses can exceed the sum of single uses, and the classical capacity in [Classical capacity](/learn/classical-capacity/) cannot in general be replaced by the one-use quantity.
+
+Prerequisites: [Quantum capacity](/learn/quantum-capacity/), [Private capacity](/learn/private-capacity/).
+
+</Depth>
+
+<Lab title="Zero plus zero, with one input" intro="Choose one channel or both. See the output and environment entropies and the coherent information for a fixed input." model={["Exact simulation", "Math calculation"]} notShown="The proof that N_H and A_e have zero quantum capacity for any number of uses: the lab checks only that the Choi state of N_H is PPT, and zero capacity follows from theory. It gives a one-use lower bound for one input, not the capacity of the pair. It does not show Hastings's random construction.">
+  <Guess {...guess} />
+  <MathLab id="superactivation" lab={mathLab} />
+</Lab>
