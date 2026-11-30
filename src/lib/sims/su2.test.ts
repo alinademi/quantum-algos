@@ -128,6 +128,10 @@ test('Unicode minus parses the same axis and angles as ASCII minus',()=>{
   const b=Object.fromEntries(Object.entries(a).map(([k,v])=>[k,v.replaceAll('−','-')]));
   assert.deepEqual(runMathLab(mathLab,a),runMathLab(mathLab,b));
 });
+test('negative angle range errors use the same Unicode minus as the hints',()=>{
+  for(const key of ['alpha','phi','gamma'])
+    assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),[key]:'-721'}),/between −720 and 720/);
+});
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "≈ (1, 0, 0)");
 });

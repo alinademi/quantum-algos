@@ -13,7 +13,7 @@ export function parseDecimal(text: string, label: string, low: number, high: num
     throw new InputError(label + ' must be a decimal number with at most six decimal places.');
   const n = Number(s);
   if (!Number.isFinite(n) || n < low || n > high)
-    throw new InputError(label + ' must be between ' + low + ' and ' + high + '.');
+    throw new InputError(label + ' must be between ' + String(low).replace('-', '−') + ' and ' + String(high).replace('-', '−') + '.');
   return n;
 }
 

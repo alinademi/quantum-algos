@@ -14,7 +14,7 @@ const parser = createProcessor({ remarkPlugins: [remarkMath, remarkGfm] });
 function withoutTextGroups(value) {
   const pieces = [];
   let from = 0;
-  for (const match of value.matchAll(/(?<!\\)\\text\s*\{/g)) {
+  for (const match of value.matchAll(/(?<!\\)\\(?:text|textrm|textbf|textit|mathrm|operatorname)\s*\{/g)) {
     if (match.index < from) continue;
     const open = match.index + match[0].length - 1;
     let depth = 1, end = open + 1;
@@ -37,10 +37,10 @@ export function bareMathCommands(text) {
   function visit(node) {
     if (node.type === 'math' || node.type === 'inlineMath') {
       const math = withoutTextGroups(node.value);
-      for (const m of math.matchAll(/(?<![\\A-Za-z])(?:qquad|quad|frac|dfrac|tfrac|sqrt|mathbb|mathsf|mathbf|mathrm|mathcal|langle|rangle|cdot|otimes|oplus|infty|ldots|cdots|operatorname|(?:begin|end)(?=\s*\{)|overline|dagger|text|theta|preceq)(?![A-Za-z])/g))
+      for (const m of math.matchAll(/(?<![\\A-Za-z])(?:qquad|quad|frac|dfrac|tfrac|sqrt|mathbb|mathsf|mathbf|mathrm|mathcal|langle|rangle|cdot|otimes|oplus|infty|ldots|cdots|operatorname|(?:begin|end)(?=\s*\{)|overline|dagger|text|theta|phi|preceq)(?![A-Za-z])/g))
         issues.push({ line: node.position.start.line, command: m[0] });
-      // The common exponent spelling e^{itheta} accidentally merges i and theta.
-      for (const m of math.matchAll(/(?<![\\A-Za-z])i(theta)(?![A-Za-z])/g))
+      // Catch the common merged exponent spellings e^{itheta} and e^{iphi}.
+      for (const m of math.matchAll(/(?<![\\A-Za-z])i(theta|phi)(?![A-Za-z])/g))
         issues.push({ line: node.position.start.line, command: m[1] });
     }
     for (const child of node.children ?? []) visit(child);

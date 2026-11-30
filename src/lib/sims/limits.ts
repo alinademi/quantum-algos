@@ -10,8 +10,9 @@ const n=+v.n,s=+v.s,N=2**n;
     const parity=(x:number)=>x.toString(2).split('1').length%2===0?1:0;
     const psi=Array.from({length:N},(_,x)=>c((parity(s&x)?-1:1)/Math.sqrt(N)));
     let result=psi;for(let q=0;q<n;q++)result=apply1(result,H,q,n);
-    const odds=result.map(abs2),max=odds.indexOf(Math.max(...odds));
-    return [row('Basis outcomes',N),row('Z probability per string',abs2(psi[0]).toFixed(9)),row('Hadamard output',max.toString(2).padStart(n,'0')),row('Ideal success',Math.max(...odds).toFixed(9)),row('Number of encoded bits',n),row('Precision','Nine decimal places; tolerance 10⁻⁹')];
+    const zOdds=psi.map(abs2),odds=result.map(abs2),max=odds.indexOf(Math.max(...odds));
+    const zReadouts=zOdds.map(p=>p.toFixed(9));
+    return [row('Basis outcomes',N),row('Z probability per string',zReadouts.every(p=>p===zReadouts[0])?zReadouts[0]:'Not uniform'),row('Hadamard output',max.toString(2).padStart(n,'0')),row('Ideal success',Math.max(...odds).toFixed(9)),row('Number of encoded bits',n),...zReadouts.map((p,x)=>row('Z probability '+x.toString(2).padStart(n,'0'),p)),row('Precision','Nine decimal places; tolerance 10⁻⁹')];
   },
 };
 const choices=["1/8", "1/3", "1"] as const;
