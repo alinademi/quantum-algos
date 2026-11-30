@@ -123,7 +123,7 @@ test('same qubit: every repeat matches the first result', () => {
   }
 });
 
-// Statistical checks use a seeded generator, so they are repeatable. 5 standard deviations: a false fail is about 1 in 3.5 million.
+// Statistical checks use a seeded generator, so they are repeatable. Five standard deviations is a tolerance, not an exact tail probability.
 const N = 40000;
 test('first results follow the Born rule over many runs, in both modes', () => {
   for (const mode of ['same', 'fresh'] as Mode[]) for (const b of [0.2, 0.5, -Math.SQRT1_2, 0.8, -0.95]) {
@@ -137,13 +137,21 @@ test('first results follow the Born rule over many runs, in both modes', () => {
 
 test('fresh copies: repeats match the first with chance p0^2 + p1^2, and each repeat is its own Born draw', () => {
   for (const b of [0.3, 0.5, Math.SQRT1_2, -0.8]) {
-    const s = prepare(b), rand = q.rng(77 + Math.round(b * 100)), p1 = born(s)[1], m = matchChance(s, 'fresh');
+    const s = prepare(b), rand = q.rng(77 + Math.round(b * 100)), p1 = b * b, p0 = 1 - p1;
     const runs: Bit[][] = [];
     for (let k = 0; k < N; k++) runs.push(run(s, 'fresh', rand));
-    const t = tally(runs), e = binomial(t.repeats, m);
-    assert.ok(Math.abs(t.matches - e.mean) < 5 * e.sd, `b=${b}: ${t.matches} matches, expected ${e.mean} ± ${e.sd}`);
-    const second = runs.reduce((n, r) => n + r[1], 0), e1 = binomial(N, p1);
-    assert.ok(Math.abs(second - e1.mean) < 5 * e1.sd);
+    const t = tally(runs), m = p0 * p0 + p1 * p1, both = p0 ** 3 + p1 ** 3;
+    // The two match indicators share the first draw: E[Y1 Y2] = P(all three equal) = both.
+    // Thus Cov(Y1,Y2) = both - m² = p0 p1 (p0 - p1)²; different runs are independent.
+    const mean = 2 * N * m, sd = Math.sqrt(N * (2 * m * (1 - m) + 2 * p0 * p1 * (p0 - p1) ** 2));
+    assert.ok(Math.abs(t.matches - mean) < 5 * sd, `b=${b}: ${t.matches} matches, expected ${mean} ± ${sd}`);
+    const e1 = binomial(N, p1);
+    for (const j of [1, 2]) {
+      const ones = runs.reduce((n, r) => n + r[j], 0);
+      assert.ok(Math.abs(ones - e1.mean) < 5 * e1.sd, `b=${b}, repeat ${j}: ${ones} ones, expected ${e1.mean} ± ${e1.sd}`);
+    }
+    const allEqual = runs.filter((r) => r[1] === r[0] && r[2] === r[0]).length, e2 = binomial(N, both);
+    assert.ok(Math.abs(allEqual - e2.mean) < 5 * e2.sd, `b=${b}: ${allEqual} all equal, expected ${e2.mean} ± ${e2.sd}`);
   }
 });
 
