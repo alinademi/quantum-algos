@@ -23,10 +23,10 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 ## Operating Context
 
 - Curriculum (`docs/curriculum.md`): 12 regions, 62 lines, 530 planned stops.
-- Built: 221 stops. Foundations (51), Gates and circuits (52), Algorithms (90), Math toolkit (28). The other 309 show as planned on the map.
-- Next: Math toolkit (12 remaining): Math for algorithms.
-- Needs met: 200/221 built stops have every immediate prerequisite built.
-- Existing stops now with all Needs met thanks to math: `abelian-hsp`, `bell-test`, `circuit-cost`, `classical-gates`, `classical-simulation`, `entanglement-entropy`, `expectation-values`, `gottesman-knill`, `measurement`, `observables`, `partial-trace`, `pauli-rotations`, `pauli-strings`, `postulates`, `probabilistic-bits`, `qft`, `qtm`, `qudits`, `shots`, `simon`, `single-qubit-unitary`, `state-discrimination`, `swap-test`, `time-evolution`, `topological-model`, `uncertainty`.
+- Built: 222 stops. Foundations (51), Gates and circuits (52), Algorithms (90), Math toolkit (29). The other 308 show as planned on the map.
+- Next: Math toolkit (11 remaining): Further math (part 1).
+- Needs met: 202/222 built stops have every immediate prerequisite built.
+- Existing stops now with all Needs met thanks to math: `abelian-hsp`, `bell-test`, `circuit-cost`, `classical-gates`, `classical-simulation`, `entanglement-entropy`, `expectation-values`, `gottesman-knill`, `measurement`, `observables`, `order-finding`, `partial-trace`, `pauli-rotations`, `pauli-strings`, `postulates`, `probabilistic-bits`, `qft`, `qtm`, `qudits`, `shots`, `simon`, `single-qubit-unitary`, `state-discrimination`, `swap-test`, `time-evolution`, `topological-model`, `uncertainty`.
 - First stop: probabilistic-bits.
 - A blog sits beside the courses.
 

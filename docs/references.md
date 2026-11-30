@@ -356,6 +356,7 @@ Rules:
 | ludlow-2015-clocks | Ludlow et al. | 2015 | Optical atomic clocks | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.87.637 | arXiv:1407.3493 | - | - |
 | lutkenhaus-1999-bell | Lütkenhaus, Calsamiglia and Suominen | 1999 | Bell measurements for teleportation | Physical Review A | Paper | Research | 10.1103/PhysRevA.59.3295 | arXiv:quant-ph/9809063 | - | - |
 | lvovsky-2009-memory | Lvovsky, Sanders and Tittel | 2009 | Optical quantum memory | Nature Photonics | Review | Graduate | 10.1038/nphoton.2009.231 | arXiv:1002.4659 | - | - |
+| lynn-continued-fractions | Lynn | - | Continued Fractions | Stanford Applied Cryptography notes | Lecture notes | University | - | - | https://crypto.stanford.edu/pbc/notes/contfrac/converge.html | Undated. |
 | ma-2016-qrng | Ma et al. | 2016 | Quantum random number generation | npj Quantum Information | Review | University | 10.1038/npjqi.2016.21 | arXiv:1510.08957 | - | - |
 | mackay-2003-itila | MacKay | 2003 | Information Theory, Inference, and Learning Algorithms | Cambridge University Press | Textbook (free) | University | - | - | http://www.inference.org.uk/mackay/itila/ | - |
 | madsen-2022-borealis | Madsen et al. | 2022 | Quantum computational advantage with a programmable photonic processor | Nature | Paper | Research | 10.1038/s41586-022-04725-x | - | https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=933674#page=1 | - |
@@ -620,6 +621,7 @@ Rules:
 | gf2 | dewolf-notes | Section 3.2, The quantum algorithm (Simon) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=35 |
 | continued-fractions | dewolf-notes | Section 5.4, Continued fractions | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=53 |
 | continued-fractions | aaronson-2018-qclec | Section 21.1, Continued Fraction Algorithm | https://www.scottaaronson.com/qclec.pdf#page=170 |
+| continued-fractions | lynn-continued-fractions | Convergence, Bounds (Legendre’s theorem) | https://crypto.stanford.edu/pbc/notes/contfrac/converge.html |
 | discrete-fourier | dewolf-notes | Section 4.1, The classical discrete Fourier transform | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=41 |
 | discrete-fourier | dewolf-notes | Section 4.2, The Fast Fourier Transform | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=42 |
 | discrete-fourier | aaronson-2018-qclec | Section 20.1, Quantum Fourier Transform | https://www.scottaaronson.com/qclec.pdf#page=159 |

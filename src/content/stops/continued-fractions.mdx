@@ -1,0 +1,66 @@
+---
+description: "Recover exact fractions and nearby fractions with small denominators using continued fractions."
+answer: "A simple continued fraction repeatedly takes the floor, subtracts it and inverts the nonzero remainder. Its convergents give increasingly accurate approximations, ending exactly for rational inputs. A sufficiently close reduced fraction can be recovered this way in Shor's order-finding step."
+myth:
+  claim: "Every best approximation with a limited denominator is one of the convergents."
+  truth: "For 2/7, the convergents are 0/1, 1/3 and 2/7. With denominator at most 2 the closest fraction is 1/2, which is not a convergent."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/continued-fractions.ts';
+
+<Depth level="kid">
+
+Imagine you know a length is 7/3 units. First take two whole units. You have one third left. Turn that leftover upside down and you get 3. Now you have a new way to write the original length: 2 plus one over 3.
+
+You can do this with any fraction: take a whole-number part (round down), then turn the leftover fraction upside down. Stop if the leftover is zero. Each step gives a new whole number in a list. Reading the list back as nested fractions gives your original number; reading just the beginning gives an approximation.
+
+This matters when you nearly know a fraction but not quite. A fraction with a small bottom number is often easier to identify than the long input fraction. Do not assume the closest fraction with a small bottom number always appears in the list of partial answers. There are other fractions to check, too.
+
+</Depth>
+
+<Depth level="student">
+
+A simple continued fraction is written $[a_0;a_1,a_2,\ldots]$, where $a_0$ is any integer and later $a_j$ are positive integers. It represents
+
+$$
+a_0+\frac{1}{a_1+\frac{1}{a_2+\cdots}}.
+$$
+
+For a rational number x, start with its floor $a_0=\lfloor x\rfloor$. If the remainder $x-a_0$ is zero, stop. Otherwise invert the remainder and repeat. For example $7/3=[2;3]$. For negative numbers use the floor, not rounding toward zero: $-7/3=[-3;1,2]$. This process ends for any rational input.
+
+Every finite prefix, read as a fraction, is called a convergent. For instance,
+
+$$
+\frac{171}{1024}=[0;5,1,84,2].
+$$
+
+Its convergents are $0/1,1/5,1/6,85/509,171/1024$. One of them, $1/6$, differs from the input by just $1/3072$. The final convergent equals the input. For a general denominator bound, restricting yourself to convergents need not give the closest fraction: for $2/7=[0;3,2]$ and denominator at most 2, $1/2$ is the closest, a fraction missing from the convergents.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $x\in\mathbb Q$ written as $n/d$ with integers n and $d>0$, the floor step is $a=\lfloor n/d\rfloor$. Set $s=n-ad$. If $s=0$, stop; otherwise replace the pair $(n,d)$ by $(d,s)$. Since $0<s<d$, the positive denominators strictly decrease and the algorithm terminates. This is the same division process as [Euclid's algorithm](/learn/modular-arithmetic/), tracking quotients instead of just the gcd. An integer x gives $[x]$. The unique canonical finite expansion has final coefficient at least 2 when it has more than one coefficient; the alternate ending replaces a final $a>1$ by $a-1,1$.
+
+For a simple continued fraction of a real x (finite for rational x, infinite for irrational x), initialize $p_{-2}=0,p_{-1}=1,q_{-2}=1,q_{-1}=0$ and use
+
+$$
+p_k=a_kp_{k-1}+p_{k-2},\qquad
+q_k=a_kq_{k-1}+q_{k-2}.
+$$
+
+Its kth convergent is $p_k/q_k$ with positive denominator and is reduced, since $p_kq_{k-1}-p_{k-1}q_k=(-1)^{k-1}$. Convergents satisfy $|x-p_k/q_k|<1/q_k^2$ (de Wolf §5.4). For a rational x use the canonical expansion. The [converse in Legendre's theorem](https://crypto.stanford.edu/pbc/notes/contfrac/converge.html) is stronger: any reduced $p/q$, $q>0$, satisfying $|x-p/q|<1/(2q^2)$ is a convergent. Integer shifts preserve the error and denominator, so this holds for negative x as well. The strict inequality matters: for $x=1/2$, $p/q=1/1$ has error exactly $1/(2q^2)=1/2$ but is not a convergent of $[0;2]$.
+
+For an arbitrary integer denominator bound $D>0$ and rational x, an exact nearest fraction $p/q$ with $1\le q\le D$ can be found by comparing the absolute errors for $p=\lfloor qx\rfloor$ and $p=\lfloor qx\rfloor+1$ for each q. One of those numerators minimizes the error for that q. The lab enumerates denominators for small D, compares errors by exact integer cross-products, and breaks ties by the smaller reduced denominator, then smaller fraction. This is not the efficient algorithm used in large instances of Shor.
+
+In [order finding](/learn/order-finding/) (de Wolf §§5.3–5.4; Aaronson §21.1), suppose the measured fraction $y/Q$ is close to $s/r$, where r is the unknown order and $0\le s<r$. If $\gcd(s,r)=1$ and $|y/Q-s/r|<1/(2r^2)$, Legendre's theorem places $s/r$ among the convergents. For example, with modulus 21 and base 2 the order is 6; $171/1024$ is within $1/72$ of $1/6$, so the reduced candidate is a convergent. Verify a candidate denominator q by computing $a^q\bmod N$. A result of 1 only implies q is a multiple of the order, so minimality still matters. If s and r are not coprime, the denominator can be too small: $341/1024$ is near $2/6=1/3$, but $2^3\bmod21=8$. One sample does not promise to recover the order.
+
+</Depth>
+
+Used in [Shor's algorithm](/learn/shor/), where classical fraction recovery processes the measured value to propose the period.
+
+<Lab title="Recover a nearby small fraction" intro="Enter a signed numerator and a positive denominator. See the exact continued fraction, each convergent, and the closest fraction with a limited denominator." model="Math calculation" notShown="For the closest bounded fraction this lab enumerates up to 10000 denominators. It does not implement Shor's efficient classical postprocessing or verify an order candidate.">
+  <MathLab id="continued-fractions" lab={mathLab} />
+</Lab>
