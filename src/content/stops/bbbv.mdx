@@ -1,0 +1,43 @@
+---
+description: "Understand why generic quantum search cannot beat square-root query scaling."
+answer: "The BBBV hybrid argument bounds how much a small number of oracle calls can change a quantum state when one unknown input bit is flipped. It yields an order-square-root query lower bound for bounded-error unstructured search, matched by Grover."
+myth:
+  claim: "A smarter interference pattern could find any unique mark in one quantum query."
+  truth: "One query can change a large amplitude at one location, but cannot make a large change for every possible mark. Many queries are needed to distinguish all cases reliably."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/bbbv.ts';
+
+<Depth level="kid">
+
+Imagine one special tile among N tiles. Each wave can visit all tiles, but its strength has to be spread out. Changing a tile that gets little strength hardly changes the wave. To spot any special tile reliably you need time to build up changes. Quantum search needs roughly a square-root number of ideal checks, and there is a proof that no black-box shortcut does better in growth rate. The picture breaks because the proof is about states and their distances, not water waves or seconds.
+
+</Depth>
+
+<Depth level="student">
+
+The [query model](/learn/query-model/) lets us change the sign of a marked basis state. Compare a box that marks nothing with a box that marks item i. If a normalized state has probability pᵢ on i, one oracle call changes that state by a vector of length 2√pᵢ. For a uniform four-item state all pᵢ = 1/4, so the change has length 1 for any mark. For a uniform sixteen-item state it is 1/2. A hybrid proof adds these possible changes over many queries and shows it takes order √N queries to make every possible mark reliably distinguishable. [Grover](/learn/grover/) attains this order with bounded error. The lab calculates distances for ideal iterates and the hybrid upper bound, not a device speed.
+
+</Depth>
+
+<Depth level="engineer">
+
+For phase oracles $O_i=I-2|i\rangle\langle i|$ and $O_0=I$, compare the final pure states $|\psi_i^T\rangle$ and $|\psi_0^T\rangle$ of a T-query algorithm with input-independent unitaries. Let $p_{t,i}$ be the probability weight at queried index i immediately before query t on the all-zero input, summed over workspace. Telescoping the two computations and using the triangle inequality gives
+$$
+\|\psi_i^T-\psi_0^T\|\le 2\sum_{t=1}^T\sqrt{p_{t,i}}.
+$$
+By Cauchy–Schwarz and $\sum_i p_{t,i}=1$,
+$$
+\sum_i\|\psi_i^T-\psi_0^T\|^2\le4T^2.
+$$
+If the algorithm decides whether any mark exists with success at least 2/3 on all promised cases, the outcome probability gap is at least 1/3 for each i vs no mark; the state distance must be at least a constant by trace-distance contractivity. Thus $T=\Omega(\sqrt N)$. An algorithm that returns the marked index with bounded error can be turned into this decision procedure with a verification query. These are oracle lower bounds, not a time lower bound. Grover matches the order (BBBV 1997; Zalka 1999). The toy uniform-start Grover case uses $\langle s|\psi_i^T\rangle=\cos(2T\theta)$, $\theta=\arcsin(1/\sqrt N)$; the null-oracle state stays $|s\rangle$. The distance bound need not be tight at every setting. See [Bennett et al.](https://arxiv.org/abs/quant-ph/9701001), Aaronson §23.1.
+
+</Depth>
+
+<Lab title="Compare state changes caused by a mark" intro="Choose a search size and number of ideal Grover iterations; compare the distance with its hybrid bound." model="Math calculation" notShown="General adaptive algorithms, actual timing, or the exact optimal constants for all error targets.">
+  <Guess {...guess} />
+  <MathLab id="bbbv" lab={mathLab} />
+</Lab>
