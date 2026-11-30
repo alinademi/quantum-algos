@@ -14,8 +14,8 @@ const p=+v.p,n=+v.n;let dim=0,mass=0,choose=1;const ks:number[]=[];
   },
 };
 const choices=["Yes", "No"] as const;
-const starting=runMathLab(mathLab,defaults(mathLab));
+const half=runMathLab(mathLab,{p:'0.5',n:'8'});
 export const guess=makeGuess({
-  question:"For n=8 and p=1/4, is the retained subspace smaller than the full space?",choices,answer:+starting.find(r=>r.label==='Typical subspace dimension')!.value<+starting.find(r=>r.label==='Full space dimension')!.value?0:1,
-  why:"Only counts 1, 2 and 3 lie in the selected window; there are 92 such strings rather than 256.",
+  question:"A source sends |0⟩ or |1⟩ with chance 1/2 each. For n=8 draws, does the typical subspace fit in fewer than 8 qubits?",choices,answer:+half.find(r=>r.label==='Qubits for typical subspace')!.value<8?0:1,
+  why:"Set the weight to 0.5 and the block to 8. Counts 3, 4 and 5 give 182 of 256 strings, which still needs 8 qubits: this source is incompressible.",
 });

@@ -18,7 +18,10 @@ test('enumerate bit strings to verify dimension and probability for every settin
   assert.equal(r['Retained counts of symbol 1'],[...counts].sort((a,b)=>a-b).join(', '));assert.equal(+r['Qubits for typical subspace'],Math.ceil(Math.log2(d)));
   assert.ok(mass<=1+1e-8&&mass>=0);close(+r['Asymptotic entropy rate'],[p,1-p].filter(x=>x>0).reduce((s,x)=>s-x*Math.log2(x),0));
  }
- assert.equal(guess.choices[guess.answer],'Yes');
+ assert.equal(guess.choices[guess.answer],'No');
+ // independent count for p=1/2, n=8: window |k-4|<=1.2 keeps k=3,4,5
+ let dim=0;for(const k of [3,4,5])dim+=[1,8,28,56,70,56,28,8,1][k];
+ assert.equal(dim,182);assert.equal(Math.ceil(Math.log2(dim)),8);assert.equal(+out({p:'0.5',n:'8'})['Typical subspace dimension'],182);
 });
 test('rejects settings outside the listed options',()=>{
   for(const c of mathLab.controls)assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),[c.key]:'invalid'}),InputError);
