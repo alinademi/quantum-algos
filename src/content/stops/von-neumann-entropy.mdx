@@ -1,0 +1,74 @@
+---
+description: "Measure how mixed a quantum state is using its eigenvalues, and distinguish that entropy from measurement randomness and entanglement."
+answer: "The von Neumann entropy of a density matrix is the Shannon entropy of its eigenvalues: S(ρ) = −tr(ρ log₂ ρ). It is zero exactly for pure states. For a pure bipartite state, the entropy of either reduced state measures the entanglement, not the entropy of the whole pair."
+myth:
+  claim: "A quantum state with unpredictable measurement outcomes must have nonzero von Neumann entropy."
+  truth: "A pure Bell pair has random outcomes in the computational basis but zero joint entropy. Its individual qubits are mixed and each has entropy one bit."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/von-neumann-entropy.ts';
+
+<Depth level="kid">
+
+Think about a sealed box prepared in one of several different ways. If you know exactly which way, there is no missing knowledge about its preparation. If you only know a list of chances for the different ways, there is uncertainty. A quantum rule counts the uncertainty in the state's own list of distinguishable possibilities, not just in the results of one test. It is called von Neumann entropy.
+
+Quantum states can give surprise even when we know the whole state. A pair can be in one exact state while each half alone gives random answers. The uncertainty of the whole pair is zero; one half of a Bell pair has one bit of uncertainty.
+
+For a pair in one exact state, the uncertainty of one half counts how linked the halves are. A random classical mixture of 00 and 11 also gives one bit for either half, but it is not entangled. The box picture breaks because a pure quantum state can give random answers depending on how we look at it.
+
+</Depth>
+
+<Depth level="student">
+
+A [density matrix](/learn/density-matrix/) describes a quantum state, pure or mixed. Its eigenvalues are nonnegative numbers that add to one. They give a probability distribution in an orthonormal basis that diagonalizes the state. Take the [Shannon entropy](/learn/shannon-entropy/) of that list to get the von Neumann entropy, in bits:
+
+$$
+S(\rho)=-\sum_j\lambda_j\log_2\lambda_j.
+$$
+
+A pure state has eigenvalues 1, 0, and so on, and entropy zero. A completely mixed qubit has eigenvalues 1/2, 1/2 and entropy one bit. A pure |+⟩ state gives random 0 and 1 in a Z measurement, but that is measurement entropy, not von Neumann entropy.
+
+For a Bell pair $|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2$, the joint state is pure, so its entropy is zero. Tracing out either qubit gives $I/2$, whose entropy is one bit. For a pure two-part state the entropy of either part measures entanglement, in ebits.
+
+Remove the coherence between 00 and 11 and the joint density matrix becomes an equal mixture of 00 and 11. Its two nonzero eigenvalues are 1/2 and 1/2, so its joint entropy is one bit. The individual qubits still have one bit of entropy each. This new state is separable, so the same marginal entropy does not measure entanglement in general mixed states.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a finite-dimensional density operator $\rho=\sum_j\lambda_j|j\rangle\langle j|$, with $\lambda_j\ge0$ and $\sum_j\lambda_j=1$, define
+
+$$
+S(\rho)=-\operatorname{tr}(\rho\log_2\rho)
+=-\sum_j\lambda_j\log_2\lambda_j,
+$$
+
+with $0\log_2 0:=0$ by continuity (the logarithm in the trace is taken on the support). It satisfies $0\le S(\rho)\le\log_2 D$ in dimension D, with zero exactly at rank one and equality at the upper bound exactly for $I/D$. Unitary conjugation preserves eigenvalues, hence S. A rank-one projective measurement in an arbitrary complete orthonormal basis produces probabilities $p_i=\sum_j |\langle i|j\rangle|^2\lambda_j$. The matrix of squared overlaps is doubly stochastic, so $H(p)\ge S(\rho)$ by concavity of Shannon entropy. Equality is achieved in an eigenbasis (Aaronson §11.2).
+
+For a pure bipartite ket written in [Schmidt form](/learn/schmidt/) as $|\psi\rangle=\sum_j\sqrt{p_j}|a_j\rangle|b_j\rangle$, the reduced density operators have the same nonzero spectra $p_j$. Thus
+
+$$
+E(|\psi\rangle)=S(\rho_A)=S(\rho_B)=H(p),
+\qquad S(|\psi\rangle\langle\psi|)=0.
+$$
+
+This is the entropy of entanglement. It is zero for a product pure state and one ebit for a Bell pair (Aaronson §11.2.1, Wilde §11.2.1). For mixed joint states a marginal entropy includes uncertainty not caused by entanglement.
+
+The lab uses a two-qubit density matrix with the nonzero block on 00 and 11
+
+$$
+\begin{pmatrix}p&r\sqrt{p(1-p)}\\r\sqrt{p(1-p)}&1-p\end{pmatrix},
+\qquad 0\le p,r\le1.
+$$
+
+The other two eigenvalues are zero. The block has eigenvalues $\lambda_\pm=(1\pm\sqrt{(2p-1)^2+4r^2p(1-p)})/2$. Either marginal has eigenvalues p and 1−p, regardless of r. At $p=1/2,r=1$ the joint state is the pure Bell pair. At $p=1/2,r=0$ its partial state of either qubit is unchanged, but the joint state is a separable mixture with eigenvalues $1/2,1/2,0,0$. The joint entropies are 0 and 1 bit respectively. Compare [entanglement measures](/learn/entanglement-measures/) for mixed states.
+
+</Depth>
+
+<Lab title="Keep the odds, change the entropy" intro="Choose populations for 00 and 11 and how much coherence remains. Compare the joint eigenvalues, joint and marginal entropy, and Z measurement entropy." model="Math calculation" notShown="General density-matrix diagonalization, physical preparation, measurements or a general mixed-state entanglement measure. The calculation uses this two-state block.">
+  <Guess {...guess} />
+  <MathLab id="von-neumann-entropy" lab={mathLab} />
+</Lab>
