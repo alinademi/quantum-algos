@@ -1,0 +1,59 @@
+---
+description: "Try symmetry checks with post-selection, virtual distillation and Clifford data regression on one small toy, and see what each method assumes, costs and misses."
+answer: "These methods use structure instead of scaling the noise. A symmetry check discards runs that break a symmetry of the ideal state. Virtual distillation estimates an average in the state ρ^M / tr(ρ^M), which boosts the dominant part of the noisy state. Clifford data regression fits noisy to exact values on circuits a classical computer can simulate. Each is biased when its assumption fails, and none corrects the qubits."
+myth:
+  claim: "If a run passes the symmetry check, that run had no error."
+  truth: "A check only catches errors that break the symmetry. In the lab, dephasing with chance 0.1 per gate is a Z flip, which never breaks the parity check. Every run passes, and the energy stays at −0.912 instead of −1.207. With depolarizing noise 82.8% of runs pass, and their energy −0.999 is still off."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/mitigation-zoo.ts';
+
+<Depth level="kid">
+
+Here are three tricks for a noisy answer, each with an everyday picture.
+
+**A rule check.** You know that a card trick must always end with an even number of cards face up. If a trial ends with an odd number, something went wrong, so you throw that trial away. This is a symmetry check, and throwing trials away is called post-selection. It only catches mistakes that break the rule. A mistake that keeps the count even slips through, and so do two mistakes together.
+
+**Stacking copies.** Hold several smudgy copies of one photo against the light at the same time. The outline they all share gets darker, and the smudges, which differ from copy to copy, fade. Quantum computers can do a version of this with several copies of a state. It is called virtual distillation. It trusts that the strongest pattern is the right one.
+
+**Practice problems.** Before the hard problem, give the noisy machine easy problems whose true answers a normal computer knows. See how the machine's answers are off, then apply the same fix to the hard problem. This is Clifford data regression, named after the easy kind of circuit it practises on.
+
+None of these repairs a qubit. Each one gives a better guess for one number, and each one fails if its trust is misplaced: the rule may not catch the real mistake, the strongest pattern may not be the right one, and the practice problems may not behave like the real one.
+
+</Depth>
+
+<Depth level="student">
+
+The lab uses two qubits that should end in a state where exactly one is 1. Its energy is the average of H = (XX + YY)/2 + (Z₁ − Z₂)/2. The ideal value is −1.207, and the lowest possible is −1.414. Noise follows every gate. All numbers below are exact expected values.
+
+**Symmetry check and post-selection.** The ideal state has parity Z₁Z₂ = −1, and H keeps that parity. Measure the parity and keep only the runs that give −1. With depolarizing noise of strength 0.1, 82.8% of runs pass and their energy is −0.999. All runs gave −0.827. The cost is the discarded runs: you need 1/0.828 = 1.21 times the shots.
+
+**Virtual distillation.** Take M copies of the noisy state ρ and estimate the average as if the state were ρ^M normalized, so that the dominant part of ρ is boosted and the weaker parts shrink. With depolarizing noise 0.1, two copies give −1.165 and three give −1.213. It needs M copies at once, here 4 and 6 qubits.
+
+**Clifford data regression.** Run four easy variants of the circuit, with the two non-Clifford angles set to π/2 or π. They are classically simulable, so their exact energies are known. Fit exact = a × noisy + b, then apply it to the real circuit. With depolarizing noise 0.1 this gives −1.183.
+
+The limit is that each method fixes only what it assumes. With dephasing of 0.1 per gate the unmitigated energy is −0.912. The symmetry check changes nothing, because a Z flip keeps the parity. Two-copy distillation gives −1.151 and Clifford data regression −1.010, better but not exact.
+
+</Depth>
+
+<Depth level="engineer">
+
+All three methods return an estimate of $\langle O\rangle_{\rm ideal}$ from classical processing of noisy runs. None encodes the state or corrects it. [Cai et al. (2023), Sec. III.D, III.E, III.H](https://arxiv.org/abs/2210.00921) review them.
+
+**Symmetry verification and post-selection.** Let the ideal state lie in the $+1$ eigenspace of a Pauli symmetry $S$, with projector $\Pi=(1+S)/2$. The post-selected state is $\rho_{\rm sym}=\Pi\rho\Pi/\mathrm{tr}(\Pi\rho)$ and the estimate is $\mathrm{tr}(O\rho_{\rm sym})=\mathrm{tr}(\Pi O\Pi\rho)/\mathrm{tr}(\Pi\rho)$, a ratio of two measurable averages ([McArdle, Yuan and Benjamin 2019](https://arxiv.org/abs/1807.02467); [Bonet-Monroig et al. 2018](https://arxiv.org/abs/1807.10050)). If the symmetry measurement is perfect, the overlap with the ideal state does not decrease. In the lab $S=-Z_1Z_2$. A Pauli error is detected only if it anticommutes with $S$ when the symmetry is measured, at the end. An error that commutes with it is never detected, so Z flips pass every check and many other errors pass in pairs. An error can also stop being detectable on the way: an X flip on qubit 1 before a CNOT from qubit 1 to qubit 2 becomes X on both qubits, which commutes with $Z_1Z_2$. Real symmetry measurements add errors of their own, and the check can raise the bias: with the coherent rotation of angle 0.1 the lab's unmitigated energy error is −0.037 and the kept runs have −0.053. The cost is the fraction kept $\mathrm{tr}(\Pi\rho)$, which typically falls with circuit size at a fixed error rate, so the shots grow like $1/\mathrm{tr}(\Pi\rho)$ when the symmetry is measured in the circuit and the runs are discarded. If the check is done by post-processing, the cost is about $\mathrm{tr}(\Pi\rho)^{-2}$ ([Cai et al., Sec. III.D](https://arxiv.org/abs/2210.00921)). The idea comes from error detection ([Cai et al. 2023](https://arxiv.org/abs/2210.00921)).
+
+**Virtual distillation.** Write $\rho=\sum_ip_i|\phi_i\rangle\langle\phi_i|$ with $p_1>p_2$. Using $M$ copies, estimate $\mathrm{tr}(O\rho^M)/\mathrm{tr}(\rho^M)$, the average in $\rho^M/\mathrm{tr}\rho^M=\sum_ip_i^M|\phi_i\rangle\langle\phi_i|/\sum_ip_i^M$. The numerator is $\mathrm{tr}(S_M O_m\rho^{\otimes M})$ with the cyclic shift $S_M$ and $O_m$ the observable $O$ acting on one copy $m$ (Huggins et al. Eq. 3), so no distilled state is ever prepared. This is [Huggins et al. (2021)](https://arxiv.org/abs/2011.07064) and, independently, [Koczor (2021)](https://arxiv.org/abs/2011.05942). The estimate approaches the dominant eigenvector exponentially fast in $M$. The remaining bias is the coherent mismatch, $\langle\phi_1|O|\phi_1\rangle-\langle O\rangle_{\rm ideal}$, which is the noise floor. It is not zero in general. In the lab with depolarizing noise 0.1, two copies give −1.165, three give −1.213 and the many-copy limit is −1.220, against an ideal −1.207. So more copies are not always better: with dephasing 0.05 the estimate runs from −1.035 (one copy) through −1.2070 (two copies) to −1.223 (three copies). The match at $M=2$ is a crossing of the ideal value, not a limit. If $\rho$ is pure, $\rho^M/\mathrm{tr}\rho^M=\rho$: the coherent rotation of angle 0.1 leaves −1.244 unchanged. It needs $M$ copies and a collective measurement, so $2M$ qubits here. **Sampling cost:** for a Pauli observable and $M=2$ with $R$ runs for each of numerator and denominator, $\mathrm{Var}\lesssim 2/(R\,\mathrm{tr}(\rho^2)^2)$ ([Huggins et al., Eqs. 31-32](https://arxiv.org/abs/2011.07064)). [Cai et al., Sec. III.E](https://arxiv.org/abs/2210.00921) give $\mathrm{tr}(\rho^2)^{-2}$ for $M=2$ and say the cost grows exponentially in $M$; a factor of about $\mathrm{tr}(\rho^M)^{-2}$ for general $M$ is an extrapolation, not a result from the paper. With less pure states, more runs are needed.
+
+**Clifford data regression.** [Czarnik et al. (2021)](https://arxiv.org/abs/2005.10189) build training pairs $(X^{\rm noisy}_i,X^{\rm exact}_i)$ from circuits close to the target in which the non-Clifford gates are replaced by Clifford ones. They can be simulated classically, with a cost that grows exponentially in the number of non-Clifford gates kept and polynomially in the number of Clifford gates. They fit $X^{\rm exact}=a_1X^{\rm noisy}+a_2$ by least squares and apply it to the target. For a global depolarizing channel of strength $p$ at $m$ places, $X^{\rm noisy}=(1-p)^mX^{\rm exact}+(1-(1-p)^m)\mathrm{tr}(X)/d$, so the linear ansatz is exact (their Appendix A, which also covers any channel that mixes the state with a fixed state, and symmetric measurement noise). The lab's depolarizing noise is local, so it is outside this class, and the −1.183 above is not exact. For other noise there is no guarantee. The slope is $a_1=(1-p)^{-m}$ in the global case, so the variance of the estimate is multiplied by $a_1^2$, and the training circuits need runs of their own. In the lab the correction is partial: with dephasing 0.1 it moves −0.912 to −1.010 and with the coherent angle 0.1 it moves −1.244 to −1.217. The lab trains on four circuits; their QAOA examples (an Ising chain, 8 to 64 qubits, with 16 qubits on IBMQ Almaden) used 60 to 80 training circuits and 8192 shots per average in simulation (8 to 64 qubits), and 63 circuits with 16384 shots on Almaden (their Fig. 2), for about an order of magnitude lower error.
+
+**Scope.** Small toys show how each method fails. They are not scaling results. Compare [zero-noise extrapolation](/learn/zne/) and [probabilistic error cancellation](/learn/pec/), and see [mitigation limits](/learn/mitigation-limits/) for the cost of mitigation at size.
+
+</Depth>
+
+<Lab title="Mitigate a two-qubit energy" intro="Pick a method, a noise and a strength. Compare the unmitigated energy with the mitigated one, and see what each method costs or misses." model="Exact simulation" notShown="Real device noise, shot noise, the cost of measuring the symmetry or of the copies, and larger circuits. Every number is an exact expected value for a two-qubit toy. Clifford data regression trains on four circuits. Real use trains on many more.">
+  <Guess {...guess} />
+  <MathLab id="mitigation-zoo" lab={mathLab} />
+</Lab>
