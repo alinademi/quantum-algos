@@ -1,0 +1,35 @@
+---
+description: "Learn why unassisted qubits cannot transmit arbitrary amounts of classical information."
+answer: "The Holevo bound limits accessible classical information in a quantum ensemble to χ=S(ρ)−ΣpₓS(ρₓ), at most log₂d bits for a d-dimensional system. With shared entanglement, superdense coding can transmit two classical bits per sent qubit."
+myth:
+  claim: "A qubit needs infinitely many numbers to describe, so it can carry infinitely many readable bits."
+  truth: "A receiver gets measurement outcomes, not the complete state description. Without preshared entanglement, the Holevo bound limits n qubits to n bits."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/holevo-bound.ts';
+
+<Depth level="kid">
+
+A quantum coin can point in many directions, but reading it does not reveal the exact direction in one go. Even a very clever reader cannot recover more than one ordinary bit of information from one such coin sent without a shared quantum link. With a link already shared, sending one coin can carry two bits by a special coding trick.
+
+</Depth>
+
+<Depth level="student">
+
+Alice chooses equally likely |0⟩ and |+⟩. Each is pure, so the Holevo quantity is the entropy of the average state, about 0.6009 bits. The best equal-prior state-discrimination measurement guesses correctly with probability about 0.8536 and yields about 0.3991 bits of mutual information. No measurement can yield more than χ. For n transmitted qubits with no preshared entanglement the state space has dimension 2ⁿ, so χ≤n bits. Superdense coding sends one qubit and uses a Bell pair already shared to carry two bits; it does not violate this bound.
+
+</Depth>
+
+<Depth level="engineer">
+
+An ensemble {pₓ,ρₓ} with average ρ=Σₓpₓρₓ encodes a classical label X. For any POVM outcome Y, $I(X:Y)\le\chi=S(\rho)-\sum_xp_xS(\rho_x)\le\log_2 d$ (Holevo 1973; [Watrous, Theorem 5.49](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=307)). Accessible information is the maximum over measurements and is at most χ, not necessarily equal to it. For equiprobable pure states |0⟩ and $\cos\theta|0\rangle+\sin\theta|1\rangle$, the average eigenvalues are (1±|cos θ|)/2. The symmetric Helstrom measurement achieves correct-guess probability (1+|sin θ|)/2; its binary symmetric output has mutual information 1−h₂(error). The lab compares that measurement with χ, not a generic POVM optimization. With no preshared entanglement, d=2ⁿ gives at most n bits of mutual information per n-qubit message. With preshared Bell pairs, the receiver measures the larger joint system and dense coding reaches 2n bits for n sent qubits.
+
+</Depth>
+
+<Lab title="Information from two possible qubit states" intro="Vary the angle and compare the Holevo quantity with the mutual information from a Helstrom measurement." model="Math calculation" notShown="Equal-prior pure qubit pairs and one specified optimal-discrimination measurement; no shots or general accessible information optimization.">
+  <Guess {...guess} />
+  <MathLab id="holevo-bound" lab={mathLab} />
+</Lab>
