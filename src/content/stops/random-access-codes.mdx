@@ -25,7 +25,13 @@ For two uniform bits a,b, encode a pure qubit with Bloch vector x=(−1)^a/√2,
 
 <Depth level="engineer">
 
-The four RAC codewords are $\rho_{ab}=(I+(-1)^aX/\sqrt2+(-1)^bZ/\sqrt2)/2$. Their Bloch vector has norm 1, hence each is pure. The Born probability of the desired sign in either basis is $p=(1+1/\sqrt2)/2=\cos^2(\pi/8)$. A classical 2-to-1 code partitions four inputs into two messages; choosing a best decoded bit for each message and index gives at most six correct input-index cases out of eight. Sending just one bit attains this uniform average; shared randomness symmetrizes the success. [Nayak (1999)](https://arxiv.org/abs/quant-ph/9904093v3) proves $m\ge (1-h_2(p))n$ when each index has success at least p on uniform inputs and the m-qubit encoding is unassisted. See [de Wolf §15.2](https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=141). The bound applies to recovering a selected bit, not jointly retrieving all n bits. The lab shows outcomes for the symmetric two-bit code and one-bit strategy that stores only a.
+The four RAC codewords are
+
+$$
+\rho_{ab}=(I+(-1)^aX/\sqrt2+(-1)^bZ/\sqrt2)/2
+$$
+
+. Their Bloch vector has norm 1, hence each is pure. The Born probability of the desired sign in either basis is $p=(1+1/\sqrt2)/2=\cos^2(\pi/8)$. A classical 2-to-1 code partitions four inputs into two messages; choosing a best decoded bit for each message and index gives at most six correct input-index cases out of eight. Sending just one bit attains this uniform average; shared randomness symmetrizes the success. [Nayak (1999)](https://arxiv.org/abs/quant-ph/9904093v3) proves $m\ge (1-h_2(p))n$ when each index has success at least p on uniform inputs and the m-qubit encoding is unassisted. See [de Wolf §15.2](https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=141). The bound applies to recovering a selected bit, not jointly retrieving all n bits. The lab shows outcomes for the symmetric two-bit code and one-bit strategy that stores only a.
 
 </Depth>
 
