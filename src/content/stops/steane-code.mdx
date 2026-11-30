@@ -1,0 +1,71 @@
+---
+description: "Build the seven-qubit Steane code from the classical Hamming code, and see why bit flips and phase flips are found by two separate sets of checks."
+answer: "The Steane code, written [[7,1,3]], stores one logical qubit in seven physical qubits. Its six checks are the three Hamming-code parity checks written once with Z and once with X, so each kind of error gets a three-bit syndrome that names the faulty position. With ideal checks and repair it corrects an arbitrary error on any one qubit."
+myth:
+  claim: "A code that fixes any single error can fix only one error at a time."
+  truth: "The Steane code repairs an X error on one qubit together with a Z error on a different qubit, because its X checks and Z checks work separately. Two X errors defeat it. Distance three is what is promised for every case, not the most the code can do."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/steane-code.ts';
+
+<Depth level="kid">
+
+Picture seven lamps in a row, numbered 1 to 7. Ask three questions. Each question is about a fixed group of lamps: group A is lamps 1, 3, 5, 7; group B is 2, 3, 6, 7; group C is 4, 5, 6, 7. The question is: "Is the number of lit lamps in this group even?" In a good pattern, all three answers are yes.
+
+Now one lamp is wrong. Every group that holds it says no. Add the numbers of the groups that say no: A is 1, B is 2, C is 4. If A and C say no, then 1 + 4 = 5, so lamp 5 is the wrong one. The answers spell the lamp number. This is the classical Hamming code.
+
+A quantum lamp can go wrong by a flip, by a sign change of its wave, or by both, and real damage can be a mix of these. So ask the three questions twice. One set looks for flips. The other set, asked in a different way, looks for sign changes. A flip on one lamp and a sign change on a different lamp each point to their own lamp, so both can be fixed.
+
+The lamp picture hides things. Real lamps have no sign to check, and the second set of questions is a different kind of question. Two flips at the same time point to a third lamp that is fine, so the fix is wrong. The recipe is made for one damaged lamp of each kind, and it assumes the questions and fixes work perfectly.
+
+</Depth>
+
+<Depth level="student">
+
+The [classical code lesson](/learn/classical-codes/) built the Hamming code on seven positions with three checks: check 1 on positions 1, 3, 5, 7; check 2 on positions 2, 3, 6, 7; check 4 on positions 4, 5, 6, 7. If one bit is wrong, the failing checks add up to its position. The Steane code, found by Steane in 1996, uses the same three checks twice. Read the strings left to right as positions 1 to 7 (qubits q0 to q6). Z-type checks:
+
+ZIZIZIZ, IZZIIZZ, IIIZZZZ
+
+X-type checks:
+
+XIXIXIX, IXXIIXX, IIIXXXX
+
+Seven qubits have 128 amplitudes. Six independent checks halve the space six times: 128 / 2⁶ = 2. That is one logical qubit.
+
+An X error (a bit flip) fails a Z-type check when it touches an odd number of that check's positions. So the Z-type checks find X errors, and the X-type checks find Z errors. A Y error is both, so it fails both sets. Any one-qubit error is a sum of I, X, Y and Z, so these cases cover an arbitrary error on one qubit ([error discretization](/learn/error-discretization/)).
+
+Take X on position 5. Z-type checks 1 and 4 fail, so the position is 1 + 4 = 5. Apply X on position 5. For Z on position 3, X-type checks 1 and 2 fail, so the position is 1 + 2 = 3. The two sets never disturb each other, so X on position 1 and Z on position 4 at the same time are found and fixed together. The lab starts with exactly this case.
+
+The logical states are sums over the Hamming words. The eight Hamming words with an even number of ones are 0000000, 1010101, 0110011, 0001111, 1100110, 1011010, 0111100, 1101001. The logical state 0 is the equal superposition of these eight, each with amplitude 1/√8. The logical state 1 is the superposition of the eight Hamming words with an odd number of ones, which are those words with every bit flipped.
+
+The limit is two errors of one kind. X on positions 1 and 2 fail checks 1 and 2, which add up to 3. The decoder applies X on position 3 and leaves X on positions 1, 2, 3. That flips the logical qubit, and no check fails. So the code fixes one error of each kind, and not two of the same kind.
+
+</Depth>
+
+<Depth level="engineer">
+
+Let $H$ be the $3\times7$ binary matrix whose column $p$ is the binary number of $p$, with check 1 as the lowest bit:
+
+$$
+H=\begin{pmatrix}1&0&1&0&1&0&1\\0&1&1&0&0&1&1\\0&0&0&1&1&1&1\end{pmatrix}.
+$$
+
+Let $C=\ker H\subseteq\mathbb F_2^7$ be the $[7,4,3]$ Hamming code. Its dual $C^\perp$, the row space of $H$, is the $[7,3,4]$ simplex code with eight words, and $HH^{T}=0$ gives $C^\perp\subseteq C$. This is the condition for a [CSS code](/learn/css-codes/). With $h_1,h_2,h_3$ the rows of $H$, the stabilizer is $S=\langle Z^{h_i},X^{h_i}: i=1,2,3\rangle$, where $Z^{h}$ puts Z on the positions where $h$ has a 1. The six generators commute, because two rows overlap in an even number of positions, and they are independent, so $\dim\mathcal C=2^{7-6}=2$. Logical operators are $X_L=X^{\otimes7}$ and $Z_L=Z^{\otimes7}$.
+
+The logical states are $|c_u\rangle=8^{-1/2}\sum_{w\in C^\perp}|u+w\rangle$ for $u$ one of the two coset representatives $u\in\{0000000,1111111\}$ of $C/C^\perp$. These are the even-weight and odd-weight words of $C$. Steane published the code in 1996 (Phys. Rev. Lett. 77, 793). The longer Proc. R. Soc. A paper builds it from the Hamming code in [Sec. 3.3](https://arxiv.org/pdf/quant-ph/9601029v3#page=17). [Gottesman 2009, Table 3](https://arxiv.org/pdf/0904.2557v1#page=11) lists the same checks with the qubits in a different order. The general recipe is in [CSS codes](/learn/css-codes/).
+
+For an error $E\propto X^{a}Z^{b}$ with $a,b\in\mathbb F_2^7$, the Z-type syndrome is $Ha$ and the X-type syndrome is $Hb$. If $a$ has weight 1 at position $p$, then $Ha$ is the binary number $p$. The decoder fixes any $E$ with $\mathrm{wt}(a)\le1$ and $\mathrm{wt}(b)\le1$. There are $8\times8=64$ such errors, and there are $2^6=64$ syndromes, so every syndrome is used. Of the 189 Pauli errors of weight 2, exactly the 42 with an X on one qubit and a Z on a different qubit are repaired. The other 147 are not. Two X errors at positions $i\ne j$ give the syndrome $i\oplus j$, the XOR of the 3-bit position numbers (for example $1\oplus2=3$), and the decoder leaves $X$ on $\{i,j,i\oplus j\}$. This is a weight-3 word of $C$ that is not in $C^\perp$, so it acts as a logical X.
+
+The distance is 3. An undetected X-type error must lie in $C$ and not in $C^\perp$, and the smallest such weight is 3, the weight of the Hamming code. The same holds for Z. A weight-1 or weight-2 Pauli is therefore never a logical operator, and the code is non-degenerate. Every non-identity element of $S$ has weight 4 or 6: 21 of weight 4 and 42 of weight 6. The count of cases is $1+3\cdot7=22$ single-error cases, and $2\cdot22=44$ is far below $2^7=128$, so the code is not perfect. Steane noted that seven is the smallest length for codes with the properties he used, a code whose dual has distance 3 and sits inside a distance-3 code ([page 18](https://arxiv.org/pdf/quant-ph/9601029v3#page=18)). A smaller code exists, but it is not of this kind: the [five-qubit code](/learn/five-qubit-code/).
+
+These statements assume ideal syndrome measurement and recovery. Measuring the checks without letting one fault spread into several qubits is a separate design problem, treated in [fault-tolerant circuits](/learn/fault-tolerance/). The Steane code lets many logical gates act qubit by qubit, which is the subject of [transversal gates](/learn/transversal-gates/).
+
+</Depth>
+
+<Lab title="Repair errors on the Steane code" intro="Choose a logical input and type a Pauli error, one letter per position. Read the two three-bit syndromes, the repair, and what is left. Start with one X and one Z error on different positions, then try two X errors such as XXIIIII." model="Exact simulation" notShown="Check circuits with helper qubits, faulty checks, repeated rounds and measurement shots. Errors are exact Pauli operators and the checks are read as ideal eigenvalues.">
+  <Guess {...guess} />
+  <MathLab id="steane-code" lab={mathLab} />
+</Lab>
