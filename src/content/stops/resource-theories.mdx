@@ -2,8 +2,8 @@
 description: "Learn how free states and free operations define quantum resources and restrict transformations."
 answer: "A quantum resource theory specifies free states and allowed free operations. Resource monotones cannot increase under those operations; entanglement, coherence, magic and thermal athermality use different choices of free resources."
 myth:
-  claim: "There is one universal number that measures all quantum resources."
-  truth: "The allowed operations and useful properties differ by task. A state free in one resource theory may be costly in another."
+  claim: "If state A has more entanglement entropy than state B, then LOCC can turn A into B."
+  truth: "Not in general. Schmidt weights (0.4,0.4,0.2) have entropy about 1.522 ebits and (0.5,0.25,0.25) have 1.5, yet neither converts to the other by deterministic LOCC, since neither is majorized by the other (Nielsen 1999). Only for states with at most two Schmidt coefficients does entropy fix the order. The allowed operations also differ by task: a state free in one resource theory may be costly in another."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/resource-theories.ts';
 
 <Depth level="kid">
 
-Imagine a workshop with a set of free machines and free supplies. Anything those machines cannot make from the supplies has special value. Changing the rules changes what is valuable. For far-away partners the valuable thing is a strong link; for other jobs it can be a wave, special quantum states, or a supply of energy away from heat balance.
+Imagine a workshop with a set of free machines and free supplies. Anything those machines cannot make from the supplies has special value. Changing the rules changes what is valuable. For far-away partners the valuable thing is a strong link; for other jobs it can be a wave, special quantum states, or a supply of energy away from heat balance. The picture breaks in one place: unlike money, resources need not trade evenly, and two states can be impossible to turn into each other in either direction.
 
 </Depth>
 

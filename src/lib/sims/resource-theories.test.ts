@@ -23,3 +23,11 @@ test('compare independent sorted partial sums and Schmidt entropies',()=>{
 test('rejects settings outside the listed options',()=>{
   for(const c of mathLab.controls)assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),[c.key]:'invalid'}),InputError);
 });
+test('myth counterexample: higher entropy, yet neither Schmidt vector majorizes the other (Nielsen 1999)',()=>{
+ const H=(l:number[])=>-l.reduce((s,x)=>s+x*Math.log2(x),0);
+ const partial=(l:number[])=>{let s=0;return [...l].sort((a,b)=>b-a).map(x=>s+=x);};
+ const major=(a:number[],b:number[])=>partial(a).every((x,i)=>x<=partial(b)[i]+1e-12);
+ const a=[0.4,0.4,0.2],b=[0.5,0.25,0.25];
+ assert.ok(H(a)>H(b));close(H(a),1.5219280948873623,1e-9);close(H(b),1.5);
+ assert.equal(major(a,b),false);assert.equal(major(b,a),false);
+});
