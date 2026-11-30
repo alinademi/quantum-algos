@@ -1,0 +1,56 @@
+---
+description: "Solve an equation for a rate of change and use the same idea to read the Schrödinger equation."
+answer: "An ordinary differential equation relates an unknown function to its derivatives with respect to one variable. With a time-independent Hamiltonian H, the Schrödinger equation in units ħ = 1 has solution ψ(t) = exp(−iHt)ψ(0)."
+myth:
+  claim: "A rule for the rate of change always tells us the whole path without a starting value."
+  truth: "The rule y' = 2t allows both y = t² and y = t² + 1. They have the same rate of change yet different starting values."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/calculus-odes.ts';
+
+<Depth level="kid">
+
+Imagine a toy car moving on a track. Instead of telling you its position at every moment, give a rule for how fast its position changes. To find where it goes, you also need its starting position.
+
+Let t be the time and y the position. Suppose the rule says its rate of motion along the track is 2t, and it starts at position 1 when t is zero. The position is $y=t^2+1$. At time 2 it is at position 5 and has rate of motion 4. A rule involving the rate of change is called a differential equation.
+
+In a quantum system a rule called the Hamiltonian says how the state changes. When this rule stays fixed and its numbers satisfy the Hermitian mirror rule, the Schrödinger equation gives a smooth change: apply the matrix rule $e^{-iHt}$ to the starting state (with ħ set to 1). The car picture shows a rate of change, but a quantum state is a list of complex numbers, not a car moving in space.
+
+</Depth>
+
+<Depth level="student">
+
+An ordinary differential equation (ODE) connects a function of one variable, such as time t, to its rates of change. A solution is a function that satisfies the equation, not just a single number. In an initial-value problem we also specify a value at the starting time.
+
+For real-valued y on the real time line, $y'=2t$ has solutions $y=t^2+C$ for arbitrary real constants C. With $y(0)=1$, the solution is $y=t^2+1$. At t = 2 it gives y = 5 and $y'=4$.
+
+An isolated quantum system with a Hermitian energy matrix H obeys $i\,d|\psi\rangle/dt=H|\psi\rangle$ in units with ħ = 1. If H stays fixed, the solution is $|\psi(t)\rangle=e^{-iHt}|\psi(0)\rangle$. For the bit-flip matrix X and starting state $|0\rangle$, this is $\cos t|0\rangle-i\sin t|1\rangle$. At $t=\pi/2$ it becomes $-i|1\rangle$. The squared length stays 1 because H is Hermitian. If H changes in time, this fixed-matrix expression does not generally apply.
+
+</Depth>
+
+<Depth level="engineer">
+
+An ODE is an equation for an unknown function of one real variable involving one or more of its derivatives. For finite complex vectors, write the isolated-system Schrödinger equation with $\hbar=1$ as $\psi'(t)=-iH\psi(t)$, where $H\in\mathbb C^{n\times n}$ is Hermitian, $t\in\mathbb R$, $n\ge1$, and $\psi(0)=\psi_0\in\mathbb C^n$ has norm 1.
+
+If H is independent of time, the solution is
+
+$$
+\psi(t)=e^{-iHt}\psi_0,\qquad
+e^{-iHt}=\sum_{k=0}^\infty\frac{(-iHt)^k}{k!}.
+$$
+
+Differentiating this convergent matrix power series gives $d\psi/dt=-iH\psi$; at t = 0 it gives $\psi_0$. Any solution also satisfies $d(e^{iHt}\psi(t))/dt=0$, so the stated initial condition fixes the solution uniquely. Hermiticity implies $\frac{d}{dt}\langle\psi|\psi\rangle=2\operatorname{Re}\langle\psi|-iH\psi\rangle=0$, preserving the norm. Hermiticity matters: $H=iI$ gives $\psi(t)=e^t\psi_0$ and grows the norm for positive t.
+
+For $H=X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $X^2=I$, so separating even and odd terms gives $e^{-itX}=\cos t\,I-i\sin t\,X$. Applied to $|0\rangle$, this yields the state in the student example. For a counterexample with time-dependent Hermitian $H(t)=tX$, the solution from time zero is $e^{-it^2X/2}\psi_0$, not $e^{-it^2X}\psi_0$: differentiating the latter gives $-2itX\psi(t)$ instead of $-itX\psi(t)$.
+
+See Strang and Herman, *Calculus*, volume 2 §4.1, and Zwiebach, *Quantum dynamics*, §§2.2–2.3.
+
+</Depth>
+
+This is the rule behind [time evolution and Hamiltonians](/learn/time-evolution/) and [simulating physics](/learn/simulation/).
+
+<Lab title="Solve a rule of change" intro="Change the time in a scalar equation and in a qubit with a fixed Hamiltonian. Inspect both solutions and their rates." model={["Math calculation", "Exact simulation"]} notShown="General time-dependent or open-system evolution; the qubit calculation uses a constant X Hamiltonian and finite numerical precision.">
+  <MathLab id="calculus-odes" lab={mathLab} />
+</Lab>
