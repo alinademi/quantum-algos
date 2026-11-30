@@ -1,0 +1,35 @@
+---
+description: "Estimate a normalized trace with only one clean qubit."
+answer: "DQC1 uses one pure qubit and a maximally mixed register; controlled-unitary interference estimates the normalized trace, a DQC1-complete problem for suitable precision."
+myth:
+  claim: "Mixed qubits cannot help with a quantum computation."
+  truth: "Even one clean control plus a mixed register can estimate traces that have no known general efficient classical algorithm."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/dqc1.ts';
+
+<Depth level="kid">
+
+Imagine a room of random-colored balls and one clear pointer. Each ball makes the pointer turn by a different amount. Reading the average turn tells something about the room, without sorting the balls. The picture breaks because the clean pointer is a qubit and its turns interfere.
+
+</Depth>
+
+<Depth level="student">
+
+The [mixed state](/learn/mixed-states/) I/d on n qubits is uniform over d=2ⁿ basis states. In DQC1 one clean control starts in |+⟩; it controls a unitary U on the mixed register. Measuring X or Y on the control estimates the real or imaginary part of Tr(U)/d as in the [Hadamard test](/learn/hadamard-test/). If U has diagonal entries (1,1,1,−1), the trace divided by four is 1/2 and X=+1 has probability 3/4. There is no known general efficient classical algorithm, but no unconditional class separation.
+
+</Depth>
+
+<Depth level="engineer">
+
+Starting from |+⟩⟨+|⊗I/d, controlled-U yields reduced control state $\rho_c=\tfrac12\begin{pmatrix}1&\tau^*\\\tau&1\end{pmatrix}$, τ=Tr(U)/d. Therefore ⟨X⟩=Re τ and ⟨Y⟩=Im τ; P(+)= (1+expectation)/2 in the respective basis. Repeating O(ε⁻² ln(1/δ)) times gives additive ε accuracy with failure probability δ by bounded-variable concentration. Normalized trace estimation for polynomial circuits with inverse-polynomial additive precision is DQC1-complete in its standard estimation formulation (Knill–Laflamme 1998; [Shor–Jordan 2008](https://arxiv.org/abs/0707.2831)). This is not a proof of classical hardness or full BQP universality. The lab uses diagonal U with one phase on the last basis state; diagonal input is easy to evaluate classically.
+
+</Depth>
+
+<Lab title="Estimate the control readout" intro="Choose register size and phase of its last diagonal entry." model="Ideal probabilities" notShown="A general trace-hardness proof or an actual device.">
+  <Guess {...guess} />
+  <MathLab id="dqc1" lab={mathLab} />
+</Lab>
