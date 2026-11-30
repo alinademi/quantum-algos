@@ -25,7 +25,7 @@ The picture breaks because the arrow is a map of quantum odds, not a real clock 
 
 On the [Bloch sphere](/learn/bloch/), energy relaxation moves the average arrow toward the low-energy state |0⟩ for a cold qubit. Pure dephasing loses the shared phase in the horizontal plane without changing the energy populations. These processes are parts of [decoherence](/learn/decoherence/). A longer T1 does not guarantee a longer phase lifetime.
 
-To find T1 in a cold, exponentially decaying model, prepare |1⟩ with a half-turn pulse, wait t, then repeat the readout many times. The ideal excited population is $e^{-t/T_1}$. At t = T1 it is about 0.368, not zero. Fitting the decay gives T1.
+To find T1 in a cold, exponentially decaying model, prepare |1⟩ with a half-turn pulse, wait t, then read out and repeat the whole run many times. The ideal excited population is $e^{-t/T_1}$. At t = T1 it is about 0.368, not zero. Fitting the decay gives T1.
 
 For a Ramsey run, prepare |+⟩ with a quarter-turn pulse, leave it to precess, then use another pulse to convert phase into 0/1 odds. Change the wait and repeat each setting. The fading fringe contrast gives a Ramsey coherence time T2*. Its envelope can include frequency differences between separate runs. A Hahn echo adds a half turn about X halfway through the wait. It cancels a frequency offset that stays fixed during one run, even if that offset varies from run to run. Its contrast gives an echo coherence time, often called T2 (or T2E to distinguish the protocol). The echo does not remove energy loss or all fast phase noise.
 

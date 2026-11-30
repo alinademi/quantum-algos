@@ -2,8 +2,8 @@
 description: "Learn how light holds neutral atoms and how an excited atom can block its neighbor from being excited."
 answer: "A neutral-atom quantum computer stores qubits in internal states of atoms held by light. Raising selected atoms to Rydberg states creates strong interactions that can implement quantum gates."
 myth:
-  claim: "Every atom in a large tweezer array is already a fully working logical qubit."
-  truth: "An atom is a physical system. Trapping thousands of atoms does not demonstrate thousands of error-corrected logical qubits or a full computer at that scale."
+  claim: "A 6,100-atom array is a 6,100-qubit quantum computer ready to run full circuits."
+  truth: "Trapping and controlling thousands of physical atomic qubits does not demonstrate a universal circuit on all of them, much less thousands of error-corrected logical qubits."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -25,7 +25,7 @@ Neutral atoms have no net electric charge. Lasers can cool them and hold individ
 
 Laser pulses can excite an atom to a Rydberg state, in which an electron is in a high-energy level. A pair of Rydberg atoms can interact strongly. If the first atom is already excited, that interaction shifts the energy needed to excite the second one. A pulse tuned for the second atom alone is now off resonance. This is Rydberg blockade: suppression of nearby simultaneous excitations. It lets appropriately arranged laser pulses turn an interaction on or off to make a two-qubit gate.
 
-In the lab's simple model, at reference separation rb the interaction shift has magnitude equal to the drive strength. At half of rb the shift is 64 times as large. Holding the first atom in the Rydberg state limits the highest possible target excitation probability to $1/(1+64^2)=1/4097$; leaving the first atom in its ground state allows full excitation. The model ignores atom movement, other energy levels and losses. Actual gates also need careful pulse timing and control.
+In the lab's simple model, at reference separation $r_b$ the interaction shift has magnitude equal to the drive strength. At half of $r_b$ the shift is 64 times as large. Holding the first atom in the Rydberg state limits the highest possible target excitation probability to $1/(1+64^2)=1/4097$; leaving the first atom in its ground state allows full excitation. The model ignores atom movement, other energy levels and losses. Actual gates also need careful pulse timing and control.
 
 </Depth>
 

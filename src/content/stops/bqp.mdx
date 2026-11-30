@@ -2,8 +2,8 @@
 description: "Define bounded-error quantum polynomial time and compare it with classical classes. Calculate how majority voting lowers the error of independent runs."
 answer: "BQP is the class of decision problems solvable by uniform polynomial-size quantum circuits with error at most one third on every input. BPP is contained in BQP, which is contained in PP and PSPACE."
 myth:
-  claim: "If a quantum computer can test a witness quickly, it can solve any NP-complete problem in polynomial time."
-  truth: "Quick checking is not quick finding. BQP is not known to contain NP, and no polynomial-time quantum algorithm for an NP-complete problem is known."
+  claim: "A quantum computer tries all answers at once and reads out the right one."
+  truth: "Even with a coherent test of all candidates, finding one marked item among N unstructured choices needs Ω(√N) quantum queries (Bennett et al., 1997). NP is not known to be contained in BQP."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -56,7 +56,7 @@ $$
 P\subseteq BPP\subseteq BQP\subseteq PP\subseteq PSPACE.
 $$
 
-The BPP inclusion comes from reversible classical simulation with quantum-generated fair bits. BQP is contained in PP by counting contributions to quantum circuit amplitudes with signs, which permits a classical accepting probability on the correct side of a majority cut, possibly with a very small gap (Watrous, Lecture 22, “BQP”). PP consists of languages where a polynomial-time random algorithm accepts yes inputs with probability greater than 1/2 and no inputs with probability at most 1/2; enumerate its polynomial-length random strings and tally acceptance in polynomial space to obtain $PP\subseteq PSPACE$.
+The BPP inclusion comes from reversible classical simulation with quantum-generated fair bits. Adleman, DeMarrais and Huang (1997) proved that BQP is contained in PP. One way to see the containment is by counting contributions to quantum circuit amplitudes with signs, which permits a classical accepting probability on the correct side of a majority cut, possibly with a very small gap (Watrous, Lecture 22, “BQP”). PP consists of languages where a polynomial-time random algorithm accepts yes inputs with probability greater than 1/2 and no inputs with probability at most 1/2; enumerate its polynomial-length random strings and tally acceptance in polynomial space to obtain $PP\subseteq PSPACE$.
 
 Whether BQP strictly exceeds BPP, whether $NP\subseteq BQP$, and whether $BQP\subseteq NP$ are unresolved for languages without oracles. If any NP-complete language were in BQP, polynomial-time classical reductions would imply $NP\subseteq BQP$. That is not established; quantum computers are not known to decide NP-complete problems in polynomial time. The ideal class assumes uniform circuits with well-controlled gates, not particular noisy hardware or an experiment at a fixed input size.
 
@@ -64,7 +64,7 @@ See de Wolf, *Quantum Computing: Lecture Notes*, §13.2 (including the uniformit
 
 </Depth>
 
-<Lab title="Vote on repeated runs" intro="Choose a single-run correctness chance and an odd number of fresh independent runs. Calculate the majority vote's exact ideal chances and how many times the original circuit must be run." model="Ideal probabilities" notShown="A quantum algorithm, hardware performance, correlated errors or proof of any complexity-class membership. The gate-count multiplier excludes majority-processing costs.">
+<Lab title="Vote on repeated runs" intro="Choose a single-run correctness chance and an odd number of fresh independent runs. Calculate the majority vote's ideal correctness and error probabilities." model="Ideal probabilities" notShown="A quantum algorithm, hardware performance, correlated errors or proof of any complexity-class membership. The gate-count multiplier excludes majority-processing costs.">
   <Guess {...guess} />
   <MathLab id="bqp" lab={mathLab} />
 </Lab>

@@ -86,7 +86,7 @@ export const mathLab: MathLab = {
     ];
   },
 };
-const choices = ['0111', '1100', '1110', 'Cannot identify one error'] as const;
+const choices = ['0111', '1100', '1000', 'Cannot identify one error'] as const;
 const answer = runMathLab(mathLab, defaults(mathLab)).find(r => r.label === 'Decoded message (candidate)')?.value;
 export const guess = makeGuess({
   question: 'Send 1100 with the Hamming code and flip position 5. What message does the decoder return?',

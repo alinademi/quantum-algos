@@ -17,6 +17,9 @@ Rules:
 
 | key | Authors | Year | Title | Venue | Type | Level | DOI | arXiv | URL | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
+| zalka-1999-optimal | Zalka | 1999 | Grover’s quantum searching algorithm is optimal | Physical Review A | Paper | Research | 10.1103/PhysRevA.60.2746 | arXiv:quant-ph/9711070 | https://arxiv.org/abs/quant-ph/9711070 | - |
+| adleman-1997-computability | Adleman, DeMarrais and Huang | 1997 | Quantum Computability | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539795293639 | - | - | Historical attribution; proof also in Watrous, Lecture 22 |
+| bouwmeester-1997-teleportation | Bouwmeester et al. | 1997 | Experimental quantum teleportation | Nature | Paper | Research | 10.1038/37539 | - | https://qudev.phys.ethz.ch/static/website-2008-2015/content/courses/QSIT11/pdfs/Bouwmeester1997.pdf#page=1 | - |
 | shannon-1949-secrecy | Shannon | 1949 | Communication Theory of Secrecy Systems | Bell System Technical Journal | Paper | Research | 10.1002/j.1538-7305.1949.tb00928.x | - | https://dkrizanc.web.wesleyan.edu/courses/351/papers/Communication_Theory_of_Secrecy_Systems_Shannon_1949.pdf#page=25 | Section 10, perfect secrecy |
 | kadowaki-1998-annealing | Kadowaki and Nishimori | 1998 | Quantum annealing in the transverse Ising model | Physical Review E | Paper | Research | 10.1103/PhysRevE.58.5355 | arXiv:cond-mat/9804280 | https://arxiv.org/abs/cond-mat/9804280 | - |
 | munoz-bauza-2025-annealing | Munoz-Bauza and Lidar | 2025 | Scaling Advantage in Approximate Optimization with Quantum Annealing | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.134.160601 | arXiv:2401.07184 | https://arxiv.org/abs/2401.07184 | - |
@@ -47,7 +50,7 @@ Rules:
 | aaronson-2018-qclec | Aaronson | 2018 | Introduction to Quantum Information Science: Lecture Notes | UT Austin | Lecture notes | University | - | - | https://www.scottaaronson.com/qclec.pdf | - |
 | aaronson-2023-certified | Aaronson and Hung | 2023 | Certified Randomness from Quantum Supremacy | Proceedings of the 55th Annual ACM Symposium on Theory of Computing | Paper | Research | 10.1145/3564246.3585145 | arXiv:2303.01625 | - | - |
 | aasi-2013-squeezed | Aasi et al. | 2013 | Enhanced sensitivity of the LIGO gravitational wave detector by using squeezed states of light | Nature Photonics | Paper | Research | 10.1038/nphoton.2013.177 | arXiv:1310.0383 | - | - |
-| abanin-2025-echoes | Abanin et al. | 2025 | Constructive interference at the edge of quantum ergodic dynamics | arXiv | Paper | Research | - | arXiv:2506.10191 | https://arxiv.org/abs/2506.10191 | - |
+| abanin-2025-echoes | Abanin et al. | 2025 | Observation of constructive interference at the edge of quantum ergodicity | Nature | Paper | Research | 10.1038/s41586-025-09526-6 | arXiv:2506.10191 | https://arxiv.org/abs/2506.10191 | arXiv title: "Constructive interference at the edge of quantum ergodic dynamics" |
 | abbas-2024-optimization | Abbas et al. | 2024 | Challenges and opportunities in quantum optimization | Nature Reviews Physics | Review | Graduate | 10.1038/s42254-024-00770-9 | arXiv:2312.02279 | - | - |
 | abramson-2021-precalc | Abramson | 2021 | Precalculus 2e | OpenStax | Textbook (free) | University | - | - | https://openstax.org/details/books/precalculus-2e | - |
 | acin-2016-certified | Acín and Masanes | 2016 | Certified randomness in quantum physics | Nature | Review | Graduate | 10.1038/nature20119 | arXiv:1708.00265 | - | - |

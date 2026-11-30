@@ -15,7 +15,7 @@ import { mathLab, guess } from '../../lib/sims/teleportation.ts';
 
 Imagine you and a friend share a specially linked pair of quantum bits, one each. Later, someone gives you a third bit that holds a delicate unknown wave. You want your friend to have that wave, without taking the bit to them or learning the wave yourself.
 
-You do a joint operation on your two bits and read them. The result looks like one of four random labels: 00, 01, 10, or 11. Send that two-bit label to your friend by an ordinary message. It tells your friend which two adjustments to make to their bit, so their bit holds the original wave. Your original bit no longer holds it, and the special pair has been used up.
+You do a joint operation on your two bits and read them. The result looks like one of four random labels: 00, 01, 10, or 11. Send that two-bit label to your friend by an ordinary message. It tells your friend which of two adjustments, if any, to make to their bit, so their bit holds the original wave. Your original bit no longer holds it, and the special pair has been used up.
 
 Think of fixing a jumbled picture using a short label. But a normal picture can be copied and the label could carry information about it. Here the label is random and says nothing about the unknown wave, and only the very special quantum link makes the trick possible. Without the label, your friend's results look random no matter what wave you started with. The message must travel normally, no faster than light.
 
@@ -59,7 +59,7 @@ $$
 
 Summing the terms with a = 0, 1 cancels off-diagonal entries; summing b = 0, 1 then averages the two diagonal entries. Thus every local measurement on Bob's system has an input-independent distribution until the classical information is available. Alice's two bits are also uniform and input-independent. Nothing has been copied: Alice's original qubit ends in the basis state $|a\rangle$, and the shared entanglement is spent. Ideal teleportation is qubit communication using one ebit (one shared Bell pair) and two classical bits, not faster-than-light transmission. Real noise and loss can reduce fidelity.
 
-See [Bennett et al. (1993), Eq. (5)](https://people.umass.edu/~bvs/teleportation_paper.pdf#page=2), which derives the protocol using the singlet Bell pair, and Watrous, Quantum teleportation, Protocol and Analysis, for the $|\Phi^+\rangle$ circuit used here.
+In 1997, [Bouwmeester et al.](https://qudev.phys.ethz.ch/static/website-2008-2015/content/courses/QSIT11/pdfs/Bouwmeester1997.pdf#page=1) demonstrated photonic teleportation, conditioned on identifying a particular Bell measurement outcome. See [Bennett et al. (1993), Eq. (5)](https://people.umass.edu/~bvs/teleportation_paper.pdf#page=2), which derives the protocol using the singlet Bell pair, and Watrous, Quantum teleportation, Protocol and Analysis, for the $|\Phi^+\rangle$ circuit used here.
 
 </Depth>
 

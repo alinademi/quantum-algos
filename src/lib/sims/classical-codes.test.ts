@@ -68,6 +68,7 @@ test('two flipped positions pass even parity but fail the distance-3 codes; corr
       } else {
         assert.ok(!book.has(r.received));
         assert.notEqual(r.check,scheme==='hamming'?'000 (position 0)':'00 00 00 00');
+        if (scheme==='hamming') assert.equal(r.success,false);
       }
     }
   }

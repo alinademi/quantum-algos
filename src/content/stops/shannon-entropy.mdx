@@ -3,7 +3,7 @@ description: "Measure surprise from probabilities and see how it sets the averag
 answer: "Shannon entropy is the average surprise of a symbol drawn from a known probability distribution. In bits it is H = −Σ p log₂ p, the lower bound on mean binary code length for lossless, uniquely decodable coding and the achievable limiting rate for independent identical draws."
 myth:
   claim: "A source that sends a 0 or a 1 always produces exactly one bit of information per symbol."
-  truth: "Only a fair binary source has one bit of entropy per symbol. A biased source has less; a source that always sends 0 has none. A single code word still has a whole number of digits."
+  truth: "A fair binary source with independent symbols has one bit of entropy per symbol. A biased source has less; a source that always sends 0 has none. A predictable alternating 0101… stream has zero entropy rate, even though its symbols are balanced. A single code word still has a whole number of digits."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
