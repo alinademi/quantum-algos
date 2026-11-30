@@ -9,13 +9,19 @@ Usage:
       must match the row. A real id that points to the wrong paper fails.
       Checks every Learn more pick: known key, a Part, a link that opens at the topic
       (no doi.org, no arXiv PDF, no home page), at most 3 per stop.
-      --links also opens every link: the #anchor must exist, and a PDF #page=N must show the Part.
+      Checks every lesson link too (known internal stop or valid external URL).
+      Requires the project's Node dependencies (npm ci) to parse MDX.
+      --links also opens external links: the #anchor must exist, and a PDF #page=N must
+      exist (and must show the Part for a Learn more pick). Free access, relevance and
+      reading level still need human review; a successful request alone cannot prove them.
       Exits 1 on problems.
 
 DOIs are checked with Crossref, arXiv ids with the arXiv API.
 """
 import difflib, gzip, html, json, re, sys, time, urllib.request, urllib.parse, xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import subprocess
 
 UA = {'User-Agent': 'qce-ref-check/1.1'}
 
@@ -88,6 +94,75 @@ def beginner_reading(md, path):
     for p in table(md, 'Learn more'): by.setdefault(p['stop'], []).append(level.get(p['key']))
     return [f'{s}: Beginner stop with no Intro or University reading' for s in sorted(beginner) if s in by and not set(by[s]) & {'Intro', 'University'}]
 
+def external_link_problem(link):
+    """Mechanical rules from docs/references.md, shared by picks and lesson links."""
+    try:
+        url = urllib.parse.urlsplit(link)
+        host = (url.hostname or '').lower().removeprefix('www.')
+    except (ValueError, TypeError):
+        return 'invalid URL'
+    if url.scheme != 'https' or not host or url.username or url.password:
+        return 'link must be https with a host and no credentials'
+    if host in ('doi.org', 'dx.doi.org') or host == 'arxiv.org' and url.path.startswith(('/pdf/', '/html/')):
+        return f'use the arXiv abstract page or the exact page, not {link}'
+    if url.path in ('', '/') and not url.fragment:
+        return 'a home page is not the topic'
+    if url.fragment.startswith('page=') and not re.fullmatch(r'page=[1-9]\d*', url.fragment):
+        return 'PDF page anchor must be a positive integer'
+    return None
+
+
+def lesson_link_rows(root):
+    script = Path(__file__).resolve().with_name('lesson-links.mjs')
+    process = subprocess.run(['node', str(script), str(root / 'src/content/stops')],
+                             capture_output=True, text=True, check=True)
+    return json.loads(process.stdout)
+
+
+def check_lesson_links(root, rows, open_links=False):
+    curriculum = (root / 'docs/curriculum.md').read_text()
+    # Only the region tables contain stops. Lines and glossary are not stops.
+    ids = set()
+    for region in re.split(r'\n## ', curriculum)[1:]:
+        if re.match(r'[^\n]+ \(`[\w-]+`\)', region):
+            ids.update(re.findall(r'^\| ([a-z0-9-]+) \|', region, re.M))
+    ids.discard('id')
+    problems, external = [], []
+    for row in rows:
+        where, link = row['where'], row['link']
+        if not isinstance(link, str) or not link:
+            problems.append(f'{where}: link destination must be a nonempty literal')
+            continue
+        if link.startswith('/') and not link.startswith('//'):
+            url = urllib.parse.urlsplit(link)
+            learn = re.fullmatch(r'/learn/([a-z0-9-]+)/?', url.path)
+            if learn:
+                stop = learn[1]
+                if stop not in ids:
+                    problems.append(f'{where}: unknown stop {stop}')
+                elif row['kind'] != 'markdown' and not (root / 'src/content/stops' / f'{stop}.mdx').is_file():
+                    problems.append(f'{where}: planned stop in JSX/reference link; use /map/#{stop}')
+            elif url.path.rstrip('/') == '/map' and url.fragment:
+                if url.fragment not in ids:
+                    problems.append(f'{where}: unknown map stop {url.fragment}')
+            # Ordinary site pages are not scholarly references. Validate their route.
+            elif url.path.rstrip('/') not in ('', '/map', '/words', '/blog') and not (
+                url.path.startswith('/blog/') and any((root / 'src/content/posts').glob(url.path.rstrip('/').split('/')[-1] + '.*'))
+            ):
+                problems.append(f'{where}: unknown site link {link}')
+            continue
+        if link.startswith('#'):
+            continue  # same-page anchor, resolved in the built page
+        problem = external_link_problem(link)
+        if problem:
+            problems.append(f'{where}: {problem}')
+        else:
+            external.append({'link': link, 'where': where, 'part': ''})
+    if open_links:
+        problems += check_links(external)
+    return problems
+
+
 def check_picks(md, keys, open_links, path_of_md):
     problems, per = [], {}
     for p in table(md, 'Learn more'):
@@ -95,16 +170,15 @@ def check_picks(md, keys, open_links, path_of_md):
         per[s] = per.get(s, 0) + 1
         if p['key'] not in keys: problems.append(f'{where}: unknown source key')
         if p['part'] in ('', '-'): problems.append(f'{where}: no Part (say where to look)')
-        if not link.startswith('https://'): problems.append(f'{where}: link must be https')
-        if re.match(r'https://(dx\.)?doi\.org/|https://arxiv\.org/(pdf|html)/', link): problems.append(f'{where}: use the arXiv abstract page or the exact page, not {link}')
-        if urllib.parse.urlparse(link).path in ('', '/') and '#' not in link: problems.append(f'{where}: a home page is not the topic')
+        problem = external_link_problem(link)
+        if problem: problems.append(f'{where}: {problem}')
     problems += [f'{s}: {n} picks, keep at most 3' for s, n in per.items() if n > 3]
     problems += beginner_reading(md, path_of_md)
     if open_links: problems += check_links(table(md, 'Learn more'))
     return problems
 
 def check_links(picks):
-    import subprocess, tempfile
+    import tempfile
     pages, problems = {}, []
     def fetch(url):
         try: return url, get(url)
@@ -113,17 +187,23 @@ def check_links(picks):
         pages = dict(pool.map(fetch, sorted({p['link'].split('#')[0] for p in picks})))
     for p in picks:
         base, _, frag = p['link'].partition('#')
-        body, where = pages[base], f"{p['stop']} > {p['key']}"
+        body, where = pages[base], p.get('where') or f"{p['stop']} > {p['key']}"
         if isinstance(body, Exception): problems.append(f'{where}: link does not open ({body})'); continue
         page = re.fullmatch(r'page=(\d+)', frag)
-        if page and body[:4] == b'%PDF':
+        if page:
+            if body[:4] != b'%PDF':
+                problems.append(f'{where}: page fragment points to a non-PDF'); continue
             with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
                 f.write(body); f.flush()
-                text = subprocess.run(['pdftotext', '-f', page[1], '-l', page[1], f.name, '-'], capture_output=True, text=True).stdout
+                result = subprocess.run(['pdftotext', '-f', page[1], '-l', page[1], f.name, '-'], capture_output=True, text=True)
+            if result.returncode:
+                problems.append(f'{where}: PDF has no readable page {page[1]}'); continue
             words = norm(p['part'].split(',', 1)[-1]).split()
-            if words and sum(w in norm(text) for w in words) < 0.6 * len(words): problems.append(f'{where}: page {page[1]} does not show "{p["part"]}"')
-        elif frag and not page and not re.search(rb'(id|name)="' + re.escape(urllib.parse.unquote(frag)).encode() + rb'"', body):
-            problems.append(f'{where}: no #{frag} on the page')
+            if words and sum(w in norm(result.stdout) for w in words) < 0.6 * len(words): problems.append(f'{where}: page {page[1]} does not show "{p["part"]}"')
+        elif frag:
+            anchor = re.escape(urllib.parse.unquote(frag)).encode()
+            if not re.search(rb'\b(?:id|name)\s*=\s*(["\'])' + anchor + rb'\1', body):
+                problems.append(f'{where}: no #{frag} on the page')
     return problems
 
 def check_file(path, open_links=False):
@@ -150,17 +230,25 @@ def check_file(path, open_links=False):
         if '\ufffd' in ''.join(r.values()): problems.append(f'{k}: broken character (\ufffd), fix the text by hand')
         if r['doi'] == '-' and r['arxiv'] == '-' and r.get('url', '-') == '-': problems.append(f'{k}: no DOI, arXiv id or URL')
     problems += check_picks(md, {r['key'] for r in rows}, open_links, path)
-    print(*problems, f'{len(rows)} sources, {len(problems)} problems', sep='\n')
+    root = Path(path).resolve().parent.parent
+    try:
+        links = lesson_link_rows(root)
+        problems += check_lesson_links(root, links, open_links)
+    except (OSError, subprocess.CalledProcessError, ValueError) as e:
+        problems.append(f'lesson links could not be checked: {getattr(e, "stderr", None) or e}')
+        links = []
+    print(*problems, f'{len(rows)} sources, {len(links)} lesson links, {len(problems)} problems', sep='\n')
     return not problems
 
-if len(sys.argv) > 1 and sys.argv[1].endswith('.md'):
-    sys.exit(0 if check_file(sys.argv[1], '--links' in sys.argv) else 1)
+if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1].endswith('.md'):
+        sys.exit(0 if check_file(sys.argv[1], '--links' in sys.argv) else 1)
 
-for ref in sys.argv[1:]:
-    try:
-        is_arxiv = ref.lower().startswith('arxiv:') or re.fullmatch(r'\d{4}\.\d{4,5}(v\d+)?|[a-z-]+/\d{7}', ref)
-        rec = arxiv([bare(ref)]).get(bare(ref)) if is_arxiv else doi(ref)
-        if not rec: raise LookupError('no such arXiv id')
-        print(f'OK      {ref} | {rec["year"]} | {rec["authors"]} | {rec["title"]} | {rec["venue"]}')
-    except Exception as e:
-        print(f'MISSING {ref} | {type(e).__name__}: {e}')
+    for ref in sys.argv[1:]:
+        try:
+            is_arxiv = ref.lower().startswith('arxiv:') or re.fullmatch(r'\d{4}\.\d{4,5}(v\d+)?|[a-z-]+/\d{7}', ref)
+            rec = arxiv([bare(ref)]).get(bare(ref)) if is_arxiv else doi(ref)
+            if not rec: raise LookupError('no such arXiv id')
+            print(f'OK      {ref} | {rec["year"]} | {rec["authors"]} | {rec["title"]} | {rec["venue"]}')
+        except Exception as e:
+            print(f'MISSING {ref} | {type(e).__name__}: {e}')

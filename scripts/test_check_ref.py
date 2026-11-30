@@ -1,0 +1,71 @@
+"""Focused offline tests for the reference checker's lesson-link rules."""
+import importlib.util
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+spec = importlib.util.spec_from_file_location('check_ref', Path(__file__).with_name('check-ref.py'))
+refs = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(refs)
+
+
+class LessonLinks(unittest.TestCase):
+    def test_mdx_syntax(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            directory = root / 'src/content/stops'
+            directory.mkdir(parents=True)
+            (directory / 'example.mdx').write_text(
+                '---\nanswer: text\n---\n\n'
+                'import Lab from "example";\n\n'
+                '[nested](https://example.org/path_(part) "title")\n\n'
+                '[reference][ref]\n\n[ref]: https://example.org/topic\n\n'
+                'https://example.org/autolink\n\n'
+                '<a href={"https://example.org/jsx"}>text</a>\n\n'
+                '<Lab source="https://example.org/lab" />\n\n'
+                '<a href={variable}>dynamic</a>\n\n'
+                '`[not a link](https://example.org/ignored)`\n')
+            rows = refs.lesson_link_rows(root)
+            self.assertEqual([(r['link'], r['kind']) for r in rows], [
+                ('https://example.org/path_(part)', 'markdown'),
+                ('https://example.org/topic', 'reference'),
+                ('https://example.org/autolink', 'markdown'),
+                ('https://example.org/jsx', 'jsx'),
+                ('https://example.org/lab', 'jsx'),
+                (None, 'jsx')])
+            self.assertEqual(rows[0]['where'], 'example.mdx:7')
+
+    def test_rules(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'docs').mkdir()
+            (root / 'docs/curriculum.md').write_text(
+                '# Curriculum\n\n## Math (`math`)\n| id | Stop |\n| binary | Binary |\n'
+                '\n## Lines\n| unknown | binary |\n')
+            urls = [
+                ('/learn/binary/', 'markdown'), ('/map/#binary', 'markdown'),
+                ('https://arxiv.org/abs/1234.5678', 'markdown'),
+                ('https://example.org/topic#part', 'markdown'),
+                ('/learn/unknown/', 'markdown'), ('/map/#unknown', 'markdown'),
+                ('/learn/binary/', 'jsx'), ('https://doi.org/10.1/2', 'markdown'),
+                ('https://arxiv.org/pdf/1234.5678', 'markdown'), ('https://example.org/', 'markdown'),
+                ('http://example.org/topic', 'markdown'), ('https://example.org/file.pdf#page=0', 'markdown'),
+                (None, 'jsx')]
+            rows = [{'where': str(i), 'link': url, 'kind': kind} for i, (url, kind) in enumerate(urls)]
+            errors = refs.check_lesson_links(root, rows)
+            self.assertEqual([int(e.split(':')[0]) for e in errors], list(range(4, len(rows))))
+
+    def test_live_fragment(self):
+        rows = [{'where': 'example.mdx:1', 'link': 'https://example.org/topic#present', 'part': ''},
+                {'where': 'example.mdx:2', 'link': 'https://example.org/topic#absent', 'part': ''},
+                {'where': 'example.mdx:3', 'link': 'https://example.org/topic#page=2', 'part': ''}]
+        with patch.object(refs, 'get', return_value=b"<h2 id='present'>Title</h2>"):
+            errors = refs.check_links(rows)
+        self.assertEqual(len(errors), 2)
+        self.assertIn('no #absent', errors[0])
+        self.assertIn('non-PDF', errors[1])
+
+
+if __name__ == '__main__':
+    unittest.main()
