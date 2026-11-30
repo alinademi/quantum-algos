@@ -36,6 +36,10 @@ test('m = 2, dense 16 x 16 matrices: stabilizers commute with gauge, and X-gauge
   let anti = 0;
   for (const a of k.gaugeX) for (const b of k.gaugeZ) if (same(matMul(dense(a, 4), dense(b, 4)), matMul(dense(b, 4), dense(a, 4)), -1)) anti++;
   assert.equal(anti, 4);
+  // Two overlapping gauge generators have group commutator -I, a central scalar, not a stabilizer.
+  const a = dense(k.gaugeX[0], 4), b = dense(k.gaugeZ[0], 4);
+  const ab = matMul(a, b), minusOne = matMul(ab, ab);
+  assert.ok(same(minusOne, dense({ x: 0, z: 0 }, 4), -1));
   assert.ok(same(matMul(dense(k.logicalZ, 4), dense(k.logicalX, 4)), matMul(dense(k.logicalX, 4), dense(k.logicalZ, 4)), -1));
 });
 
@@ -67,7 +71,7 @@ test('counts: s = 2(m - 1), g = (m - 1)^2, k = 1, gauge generators 2m(m - 1) ind
   }
 });
 
-test('the stabilizer group is the center of the gauge group (m = 3): enumerate all 4096 elements and keep those commuting with all gauge generators', () => {
+test('the stabilizers span the phase-free center of the gauge group (m = 3): enumerate all 4096 bit masks and keep those commuting with all gauge generators', () => {
   const k = code(3), gens = [...k.gaugeX, ...k.gaugeZ];
   const center: Pauli[] = [];
   for (let a = 0; a < 64; a++) for (let b = 0; b < 64; b++) {
