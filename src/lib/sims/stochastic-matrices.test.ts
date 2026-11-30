@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applyStochastic, composeStochastic, isColumnStochastic, isProbabilityVector, columnSums, rowSums, parseMatrix2 as M, parseRational as F, type RationalMatrix, mathLab } from './stochastic-matrices.ts';
+import { guess, applyStochastic, composeStochastic, isColumnStochastic, isProbabilityVector, columnSums, rowSums, parseMatrix2 as M, parseRational as F, type RationalMatrix, mathLab } from './stochastic-matrices.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 import { fraction, type Fraction } from './matrices.ts';
 import * as q from '../quantum.ts';
@@ -97,4 +97,8 @@ test('quantum amplitudes need not be probabilities: Hadamard preserves squared n
   const complex=q.apply1(q.plus(),q.S,0);
   assert.ok(complex[1].im>0);
   assert.ok(Math.abs(complex.reduce((s,z)=>s+q.abs2(z),0)-1)<1e-15);
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "[3/4, 1/4]ᵀ");
 });

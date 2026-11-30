@@ -1,5 +1,6 @@
+import { makeGuess } from '../guess.ts';
 // Exact rational probability vectors and finite column-stochastic maps.
-import { InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { fraction, type Fraction } from './matrices.ts';
 import { parseInteger } from './modular-arithmetic.ts';
 
@@ -20,6 +21,7 @@ function shape(a:RationalMatrix):[number,number] {
   return [a.length,n];
 }
 export function parseRational(text:string):Fraction {
+  if(text.includes('.')) throw new InputError('Use fractions like 1/2, not decimals.');
   const pieces=text.trim().split('/');
   if(pieces.length>2 || pieces.length<1) throw new InputError('Use an integer or a fraction like 3/4.');
   const p=parseInteger(pieces[0],'Numerator',12),q=pieces.length===2?parseInteger(pieces[1],'Denominator',12):1n;
@@ -87,3 +89,12 @@ export const mathLab:MathLab={
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "After M: Mp")?.value;
+const guessChoices = ["[3/4, 1/4]ᵀ", "[3/4, 1/2]ᵀ", "[1/4, 3/4]ᵀ"] as const;
+export const guess = makeGuess({
+  question: "Start in state 0 and apply the starting matrix M. What is the resulting probability column?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "At p = (1, 0)ᵀ, multiplying by M picks its first column, not its first row.",
+});
