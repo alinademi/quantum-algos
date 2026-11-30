@@ -22,6 +22,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Batch 02 science audit follow-up: exact time input boundaries, stable SU(2) axis/spherical inverse calculations, independent complex and trace-distance tests, scoped Fourier/group/continued-fraction claims, and precise reading links. See docs/audits/batch-02.md for verification and remaining limits.
+
 - Batch 01 science audit follow-up: exact angle validation, grouped radical normalization, certified logarithm approximation, scoped Fourier and adjoint/bra claims, and independent regression tests. See docs/audits/batch-01.md for verification and remaining limits.
 
 - Independent proof audit: separate core-claim derivations from unproved theorems, assumptions, and numerical tests in docs/independent-proof-audit.md; include circuit identities, elementary algorithm proofs, and their scope.
