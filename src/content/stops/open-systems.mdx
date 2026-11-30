@@ -2,8 +2,8 @@
 description: "Learn continuous-time quantum noise through the Markovian Lindblad master equation, relaxation and dephasing."
 answer: "With constant coefficients, the Gorini–Kossakowski–Sudarshan–Lindblad equation generates a time-homogeneous Markovian completely positive trace-preserving semigroup. Its dissipative terms describe effects such as energy relaxation (T1) and coherence loss (T2)."
 myth:
-  claim: "The Schrödinger equation alone models a noisy qubit with energy loss."
-  truth: "A closed-system Schrödinger evolution is unitary. An open qubit can lose population and coherence to its environment, requiring a channel or a master equation."
+  claim: "Coherence cannot outlast population, so T2 ≤ T1."
+  truth: "The true bound is T2 ≤ 2T1, because 1/T2 = 1/(2T1) + 1/Tφ. With no pure dephasing T2 = 2T1; the lab shows T1 = 2 and T2 = 4."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -35,7 +35,7 @@ Here ħ=1 and the curly bracket denotes the anticommutator. It is the generator 
 
 </Depth>
 
-<Lab title="Evolve a noisy qubit" intro="Change elapsed time and pure-dephasing strength while keeping T1=2." model="Exact simulation" notShown="Exact solution of the specified Markovian master equation; no laboratory data, bath memory, heating or Hamiltonian dynamics.">
+<Lab title="Evolve a noisy qubit" intro="Change elapsed time and pure-dephasing strength while keeping T1=2." model="Math calculation" notShown="Exact solution of the specified Markovian master equation; no laboratory data, bath memory, heating or Hamiltonian dynamics.">
   <Guess {...guess} />
   <MathLab id="open-systems" lab={mathLab} />
 </Lab>
