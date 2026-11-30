@@ -130,13 +130,29 @@ test('trace distance equals the optimal two-outcome probability difference',()=>
   const normalized=d.map(r=>r.map(z=>scale(z,1/s)));
   // rho=(I+D/s)/2 and sigma=(I-D/s)/2 are orthogonal rank-one states.
   const E=normalized.map((r,i)=>r.map((z,j)=>scale(c(z.re+I[i][j].re,z.im),1/2)));
-  near(trace(matMul(E,d)),s);
-  near(matrixNorms(delta).trace/2,s);
+  const sigma=normalized.map((r,i)=>r.map((z,j)=>scale(c(I[i][j].re-z.re,-z.im),1/2)));
+  for(const rho of [E,sigma]){
+    near(trace(rho),1);
+    const square=matMul(rho,rho), adj=dagger(rho);
+    // A Hermitian projector with trace one is a density matrix.
+    rho.forEach((r,i)=>r.forEach((z,j)=>{near(Math.sqrt(abs2(sub(z,square[i][j]))),0);near(Math.sqrt(abs2(sub(z,adj[i][j]))),0);}));
+  }
+  const distance=matrixNorms(delta).trace/(2*s);
+  near(trace(matMul(E,normalized)),1);
+  near(trace(matMul(E,normalized)),distance);
+  near(distance,1);
+  near(trace(matMul(E,E)),1);
+  near(trace(matMul(E,sigma)),0);
+  near(trace(matMul(E,E))-trace(matMul(E,sigma)),distance);
   for(let k=0;k<50;k++){
     const theta=k*Math.PI/49, phi=2*k*Math.PI/49;
     const v=[c(Math.cos(theta/2)),c(Math.sin(theta/2)*Math.cos(phi),Math.sin(theta/2)*Math.sin(phi))];
     const e=v.map(x=>v.map(y=>mul(x,c(y.re,-y.im))));
-    assert.ok(trace(matMul(e,d))<=matrixNorms(delta).trace/2+svdTolerance);
+    const p=trace(matMul(e,E)),q=trace(matMul(e,sigma));
+    assert.ok(p>=-svdTolerance&&p<=1+svdTolerance);
+    assert.ok(q>=-svdTolerance&&q<=1+svdTolerance);
+    near(p-q,trace(matMul(e,normalized)));
+    assert.ok(Math.abs(p-q)<=distance+svdTolerance);
   }
 });
 

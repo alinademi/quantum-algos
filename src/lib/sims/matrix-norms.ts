@@ -35,7 +35,7 @@ export const mathLab:MathLab={
       rows.push({label:'A maximizing unit input (approx.)',value:'['+v.map(formatApprox).join(', ')+']ᵀ'},
         {label:'Length of A times that input (approx.)',value:number(Math.sqrt(norm2(matVec(toNumeric(a),v))))});
     }
-    rows.push({label:'Precision',value:'Numerical calculations use absolute tolerance 10⁻⁸.'});
+    rows.push({label:'Precision',value:'Numerical tests use absolute tolerance 10⁻⁸ (runtime-dependent); displayed norms and vectors are approximate.'});
     return rows;
   },
 };

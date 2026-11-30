@@ -17,7 +17,7 @@ Imagine a machine that stretches or shrinks arrows. Begin with an arrow of lengt
 
 If the machine stretches a horizontal arrow by 3 and sends a vertical arrow the other way with 4 times the length, its stretch numbers are 3 and 4. The first score is 4, and the second is 7. Adding the signed numbers on the table's diagonal would instead give -1. Those are different ways to read the table.
 
-We can apply these scores to the difference of two rules: the first score tells the largest change in a unit input's output, and the second helps tell two quantum state grids apart. Two gate mistakes in a row can change the output by at most the sum of their separate sizes. Half the second score for the difference of two state grids gives the biggest difference in chance of a single measurement result. The arrow picture breaks when a rule takes different numbers of inputs and outputs, or uses numbers with imaginary parts. The scores still work, even when there is no single flat picture of the arrows.
+We can apply these scores to the difference of two rules: the first score tells the largest change in a unit input's output, and the second helps tell two quantum state grids apart. If both the intended rules and their replacements preserve lengths, two gate mistakes in a row can change the output by at most the sum of their separate sizes. Half the second score for the difference of two state grids gives the biggest difference in chance of a single measurement result. The arrow picture breaks when a rule takes different numbers of inputs and outputs, or uses numbers with imaginary parts. The scores still work, even when there is no single flat picture of the arrows.
 
 </Depth>
 
@@ -27,7 +27,7 @@ For a finite real or complex matrix, its singular values are the nonnegative str
 
 For the matrix with diagonal entries 3 and -4 and zero off the diagonal, the norms are 4 and 7, respectively, though its trace is -1. Zero has both norms zero. The scores also work for a rectangular matrix: a row with entries (3, 4) has one singular value 5, so both norms are 5, and its ordinary trace is undefined.
 
-For an ideal gate and another gate intended to approximate it, the operator norm of their difference gives the largest length of the difference between their output vectors on the same unit input. For density matrices $\rho$ and $\sigma$ of the same system, half the trace norm of $\rho-\sigma$ is their trace distance. For two unitary gates in sequence, the operator-norm error is at most the sum of their individual operator-norm errors. Trace distance is the largest difference in probability of a single outcome over all two-outcome measurements. The norms measure different things and are not generally equal.
+For an ideal gate and another gate intended to approximate it, the operator norm of their difference gives the largest length of the difference between their output vectors on the same unit input. For density matrices $\rho$ and $\sigma$ of the same system, half the trace norm of $\rho-\sigma$ is their trace distance. For two gates in sequence, if both intended gates and both replacements are unitary, the operator-norm error is at most the sum of the two individual gate errors. Trace distance is the largest difference in probability of a single outcome over all two-outcome measurements. The norms measure different things and are not generally equal.
 
 </Depth>
 
