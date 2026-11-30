@@ -22,6 +22,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Science audit P2-07: injection consumption and published classical simulation bounds carry their architecture and task assumptions.
 - Science audit P2-06: exact CHSH self-testing does not assume i.i.d. repetitions; finite inference does require a statistical model.
 - Science audit P2-05: separates decoupled idle internal coherence from motional-state-dependent spin dephasing.
 - Science audit P2-04: the 1/f Ramsey law states the Gaussian assumption, finite cutoffs and leading-log regime.
