@@ -33,6 +33,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 - Tail audit: Restored the free link for Reichardt’s tight adversary bound and aligned the citation with SODA 2011.
 - Tail audit: Restored Childs’s Jones polynomial section and supplemented Feynman’s Hamiltonian computer citation with Nagaj’s free local-dynamics construction.
 - Tail audit: Linked directly to de Wolf’s proof of QMA-completeness in §14.3.
+- Tail audit: Aligned the Aaronson–Arkhipov citations with the 2013 journal paper; the bibliography notes the earlier preprint and conference versions.
 - Leftovers round: Opened both logical-qubit announcements, the Kitaev English PDF, and both advantage PMC papers. Replaced the inaccessible Wesleyan Shannon copy with the University of Virginia copy, including the page with the key-count bound.
 - Gap audit follow-up: Quantum utility uses the scale test from Kim et al.; advantage distinguishes random sampling and Quantum Echoes experiments from proofs.
 - Gap audit follow-up: Surface code describes the 2024 memory experiment at each depth and the exact X-parity extraction circuit.
