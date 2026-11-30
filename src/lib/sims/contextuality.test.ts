@@ -263,3 +263,12 @@ test('board layout: dots stay inside their cell, and a full cell still fits', ()
   }
   assert.equal(ms.cellCols(10), 6); assert.equal(ms.cellCols(100), 10); assert.equal(ms.cellCols(130), 12);
 });
+
+test('Guess and weighted-question counterexample to a distribution-free 8/9 bound', () => {
+  assert.equal(ms.guess.choices[ms.guess.answer], '8 wins in 9');
+  const pairs = ms.pairWins(ms.BEST_ALICE, ms.BEST_BOB).flat();
+  assert.equal(pairs.filter(Boolean).length, 8);
+  // Concentrate all probability on a legal winning pair: the same fixed plan wins every round.
+  const index = pairs.indexOf(true);
+  assert.equal(ms.sheetRound(ms.BEST_ALICE, ms.BEST_BOB, Math.floor(index / 3), index % 3).won, true);
+});

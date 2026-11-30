@@ -12,6 +12,7 @@
 //   Each player measures the three observables of their line, one after another, with Born-rule draws.
 // - Fixed strategy (no entanglement): two answer sheets made before the game. Alice reads her row from hers,
 //   Bob reads his column from his. Shared randomness cannot beat the best fixed pair: it only mixes them.
+import { makeGuess } from '../guess.ts';
 import { c, X, Y, Z, add, sub, scale, kron, matMul, apply1, norm2, normalize, tensor, type Matrix, type State } from '../quantum.ts';
 
 export type Sign = 1 | -1;
@@ -238,3 +239,10 @@ export const dotIn = (k: number, side: number, cols: number): [number, number] =
   const pitch = side / cols;
   return [((k % cols) + 0.5) * pitch, side - (Math.floor(k / cols) + 0.5) * pitch];
 };
+
+export const guess = makeGuess({
+  question: 'With all nine question pairs equally likely, what can the best fixed classical plan achieve?',
+  choices: ['6 wins in 9', '8 wins in 9', '9 wins in 9'],
+  answer: winCount(BEST_ALICE, BEST_BOB) === 8 ? 1 : winCount(BEST_ALICE, BEST_BOB) === 9 ? 2 : 0,
+  why: 'Use the best fixed sheets: eight of nine pairs win. The ideal quantum strategy wins all nine.',
+});
