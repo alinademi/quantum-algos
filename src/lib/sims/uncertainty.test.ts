@@ -406,3 +406,10 @@ test('Text: a ±1 result spreads at most 1, reached exactly when both results ha
     if (Math.abs(d - 1) < 1e-12) close(p, 0.5);
   }
 });
+
+test('Guess matches independently known Z and X eigenstate spreads', () => {
+  assert.equal(u.guess.choices[u.guess.answer], 'Z is zero, X is one');
+  const result = q.measureQubit(q.ket0(), 0, () => 0.5);
+  assert.deepEqual(result.state, q.ket0());
+  assert.equal(result.result, 0);
+});

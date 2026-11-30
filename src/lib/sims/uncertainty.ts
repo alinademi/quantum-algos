@@ -9,6 +9,7 @@
 //   copies of the state, each copy measured once (Zwiebach, MIT 8.05 notes, eq. 1.9; Wilde, Quantum Information Theory, 3.4.1).
 // - Robertson's relation: dA dB >= |<[A, B]>| / 2 (Hilgevoord and Uffink, SEP, eq. 12; Zwiebach eq. 2.17; Wilde eq. 3.88).
 //   For Z and X, [Z, X] = 2iY, so dZ dX >= |<Y>|.
+import { makeGuess } from '../guess.ts';
 import { c, add, sub, abs, abs2, inner, matVec, matMul, fromBloch, draw, ket0, ket1, plus, minus, X, Y, Z, type C, type Matrix, type State } from '../quantum.ts';
 
 export type Angles = { tilt: number; turn: number };
@@ -226,3 +227,11 @@ export const PRESETS: readonly { label: string; angles: Angles }[] = [
   { label: '|+⟩', angles: { tilt: 90, turn: 0 } },
   { label: '|+i⟩', angles: { tilt: 90, turn: 90 } },
 ];
+
+const start = exact({ tilt: 0, turn: 0 });
+export const guess = makeGuess({
+  question: 'At the state |0⟩, what are the ideal spreads of Z and X?',
+  choices: ['Both zero', 'Z is zero, X is one', 'Z is one, X is zero'],
+  answer: start.dZ === 0 && start.dX === 1 ? 1 : start.dZ === 1 && start.dX === 0 ? 2 : 0,
+  why: 'Select |0⟩. The exact Z spread is zero, while X is one. Repeated Z measurements on that eigenstate leave it unchanged.',
+});

@@ -8,6 +8,8 @@ myth:
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import TwoSpreads from '../../components/tools/TwoSpreads.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/uncertainty.ts';
 
 <Depth level="kid">
 
@@ -27,7 +29,7 @@ Copies started as 0 give +1 every time in Z, so $\Delta Z = 0.$ Measure X on oth
 
 Robertson's relation sets a floor: $\Delta A \times \Delta B \ge \tfrac{1}{2}\,|\langle AB - BA\rangle|.$ For Z and X, the [commutator](/learn/commutators/) ZX − XZ is 2iY, so $\Delta Z \times \Delta X \ge |\langle Y\rangle|.$ Take |+i⟩ = (|0⟩ + i|1⟩)/√2, made from 0 by a Hadamard gate, then an S gate, with [Bloch vector](/learn/bloch/) along Y. There $\langle Y\rangle = 1,$ so $\Delta Z \times \Delta X \ge 1.$ A ±1 result spreads at most 1, so both spreads are exactly 1.
 
-Each copy is measured once, so this is not one measurement disturbing the next. Measuring a copy does change it, but that is a different claim.
+Each copy is measured once, so this is not one measurement disturbing the next. Measuring a copy can change its state. An ideal projective measurement leaves an eigenstate of that measurement unchanged, for example Z on |0⟩. Measurement disturbance is a different claim.
 
 </Depth>
 
@@ -58,5 +60,6 @@ The meaning is statistical: measure $A$ on some copies and $B$ on others, each c
 </Depth>
 
 <Lab title="Try to make both spreads small" intro="Set a state, then measure Z on one batch of fresh copies and X on another. Try to push both spreads to 0: the ring on the spread map never reaches the corner." model="Sampled from ideal model">
+  <Guess {...guess} />
   <TwoSpreads />
 </Lab>
