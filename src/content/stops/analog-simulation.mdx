@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/analog-simulation.ts';
 import EvolutionCurve from '../../components/tools/EvolutionCurve.astro';
 
 <Depth level="kid">
@@ -29,10 +31,11 @@ With $H=-JX+\Delta Z/2$, ℏ = 1 and start |0⟩, the probability at site 1 is $
 
 An analog device realizes the Hamiltonian directly instead of compiling its evolution into gates. It must build the couplings, prepare the state, evolve for physical time and repeat measurements to estimate observables (typically O(1/ε²) independent shots for additive error ε at fixed confidence with bounded outcomes). In [Bernien et al. (2017)](https://arxiv.org/abs/1707.04344), a programmable array of 51 atoms used controlled Rydberg interactions to study many-body dynamics. Accuracy requires calibration and error control; exact small or noninteracting classical models may be cheap. No general advantage follows just from continuous operation.
 
-Prerequisites used by this method: [Neutral atoms](/map/#neutral-atoms).
+Prerequisites used by this method: [Neutral atoms](/learn/neutral-atoms/).
 
 </Depth>
 
 <Lab title="Tune two connected sites" intro="Choose hopping, detuning and time; compare ideal two-site populations and maximum transfer, not sampled hardware data." model="Exact simulation" notShown="A calibrated physical simulator, noise or a comparison with a classical many-body solver; ideal two-site dynamics only.">
+  <Guess {...guess} />
   <EvolutionCurve mode="analog-simulation" />
 </Lab>
