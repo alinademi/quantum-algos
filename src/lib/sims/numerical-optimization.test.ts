@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fraction } from './matrices.ts';
 import type { Fraction } from './matrices.ts';
-import { cost,slope,gradientStep,parseRational,mathLab } from './numerical-optimization.ts';
+import { guess, cost,slope,gradientStep,parseRational,mathLab } from './numerical-optimization.ts';
 import { defaults,runMathLab } from './math-lab.ts';
 
 const F=(n:bigint,d=1n)=>fraction(n,d);
@@ -16,7 +16,8 @@ test('all worked figures, overshoot, zero-slope local minimum and noisy step',()
   assert.deepEqual(still.trueSlope,F(0n));assert.deepEqual(still.next,F(0n));assert.deepEqual(still.after,F(0n));
   assert.deepEqual(cost('unequal-wells',F(3n)),F(-27n));
   // For -x² the derivative at 0 is zero while every nonzero point has lower cost.
-  const max=(x:number)=>-(x*x);assert.equal(max(1),-1);assert.equal(max(-1),-1);assert.equal(max(0)+0,0);assert.equal(max(1)-max(-1),0);
+  for(const x of [-1n,0n,1n])assert.deepEqual(F(-cost('quadratic',F(x)).numerator),F(-x*x));
+  assert.deepEqual(slope('quadratic',F(0n)),F(0n));
   // Independent noisy central difference: right cost increased by 2.
   const right=1n+2n,left=1n;
   const estimated=F(right-left,2n);assert.deepEqual(estimated,F(1n));
@@ -50,8 +51,12 @@ test('independent polynomial values and derivatives: exact rational central diff
   }
   // A noisy difference changes by the difference of the errors divided by 2h.
   for(let h=1n;h<=4n;h++)for(let a=-3n;a<=3n;a++)for(let b=-3n;b<=3n;b++){
-    const noNoise=F(h*h-h*h,2n*h),withNoise=F(h*h+a-(h*h+b),2n*h);
-    assert.deepEqual(noNoise,F(0n));assert.deepEqual(withNoise,F(a-b,2n*h));
+    const noNoise=gradientStep('quadratic',F(0n),F(1n),F(0n));
+    const withNoise=gradientStep('quadratic',F(0n),F(1n),F(a-b,2n*h));
+    const independent=F((h*h+a)-(h*h+b),2n*h);
+    assert.deepEqual(noNoise.estimatedSlope,F(0n));
+    assert.deepEqual(withNoise.estimatedSlope,independent);
+    assert.deepEqual(withNoise.next,F(b-a,2n*h));
   }
 });
 test('lab handles exact bounded inputs, both cost choices and step errors',()=>{
@@ -63,4 +68,8 @@ test('lab handles exact bounded inputs, both cost choices and step errors',()=>{
   assert.deepEqual(parseRational('-1000/1000','x'),F(-1n));
   for(const text of ['','1.2','bad','1/0','1001','1/1001'])assert.throws(()=>parseRational(text,'x'));
   for(const eta of ['-1','0'])assert.throws(()=>runMathLab(mathLab,{kind:'quadratic',x:'2',eta,noise:'0'}));
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "1");
 });

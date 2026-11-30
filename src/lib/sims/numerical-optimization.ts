@@ -1,4 +1,5 @@
-import { InputError, type MathLab } from './math-lab.ts';
+import { makeGuess } from '../guess.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { fraction } from './matrices.ts';
 import type { Fraction } from './matrices.ts';
 import { fractionText } from './derivatives.ts';
@@ -54,3 +55,12 @@ export const mathLab:MathLab={
     ];
   }
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Next point")?.value;
+const guessChoices = ["3", "1", "0"] as const;
+export const guess = makeGuess({
+  question: "For f(x) = x², start at x = 2 with step size 1/4 and no slope error. What is the next point?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "At the starting x and step size, gradient descent subtracts (1/4) × 4 from 2.",
+});
