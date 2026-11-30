@@ -1,0 +1,68 @@
+---
+description: "Combine vectors and matrices with the Kronecker product, and follow the order and size of a qubit register."
+answer: "The tensor product combines vector spaces with multiplied dimensions. Its coordinate rule pairs all entries of two vectors, and the Kronecker product does the same for matrix blocks; each added qubit doubles the number of pure-state amplitudes."
+myth:
+  claim: "A tensor product just joins two lists of numbers end to end."
+  truth: "It multiplies each entry of the first list by each entry of the second, in a fixed order. Two lists of two entries produce four entries, not by copying their contents."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/tensor-product.ts';
+
+<Depth level="kid">
+
+Take two lists, (2,3) and (5,7). For each number in the first list, multiply it by every number in the second. First get 10 and 14, then 15 and 21. That is the tensor product, in a fixed order. It is not the list (2,3,5,7). The same idea works with grids of numbers: in a first grid, replace each number by a whole copy of the second grid multiplied by that number. Two grids with two rows and two columns each make a grid of four rows and four columns.
+
+A pure qubit state has two complex amplitudes. Pair its possible labels with those of a second qubit: 00, 01, 10, 11. Each added qubit doubles the length of the list of possible labels and the length of the list of pure-state amplitudes. We put the first qubit's label on the left. The first factor in a grid rule acts on that first qubit; the second acts on the next one.
+
+The list picture makes a special kind of combined state. Some combined pure states cannot be made from two lists of local state numbers this way. They need a description of the whole system, not just separate descriptions of its parts.
+
+</Depth>
+
+<Depth level="student">
+
+For [column vectors](/learn/vectors/) u and v, the tensor product $u\otimes v$ multiplies each entry of u by the whole of v, then stacks the resulting blocks. For example,
+
+$$
+\begin{pmatrix}2\\3\end{pmatrix}\otimes\begin{pmatrix}5\\7\end{pmatrix}
+=\begin{pmatrix}10\\14\\15\\21\end{pmatrix}.
+$$
+
+So vectors with m and n entries give mn entries together. With [ket labels](/learn/dirac-notation/), $|0\rangle\otimes|1\rangle=|01\rangle$, not $|10\rangle$. We write q0 on the left.
+
+For [matrices](/learn/matrices/), the Kronecker product replaces each entry of A with that entry times the whole matrix B. For example, X (swap the entries) and I (the identity) give
+
+$$
+X\otimes I=\begin{pmatrix}
+0&0&1&0\\0&0&0&1\\1&0&0&0\\0&1&0&0
+\end{pmatrix}.
+$$
+
+It flips the left bit, so it sends $|01\rangle$ to $|11\rangle$. The reverse product $I\otimes X$ flips the right bit instead, yielding $|00\rangle$. The tensor product is order-sensitive.
+
+Each qubit has two basis labels; n qubits have $2^n$ basis labels and a pure-state vector therefore has $2^n$ complex amplitudes. A product of local unit vectors is a unit vector, but some joint states are not such products: the Bell state has amplitudes on 00 and 11 only, which cannot come from two local vectors that each have both entries nonzero.
+
+</Depth>
+
+<Depth level="engineer">
+
+For finite-dimensional complex spaces $\mathbb C^m,\mathbb C^n$ with positive dimensions and their ordered standard bases, the product space has basis $|j\rangle\otimes|k\rangle$ and dimension mn. The tensor product is bilinear, extended to the whole space by taking linear combinations of these basis pairs. For column vectors $u\in\mathbb C^m,v\in\mathbb C^n$, the coordinate rule is $(u\otimes v)_{jn+k}=u_jv_k$ for $0\le j<m,0\le k<n$. This orders the first factor as the slow index. In particular the squared norm is $\|u\otimes v\|^2=\|u\|^2\|v\|^2$ (Watrous, Multiple systems; Zwiebach, tensor product notes §1).
+
+For $A\in\mathbb C^{m\times n}$ and $B\in\mathbb C^{p\times q}$ with positive finite sizes, $A\otimes B$ is the mp-by-nq Kronecker product whose entry is
+
+$$
+(A\otimes B)_{ip+k,jq+\ell}=A_{ij}B_{k\ell}.
+$$
+
+Here each index ranges from zero to one below its respective dimension. For $u\in\mathbb C^n$, $v\in\mathbb C^q$, it satisfies $(A\otimes B)(u\otimes v)=(Au)\otimes(Bv)$. Likewise $(A\otimes B)(C\otimes D)=AC\otimes BD$ if the columns of A match the rows of C and the columns of B match the rows of D (de Wolf, Appendix A.6). These requirements are not implied just by the full product's size. For instance, let A be 1-by-2, B 1-by-3, C 3-by-1 and D 2-by-1: the full product has shape 1-by-1, but AC and BD are both undefined.
+
+Each qubit has dimension 2, so n qubits have dimension $2^n$ in the basis order $|q_0q_1\ldots q_{n-1}\rangle$. A tensor product is zero if either factor is the zero vector; the zero vector is not a quantum state. Not every vector of the larger space is a single tensor product: a product of two two-coordinate vectors has entries satisfying $w_{00}w_{11}=w_{01}w_{10}$. The normalized Bell vector $(|00\rangle+|11\rangle)/\sqrt2$ violates this identity (the two sides differ), so it is not a product. This is why a general pure-state vector requires a joint list of amplitudes.
+
+</Depth>
+
+Used in [multi-qubit states](/learn/multi-qubit/), [Pauli strings](/learn/pauli-strings/) and [entanglement](/learn/entanglement/), where both order and combined dimension matter.
+
+<Lab title="Multiply the blocks" intro="Enter two column vectors and two matrices with complex integer entries. See their exact Kronecker products and, when the sizes fit, apply the matrix product to the combined vector." model="Math calculation">
+  <MathLab id="tensor-product" lab={mathLab} />
+</Lab>
