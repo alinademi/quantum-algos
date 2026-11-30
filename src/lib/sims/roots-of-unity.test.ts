@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mathLab, rootStudy } from './roots-of-unity.ts';
+import { guess, mathLab, rootStudy } from './roots-of-unity.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 import { c, mul, abs, sub, rng, type C } from '../quantum.ts';
 import { zadd, zmul, type ZComplex } from './vectors.ts';
@@ -80,4 +80,8 @@ test('Lab default and valid boundary inputs; rejects empty, fractional, oversize
   assert.equal(runMathLab(mathLab, { n: '32', m: '0' })[4].value, '32');
   for (const n of ['', '0', '-1', '33', '1.5', '1e1', 'NaN']) assert.throws(() => runMathLab(mathLab, { n, m: '1' }), RangeError);
   for (const m of ['', '1.5', '1e3', '1000001', '-1000001']) assert.throws(() => runMathLab(mathLab, { n: '4', m }), RangeError);
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "0");
 });

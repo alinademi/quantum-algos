@@ -1,5 +1,6 @@
+import { makeGuess } from '../guess.ts';
 // Roots on the unit circle and the geometric-sum identity.
-import { InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { c, add, expi } from '../quantum.ts';
 
 export function rootStudy(n: number, m: number) {
@@ -41,3 +42,12 @@ export const mathLab: MathLab = {
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Exact sum from the theorem")?.value;
+const guessChoices = ["4", "1", "0"] as const;
+export const guess = makeGuess({
+  question: "Add the four fourth roots of unity, each to power 1. What is the exact sum?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "At N = 4 and m = 1, opposite roots cancel in pairs: 1 with −1, and i with −i.",
+});

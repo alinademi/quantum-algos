@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/roots-of-unity.ts';
+import { mathLab, guess } from '../../lib/sims/roots-of-unity.ts';
 
 <Depth level="kid">
 
@@ -16,7 +17,7 @@ Draw a circle of radius one and put four arrows from its center to equally space
 
 Multiplying four copies of any one of these numbers brings you back to $1$. That makes them fourth roots of unity (unity means one). Add the four arrows, and the left cancels the right, while the up cancels the down. Their sum is zero.
 
-With any positive number $N$ of arrows, space them one $N$-th of a full turn apart. When $N$ is greater than one, turning the whole set by one gap leaves the set unchanged. Its sum stays the same, but only the zero arrow is unchanged by this turn. So the sum is zero. If there is just one arrow at $1$, it has nothing to cancel it. This is a picture of complex numbers. For these arrows of length one, multiply by adding angles, not by adding arrows.
+With any positive number $N$ of arrows, space them one $N$-th of a full turn apart. When $N$ is greater than one, turning the whole set by one gap leaves the set unchanged. Its sum stays the same, but only the zero arrow is unchanged by this turn. So the sum is zero. If there is just one arrow at $1$, it has nothing to cancel it. This is a picture of complex numbers. For these arrows of length one, multiply by adding angles, not by adding arrows. This cancellation is the core of the sums used to split signals into wave patterns.
 
 </Depth>
 
@@ -28,9 +29,9 @@ $$
 \omega=e^{2\pi i/N},\qquad z_k=\omega^k=e^{2\pi i k/N},\quad k=0,\ldots,N-1.
 $$
 
-These are $N$ distinct roots, because their angles differ by less than a full turn and are distinct modulo $2\pi$. Taking any one to the $N$-th power gives $e^{2\pi i k}=1$. They are all the roots because a nonzero polynomial of degree $N$ has at most $N$ distinct complex roots. All angles here are in radians.
+The root $\omega$ is primitive (its order is N). These are $N$ distinct roots, because their angles differ by less than a full turn and are distinct modulo $2\pi$. Taking any one to the $N$-th power gives $e^{2\pi i k}=1$. They are all the roots because a nonzero polynomial of degree $N$ has at most $N$ distinct complex roots. All angles here are in radians.
 
-For $N=4$, $\omega=i$, and the list of roots is $1,i,-1,-i$. The sum is $1+i-1-i=0$. The sum of their fourth powers is $1+1+1+1=4$. Both results fit one rule: the sum of their $m$-th powers is $N$ if $m$ is a multiple of $N$, and zero otherwise. This rule also allows zero and negative integers $m$, since none of the roots is zero.
+For $N=4$, $\omega=i$, and the list of roots is $1,i,-1,-i$. The sum is $1+i-1-i=0$. The sum of their fourth powers is $1+1+1+1=4$. Both results fit one rule: the sum of their $m$-th powers is $N$ if $m$ is a multiple of $N$, and zero otherwise. This rule also allows zero and negative integers $m$, since none of the roots is zero. This cancellation is the core of Fourier sums.
 
 </Depth>
 
@@ -60,5 +61,6 @@ See de Wolf's Quantum Computing lecture notes, section 4.1, and Aaronson's Intro
 Used in the [quantum Fourier transform](/learn/qft/) to describe how a periodic input concentrates amplitudes at particular indices.
 
 <Lab title="Compute roots and power sums" intro="Choose N and an integer power m. See the equally spaced roots, their m-th powers and their numerical sum, alongside the exact sum from divisibility." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="roots-of-unity" lab={mathLab} />
 </Lab>
