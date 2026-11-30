@@ -1,5 +1,5 @@
 import { makeGuess } from '../guess.ts';
-import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, parseBoundedDecimal, type MathLab } from './math-lab.ts';
 import { parseInteger } from './vectors.ts';
 import { c, mul, norm2 } from '../quantum.ts';
 import type { State } from '../quantum.ts';
@@ -21,10 +21,7 @@ export function qubitSolution(t:number):{state:State;rate:State;normSquared:numb
   return {state,rate:[c(-s),c(0,-a)],normSquared:norm2(state)};
 }
 export function parseTime(text:string):number{
-  const t=text.trim(),value=Number(t);
-  if(t.length>30||!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(t)||!Number.isFinite(value)||Math.abs(value)>100)
-    throw new InputError('Qubit time: enter a decimal time between -100 and 100.');
-  return value;
+  return parseBoundedDecimal(text, 'Qubit time', -100, 100, 30);
 }
 function rounded(n:number):string{return (Math.abs(n)<5e-9?0:n).toFixed(8);}
 const vectorText=(state:State):string=>'['+state.map(z=>rounded(z.re)+(z.im<0&&rounded(Math.abs(z.im))!=='0.00000000'?' - ':' + ')+rounded(Math.abs(z.im))+'i').join(', ')+']ᵀ';
@@ -32,7 +29,7 @@ const vectorText=(state:State):string=>'['+state.map(z=>rounded(z.re)+(z.im<0&&r
 export const mathLab:MathLab={
   controls:[
     {key:'t',label:'Scalar time t',initial:'2',hint:'Whole-number time with at most nine digits.'},
-    {key:'qt',label:'Qubit time (ħ = 1, H = X)',initial:'1.5707963267948966',hint:'Decimal time between -100 and 100; Ht has angle in radians.'},
+    {key:'qt',label:'Qubit time (ħ = 1, H = X)',initial:'1.5707963267948966',hint:'Decimal time between -100 and 100 (up to 30 characters); Ht has angle in radians.'},
   ],
   run:({t,qt})=>{
     const classical=scalarSolution(parseInteger(t,'Scalar time')),quantum=qubitSolution(parseTime(qt));
@@ -42,7 +39,7 @@ export const mathLab:MathLab={
       {label:'Qubit state from |0⟩',value:'≈ '+vectorText(quantum.state)},
       {label:'Qubit rate of change',value:'≈ '+vectorText(quantum.rate)},
       {label:'Qubit squared norm',value:'≈ '+rounded(quantum.normSquared)},
-      {label:'Precision',value:'Scalar values exact; qubit numbers rounded to 8 decimal places, checked to absolute tolerance 10⁻⁸.'},
+      {label:'Precision',value:'Scalar values exact; qubit numbers rounded to 8 decimal places; tested absolute tolerance 10⁻⁸ (runtime-dependent).'},
     ];
   }
 };

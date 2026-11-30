@@ -1,12 +1,22 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { c, expi, mul, matMul, dagger, I, X, Z, type Matrix } from '../quantum.ts';
+import { c, add, expi, mul, matMul, dagger, I, X, Z, type Matrix } from '../quantum.ts';
 import { g, type GMatrix } from './conjugate-transpose.ts';
-import { parseSpectralMatrix, toNumeric, matrixSum, matrixGap, scaleMatrix, spectralTolerance } from './spectral-theorem.ts';
+import { parseSpectralMatrix, toNumeric, spectralTolerance } from './spectral-theorem.ts';
 import { guess, matrixFunction, timeEvolution, pauliXExponential, mathLab } from './matrix-functions.ts';
 
 const get=(a:string)=>parseSpectralMatrix(a);
-const close=(a:Matrix,b:Matrix)=>assert.ok(matrixGap(a,b)<=spectralTolerance,JSON.stringify({a,b}));
+// Independent coordinate oracles, not the spectral implementation's helpers.
+const gap=(a:Matrix,b:Matrix)=>{
+  assert.equal(a.length,b.length);
+  return Math.max(...a.flatMap((row,i)=>{
+    assert.equal(row.length,b[i].length);
+    return row.map((z,j)=>Math.hypot(z.re-b[i][j].re,z.im-b[i][j].im));
+  }));
+};
+const close=(a:Matrix,b:Matrix)=>assert.ok(gap(a,b)<=spectralTolerance,JSON.stringify({a,b}));
+const matrixSum=(a:Matrix,b:Matrix):Matrix=>a.map((r,i)=>r.map((z,j)=>add(z,b[i][j])));
+const scaleMatrix=(s:ReturnType<typeof c>,a:Matrix):Matrix=>a.map(r=>r.map(z=>c(s.re*z.re-s.im*z.im,s.re*z.im+s.im*z.re)));
 const x=get('0 1;1 0');
 function seriesExp(a:Matrix):Matrix{
   // Independent construction: sum 90 terms of the convergent matrix exponential series.
@@ -26,9 +36,14 @@ test('worked examples and myth: f(±1)=1 for squares; full exponential is not en
   close(matrixFunction(x,z=>expi(theta*z.re)),result);
   close(timeEvolution(x,theta),scaleMatrix(c(0,-1),X));
   const entrywise=X.map(row=>row.map(z=>expi(theta*z.re)));
-  assert.ok(Math.abs(matrixGap(result,entrywise)-1)<spectralTolerance);
+  assert.ok(Math.abs(gap(result,entrywise)-1)<spectralTolerance);
   assert.ok(Math.abs(result[0][0].re)<1e-8&&Math.abs(result[1][1].re)<1e-8);
   close(timeEvolution(x,0),I);
+});
+test('high-magnitude complex Hermitian evolution has independent closed form',()=>{
+  // H=20I-100Y; at t=pi/200, exp(-itH)=exp(-i*pi/10)iY.
+  const p=c(0.9510565162951536,-0.3090169943749474);
+  close(timeEvolution(get('20 100i;-100i 20'),Math.PI/200),[[c(0),p],[c(-p.re,-p.im),c(0)]]);
 });
 
 test('random normal matrix polynomials agree with direct multiplication',()=>{
@@ -75,20 +90,20 @@ test('hypotheses matter: defective matrix, non-Hermitian H, and a varying H',()=
   const nonHermitian=get('0,1 0;0 0,1');
   assert.throws(()=>timeEvolution(nonHermitian,1),/conjugate transpose/);
   close(seriesExp(scaleMatrix(c(0,-1),toNumeric(nonHermitian))),scaleMatrix(c(Math.E),I));
-  assert.ok(matrixGap(seriesExp(scaleMatrix(c(0,-1),toNumeric(nonHermitian))),I)>1);
+  assert.ok(gap(seriesExp(scaleMatrix(c(0,-1),toNumeric(nonHermitian))),I)>1);
   // H=X first, then H=Z. Both intervals last π/2, so the later operator multiplies on the left.
   const z=get('1 0;0 -1'), duration=Math.PI/2;
   const actual=matMul(timeEvolution(z,duration),timeEvolution(x,duration));
   close(actual,scaleMatrix(c(-1),matMul(Z,X)));
   close(timeEvolution(z,Math.PI),scaleMatrix(c(-1),I));
-  assert.ok(matrixGap(actual,timeEvolution(z,Math.PI))>spectralTolerance);
+  assert.ok(gap(actual,timeEvolution(z,Math.PI))>spectralTolerance);
 });
 
 test('singular inverses and branch choices: two square roots and two logarithms of -1',()=>{
   const a=get('-1 0;0 -1');
   const u=matrixFunction(a,()=>c(0,1)),v=matrixFunction(a,()=>c(0,-1));
   close(matMul(u,u),toNumeric(a)); close(matMul(v,v),toNumeric(a));
-  assert.ok(matrixGap(u,v)>spectralTolerance);
+  assert.ok(gap(u,v)>spectralTolerance);
   for(const angle of [Math.PI,-Math.PI])close(seriesExp(scaleMatrix(c(0,angle),I)),toNumeric(a));
   const zero=get('0 0;0 0');
   assert.throws(()=>matrixFunction(zero,z=>{
@@ -108,6 +123,11 @@ test('lab uses independent power and exponential paths; rejects invalid inputs',
   assert.equal(nontrivial.length,3);
   for(const r of nontrivial){assert.match(r.value,/Yes\)$/);assert.match(r.value,/^(?:0|(?:≈ )?[0-9.]+ × 10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+) \(≤ 10⁻⁸: Yes\)$/);}
   for(const t of ['','11','nan','1e100','Infinity']) assert.throws(()=>mathLab.run({h:'0 1;1 0',t}));
+  for(const t of ['10.00000000000000001','-10.00000000000000001'])
+    assert.throws(()=>mathLab.run({h:'0 1;1 0',t}),/between/);
+  for(const t of ['10.00000000000000000','-10.00000000000000000'])
+    assert.doesNotThrow(()=>mathLab.run({h:'0 1;1 0',t}));
+  assert.deepEqual(mathLab.run({h:'0 1;1 0',t:'−1'}),mathLab.run({h:'0 1;1 0',t:'-1'}));
   assert.throws(()=>mathLab.run({h:'1 1;0 1',t:'0'}),/Hermitian|conjugate transpose/);
 });
 

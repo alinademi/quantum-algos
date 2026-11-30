@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { defaults, runMathLab, calculationError, InputError, parseComplexParts, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, calculationError, InputError, parseBoundedDecimal, parseComplexParts, type MathLab } from './math-lab.ts';
 
 const lab: MathLab = {
   controls: [
@@ -20,6 +20,13 @@ test('complex integers accept the displayed minus sign', () => {
   assert.deepEqual(parseComplexParts('−1', 'Input', 3),[-1n,0n]);
   assert.deepEqual(parseComplexParts('3−2i', 'Input', 3),[3n,-2n]);
   assert.deepEqual(parseComplexParts('−1,−2', 'Input', 3, true),[-1n,-2n]);
+});
+test('decimal range is checked without losing exact input digits', () => {
+  assert.equal(parseBoundedDecimal('−10.0000000000000000001','X',-20,20,30),-10);
+  assert.equal(parseBoundedDecimal('.5','X',0,1,24),0.5);
+  assert.equal(parseBoundedDecimal('00001.000','X',0,1,24),1);
+  for(const s of ['1.000000000000000001','−0.000000000000000001','1 0','1e-3','++1','1'.repeat(25)])
+    assert.throws(()=>parseBoundedDecimal(s,'X',0,1,24),InputError);
 });
 test('math lab runs initial and custom inputs without changing the starting values', () => {
   assert.deepEqual(defaults(lab), { n: '3', operation: 'double' });

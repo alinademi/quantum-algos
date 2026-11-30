@@ -1,6 +1,6 @@
 import { makeGuess } from '../guess.ts';
 // Spectral matrix functions for the two-dimensional examples in this lesson.
-import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, parseBoundedDecimal, type MathLab } from './math-lab.ts';
 import { multiply, formatMatrix, type GMatrix } from './conjugate-transpose.ts';
 import { c, expi, mul, matMul, dagger, I, X, type C, type Matrix } from '../quantum.ts';
 import { parseSpectralMatrix, spectralDecomposition, isHermitian, matrixSum, scaleMatrix, formatApproxMatrix, toNumeric, matrixGap, checkErrorText, type Spectrum } from './spectral-theorem.ts';
@@ -29,18 +29,13 @@ export function pauliXExponential(theta:number):Matrix {
 }
 
 function timeInput(s:string):number {
-  const text=s.trim();
-  if(text.length>24||!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(text))
-    throw new InputError('Enter a decimal number for time.');
-  const t=Number(text);
-  if(!Number.isFinite(t)||Math.abs(t)>10)throw new InputError('Enter a time between -10 and 10.');
-  return t;
+  return parseBoundedDecimal(s, 'Time', -10, 10, 24);
 }
 
 export const mathLab:MathLab={
   controls:[
     {key:'h',label:'Hermitian matrix H',initial:'0 1; 1 0',hint:'Spaces between entries, semicolon between rows. Whole numbers or complex integers (2-i), with parts between -100 and 100.'},
-    {key:'t',label:'Time t (ℏ = 1)',initial:'1',hint:'Use a decimal between -10 and 10; angles in the exponent are in radians.'},
+    {key:'t',label:'Time t (ℏ = 1)',initial:'1',hint:'Use a decimal between -10 and 10 (up to 24 characters); angles in the exponent are in radians.'},
   ],
   run:({h:text,t:time})=>{
     const h=parseSpectralMatrix(text, "Hermitian matrix H"), t=timeInput(time), evolution=timeEvolution(h,t);

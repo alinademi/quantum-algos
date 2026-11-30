@@ -7,6 +7,20 @@ export class InputError extends RangeError {
 // Accept the minus sign printed in lesson hints as well as ASCII minus.
 export const numericInput = (text: string): string => text.trim().replaceAll('−', '-');
 
+/** For integer bounds, compare the entered decimal exactly before converting it to Number. */
+export function parseBoundedDecimal(text: string, label: string, low: number, high: number, maxLength: number): number {
+  const s = numericInput(text);
+  const parts = s.length <= maxLength && /^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))$/.exec(s);
+  if (!parts) throw new InputError(label + ': enter a decimal number of at most ' + maxLength + ' characters.');
+  const decimals = parts[3] ?? parts[4] ?? '';
+  const scale = 10n ** BigInt(decimals.length);
+  const magnitude = BigInt((parts[2] || '0') + decimals);
+  const value = parts[1] === '-' ? -magnitude : magnitude;
+  if (value < BigInt(low) * scale || value > BigInt(high) * scale)
+    throw new InputError(label + ': enter a decimal between ' + low + ' and ' + high + '.');
+  return Number(s);
+}
+
 export function parseDecimal(text: string, label: string, low: number, high: number): number {
   const s = numericInput(text);
   if (!/^[+-]?(?:\d{1,4}(?:\.\d{0,6})?|\.\d{1,6})$/.test(s))

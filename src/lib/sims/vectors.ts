@@ -1,13 +1,13 @@
 import { makeGuess } from '../guess.ts';
 // Exact arithmetic on integer complex coordinates. A vector is a nonempty list in column order.
-import { defaults, runMathLab, InputError, parseComplexParts, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, numericInput, parseComplexParts, type MathLab } from './math-lab.ts';
 import { gcd } from './modular-arithmetic.ts';
 
 export type ZComplex = readonly [bigint, bigint];
 export type ZVector = readonly ZComplex[];
 
 export function parseInteger(text: string, label: string): bigint {
-  const s = text.trim();
+  const s = numericInput(text);
   if (!/^[+-]?\d{1,9}$/.test(s)) throw new InputError(label + ': enter a signed whole number with at most nine digits.');
   return BigInt(s);
 }

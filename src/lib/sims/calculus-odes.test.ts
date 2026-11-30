@@ -54,8 +54,17 @@ test('input validation and numerical display',()=>{
   const rows=runMathLab(mathLab,defaults(mathLab));
   assert.ok(rows.some(r=>r.label==="Scalar derivative y'(t)"&&r.value==='4'));
   assert.ok(rows.some(r=>r.label==='Qubit squared norm'&&r.value==='≈ 1.00000000'));
+  // Independent high-precision values at t=1: cos(1)=.540302305868...,
+  // sin(1)=.841470984807...; check the actual 8-place displayed state and rate.
+  const unitTime=runMathLab(mathLab,{t:'0',qt:'1'});
+  assert.equal(unitTime.find(r=>r.label==='Qubit state from |0⟩')!.value,'≈ [0.54030231 + 0.00000000i, 0.00000000 - 0.84147098i]ᵀ');
+  assert.equal(unitTime.find(r=>r.label==='Qubit rate of change')!.value,'≈ [-0.84147098 + 0.00000000i, 0.00000000 - 0.54030231i]ᵀ');
   for(const t of ['','NaN','Infinity','101','-101','1e2','abc'])assert.throws(()=>parseTime(t));
   for(const t of ['-100','100','0','.5','-1.2'])assert.ok(Number.isFinite(parseTime(t)));
+  for(const t of ['100.00000000000000001','-100.00000000000000001'])assert.throws(()=>parseTime(t),/between/);
+  assert.equal(parseTime('100.00000000000000000'),100);
+  assert.equal(parseTime('−100.00000000000000000'),-100);
+  assert.equal(parseTime('−1'),-1);
   assert.throws(()=>qubitSolution(NaN));
   assert.throws(()=>runMathLab(mathLab,{t:'1/2',qt:'0'}),/Scalar time/);
   assert.throws(()=>runMathLab(mathLab,{t:'0',qt:'bad'}),/Qubit time/);

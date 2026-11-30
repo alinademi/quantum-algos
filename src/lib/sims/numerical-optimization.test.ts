@@ -66,6 +66,7 @@ test('lab handles exact bounded inputs, both cost choices and step errors',()=>{
   const still=runMathLab(mathLab,{kind:'unequal-wells',x:'0',eta:'1/4',noise:'0'});
   assert.ok(still.some(r=>r.label==='True cost change'&&r.value==='Unchanged'));
   assert.deepEqual(parseRational('-1000/1000','x'),F(-1n));
+  assert.deepEqual(parseRational('−1000/1000','x'),F(-1n));
   for(const text of ['','1.2','bad','1/0','1001','1/1001'])assert.throws(()=>parseRational(text,'x'));
   for(const eta of ['-1','0'])assert.throws(()=>runMathLab(mathLab,{kind:'quadratic',x:'2',eta,noise:'0'}));
 });

@@ -1,12 +1,12 @@
 import { makeGuess } from '../guess.ts';
-import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, numericInput, type MathLab } from './math-lab.ts';
 import { fraction } from './matrices.ts';
 import type { Fraction } from './matrices.ts';
 import { fractionText } from './derivatives.ts';
 
 export type Objective='quadratic'|'unequal-wells';
 export function parseRational(text:string,label:string):Fraction{
-  const parts=text.trim().match(/^([+-]?\d{1,4})(?:\/(\d{1,4}))?$/);
+  const parts=numericInput(text).match(/^([+-]?\d{1,4})(?:\/(\d{1,4}))?$/);
   if(!parts)throw new InputError(label+': enter a whole number or fraction like 1/4.');
   const n=BigInt(parts[1]),d=BigInt(parts[2]??'1');
   if(n<-1000n||n>1000n||d<1n||d>1000n)throw new InputError(label+': use a numerator from -1000 to 1000 and a positive denominator up to 1000.');

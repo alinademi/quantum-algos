@@ -79,6 +79,7 @@ test('lab defaults, malformed and rectangular input, large exact shear',()=>{
   assert.throws(()=>trace([]),/square/);
   assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),b:'1'}),/2 by 2/);
   assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),t:'1.2'}));
+  assert.deepEqual(runMathLab(mathLab,{...defaults(mathLab),t:'−1'}),runMathLab(mathLab,{...defaults(mathLab),t:'-1'}));
   assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),a:'2.1'}));
 });
 
