@@ -22,6 +22,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Batch 01 science audit follow-up: exact angle validation, grouped radical normalization, certified logarithm approximation, scoped Fourier and adjoint/bra claims, and independent regression tests. See docs/audits/batch-01.md for verification and remaining limits.
+
 - Independent proof audit: separate core-claim derivations from unproved theorems, assumptions, and numerical tests in docs/independent-proof-audit.md; include circuit identities, elementary algorithm proofs, and their scope.
 
 - Science audit: Enforce matching fidelity dimensions and document Born weights.
