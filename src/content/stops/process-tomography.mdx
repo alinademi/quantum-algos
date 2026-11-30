@@ -1,0 +1,35 @@
+---
+description: "Reconstruct a quantum channel using informationally complete input preparations and output measurements."
+answer: "Quantum process tomography reconstructs a linear quantum channel from known input states and informationally complete output measurements. A trace-preserving d-dimensional channel has d⁴−d² real parameters before positivity constraints; errors in preparation or readout bias reconstruction."
+myth:
+  claim: "A single test input reveals a whole quantum gate."
+  truth: "Different gates can agree on one input. Process tomography needs a spanning set of input operators and enough output measurements."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/process-tomography.ts';
+
+<Depth level="kid">
+
+A mystery box changes quantum coins. Testing just one coin position cannot tell everything the box does. Try enough different starting positions and read every outgoing direction. From those results you can build a map of the box. If the coin maker or reader is faulty, your map can blame the wrong part.
+
+</Depth>
+
+<Depth level="student">
+
+For a qubit, prepare |0⟩, |1⟩, |+⟩ and |+i⟩, and estimate X, Y and Z at the output of each. These four input density matrices span the Hermitian operator space, so they determine the affine action on the Bloch sphere. For example, a bit-flip channel with flip probability 1/4 leaves X unchanged and shrinks Y and Z by a factor 1/2. Full reconstruction needs about d⁴ real parameters for dimension d; finite shots and incorrect preparation or measurement can bias or make the reconstructed map unphysical.
+
+</Depth>
+
+<Depth level="engineer">
+
+Represent a trace-preserving qubit map as $r\mapsto Mr+t$ on real Bloch vectors. The +Z and −Z probes give t=(r₀'+r₁')/2 and column M_z=(r₀'−r₁')/2. The +X and +Y probes give columns M_x=r_+'−t and M_y=r_{+i}'−t. The Choi operator of a d-to-d channel is Hermitian of size d² with d⁴ real parameters; trace preservation imposes d² independent constraints, leaving d⁴−d² real degrees in the interior of the CPTP set. Tomography estimates these from a spanning set and output observables; unconstrained linear inversion can violate complete positivity with finite or biased data. See [Nielsen et al. (2021), §2.2](https://quantum-journal.org/papers/q-2021-10-05-557/pdf/#page=9) and [Greenbaum §3.2](https://arxiv.org/pdf/1509.02921v1#page=19). The lab derives the Bloch map from ideal probes of $\mathcal N(\rho)=(1-p)\rho+pX\rho X$; a separate readout scaling error shows how bad measurement calibration biases the reconstruction.
+
+</Depth>
+
+<Lab title="Reconstruct a bit-flip process" intro="Select a flip probability and readout visibility. Reconstruct translation and the three columns from four probes." model="Math calculation" notShown="Ideal probe expectation values and a simple uniform readout bias; no shots, general CPTP fit or unknown state preparation.">
+  <Guess {...guess} />
+  <MathLab id="process-tomography" lab={mathLab} />
+</Lab>
