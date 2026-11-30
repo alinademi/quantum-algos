@@ -552,7 +552,7 @@ Rules:
 | complex-numbers | abramson-2021-precalc | Section 3.1, Complex Numbers | https://openstax.org/books/precalculus-2e/pages/3-1-complex-numbers |
 | complex-numbers | abramson-2021-precalc | Section 8.5, Polar Form of Complex Numbers | https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers |
 | euler-formula | abramson-2021-precalc | Section 8.5, Polar Form of Complex Numbers | https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers |
-| euler-formula | aaronson-2018-qclec | Section 3.3, Quantum Interference (Euler's equation) | https://www.scottaaronson.com/qclec.pdf#page=22 |
+| euler-formula | aaronson-2018-qclec | Section 3.2, Equation (3.4) (Euler's equation) | https://www.scottaaronson.com/qclec.pdf#page=22 |
 | roots-of-unity | dewolf-notes | Section 4.1, The classical discrete Fourier transform | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=41 |
 | roots-of-unity | aaronson-2018-qclec | Section 20.1, Quantum Fourier Transform | https://www.scottaaronson.com/qclec.pdf#page=159 |
 | vectors | strang-2016-calculus | Calculus Volume 3, Section 2.1, Vectors in the Plane | https://openstax.org/books/calculus-volume-3/pages/2-1-vectors-in-the-plane |
@@ -589,7 +589,6 @@ Rules:
 | spectral-theorem | watrous-2025-understanding | Phase estimation and factoring: Spectral theorem | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-problem#spectral-theorem |
 | spectral-theorem | zwiebach-2013-805 | Uncertainty notes, Section 6, The Spectral Theorem | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/005979fa741c3ea2e0430456b70caf93_MIT8_05F13_Chap_05.pdf#page=12 |
 | spectral-theorem | dewolf-notes | Appendix A.5, Diagonalization and singular values | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=207 |
-| matrix-functions | wilde-qit | Section 3.3.5, Rotation Operators (functions of an operator) | https://arxiv.org/abs/1106.1445 |
 | matrix-functions | aaronson-2018-qclec | Section 25.2.1, Matrix Exponentiation | https://www.scottaaronson.com/qclec.pdf#page=209 |
 | matrix-functions | zwiebach-2013-805 | Quantum Dynamics notes, Section 2.3, Calculation of the unitary time evolution operator | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/79a8091ef4f18d8e3ff76a097e8db33c_MIT8_05F13_Chap_06.pdf#page=15 |
 | commutators | wilde-qit | Section 3.3.2, Commutators and Anticommutators | https://arxiv.org/abs/1106.1445 |
@@ -607,11 +606,11 @@ Rules:
 | svd-polar | watrous-tqi | Section 1.1.3, Polar decompositions | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=38 |
 | svd-polar | dewolf-notes | Appendix A.5, Diagonalization and singular values | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=207 |
 | matrix-norms | watrous-tqi | Section 1.1.3, Norms of operators | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=39 |
-| matrix-norms | wilde-qit | Section 9.1.1, Trace Norm | https://arxiv.org/abs/1106.1445 |
-| matrix-norms | watrous-2025-understanding | Fidelity: Fidelity in terms of the trace norm | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/purifications-and-fidelity/fidelity#fidelity-in-terms-of-the-trace-norm |
+| matrix-norms | wilde-qit | Section 9.1.1, Trace Norm | https://www.markwilde.com/qit-notes.pdf#page=248 |
+| matrix-norms | wilde-qit | Section 9.1.3, Trace Distance as a Probability Difference | https://www.markwilde.com/qit-notes.pdf#page=252 |
 | spherical-coordinates | strang-2016-calculus | Calculus Volume 3, Section 2.7, Cylindrical and Spherical Coordinates | https://openstax.org/books/calculus-volume-3/pages/2-7-cylindrical-and-spherical-coordinates |
 | spherical-coordinates | watrous-2025-understanding | Density matrices: Qubit states as points on a sphere | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/bloch-sphere#qubit-states-as-points-on-a-sphere |
-| su2 | wilde-qit | Section 3.3.5, Rotation Operators | https://arxiv.org/abs/1106.1445 |
+| su2 | wilde-qit | Section 3.3.5, Rotation Operators | https://www.markwilde.com/qit-notes.pdf#page=81 |
 | su2 | aaronson-2018-qclec | Section 7.1.1, Quantum Gates in the Bloch Sphere Representation | https://www.scottaaronson.com/qclec.pdf#page=54 |
 | su2 | branson-2003-quantum | Derive Spin 1/2 Rotation Matrices | https://quantummechanics.ucsd.edu/ph130a/130_notes/node279.html |
 | modular-arithmetic | lehman-2015-mcs | Section 8.6, Modular Arithmetic | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf#page=272 |
