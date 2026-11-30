@@ -7,7 +7,7 @@ export function logicalResources(physical: number, perLogical: number, locations
     throw new InputError('Use nonnegative whole counts, a positive block cost and an error chance from 0 to 1.');
   const count = Math.floor(physical / perLogical);
   // Under independent errors, evaluate 1-(1-rate)^locations without cancellation.
-  const risk = locations === 0 ? 0 : -Math.expm1(locations * Math.log1p(-rate));
+  const risk = count === 0 ? null : locations === 0 ? 0 : -Math.expm1(locations * Math.log1p(-rate));
   return { count, unused: physical - count * perLogical, risk };
 }
 const options = (xs: string[]) => xs.map(value => ({value,label:value}));
@@ -24,7 +24,7 @@ export const mathLab: MathLab = {
       {label:'Model setup',value:'Disjoint equal-cost blocks; independent logical faults'},
       {label:'Logical blocks that fit',value:String(s.count)},
       {label:'Physical qubits left over',value:String(s.unused)},
-      {label:'Chance of at least one logical fault',value:'≈ '+(100*s.risk).toFixed(6)+'%'},
+      {label:'Chance of at least one logical fault',value:s.risk===null?'No block fits':'≈ '+(100*s.risk).toFixed(6)+'%'},
       {label:'Precision',value:'Exact block counts; probability rounded to six decimal places.'},
     ];
   },

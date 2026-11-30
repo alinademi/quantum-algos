@@ -10,16 +10,18 @@ test('block packing and independent fault probability match separate constructio
       const s=logicalResources(physical,cost,locations,p);
       let count=0; while((count+1)*cost<=physical) count++;
       assert.equal(s.count,count);assert.equal(s.unused,physical-count*cost);
-      assert.ok(Math.abs(s.risk-(1-(1-p)**locations))<1e-9);
-      assert.ok(s.risk>=0&&s.risk<=1);
+      if(count===0)assert.equal(s.risk,null);
+      else {assert.ok(Math.abs(s.risk!-(1-(1-p)**locations))<1e-9);assert.ok(s.risk!>=0&&s.risk!<=1);}
       const rows=runMathLab(mathLab,{physical:a.value,cost:b.value,locations:c.value,rate:d.value});
       assert.equal(rows[1].value,String(count));
-      assert.ok(Math.abs(Number(rows[3].value.slice(2,-1))/100-s.risk)<5.1e-9);
+      if(count===0)assert.equal(rows[3].value,"No block fits");
+      else assert.ok(Math.abs(Number(rows[3].value.slice(2,-1))/100-s.risk!)<5.1e-9);
     }
 });
 test('boundaries, worked example and guess',()=>{
   assert.equal(logicalResources(1000,50,1000,0.0001).count,20);
   assert.equal(logicalResources(50,100,0,1).count,0);
+  assert.equal(logicalResources(100,200,1000,.001).risk,null);
   assert.equal(logicalResources(1,1,0,1).risk,0);
   assert.equal(logicalResources(1,1,10,0).risk,0);
   assert.equal(logicalResources(1,1,10,1).risk,1);
