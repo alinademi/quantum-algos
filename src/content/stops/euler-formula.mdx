@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/euler-formula.ts';
+import { mathLab, guess } from '../../lib/sims/euler-formula.ts';
 
 <Depth level="kid">
 
@@ -16,7 +17,7 @@ An arrow from the center of a grid has a size and, unless it has zero size, a di
 
 Euler's formula gives a short way to write an arrow of length one that points at angle $\theta$ (in radians): $e^{i\theta}=\cos\theta+i\sin\theta$. Multiply it by the size $r$ to get $re^{i\theta}$, the same arrow at the right length.
 
-To multiply two nonzero complex numbers, multiply their sizes and add their turns. For example, the arrow $2i$ points straight up. The arrow $i$ has size one and points up too. Multiply them and the new arrow has size two and points left, so it is $-2$.
+To multiply two nonzero complex numbers, multiply their sizes and add their turns. For example, the arrow $2i$ points straight up. The arrow $i$ has size one and points up too. Multiplying by $i$ makes a quarter turn: the up arrow turns to the left. The turns add and the new arrow has size two, so it is $-2$.
 
 A full extra turn gives the same arrow, so the angle is not unique. At zero there is no direction at all. These arrows are pictures of numbers, not hands on a real clock.
 
@@ -30,7 +31,14 @@ $$
 z=r(\cos\theta+i\sin\theta)=re^{i\theta}.
 $$
 
-Adding a full turn changes the angle but not the number. When we multiply, the sizes multiply and the angles add:
+Adding a full turn changes the angle but not the number. Multiplying the unit arrows and using $i^2=-1$ and the sine and cosine addition formulas gives
+
+$$
+(\cos\theta+i\sin\theta)(\cos\phi+i\sin\phi)
+=\cos(\theta+\phi)+i\sin(\theta+\phi).
+$$
+
+The real sizes multiply too. For example:
 
 $$
 (2e^{i\pi/2})(e^{i\pi/2})=2e^{i\pi}=-2.
@@ -62,12 +70,13 @@ $$
 
 Thus the moduli multiply and the arguments add modulo $2\pi$. The sum need not be the principal argument: both factors $-1$ have principal argument $\pi$, but their product $1$ has principal argument $0$. If a modulus is zero then the product is zero and its argument is undefined. The exponential expression still equals zero for every choice of angle when multiplied by zero.
 
-See OpenStax Precalculus 2e, section 8.5, and Aaronson's Introduction to Quantum Information Science lecture notes, equation (3.4).
+See OpenStax Precalculus 2e, section 8.5, and Aaronson's Introduction to Quantum Information Science lecture notes, section 3.2, equation (3.4).
 
 </Depth>
 
 Used in [phase](/learn/phase/) for amplitude direction, and the [quantum Fourier transform](/learn/qft/) for complex numbers on the unit circle.
 
 <Lab title="Multiply sizes and add angles" intro="Enter two complex numbers with integer parts. Compare exact multiplication with multiplication in polar form, including angles that wrap around." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="euler-formula" lab={mathLab} />
 </Lab>

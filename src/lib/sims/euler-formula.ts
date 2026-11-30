@@ -1,5 +1,6 @@
+import { makeGuess } from '../guess.ts';
 // Polar coordinates and Euler's formula, compared to exact complex multiplication.
-import { InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { type Gaussian, parseGaussian, mulGaussian, exactModulus, formatGaussian } from './complex-numbers.ts';
 
 export type Cartesian = { re: number; im: number };
@@ -35,11 +36,11 @@ const angle = (x: number | null) => x === null ? 'Undefined at zero' : '≈ ' + 
 
 export const mathLab: MathLab = {
   controls: [
-    { key: 'z', label: 'Complex number z', initial: '0, 2', hint: 'Real, imaginary, both integers between −100 and 100.' },
-    { key: 'w', label: 'Complex number w', initial: '0, 1', hint: 'Real, imaginary, both integers between −100 and 100.' },
+    { key: 'z', label: 'Complex number z', initial: '2i', hint: 'Use complex integers such as 2i or 3-2i; parts from −100 to 100.' },
+    { key: 'w', label: 'Complex number w', initial: 'i', hint: 'Use complex integers such as i; parts from −100 to 100.' },
   ],
   run: values => {
-    const z = parseGaussian(values.z, 'z'), w = parseGaussian(values.w, 'w');
+    const z = parseGaussian(values.z, 'z', 100n), w = parseGaussian(values.w, 'w', 100n);
     const s = polarProduct(z, w);
     const q = s.reconstructed;
     return [
@@ -51,9 +52,18 @@ export const mathLab: MathLab = {
       { label: 'Add the angles', value: s.angleSum === null ? 'No sum: a factor is zero' : angle(s.angleSum) },
       { label: 'Product modulus (exact)', value: exactModulus(s.product) },
       { label: 'Product principal angle', value: angle(s.p.angle) },
-      { label: 'Product from the polar formula', value: '≈ ' + fmt(q.re) + (q.im < 0 && fmt(q.im) !== '0' ? ' − ' : ' + ') + fmt(Math.abs(q.im)) + 'i' },
+      { label: 'Product from the polar formula', value: '≈ ' + fmt(q.re) + (q.im < 0 && fmt(q.im) !== '0' ? ' - ' : ' + ') + fmt(Math.abs(q.im)) + 'i' },
       { label: 'Product from exact arithmetic', value: formatGaussian(s.product) },
       { label: 'Numerical precision', value: 'Rounded to 10 decimal places; absolute tolerance 0.00000001.' },
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Product from exact arithmetic")?.value;
+const guessChoices = ["-2", "2", "2i"] as const;
+export const guess = makeGuess({
+  question: "What is the exact product of 2i and i?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "The starting numbers each have angle π/2, so the product has angle π and modulus 2.",
+});

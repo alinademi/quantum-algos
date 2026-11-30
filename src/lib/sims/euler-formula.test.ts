@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { polarProduct, toPolar, unitPolar, mathLab } from './euler-formula.ts';
+import { guess, polarProduct, toPolar, unitPolar, mathLab } from './euler-formula.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 import { rng } from '../quantum.ts';
 
@@ -71,9 +71,16 @@ test('Polar conversion and multiplication agree with exact products over varied 
 test('Lab controls, exact and approximate outputs, and domain restrictions', () => {
   const rows = runMathLab(mathLab, defaults(mathLab));
   assert.equal(rows.length, 11);
-  assert.equal(rows[9].value, '-2 + 0i');
+  assert.equal(rows[9].value, '-2');
   assert.ok(rows[8].value.startsWith('≈ '));
+  assert.equal(runMathLab(mathLab,{z:'i',w:'i'})[9].value,'-1');
+  assert.throws(()=>runMathLab(mathLab,{z:'1',w:'101i'}),/w:.*100/);
+  assert.throws(()=>runMathLab(mathLab,{z:'1',w:'bad'}),/w:.*100/);
   assert.equal(runMathLab(mathLab, { z: '0,0', w: '2,3' })[5].value, 'No sum: a factor is zero');
-  for (const invalid of ['', '3', '1.2,3', '101,0', '-101,0', 'a,b'])
+  for (const invalid of ['', '1.2,3', '101,0', '-101,0', 'a,b'])
     assert.throws(() => runMathLab(mathLab, { z: invalid, w: '1,2' }), RangeError);
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "-2");
 });
