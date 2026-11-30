@@ -1,0 +1,45 @@
+---
+description: "Compare how allowed links change the SWAP gate cost of one interaction."
+answer: "Qubit connectivity specifies the pairs of physical qubits that can directly interact, so a missing link can add routing gates to a quantum circuit."
+myth:
+  claim: "A two-qubit gate can be applied directly to any two qubits on a chip."
+  truth: "On a local grid, far-apart qubits may need SWAPs before a direct gate. Other devices support more links or can move their qubits."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/connectivity.ts';
+
+<Depth level="kid">
+
+Imagine children at seats with ropes between some seats. Two can play a game together only if their seats have a rope between them. Some machines arrange seats on a grid, with ropes to nearby seats. Another layout, called heavy-hex, puts seats around six-sided shapes with extra seats on the sides. There are fewer ropes to each seat, which can reduce unwanted effects from neighbors. Some machines that trap charged atoms let any pair play the game. Other machines hold neutral atoms and move them until the right pair is close. If seats are fixed and far apart, exchange the contents of neighboring seats until the two can play. Each extra exchange costs work. The picture breaks because the quantum machine may need different moves or gates on different ropes, and it cannot copy an unknown state to a new seat.
+
+</Depth>
+
+<Depth level="student">
+
+A coupling graph has one site for each physical qubit and a link where a direct two-qubit interaction is available. A rectangular grid has nearest-neighbor links. The heavy-hex layout has an extra site on each side of its hexagons to limit the number of neighbors and help reduce unwanted interactions (Chamberland et al., 2020). A trapped-ion device can have all-to-all connectivity: every pair is linked (Linke et al., 2017). Neutral-atom systems can move atoms held by laser tweezers to change which pairs are near enough to interact, as Bluvstein et al. showed in 2022. This can avoid some routing gates, but moving atoms takes resources too.
+
+In the starting 3 × 4 grid, numbered across each row, q0 is three links from q6. Move the control's state q0 → q1 → q2 with two SWAPs, apply the neighboring CNOT from q2 to q6, then undo the two SWAPs to restore the initial layout. Each SWAP is three CNOT gates when both gate directions are available, giving $4\cdot3+1=13$ CNOTs in total. An all-to-all layout needs no SWAPs for this pair. On a single isolated heavy-hex cell with sites numbered around its perimeter, q0 to q6 has six links and the same route rule needs ten SWAPs to restore the layout. These are model counts, not device timings. A [router](/learn/qubit-routing/) can keep the new placement for later gates, use other circuits or exploit additional device features, so these are costs for one method, not optimal whole-circuit counts.
+
+</Depth>
+
+<Depth level="engineer">
+
+Model a static device by an undirected graph $G=(V,E)$: vertices are physically distinct qubit sites and an edge means an ideal direct CNOT is allowed in both directions for this model. Actual [native gates](/learn/native-gates/) and directed hardware couplings may differ. Let d be the shortest-path length in links between two distinct vertices p and q. On a path of d links, move the control state along the first $d-1$ edges, apply the adjacent CNOT, and reverse the swaps to return every logical wire to its initial site. The two variants of this particular scheme require
+
+$$
+N_{\operatorname{SWAP,keep}}=d-1,\qquad N_{\operatorname{SWAP,restore}}=2(d-1).
+$$
+
+Since $\operatorname{SWAP}_{ab}=\operatorname{CNOT}_{ab}\operatorname{CNOT}_{ba}\operatorname{CNOT}_{ab}$ on any pair admitting both CNOT directions, the restore method has total CNOT count $6(d-1)+1$. These are logical gate counts for the stated route, not necessarily physical gate counts or shortest circuits. A bridge circuit, a different initial placement or a changed final layout can alter cost.
+
+The lab compares three simple graphs with 12 vertices each: the 3 × 4 open grid with indices q0 through q11 in row order has Manhattan distance; the isolated heavy-hex cell has a 12-site cycle (six corner sites with one site inserted on each edge); a complete graph has distance 1 for every distinct pair. In a larger heavy-hex lattice the corner sites can also have a third link. Its lower degree can reduce frequency collisions and crosstalk in superconducting circuits (Chamberland et al., 2020). Linke et al. (2017) compared a restricted-link superconducting chip with a fully connected trapped-ion system. Bluvstein et al. (2022) demonstrated coherent transport of entangled neutral atoms in optical tweezers between gate layers, using Rydberg excitation for entangling operations. Physical movement therefore changes the interaction graph with time rather than fixing all its links. Neither more links nor movement alone implies lower runtime or lower error: the physical gate set, available parallel operations, transfer time and device errors matter.
+
+</Depth>
+
+<Lab title="Count routing gates" intro="Choose one of three static layouts and distinct initial control and target sites. Find a shortest path and count SWAPs with and without restoring the initial layout." model="Resource model" notShown="Physical movement of atoms, calibrated gate times or errors, direction constraints and optimization of complete circuits. The CNOT count assumes a direct CNOT in both directions on every modeled link.">
+  <Guess {...guess} />
+  <MathLab id="connectivity" lab={mathLab} />
+</Lab>
