@@ -1,0 +1,52 @@
+---
+description: "Learn how light holds neutral atoms and how an excited atom can block its neighbor from being excited."
+answer: "A neutral-atom quantum computer stores qubits in internal states of atoms held by light. Raising selected atoms to Rydberg states creates strong interactions that can implement quantum gates."
+myth:
+  claim: "Every atom in a large tweezer array is already a fully working logical qubit."
+  truth: "An atom is a physical system. Trapping thousands of atoms does not demonstrate thousands of error-corrected logical qubits or a full computer at that scale."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/neutral-atoms.ts';
+
+<Depth level="kid">
+
+Imagine holding tiny balls in pockets made by light. Scientists can use focused beams of light to hold individual atoms, each without a net electric charge. An atom can store a quantum bit in two of its internal states. Many such pockets can form a large array. In 2025, Manetsch and colleagues reported holding more than 6,100 atoms in an array made at Caltech. That does not mean all of them ran a large quantum program together.
+
+Extra light can put an atom into a special high-energy state called a Rydberg state. That greatly changes how strongly it affects another excited atom nearby. Think of two lights that cannot easily turn on together. Bringing the atoms closer makes it harder for the second one to reach that state while the first is there. This gives a way to make one quantum bit affect another. Unlike ordinary lights, an atom can be in a wave-like combination of both states, and the blocking is not perfect. Atoms can also escape the light pockets.
+
+</Depth>
+
+<Depth level="student">
+
+Neutral atoms have no net electric charge. Lasers can cool them and hold individual atoms in optical tweezers, which are tightly focused beams of light. Two stable internal states of each atom can encode a qubit. Many tweezers form a register. In their 2025 Nature paper, Manetsch et al. reported more than 6,100 caesium atoms held across nearly 12,000 sites in their Caltech array. They showed coherent control of these physical qubits, not a full universal computation using all of them.
+
+Laser pulses can excite an atom to a Rydberg state, in which an electron is in a high-energy level. A pair of Rydberg atoms can interact strongly. If the first atom is already excited, that interaction shifts the energy needed to excite the second one. A pulse tuned for the second atom alone is now off resonance. This is Rydberg blockade: suppression of nearby simultaneous excitations. It lets appropriately arranged laser pulses turn an interaction on or off to make a two-qubit gate.
+
+In the lab's simple model, at reference separation rb the interaction shift has magnitude equal to the drive strength. At half of rb the shift is 64 times as large. Holding the first atom in the Rydberg state limits the highest possible target excitation probability to $1/(1+64^2)=1/4097$; leaving the first atom in its ground state allows full excitation. The model ignores atom movement, other energy levels and losses. Actual gates also need careful pulse timing and control.
+
+</Depth>
+
+<Depth level="engineer">
+
+A focused off-resonant laser produces a trapping potential for a neutral atom. Optical tweezers can be patterned into arrays and moved to rearrange occupied sites, which enables changing [connectivity](/learn/connectivity/). A common physical-qubit basis consists of two long-lived ground hyperfine levels; light or microwaves drive their transitions. See Henriet et al. (2020), §§2.1 and 2.2. Manetsch et al. (2025), Abstract and “Loading and imaging single atoms”, reported more than 6,100 caesium atoms in 11,998 sites with coherent atomic control. This was a register-scale demonstration, not a claim of that many logical qubits or universal two-qubit gates across the full array.
+
+A Rydberg level has a high principal quantum number. For a suitable pair of Rydberg states and separation in the van der Waals regime, their pair energy shift is $V=C_6/r^6$ for interatomic distance r and state-dependent coefficient $C_6$ (Henriet et al., §2.2.2, Box 2). A large shift suppresses double excitation when a laser is resonant with an isolated atom. See Saffman et al. (2010), §I. Reversible excitation, conditional evolution and de-excitation can exploit this blockade to implement entangling gates.
+
+For the lab assume that the first atom stays either in a ground state or in a selected Rydberg state, the second atom starts in a ground state, and only one target transition is driven with constant resonant Rabi angular frequency $\Omega>0$. Neglect all other interactions, decay and atomic motion. Set $\hbar=1$ and let $\Delta=0$ when the first atom is in the ground state or $\Delta=V$ when it is excited. Let X swap the ground and Rydberg kets and let $|r\rangle$ denote the target's Rydberg ket. The target's Hamiltonian and ideal excitation probability are
+
+$$
+H=\frac{\Omega}{2}X+\Delta|r\rangle\langle r|,\qquad
+p_r(t)=\frac{\Omega^2}{\Omega^2+\Delta^2}\sin^2\left(\frac{t\sqrt{\Omega^2+\Delta^2}}{2}\right).
+$$
+
+The time-optimized maximum probability is $\Omega^2/(\Omega^2+\Delta^2)$. Define the reference distance $r_b=(|C_6|/\Omega)^{1/6}$ for nonzero $C_6$; then $|V|/\Omega=(r_b/r)^6$. It is a scale, not a sharp boundary. At $r=r_b/2$ and with the first atom excited, the maximum probability is $1/4097$. For no shift the maximum is 1. The formula concerns conditional target excitation, not the fidelity of a two-qubit gate or device performance; the true interaction can depend on orientation and additional levels, the simplified inverse-sixth-power form is regime-specific, and finite lifetimes and imperfect laser control matter.
+
+</Depth>
+
+<Lab title="How close is close enough?" intro="Select the fixed first atom's state and the separation relative to the reference distance. Compare the interaction shift with the drive strength and calculate the maximum possible ideal excitation of the second atom." model="Ideal probabilities" notShown="Atom loading, motion, simultaneous drive, a full two-qubit gate sequence, other levels, decay or any hardware measurements. The model uses one conditional target transition and optimizes only over its pulse time.">
+  <Guess {...guess} />
+  <MathLab id="neutral-atoms" lab={mathLab} />
+</Lab>
