@@ -36,7 +36,7 @@ export const mathLab: MathLab = {
       { label: 'Numerical sum of powers', value: '≈ ' + ztext(result.sum) },
       { label: 'Does N divide m?', value: m % n === 0 ? 'Yes' : 'No' },
       { label: 'Exact sum from the theorem', value: String(result.exactSum) },
-      { label: 'Numerical precision', value: 'Rounded to 10 decimal places; absolute tolerance 0.000000001.' },
+      { label: 'Numerical precision', value: 'Rounded to 10 decimal places; tested absolute tolerance 0.000000001 (runtime-dependent).' },
     ];
   },
 };

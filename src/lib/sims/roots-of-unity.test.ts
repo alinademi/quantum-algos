@@ -72,6 +72,21 @@ test('All N up to 32: distinct unit roots, primitive order, geometric-series ide
   }
 });
 
+test('independent third and sixth roots, including negative and large powers', () => {
+  // Solve z²+z+1=0, and use the vertices of a regular hexagon, not the sim angles.
+  const h = Math.sqrt(3) / 2;
+  const third = [c(1), c(-.5, h), c(-.5, -h)];
+  const sixth = [c(1), c(.5,h), c(-.5,h), c(-1), c(-.5,-h), c(.5,-h)];
+  for (const [n, expected] of [[3, third], [6, sixth]] as const) {
+    const r = rootStudy(n, -1);
+    expected.forEach((z, j) => { close(r.roots[j], z); close(r.powers[j], c(z.re, -z.im)); });
+    const big = rootStudy(n, 1000000); // 1000000 mod 3 and mod 6 are 1 and 4.
+    (n === 3 ? third : [sixth[0],sixth[4],sixth[2],sixth[0],sixth[4],sixth[2]])
+      .forEach((z, j) => close(big.powers[j], z));
+    assert.equal(big.exactSum, 0);
+  }
+});
+
 test('Lab default and valid boundary inputs; rejects empty, fractional, oversized input', () => {
   const rows = runMathLab(mathLab, defaults(mathLab));
   assert.equal(rows[4].value, '0');
