@@ -1,0 +1,41 @@
+---
+description: "Use min-entropy and max-entropy to describe finite-data tasks and the role of smoothing."
+answer: "Min- and max-entropies replace asymptotic entropy in one-shot quantum information tasks. Conditional min-entropy controls guessing and randomness extraction, conditional max-entropy relates to recovery and compression, and smoothing allows a stated small error."
+myth:
+  claim: "Shannon or von Neumann entropy alone gives an exact secret key length for a single sample."
+  truth: "A finite-key bound uses smooth entropies, security error, leakage and protocol assumptions; the asymptotic entropy alone is not enough."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/one-shot-entropies.ts';
+
+<Depth level="kid">
+
+A biased coin lands heads most often. A friend guessing just one toss should guess heads. The best guessing odds tell how much surprise you can safely use in one try. A different score tells how spread out the possibilities are. For a short secret key, it matters whether you allow a tiny chance of the promise failing; long-run averages alone are not enough.
+
+</Depth>
+
+<Depth level="student">
+
+For one classical bit that is 0 with probability 3/4, the best guess is 0 and min-entropy is −log₂(3/4)≈0.415 bits. Max-entropy is 2log₂(√(3/4)+√(1/4))≈0.900 bits; Shannon entropy lies between them. With a quantum adversary’s memory E the conditional min-entropy of a classical variable is minus the log of optimal guessing probability using E. Smooth entropies optimize over nearby states, allowing a small error ε. They help set finite secure random-bit or key lengths (after leakage and security corrections) and finite compression costs.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a normalized density operator ρ with eigenvalues λᵢ, $H_{\min}(\rho)=-\log_2\max_i\lambda_i$ and $H_{\max}(\rho)=2\log_2\operatorname{tr}\sqrt\rho$. Conditional min-entropy is
+
+$$
+H_{\min}(A|B)_\rho=\sup_{\sigma_B}-\log_2\inf\{t:\rho_{AB}\le t I_A\otimes\sigma_B\},
+$$
+
+with normalized σ_B; for classical A this equals −log₂ p_guess(A|B) ([König, Renner and Schaffner 2009](https://arxiv.org/abs/0807.1338v2)). Conditional max-entropy is its dual, $H_{\max}(A|B)=-H_{\min}(A|C)$ for a purification ABC. Smoothing maximizes H_min and minimizes H_max over subnormalized states within purified distance ε of the state. ε bounds the allowed state perturbation, not by itself the whole protocol's failure probability. See [Tomamichel §§6.1–6.2](https://arxiv.org/pdf/1504.00233v5#page=91). Smooth conditional min-entropy appears in finite privacy-amplification bounds, with leakage and security terms; smooth max-entropy governs conditional compression/recovery tasks. For i.i.d. copies the smooth entropy per copy tends to von Neumann conditional entropy under the asymptotic equipartition property. The lab only calculates unsmoothed entropies of a binary distribution without side information.
+
+</Depth>
+
+<Lab title="Entropy of one biased bit" intro="Change the bit bias and compare guessing probability and min-, Shannon and max-entropies." model="Math calculation" notShown="Unsmoothed entropies for a binary distribution without side information; no finite-key protocol, smoothing optimizer or quantum memory.">
+  <Guess {...guess} />
+  <MathLab id="one-shot-entropies" lab={mathLab} />
+</Lab>
