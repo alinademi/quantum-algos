@@ -1,0 +1,71 @@
+---
+description: "Apply a function to a normal matrix through its eigenvalues, including the matrix exponential used in quantum time evolution."
+answer: "For a finite normal complex matrix A, a function f defined on its eigenvalues gives f(A) by weighting each eigenspace projector with f of that eigenvalue. The exponential of a constant Hermitian Hamiltonian gives unitary time evolution."
+myth:
+  claim: "To take a matrix exponential, exponentiate each entry separately."
+  truth: "For the coordinate-swap matrix X, e^(iπX/2) = iX, whose diagonal is zero. Exponentiating the zero diagonal entries separately would give 1 instead."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/matrix-functions.ts';
+
+<Depth level="kid">
+
+Imagine a machine whose rule can be split into special, perpendicular directions. It scales along each direction by its own number. To make the square of that rule, square those scale numbers and keep the directions. Then put the parts back together. Do not square each entry of the table of the rule.
+
+A machine that swaps the horizontal and vertical coordinates twice is back where it began. The scale numbers along its two special directions are 1 and -1, whose squares are both 1.
+
+There is another recipe for scale numbers that turns their wave phases. This is how a steady energy rule changes a lone ideal quantum system as time passes: each special part has its own rate of turning, without changing its size. For the swapping rule, the recipe with a real turn angle θ, in radians, combines the unchanged input (weighted by the cosine) with the swapped input (weighted by i times the sine). Here i is our chosen number whose square is -1. The picture breaks because these are complex numbers, not physical wheels. Also, the same special directions need not keep working if the energy rule changes with time. And you need a complete set of perpendicular special directions to use this recipe of splitting and rejoining the input.
+
+</Depth>
+
+<Depth level="student">
+
+If a square complex matrix $A$ is normal, it has perpendicular eigenspaces. Its spectral decomposition is $A=\sum_\lambda \lambda P_\lambda$, where $P_\lambda$ projects onto the whole eigenspace for each distinct eigenvalue $\lambda$. To calculate a function $f$ that has a value at each eigenvalue, keep these projectors and replace each weight $\lambda$ by $f(\lambda)$.
+
+For the swap matrix $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, the eigenvalues are 1 and -1. Squaring both gives 1, so $X^2=P_++P_-=I$. Here $P_+$ and $P_-$ project onto the eigenspaces for 1 and -1, and $I$ is the identity. Its exponential for a real angle $\theta$ in radians is
+
+$$
+e^{i\theta X}=\cos\theta\,I+i\sin\theta\,X.
+$$
+
+At $\theta=\pi/2$ this is $iX$. This is not the same as exponentiating the entries of $i\theta X$.
+
+For an isolated quantum system with a Hermitian energy matrix $H$ that stays fixed, the time evolution matrix is $e^{-iHt}$ in units where $\hbar=1$. Each energy eigenvalue gives its part of the state a phase factor without changing its magnitude. If the energy matrix changes with time, this fixed-matrix formula does not generally apply. The spectral recipe requires a normal matrix, and the chosen scalar function must be defined on its eigenvalues.
+
+</Depth>
+
+<Depth level="engineer">
+
+For finite $A\in\mathbb C^{n\times n}$, $n\ge1$, assume $AA^\dagger=A^\dagger A$. Let $\sigma(A)$ be its set of distinct eigenvalues, and let $f:\sigma(A)\to\mathbb C$ be any single-valued function on that set. The spectral calculus is
+
+$$
+f(A)=\sum_{\lambda\in\sigma(A)} f(\lambda)P_\lambda .
+$$
+
+It is independent of the choice of orthonormal basis within a repeated eigenspace. The function needs a value at every eigenvalue; the reciprocal is undefined at zero, for example. For complex logarithms and square roots one must choose single values or specify a branch and its domain. The analytic principal logarithm excludes the nonpositive real axis; other choices are possible. For instance, $i$ and $-i$ both square to $-1$, and $i\pi$ and $-i\pi$ both exponentiate to $-1$.
+
+The matrix exponential itself is defined for every finite square complex matrix $M$ by the convergent series $e^M=\sum_{k=0}^{\infty}M^k/k!$, with $M^0=I$ (Aaronson, Section 25.2.1). For normal $M$ this agrees with applying the scalar exponential through the spectrum. For the defective non-normal matrix $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, we have $N^2=0$, $e^N=I+N\ne I$: simply replacing its only eigenvalue zero by one is not enough.
+
+For the Pauli swap $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $X^2=I$, so the even powers of $X$ in the series are $I$ and the odd powers are $X$. Separating these terms gives
+
+$$
+e^{i\theta X}=\cos\theta\,I+i\sin\theta\,X,\qquad \theta\in\mathbb R.
+$$
+
+In particular, $e^{i\pi X/2}=iX$. For time-independent Hermitian $H$, real time $t$ and $\hbar=1$, the Schrödinger equation gives
+
+$$
+U(t)=e^{-iHt}=\sum_\lambda e^{-i\lambda t}P_\lambda .
+$$
+
+The real eigenvalues make every multiplier a unit complex number. Orthogonal projectors then give $U(t)^\dagger U(t)=I$. If $H=iI$ instead of Hermitian, at $t=1$ the exponential is $eI$, not unitary. A time-dependent Hamiltonian cannot in general be substituted into this formula: if the first interval of length $\pi/2$ uses $X$ and the next interval of length $\pi/2$ uses the Pauli $Z=\mathrm{diag}(1,-1)$, the actual product is $(-iZ)(-iX)=-ZX$, not the constant-$Z$ evolution $e^{-i\pi Z}=-I$.
+
+</Depth>
+
+Used in [Time evolution](/learn/time-evolution/) and [Pauli rotations](/learn/pauli-rotations/): the exponential of the Hamiltonian or Pauli matrix gives the desired operation.
+
+<Lab title="Compute a function of a matrix" intro="Enter a Hermitian matrix and a time. Compare squaring its spectrum with ordinary multiplication, calculate its time evolution and check the Pauli X exponential." model="Math calculation" notShown="The lab uses 2 by 2 Hermitian matrices with complex integer entries and a fixed Hamiltonian.">
+  <MathLab id="matrix-functions" lab={mathLab} />
+</Lab>
