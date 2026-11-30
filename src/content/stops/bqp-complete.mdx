@@ -1,0 +1,35 @@
+---
+description: "Identify tasks that encode any bounded-error quantum decision problem."
+answer: "A BQP-complete promise problem lies in BQP and every BQP problem reduces to it in polynomial time. Suitable circuit amplitude, Hamiltonian-evolution and Jones polynomial estimation tasks have this property."
+myth:
+  claim: "Every calculation involving a quantum system is BQP-complete."
+  truth: "Some are easy, some are BQP-complete, and ground-energy estimation can be QMA-complete."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/bqp-complete.ts';
+
+<Depth level="kid">
+
+A universal puzzle kit can be rearranged to express every puzzle in a certain collection. Solving the kit also solves those puzzles. Some quantum wave and knot calculations are such a kit. The picture breaks because the solver only needs a promised level of accuracy, not an exact answer.
+
+</Depth>
+
+<Depth level="student">
+
+[BQP](/learn/bqp/) problems can be solved with polynomial quantum time and bounded error. A BQP-complete problem is also hard enough to encode every problem in BQP by an efficient classical reduction. For example, given a quantum circuit, decide if its acceptance probability is at least 2/3 or at most 1/3. A rotation RY(120°) on |0⟩ gives probability 3/4 of 1, so it is a yes example. Suitable local Hamiltonian evolution estimates and normalized additive Jones polynomial estimates at appropriate roots of unity are BQP-complete. Exact Jones evaluation or finding arbitrary ground energies are different problems. An example circuit is not itself evidence of hardness.
+
+</Depth>
+
+<Depth level="engineer">
+
+A promise problem (Y,N) is BQP-complete under polynomial-time classical reductions if it belongs to BQP and every BQP promise problem maps yes to Y and no to N. Circuit acceptance with a 2/3 versus 1/3 gap is complete by the definition of uniform polynomial circuits. Polynomial-time local Hamiltonian dynamics can encode quantum circuits; appropriate additive-precision transition-amplitude estimates are BQP-complete under promised efficient descriptions (Wocjan–Zhang 2006). Aharonov–Jones–Landau give additive approximation of a suitably normalized Jones polynomial at roots of unity; appropriate plat-closure instances are BQP-complete (Childs §16.6; [AJL](https://arxiv.org/abs/quant-ph/0511096)). This is not all knots, arbitrary relative accuracy or exact evaluation. The lab computes p=sin²(θ/2) for a single rotation and checks the promise.
+
+</Depth>
+
+<Lab title="Check a circuit decision promise" intro="Select RY angle and classify its ideal probability of measuring 1." model="Ideal probabilities" notShown="A hardness reduction, local Hamiltonian simulation or Jones calculation.">
+  <Guess {...guess} />
+  <MathLab id="bqp-complete" lab={mathLab} />
+</Lab>
