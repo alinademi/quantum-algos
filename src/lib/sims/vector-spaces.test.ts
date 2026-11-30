@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { combination, spanData, mathLab } from './vector-spaces.ts';
+import { guess, combination, spanData, mathLab } from './vector-spaces.ts';
 import { parseVector, parseComplex, type ZComplex } from './vectors.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 import * as q from '../quantum.ts';
@@ -65,4 +65,8 @@ test('calculator validates length and whole-number complex input and computes la
   assert.throws(()=>runMathLab(mathLab,{...d,a:'1.2'}),/whole-number/);
   const k=999999999n;
   assert.deepEqual(combination([[k,k],[k,0n]],[[0n,0n],[0n,0n]],[k,k],[0n,0n]),[[0n,2n*k*k],[k*k,k*k]]);
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "2");
 });

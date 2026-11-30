@@ -1,5 +1,6 @@
+import { makeGuess } from '../guess.ts';
 // Exact span calculations for two vectors in C², using whole-number complex entries.
-import { InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { columnText, parseComplex, parseVector, vectorAdd, vectorScale, zmul, ztext, type ZComplex, type ZVector } from './vectors.ts';
 
 const isZero = ([r, i]: ZComplex) => r === 0n && i === 0n;
@@ -43,3 +44,12 @@ export const mathLab: MathLab = {
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Dimension of their span")?.value;
+const guessChoices = ["2", "1", "4"] as const;
+export const guess = makeGuess({
+  question: "What is the dimension of the span of the starting vectors (1, i)ᵀ and (0, 1)ᵀ over C?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "The two starting columns have determinant 1, so they are independent and span the two-dimensional complex space.",
+});
