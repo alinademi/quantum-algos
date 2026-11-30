@@ -1,0 +1,35 @@
+---
+description: "Understand the evidence behind sampling advantage and the limits of single-score tests."
+answer: "Sampling-hardness arguments combine worst-case hardness, conjectured average-case hardness and anticoncentration with error analysis. Matching a benchmark score alone does not certify the target distribution."
+myth:
+  claim: "A high sampling benchmark score proves a quantum distribution is correct."
+  truth: "Distinct distributions can have exactly the same score, and classical spoofers may exploit this."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/supremacy-arguments.ts';
+
+<Depth level="kid">
+
+A teacher asks a machine to draw tickets with particular chances. A few chances may be very hard to calculate, but that does not mean the whole drawing task is hard. A fair test needs ordinary cases, enough spread and a score that cannot be faked. The picture breaks because quantum chances arise from interference.
+
+</Depth>
+
+<Depth level="student">
+
+[Postselection](/learn/postbqp/) gives strong reasons exact quantum sampling should be hard classically. Approximate random-circuit and boson-sampling arguments need more: hardness on typical instances, anticoncentration so tiny probabilities are not all negligible, and a suitable error bound. Classical spoofers can imitate a score without reproducing the distribution. For target p=(0.4,0.3,0.2,0.1), both p and q=(0.5,0.1,0.3,0.1) give the same linear cross-entropy score 0.2, but their total variation distance is 0.2. Hardness conjectures are not unconditional proofs.
+
+</Depth>
+
+<Depth level="engineer">
+
+A typical approximate-sampling reduction uses exact worst-case hardness of selected output probabilities, a conjectured robust average-case #P-hardness statement, anticoncentration for random instances, and approximate counting to derive a complexity consequence from an efficient classical sampler. Worst-case hardness alone does not imply the conjecture and anticoncentration alone is not hardness. See Bouland et al. 2019 and Hangleiter–Eisert 2023. For distributions p,q on D outcomes, linear cross-entropy benchmarking is F_XEB=DΣₓp(x)q(x)−1, while total variation is $\tfrac12\sum_x|p(x)-q(x)|$. The score is one moment of q; it does not determine q. The lab uses a constructed four-outcome example, not measurement data. Classical score-matching algorithms do not necessarily sample the ideal distribution; compare the classical baseline on the same task and error metric.
+
+</Depth>
+
+<Lab title="Match a score without matching the distribution" intro="Choose a hypothetical sampler against a fixed target. Calculate linear XEB and total variation." model="Math calculation" notShown="A random quantum circuit, a device benchmark or a hardness proof.">
+  <Guess {...guess} />
+  <MathLab id="supremacy-arguments" lab={mathLab} />
+</Lab>
