@@ -1,0 +1,79 @@
+---
+description: "Read a matrix as a linear transformation, and represent vectors and transformations in different bases."
+answer: "A linear map respects addition and scalar multiplication. Its matrix columns are the images of the input basis vectors, expressed in the output basis. If P has the new basis vectors as columns in old coordinates, vector coordinates change by P⁻¹ and a square map using the same basis for input and output changes from A to P⁻¹AP."
+myth:
+  claim: "Changing the basis changes the vector or the linear map itself."
+  truth: "It changes the numbers used to describe them. The vector (3,2) in the usual plane coordinates can have coordinates (1,2) in the basis with vectors (1,0) and (1,1). It is the same vector."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/linear-maps.ts';
+
+<Depth level="kid">
+
+To reach a point on a flat map, go three steps east and two steps north. Those are its usual coordinates (3,2). Imagine that your new step arrows are one step east and one diagonal step that moves one east and one north. Now reach the same point using one east step and two diagonal steps. The new coordinates are (1,2), but the point has not moved.
+
+A linear map is a different idea. It can stretch or change every arrow according to a rule that respects addition and scaling. A rule that doubles each eastward distance but leaves the northward distance alone sends (3,2) to (6,2) in the usual coordinates.
+
+Not every pair of step arrows can describe the whole plane. If both point east, you cannot reach north by adding and scaling them. A basis needs enough independent arrows to describe every vector uniquely.
+
+</Depth>
+
+<Depth level="student">
+
+A map T between [vector spaces](/learn/vector-spaces/) is linear when it preserves vector addition and scalar multiplication: $T(u+v)=T(u)+T(v)$ and $T(cu)=cT(u)$ for all allowed vectors and scalars (real or complex, depending on the spaces). A linear map sends the zero vector to zero. The map $T(x)=x+1$ on the real line is not linear because $T(0)=1$.
+
+A [matrix](/learn/matrices/) represents a linear map in chosen bases. The jth column tells you where the jth input basis vector goes, using output-basis coordinates. Let
+
+$$
+A=\begin{pmatrix}2&0\\0&1\end{pmatrix},
+\quad
+P=\begin{pmatrix}1&1\\0&1\end{pmatrix},
+\quad
+x=\begin{pmatrix}3\\2\end{pmatrix}.
+$$
+
+Both columns of P together form the new basis in usual coordinates. If the new coordinate vector is $x'=P^{-1}x=(1,2)^T$, the old one is $x=Px'$. It is the same vector. A change of coordinates requires P to be invertible.
+
+The transformation A doubles the first coordinate in the usual basis. In that basis its output is $Ax=(6,2)^T$. To express the same transformation with both input and output in the new basis, we first convert back to the old basis, apply the map, then convert the output.
+
+$$
+A'=P^{-1}AP=\begin{pmatrix}2&1\\0&1\end{pmatrix},
+\qquad
+A'x'=\begin{pmatrix}4\\2\end{pmatrix}.
+$$
+
+Those output coordinates describe the same vector as $(6,2)^T$ because $P(4,2)^T=(6,2)^T$.
+
+</Depth>
+
+<Depth level="engineer">
+
+Let V and W be finite-dimensional, positive-dimensional vector spaces over the same field $\mathbb F=\mathbb R$ or $\mathbb C$, of dimensions n and m. A linear map $T:V\to W$ satisfies $T(au+bv)=aT(u)+bT(v)$ for all $u,v\in V$ and $a,b\in\mathbb F$. Fix ordered bases B for V and D for W. The m-by-n matrix $A=[T]_{D\leftarrow B}$ has column j equal to the D-coordinate vector of $T(b_j)$. It satisfies $[T(v)]_D=A[v]_B$ (Zwiebach, Linear algebra, §2).
+
+With new ordered bases $B'$ and $D'$, let P be the n-by-n matrix of $B'$ basis columns in B coordinates, and Q the m-by-m matrix of $D'$ basis columns in D coordinates. Then $[v]_B=P[v]_{B'}$ and $[w]_D=Q[w]_{D'}$. Both are invertible by linear independence of the respective bases. Substitution gives
+
+$$
+[T(v)]_{D'}=Q^{-1}AP[v]_{B'},
+\qquad
+[T]_{D'\leftarrow B'}=Q^{-1}AP.
+$$
+
+The special case of an endomorphism $T:V\to V$ using the same old basis for domain and codomain and the same new basis for both gives the similarity transform $A'=P^{-1}AP$ (Zwiebach, §2, Changing basis). P need not be unitary; its inverse is not in general its transpose or conjugate transpose.
+
+For the student example, choose a different output basis $Q=\begin{pmatrix}1&0\\0&2\end{pmatrix}$. Its coordinates give $Q^{-1}Ax=(6,1)^T$ and
+
+$$
+Q^{-1}AP=\begin{pmatrix}2&2\\0&1/2\end{pmatrix}.
+$$
+
+Multiplying this mixed-basis matrix by $(1,2)^T$ indeed gives $(6,1)^T$. Multiplying by Q recovers $(6,2)^T$. The inverse requirement matters: attempting to use $P=\begin{pmatrix}1&2\\0&0\end{pmatrix}$ would leave $(0,1)^T$ without coordinates and give $(2,0)^T$ multiple coordinate vectors, for example $(2,0)^T$ and $(0,1)^T$. Such dependent columns cannot be a basis.
+
+</Depth>
+
+Used in [measuring in other bases](/learn/bases/) and [quantum gates](/learn/gates/), where the choice of coordinates changes the matrix describing an operation.
+
+<Lab title="Change the coordinate arrows" intro="Enter a two-dimensional linear map A, input basis P, output basis Q, and input vector x. Compare both new representations and reconstruct the same vectors, with exact fractions." model="Math calculation">
+  <MathLab id="linear-maps" lab={mathLab} />
+</Lab>
