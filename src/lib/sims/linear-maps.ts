@@ -1,5 +1,6 @@
+import { makeGuess } from '../guess.ts';
 // Basis changes on real 2D vectors and linear maps with exact rational readouts.
-import { InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { type IntMatrix, type Fraction, fraction, parseMatrix2, inverse2, matrixVector } from './matrices.ts';
 import { parseInteger } from './vectors.ts';
 
@@ -69,3 +70,12 @@ export const mathLab:MathLab={
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Input in basis P: P⁻¹x")?.value;
+const guessChoices = ["[3, 2]ᵀ", "[1, 2]ᵀ", "[5, 2]ᵀ"] as const;
+export const guess = makeGuess({
+  question: "For the starting x = (3, 2)ᵀ, what are its coordinates in basis P?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "With starting basis columns (1, 0)ᵀ and (1, 1)ᵀ, the weights 1 and 2 reconstruct x.",
+});

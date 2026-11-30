@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { basisChange, mathLab, type RationalMatrix } from './linear-maps.ts';
+import { guess, basisChange, mathLab, type RationalMatrix } from './linear-maps.ts';
 import { parseMatrix2, type IntMatrix, fraction, matrixVector, matrixMultiply } from './matrices.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 
@@ -90,4 +90,8 @@ test('singular map is allowed, zero vector, rational outputs and all lab default
   assert.deepEqual(rows,['[1, 2]ᵀ','[3, 2]ᵀ','[6, 2]ᵀ','[[2, 1]; [0, 1]]','[4, 2]ᵀ','[4, 2]ᵀ','[[2, 2]; [0, 1/2]]','[6, 1]ᵀ','[6, 1]ᵀ','[6, 2]ᵀ']);
   for(const bad of [{p:'1,2;0,0'}, {q:'1,2;0,0'}, {x:'2'}, {x:'1.2,3'}, {a:'1,2,3;0,0,0'}])
     assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),...bad}));
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "[1, 2]ᵀ");
 });
