@@ -1,4 +1,5 @@
-import { InputError, type MathLab } from './math-lab.ts';
+import { makeGuess } from '../guess.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 
 export const MAX_SIZE=128n;
 
@@ -27,3 +28,12 @@ export const mathLab:MathLab={
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Quadratic n²; then (2n)²")?.value;
+const guessChoices = ["8; 16", "64; 256", "64; 128"] as const;
+export const guess = makeGuess({
+  question: "At n = 8, what are the exact quadratic counts n² and (2n)²?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "With the starting n = 8, doubling n multiplies its square by four.",
+});

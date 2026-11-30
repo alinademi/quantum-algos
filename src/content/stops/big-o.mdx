@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/big-o.ts';
+import { mathLab, guess } from '../../lib/sims/big-o.ts';
 
 <Depth level="kid">
 
@@ -52,5 +53,6 @@ See Lehman, Leighton and Meyer, *Mathematics for Computer Science*, §13.7.2, an
 This distinction is needed when comparing query or gate costs in [Grover's algorithm](/learn/grover/) and [Simon's algorithm](/learn/simon/).
 
 <Lab title="Double the input" intro="Change the input length and compare the exact number of operations for several possible cost functions." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="big-o" lab={mathLab} />
 </Lab>

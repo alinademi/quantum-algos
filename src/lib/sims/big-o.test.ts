@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { counts, parseSize, mathLab } from './big-o.ts';
+import { guess, counts, parseSize, mathLab } from './big-o.ts';
 import { defaults,runMathLab } from './math-lab.ts';
 import * as q from '../quantum.ts';
 
@@ -50,4 +50,8 @@ test('all size settings exact, bounded and validated',()=>{
   assert.equal(parseSize('128'),128n);
   for(const n of ['0','129','-1','2.5','bad',''])assert.throws(()=>parseSize(n));
   assert.throws(()=>counts(257n));
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "64; 256");
 });
