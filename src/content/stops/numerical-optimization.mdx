@@ -1,0 +1,64 @@
+---
+description: "Take a gradient step and see why local minima, step size, and noisy cost estimates matter."
+answer: "Numerical optimization searches for a point with low cost. Gradient descent repeatedly moves against the gradient of a differentiable real-valued cost, with a chosen step size; it need not find a global minimum."
+myth:
+  claim: "If gradient descent stops, it has found the lowest possible cost."
+  truth: "For D(x) = 3x⁴ − 16x³ + 18x², the slope is zero at the local minimum x = 0, with cost 0. Yet D(3) = -27, a lower cost."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/numerical-optimization.ts';
+
+<Depth level="kid">
+
+Picture a hilly path with two valleys. You want to reach the lowest spot. Feel which way the path slopes and take a step downhill. This is gradient descent, a way to search for a small cost.
+
+For the cost x², start at x = 2 with cost 4. The slope is 4, so taking a step one-fourth as large as the slope puts you at x = 1, with the lower cost 1. But a step can be too large and carry you past the bottom and up the far side.
+
+You might also arrive at a small valley that is not the lowest valley. And if you guess the slope wrong from noisy cost readings, you can move uphill even near the bottom. The hill is just a picture of a cost number. For a quantum circuit, the ground can represent many gate angles at once, not a path you walk on.
+
+</Depth>
+
+<Depth level="student">
+
+To minimize a differentiable real-valued cost D(x), gradient descent uses its slope $D'(x)$ and a positive step size η:
+
+$$
+x_{\rm next}=x-\eta D'(x).
+$$
+
+For $D(x)=x^2$ and x = 2, the slope is 4. Choosing η = 1/4 gives x next = 1, and the cost drops from 4 to 1. Choosing η = 2 instead gives x next = -6, with cost 36. A larger step is not always better.
+
+A local minimum has no smaller cost nearby, but a global minimum has no smaller cost anywhere in the domain. Different starting points can lead to different outcomes. In several variables use the [gradient](/learn/derivatives/) instead of a single slope.
+
+Cost readings can be noisy, for instance when estimated from a finite set of circuit measurements. The estimated slope can differ from the true slope. Even for $D(x)=x^2$ at x = 0, a slope estimate of 1 with η = 1/4 moves to x = -1/4 and raises the true cost from 0 to 1/16.
+
+</Depth>
+
+<Depth level="engineer">
+
+For differentiable $D:U\subseteq\mathbb R^n\to\mathbb R$ on an open set U, gradient descent updates $x_{k+1}=x_k-\eta_k\nabla D(x_k)$, with $\eta_k>0$ chosen so the next iterate lies in U. This is a local first-order method, not a guarantee of improvement for arbitrary steps or functions.
+
+For $D(x)=x^2$ on $\mathbb R$ and a constant step η, $x_{k+1}=(1-2\eta)x_k$. From a nonzero starting point it converges to zero exactly when $0<\eta<1$. When η = 1 it oscillates; when η exceeds 1 it grows in magnitude. For $x=2$, the choices η = 1/4 and η = 2 give the worked steps above.
+
+A local minimum $x_*$ has $D(x_*)\le D(x)$ for all x in some neighborhood of $x_*$ within U; a global minimum satisfies this for all $x\in U$. Differentiability at an interior local minimum implies $\nabla D(x_*)=0$, but the converse is false: $-x^2$ has a maximum at 0 with slope zero. Also $D(x)=3x^4-16x^3+18x^2$ has $D'(x)=12x(x-1)(x-3)$ and a strict local minimum at 0, since it factors as $x^2(3x^2-16x+18)$ with the second factor positive nearby. Exact gradient descent starting at 0 stays there, although $D(3)=-27<D(0)=0$.
+
+If observed costs are $\widehat D(x)=D(x)+\xi(x)$, a central difference with step $h>0$ and $x-h,x+h\in U$ (in one dimension) produces
+
+$$
+\frac{\widehat D(x+h)-\widehat D(x-h)}{2h}
+=\frac{D(x+h)-D(x-h)}{2h}+\frac{\xi(x+h)-\xi(x-h)}{2h}.
+$$
+
+The first term need not be the exact derivative, and errors in the second term can be amplified as h shrinks. For $D=x^2$, x = 0 and h = 1, adding error 2 to the right cost alone makes the estimated slope 1 although the true slope is 0. The lab adds such a slope error directly; it does not simulate measurement noise.
+
+See Strang and Herman, *Calculus*, volume 3 §4.7, and de Wolf, *Quantum Computing: Lecture Notes*, §19.4.1, for the use of approximate descent in variational quantum algorithms.
+
+</Depth>
+
+Classical optimization of circuit parameters is central to [VQE](/learn/vqe/) and [QAOA](/learn/qaoa/).
+
+<Lab title="One downhill step?" intro="Choose a cost, starting point and step size. Try the unequal valleys or add a slope error, and check whether the true cost falls." model="Math calculation" notShown="Repeated optimization or quantum measurements; each run calculates one exact update using a user-chosen slope error.">
+  <MathLab id="numerical-optimization" lab={mathLab} />
+</Lab>
