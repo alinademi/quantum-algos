@@ -1,0 +1,59 @@
+---
+description: "Conditioning on more quantum systems never raises entropy: S(ABC) + S(B) ≤ S(AB) + S(BC). The inequality behind much of quantum Shannon theory."
+answer: "Strong subadditivity says S(ABC) + S(B) ≤ S(AB) + S(BC) for every state of three quantum systems (Lieb and Ruskai 1973). Equivalently the conditional mutual information I(A:C|B) is never negative, and S(A|BC) ≤ S(A|B)."
+myth:
+  claim: "Quantum conditional entropy can be negative, so adding a second helper system C could raise the entropy of A given B. The classical rule must fail."
+  truth: "It never does. For the GHZ state, S(A|B) = 0 and S(A|BC) = −1, a drop of 1 bit. The inequality holds for every three-system state."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/strong-subadditivity.ts';
+
+<Depth level="kid">
+
+A coin A lies hidden. Your friend B knows something about it. Now a second friend C joins in. Knowing what B and C know together can never leave you more unsure about A than knowing only what B knows. Extra help does not make you more confused. For quantum objects the same rule holds, even though being unsure can go below zero when two objects are tightly linked. Mathematicians lean on this rule in many proofs about how much information quantum channels can carry. The picture breaks there. With ordinary coins you can ask "what does B see?" and average over the answers. A quantum B has no single value to ask about, so the safe proof for ordinary coins does not work, and the true proof is hard.
+
+</Depth>
+
+<Depth level="student">
+
+For three systems A, B, C, write S for von Neumann entropy in bits. Strong subadditivity says S(ABC) + S(B) ≤ S(AB) + S(BC). The gap I(A:C|B) = S(AB) + S(BC) − S(B) − S(ABC) is never negative. Another way to say it: with S(A|B) = S(AB) − S(B), adding C to the condition cannot raise it, S(A|BC) ≤ S(A|B).
+
+Take three qubits in the GHZ state (|000⟩ + |111⟩)/√2. The whole state is pure, so S(ABC) = 0. Each of B, AB and BC has entropy 1 bit. So 0 + 1 ≤ 1 + 1: the gap is 1 bit. Now take the classical copy, a fair coin written three times, |000⟩ or |111⟩ with chance 1/2 each. Then S(ABC) = 1 and the gap is 0: given B, nothing is left to link A and C. Losing coherence moves the state from the first to the second, and the gap falls from 1 bit to 0.
+
+This inequality is a main tool in the proofs of how much information quantum channels and quantum sources can carry.
+
+One limit to remember: the inequality does not say entropies or conditional entropies are positive. A Bell pair on A and B has S(A|B) = −1, and the rule still holds. The classical proof averages over the values of B. A quantum B has no value to average over, so that proof does not carry over, and the real proof needs operator inequalities (see the engineer level).
+
+</Depth>
+
+<Depth level="engineer">
+
+For a density operator ρ on finite-dimensional systems A, B, C with S(X) = −tr ρ_X log₂ ρ_X, the theorem is
+
+$$
+S(ABC)+S(B)\le S(AB)+S(BC).
+$$
+
+Lieb and Ruskai (1973) proved it from Lieb's concavity theorem. [Watrous, Theorem 5.36](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=289) states it and derives it from the monotonicity of relative entropy under partial trace, and [Nielsen and Petz (2004)](https://arxiv.org/abs/quant-ph/0408130) give a short proof. The lesson does not reprove it. Equivalent forms, using the chain rule: I(A:C|B) = I(A:BC) − I(A:B) ≥ 0, so discarding C cannot raise the mutual information with A; and S(A|BC) ≤ S(A|B). It is also the statement that relative entropy is monotone under the partial trace over C, because
+
+$$
+I(A\!:\!C|B)=D(\rho_{ABC}\|\rho_A\otimes\rho_{BC})-D(\rho_{AB}\|\rho_A\otimes\rho_B),
+$$
+
+and the monotonicity theorem of Lindblad (1975) and [Uhlmann (1977)](https://www.physik.uni-leipzig.de/~uhlmann/PDF/Uh77a.pdf#page=1) says this is at least 0 (Hayden, Jozsa, Petz and Winter, eq. 6). It holds for every state, pure or mixed, entangled or not.
+
+Consequences: taking B trivial gives subadditivity S(AC) ≤ S(A) + S(C); applying it to a purification gives weak monotonicity S(AB) + S(BC) ≥ S(A) + S(C). These do not make entropies positive: S(A|B) can be negative. Its lowest possible value is −log₂ d_A, reached by a maximally entangled pair when d_B ≥ d_A. It is a standard tool in proofs of quantum Shannon-theory results. For example, the proofs that the formula for [entanglement-assisted capacity](/learn/ea-capacity/) is concave and additive use it. It follows from the relative-entropy monotonicity covered in [Data processing](/learn/data-processing/).
+
+Equality: [Hayden, Jozsa, Petz and Winter (2004), Theorem 6](https://arxiv.org/abs/quant-ph/0304007) show that I(A:C|B) = 0 if and only if system B splits as a direct sum $\bigoplus_j \mathcal H_{b_j^L}\otimes\mathcal H_{b_j^R}$ with $\rho_{ABC}=\bigoplus_j q_j\,\rho_{Ab_j^L}\otimes\rho_{b_j^RC}$, a quantum Markov chain. Here $\{q_j\}$ is a probability distribution, $\rho_{Ab_j^L}$ is a state on A and $b_j^L$, and $\rho_{b_j^RC}$ is a state on $b_j^R$ and C. For states diagonal in a product basis this is the classical Markov chain A−B−C. The lab shows both sides: the classical chain and a Bell pair beside an independent C have gap 0, GHZ has gap 1 and W has h₂(1/3) ≈ 0.918 bit. The gap in the dephased family is 1 − h₂((1+x)/2).
+
+Prerequisite: [Entropy family](/learn/entropy-family/).
+
+</Depth>
+
+<Lab title="The gap in strong subadditivity" intro="Pick a three-qubit state and a setting. See the four entropies, the two sides of the inequality and the gap between them." model="Math calculation" notShown="Only three qubits and five fixed families. The inequality is a theorem, so the lab cannot test it. It only shows where the gap is 0 and where it is large. The gap is called 0 below 1e-9, and the lab does not decompose B as in the equality theorem.">
+  <Guess {...guess} />
+  <MathLab id="strong-subadditivity" lab={mathLab} />
+</Lab>
