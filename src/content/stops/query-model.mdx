@@ -1,0 +1,37 @@
+---
+description: "Count black-box oracle calls separately from all other work."
+answer: "Query complexity is the number of times an algorithm accesses a black-box input oracle to solve a specified problem at a specified error. Quantum queries can be coherent, but other gates and oracle implementation costs are not counted."
+myth:
+  claim: "A quantum query returns the complete table of a function."
+  truth: "It applies a reversible map to amplitudes, not a list of all function values. Interference can reveal a specific property."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/query-model.ts';
+
+<Depth level="kid">
+
+A locked box answers one question about its hidden rule each time you press a button. Count the presses, not the time spent thinking between them. Quantum rules let waves go through a reversible version of the box, then combine. For a very special hidden rule, one press can reveal several hidden bits. You do not learn the whole table from an arbitrary box. The picture breaks because the box must act coherently, preserving the wave phases.
+
+</Depth>
+
+<Depth level="student">
+
+In the oracle model we count calls to a function f rather than elapsed time. An ordinary query reads f(x); a quantum [oracle](/learn/oracles/) reversibly maps basis inputs |x,b⟩ to |x,b⊕f(x)⟩. With the helper in |−⟩, this adds a sign depending on f(x). For the promised rule f(x) = s·x modulo 2, where s is hidden, a classical exact method can query each individual bit, needing n calls. [Bernstein–Vazirani](/learn/bernstein-vazirani/) uses one coherent call between Hadamards to obtain all n hidden bits exactly. For n = 3 and s = 011, ordinary queries to 100, 010, 001 return 0, 1, 1. The quantum circuit returns 011. The proof compares calls to the same promised rule, not gates, time, or access to an arbitrary table.
+
+</Depth>
+
+<Depth level="engineer">
+
+With a Boolean function f, define $O_f|x,b\rangle=|x,b\oplus f(x)\rangle$. On the helper $|{-}\rangle$ this implements the phase oracle $|x\rangle\mapsto (-1)^{f(x)}|x\rangle$. A query algorithm alternates input-independent operations and calls to $O_f$; Q is the maximum number of calls across inputs at the stated success target. The cost of the input oracle, preparation and all other gates is excluded.
+
+For the promise $f_s(x)=s\cdot x\pmod2$, exact deterministic identification requires n independent equations: after k<n classical answers there are at least $2^{n-k}$ compatible masks, because the equations have rank at most k. The n coordinate queries attain n. One quantum call suffices: $H^{\otimes n}$ prepares uniform amplitudes, the oracle gives signs, and $H^{\otimes n}O_{f_s}H^{\otimes n}|0^n\rangle=|s\rangle$. The lab explicitly applies the phase map and the final gates. This is a proven exact query gap with a promise, not a corresponding claim about arbitrary f or end-to-end runtime. See Watrous, “The query model of computation,” and Childs §21.1.
+
+</Depth>
+
+<Lab title="Compare oracle calls for a promised rule" intro="Choose a width and a hidden mask. Read classical coordinate answers and the output of one coherent query." model="Exact simulation" notShown="Oracle construction, hardware noise, wall-clock time, or learning an unrestricted Boolean function.">
+  <Guess {...guess} />
+  <MathLab id="query-model" lab={mathLab} />
+</Lab>
