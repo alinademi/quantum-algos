@@ -25,7 +25,13 @@ Alice chooses equally likely |0⟩ and |+⟩. Each is pure, so the Holevo quanti
 
 <Depth level="engineer">
 
-An ensemble $\{p_x,\rho_x\}$ with average ρ=Σₓpₓρₓ encodes a classical label X. For any POVM outcome Y, $I(X:Y)\le\chi=S(\rho)-\sum_xp_xS(\rho_x)\le\log_2 d$ ([Holevo 1973](https://www.mathnet.ru/eng/ppi/v9/i3/p3); [Watrous, Theorem 5.49](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=307)). Accessible information is the maximum over measurements and is at most χ, not necessarily equal to it. For equiprobable pure states |0⟩ and $\cos\theta|0\rangle+\sin\theta|1\rangle$, the average eigenvalues are (1±|cos θ|)/2. The symmetric Helstrom measurement achieves correct-guess probability (1+|sin θ|)/2; its binary symmetric output has mutual information 1−h₂(error). The lab compares that measurement with χ, not a generic POVM optimization. With no preshared entanglement, d=2ⁿ gives at most n bits of mutual information per n-qubit message. With preshared Bell pairs, the receiver measures the larger joint system and dense coding reaches 2n bits for n sent qubits.
+An ensemble $\{p_x,\rho_x\}$ with average ρ=Σₓpₓρₓ encodes a classical label X. For any POVM outcome Y, 
+
+$$
+I(X:Y)\le\chi=S(\rho)-\sum_xp_xS(\rho_x)\le\log_2 d
+$$
+
+ ([Holevo 1973](https://www.mathnet.ru/eng/ppi/v9/i3/p3); [Watrous, Theorem 5.49](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=307)). Accessible information is the maximum over measurements and is at most χ, not necessarily equal to it. For equiprobable pure states |0⟩ and $\cos\theta|0\rangle+\sin\theta|1\rangle$, the average eigenvalues are (1±|cos θ|)/2. The symmetric Helstrom measurement achieves correct-guess probability (1+|sin θ|)/2; its binary symmetric output has mutual information 1−h₂(error). The lab compares that measurement with χ, not a generic POVM optimization. With no preshared entanglement, d=2ⁿ gives at most n bits of mutual information per n-qubit message. With preshared Bell pairs, the receiver measures the larger joint system and dense coding reaches 2n bits for n sent qubits.
 
 </Depth>
 
