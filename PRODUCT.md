@@ -22,6 +22,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Independent proof audit: separate core-claim derivations from unproved theorems, assumptions, and numerical tests in docs/independent-proof-audit.md.
+
 - Science audit: Enforce matching fidelity dimensions and document Born weights.
 
 - Science audit: Clarify Schumacher compression window and fidelity.
