@@ -89,6 +89,16 @@ class LessonLinks(unittest.TestCase):
                     'https://arxiv.org/html/1106.1445v8#page=83'):
             self.assertIsNotNone(refs.external_link_problem(url))
 
+    def test_inline_arxiv_registration(self):
+        rows = [{'where': 'a.mdx:1', 'link': 'https://arxiv.org/pdf/1234.5678v3#page=2'},
+                {'where': 'b.mdx:2', 'link': 'https://arxiv.org/abs/quant-ph/9511026v1'},
+                {'where': 'c.mdx:3', 'link': 'https://arxiv.org/abs/9876.5432'},
+                {'where': 'd.mdx:4', 'link': 'https://example.org/topic'}]
+        sources = [{'arxiv': 'arXiv:1234.5678', 'url': '-'},
+                   {'arxiv': '-', 'url': 'https://arxiv.org/abs/quant-ph/9511026'}]
+        self.assertEqual(refs.check_inline_arxiv_sources(rows, sources),
+                         ['c.mdx:3: arXiv:9876.5432 missing from Sources'])
+
     def test_live_fragment(self):
         rows = [{'where': 'example.mdx:1', 'link': 'https://example.org/topic#present', 'part': ''},
                 {'where': 'example.mdx:2', 'link': 'https://example.org/topic#absent', 'part': ''},

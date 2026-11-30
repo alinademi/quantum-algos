@@ -188,6 +188,27 @@ def check_lesson_links(root, rows, open_links=False):
     return problems
 
 
+def arxiv_link_id(link):
+    if not isinstance(link, str): return None
+    try: url = urllib.parse.urlsplit(link)
+    except ValueError: return None
+    if (url.hostname or '').lower().removeprefix('www.') != 'arxiv.org': return None
+    match = re.fullmatch(r'/(?:abs|pdf|html)/((?:[a-z-]+/)?[0-9.]+(?:v[0-9]+)?)(?:\.pdf)?/?', url.path)
+    return bare(match[1]) if match else None
+
+
+def check_inline_arxiv_sources(rows, sources):
+    """All arXiv papers linked by a lesson must have a source record."""
+    registered = {bare(r['arxiv']) for r in sources if r['arxiv'] != '-'}
+    registered.update(arxiv_link_id(r.get('url')) for r in sources)
+    problems = []
+    for row in rows:
+        id = arxiv_link_id(row.get('link'))
+        if id and id not in registered:
+            problems.append(f"{row['where']}: arXiv:{id} missing from Sources")
+    return problems
+
+
 def check_picks(md, keys, open_links, path_of_md):
     problems, per = [], {}
     for p in table(md, 'Learn more'):
@@ -259,6 +280,7 @@ def check_file(path, open_links=False):
     try:
         links = lesson_link_rows(root)
         problems += check_lesson_links(root, links, open_links)
+        problems += check_inline_arxiv_sources(links, rows)
     except (OSError, subprocess.CalledProcessError, ValueError) as e:
         problems.append(f'lesson links could not be checked: {getattr(e, "stderr", None) or e}')
         links = []

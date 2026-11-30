@@ -22,6 +22,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Science audit QA-06: registered missing inline arXiv references and added source coverage validation.
+
 - Science audit follow-up: fresh-copy matching tests account for the shared first outcome; independent joint events tested.
 - Science audit P3-01: ideal measurements can be deterministic; adds a computed basis-state Guess.
 - Science audit P2-09: validates walk parameters and preserves unitarity when both cycle edges reach the same vertex.
