@@ -42,10 +42,10 @@ const initial = runMathLab(lab, defaults(lab));
 
 <script>
   import { defaults, runMathLab, calculationError, type MathLab, type MathRow } from '../../lib/sims/math-lab.ts';
-  // Only load the selected math stop on the client. The glob includes planned stops
-  // so adding the stop's own module is enough; no registry edits per lesson.
+  // Only load the selected calculator on the client. The list limits this bundle
+  // to lessons that use the shared calculator.
   const modules = import.meta.glob<{ mathLab: MathLab }>([
-    '../../lib/sims/{binary,powers-and-logs,probability,stochastic-matrices,trigonometry,complex-numbers,euler-formula,roots-of-unity,vectors,vector-spaces,dirac-notation,inner-product,outer-product,matrices,linear-maps,conjugate-transpose,eigen,unitary-matrices,hermitian-matrices,projectors,spectral-theorem,matrix-functions,commutators,trace,tensor-product,positive-matrices,svd-polar,matrix-norms,spherical-coordinates,su2,modular-arithmetic,groups,gf2,continued-fractions,discrete-fourier,big-o,derivatives,calculus-odes,numerical-optimization,statistics}.ts'
+    '../../lib/sims/{binary,powers-and-logs,probability,stochastic-matrices,trigonometry,complex-numbers,euler-formula,roots-of-unity,vectors,vector-spaces,dirac-notation,inner-product,outer-product,matrices,linear-maps,conjugate-transpose,eigen,unitary-matrices,hermitian-matrices,projectors,spectral-theorem,matrix-functions,commutators,trace,tensor-product,positive-matrices,svd-polar,matrix-norms,spherical-coordinates,su2,modular-arithmetic,groups,gf2,continued-fractions,discrete-fourier,big-o,derivatives,calculus-odes,numerical-optimization,statistics,annealing}.ts'
   ]);
 
   class MathTool extends HTMLElement {

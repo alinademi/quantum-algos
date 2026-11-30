@@ -23,10 +23,10 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 ## Operating Context
 
 - Curriculum (`docs/curriculum.md`): 12 regions, 62 lines, 530 planned stops.
-- Built: 233 stops. Foundations (51), Gates and circuits (52), Algorithms (90), Math toolkit (40). The other 297 show as planned on the map.
-- Math toolkit complete (40 stops). Next region to be set by the owner.
+- Built: 234 stops. Foundations (51), Gates and circuits (52), Algorithms (90), Math toolkit (40), Hardware and machines (1). The other 296 show as planned on the map.
+- Math toolkit complete (40 stops). Prerequisite gap build: 1/27 new stops built.
 - Math audit round 1: math labs distinguish reader input errors from internal calculation failures; references reject known paywall destinations and math tests catch bare TeX commands. The same complex integer syntax is shared across labs. Round 1 P2/P3 lesson corrections, numerical checks, exact readouts, notation and free source sections implemented. Independent GPT review passed; pending the owner’s next audit. Reference checker regression tests run in CI.
-- Needs met: 219/233 built stops have every immediate prerequisite built.
+- Needs met: 221/234 built stops have every immediate prerequisite built; 13 still miss a prerequisite.
 - Existing stops now with all Needs met thanks to math: `abelian-hsp`, `bell-test`, `circuit-cost`, `classical-gates`, `classical-simulation`, `density-matrix`, `distance-measures`, `entanglement-entropy`, `expectation-values`, `gottesman-knill`, `measurement`, `observables`, `order-finding`, `partial-trace`, `pauli-rotations`, `pauli-strings`, `postulates`, `povm`, `probabilistic-bits`, `qft`, `qtm`, `qudits`, `schmidt`, `shots`, `simon`, `single-qubit-unitary`, `solovay-kitaev`, `state-discrimination`, `swap-test`, `szegedy-walk`, `time-evolution`, `topological-model`, `uncertainty`.
 - First stop: probabilistic-bits.
 - A blog sits beside the courses.
@@ -42,7 +42,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 | Learn more links (free, open at the exact part) | Built |
 | Map of regions and lines | Built |
 | Four ways to see one state (words, ket, matrix, circuit) | Planned |
-| Guess then run (predict before the lab answers) | Built: `Guess` component; in use on hadamard. Every new lesson gets one |
+| Guess then run (predict before the lab answers) | Built: `Guess` component; in use on Hadamard, all math stops and new prerequisite stops. Every new lesson gets one |
 | Gate golf (reach a target with the fewest gates) | Planned |
 
 ## Capabilities and Constraints

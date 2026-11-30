@@ -1,0 +1,47 @@
+---
+description: "Encode a small optimization problem as spin energies and see which answers have the lowest cost."
+answer: "Quantum annealing changes the energy rule of a quantum system so that low-energy states of the final rule encode good answers to an optimization problem."
+myth:
+  claim: "A quantum annealer must always find the best answer."
+  truth: "Fast changes, small energy gaps and noise can leave the system in a higher-energy state. An annealer returns candidate answers, not a proof of optimality."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/annealing.ts';
+
+<Depth level="kid">
+
+Imagine choosing which way two toy arrows point. Matching directions cost two points; opposite directions save two points. Lowest cost wins. A machine called a D-Wave annealer sets up a similar rule with tiny quantum arrows. At first the machine makes it easy for the arrows to change. Then it slowly turns up the rule we care about and turns down the way the arrows change. At the end it reads them to get a possible answer. The picture breaks because quantum arrows can behave like waves, not just like toy arrows. They may get through some barriers instead of going over them. They do not always find the lowest spot. This kind of machine does not run a general list of quantum gates, and no one has proved that it solves optimization problems in general faster than the best ordinary methods.
+
+</Depth>
+
+<Depth level="student">
+
+An optimization problem asks for the smallest value of a cost. Encode a bit 0 as a spin +1 and a bit 1 as a spin −1. For two spins the cost can be $E=h_0s_0+h_1s_1+Js_0s_1$, where the fields h favor one direction and the coupling J favors matching or opposite directions. With both fields zero and J = 2, the cost is +2 for 00 and 11 and −2 for 01 and 10. Both opposite-spin strings are best.
+
+D-Wave uses superconducting qubits and programmable couplings. It starts with a strong quantum term that mixes the two states of each spin. During the anneal it weakens that term and strengthens the problem energy. If the system ends in a low-energy state, reading the spins gives a good candidate answer. Quantum tunneling can help cross some barriers, but the run may miss the minimum because of small energy gaps, limited time or noise. Repeat and check costs. [General adiabatic computation](/learn/adiabatic/) is a broader theoretical model that can implement universal quantum circuits; this restricted optimization method cannot be assumed to have that capability. No general optimization speedup is proved. A fair comparison would count the time to the same answer quality and success chance against strong classical methods, not just one run.
+
+</Depth>
+
+<Depth level="engineer">
+
+For an Ising objective on n bits, let $s_j=(-1)^{b_j}$ and set
+
+$$
+E(s)=\sum_{j=0}^{n-1}h_js_j+\sum_{j<k}J_{jk}s_js_k.
+$$
+
+Here the h and J are given real coefficients. The task is to minimize E over all spin strings. Its diagonal quantum operator is $H_P=\sum_j h_jZ_j+\sum_{j<k}J_{jk}Z_jZ_k$, with $Z_j$ the Pauli Z on qubit j. Each computational basis ket $|b\rangle$ has eigenvalue $E(s)$. The lowest-energy basis kets encode all global minimizers. In the lab $n=2$, all coefficients are bounded integers and the four costs are exact. At $h_0=h_1=0$, $J_{01}=2$, the spectrum in order 00, 01, 10, 11 is $(2,-2,-2,2)$, so there are two minima.
+
+An idealized transverse-field anneal has $H(u)=-A(u)\sum_jX_j+B(u)H_P$, where u runs from 0 to 1, A and B set energy scales, and X is the Pauli bit flip. At the beginning $A(0)>0$, $B(0)=0$, with ground state $|+\rangle^{\otimes n}$. At the end take $A(1)=0$, $B(1)>0$, so measuring a ground state in the computational basis returns a minimizer. A smooth isolated evolution from a nondegenerate ground state with a positive spectral gap throughout can approach the ground state in the adiabatic limit; the gap can be very small. That simple condition is not a guarantee for degenerate or noisy paths. D-Wave devices implement a related schedule with superconducting flux qubits, finite temperature and restricted couplings (Hauke et al., 2020, §§2.1–2.2, including the Ising glass example).
+
+General ideal adiabatic quantum computation is polynomially equivalent to the circuit model (Aharonov et al., 2007); the restricted annealers are not that universal construction (Preskill, 2018, §6.3). No general optimization speedup is established. A benchmark must compare total time to a fixed target quality and success probability, including encoding and repeats, on the same explicit cost instances with strong classical methods such as branch-and-bound for exact optima or parallel tempering for heuristics. The best comparator depends on the instances and required accuracy. A small gap or a good solution on a toy system establishes no scaling.
+
+</Depth>
+
+<Lab title="Find the lowest spin energy" intro="Change both fields and the coupling. Enumerate the four possible bit strings and see which ones minimize the energy." model="Classical demo" notShown="Quantum dynamics, tunneling, noise, embedding, hardware readings, annealing times or a speed benchmark. This enumerates the final classical cost, not a quantum anneal.">
+  <Guess {...guess} />
+  <MathLab id="annealing" lab={mathLab} />
+</Lab>
