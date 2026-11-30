@@ -62,7 +62,29 @@ Files: `src/content/stops/<id>.mdx`, `src/lib/sims/<id>.ts`, a tool in `src/comp
 
 ## Conventions
 
-- q0 is the leftmost (most significant) bit.
+| Notation | Convention |
+|---|---|
+| Ket and bra | `\|ψ⟩` is a column vector; `⟨ψ\|` is its conjugate-transpose row. A pure state is a unit ket. Label classical probability vectors as such, even when using the same basis kets. |
+| Inner product | `⟨a\|b⟩ = Σⱼ aⱼ* bⱼ`: conjugate-linear in the first argument, linear in the second (`inner(a,b)` in quantum.ts). `‖a‖² = ⟨a\|a⟩`. |
+| Dagger | `A† = (A*)ᵀ`: conjugate transpose; `*` or an overbar alone denotes complex conjugation, `T` alone denotes transpose. |
+| Tensor and wire order | q0 is leftmost (most significant); `\|ab⟩ = \|a⟩ ⊗ \|b⟩`, basis order 00, 01, 10, 11. The first tensor factor is the slow index. For sequential column-vector maps, the rightmost matrix acts first. |
+| Log | `log₂` for bits and entropy in bits, `ln` for base e, `log_b` for another base. An unbased log is fine in asymptotic bounds only, where any fixed base greater than 1 gives the same order. |
+| Imaginary unit | `i² = −1`; `z = x + iy` with real x and y, and `e^(iθ) = cos θ + i sin θ`. An index named i must be clear from context. |
+| Modular arithmetic | For integer a and positive integer N, `a mod N` is its unique residue in 0 through N−1, including for negative a. Write `a ≡ b (mod N)` for congruence. For real phases, state the separate wrap period. |
+| XOR | `a ⊕ b = (a+b) mod 2` on bits; apply it bit by bit on equal-length strings. Use `⊕` for a direct sum only if the objects and meaning are explicit. |
+| Equality | `=` is exact; `≈` or the words “about”/“near” denote an approximation. State precision or tolerance for numerical results. |
+| Angles | Formulas and math functions use radians unless explicitly marked with ° or degrees. Convert degrees before calling the math engine. A phase `φ` in `e^(2πiφ)` is measured in turns, modulo 1. |
+
+Existing lesson notation follow-ups (inventory of 193 built stops; do not change them in the math round):
+
+- `pell-number-fields.mdx:28,34`: the regulator and log spacing use unbased log outside asymptotic bounds; specify ln.
+- `hadamard.mdx:28`, `measurement-problem.mdx:28`: rounded 0.71 amplitudes are stated without an approximation marker.
+- `purification.mdx:28,32`, `no-cloning.mdx:28`: rounded coefficients are used as exact kets; keep the radicals or mark the ket approximate (especially “one exact state” in the purification example).
+- `decoherence.mdx:28`: the per-bump stripe factor 0.924 rounds cos(π/8), so mark the factor itself approximate.
+- `distance-measures.mdx:28`: T = 0.71 is rounded; use T ≈ 0.71 or T = 1/√2.
+- `discrete-log.mdx:23`, `regev-factoring.mdx:22,28`, `bell-test.mdx:46`: write congruences with ≡ rather than = (the existing wording is modulo the stated modulus, not ordinary equality).
+- `shor.mdx:28`: add the modulus to the congruence (x−1)(x+1) ≡ 0.
+
 - Fidelity is squared: F = |⟨ψ|φ⟩|², and F(ρ,σ) = (tr√(√ρ σ √ρ))². Label it with its formula.
 - ħ = 1 unless stated. R_P(θ) = e^(−iθP/2).
 
