@@ -1,0 +1,35 @@
+---
+description: "Explain postselection and its role in exact sampling hardness."
+answer: "PostBQP equals PP: polynomial quantum circuits with conditioning on a nonzero event decide PP. Exact efficient classical sampling of arbitrary quantum circuits would collapse PH."
+myth:
+  claim: "Postselection makes rare events inexpensive on physical hardware."
+  truth: "Postselection is a mathematical rule; ordinary experiments must pay for rare events."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/postbqp.ts';
+
+<Depth level="kid">
+
+A lottery keeps only tickets with a rare stamp. Looking just at those tickets can change the chance of winning. If a rule lets you demand the stamp for free, you can do much more than in an ordinary lottery. Quantum postselection gives a powerful ideal rule. The picture breaks because the lottery does not use wave interference.
+
+</Depth>
+
+<Depth level="student">
+
+With postselection, keep runs only when a flag is 1. If the flag occurs one time in 256 and 3/4 of flagged runs accept, the conditional acceptance is 3/4, but waiting for a flag takes 256 runs on average. PostBQP allows this conditioning formally and equals PP. If an efficient classical machine could exactly sample arbitrary quantum circuit outputs, it could reproduce that conditional probability; known class relations would collapse the polynomial hierarchy. Approximate sampling needs further arguments because tiny errors can destroy rare-event probabilities. See [BQP](/learn/bqp/).
+
+</Depth>
+
+<Depth level="engineer">
+
+PostBQP allows a uniform polynomial-size quantum circuit with event P having positive probability on all promised inputs and decision bit A satisfying Pr(A=1|P)≥2/3 on yes and ≤1/3 on no. With a standard finite gate set the event may be exponentially rare. Aaronson proves PostBQP=PP ([2005](https://arxiv.org/abs/quant-ph/0412187)). If all such circuits can be sampled exactly in polynomial classical randomized time, conditioning gives PP⊆PostBPP=BPP_path⊆Σ₃ᴾ∩Π₃ᴾ. Together with Toda's theorem, PH⊆Pᴾᴾ implies a collapse (the sharper third-level argument uses Pᴾᵒˢᵗᴮᴾᴾ⊆Σ₃ᴾ); see Bremner–Jozsa–Shepherd 2011. Total variation approximation alone gives no guarantee on exponentially rare conditional events. The lab models Pr(P)=2⁻ⁿ and Pr(A=1|P)=r, so joint acceptance r2⁻ⁿ and expected independent runs to obtain P equal 2ⁿ.
+
+</Depth>
+
+<Lab title="Condition on a rare flag" intro="Choose the flag rarity and conditional success. Compare joint and conditional probabilities." model="Ideal probabilities" notShown="A postselected quantum circuit or a sampling-hardness proof.">
+  <Guess {...guess} />
+  <MathLab id="postbqp" lab={mathLab} />
+</Lab>
