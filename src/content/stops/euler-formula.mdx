@@ -15,7 +15,7 @@ import { mathLab, guess } from '../../lib/sims/euler-formula.ts';
 
 An arrow from the center of a grid has a size and, unless it has zero size, a direction. We can describe a complex number that way instead of giving its across and up parts.
 
-Euler's formula gives a short way to write an arrow of length one that points at angle $\theta$ (in radians): $e^{i\theta}=\cos\theta+i\sin\theta$. Multiply it by the size $r$ to get $re^{i\theta}$, the same arrow at the right length.
+Euler's formula gives a short way to write an arrow of length one that points at angle $\theta$ (in radians). Here $e$ is the fixed number about 2.718, and $i^2=-1$: $e^{i\theta}=\cos\theta+i\sin\theta$. Multiply it by the size $r$ to get $re^{i\theta}$, the same arrow at the right length.
 
 To multiply two nonzero complex numbers, multiply their sizes and add their turns. For example, the arrow $2i$ points straight up. The arrow $i$ has size one and points up too. Multiplying by $i$ makes a quarter turn: the up arrow turns to the left. The turns add and the new arrow has size two, so it is $-2$.
 

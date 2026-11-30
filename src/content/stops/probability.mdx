@@ -13,13 +13,13 @@ import { mathLab, guess } from '../../lib/sims/probability.ts';
 
 <Depth level="kid">
 
-Put cards marked 00, 01, 10 and 11 into a bag, one of each. Pick one without looking. Each of the four labels is a possible result, with chance one quarter. Their chances add up to one whole. To ask whether the first mark is 1, count the two matching cards. The chance is one half.
+Put cards marked 00, 01, 10 and 11 into a bag, one of each. Pick one uniformly at random (each card has the same chance). Each of the four labels is a possible result, with chance one quarter. Their chances add up to one whole. To ask whether the first mark is 1, count the two matching cards. The chance is one half.
 
 Now suppose a friend tells you the second mark is 1. Keep only those cards in mind. One of the two left has its first mark also 1, so the chance stays one half. The two marks are independent in this bag: learning the second mark does not change the chance of the first. With only cards 00 and 11, the two marks still have equal chances of being 1, but learning the second is 1 tells you the first is 1 for sure. If no card has second mark 1, asking for the chance given that mark makes no sense.
 
 Count the ones on each of the four original cards. The counts are 0, 1, 1 and 2, whose average is 1. To measure spread, square each count's distance from the average; the square distances are 1, 0, 0 and 1. Their average is one half. The standard deviation is the square root of that half. A bag with only one kind of card has no spread in its count of ones.
 
-The bag picture needs equally likely cards. Replace each drawn card before mixing afresh for repeated independent draws. Not every real experiment uses cards or has equally likely result labels. The average describes the chances, not what a single draw must give.
+The bag picture needs equally likely cards. For repeated independent draws, replace each card and make a fresh random choice independent of earlier draws. Not every real experiment uses cards or has equally likely result labels. The average describes the chances, not what a single draw must give.
 
 </Depth>
 

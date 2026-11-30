@@ -29,7 +29,7 @@ export function compareBits(left: string, right: string): { xor: string; product
 
 export const mathLab: MathLab = {
   controls: [
-    { key: 'a', label: 'Bit string A', initial: '101', hint: 'Use 1 to 128 binary digits.' },
+    { key: 'a', label: 'Bit string A', initial: '101', hint: 'Use 1 to 128 binary digits. Counting up may add one digit.' },
     { key: 'b', label: 'Bit string B', initial: '110', hint: 'Use the same number of digits as A.' },
   ],
   run: ({ a, b }) => {

@@ -54,7 +54,7 @@ export const mathLab: MathLab = {
       { label: 'Product principal angle', value: angle(s.p.angle) },
       { label: 'Product from the polar formula', value: '≈ ' + fmt(q.re) + (q.im < 0 && fmt(q.im) !== '0' ? ' - ' : ' + ') + fmt(Math.abs(q.im)) + 'i' },
       { label: 'Product from exact arithmetic', value: formatGaussian(s.product) },
-      { label: 'Numerical precision', value: 'Rounded to 10 decimal places; absolute tolerance 0.00000001.' },
+      { label: 'Numerical precision', value: 'Rounded to 10 decimal places; tested absolute tolerance 0.00000001 (runtime-dependent).' },
     ];
   },
 };

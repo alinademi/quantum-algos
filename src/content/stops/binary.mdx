@@ -23,7 +23,7 @@ Take two rows of the same length. Make a new row with a 1 exactly where the two 
 
 A bit is a digit, either 0 or 1. Here we read unsigned binary integers (not signed or fractional numbers). Each position from right to left stands for the next power of two, starting at one. Thus $101_2=1\cdot4+0\cdot2+1\cdot1=5$. Counting carries when a place reaches two: $11_2+1=100_2$. Leading zeros do not change the value, but do change a string's length.
 
-XOR is bit-by-bit addition without a carry. For equal-length strings $a=101$ and $b=110$, $a\oplus b=011$. Multiply corresponding bits instead to get $100$, then add those products and keep the remainder on division by two: $a\cdot b=1$. That is the binary dot product. Do not use the ordinary dot product on real numbers: 11 and 11 have ordinary dot product 2, but their binary dot product is 0. The strings must have the same length.
+XOR is bit-by-bit addition without a carry. For equal-length strings $a=101$ and $b=110$, $a\oplus b=011$. Multiply corresponding bits instead to get $100$, then add those products and keep the remainder on division by two: $a\cdot b=1$. That is the binary dot product. Do not confuse this with a real vector dot product: the vectors (1, 1) and (1, 1) have real dot product 2, but the binary strings 11 and 11 have binary dot product 0. The strings must have the same length.
 
 </Depth>
 
