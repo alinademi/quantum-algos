@@ -1,12 +1,12 @@
+import { makeGuess } from '../guess.ts';
 // Integer-coordinate complex numbers, with exact arithmetic for the calculator.
-import { InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, parseComplexParts, type MathLab } from './math-lab.ts';
 
 export type Gaussian = { re: bigint; im: bigint };
 
-export function parseGaussian(text: string, label: string): Gaussian {
-  const match = /^\s*([+-]?\d{1,12})\s*,\s*([+-]?\d{1,12})\s*$/.exec(text);
-  if (!match) throw new InputError('Enter ' + label + ' as real, imaginary, using two integers of up to 12 digits.');
-  return { re: BigInt(match[1]), im: BigInt(match[2]) };
+export function parseGaussian(text: string, label: string, bound?: bigint): Gaussian {
+  const [re, im] = parseComplexParts(text, label, 12, true, bound);
+  return { re, im };
 }
 
 export const addGaussian = (z: Gaussian, w: Gaussian): Gaussian => ({ re: z.re + w.re, im: z.im + w.im });
@@ -30,13 +30,17 @@ export function exactModulus(z: Gaussian): string {
   return root * root === n ? root.toString() : `√(${n})`;
 }
 
-export const formatGaussian = (z: Gaussian) =>
-  `${z.re} ${z.im < 0n ? '−' : '+'} ${z.im < 0n ? -z.im : z.im}i`;
+export function formatGaussian(z: Gaussian): string {
+  if (z.im === 0n) return String(z.re);
+  const mag = z.im < 0n ? -z.im : z.im;
+  const term = (mag === 1n ? '' : String(mag)) + 'i';
+  return z.re === 0n ? (z.im < 0n ? '-' : '') + term : z.re + (z.im < 0n ? ' - ' : ' + ') + term;
+}
 
 export const mathLab: MathLab = {
   controls: [
-    { key: 'z', label: 'Complex number z', initial: '3, 4', hint: 'Enter real, imaginary as two integers.' },
-    { key: 'w', label: 'Complex number w', initial: '1, 1', hint: 'Enter real, imaginary as two integers.' },
+    { key: 'z', label: 'Complex number z', initial: '3+4i', hint: 'Enter a complex integer such as 3+4i or -i.' },
+    { key: 'w', label: 'Complex number w', initial: '1+i', hint: 'Enter a complex integer such as 1+i.' },
   ],
   run: values => {
     const z = parseGaussian(values.z, 'z'), w = parseGaussian(values.w, 'w');
@@ -51,3 +55,12 @@ export const mathLab: MathLab = {
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "zw")?.value;
+const guessChoices = ["7 + 7i", "-1 + 7i", "3 + 4i"] as const;
+export const guess = makeGuess({
+  question: "What is (3 + 4i)(1 + i)?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "With the starting complex numbers, the cross terms give 7i and the product 4i² subtracts 4 from 3.",
+});

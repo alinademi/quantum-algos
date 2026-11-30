@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { addGaussian, conjGaussian, exactModulus, modulusSquared, mulGaussian, parseGaussian, mathLab } from './complex-numbers.ts';
+import { guess, addGaussian, conjGaussian, exactModulus, modulusSquared, mulGaussian, parseGaussian, mathLab } from './complex-numbers.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 import { rng } from '../quantum.ts';
 
@@ -38,9 +38,16 @@ test('Exact large inputs, perfect and imperfect square roots, and invalid contro
   assert.equal(exactModulus(z(999999999999n, 0n)), '999999999999');
   assert.equal(exactModulus(z(1n, 2n)), '√(5)');
   assert.deepEqual(parseGaussian(' +0, -0 ', 'w'), z(0n, 0n));
+  assert.deepEqual(parseGaussian('i', 'z'), z(0n,1n));
+  assert.deepEqual(parseGaussian('3-2i', 'z'), z(3n,-2n));
+  assert.deepEqual(parseGaussian('1', 'z'), z(1n,0n));
   const rows = runMathLab(mathLab, defaults(mathLab));
-  assert.deepEqual(rows.slice(0, 6).map(row => row.value), ['4 + 5i', '-1 + 7i', '3 − 4i', '1 − 1i', '5', '√(2)']);
+  assert.deepEqual(rows.slice(0, 6).map(row => row.value), ['4 + 5i', '-1 + 7i', '3 - 4i', '1 - i', '5', '√(2)']);
   assert.equal(runMathLab(mathLab, { z: '0,0', w: '-1,2' }).length, 7);
-  for (const invalid of ['', '1', '1,2,3', '1.5,2', 'x,2', '1e2,0', '1234567890123,0'])
+  for (const invalid of ['', '1,2,3', '1.5,2', 'x,2', '1e2,0', '1234567890123,0'])
     assert.throws(() => parseGaussian(invalid, 'z'), RangeError);
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "-1 + 7i");
 });

@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/complex-numbers.ts';
+import { mathLab, guess } from '../../lib/sims/complex-numbers.ts';
 
 <Depth level="kid">
 
@@ -62,5 +63,6 @@ See OpenStax Precalculus 2e, sections 3.1 (arithmetic and conjugation) and 8.5 (
 Used in [qubits](/learn/qubit/), whose amplitudes are complex, and [interference](/learn/interference/), where amplitudes add before taking their squared modulus.
 
 <Lab title="Calculate with complex numbers" intro="Enter the real and imaginary parts of both numbers. The calculator uses integer parts and gives exact sums, products, conjugates and sizes." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="complex-numbers" lab={mathLab} />
 </Lab>
