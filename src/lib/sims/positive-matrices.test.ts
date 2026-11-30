@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { g, gadd, gmul, adjoint, multiply, type GMatrix } from './conjugate-transpose.ts';
 import { parseSpectralMatrix, spectralDecomposition, spectralTolerance } from './spectral-theorem.ts';
-import { positiveStatus, quadraticForm, complement, isEffect, mathLab } from './positive-matrices.ts';
+import { guess, positiveStatus, quadraticForm, complement, isEffect, mathLab } from './positive-matrices.ts';
 
 const get=(s:string)=>parseSpectralMatrix(s);
 test('text examples: negative entries can be PSD; positive entries can hide a negative direction',()=>{
@@ -23,6 +23,11 @@ test('non-Hermitian counterexample and zero boundary',()=>{
   assert.equal(positiveStatus(a).hermitian,false);
   assert.equal(positiveStatus(a).psd,false);
   assert.deepEqual(quadraticForm(a,[g(1n),g(0n,1n)]),g(0n,1n));
+  const skew=get('1 1;-1 1');
+  assert.equal(positiveStatus(skew).hermitian,false);
+  assert.deepEqual(quadraticForm(skew,[g(1n),g(0n,1n)]),g(2n,2n));
+  for (let x=-3n;x<=3n;x++) for(let y=-3n;y<=3n;y++)
+    assert.deepEqual(quadraticForm(skew,[g(x),g(y)]),g(x*x+y*y));
   assert.equal(positiveStatus(zero).psd,true);
   assert.equal(positiveStatus(zero).pd,false);
   assert.match(mathLab.run({a:'0 0;0 0',v:'1 0'}).find(x=>x.label.startsWith('Density matrix'))!.value,/nonzero/);
@@ -80,7 +85,12 @@ test('density and measurement effects: trace one and a bound by identity are dis
   assert.equal(positiveStatus(complement(rho)).psd,true);
   assert.equal(isEffect(get('0 0;0 0')),true);
   const result=mathLab.run({a:'1 -1;-1 1',v:'1 -1'});
+  assert.match(result.find(r=>r.label==='max |U†AU − D|')!.value,/Yes\)$/);
   assert.equal(result.find(r=>r.label.startsWith('Density matrix'))!.value,'[1, -1] [-1, 1] / 2');
   assert.throws(()=>mathLab.run({a:'1 2 3',v:'1 0'}));
   assert.throws(()=>mathLab.run({a:'1 0;0 1',v:'1'}),/two entries/);
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "No");
 });

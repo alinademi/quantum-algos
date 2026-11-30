@@ -7,12 +7,13 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/positive-matrices.ts';
+import { mathLab, guess } from '../../lib/sims/positive-matrices.ts';
 
 <Depth level="kid">
 
-Picture a rule written as a number grid. It belongs to a special group if swapping rows with columns and reversing every imaginary part leaves the grid unchanged. Such a rule has perpendicular special directions along which it just scales the input. If none of those scale numbers is below zero, the rule is called positive semidefinite. A direction may be squashed to zero.
+Picture a rule written as a number grid. It belongs to a special kind of rule if swapping rows with columns and reversing every imaginary part leaves the grid unchanged. Such a rule has perpendicular special directions along which it just scales the input. If none of those scale numbers is below zero, the rule is called positive semidefinite. A direction may be squashed to zero.
 
 In the grid with rows (1, -1) and (-1, 1), an arrow along the rising diagonal vanishes, and one along the falling diagonal doubles. Both scale numbers are nonnegative, despite the minus signs in the table. But the grid with rows (1, 2) and (2, 1) reverses the falling diagonal: positive entries alone are not enough.
 
@@ -42,7 +43,7 @@ A=\begin{pmatrix}a&z\\\overline z&b\end{pmatrix},\quad a,b\in\mathbb R,\ z\in\ma
 A\succeq0\quad\Longleftrightarrow\quad a,b\ge0,\ ab-|z|^2\ge0.
 $$
 
-Necessity comes from the coordinate vectors and the determinant (the product of both eigenvalues). For sufficiency, the eigenvalues are real, their sum $a+b$ is nonnegative, and their product $ab-|z|^2$ is nonnegative. Thus neither can be negative. Hermiticity is essential: $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ has only eigenvalue zero but is not Hermitian, and gives $v^\dagger Nv=i$ on $v=(1,i)^T$.
+Necessity comes from the coordinate vectors and the determinant (the product of both eigenvalues). For sufficiency, the eigenvalues are real, their sum $a+b$ is nonnegative, and their product $ab-|z|^2$ is nonnegative. Thus neither can be negative. Over the real numbers, testing only real vectors does not force symmetry: $A=\begin{pmatrix}1&1\\-1&1\end{pmatrix}$ has $x^TAx=x_1^2+x_2^2>0$ for every real $x\ne0$, yet it is not Hermitian and $v^\dagger Av=2+2i$ for $v=(1,i)^T$. Hermiticity is essential: $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ has only eigenvalue zero but is not Hermitian, and gives $v^\dagger Nv=i$ on $v=(1,i)^T$.
 
 A density matrix $\rho$ satisfies $\rho\succeq0$ and $\operatorname{tr}(\rho)=1$. A nonzero PSD matrix can be divided by its positive trace to satisfy both. In a POVM (positive operator-valued measure), each effect $E_j\succeq0$ and their sum is $I$, so $E_j\preceq I$. Positivity alone is not enough: $2I$ is PSD but would give $\operatorname{tr}(\rho\,2I)=2$, outside the allowed probability range.
 
@@ -51,5 +52,6 @@ A density matrix $\rho$ satisfies $\rho\succeq0$ and $\operatorname{tr}(\rho)=1$
 Used in [Density matrices](/learn/density-matrix/) and [POVMs](/learn/povm/): positivity keeps quantum probabilities nonnegative.
 
 <Lab title="Test matrix positivity" intro="Enter a matrix and a test vector. Check its eigenvalues, exact quadratic form, positivity and suitability for states and measurement effects." model="Math calculation" notShown="The calculator handles 2 by 2 complex integer matrices and shows eigenvalues only for Hermitian inputs.">
+  <Guess {...guess} />
   <MathLab id="positive-matrices" lab={mathLab} />
 </Lab>
