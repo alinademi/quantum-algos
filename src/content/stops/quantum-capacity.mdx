@@ -3,7 +3,7 @@ description: "Explore quantum channel capacity, coherent information and why the
 answer: "Quantum capacity is the highest asymptotic rate of faithful quantum-state transmission through a memoryless quantum channel, without assistance. The Lloyd–Shor–Devetak theorem uses regularized optimized coherent information."
 myth:
   claim: "The maximum single-use coherent information always equals quantum capacity."
-  truth: "Coherent information can be superadditive across uses. The general capacity needs regularization; some channels, such as the quantum erasure channel, have a known simple formula."
+  truth: "Coherent information can be superadditive across uses: DiVincenzo, Shor and Smolin (1998) found block codes for noisy depolarizing channels that beat the one-use value. The general capacity needs regularization; some channels, such as the quantum erasure channel, have a known simple formula."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/quantum-capacity.ts';
 
 <Depth level="kid">
 
-A courier carrying quantum coins must keep their waves as well as their values. Sometimes the coin arrives, and sometimes it is lost. Codes spread one delicate message over many coins. The best long-run rate can be lower than for ordinary bits, because even a lost coin’s information in the surroundings matters. Joining many uses may help in ways one use cannot show.
+A courier carrying quantum coins must keep their waves as well as their values. Sometimes the coin arrives, and sometimes it is lost. Codes spread one delicate message over many coins. The best long-run rate can be lower than for ordinary bits, because even a lost coin’s information in the surroundings matters. Joining many uses may help in ways one use cannot show. The picture breaks: most quantum noise damages every coin a little, and then the best rate is often unknown.
 
 </Depth>
 
@@ -37,7 +37,7 @@ $$
 Q(\mathcal N)=\lim_{n\to\infty}\frac1n\max_{\rho}I_c(\rho,\mathcal N^{\otimes n}).
 $$
 
-Rates are qubits/use and error tends to zero while preserving reference entanglement. See [Devetak (2005)](https://arxiv.org/abs/quant-ph/0304127v6) and [Watrous §8.2.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=529). For the erasure channel ([Bennett, DiVincenzo and Smolin 1997](https://arxiv.org/abs/quant-ph/9701015)) the receiver sees ρ with probability 1−e or a flag, while the complement receives ρ with probability e or a flag. Thus $I_c=(1-2e)S(\rho)$. The channel is degradable for e≤1/2, yielding single-letter Q, and antidegradable for e≥1/2, yielding zero Q. Therefore Q=max(0,1−2e) for a qubit. The lab compares optimized rate with coherent information for selected diagonal inputs; negative coherent information for a particular input is not negative capacity.
+Rates are qubits/use and error tends to zero while preserving reference entanglement. See [Devetak (2005)](https://arxiv.org/abs/quant-ph/0304127v6) and [Watrous §8.2.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=529). For the erasure channel ([Bennett, DiVincenzo and Smolin 1997](https://arxiv.org/abs/quant-ph/9701015)) the receiver sees ρ with probability 1−e or a flag, while the complement receives ρ with probability e or a flag. Thus $I_c=(1-2e)S(\rho)$. The channel is degradable for e≤1/2, yielding single-letter Q (for degradable channels, [Devetak and Shor 2005](https://arxiv.org/abs/quant-ph/0311131) showed that one-use coherent information gives Q), and antidegradable for e≥1/2, yielding zero Q. Therefore Q=max(0,1−2e) for a qubit. The lab compares optimized rate with coherent information for selected diagonal inputs; negative coherent information for a particular input is not negative capacity.
 
 </Depth>
 
