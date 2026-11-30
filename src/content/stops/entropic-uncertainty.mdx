@@ -1,0 +1,35 @@
+---
+description: "Use entropy to quantify uncertainty in incompatible measurements, with and without a quantum memory."
+answer: "Entropic uncertainty relations bound the sum of measurement entropies. For two orthonormal bases the Maassen–Uffink bound uses their largest squared overlap; quantum side information changes the bound by conditional quantum entropy."
+myth:
+  claim: "Entanglement lets you know both incompatible outcomes of a qubit before measuring it."
+  truth: "With quantum memory you can predict the result of either chosen measurement by measuring the memory in a matching basis. This is not a joint measurement of both outcomes."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/entropic-uncertainty.ts';
+
+<Depth level="kid">
+
+If you read a quantum coin one way, the result can be clear. Turning the reader sideways may make the result random. The two kinds of doubt have a minimum total. A friend holding a linked quantum coin can predict which result you get after learning your chosen reading method. This changes the limit and helps explain safe quantum keys.
+
+</Depth>
+
+<Depth level="student">
+
+Measuring |0⟩ in Z gives a fixed bit (entropy 0); in X it gives an equal random bit (entropy 1). These bases have maximum squared overlap c=1/2, so the two entropies sum to at least one bit. With a Bell pair and a quantum memory B, measuring either basis on A can be predicted by measuring B in that same basis. The conditional entropies are both zero; the bound becomes zero. In key distribution, such relations can trade a receiver's information against an eavesdropper's uncertainty.
+
+</Depth>
+
+<Depth level="engineer">
+
+For rank-one orthonormal measurement bases X and Z on ρ, let $c=\max_{x,z}|\langle x|z\rangle|^2$. The Maassen–Uffink inequality (1988) is $H(X)+H(Z)\ge\log_2(1/c)$, with Shannon entropies in bits. [Berta et al. (2010)](https://arxiv.org/abs/0909.0950) show $S(X|B)+S(Z|B)\ge\log_2(1/c)+S(A|B)$ for a bipartite state, where X and Z refer to the classical outcome registers after measurement. For $|\psi\rangle=\sqrt p|00\rangle+\sqrt{1-p}|11\rangle$, S(A|B)=−h₂(p), with h₂ the binary entropy. Z measurement leaves orthogonal pure memory states, so S(Z|B)=0; X has uniform outcomes and pure conditional memory states with average ρ_B, so S(X|B)=1−h₂(p). Without memory H(Z)=h₂(p), H(X)=1. The memory-conditioned bound is tight in this family. The relation is used with a separate adversary's memory in QKD security proofs, not a full proof by itself. See [Coles et al. (2017)](https://arxiv.org/abs/1511.04857v2), Sec. IV.
+
+</Depth>
+
+<Lab title="The uncertainty principle in the presence of quantum memory" intro="Change the Schmidt weight, and compare the sums and their lower bounds." model="Math calculation" notShown="Ideal pure two-qubit family, fixed X and Z bases; not joint measurement or a QKD security proof.">
+  <Guess {...guess} />
+  <MathLab id="entropic-uncertainty" lab={mathLab} />
+</Lab>
