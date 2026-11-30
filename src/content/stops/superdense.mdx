@@ -1,0 +1,41 @@
+---
+description: "Send two classical bits by sending one qubit, if Alice and Bob already share a Bell pair. The cost is one ebit plus one qubit, and it fits the Holevo bound."
+answer: "Superdense coding sends 2 classical bits by transmitting one qubit, if sender and receiver already share a Bell pair. Alice applies one of four Pauli gates to her half; Bob measures both qubits in the Bell basis. The cost is 1 ebit plus 1 qubit, and it agrees with the Holevo bound."
+myth:
+  claim: "Superdense coding breaks the Holevo bound, because it puts two bits into one qubit."
+  truth: "Bob holds two qubits, not one: his half of the pair arrived earlier. Two qubits can carry 2 bits. The qubit in transit alone carries nothing: its state is I/2 for all four messages."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/superdense.ts';
+
+<Depth level="kid">
+
+Before they part, Alice and Bob make a pair of linked magic coins. Bob keeps one. Later Alice wants to send a message of two bits. She has four ways to treat her coin: leave it, flip it, twist it, or flip and twist it. Each way is one of the four two-bit messages. She mails only her coin. On its own, her coin looks like random noise, whichever way she treated it. Bob puts the two coins side by side and tests them together. The test tells him which of the four treatments she chose. That is two bits from one mailed coin. The picture breaks in two places. Real quantum pairs are not like two ordinary coins that match: no pair of ordinary coins can do this trick. And one pair serves one message, so each new message needs a new pair made beforehand.
+
+</Depth>
+
+<Depth level="student">
+
+Alice and Bob share the Bell pair Φ+ = (|00⟩ + |11⟩)/√2. Alice holds the first qubit and Bob the second. To send the bits 1 0, Alice applies the Z gate to her qubit. The pair becomes Φ− = (|00⟩ − |11⟩)/√2. She sends her qubit to Bob. Bob now holds both qubits. He runs the Bell-state circuit backwards, as in [Bell states](/learn/bell-states/): a CNOT from the first qubit to the second gives (|00⟩ − |10⟩)/√2 = (|0⟩ − |1⟩)|0⟩/√2, and a Hadamard on the first qubit turns it into |1⟩|0⟩. He reads 1 0. The four gates I, X, Z and ZX (X first) make the four orthogonal Bell states Φ+, Ψ+, Φ−, Ψ−, so Bob can tell them apart with certainty. The sent qubit alone is the maximally mixed state I/2 for every message, so someone who intercepts it learns nothing. The limit: the pair must be shared first, so someone had to send one qubit of it earlier. The full cost is 1 ebit (one Bell pair) plus 1 qubit sent now, to get 2 bits. This fits the Holevo bound, since Bob measures two qubits, and two qubits hold at most 2 bits. With no shared pair, one qubit carries at most 1 bit.
+
+</Depth>
+
+<Depth level="engineer">
+
+Let the shared state be |Φ+⟩_AB. For a message m = (m₁, m₂) ∈ \{0,1\}², Alice applies $Z^{m_1}X^{m_2}$ to A, then sends A. Bob measures AB in the Bell basis, equivalently a CNOT from A to B, then H on A, then the computational basis. With ideal gates and a noiseless qubit channel, he reads m with probability 1. The four states $(\sigma_m\otimes I)|\Phi^+\rangle$ are orthonormal because $\langle\Phi^+|(U\otimes I)|\Phi^+\rangle=\operatorname{tr}(U)/2$ and the four Paulis are orthogonal under the trace inner product. As a resource statement, 1 ebit + 1 qubit ≥ 2 cbits. Bennett and Wiesner (1992) introduced the protocol; [Watrous's course](https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/superdense-coding#protocol) states it with the circuit. The same construction works for d levels: the d² unitaries $X^aZ^b$ on one half of a maximally entangled state give d² orthogonal states, so 2 log₂ d bits per d-level system sent ([Watrous, The Theory of Quantum Information, Proposition 6.54](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=376), with the operators $W_{a,b}=X^aZ^b$ of eq. 4.109 and X, Z the shift and phase operators; general schemes in [Werner 2001](https://arxiv.org/abs/quant-ph/0003070)).
+
+Consistency with the Holevo bound: if the four messages are equally likely, Bob's ensemble is the four Bell states, so $\chi=S(I/4)-0=2=\log_2 4$, the maximum for two qubits. The sent qubit alone has the same reduced state I/2 for all messages, so its Holevo quantity is 0: all the information sits in the correlation. The bound "n qubits carry at most n bits" is for a receiver who holds no system correlated with the encoding. Even unlimited shared entanglement does not beat 2 bits per qubit: the entanglement-assisted capacity of the noiseless qubit channel is 2 ([Bennett, Shor, Smolin and Thapliyal 2002](https://arxiv.org/abs/quant-ph/0106052), Theorem 1 and Table 1).
+
+The lab mixes the pair with noise, $\rho_w=w|\Phi^+\rangle\langle\Phi^+|+(1-w)I/4$, and uses this one decoder. Bob then reads the right message with probability (1+3w)/4, and each wrong one with probability (1−w)/4. For four equal messages the bits per qubit are 2 − H((1+3w)/4, (1−w)/4, (1−w)/4, (1−w)/4). The states are Bell-diagonal and commute, so this equals the Holevo quantity of Bob's ensemble. It is the rate of this protocol, not a capacity of any channel. Without a shared pair, any 4-message code on one qubit names the message with probability at most d/N = 1/2, by the bound Σ pᵢ tr(Mᵢρᵢ) ≤ (1/N) Σ tr Mᵢ = d/N for any POVM \{Mᵢ\}.
+
+Prerequisite: [Bell states](/learn/bell-states/).
+
+</Depth>
+
+<Lab title="Send two bits with one qubit" intro="Pick a two-bit message and the quality of the shared pair. See Bob's odds and how much each qubit holds." model={["Exact simulation", "Ideal probabilities"]} notShown="Shots, noise on the sent qubit, and delivering the pair. Only noise on the pair of the form w Φ+ + (1 − w) I/4 is tried, with one fixed decoder, so a noisy-pair rate is not a capacity. The 2-bits-per-qubit ceiling for unlimited entanglement is quoted, not computed here.">
+  <Guess {...guess} />
+  <MathLab id="superdense" lab={mathLab} />
+</Lab>
