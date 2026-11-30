@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
 import { type GMatrix, g, multiply, parseGaussianMatrix as M } from './conjugate-transpose.ts';
-import { kronecker, vectorTensor, mathLab } from './tensor-product.ts';
+import { guess, kronecker, vectorTensor, mathLab } from './tensor-product.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 
 const X=M('0 1;1 0'),I=M('1 0;0 1'),zero=M('1;0'),one=M('0;1');
@@ -97,4 +97,8 @@ test('zero vector, exact huge entries, lab defaults and invalid shape',()=>{
   assert.throws(()=>kronecker([],X));
   assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),u:'1;2;3;4'}));
   assert.ok(runMathLab(mathLab,{...defaults(mathLab),u:'1'}).at(-1)?.value.includes('one column per entry'));
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "[10, 14, 15, 21]ᵀ");
 });

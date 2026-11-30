@@ -3,12 +3,13 @@ description: "Combine vectors and matrices with the Kronecker product, and follo
 answer: "The tensor product combines vector spaces with multiplied dimensions. Its coordinate rule pairs all entries of two vectors, and the Kronecker product does the same for matrix blocks; each added qubit doubles the number of pure-state amplitudes."
 myth:
   claim: "A tensor product just joins two lists of numbers end to end."
-  truth: "It multiplies each entry of the first list by each entry of the second, in a fixed order. Two lists of two entries produce four entries, not by copying their contents."
+  truth: "It multiplies each entry of the first list by each entry of the second, in a fixed order. Two lists of three entries produce nine entries, not six."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/tensor-product.ts';
+import { mathLab, guess } from '../../lib/sims/tensor-product.ts';
 
 <Depth level="kid">
 
@@ -41,7 +42,7 @@ $$
 
 It flips the left bit, so it sends $|01\rangle$ to $|11\rangle$. The reverse product $I\otimes X$ flips the right bit instead, yielding $|00\rangle$. The tensor product is order-sensitive.
 
-Each qubit has two basis labels; n qubits have $2^n$ basis labels and a pure-state vector therefore has $2^n$ complex amplitudes. A product of local unit vectors is a unit vector, but some joint states are not such products: the Bell state has amplitudes on 00 and 11 only, which cannot come from two local vectors that each have both entries nonzero.
+Each qubit has two basis labels; n qubits have $2^n$ basis labels and a pure-state vector therefore has $2^n$ complex amplitudes. A product of local unit vectors is a unit vector, but some joint states are not such products: the Bell state has amplitudes on 00 and 11 only, which cannot come from two local vectors that each have both entries nonzero, since then all four amplitudes are nonzero. A zero entry instead makes the 00 or 11 amplitude zero.
 
 </Depth>
 
@@ -64,5 +65,6 @@ Each qubit has dimension 2, so n qubits have dimension $2^n$ in the basis order 
 Used in [multi-qubit states](/learn/multi-qubit/), [Pauli strings](/learn/pauli-strings/) and [entanglement](/learn/entanglement/), where both order and combined dimension matter.
 
 <Lab title="Multiply the blocks" intro="Enter two column vectors and two matrices with complex integer entries. See their exact Kronecker products and, when the sizes fit, apply the matrix product to the combined vector." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="tensor-product" lab={mathLab} />
 </Lab>
