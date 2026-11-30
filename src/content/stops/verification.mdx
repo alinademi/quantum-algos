@@ -27,6 +27,12 @@ Hide a few test questions among real homework questions. A worker who changes ra
 
 For a specified computation, verification requires high completeness for honest execution and a soundness bound on accepting an incorrect result against the allowed adversary. Mahadev (2018) constructs a classical-polynomial-time interactive verification protocol with quantum prover under quantum-hard LWE assumptions ([paper](https://arxiv.org/abs/1804.01082)). Fitzsimons–Kashefi (2017) use blind computation with hidden traps and rigorous soundness analysis in their client model. These are distinct from QMA witness checking and proof of quantumness. In the toy model, t traps are a uniformly random t-subset of N positions, unknown to a server committing to k corrupted positions independently of traps. If any hit detects cheating then $P_{detect}=1-\binom{N-k}{t}/\binom Nt$. This is not the soundness proof of either protocol, and fails if the adversary can identify traps or cause undetectable errors.
 
+
+Prerequisites: [QMA](/learn/qma/).
+
+
+Decimal lab readouts round to the digits shown (absolute rounding error at most half a unit in the last displayed place).
+
 </Depth>
 
 <Lab title="Hide trap positions" intro="Set the number of secret tests and corrupted positions in eight slots. Calculate the ideal detection chance." model="Ideal probabilities" notShown="A cryptographic protocol, adaptive attacks or a general soundness proof.">

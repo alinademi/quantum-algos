@@ -25,7 +25,10 @@ Start with |0⟩ or |+⟩. Choose independent random key bits a,b and apply Zᵇ
 
 <Depth level="engineer">
 
-Any qubit density operator is ρ=(I+rₓX+rᵧY+r_zZ)/2, ‖r‖≤1. With independent uniform bits a,b, U=XᵃZᵇ, the channel $\frac14\sum_{a,b}U\rho U^\dagger=I/2$ because each nonidentity Pauli changes sign for half the keys. For a joint state with a reference R the channel on Q gives I_Q/2⊗ρ_R. Decryption uses U†=ZᵇXᵃ. This gives perfect secrecy for a one-time key, not authentication. See Boykin–Roychowdhury (2003) and de Wolf Chapter 18. The lab applies Bloch sign changes r→((−1)ᵇrₓ,(−1)^{a+b}rᵧ,(−1)ᵃr_z) and averages four keys.
+Any qubit density operator is ρ=(I+rₓX+rᵧY+r_zZ)/2, ‖r‖≤1. With independent uniform bits a,b, U=XᵃZᵇ, the channel $\frac14\sum_{a,b}U\rho U^\dagger=I/2$ because each nonidentity Pauli changes sign for half the keys. For a joint state with a reference R the channel on Q gives I_Q/2⊗ρ_R. Decryption uses U†=ZᵇXᵃ. This gives perfect secrecy for a one-time key, not authentication. See Boykin–Roychowdhury (2003) and de Wolf Chapter 18. The lab applies Bloch sign changes r→((−1)ᵇrₓ,(−1)^&#123;a+b&#125;rᵧ,(−1)ᵃr_z) and averages four keys.
+
+
+Prerequisites: [Crypto basics: keys, one-time pad, public keys](/learn/crypto-basics/).
 
 </Depth>
 

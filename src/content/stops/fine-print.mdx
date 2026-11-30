@@ -25,7 +25,10 @@ A quantum search of N items has a square-root query saving, but [state preparati
 
 <Depth level="engineer">
 
-For a fixed task and target accuracy, model end-to-end cost as C_load+C_compute+C_read+C_repeat, with fault tolerance included in quantum compute and repetition cost. Costs must be in a common unit and include data access construction or justified amortization. For ideal unstructured bounded-error Boolean search with a coherent oracle, classical Θ(N) and quantum Θ(√N) calls are proved; the lab deliberately uses illustrative N and √N counts rather than exact success-matched constants, then adds assumed setup s, readout r and effective quantum per-call cost q, comparing N with s+q√N+r. This is a proxy, not actual runtime or resource estimate. For QML, efficient state preparation and small output promises are crucial; classical sample-and-query access may dequantize some algorithms. [Aaronson (2015)](https://www.scottaaronson.com/papers/qml.pdf) and [Hoefler et al. (2023)](https://arxiv.org/abs/2307.00523) discuss these hidden costs, including slow logical gates.
+For a fixed task and target accuracy, model end-to-end cost as C_load+C_compute+C_read+C_repeat, with fault tolerance included in quantum compute and repetition cost. Costs must be in a common unit and include data access construction or justified amortization. For ideal unstructured bounded-error Boolean search with a coherent oracle, classical Θ(N) and quantum Θ(√N) calls are proved; the lab deliberately uses illustrative N and √N counts rather than exact success-matched constants, then adds assumed setup s, readout r and effective quantum per-call cost q, comparing N+r with s+q√N+r. This is a proxy, not actual runtime or resource estimate. For QML, efficient state preparation and small output promises are crucial; classical sample-and-query access may dequantize some algorithms. [Aaronson (2015)](https://www.scottaaronson.com/papers/qml.pdf) and [Hoefler et al. (2023)](https://arxiv.org/abs/2307.00523) discuss these hidden costs, including slow logical gates.
+
+
+Prerequisites: [Kinds of speedup](/learn/speedup-types/).
 
 </Depth>
 

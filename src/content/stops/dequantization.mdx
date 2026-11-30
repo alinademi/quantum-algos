@@ -27,6 +27,12 @@ In some quantum machine-learning algorithms, efficient amplitude preparation or 
 
 For vector x, sample-and-query access permits entry queries, norm queries and samples i with probability |xᵢ|²/‖x‖². Matrix extensions provide row sampling via squared row norms and conditional column samples. With rank-one real A=uvᵀ, ‖Aᵢ,:‖²=uᵢ²‖v‖², so row probability uᵢ²/‖u‖² and joint entry probability $u_i^2v_j^2/(\|u\|^2\|v\|^2)$. A length-square sampling data structure may be built from explicit data at a cost proportional to data read; fast operations assume it exists. [Tang (2019)](https://arxiv.org/abs/1807.04271) dequantizes low-rank recommendation under comparable sampling access; Chia et al. generalize the framework with rank, condition and precision costs. No conclusion follows for arbitrary algorithms, and matching polylogarithmic size dependence is not necessarily matching constants or accuracy scaling. The lab computes the classical row and entry distributions for a toy rank-one matrix.
 
+
+Prerequisites: [Simulating circuits classically](/learn/classical-simulation/).
+
+
+Decimal lab readouts round to the digits shown (absolute rounding error at most half a unit in the last displayed place).
+
 </Depth>
 
 <Lab title="Sample a rank-one matrix" intro="Choose row weights and a column profile. Calculate length-square entry sampling probabilities." model="Math calculation" notShown="Building a data structure, sampling randomness or a full recommendation algorithm.">

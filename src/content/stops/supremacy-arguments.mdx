@@ -27,6 +27,12 @@ A teacher asks a machine to draw tickets with particular chances. A few chances 
 
 A typical approximate-sampling reduction uses exact worst-case hardness of selected output probabilities, a conjectured robust average-case #P-hardness statement, anticoncentration for random instances, and approximate counting to derive a complexity consequence from an efficient classical sampler. Worst-case hardness alone does not imply the conjecture and anticoncentration alone is not hardness. See Bouland et al. 2019 and Hangleiter–Eisert 2023. For distributions p,q on D outcomes, linear cross-entropy benchmarking is F_XEB=DΣₓp(x)q(x)−1, while total variation is $\tfrac12\sum_x|p(x)-q(x)|$. The score is one moment of q; it does not determine q. The lab uses a constructed four-outcome example, not measurement data. Classical score-matching algorithms do not necessarily sample the ideal distribution; compare the classical baseline on the same task and error metric.
 
+
+Prerequisites: [Random circuit sampling](/learn/rcs/), [Boson sampling](/learn/boson-sampling/), [Extended Church-Turing thesis](/learn/extended-church-turing/).
+
+
+Decimal lab readouts round to the digits shown (absolute rounding error at most half a unit in the last displayed place).
+
 </Depth>
 
 <Lab title="Match a score without matching the distribution" intro="Choose a hypothetical sampler against a fixed target. Calculate linear XEB and total variation." model="Math calculation" notShown="A random quantum circuit, a device benchmark or a hardness proof.">

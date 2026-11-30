@@ -25,11 +25,14 @@ In the [query model](/learn/query-model/), T bit queries give an acceptance poly
 
 <Depth level="engineer">
 
-For x∈{0,1}ⁿ, a bit oracle maps |i,b⟩ to |i,b⊕xᵢ⟩. Each call increases amplitude degree by at most one, fixed unitaries preserve degree, and squaring and summing accepting amplitudes gives a real multilinear polynomial of degree ≤2T. Parity is $p(x)=(1-\prod_i(1-2x_i))/2$. If q approximates p with uniform error ε below 1/2, then 1−2q has strictly positive correlation with the parity character ∏ᵢ(1−2xᵢ). Every polynomial of smaller degree is orthogonal to that character on the uniform cube. Thus T≥⌈n/2⌉. A final unpaired bit costs one query. [Beals et al. (2001)](https://arxiv.org/abs/quant-ph/9802049), polynomial method and parity. The lab uses the subset finite-difference transform to compute exact coefficients.
+For x∈&#123;0,1&#125;ⁿ, a bit oracle maps |i,b⟩ to |i,b⊕xᵢ⟩. Each call increases amplitude degree by at most one, fixed unitaries preserve degree, and squaring and summing accepting amplitudes gives a real multilinear polynomial of degree ≤2T. Parity is $p(x)=(1-\prod_i(1-2x_i))/2$. If q approximates p with uniform error ε below 1/2, then 1−2q has strictly positive correlation with the parity character ∏ᵢ(1−2xᵢ). Every polynomial of smaller degree is orthogonal to that character on the uniform cube. Thus T≥⌈n/2⌉. A final unpaired bit costs one query. [Beals et al. (2001)](https://arxiv.org/abs/quant-ph/9802049), polynomial method and parity. The lab uses the subset finite-difference transform to compute exact coefficients.
+
+
+Prerequisites: [Search lower bound (BBBV)](/learn/bbbv/).
 
 </Depth>
 
-<Lab title="Find the parity polynomial" intro="Compute all multilinear coefficients from the truth table." model="Exact calculation" notShown="A circuit or a time lower bound.">
+<Lab title="Find the parity polynomial" intro="Compute all multilinear coefficients from the truth table." model="Math calculation" notShown="A circuit or a time lower bound.">
   <Guess {...guess} />
   <MathLab id="polynomial-method" lab={mathLab} />
 </Lab>

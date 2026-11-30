@@ -27,6 +27,12 @@ Two players ask a mystery machine questions. One can ask with quantum waves. Som
 
 Classes BQPᴼ, BPPᴼ and PHᴼ permit access to the same oracle O. Bernstein and Vazirani (1997) give a superpolynomial separation with recursive Fourier sampling, Simon (1997) an exponential query separation under a two-to-one XOR promise. For nonzero mask s, each Fourier sample is uniform on s⊥ over F₂, dimension d=n−1. With m≥d samples, full-rank probability is $\prod_{j=0}^{d-1}(1-2^{j-m})$; it is zero for m &lt; d. For k uniformly random distinct classical inputs, no collision has probability ∏ⱼ(N−2j)/(N−j) for j=0,…,k−1 until k>N/2, N=2ⁿ. This compares one random strategy, not a proof of the lower bound. Raz and Tal (2019) construct O with BQPᴼ not contained in PHᴼ; the result implies separation from NPᴼ and BPPᴼ. The ordinary relations remain open. See de Wolf §3.3.2 and Bernstein–Vazirani §8.4.
 
+
+Prerequisites: [Query complexity](/learn/query-model/), [BQP](/learn/bqp/).
+
+
+Decimal lab readouts round to the digits shown (absolute rounding error at most half a unit in the last displayed place).
+
 </Depth>
 
 <Lab title="Compare Simon sampling chances" intro="Compute full-rank and random distinct-input collision probabilities." model="Ideal probabilities" notShown="An actual oracle or the classical lower-bound proof.">

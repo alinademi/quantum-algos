@@ -27,6 +27,9 @@ Brakerski and colleagues use trapdoor claw-free functions: two hard-to-find inpu
 
 A proof of quantumness specifies completeness for an efficient honest quantum prover and a soundness bound against efficient classical provers, in an explicit security model. Brakerski et al. use trapdoor claw-free functions based on hardness of Learning With Errors; a superposition over a claw (x₀,x₁) supports a Hadamard-basis relation involving d·(x₀⊕x₁) mod 2. The actual adaptive-hardcore-bit condition, basis challenge, good-set restrictions and statistical analysis are essential ([Brakerski et al.](https://arxiv.org/abs/1804.00640)). Yamakawa–Zhandry (2022) construct classically checkable relation tasks and proofs relative to a random oracle; concrete hash instantiations are not unconditional. The lab only computes a toy parity relation given the secret pair, not secure functions, soundness or a proof protocol.
 
+
+Prerequisites: [Shor](/learn/shor/).
+
 </Depth>
 
 <Lab title="Check a toy parity challenge" intro="Choose one known claw pair and a challenge. Compute its binary dot product." model="Classical demo" notShown="A trapdoor claw-free function, quantum prover or security guarantee.">

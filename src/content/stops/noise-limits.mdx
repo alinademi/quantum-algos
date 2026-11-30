@@ -27,6 +27,9 @@ Imagine copying a pattern through many dirty windows. Each window blurs the patt
 
 For dimension D, global depolarizing channel D_p(ρ)=(1−p)ρ+pI/D commutes with unitary evolution. After L such layers the measured distribution is q=(1−p)^L p_ideal+[1−(1−p)^L]u, with uniform u. Consequently TV(q,u)=(1−p)^L TV(p_ideal,u). This controlled toy assumes no correction and global noise, not general local circuit noise. Aharonov et al. (2023) give polynomial-time classical sampling to inverse-polynomial total variation in the anticoncentrated noisy random-circuit regime at constant per-gate noise, not a practical finite-size spoofing method. Stilck França–García-Patrón (2021) bound noisy optimization using entropy contraction; Chen et al. (2022) study NISQ computational power under specified noise and access assumptions. See [optimization limits](https://arxiv.org/abs/2009.05532). These are model-specific, and fault-tolerant computation changes the effective noise.
 
+
+Prerequisites: [Simulating circuits classically](/learn/classical-simulation/), [NISQ era](/learn/nisq/).
+
 </Depth>
 
 <Lab title="See global depolarization wash out a signal" intro="Choose depth and global replacement probability for a four-outcome ideal point mass." model="Ideal probabilities" notShown="Local gate noise, fault tolerance or a classical simulation theorem.">

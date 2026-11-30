@@ -287,7 +287,7 @@ Source of truth for The Map. Regions say what a stop is. Lines say the order to 
 | noise-limits | Limits of noisy computers | threshold, classical-simulation, nisq | - | Advanced | Concept | Without error correction, noise makes deep circuits classically easy (noisy RCS, noisy optimization bounds). | Stilck Franca, Garcia-Patron 2021; Chen et al. 2022 (NISQ class); Aharonov et al. 2023 |
 | no-fast-forwarding | No fast-forwarding | simulation, bbbv | - | Advanced | Concept | Simulating time t needs about t steps in general; only special systems can be fast-forwarded. | Berry et al. 2007; Atia, Aharonov 2017 |
 | fine-print | Reading the fine print | state-prep, speedup-types | hhl | Intermediate | Concept | End-to-end costs: data loading, reading answers, constant factors and slow logical gates can erase speedups, quadratic ones most of all. | Aaronson 2015; Babbush et al. 2021; Hoefler, Haner, Troyer 2023 |
-| proving-advantage | How to prove a useful advantage | advantage | statistics, dequantization, resource-estimation | Intermediate | Concept | A method: pick a real problem, compare with the best classical method, count data loading and error-correction costs, check it repeats, and report uncertainty. | Source to verify: PRX Quantum (2026), cited by an external review |
+| proving-advantage | How to prove a useful advantage | advantage | statistics, dequantization, resource-estimation | Intermediate | Concept | A method: pick a real problem, compare with the best classical method, count data loading and error-correction costs, check it repeats, and report uncertainty. | Lanes et al. 2025 (preprint); Hoefler, Haner, Troyer 2023 |
 
 ## Quantum information (`information`)
 

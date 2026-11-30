@@ -29,6 +29,9 @@ Bernstein and Vazirani (1997) formulate the efficiency issue and give a relativi
 
 A direct pure state-vector representation of n qubits uses $2^n$ complex amplitudes. At 16 bytes per complex number it uses $16\cdot 2^n$ bytes before overhead. This is a storage estimate for one simulation method, not a lower bound on BPP or every simulator. Stabilizer methods and tensor networks exploit structure. The original computability thesis is untouched by finite quantum circuits with computable gate entries. See Aaronson, Lecture 1, and [Bernstein and Vazirani (1997)](https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=1).
 
+
+Prerequisites: [Complexity classes 101](/learn/complexity-basics/), [Many qubits](/learn/multi-qubit/).
+
 </Depth>
 
 <Lab title="Count one explicit simulation representation" intro="Choose a register size and a numerical representation. Count state-vector entries and storage." model="Resource model" notShown="A measurement simulation, actual speed, tensor-network costs or a proof that every classical simulation needs this memory.">

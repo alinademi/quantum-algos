@@ -29,6 +29,9 @@ For a family of inputs of length n, let C(n) and Q(n) be costs in the same resou
 
 For a Boolean oracle with one mark, the proven optimal bounded-error query complexities are $\Theta(N)$ and $\Theta(\sqrt N)$ (de Wolf, §§7.2 and 11.3). The oracle must be available coherently in the quantum case. Neither theorem counts the cost of building that oracle or gives a lower bound for structured inputs. The lab compares only exact arithmetic growth proxies $N,\sqrt N,n^2,n^3,n$ (even n); with per-call weights c and q, the modeled costs are N and $q\sqrt N$. Montanaro (2016) and [Hoefler et al. (2023)](https://arxiv.org/abs/2307.00523) distinguish asymptotic complexity from end-to-end costs, including data movement, slow logical gates and constants. The model is not timing or a claim about an actual machine.
 
+
+Prerequisites: [Complexity classes 101](/learn/complexity-basics/).
+
 </Depth>
 
 <Lab title="Compare growth and call costs" intro="Choose an even address width and a hypothetical cost of one quantum call. Compare exact example counts." model="Resource model" notShown="Actual Grover constants, a device, error correction, data access, or a proof of optimal end-to-end runtime.">

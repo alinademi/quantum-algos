@@ -29,6 +29,12 @@ For a uniform polynomial-time classical verifier $V(x,w)$, NP consists of langua
 
 Take the promise of exactly one satisfying witness among $N=2^n$ bit strings, and access to $V$ as an ideal reversible predicate oracle. Classical random search without replacement succeeds with probability k/N after k checked strings. In a uniform Grover start, after j phase-oracle calls the ideal probability is $\sin^2((2j+1)\arcsin(N^{-1/2}))$. With bounded error the optimal worst-case query orders are N and √N in this oracle model (Bennett et al. 1997). The lab compares fixed budgets at success at least 2/3. Counts exclude reversible verifier implementation and other gates, and do not prove a time lower bound for structured SAT. Read [Bennett et al.](https://arxiv.org/abs/quant-ph/9701001), Aaronson, Lecture 25.1.
 
+
+Prerequisites: [BQP](/learn/bqp/), [Grover](/learn/grover/).
+
+
+Decimal lab readouts round to the digits shown (absolute rounding error at most half a unit in the last displayed place).
+
 </Depth>
 
 <Lab title="Search all possible witnesses" intro="Choose a witness length. Compare the classical and ideal Grover query budgets for at least two-thirds success." model="Ideal probabilities" notShown="Multiple or zero solutions, oracle implementation, structured SAT algorithms and an unrestricted class separation.">

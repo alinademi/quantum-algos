@@ -25,7 +25,13 @@ The [mixed state](/learn/mixed-states/) I/d on n qubits is uniform over d=2ⁿ b
 
 <Depth level="engineer">
 
-Starting from |+⟩⟨+|⊗I/d, controlled-U yields reduced control state $\rho_c=\tfrac12\begin{pmatrix}1&\tau^*\\\tau&1\end{pmatrix}$, τ=Tr(U)/d. Therefore ⟨X⟩=Re τ and ⟨Y⟩=Im τ; P(+)= (1+expectation)/2 in the respective basis. Repeating O(ε⁻² ln(1/δ)) times gives additive ε accuracy with failure probability δ by bounded-variable concentration. Normalized trace estimation for polynomial circuits with inverse-polynomial additive precision is DQC1-complete in its standard estimation formulation (Knill–Laflamme 1998; [Shor–Jordan 2008](https://arxiv.org/abs/0707.2831)). This is not a proof of classical hardness or full BQP universality. The lab uses diagonal U with one phase on the last basis state; diagonal input is easy to evaluate classically.
+Starting from |+⟩⟨+|⊗I/d, controlled-U yields reduced control state $\rho_c=\tfrac12\left[\begin{array}{cc}1&\tau^*\\\tau&1\end{array}\right]$, τ=Tr(U)/d. Therefore ⟨X⟩=Re τ and ⟨Y⟩=Im τ; P(+)= (1+expectation)/2 in the respective basis. Repeating O(ε⁻² ln(1/δ)) times gives additive ε accuracy with failure probability δ by bounded-variable concentration. Normalized trace estimation for polynomial circuits with inverse-polynomial additive precision is DQC1-complete in its standard estimation formulation (Knill–Laflamme 1998; [Shor–Jordan 2008](https://arxiv.org/abs/0707.2831)). This is not a proof of classical hardness or full BQP universality. The lab uses diagonal U with one phase on the last basis state; diagonal input is easy to evaluate classically.
+
+
+Prerequisites: [BQP-complete problems](/learn/bqp-complete/).
+
+
+Decimal lab readouts round to the digits shown (absolute rounding error at most half a unit in the last displayed place).
 
 </Depth>
 

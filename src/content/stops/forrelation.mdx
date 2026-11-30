@@ -25,7 +25,13 @@ Two tables f,g contain ±1 at N addresses. Compare g with the Fourier transform 
 
 <Depth level="engineer">
 
-For N=2ⁿ and f,g:{0,1}ⁿ→{±1}, let Hₙ=H⊗ⁿ. Define $\Phi=N^{-3/2}\sum_{x,y}f(x)(-1)^{x\cdot y}g(y)$, where bit dot product is modulo 2. Φ∈[−1,1]. The promise is |Φ|≤0.01 or Φ≥0.6. A one-query interference construction on the combined oracle accepts with probability (1+Φ)/2; constant repetitions suffice for bounded error. The two-query circuit Hₙ D_g Hₙ D_f Hₙ|0ⁿ⟩ has zero-state amplitude Φ and probability Φ². [Aaronson–Ambainis (2018)](https://arxiv.org/abs/1411.5729) prove classical randomized query lower bound Ω(√N/log N). Raz–Tal extend the related ideas to a PH oracle separation. The lab uses self-dual bent signs for even n and flips half of g, making its correlation zero.
+For N=2ⁿ and f,g:&#123;0,1&#125;ⁿ→&#123;±1&#125;, let Hₙ=H⊗ⁿ. Define $\Phi=N^{-3/2}\sum_{x,y}f(x)(-1)^{x\cdot y}g(y)$, where bit dot product is modulo 2. Φ∈[−1,1]. The promise is |Φ|≤0.01 or Φ≥0.6. A one-query interference construction on the combined oracle accepts with probability (1+Φ)/2; constant repetitions suffice for bounded error. The two-query circuit Hₙ D_g Hₙ D_f Hₙ|0ⁿ⟩ has zero-state amplitude Φ and probability Φ². [Aaronson–Ambainis (2018)](https://arxiv.org/abs/1411.5729) prove classical randomized query lower bound Ω(√N/log N). Raz–Tal extend the related ideas to a PH oracle separation. The lab uses self-dual bent signs for even n and flips half of g, making its correlation zero.
+
+
+Prerequisites: [Oracle separations](/learn/oracle-separations/), [Bernstein-Vazirani](/learn/bernstein-vazirani/).
+
+
+Decimal lab readouts round to the digits shown (absolute rounding error at most half a unit in the last displayed place).
 
 </Depth>
 

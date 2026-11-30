@@ -27,6 +27,9 @@ A puzzle maker gives a judge a special key. The judge can check if it fits witho
 
 For promise problem (Y,N), a uniform polynomial-size verifier Vₓ on m=poly(|x|) witness qubits and clean ancillas satisfies: x∈Y ⇒ ∃ρ, Tr(Eₓρ)≥2/3; x∈N ⇒ ∀ρ, Tr(Eₓρ)≤1/3, where Eₓ is the acceptance POVM element induced by Vₓ and 0≤Eₓ≤I. Maximizing over density operators gives λ_max(Eₓ); a pure eigenvector suffices. The gap can be amplified (de Wolf §14.1; Watrous Lecture 22). BQP⊆QMA and NP⊆QMA, with equality unknown. The lab uses E=yes=|Φ⁺⟩⟨Φ⁺| or E=no=0 (always reject); for a chosen witness it computes |⟨Φ⁺|ψ⟩|² or zero. It is a two-qubit example, not witness search or a hardness proof.
 
+
+Decimal lab readouts round to the digits shown (absolute rounding error at most half a unit in the last displayed place).
+
 </Depth>
 
 <Lab title="Check a two-qubit witness" intro="Select a witness and yes/no verifier; compute acceptance." model="Ideal probabilities" notShown="Finding the witness, error amplification or QMA-hardness.">

@@ -17,6 +17,16 @@ Rules:
 
 | key | Authors | Year | Title | Venue | Type | Level | DOI | arXiv | URL | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
+| reichardt-2010-reflections | Reichardt | 2010 | Reflections for quantum query algorithms | arXiv | Paper | Research | - | arXiv:1005.1601 | https://arxiv.org/abs/1005.1601 | - |
+| hoyer-2006-weights | Hoyer, Lee and Spalek | 2006 | Negative weights make adversaries stronger | arXiv | Paper | Research | - | arXiv:quant-ph/0611054 | https://arxiv.org/abs/quant-ph/0611054 | - |
+| childs-2008-universalwalk | Childs | 2008 | Universal computation by quantum walk | arXiv | Paper | Research | - | arXiv:0806.1972 | https://arxiv.org/abs/0806.1972 | - |
+| yamakawa-2022-verifiable | Yamakawa and Zhandry | 2022 | Verifiable Quantum Advantage without Structure | arXiv | Paper | Research | - | arXiv:2204.02063 | https://arxiv.org/abs/2204.02063 | - |
+| fitzsimons-2012-verifiable | Fitzsimons and Kashefi | 2012 | Unconditionally verifiable blind computation | arXiv | Paper | Research | - | arXiv:1203.5217 | https://arxiv.org/abs/1203.5217 | - |
+| chen-2022-nisq | Chen et al. | 2022 | The Complexity of NISQ | arXiv | Paper | Research | - | arXiv:2210.07234 | https://arxiv.org/abs/2210.07234 | - |
+| aharonov-2022-noisyrcs | Aharonov et al. | 2022 | A polynomial-time classical algorithm for noisy random circuit sampling | arXiv | Paper | Research | - | arXiv:2211.03999 | https://arxiv.org/abs/2211.03999 | - |
+| atia-2016-fastforward | Atia and Aharonov | 2016 | Fast-forwarding of Hamiltonians and Exponentially Precise Measurements | arXiv | Paper | Research | - | arXiv:1610.09619 | https://arxiv.org/abs/1610.09619 | - |
+| mosca-2000-private | Mosca, Tapp and de Wolf | 2000 | Private Quantum Channels and the Cost of Randomizing Quantum Information | arXiv | Paper | Research | - | arXiv:quant-ph/0003101 | https://arxiv.org/abs/quant-ph/0003101 | - |
+| raz-2018-oracle | Raz and Tal | 2018 | Oracle Separation of BQP and PH | ECCC TR18-107 | Paper | Research | - | - | https://eccc.weizmann.ac.il/report/2018/107/download/ | Conference version 2019 |
 | aaronson-2004-stabilizer | Aaronson and Gottesman | 2004 | Improved simulation of stabilizer circuits | Physical Review A | Paper | Research | 10.1103/PhysRevA.70.052328 | arXiv:quant-ph/0406196 | - | - |
 | aaronson-2003-spatial | Aaronson and Ambainis | 2003 | Quantum Search of Spatial Regions | arXiv | Paper | Research | - | arXiv:quant-ph/0303041 | https://arxiv.org/abs/quant-ph/0303041 | - |
 | aaronson-2005-npcomplete | Aaronson | 2005 | Guest Column: NP-complete problems and physical reality | ACM SIGACT News | Review | University | 10.1145/1052796.1052804 | arXiv:quant-ph/0502072 | https://arxiv.org/abs/quant-ph/0502072 | - |
@@ -1175,16 +1185,17 @@ Rules:
 | polynomial-method | dewolf-notes | Section 11.2, The polynomial method | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=102 |
 | polynomial-method | childs-notes | Section 21.3, Quantum algorithms and polynomials | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=106 |
 | polynomial-method | beals-2001-polynomials | Full paper: quantum lower bounds by polynomials | https://arxiv.org/abs/quant-ph/9802049 |
-| adversary-method | dewolf-notes | Section 11.3, The quantum adversary method | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=104 |
-| adversary-method | childs-notes | Section 23.2, The adversary method | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=118 |
+| adversary-method | hoyer-2006-weights | Full paper: Signed adversary weights | https://arxiv.org/abs/quant-ph/0611054 |
+| adversary-method | reichardt-2010-reflections | Full paper: Tight general adversary bound | https://arxiv.org/abs/1005.1601 |
 | adversary-method | dewolf-notes | Section 12.1, The generalized adversary bound | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=111 |
 | speedup-needs-structure | beals-2001-polynomials | Section 5, Polynomial relation between classical and quantum complexity | https://arxiv.org/abs/quant-ph/9802049 |
 | oracle-separations | bernstein-1997-complexity | Section 8.4, Fourier Sampling and the power of QTMs | https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=45 |
+| oracle-separations | raz-2018-oracle | Full paper: BQP versus PH oracle separation | https://eccc.weizmann.ac.il/report/2018/107/download/ |
 | oracle-separations | dewolf-notes | Section 3.3.2, Lower bound (classical algorithms for Simon's problem) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=37 |
-| oracle-separations | aaronson-2018-forrelation | Full paper: Forrelation | https://arxiv.org/abs/1411.5729 |
 | forrelation | aaronson-2018-forrelation | Full paper: Forrelation | https://arxiv.org/abs/1411.5729 |
-| model-equivalence | sep-quantum-computing | Sections 3.2 to 3.4, Adiabatic, measurement-based and TQFT algorithms | https://plato.stanford.edu/entries/qt-quantcomp/#AdiaAlgo |
-| model-equivalence | childs-notes | Chapter 33, Universality of adiabatic quantum computation | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=179 |
+| forrelation | raz-2018-oracle | Full paper: BQP versus PH oracle separation | https://eccc.weizmann.ac.il/report/2018/107/download/ |
+| model-equivalence | raussendorf-2001-oneway | Full paper: one-way quantum computing | https://arxiv.org/abs/quant-ph/0010033 |
+| model-equivalence | childs-2008-universalwalk | Full paper: Universal continuous-time quantum walks | https://arxiv.org/abs/0806.1972 |
 | model-equivalence | aharonov-2007-adiabatic | Full paper: adiabatic equals circuit model | https://arxiv.org/abs/quant-ph/0405098 |
 | bqp-complete | wocjan-2006-bqpcomplete | Full paper: several natural BQP-complete problems | https://arxiv.org/abs/quant-ph/0606179 |
 | bqp-complete | childs-notes | Section 16.6, Quality of approximation (Jones polynomial is BQP-complete) | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=77 |
@@ -1205,12 +1216,17 @@ Rules:
 | supremacy-arguments | hangleiter-2023-sampling | Full review: computational advantage of quantum random sampling | https://arxiv.org/abs/2206.04079 |
 | supremacy-arguments | bouland-2019-rcs | Full paper: complexity of random circuit sampling | https://arxiv.org/abs/1803.04402 |
 | proofs-of-quantumness | brakerski-2021-quantumness | Full paper: cryptographic test of quantumness | https://arxiv.org/abs/1804.00640 |
+| proofs-of-quantumness | yamakawa-2022-verifiable | Full paper: Random-oracle proof of quantumness | https://arxiv.org/abs/2204.02063 |
 | verification | mahadev-2022-verification | Full paper: classical verification of quantum computations | https://arxiv.org/abs/1804.01082 |
+| verification | fitzsimons-2012-verifiable | Full paper: Trap-based verification | https://arxiv.org/abs/1203.5217 |
 | dequantization | tang-2019-recommendation | Full paper: quantum-inspired recommendation algorithm | https://arxiv.org/abs/1807.04271 |
 | dequantization | chia-2022-dequantizing | Full paper: sampling framework for dequantizing QML | https://arxiv.org/abs/1910.06151 |
 | dequantization | dewolf-notes | Section 19.4.2, Some provable quantum speed-ups for optimization (dequantization) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=181 |
 | noise-limits | stilckfranca-2021-limitations | Full paper: limits of optimization on noisy devices | https://arxiv.org/abs/2009.05532 |
+| noise-limits | aharonov-2022-noisyrcs | Full paper: Classical noisy circuit sampling | https://arxiv.org/abs/2211.03999 |
+| noise-limits | chen-2022-nisq | Full paper: NISQ complexity under explicit noise assumptions | https://arxiv.org/abs/2210.07234 |
 | no-fast-forwarding | childs-notes | Section 28.1, No fast-forwarding | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=147 |
+| no-fast-forwarding | atia-2016-fastforward | Full paper: Fast-forwarding special Hamiltonians | https://arxiv.org/abs/1610.09619 |
 | no-fast-forwarding | berry-2007-sparse | Section IV, Linear limit on simulation time | https://arxiv.org/abs/quant-ph/0508139 |
 | fine-print | aaronson-2015-fineprint | Full article: Read the Fine Print | https://www.scottaaronson.com/papers/qml.pdf |
 | fine-print | hoefler-2023-disentangling | Full article: data loading and speedup limits | https://arxiv.org/abs/2307.00523 |
@@ -1316,6 +1332,7 @@ Rules:
 | remote-state-prep | bennett-2001-rsp | Full paper: remote state preparation | https://arxiv.org/abs/quant-ph/0006044v5 |
 | remote-state-prep | lo-2000-rsp | Full paper: classical communication cost of remote state preparation | https://arxiv.org/abs/quant-ph/9912009v2 |
 | quantum-one-time-pad | dewolf-notes | Chapter 18, Exercise 5 (quantum one-time pad) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=173 |
+| quantum-one-time-pad | mosca-2000-private | Full paper: Two bits per qubit | https://arxiv.org/abs/quant-ph/0003101 |
 | quantum-one-time-pad | boykin-2003-encryption | Full paper: optimal encryption of quantum bits | https://arxiv.org/abs/quant-ph/0003059v2 |
 | bb84 | aaronson-2018-qclec | Section 8.2, The BB84 Protocol | https://www.scottaaronson.com/qclec.pdf#page=63 |
 | bb84 | dewolf-notes | Section 18.2, Quantum key distribution (BB84) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=167 |
@@ -1905,7 +1922,7 @@ No stop is left empty. Weak spots:
 
 ### Algorithms, theory
 
-- Thin (1 pick only): `analog-simulation`, `adapt-vqe`, `imaginary-time`, `tda`, `simon-attacks`, `speedup-needs-structure`, `forrelation`, `proofs-of-quantumness`, `verification`, `noise-limits`. Most have a stronger open access paper under "Could not verify".
+- Thin (1 pick only): `analog-simulation`, `adapt-vqe`, `imaginary-time`, `tda`, `simon-attacks`, `speedup-needs-structure`. Most have a stronger open access paper under "Could not verify".
 - Level: these Intermediate stops have no pick at undergraduate level, only graduate notes, reviews or papers: `quantum-counting`, `amplitude-estimation`, `minimum-finding`, `graph-queries`, `analog-simulation`, `fermion-mapping`, `state-prep`, `parameter-shift`, `xeb`.
 
 ### Information, protocols, networks
@@ -1987,7 +2004,7 @@ These are open access, so the arXiv copy is not allowed, but the host blocked me
 | boson-sampling | Brod et al. 2019, boson sampling review (Advanced Photonics, CC BY) | https://www.spiedigitallibrary.org/journals/advanced-photonics/volume-1/issue-03/034001/Photonic-implementation-of-boson-sampling-a-review/10.1117/1.AP.1.3.034001.full | host refused by proxy |
 | regev-factoring | Pilatte 2026 (Forum of Mathematics, Pi, CC BY) | https://www.cambridge.org/core/product/identifier/S2050508625100231/type/journal_article | cambridge.org blocks scripts |
 | speedup-needs-structure | Aaronson and Ambainis 2014, The need for structure (Theory of Computing) | https://theoryofcomputing.org/articles/v010a006 | host refused by proxy |
-| oracle-separations, forrelation | Raz and Tal, Oracle separation of BQP and PH (free copy on ECCC) | - | eccc.weizmann.ac.il refused by proxy; report URL not verified |
+| oracle-separations, forrelation | Raz and Tal, Oracle separation of BQP and PH (free copy on ECCC) | - | eccc.weizmann.ac.il refused by proxy; report reachable through web search; sandbox proxy refused |
 | proofs-of-quantumness | Yamakawa and Zhandry 2024, Verifiable quantum advantage without structure (JACM, CC BY) | https://dl.acm.org/doi/10.1145/3658665 | dl.acm.org blocks scripts |
 | verification | Gheorghiu, Kapourniotis and Kashefi 2019, verification overview (Theory Comput. Syst., CC BY) | http://link.springer.com/10.1007/s00224-018-9872-3 | Springer refused by proxy |
 | noise-limits | Chen et al. 2023, The complexity of NISQ (Nature Communications) | https://www.nature.com/articles/s41467-023-41217-6 | nature.com refused by proxy |

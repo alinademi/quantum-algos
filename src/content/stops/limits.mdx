@@ -21,7 +21,7 @@ A code word written in waves can help find one useful clue. It does not print al
 
 For unstructured [search](/learn/grover/) among N possibilities with one mark, quantum bounded-error query complexity is Θ(√N), not constant; classical complexity is Θ(N). Whether NP-complete decision problems can be solved in polynomial time on quantum computers is open. A generic search through all 2ⁿ assignments still needs order 2^(n/2) oracle calls. [BQP](/learn/bqp/) does not mean every difficult problem.
 
-Take three qubits in equal superposition, with signs chosen by a three-bit string. In the computational basis every string has probability 1/8. Apply a Hadamard to each qubit and a special sign pattern encodes one readable three-bit string. The lab calculates both distributions. This is useful interference, not reading all eight amplitudes. Without pre-shared entanglement, n qubits cannot transmit more than n classical bits of accessible information. With shared entanglement [superdense coding](/learn/superdense-coding/) changes that resource accounting. Tomography needs many preparations and assumptions.
+Take three qubits in equal superposition, with signs chosen by a three-bit string. In the computational basis every string has probability 1/8. Apply a Hadamard to each qubit and a special sign pattern encodes one readable three-bit string. The lab calculates both distributions. This is useful interference, not reading all eight amplitudes. Without pre-shared entanglement, n qubits cannot transmit more than n classical bits of accessible information. With shared entanglement [superdense coding](/map/#superdense) changes that resource accounting. Tomography needs many preparations and assumptions.
 
 </Depth>
 
@@ -30,6 +30,12 @@ Take three qubits in equal superposition, with signs chosen by a three-bit strin
 In the oracle model, Bennett et al. (1997) prove an $\Omega(\sqrt N)$ lower bound on bounded-error unstructured search; Grover gives the matching upper bound. The inputs are an unstructured oracle with one marked item, success at least 2/3, and the resource is queries, not total time. Searching N = 2ⁿ assignments is still exponential in n. Whether NP is contained in BQP is unresolved. No unrestricted quantum polynomial-time SAT algorithm is known.
 
 The Holevo bound for an ensemble $\{p_x,\rho_x\}$ on an n-qubit system without pre-shared entanglement limits accessible classical mutual information to $S(\sum p_x\rho_x)-\sum p_x S(\rho_x)\le n$ bits (de Wolf §15.2). Individual measurement outcomes can have more labels, but cannot convey more mutual information. For the lab, $|\psi_s\rangle=2^{-n/2}\sum_x(-1)^{s\cdot x}|x\rangle$ with binary inner product modulo 2. Computational basis odds are exactly $2^{-n}$. Applying $H^{\otimes n}$ gives $|s\rangle$ by character orthogonality. This encodes n chosen bits, not an arbitrary list of 2ⁿ bits. Readout does not reveal amplitudes. See [Bennett et al.](https://arxiv.org/abs/quant-ph/9701001) and Aaronson, Lecture 25.1.
+
+
+Prerequisites: [Kinds of speedup](/learn/speedup-types/), [Measurement](/learn/measurement/).
+
+
+Decimal lab readouts round to the digits shown (absolute rounding error at most half a unit in the last displayed place).
 
 </Depth>
 

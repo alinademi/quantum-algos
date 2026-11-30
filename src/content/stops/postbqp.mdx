@@ -25,7 +25,13 @@ With postselection, keep runs only when a flag is 1. If the flag occurs one time
 
 <Depth level="engineer">
 
-PostBQP allows a uniform polynomial-size quantum circuit with event P having positive probability on all promised inputs and decision bit A satisfying Pr(A=1|P)≥2/3 on yes and ≤1/3 on no. With a standard finite gate set the event may be exponentially rare. Aaronson proves PostBQP=PP ([2005](https://arxiv.org/abs/quant-ph/0412187)). If all such circuits can be sampled exactly in polynomial classical randomized time, conditioning gives PP⊆PostBPP=BPP_path⊆Σ₃ᴾ∩Π₃ᴾ. Together with Toda's theorem, PH⊆Pᴾᴾ implies a collapse (the sharper third-level argument uses Pᴾᵒˢᵗᴮᴾᴾ⊆Σ₃ᴾ); see Bremner–Jozsa–Shepherd 2011. Total variation approximation alone gives no guarantee on exponentially rare conditional events. The lab models Pr(P)=2⁻ⁿ and Pr(A=1|P)=r, so joint acceptance r2⁻ⁿ and expected independent runs to obtain P equal 2ⁿ.
+PostBQP allows a uniform polynomial-size quantum circuit with event P having positive probability on all promised inputs and decision bit A satisfying Pr(A=1|P)≥2/3 on yes and ≤1/3 on no. With a standard finite gate set the event may be exponentially rare. Aaronson proves PostBQP=PP ([2005](https://arxiv.org/abs/quant-ph/0412187)). If all such circuits can be sampled exactly in polynomial classical randomized time, conditioning gives PP⊆PostBPP=BPP_path⊆Σ₃ᴾ∩Π₃ᴾ. Together with Toda's theorem, PH⊆Pᴾᴾ implies a collapse to a finite level of PH; see Bremner–Jozsa–Shepherd 2011. Total variation approximation alone gives no guarantee on exponentially rare conditional events. The lab models Pr(P)=2⁻ⁿ and Pr(A=1|P)=r, so joint acceptance r2⁻ⁿ and expected independent runs to obtain P equal 2ⁿ.
+
+
+Prerequisites: [Measurement](/learn/measurement/).
+
+
+Decimal lab readouts round to the digits shown (absolute rounding error at most half a unit in the last displayed place).
 
 </Depth>
 

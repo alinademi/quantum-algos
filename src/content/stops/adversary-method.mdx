@@ -25,11 +25,14 @@ Compare quantum states resulting from inputs with different answers. For OR on f
 
 <Depth level="engineer">
 
-For f on a subset of {0,1}ⁿ let Γ be real symmetric with Γₓᵧ=0 whenever f(x)=f(y), and Δᵢ[x,y]=1 if xᵢ≠yᵢ, else 0. The general bound is $\operatorname{Adv}^{\pm}(f)=\max_{\Gamma\ne0}\|\Gamma\|/\max_i\|\Gamma\circ\Delta_i\|$, with operator norm and entrywise product ◦. For constant bounded error Q(f)=Θ(Adv±(f)), equivalent to optimal span-program complexity (de Wolf §12.1, Reichardt 2011). On an OR star with edge vector w, Γ has off-diagonal blocks w and wᵀ, eigenvalues ±‖w‖₂ and zeros. Γ◦Δᵢ retains edge i, norm |wᵢ|. The ratio is ≤√n, attained by equal nonzero weights. The restricted star gives a lower bound; it is not a general optimizer.
+For f on a subset of &#123;0,1&#125;ⁿ let Γ be real symmetric with Γₓᵧ=0 whenever f(x)=f(y), and Δᵢ[x,y]=1 if xᵢ≠yᵢ, else 0. The general bound is $\operatorname{Adv}^{\pm}(f)=\max_{\Gamma\ne0}\|\Gamma\|/\max_i\|\Gamma\circ\Delta_i\|$, with operator norm and entrywise product ◦. For constant bounded error Q(f)=Θ(Adv±(f)), equivalent to optimal span-program complexity (de Wolf §12.1, Reichardt 2011). On an OR star with edge vector w, Γ has off-diagonal blocks w and wᵀ, eigenvalues ±‖w‖₂ and zeros. Γ◦Δᵢ retains edge i, norm |wᵢ|. The ratio is ≤√n, attained by equal nonzero weights. The restricted star gives a lower bound; it is not a general optimizer.
+
+
+Decimal lab readouts round to the digits shown (absolute rounding error at most half a unit in the last displayed place).
 
 </Depth>
 
-<Lab title="Weigh the OR star" intro="Compute the spectral norm ratio for two weight choices." model="Exact calculation" notShown="A general adversary optimizer or span-program construction.">
+<Lab title="Weigh the OR star" intro="Compute the spectral norm ratio for two weight choices." model="Math calculation" notShown="A general adversary optimizer or span-program construction.">
   <Guess {...guess} />
   <MathLab id="adversary-method" lab={mathLab} />
 </Lab>

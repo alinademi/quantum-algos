@@ -27,6 +27,9 @@ A Hamiltonian assigns energies to quantum states. The ground energy is the small
 
 For H=ΣⱼHⱼ acting on n qubits with polynomially many bounded-norm k-local Hermitian terms, k constant, Local Hamiltonian promises λ_min(H)≤a or λ_min(H)≥b, b−a≥1/poly(n). It is QMA-complete in general even for 2-local Hamiltonians ([Kempe–Kitaev–Regev 2006](https://arxiv.org/abs/quant-ph/0406180)). An efficiently preparable guiding state with inverse-polynomial squared overlap on the ground state permits phase estimation and polynomial repetitions at inverse-polynomial precision; guided variants with appropriate guide/access promises are BQP-complete ([Gharibian–Le Gall 2022](https://arxiv.org/abs/2111.09079)). This is not a claim that every Hamiltonian requires a guide. The lab's commuting H=(I−ZZ)/2+λ(I−XX)/2 with λ>0 has Bell-basis eigenvalues 0,λ,1,1+λ on Φ+,Φ−,Ψ+,Ψ−, respectively. It computes expectations, gap min(1,λ) and exact ground energy for that family only.
 
+
+Prerequisites: [Simulating physics](/learn/simulation/).
+
 </Depth>
 
 <Lab title="Explore two commuting local terms" intro="Choose a state and positive coupling; calculate energy and spectral gap." model="Math calculation" notShown="Ground-state search in general or a phase-estimation simulation.">

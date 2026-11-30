@@ -27,6 +27,12 @@ A total function answers every input; a partial function only answers promised o
 
 Beals et al. show D(f)=O(Q₂(f)^6) for total Boolean f and standard bit queries (D deterministic, Q₂ bounded-error quantum; [§5](https://arxiv.org/abs/quant-ph/9802049)). This sufficient bound is not necessarily the best exponent and says nothing about time. Under the Deutsch-Jozsa promise N=2ⁿ values are constant or balanced. The quantum phase-oracle circuit has zero-state amplitude Σₓ(−1)^f(x)/N, exactly ±1 or 0. Exact deterministic cost N/2+1 contrasts with one quantum call. For k distinct random classical calls the balanced miss probability is $2\binom{N/2}{k}/\binom Nk$, zero if k>N/2. Constant error needs O(1) calls. Simon's exponential gap instead uses a different promised oracle and output.
 
+
+Prerequisites: [Polynomial method](/learn/polynomial-method/).
+
+
+Decimal lab readouts round to the digits shown (absolute rounding error at most half a unit in the last displayed place).
+
 </Depth>
 
 <Lab title="Compare exact and random tests" intro="Change the number of values and calls. Calculate the balanced-input miss chance." model="Ideal probabilities" notShown="Oracle construction or a generic exponential speedup.">
