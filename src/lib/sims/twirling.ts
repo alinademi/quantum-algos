@@ -111,14 +111,14 @@ export const mathLab: MathLab = {
 };
 
 const nominal = [1, 2, 20, 400];
-const choices = ['No change, because twirling keeps the error of one gate', 'About 2 times', 'About 20 times', 'About 400 times'] as const;
+const choices = ['No change, because twirling keeps the average infidelity of one gate', 'About 2 times', 'About 20 times', 'About 400 times'] as const;
 const t0 = twirling('x', '0.05', '20');
 const ratio = t0.blockInfidelity[0] / t0.blockInfidelity[1];
 const nearest = nominal.reduce((best, v, i) => (Math.abs(Math.log(ratio / v)) < Math.abs(Math.log(ratio / nominal[best])) ? i : best), 0);
 export const guess = makeGuess({
-  question: 'A gate rotates the qubit a little too far, by 0.05 rad about X each time. Twirling turns this into random Pauli flips with the same error for one gate. You apply the gate 20 times in a row. By what factor is the average gate infidelity of the 20-gate block lower after twirling?',
+  question: 'A gate rotates the qubit a little too far, by 0.05 rad about X each time. Twirling turns this into random Pauli flips with the same average gate infidelity for one gate. You apply the gate 20 times in a row. By what factor is the average gate infidelity of the 20-gate block lower after twirling?',
   choices, answer: nearest,
-  why: 'Set X axis, angle 0.05 and L = 20. The coherent angles add up to 1 rad, so the infidelity grows with L squared. The twirled flips add as probabilities, so it grows with L. Both start equal at L = 1, and at L = 20 the ratio is about 19.',
+  why: 'Set X axis, angle 0.05 and L = 20. For small total angles, the coherent infidelity grows approximately with L squared and the twirled one with L. The average gate infidelities are equal at L = 1. At L = 20 the coherent angle is 1 rad and the exact infidelity ratio is about 19.',
 });
 
 export { defaults, runMathLab };

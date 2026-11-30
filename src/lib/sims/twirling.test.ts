@@ -137,7 +137,18 @@ test('after L gates: closed forms for both axes', () => {
   }
 });
 
-test('one gate: coherent and twirled agree at L = 1 and the process fidelity is unchanged', () => {
+test('large X rotations: independently twirled gates can oscillate in infidelity instead of growing monotonically', () => {
+  // At theta = 2 pi/3 the X-flip chance is 3/4. Two such flips cancel.
+  const twirled = twirl(coherent(RX(2 * Math.PI / 3)));
+  near(averageInfidelity(ptm(twirled)), 2 / 3 * 3 / 4);
+  near(averageInfidelity(ptm(power(twirled, 2))), 2 / 3 * 2 * 3 / 4 * 1 / 4);
+  assert.ok(averageInfidelity(ptm(power(twirled, 3))) > averageInfidelity(ptm(power(twirled, 2))));
+  // At theta = pi each gate flips for certain, giving exact odd-even alternation.
+  const pi = twirl(coherent(RX(Math.PI)));
+  for (let L = 1; L <= 4; L++) near(averageInfidelity(ptm(power(pi, L))), (L % 2) * 2 / 3);
+});
+
+test('one gate: process fidelity, average infidelity and this measurement probability agree at L = 1', () => {
   for (const ax of axes) for (const t of angleOptions) {
     const r = twirling(ax.value, t, '1');
     near(r.blockInfidelity[0], r.blockInfidelity[1], 1e-12);
@@ -151,7 +162,7 @@ test('one gate: coherent and twirled agree at L = 1 and the process fidelity is 
 
 // Worst case = half the diamond distance from the identity.
 // Coherent: minimize |<phi|(U x I)|phi>| over states (grid over qubit density matrices), then sqrt(1 - min^2).
-test('worst-case error: unitary gives sin(t/2), found by scanning input states', () => {
+test('worst-case error: unitary gives |sin(t/2)|, found by scanning input states', () => {
   for (const ax of axes) for (const t of angleOptions.map(Number)) {
     const u = unitary(ax.n, t);
     let min = 1;
@@ -163,7 +174,7 @@ test('worst-case error: unitary gives sin(t/2), found by scanning input states',
       const m = matMul(u, rho);
       min = Math.min(min, Math.hypot(m[0][0].re + m[1][1].re, m[0][0].im + m[1][1].im));
     }
-    near(Math.sqrt(1 - min * min), Math.sin(t / 2), 1e-9);
+    near(Math.sqrt(1 - min * min), Math.abs(Math.sin(t / 2)), 1e-9);
     near(twirling(ax.value, String(t), '1').worst[0], Math.sin(t / 2), 1e-9);
   }
 });

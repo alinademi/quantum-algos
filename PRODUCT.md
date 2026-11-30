@@ -22,6 +22,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Science audit P2-01: single-gate average infidelity is invariant, worst-case error need not be; large-angle parity limits covered.
 - Science audit P1-09: distinguishes slow and white noise from high-frequency narrowband suppression.
 - Science audit P1-08: differentiates historical H-type and T-type magic-state protocols and rotations.
 - Science audit P1-07: separates signed stabilizers from scalar phases and uses the correct gauge quotient.
