@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/dirac-notation.ts';
+import { mathLab, guess } from '../../lib/sims/dirac-notation.ts';
 
 <Depth level="kid">
 
@@ -57,5 +58,6 @@ For any nonzero vector $v$, normalize by setting $|\psi\rangle=|v\rangle/\|v\|$,
 Used in [Qubits](/learn/qubit/) and [Bases](/learn/bases/): ket names label states and their components in a basis.
 
 <Lab title="Turn a ket into a bra" intro="Enter two complex coefficients with whole-number parts. See the conjugate row and normalize the ket exactly." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="dirac-notation" lab={mathLab} />
 </Lab>

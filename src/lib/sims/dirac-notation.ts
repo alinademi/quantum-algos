@@ -1,6 +1,7 @@
+import { makeGuess } from '../guess.ts';
 // Exact bra/ket conversion for complex integer coordinates; normalization is symbolic.
-import { InputError, type MathLab } from './math-lab.ts';
-import { parseComplex, zconj, ztext, columnText, lengthSquared, sqrtExact, type ZVector, type ZComplex } from './vectors.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
+import { parseComplex, zconj, ztext, columnText, lengthSquared, sqrtExact, primitiveColumn, type ZVector, type ZComplex } from './vectors.ts';
 
 export const bra = (v: ZVector): ZComplex[] => v.map(zconj);
 export const rowText = (v: ZVector): string => '[' + v.map(ztext).join(', ') + ']';
@@ -9,13 +10,13 @@ const divide = (text:string,denominator:string):string => denominator==='1'?text
 export function diracReadout(v: ZVector) {
   if(v.length!==2) throw new InputError('This lab uses two entries for a single qubit.');
   const b=bra(v), norm2=lengthSquared(v);
-  const denominator=sqrtExact(norm2);
+  const primitive=primitiveColumn(v), denominator=sqrtExact(lengthSquared(primitive));
   return {
     ket:columnText(v), bra:rowText(b),
     expansion:'('+ztext(v[0])+')|0⟩ + ('+ztext(v[1])+')|1⟩',
     norm2,
-    normalizedKet: norm2===0n?null:divide(columnText(v),denominator),
-    normalizedBra: norm2===0n?null:divide(rowText(b),denominator),
+    normalizedKet: norm2===0n?null:divide(columnText(primitive),denominator),
+    normalizedBra: norm2===0n?null:divide(rowText(bra(primitive)),denominator),
   };
 }
 
@@ -36,3 +37,12 @@ export const mathLab:MathLab={
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Squared length (exact)")?.value;
+const guessChoices = ["1", "4", "2"] as const;
+export const guess = makeGuess({
+  question: "What is the squared length of the starting ket (1, 1)ᵀ?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "At a = b = 1, add the two squared magnitudes, not the amplitudes before squaring.",
+});

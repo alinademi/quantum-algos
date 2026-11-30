@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { c, dagger, ket0, ket1, plus, norm2, inner } from '../quantum.ts';
-import { bra, diracReadout, mathLab } from './dirac-notation.ts';
+import { guess, bra, diracReadout, mathLab } from './dirac-notation.ts';
 import { type ZComplex } from './vectors.ts';
 
 test('basis kets and plus ket in text: exact symbolic normalization and independent reference amplitudes',()=>{
@@ -59,4 +59,8 @@ test('zero vector and malformed input are handled',()=>{
   assert.match(mathLab.run({a:'0',b:'0'}).at(-2)!.value,/zero vector/);
   assert.throws(()=>diracReadout([[0n,0n]]),/two entries/);
   assert.throws(()=>mathLab.run({a:'1',b:'what?'}),/whole-number coordinates/);
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "2");
 });
