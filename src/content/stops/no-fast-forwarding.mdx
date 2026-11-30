@@ -1,0 +1,35 @@
+---
+description: "Distinguish generic Hamiltonian simulation lower bounds from special fast evolution."
+answer: "For general sparse black-box Hamiltonians, simulation has a worst-case query lower bound linear in scaled evolution time at constant precision. Special Hamiltonians can be fast-forwarded."
+myth:
+  claim: "A quantum computer can simulate any future quantum time with only a logarithmic number of steps."
+  truth: "The no-fast-forwarding theorem rules this out in the general black-box model."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/no-fast-forwarding.ts';
+
+<Depth level="kid">
+
+Some clocks can be jumped ahead by turning their hands. Other complicated machines must run through their steps before you know the result. Quantum simulation sometimes has a clock-like shortcut but not always. The picture breaks because evolution means multiplying wave amplitudes, not literally waiting for a clock.
+
+</Depth>
+
+<Depth level="student">
+
+[Hamiltonian simulation](/learn/simulation/) implements e^(−iHt), with ħ=1. For general sparse black-box H, no algorithm can always use much fewer than order t queries at bounded error when H is normalized. But H=Z evolves |+⟩ to (e^(−it)|0⟩+e^(it)|1⟩)/√2, so one RZ(2t) suffices ideally. At t=π/2, X=+1 has probability 0; at t=2π it is 1. Known structure gives a shortcut. The lower bound is worst case, not a limit on every special system or physical wall-clock duration.
+
+</Depth>
+
+<Depth level="engineer">
+
+For sparse H accessed by oracles specifying nonzero positions and values, Berry et al. give a family with constant normalized size requiring Ω(t) oracle queries for simulation over time t at constant error ([2007, §IV](https://arxiv.org/abs/quant-ph/0508139)). In general the dimensionless scale involves t times an appropriate Hamiltonian norm; increasing norm can increase the required cost. This worst-case theorem does not prohibit fast-forwarding efficiently diagonalizable or commuting special families. Atia–Aharonov (2017) relate fast-forwarding to precise energy measurement under their model. For explicit H=Z, $e^{-itZ}=R_Z(2t)$, with |+⟩ input and X-plus probability cos²t. Periodicity allows reduction of t modulo 2π for its unitary (RZ angle modulo 4π); precision and gate synthesis still cost resources. The lab computes this easy family only, not a worst-case oracle.
+
+</Depth>
+
+<Lab title="Fast-forward one known Pauli" intro="Choose time as a multiple of π/2. Evaluate the ideal X measurement using the closed-form rotation." model="Ideal probabilities" notShown="A black-box Hamiltonian, gate synthesis or proof of the lower bound.">
+  <Guess {...guess} />
+  <MathLab id="no-fast-forwarding" lab={mathLab} />
+</Lab>
