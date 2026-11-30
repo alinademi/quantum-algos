@@ -1,5 +1,6 @@
+import { makeGuess } from '../guess.ts';
 // Spherical coordinates in the Bloch convention: theta polar, phi azimuth.
-import { InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 
 export type Point3 = [number, number, number];
 
@@ -65,3 +66,12 @@ export const mathLab: MathLab = {
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Cartesian point (x, y, z)")?.value;
+const guessChoices = ["≈ (0, 1, 0)", "≈ (1, 0, 0)", "≈ (0, 0, 1)"] as const;
+export const guess = makeGuess({
+  question: "For r = 1, θ = 90° and φ = 90°, where is the point?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "With these starting angles, θ puts the point in the xy plane and φ turns it toward +y.",
+});

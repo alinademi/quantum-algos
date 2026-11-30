@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { toCartesian, toSpherical, mathLab, type Point3 } from './spherical-coordinates.ts';
+import { guess, toCartesian, toSpherical, mathLab, type Point3 } from './spherical-coordinates.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 import { fromBloch, bloch, rng, norm2 } from '../quantum.ts';
 
@@ -76,4 +76,8 @@ test('Lab validation, approximate outputs, signed azimuth wrapping and degenerat
   for(const [key,value] of [['r','-1'],['r','101'],['theta','181'],['theta','-1'],['phi','721'],['phi','-721'],['r',''],['theta','NaN'],['phi','1e2']]){
     assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),[key]:value}),RangeError);
   }
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "≈ (0, 1, 0)");
 });

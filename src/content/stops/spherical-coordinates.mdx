@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/spherical-coordinates.ts';
+import { mathLab, guess } from '../../lib/sims/spherical-coordinates.ts';
 
 <Depth level="kid">
 
@@ -80,5 +81,6 @@ See OpenStax Calculus Volume 3, section 2.7 (the names of the two angle symbols 
 Used in the [Bloch sphere](/learn/bloch/) to locate pure qubit states and in [rotation gates](/learn/rotations/) to describe how their coordinates change.
 
 <Lab title="Place a point and recover its angles" intro="Enter a radius and two angles in degrees. Convert them to Cartesian coordinates, then recover the angles from that point. Try the poles and zero radius." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="spherical-coordinates" lab={mathLab} />
 </Lab>
