@@ -52,6 +52,7 @@ Rules:
 | anshu-2021-learning | Anshu et al. | 2021 | Sample-efficient learning of interacting quantum systems | Nature Physics | Paper | Research | 10.1038/s41567-021-01232-0 | arXiv:2004.07266 | https://arxiv.org/abs/2004.07266 | arXiv title: "Sample-efficient learning of quantum many-body systems" |
 | arrazola-2018-gbs | Arrazola and Bromley | 2018 | Using Gaussian Boson Sampling to Find Dense Subgraphs | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.121.030503 | arXiv:1803.10730 | https://arxiv.org/abs/1803.10730 | - |
 | arute-2019-supplementary | Arute et al. | 2019 | Supplementary information for "Quantum supremacy using a programmable superconducting processor" | arXiv | Paper | Research | - | arXiv:1910.11333 | https://arxiv.org/abs/1910.11333 | - |
+| arute-2019-sycamore | Arute et al. | 2019 | Quantum supremacy using a programmable superconducting processor | Nature | Paper | Research | 10.1038/s41586-019-1666-5 | - | https://research.google/pubs/quantum-supremacy-using-a-programmable-superconducting-processor/ | - |
 | aspuruguzik-2005-energies | Aspuru-Guzik et al. | 2005 | Simulated Quantum Computation of Molecular Energies | Science | Paper | Research | 10.1126/science.1113479 | arXiv:quant-ph/0604193 | https://arxiv.org/abs/quant-ph/0604193 | - |
 | audenaert-2007-chernoff | Audenaert et al. | 2007 | Discriminating States: The Quantum Chernoff Bound | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.98.160501 | arXiv:quant-ph/0610027 | - | - |
 | azuma-2023-repeaters | Azuma et al. | 2023 | Quantum repeaters: From quantum networks to the quantum internet | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.95.045006 | arXiv:2212.10820 | - | - |
@@ -180,6 +181,7 @@ Rules:
 | dobsicek-2007-iterative | Dobšíček et al. | 2007 | Arbitrary accuracy iterative quantum phase estimation algorithm using a single ancillary qubit: A two-qubit benchmark | Physical Review A | Paper | Research | 10.1103/PhysRevA.76.030306 | arXiv:quant-ph/0610214 | https://arxiv.org/abs/quant-ph/0610214 | arXiv title: "Arbitrary accuracy iterative phase estimation algorithm as a two qubit benchmark" |
 | doherty-2013-nv | Doherty et al. | 2013 | The nitrogen-vacancy colour centre in diamond | Physics Reports | Review | Graduate | 10.1016/j.physrep.2013.02.001 | arXiv:1302.3288 | - | - |
 | duan-1998-probabilistic-cloning | Duan and Guo | 1998 | Probabilistic Cloning and Identification of Linearly Independent Quantum States | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.80.4999 | arXiv:quant-ph/9804064 | https://arxiv.org/abs/quant-ph/9804064 | - |
+| duchi-2023-information | Duchi | 2023 | Lecture Notes on Statistics and Information Theory | Stanford University | Lecture notes | Graduate | - | - | https://web.stanford.edu/class/stats311/lecture-notes.pdf#page=36 | - |
 | dur-2000-three | Dür, Vidal and Cirac | 2000 | Three qubits can be entangled in two inequivalent ways | Physical Review A | Paper | Research | 10.1103/PhysRevA.62.062314 | arXiv:quant-ph/0005115 | - | - |
 | durr-1996-minimum | Durr and Hoyer | 1996 | A Quantum Algorithm for Finding the Minimum | arXiv | Paper | Research | - | arXiv:quant-ph/9607014 | https://arxiv.org/abs/quant-ph/9607014 | - |
 | durr-2006-graph | Dürr et al. | 2006 | Quantum Query Complexity of Some Graph Problems | SIAM Journal on Computing | Paper | Research | 10.1137/050644719 | arXiv:quant-ph/0401091 | https://arxiv.org/abs/quant-ph/0401091 | - |
@@ -297,6 +299,7 @@ Rules:
 | khabiboulline-2019-telescopes | Khabiboulline et al. | 2019 | Optical Interferometry with Quantum Networks | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.123.070504 | arXiv:1809.01659 | - | - |
 | khatri-2020-principles | Khatri, Lami and Wilde | 2020 | Principles of Quantum Communication Theory: A Modern Approach | arXiv | Textbook (free) | University | - | arXiv:2011.04672 | - | - |
 | killoran-2019-strawberry | Killoran et al. | 2019 | Strawberry Fields: A Software Platform for Photonic Quantum Computing | Quantum | Paper | University | 10.22331/q-2019-03-11-129 | arXiv:1804.03159 | - | - |
+| kim-2023-utility | Kim et al. | 2023 | Evidence for the utility of quantum computing before fault tolerance | Nature | Paper | Research | 10.1038/s41586-023-06096-3 | - | https://pmc.ncbi.nlm.nih.gov/articles/PMC10266970/ | Open full text. |
 | kimble-2008-internet | Kimble | 2008 | The quantum internet | Nature | Review | University | 10.1038/nature07127 | arXiv:0806.4195 | - | - |
 | kimmel-2015-robust | Kimmel, Low and Yoder | 2015 | Robust calibration of a universal single-qubit gate set via robust phase estimation | Physical Review A | Paper | Research | 10.1103/PhysRevA.92.062315 | arXiv:1502.02677 | https://arxiv.org/abs/1502.02677 | - |
 | kimmel-2017-simulation | Kimmel et al. | 2017 | Hamiltonian Simulation with Optimal Sample Complexity | npj Quantum Information | Paper | Research | 10.1038/s41534-017-0013-7 | arXiv:1608.00281 | https://arxiv.org/abs/1608.00281 | - |
@@ -370,7 +373,7 @@ Rules:
 | magniez-2011-search | Magniez et al. | 2011 | Search via Quantum Walk | SIAM Journal on Computing | Paper | Research | 10.1137/090745854 | arXiv:quant-ph/0608026 | https://arxiv.org/abs/quant-ph/0608026 | - |
 | mahadev-2022-verification | Mahadev | 2022 | Classical Verification of Quantum Computations | SIAM Journal on Computing | Paper | Research | 10.1137/20M1371828 | arXiv:1804.01082 | https://arxiv.org/abs/1804.01082 | - |
 | main-2025-distributed | Main et al. | 2025 | Distributed quantum computing across an optical network link | Nature | Paper | Research | 10.1038/s41586-024-08404-x | arXiv:2407.00835 | - | - |
-| manetsch-2024-tweezer | Manetsch et al. | 2024 | A tweezer array with 6100 highly coherent atomic qubits | arXiv | Paper | Research | - | arXiv:2403.12021 | - | - |
+| manetsch-2024-tweezer | Manetsch et al. | 2025 | A tweezer array with 6,100 highly coherent atomic qubits | Nature | Paper | Research | 10.1038/s41586-025-09641-4 | arXiv:2403.12021 | - | arXiv title: "A tweezer array with 6100 highly coherent atomic qubits" |
 | manucharyan-2009-fluxonium | Manucharyan et al. | 2009 | Fluxonium: Single Cooper-Pair Circuit Free of Charge Offsets | Science | Paper | Research | 10.1126/science.1175552 | arXiv:0906.0831 | - | - |
 | manzano-2020-lindblad | Manzano | 2020 | A short introduction to the Lindblad master equation | AIP Advances | Review | Graduate | 10.1063/1.5115323 | arXiv:1906.04478 | - | - |
 | markov-2008-tensor | Markov and Shi | 2008 | Simulating Quantum Computation by Contracting Tensor Networks | SIAM Journal on Computing | Paper | Research | 10.1137/050644756 | arXiv:quant-ph/0511069 | - | - |
@@ -461,9 +464,11 @@ Rules:
 | schuld-2019-feature | Schuld and Killoran | 2019 | Quantum Machine Learning in Feature Hilbert Spaces | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.122.040504 | arXiv:1803.07128 | https://arxiv.org/abs/1803.07128 | - |
 | schuld-2019-gradients | Schuld et al. | 2019 | Evaluating analytic gradients on quantum hardware | Physical Review A | Paper | Research | 10.1103/PhysRevA.99.032331 | arXiv:1811.11184 | https://arxiv.org/abs/1811.11184 | - |
 | sedlacek-2012-microwave | Sedlacek et al. | 2012 | Microwave electrometry with Rydberg atoms in a vapour cell using bright atomic resonances | Nature Physics | Paper | Research | 10.1038/nphys2423 | arXiv:1205.4461 | - | arXiv title: "Quantum Assisted Electrometry using Bright Atomic Resonances" |
+| sedrakyan-2026-rcs | Sedrakyan et al. | 2026 | Quantum computational advantage in random-circuit sampling on IBM superconducting quantum computers | arXiv | Paper | Research | - | arXiv:2609.28657 | https://arxiv.org/abs/2609.28657 | Preprint, 23 September 2026, revised 15 October. |
 | seeley-2012-bk | Seeley, Richard and Love | 2012 | The Bravyi-Kitaev transformation for quantum computation of electronic structure | The Journal of Chemical Physics | Paper | Graduate | 10.1063/1.4768229 | arXiv:1208.5986 | https://arxiv.org/abs/1208.5986 | - |
 | sep-church-turing | Copeland | 2023 | The Church-Turing Thesis | Stanford Encyclopedia of Philosophy | Encyclopedia | University | - | - | https://plato.stanford.edu/entries/church-turing/ | - |
 | sep-quantum-computing | Hagar and Cuffaro | 2024 | Quantum Computing | Stanford Encyclopedia of Philosophy | Encyclopedia | University | - | - | https://plato.stanford.edu/entries/qt-quantcomp/ | - |
+| shannon-1948-communication | Shannon | 1948 | A Mathematical Theory of Communication | Bell System Technical Journal | Paper | Research | 10.1002/j.1538-7305.1948.tb01338.x | - | https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=17 | - |
 | shapiro-2020-illumination | Shapiro | 2020 | The Quantum Illumination Story | IEEE Aerospace and Electronic Systems Magazine | Review | University | 10.1109/MAES.2019.2957870 | arXiv:1910.12277 | - | - |
 | shepherd-2009-iqp | Shepherd and Bremner | 2009 | Temporally unstructured quantum computation | Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences | Paper | Research | 10.1098/rspa.2008.0443 | arXiv:0809.0847 | https://arxiv.org/abs/0809.0847 | arXiv title: "Instantaneous Quantum Computation" |
 | shor-2000-simple | Shor and Preskill | 2000 | Simple Proof of Security of the BB84 Quantum Key Distribution Protocol | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.85.441 | arXiv:quant-ph/0003004 | - | - |
@@ -531,6 +536,7 @@ Rules:
 | zhandry-2019-lightning | Zhandry | 2019 | Quantum Lightning Never Strikes the Same State Twice | Lecture Notes in Computer Science | Paper | Research | 10.1007/978-3-030-17659-4_14 | arXiv:1711.02276 | - | - |
 | zhang-2021-distributed | Zhang and Zhuang | 2021 | Distributed quantum sensing | Quantum Science and Technology | Review | Graduate | 10.1088/2058-9565/abd4c3 | arXiv:2010.14744 | - | - |
 | zhao-2020-software | Zhao | 2020 | Quantum Software Engineering: Landscapes and Horizons | arXiv | Review | Research | - | arXiv:2007.07047 | - | - |
+| zhao-2024-leapfrogging | Zhao et al. | 2024 | Leapfrogging Sycamore: harnessing 1432 GPUs for 7× faster quantum random circuit sampling | National Science Review | Paper | Research | 10.1093/nsr/nwae317 | - | https://pmc.ncbi.nlm.nih.gov/articles/PMC11881702/ | Published online 12 September 2024; 2025 issue. |
 | zhong-2020-jiuzhang | Zhong et al. | 2020 | Quantum computational advantage using photons | Science | Paper | Research | 10.1126/science.abe8770 | arXiv:2012.01625 | https://arxiv.org/abs/2012.01625 | - |
 | zwiebach-2013-805 | Zwiebach | 2013 | 8.05 Quantum Physics II, Fall 2013: Lecture Notes | MIT OpenCourseWare | Lecture notes | University | - | - | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/pages/lecture-notes/ | - |
 | zwiebach-2016-804 | Zwiebach | 2016 | 8.04 Quantum Physics I, Spring 2016: Lecture Notes | MIT OpenCourseWare | Lecture notes | University | - | - | https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/pages/lecture-notes/ | - |
@@ -1205,8 +1211,8 @@ Rules:
 | hypothesis-testing | khatri-2020-principles | Section 5.3, Quantum Hypothesis Testing | https://arxiv.org/abs/2011.04672v3 |
 | hypothesis-testing | audenaert-2007-chernoff | Full paper: quantum Chernoff bound | https://arxiv.org/abs/quant-ph/0610027v1 |
 | shannon-entropy | ocw-2008-entropy | Chapter 5, Section 5.6, Information | https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/9921b96adbff86032bdf478cabe5d187_MIT6_050JS08_chapter5.pdf#page=7 |
-| shannon-entropy | ocw-2008-entropy | Chapter 5, Section 5.8, Efficient Source Coding | https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/9921b96adbff86032bdf478cabe5d187_MIT6_050JS08_chapter5.pdf#page=9 |
-| shannon-entropy | preskill-2016-shannon | Section 10.1.1, Shannon entropy and data compression | https://arxiv.org/abs/1604.07450v5 |
+| shannon-entropy | duchi-2023-information | Section 2.4.2, Theorems 2.4.2 and 2.4.3 (Kraft-McMillan and entropy bound) | https://web.stanford.edu/class/stats311/lecture-notes.pdf#page=36 |
+| shannon-entropy | shannon-1948-communication | Sections 9–10, binary code construction and worked example | https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=17 |
 | von-neumann-entropy | aaronson-2018-qclec | Section 11.2, Von Neumann Entropy | https://www.scottaaronson.com/qclec.pdf#page=77 |
 | von-neumann-entropy | preskill-2016-shannon | Section 10.2, Von Neumann Entropy | https://arxiv.org/abs/1604.07450v5 |
 | von-neumann-entropy | wilde-qit | Section 11.1, Quantum Entropy | https://arxiv.org/abs/1106.1445v8 |
@@ -1570,6 +1576,7 @@ Rules:
 | qccd | bruzewicz-2019-ions | Section IV.A, Architectures for scaling | https://arxiv.org/abs/1904.04178 |
 | neutral-atoms | henriet-2020-neutral | Section 2.1, Operating an atomic qubit register | https://quantum-journal.org/papers/q-2020-09-21-327/pdf/#page=4 |
 | neutral-atoms | saffman-2010-rydberg | Section I, Introduction | https://arxiv.org/abs/0909.4777 |
+| neutral-atoms | manetsch-2024-tweezer | Abstract, large-scale array and scope of demonstrated control | https://arxiv.org/abs/2403.12021 |
 | rydberg | saffman-2010-rydberg | Section III.A, Blockade interaction | https://arxiv.org/abs/0909.4777 |
 | rydberg | henriet-2020-neutral | Section 2.2, Quantum processing with atomic qubits | https://quantum-journal.org/papers/q-2020-09-21-327/pdf/#page=7 |
 | atom-arrays | henriet-2020-neutral | Section 2.1.1, Register loading | https://quantum-journal.org/papers/q-2020-09-21-327/pdf/#page=5 |
@@ -1577,7 +1584,7 @@ Rules:
 | atom-arrays | manetsch-2024-tweezer | Full paper: 6100-atom array | https://arxiv.org/abs/2403.12021 |
 | photonic | obrien-2007-optical | Full paper: optical quantum computing | https://arxiv.org/abs/0803.1554 |
 | photonic | slussarenko-2019-photonic | Section I.A, Optical quantum computing | https://arxiv.org/abs/1907.06331 |
-| photonic | slussarenko-2019-photonic | Section III, Quantum computing | https://arxiv.org/abs/1907.06331 |
+| photonic | knill-2001-linear | Full paper: optical computing with auxiliary photons, measurement and feedback | https://arxiv.org/abs/quant-ph/0006088 |
 | photon-hardware | slussarenko-2019-photonic | Section II, Photon technology | https://arxiv.org/abs/1907.06331 |
 | photon-hardware | kok-2007-loqc | Section IV, Realistic optical components | https://arxiv.org/abs/quant-ph/0512071 |
 | linear-optics | kok-2007-loqc | Section II, A new paradigm for optical quantum computing (KLM) | https://arxiv.org/abs/quant-ph/0512071 |
@@ -1614,6 +1621,7 @@ Rules:
 | modularity | bravyi-2022-future | Section III.B, Supporting hardware (types of modularity) | https://arxiv.org/abs/2209.06841 |
 | nisq | preskill-nisq | Section 4, The NISQ era unfolds | https://quantum-journal.org/papers/q-2018-08-06-79/pdf/#page=4 |
 | nisq | hagar-2024-quantcomp | Section 4, Realisations | https://plato.stanford.edu/entries/qt-quantcomp/#Real |
+| nisq | google-2024-threshold | Full paper: below-threshold memory, not a universal protected computer | https://arxiv.org/abs/2408.13687 |
 | error-mitigation | ibm-course-useqc | Quantum computing context: Error correction versus error mitigation | https://quantum.cloud.ibm.com/learning/en/courses/use-a-qc-today/quantum-computing-context#error-correction-versus-error-mitigation |
 | error-mitigation | ibm-course-toolsadvantage | Error mitigation: Overview of error mitigation techniques | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-mitigation#overview-of-error-mitigation-techniques |
 | error-mitigation | cai-2023-mitigation | Section II.A, Concepts and terminology | https://arxiv.org/abs/2210.00921 |
@@ -1626,13 +1634,14 @@ Rules:
 | physical-vs-logical | dewolf-notes | Section 21.4, Quantum error-correcting codes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=197 |
 | physical-vs-logical | ibm-course-business | Quantum technology: Error correction | https://quantum.cloud.ibm.com/learning/en/courses/quantum-business-foundations/quantum-technology#error-correction |
 | repetition-code | watrous-2025-understanding | Repetition codes: Encoding qubits | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes#encoding-qubits |
-| repetition-code | eczoo | Quantum repetition code: Description | https://errorcorrectionzoo.org/c/quantum_repetition#description |
+| repetition-code | watrous-2025-understanding | Modified repetition code for phase-flip errors | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes#modified-repetition-code-for-phase-flip-errors |
 | repetition-code | ibm-course-toolsadvantage | Error correction II: 1.2 The three-qubit repetition code | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-correction-ii#12-a-worked-example-the-three-qubit-repetition-code |
 | syndrome | watrous-2025-understanding | Repetition code revisited: Syndromes | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/repetition-code-revisited#syndromes |
 | syndrome | watrous-2025-understanding | Repetition codes: Bit-flip errors | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes#bit-flip-errors |
 | syndrome | gottesman-2009-intro | Section 2.1, The nine-qubit code | https://arxiv.org/abs/0904.2557 |
 | code-distance | watrous-2025-understanding | Stabilizer codes: Distance of a stabilizer code | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes#distance-of-a-stabilizer-code |
 | code-distance | gottesman-2009-intro | Section 2.2, General properties of QEC codes | https://arxiv.org/abs/0904.2557 |
+| code-distance | watrous-2025-understanding | Stabilizer codes: 5-qubit code | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes#5-qubit-code |
 | error-discretization | watrous-2025-understanding | Discretization of errors | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/discretization-of-errors |
 | error-discretization | dewolf-notes | Section 21.3, Quantum errors | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=196 |
 | error-discretization | gottesman-2009-intro | Section 2.2, General properties of QEC codes | https://arxiv.org/abs/0904.2557 |
