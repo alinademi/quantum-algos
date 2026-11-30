@@ -1,0 +1,41 @@
+---
+description: "Learn continuous-time quantum noise through the Markovian Lindblad master equation, relaxation and dephasing."
+answer: "The Gorini–Kossakowski–Sudarshan–Lindblad equation generates a time-homogeneous Markovian completely positive trace-preserving semigroup. Its dissipative terms describe effects such as energy relaxation (T1) and coherence loss (T2)."
+myth:
+  claim: "The Schrödinger equation alone models a noisy qubit with energy loss."
+  truth: "A closed-system Schrödinger evolution is unitary. An open qubit can lose population and coherence to its environment, requiring a channel or a master equation."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/open-systems.ts';
+
+<Depth level="kid">
+
+A spinning toy slowly loses its energy to the air. A quantum coin can also lose its energetic state, and the direction of its wave can fade. Those two kinds of fading have clocks called T1 and T2. A simple model assumes the surroundings have no useful memory of the coin’s earlier motion. Other kinds of surroundings may need a different model.
+
+</Depth>
+
+<Depth level="student">
+
+An open qubit interacts with its environment. In a memoryless noise model, population in the excited state decays as exp(−t/T1). Off-diagonal coherence decays as exp(−t/T2). For zero-temperature relaxation and extra pure dephasing, 1/T2=1/(2T1)+1/Tφ. For the initial |+⟩ with T1=2 time units and no pure dephasing, at time 2 the excited probability is about 0.184 and the off-diagonal magnitude about 0.303. This continuous-time model assumes fixed rates and Markovian dynamics.
+
+</Depth>
+
+<Depth level="engineer">
+
+For time-independent H and Lindblad operators Lⱼ, the GKSL generator (Gorini, Kossakowski and Sudarshan 1976; Lindblad 1976) is
+
+$$
+\dot\rho=-i[H,\rho]+\sum_j\left(L_j\rho L_j^\dagger-\tfrac12\{L_j^\dagger L_j,\rho\}\right).
+$$
+
+Here ħ=1 and the curly bracket denotes the anticommutator. It is the generator form for a continuous CPTP semigroup in finite dimensions. Deriving constant rates from a microscopic bath often uses weak coupling, a short bath correlation time and a secular approximation; non-Markovian environments need not fit this model. See [Manzano (2020)](https://arxiv.org/abs/1906.04478) and [Lidar §IX](https://arxiv.org/pdf/1902.00967v2#page=45). Set H=0, $L_1=\sqrt{\gamma_1}|0\rangle\langle1|$ and $L_\phi=\sqrt{\gamma_\phi/2}Z$. Then ρ₁₁(t)=ρ₁₁(0)exp(−γ₁t), ρ₀₁(t)=ρ₀₁(0)exp[−(γ₁/2+γφ)t]. Thus T1=1/γ₁, Tφ=1/γφ (infinite if γφ=0), and T2=1/(γ₁/2+γφ). The lab solves this constant-rate zero-temperature model for initial |+⟩.
+
+</Depth>
+
+<Lab title="Evolve a noisy qubit" intro="Change elapsed time and pure-dephasing strength while keeping T1=2." model="Exact simulation" notShown="Exact solution of the specified Markovian master equation; no laboratory data, bath memory, heating or Hamiltonian dynamics.">
+  <Guess {...guess} />
+  <MathLab id="open-systems" lab={mathLab} />
+</Lab>
