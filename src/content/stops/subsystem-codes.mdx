@@ -1,0 +1,55 @@
+---
+description: "Learn how a code can keep some of its qubits as free gauge qubits, so that its checks are small, and see this in the Bacon-Shor code."
+answer: "A subsystem code adds a gauge group of Pauli operators that need not commute. The stabilizers are its center, so they act on the code but not on the information. Errors that only turn the gauge qubits are harmless. The Bacon-Shor code on an m × m grid has k = 1, (m − 1)² gauge qubits and distance m. Its weight-2 gauge checks give the weight-2m stabilizers by multiplying outcomes."
+myth:
+  claim: "A code with fewer stabilizer checks must protect the qubit less."
+  truth: "The 3 × 3 Bacon-Shor code has 4 independent stabilizers, and the Shor code has 8. Both encode one qubit with distance 3. The other four operators are gauge operators, and an X X error on two neighbouring qubits flips no check and leaves the encoded qubit unchanged."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/subsystem-codes.ts';
+
+<Depth level="kid">
+
+Imagine a page that carries one secret, and the page is also covered with doodles. You do not care how the doodles change. You can smudge them and redraw them, and the secret is still safe, because it is kept in a part of the page that the doodles do not touch.
+
+A subsystem code works like that. It spreads the secret over many qubits. The same qubits also carry extra quantum parts that hold no secret, called gauge qubits. They are not separate physical qubits. They are a part of the state that is free to change. Disturbing it does no harm. Because the doodle part is allowed to change, the checks that guard the secret can be small ones that look at only two qubits at a time. Small checks are easier to build than big ones.
+
+The picture breaks in one place. Doodles on paper are only paper, but the gauge qubits are quantum, and two small checks can disturb each other. You cannot read all of them at once and get firm answers. Only some combinations of the small checks are steady, and those combinations are what guard the secret.
+
+</Depth>
+
+<Depth level="student">
+
+In a [stabilizer code](/learn/stabilizers/) all checks commute, so you can read them all at once. A **subsystem code** starts from a bigger set of Pauli operators, the **gauge group**. Gauge operators need not commute with each other. The ones that commute with all the rest are the **stabilizers**. The qubits split into three parts: the information (logical qubits), the gauge qubits, and the part that the stabilizers read out. An error that only changes the gauge qubits is harmless.
+
+The **Bacon-Shor code** lives on an m × m grid of qubits. Its gauge generators have weight 2. A horizontal X X acts on two qubits side by side in a row. A vertical Z Z acts on two qubits one above the other in a column. If a horizontal X X and a vertical Z Z share one qubit, they anticommute.
+
+For m = 3 there are 9 qubits and 12 gauge generators. 16 pairs of them anticommute. The stabilizers have weight 6: X on two neighbouring columns, and Z on two neighbouring rows. There are 2(m − 1) = 4 of them, so 9 − 4 = 5 qubits are left. One is the logical qubit and 4 = (m − 1)² are gauge qubits. The logical Z is Z on a whole row and the logical X is X on a whole column. Each has weight 3, so the distance is 3.
+
+You never have to measure a weight-6 operator. Measure the three horizontal X X gauge operators of the two neighbouring columns, one in each row, and multiply the three outcomes. This is the X-type stabilizer on those two columns. The same works for Z. The cost is that you need more small measurements, and a wrong outcome in any one of them gives a wrong product.
+
+If you decide to fix the six vertical Z Z gauge operators as stabilizers, you get the [Shor code](/learn/shor-code/): its three blocks of three qubits are the three columns. Gauge freedom is the choice not to fix them.
+
+</Depth>
+
+<Depth level="engineer">
+
+A **Pauli subsystem code** on $n$ qubits is defined by a gauge group $\mathcal G$, a subgroup of the Pauli group that may be non-abelian. Its center, up to phase, is the stabilizer group $\mathcal S=Z(\mathcal G)$, which is abelian with $-I\notin\mathcal S$. Let $s$ be the number of independent generators of $\mathcal S$. The quotient $\mathcal G/\mathcal S$ is a symplectic space of dimension $2g$, where $g$ is the number of gauge qubits. The Hilbert space factorizes as $\mathcal H\cong\mathcal H_S\otimes\mathcal H_L\otimes\mathcal H_G$ with $\dim\mathcal H_S=2^s$, and $k=n-s-g$ is the number of logical qubits. The information is in $\mathcal H_L$. The syndrome is read from $\mathcal S$ and the gauge qubits are free. This is the stabilizer formalism of [Poulin (2005)](https://arxiv.org/abs/quant-ph/0508131). Pauli errors in $\mathcal G$ act trivially on the logical subsystem $\mathcal H_L$ (they can change $\mathcal H_G$) and are harmless. A Pauli that anticommutes with some element of $\mathcal S$ is detected. The **distance** is the smallest weight of an element of $C(\mathcal S)\setminus\mathcal G$, the centralizer of $\mathcal S$ minus the gauge group (a dressed logical operator).
+
+**Bacon-Shor.** [Bacon (2006)](https://arxiv.org/abs/quant-ph/0506023) introduced the code on an $m\times m$ grid. Index the qubits by row and column $(r,c)$. The gauge group is generated by the $m(m-1)$ operators $X_{r,c}X_{r,c+1}$ and the $m(m-1)$ operators $Z_{r,c}Z_{r+1,c}$. A horizontal and a vertical generator share at most one qubit, so they anticommute exactly when they share one. There are $4(m-1)^2$ such pairs. The stabilizers are $\prod_r X_{r,c}X_{r,c+1}$ (X on columns $c$ and $c+1$) and $\prod_c Z_{r,c}Z_{r+1,c}$ (Z on rows $r$ and $r+1$), so $s=2(m-1)$ with weight $2m$. Then $g=(m-1)^2$, $k=n-s-g=1$, and one choice of logical operators is $\bar Z=Z$ on a row and $\bar X=X$ on a column. They overlap in one qubit, so they anticommute. The code has distance $m$: an operator in $C(\mathcal S)\setminus\mathcal G$ has an X part or a Z part that is itself in $C(\mathcal S)\setminus\mathcal G$, and the lab finds the smallest one by exhaustive search. So it is a $[[m^2,1,(m-1)^2,m]]$ subsystem code, with $n$, $k$, $g$ and $d$ in that order ($m=3$ gives $[[9,1,4,3]]$, $m=2$ gives $[[4,1,1,2]]$).
+
+**Syndrome from gauge measurements.** The eigenvalue of an X-type stabilizer is the product of the $m$ commuting outcomes of the row operators $X_{r,c}X_{r,c+1}$, and likewise for Z. After the Z gauge operators are measured, the individual X gauge outcomes are random (the gauge qubits are rescrambled), but their products are not. The logical information is never read. This gives weight-2 measurements with nearest-neighbour two-qubit operations instead of weight-$2m$ checks. [Aliferis and Cross (2007)](https://arxiv.org/abs/quant-ph/0610063) use this to give fault-tolerant error correction without entangled ancillas, and prove a lower bound of $1.94\times10^{-4}$ on the quantum accuracy threshold for adversarial stochastic noise (their Table I). This number is for the concatenated $5\times5$ Bacon-Shor code ($[[25,1,5]]$ at each level), not for a single code block. It is a rigorous lower bound for their scheme, not an estimate of the best possible threshold.
+
+**Gauge fixing.** Choosing $\mathcal G'$ with $\mathcal G\supset\mathcal G'\supset\mathcal S$ and adding some gauge operators to the stabilizers changes the code without changing the logical operators' action. For $m=3$, adding the six vertical $Z_{r,c}Z_{r+1,c}$ to the four stabilizers gives eight commuting generators: the [Shor code](/learn/shor-code/), with the columns as its blocks (the lab's tests check this against the CSS description). The Bacon-Shor code keeps those operators as gauge.
+
+**What gauge freedom buys and costs.** It buys checks of low weight, so the circuits are simpler. It costs reading each stabilizer from $m$ outcomes, so a measurement error in one outcome flips the inferred stabilizer and repeated rounds are needed, and the stabilizer weight $2m$ grows with the distance. The $m\times m$ family alone has no threshold: with independent noise, a larger $m$ is not always better, and the best $m$ is finite and depends on the error rate ([Napp and Preskill 2013](https://arxiv.org/abs/1209.0794), Sec. 3). A threshold needs concatenation, as above. The rate is $1/m^2$, the same order as the [surface code](/learn/surface-code/) uses data qubits for the same distance. The lab shows exact small cases: no noise model, decoder or threshold. See [CSS codes](/learn/css-codes/) for the class this code belongs to, and [fault tolerance](/learn/fault-tolerance/) for the conditions that a scheme must meet.
+
+</Depth>
+
+<Lab title="Gauge, stabilizers and errors in Bacon-Shor" intro="Choose the grid size and an error. See the counts of stabilizers, gauge qubits and logical qubits, the distance, which checks flip, and whether the error is detected, harmless, or an undetected logical error." model="Math calculation" notShown="Noise, decoding, measurement errors, how the gauge operators are scheduled and any threshold. The checks are exact arithmetic over the two-element field. The distance is an exhaustive search over errors of one type.">
+  <Guess {...guess} />
+  <MathLab id="subsystem-codes" lab={mathLab} />
+</Lab>
