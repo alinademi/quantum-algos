@@ -14,7 +14,7 @@ test('explicit CNOT truth table, target marginals, pure-state overlaps',()=>{
  for(const v of all()){
   const r=out(v),p=v.state==='zero'?1:v.state==='one'?0:.5,probs=r['Output basis probabilities'].split(', ').map(Number);
   [p,0,0,1-p].forEach((x,i)=>close(probs[i],x));close(probs.reduce((a,b)=>a+b),1);
-  const expected=p===.5?.5:1;close(+r['A fidelity to input'],expected);close(+r['B fidelity to input'],expected);assert.equal(r['Perfect copies?'],p===.5?'No':'Yes');
+  const expected=p===.5?.5:1;close(+r['A fidelity to input, ⟨ψ|ρ_A|ψ⟩'],expected);close(+r['B fidelity to input, ⟨ψ|ρ_B|ψ⟩'],expected);assert.equal(r['Perfect copies?'],p===.5?'No':'Yes');
  }
  assert.equal(guess.choices[guess.answer],'No');
 });
