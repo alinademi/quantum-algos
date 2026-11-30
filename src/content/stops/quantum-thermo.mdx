@@ -1,0 +1,35 @@
+---
+description: "Connect information erasure to heat, and understand thermal resources for small quantum systems."
+answer: "Quantum thermodynamics studies energy, entropy and work in systems with quantum states. Landauer’s principle sets a minimum heat cost kBT ln 2 for reversible isothermal erasure of an unknown unbiased degenerate bit; quantum thermal resource theories constrain allowed transitions."
+myth:
+  claim: "Every quantum gate must generate at least kBT ln 2 of heat."
+  truth: "Landauer’s bound applies to logically irreversible erasure under stated assumptions. Reversible gates do not individually require that heat cost."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/quantum-thermo.ts';
+
+<Depth level="kid">
+
+A bag with an unknown coin has one bit of uncertainty. Forcing it to a fixed side removes that uncertainty, and a heat bath must take it away in an ideal reset. The warmer the bath, the higher the minimum heat cost. A tiny quantum engine has discrete energy steps and may have waves between levels; the usual large-machine rules alone do not decide every allowed tiny transition.
+
+</Depth>
+
+<Depth level="student">
+
+Reset an initially unknown fair bit with equal-energy logical states to a fixed value, in contact with a bath at temperature T. In the reversible isothermal limit, the heat dumped is at least kBT ln 2. At 300 K that is about 2.87×10⁻²¹ J for one bit. A biased bit has lower entropy and a lower ideal reset cost if its bias is known. Thermal resource theories use Gibbs states as free states and energy-preserving operations with thermal ancillas as free operations. Small quantum engines can have fluctuations and coherences; the second law still applies, and extra quantum constraints may matter.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a bit with degenerate logical energies, no side information and initial Bernoulli weight p, entropy loss on perfect reset is $k_B\ln2\,h_2(p)$ in thermodynamic units. For an initially uncorrelated bath at temperature T and a cyclic control protocol with the bit Hamiltonian restored, heat into the bath satisfies $Q_{\mathrm{bath}}\ge k_BT\ln2\,h_2(p)$, with the reversible limit attainable ideally. Landauer (1961); see [Goold et al., Example 3](https://arxiv.org/pdf/1505.07835v3#page=16). For thermal operations at fixed temperature, the free state for Hamiltonian H is the Gibbs state γ=e^(−H/(kBT))/Z, with Z the partition function; free operations append Gibbs ancillas, apply total-energy-conserving unitary dynamics and discard systems. The ordinary nonequilibrium free energy F=tr(Hρ)−kBT ln2 S(ρ) cannot increase under such operations, but finite-system transitions can need additional free-energy and coherence constraints. [Brandão et al. (2013)](https://arxiv.org/abs/1111.3882) treat states out of thermal equilibrium; [Goold et al., Sec. VI](https://arxiv.org/pdf/1505.07835v3#page=24) discuss quantum thermal machines. No machine can evade the thermodynamic laws through coherence alone. The lab computes only the ideal reset heat bound, not engine efficiency or actual device power.
+
+</Depth>
+
+<Lab title="Heat cost of resetting a bit" intro="Change temperature, initial bias and number of independent bits to calculate the reversible heat lower bound." model="Math calculation" notShown="Perfect reset of known independent degenerate-bit distributions, no memory, correlations or actual heat measurements.">
+  <Guess {...guess} />
+  <MathLab id="quantum-thermo" lab={mathLab} />
+</Lab>
