@@ -1,0 +1,55 @@
+---
+description: "Learn what the first small algorithms on error-corrected and error-detected qubits showed, what they did not show, and why they are not yet useful advantage."
+answer: "Experiments from 2022 to 2026 ran small algorithms on logical qubits: a logical T gate and CNOT on a [[7,1,3]] code, QAOA with an error-detecting code, and QAOA and HHL on up to 12 logical qubits with fault-tolerant gadgets. In several of them the encoded runs beat unencoded ones, partly by discarding runs with detected faults. The Steane QAOA and HHL runs were only near break-even. They use few logical qubits and a fixed small code distance. None claims a computation beyond what a classical computer can do."
+myth:
+  claim: "If an algorithm runs on error-corrected qubits, it is fault-tolerant computation and the noise problem is solved."
+  truth: "The 2026 QAOA and HHL runs used fault-tolerant gadgets, but the authors say this does not make the whole computation fault tolerant. Their results were near break-even with unencoded runs, with a fixed distance-3 code, on 5 to 12 logical qubits."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/ft-algorithm-demos.ts';
+
+<Depth level="kid">
+
+Imagine a company that wants to build a bridge, and first builds small model bridges to test its safety plan. A model bridge shows that the plan works for that model. A few models also show that the plan does not make the bridge worse. But no model can carry a train, and a plan that works on a model might still fail on a bigger bridge.
+
+The first small algorithms on protected qubits are like those models. They run a real, tiny program on qubits that are protected by a code. They show that the pieces work together: the protection, the special gates and the feedback. Some beat the same program without protection, often by throwing away bad runs. The newest ones are only about as good, not yet much better.
+
+The picture breaks in two places. A model bridge never throws away a bad day, but some quantum experiments do: if a check shows a mistake, they discard that run and start again. And tiny programs on a dozen qubits are easy for an ordinary computer, so they cannot show a quantum advantage.
+
+</Depth>
+
+<Depth level="student">
+
+A **logical qubit** is quantum information stored across many physical qubits by a code (see [logical qubits](/learn/logical-qubits/)). **Break-even** means the encoded version of a task does at least as well as the same task on bare physical qubits. A demo should say which task and which measure.
+
+Four demos show how far the field has come. In 2022, a trapped-ion team encoded two logical qubits in the seven-qubit color code and did a logical CNOT, made a logical magic state, and used it for a logical T gate ([Postler et al. 2022](https://arxiv.org/abs/2111.12654)). In 2023, a neutral-atom team ran circuits on up to 48 logical qubits, but with a code that only detects errors ([Bluvstein et al. 2023](https://arxiv.org/abs/2312.03982)). In 2024, a trapped-ion team ran QAOA with a detection code on up to 20 logical qubits, and encoding helped ([He et al. 2024](https://arxiv.org/abs/2409.12104)). In 2026, a trapped-ion team ran QAOA and HHL with the Steane code, using only fault-tolerant gadgets ([Perlin et al. 2026](https://arxiv.org/abs/2603.04584)), on 5 to 12 logical qubits.
+
+What is shown: the parts of fault-tolerant computing work together. What is not: any of these runs does something a classical computer cannot. A 12-qubit state needs only 2¹² = 4096 numbers. The 48-qubit circuits of 2023 were built so that their ideal results can still be computed classically with a structured method. The logical qubit counts are small and the code is fixed. The error-detection runs beat unencoded runs, but they discard runs. The Steane QAOA and HHL runs were near break-even.
+
+Discarding runs is one reason the picture is not simple. A code that only detects errors cannot fix them. It throws away runs in which a fault was seen. In the lab, with 2132 gates that each fail with chance 0.001, and a code that sees every fault, only 11.85% of runs have no fault. You need 8.44 runs for each one you keep. With more gates this falls exponentially, as in [mitigation limits](/learn/mitigation-limits/).
+
+</Depth>
+
+<Depth level="engineer">
+
+Each case study below lists the device, the code, what was shown, and the status of the comparison. All claims are those of the papers.
+
+**Postler et al. (Nature 2022).** A trapped-ion processor. Two logical qubits in the seven-qubit color code, which has the parameters of the [Steane code](/learn/steane-code/), $[[7,1,3]]$. A logical CNOT, fault-tolerant preparation of a logical magic state, and a logical T gate by teleporting that state, using flag qubits. The abstract reports a performance better than a non-fault-tolerant implementation. It does not claim break-even with unencoded qubits or a scaling in distance ([Postler et al. 2022](https://arxiv.org/abs/2111.12654)).
+
+**Bluvstein et al. (arXiv 2023, Nature 2024).** A reconfigurable neutral-atom array with up to 280 physical qubits. Up to 48 logical qubits in sampling circuits built from $[[8,3,2]]$ code blocks, with 228 logical two-qubit gates and 48 logical CCZ gates, and simulations of fast scrambling. With error detection the encoded circuits beat the same circuits on physical qubits in their benchmarks. A distance-2 code cannot correct a general Pauli error, so detection means rejecting runs. In separate experiments, raising a surface code distance from 3 to 7 improved a two-qubit logic gate and color code preparation reached break-even fidelities ([Bluvstein et al. 2023](https://arxiv.org/abs/2312.03982)).
+
+**He et al. (arXiv 2024, Communications Physics 2025).** A trapped-ion processor, QAOA with the $[[k+2,k,2]]$ Iceberg error-detection code, up to 20 logical qubits. Encoding improved algorithmic performance over the unencoded circuit. The authors calibrate a model and extrapolate to hardware with lower error rates to find when QAOA could outperform the Goemans-Williamson algorithm. They do not claim that it does so now ([He et al. 2024](https://arxiv.org/abs/2409.12104)).
+
+**Perlin et al. (arXiv March 2026, Physical Review X 2026).** Quantinuum H2 and Helios trapped-ion processors, $[[7,1,3]]$ Steane code, and only fault-tolerant gadgets: a logical T gate with infidelity $2.7(4)\times10^{-3}$, mid-circuit measurement with feedback, repeat-until-success state preparation. QAOA runs: for 5 and 6 logical qubits, performance improved as QAOA layers and T gates grew; up to 8 logical qubits and 9 logical T gates the encoded runs performed like unencoded ones; the largest run, 12 logical (97 physical) qubits and 2132 physical two-qubit gates, still beat random guessing. The problems were low-autocorrelation binary sequences and a portfolio-optimization instance, which the authors call highly simplified and built in a non-scalable way. HHL was run for a Poisson equation on a periodic lattice of four points, with discarded shots (the eigenvalue register is post-selected). The authors state that the gadgets do not make the whole computation fault tolerant, and describe the result as near break-even. They suggest that hardware upgrades could allow performance beyond break-even, which is not shown ([Perlin et al. 2026](https://arxiv.org/abs/2603.04584)). It is published: Physical Review X 16, 041048 (19 November 2026), open access (CC BY).
+
+**Why this is not useful advantage.** First, scale: at 5 to 12 logical qubits a state vector has at most $2^{12}$ amplitudes. The 48-logical-qubit circuits of Bluvstein et al. are larger, but they were built so that bitstring probabilities can be computed classically by a structured tensor method, and the authors say they are approaching the edge of exact simulation (their Fig. 5d), not beyond it. Postler et al. show gates and a magic state, not an algorithm. Second, no scaling: in these runs the code distance is fixed at 2 or 3 and the logical error rate does not fall as the code grows. The below-threshold scaling experiments are separate ones, see [logical qubits](/learn/logical-qubits/). Third, the algorithms: QAOA has no proven advantage ([QAOA](/learn/qaoa/)), and HHL needs state preparation and readout assumptions and has dequantization limits ([HHL](/learn/hhl/)). Fourth, discarding: detection codes and post-selection have a kept fraction that decays like $(1-p)^G$ for $G$ gates with fault chance $p$ when every fault is detected, which is the lab's toy model. A distance-2 code detects any single fault but can miss two, so the model gives the lowest kept fraction (the worst case for the kept fraction), while it is the best case for the accuracy of the kept runs. An error-correcting code does not discard runs for a detected fault, although repeat-until-success preparation still discards. What the demos do establish is a working stack: encoded non-Clifford gates, repeated correction and feedback on the same machine. See [early fault-tolerant phase estimation](/learn/early-ft-qpe/) for algorithms designed for such machines.
+
+</Depth>
+
+<Lab title="The cost of discarding runs" intro="Choose how many gates a run has and how often a gate fails. See how many runs survive if every fault is detected and every run with a fault is discarded." model="Resource model" notShown="Real codes, real error rates and what the papers measured. It does not model faults that go undetected, correlated or idle errors, or a decoder. Detecting every fault gives the lowest kept fraction and the best accuracy for kept runs. The gate counts 1132 and 2132 are those of two physical circuits in Perlin et al. 2026, but their error rates are not used.">
+  <Guess {...guess} />
+  <MathLab id="ft-algorithm-demos" lab={mathLab} />
+</Lab>
