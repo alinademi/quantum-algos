@@ -1,0 +1,45 @@
+---
+description: "Count the patterns in a row of bits and use base-two logs to find how many bits are needed."
+answer: "A row of n bits has 2^n possible strings. A base-two logarithm gives the power of two that yields a positive number; round up to get a whole number of bits for a count of patterns."
+myth:
+  claim: "For five different labels, round the base-two log down to get the number of bits."
+  truth: "Two bits give only four patterns, not five. Three bits give eight patterns, so three is the minimum."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/powers-and-logs.ts';
+
+<Depth level="kid">
+
+Start with an empty row of lamps. There is one way to have nothing there: the empty row. Add one lamp and each old pattern can end with the lamp off or on. The number of patterns doubles each time. Two lamps offer four patterns; three offer eight; four offer sixteen.
+
+A log is a way to undo repeated doubling. To get eight patterns from one, double three times, so the base-two log of eight is three. If you want five labels, two lamps are not enough but three are. The log of five lies between two and three. You need to round up, because you cannot add part of a lamp to label a pattern. The lamp picture counts only whole patterns, while real powers and logs also work with fractions. A real base-two log needs a number greater than zero.
+
+</Depth>
+
+<Depth level="student">
+
+Each [bit](/learn/binary/) has two possible values. If each of the n positions is available freely, the number of strings is $2^n$: multiply by two for each new bit. For three bits the strings run from 000 through 111, making eight. For zero bits there is one empty string.
+
+The base-two logarithm $\log_2 x$ is the power to which you raise two to obtain $x$, for positive real $x$. For example, $\log_2 8=3$ because $2^3=8$. Also $\log_2(1/2)=-1$, since a negative power divides instead of multiplying. There is no real base-two log of zero or of a negative number.
+
+A count of patterns is a positive integer. For five labels, $2^2=4<5<8=2^3$, so $2<\log_2 5<3$. The smallest number of whole bits is three. More generally it is the log rounded up (not rounded to the nearest integer or down).
+
+</Depth>
+
+<Depth level="engineer">
+
+For each integer $n\ge0$ the set of all n-bit strings is $\{0,1\}^n$. It has size $2^n$ by the product rule (Mathematics for Computer Science, Rule 14.2.1). Each unrestricted coordinate has two choices; the empty string gives $2^0=1$. The result assumes all strings are allowed. Restrict two bits to equal values and only 00 and 11 remain, rather than four strings.
+
+The function $x\mapsto2^x$ maps real numbers to strictly positive real numbers and is strictly increasing and onto that range. Its inverse is the real log, defined by $\log_2 y=x$ if and only if $2^x=y$ for $y>0$ (OpenStax, Precalculus §4.3). In particular $\log_2(2^n)=n$ and $2^{\log_2 y}=y$. The base matters. Zero and negative real inputs have no real logarithm to base two.
+
+For an integer count $M\ge1$, the least integer $n\ge0$ satisfying $2^n\ge M$ is $n=\lceil\log_2 M\rceil$, with the ceiling denoting the smallest integer no smaller than the argument. For $M=5$, capacity four is too small and capacity eight suffices, so $n=3$. For $M=1$, $n=0$. The lab computes powers and minimum bit counts exactly with integers; its decimal log for a non-power is numerical, to absolute tolerance $10^{-6}$.
+
+</Depth>
+
+Used in [multi-qubit states](/learn/multi-qubit/), where each extra qubit doubles the number of amplitudes, and in [classical simulation](/learn/classical-simulation/), where this determines the cost of storing a full state vector.
+
+<Lab title="Count patterns and undo doubling" intro="Choose a number of bits and a positive number of labels. See the exact capacity, its inverse log bound, and the minimum whole bits needed." model="Math calculation">
+  <MathLab id="powers-and-logs" lab={mathLab} />
+</Lab>
