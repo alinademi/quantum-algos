@@ -1,0 +1,69 @@
+---
+description: "Transfer a qubit's state with a shared Bell pair, two classical bits, and a correction at the receiver."
+answer: "Quantum teleportation transfers an unknown qubit state to a receiver using one shared Bell pair and two classical bits. It consumes the shared entanglement, does not copy the state, and cannot send information faster than light."
+myth:
+  claim: "Quantum teleportation sends the state instantly, without sending a message."
+  truth: "Without Alice's two classical bits, Bob's local state is maximally mixed for every possible input. He needs those bits to recover an arbitrary state."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/teleportation.ts';
+
+<Depth level="kid">
+
+Imagine you and a friend share a specially linked pair of quantum bits, one each. Later, someone gives you a third bit that holds a delicate unknown wave. You want your friend to have that wave, without taking the bit to them or learning the wave yourself.
+
+You do a joint operation on your two bits and read them. The result looks like one of four random labels: 00, 01, 10, or 11. Send that two-bit label to your friend by an ordinary message. It tells your friend which two adjustments to make to their bit, so their bit holds the original wave. Your original bit no longer holds it, and the special pair has been used up.
+
+Think of fixing a jumbled picture using a short label. But a normal picture can be copied and the label could carry information about it. Here the label is random and says nothing about the unknown wave, and only the very special quantum link makes the trick possible. Without the label, your friend's results look random no matter what wave you started with. The message must travel normally, no faster than light.
+
+</Depth>
+
+<Depth level="student">
+
+Alice has an unknown qubit $|\psi\rangle$ that she wants to send to Bob. They already share one [Bell pair](/learn/bell-states/) in the state $(|00\rangle+|11\rangle)/\sqrt{2}$, with one qubit each. In this lesson q0 is the unknown input, q1 is Alice's half of the pair, and q2 is Bob's half.
+
+1. Alice applies CNOT from q0 to q1, then a Hadamard gate to q0.
+2. She [measures](/learn/measurement/) q0 and q1 in the 0/1 basis. Call the two bits a and b, respectively. Each of the four outcomes has probability 1/4, whatever the input.
+3. She sends the two classical bits to Bob. If a = 1 he applies Z, which changes the sign of the $|1\rangle$ amplitude. If b = 1 he then applies X, which swaps the two amplitudes.
+
+As a concrete example, take $|\psi\rangle=|0\rangle$ and condition on the outcome 11. Bob's conditional state just before correction is $|1\rangle$. Z changes it to $-|1\rangle$ and X changes that to $-|0\rangle$. This is the original physical state: an overall minus sign is a global phase, which does not change any measurement probability. The same procedure works for any unit qubit, including complex amplitudes.
+
+The original unknown state is gone from Alice's measured bit, and one Bell pair has been consumed. Bob's qubit viewed without knowledge of the bits has equal odds for 0 and 1 in every measurement basis, for every input. Alice's two random bits by themselves reveal no amplitudes. Bob cannot get the original state on demand until he receives the bits, at or below light speed. The protocol assumes an ideal Bell pair, ideal gates, measurements, and reliable classical communication; it does not move matter.
+
+</Depth>
+
+<Depth level="engineer">
+
+Let $|\psi\rangle=\alpha|0\rangle+\beta|1\rangle$ be a unit ket on q0, so $|\alpha|^2+|\beta|^2=1$. Alice and Bob share $|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt 2$ on q1 and q2. With q0 leftmost, CNOT from q0 to q1 and then H on q0 turn the joint state into
+
+$$
+\frac12\sum_{a,b\in\{0,1\}} |ab\rangle\otimes X^b Z^a|\psi\rangle.
+$$
+
+Here a and b label the standard-basis results on q0 and q1. X is the Pauli bit flip, Z the Pauli sign flip, and exponent 0 means the identity I. Projecting onto Alice's bits ab gives an unnormalized Bob ket $X^bZ^a|\psi\rangle/2$. Its squared norm is exactly 1/4, by unitarity. The normalized branch at Bob is therefore $X^bZ^a|\psi\rangle$. The inverse correction is $Z^aX^b$; equivalently the lab uses $X^bZ^a$, applying Z first and then X. Since $XZ=-ZX$, this gives
+
+$$
+(X^bZ^a)(X^bZ^a)|\psi\rangle=(-1)^{ab}|\psi\rangle.
+$$
+
+Each branch restores the input up to global phase. For example with $|\psi\rangle=(3|0\rangle+4i|1\rangle)/5$ and ab = 11, the conditional Bob ket is $(-4i|0\rangle+3|1\rangle)/5$. After the correction in the lab it is $-|\psi\rangle$. The squared fidelity $F=|\langle\psi|\phi\rangle|^2$ with the corrected ket $|\phi\rangle$ is 1. By linearity the same correction acts as the identity channel on the input, preserving its correlations with another system if it was entangled.
+
+Before the classical bits arrive, Bob must average all four possibilities. Write $\rho=|\psi\rangle\langle\psi|$, and use the dagger for conjugate transpose. His reduced density operator is
+
+$$
+\rho_B=\frac14\sum_{a,b\in\{0,1\}}X^bZ^a\rho(X^bZ^a)^\dagger=\frac{I}{2}.
+$$
+
+Summing the terms with a = 0, 1 cancels off-diagonal entries; summing b = 0, 1 then averages the two diagonal entries. Thus every local measurement on Bob's system has an input-independent distribution until the classical information is available. Alice's two bits are also uniform and input-independent. Nothing has been copied: Alice's original qubit ends in the basis state $|a\rangle$, and the shared entanglement is spent. Ideal teleportation is qubit communication using one ebit (one shared Bell pair) and two classical bits, not faster-than-light transmission. Real noise and loss can reduce fidelity.
+
+See [Bennett et al. (1993), Eq. (5)](https://people.umass.edu/~bvs/teleportation_paper.pdf#page=2), which derives the protocol using the singlet Bell pair, and Watrous, Quantum teleportation, Protocol and Analysis, for the $|\Phi^+\rangle$ circuit used here.
+
+</Depth>
+
+<Lab title="Send a qubit state" intro="Choose Alice’s input and condition on two classical bits. Inspect the Bell pair and joint state, compare all four ideal outcome chances, and see what Bob has before and after he knows the bits and corrects his qubit." model="Exact simulation" notShown="Physical noise, losses, communication delays, or sampled measurement shots. The lab enumerates the ideal conditional branches for selected single-qubit input states.">
+  <Guess {...guess} />
+  <MathLab id="teleportation" lab={mathLab} />
+</Lab>
