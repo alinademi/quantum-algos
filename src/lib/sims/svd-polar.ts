@@ -1,6 +1,7 @@
+import { makeGuess } from '../guess.ts';
 // Bounded Gaussian integer inputs. The Gram matrix and its determinant are exact,
 // while singular values and vectors use floating arithmetic with stated tolerance.
-import { InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { g, adjoint, multiply, parseGaussianMatrix, type GMatrix } from './conjugate-transpose.ts';
 import { c, conj, scale, mul, inner, matMul, matVec, dagger, abs, I, type C, type Matrix } from '../quantum.ts';
 import { toNumeric, formatApprox, formatApproxMatrix } from './spectral-theorem.ts';
@@ -15,7 +16,7 @@ function checkShape(a:GMatrix):[number,number]{
   return [m,n];
 }
 export function parseSvdMatrix(text:string):GMatrix{
-  const a=parseGaussianMatrix(text);
+  const a=parseGaussianMatrix(text, "Matrix A");
   checkShape(a);
   return a;
 }
@@ -89,7 +90,7 @@ export function svd2(a:GMatrix){
 const numbers=(v:readonly number[])=>v.map(x=>formatApprox(c(x))).join(', ');
 export const mathLab:MathLab={
   controls:[
-    {key:'a',label:'Matrix A',initial:'0 2; 0 0',hint:'Enter 2 by 2 integers or real,imaginary pairs (2,-1); spaces between entries, semicolon between rows. Parts from -100 to 100.'},
+    {key:'a',label:'Matrix A',initial:'0 2; 0 0',hint:'Enter 2 by 2 integers or complex integers (2-i); spaces between entries, semicolon between rows. Parts from -100 to 100.'},
   ],
   run:({a:text})=>{
     const a=parseSvdMatrix(text),s=svd2(a),vh=dagger(s.v);
@@ -107,3 +108,12 @@ export const mathLab:MathLab={
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Singular values (approx.)")?.value;
+const guessChoices = ["4, 0", "2, 0", "0, 0"] as const;
+export const guess = makeGuess({
+  question: "What are the singular values of the starting matrix with only A₁₂ = 2 nonzero?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "With the starting A, A†A has eigenvalues 4 and 0; taking square roots gives singular values 2 and 0.",
+});

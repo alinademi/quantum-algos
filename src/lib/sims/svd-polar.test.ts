@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { c, add, sub, scale, mul, conj, tensor, norm2, abs, matMul, matVec, dagger, I, X, type Matrix, type State } from '../quantum.ts';
 import { g, type GMatrix } from './conjugate-transpose.ts';
 import { toNumeric, matrixGap, scaleMatrix } from './spectral-theorem.ts';
-import { singularValues, svd2, parseSvdMatrix, svdTolerance, mathLab } from './svd-polar.ts';
+import { guess, singularValues, svd2, parseSvdMatrix, svdTolerance, mathLab } from './svd-polar.ts';
 
 const near=(a:number,b:number)=>assert.ok(Math.abs(a-b)<=svdTolerance,`${a} != ${b}`);
 const close=(a:Matrix,b:Matrix)=>assert.ok(matrixGap(a,b)<=svdTolerance,JSON.stringify({a,b}));
@@ -92,4 +92,8 @@ test('invalid inputs; lab returns the actual matrix products',()=>{
   assert.equal(rows.find(x=>x.label.startsWith('Rank'))!.value,'1');
   assert.equal(rows.find(x=>x.label==='UΣV† (approx.)')!.value,'[0, 2] [0, 0]');
   assert.equal(rows.find(x=>x.label==='WP (approx.)')!.value,'[0, 2] [0, 0]');
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "2, 0");
 });
