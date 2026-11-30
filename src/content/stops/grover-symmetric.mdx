@@ -1,0 +1,67 @@
+---
+description: "Compare classical and quantum key search, including parallel work, ideal success probabilities and the cost of a real oracle."
+answer: "Grover reduces bounded-error exhaustive key search from Θ(N) to Θ(√N) black-box queries for a unique match among N keys, not to that many physical gates. A hash preimage has a similar generic search speedup; finding any hash collision is a different problem."
+myth:
+  claim: "Grover's algorithm makes AES-128 as easy to break as a classical 64-bit key."
+  truth: "It cuts the exponent of generic key search in the query model, but each quantum query needs a costly reversible cipher circuit and successive rounds must preserve coherence. Parallel speedup is weaker than for classical search."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/grover-symmetric.ts';
+
+<Depth level="kid">
+
+Imagine a locked chest with one matching key among many numbered keys. You can try them one by one. If there are 256 keys and you test them in a random order, on average you try a little more than 128 before finding the right one. A quantum search can build up the chance of selecting the right key in about twelve rounds. It does not open the chest with all keys at once. A machine has to do a special test for a match during each round, and the rounds build on each other.
+
+Four ordinary workers can split the keys and finish about four times as fast. Four quantum workers can also split the keys, but the number of rounds falls only from twelve to six in this toy example. More workers mean more work in total for the quantum search. The real test for an AES key, used to lock digital messages, is much harder than an ordinary chest lock and the quantum machine has to maintain its delicate wave pattern through many rounds. Doubling the length of a binary key brings the generic quantum search count back to roughly the old classical scale in the ideal model. It does not follow that half-sized keys and quantum searches cost the same in real life.
+
+A digital fingerprint of a message, called a hash, has a similar search shortcut if you try to find a message matching a chosen fingerprint. Finding any two messages with the same fingerprint is another game. Rather than replace all symmetric locks with a new kind, the US standards body NIST still includes AES with 128, 192 and 256-bit keys in its October 2026 guidance. Those are three levels of protection, not a promise that a lock can never break.
+
+</Depth>
+
+<Depth level="student">
+
+AES is a symmetric cipher: the same secret key controls encryption and decryption. Suppose an attacker knows enough matching plaintext and ciphertext pairs from a key to identify it uniquely. A test can encrypt each known plaintext with a candidate key and check the results. For an n-bit uniform key there are $N=2^n$ candidates. In a generic search with no information except this test, a classical algorithm can try keys without repetition. It needs $(N+1)/2$ tests on average to find and verify the unique key if it is uniformly distributed, or up to N tests.
+
+[Grover's algorithm](/learn/grover/) uses a coherent match test (an oracle that flips the sign of a matching key) and diffusion to increase the correct key's chance. Starting from an equal superposition, roughly $(\pi/4)\sqrt{N}$ rounds give high success for large N; each round counts as one phase-oracle query. Finding a unique mark with high constant probability has a proven quadratic query speedup, not a proven wall-clock speedup. For N = 256, twelve rounds give ideal success about 100%. More rounds can overshoot. In the same black-box model, an ordinary computer needs Θ(N) queries for constant success.
+
+Split N candidates equally among P workers. Classical search can ideally cut its rounds by a factor close to P. Quantum search in each of the smaller blocks uses about $(\pi/4)\sqrt{N/P}$ rounds per worker, giving only a $\sqrt P$ gain and about P times that many phase queries in total. In the lab four workers use six rounds each, 24 total, versus twelve for one worker. After either run, verify each candidate. The classical expected time assumes a uniform key; the quantum run has an ideal probability of success, not a guarantee for every setting.
+
+In the full black-box model AES-128 has $2^{128}$ keys and thus about $2^{64}$ quantum search rounds in order of magnitude, not $2^{64}$ inexpensive physical gates. Each round needs a reversible AES check and quantum error correction would add overhead. A hash preimage is finding an input with a chosen output; for an ideal h-bit hash, generic preimage search needs order $2^h$ classical evaluations or $2^{h/2}$ coherent evaluations with constant success on a domain containing enough candidates. Finding any pair with the same hash (a collision) has different costs. A classical birthday attack needs order $2^{h/2}$ evaluations, even without a quantum computer. See [collision finding](/learn/collision-finding/) for the quantum case.
+
+Longer keys and hash outputs increase generic quantum search cost. They are not a substitute for secure designs, and the generic search bound is not a security proof for AES or a hash. NIST IR 8547, October 2026, §4.1.3 and Table 6 place AES-128, AES-192 and AES-256 in security categories 1, 3 and 5, respectively. Thus a quantum search shortcut does not by itself require doubling every AES key.
+
+</Depth>
+
+<Depth level="engineer">
+
+Let $f(k)=1$ when key k maps each of the known plaintexts to the corresponding ciphertext, and assume exactly one such k among $N=2^n$ candidate keys. The ideal quantum access is the reversible phase oracle
+
+$$
+O_f|k\rangle=(-1)^{f(k)}|k\rangle.
+$$
+
+From the uniform superposition $|s\rangle=N^{-1/2}\sum_k|k\rangle$, one round is $(2|s\rangle\langle s|-I)O_f$. After j rounds the exact ideal success probability is
+
+$$
+p_j=\sin^2((2j+1)\theta),\qquad \theta=\arcsin(N^{-1/2}).
+$$
+
+A first-peak choice $j=\lfloor\pi/(4\theta)\rfloor$ is a nonnegative integer nearest the first continuous maximum $\pi/(4\theta)-1/2$ (ties are allowed). The black-box query complexity with bounded error (e.g. success at least $2/3$) is $\Theta(\sqrt N)$ quantum vs $\Theta(N)$ classical for large N, and both orders are optimal; see de Wolf, §§7.1–7.2 and §11.3 for the lower bound. A classical sequential search without replacement under a uniform key has expected $(N+1)/2$ tests until verified success. These are proven statements about unstructured oracle access, not lower bounds on cryptanalysis that exploits cipher structure. No assumption that AES is unconditionally secure follows from them.
+
+For P equal disjoint blocks, each containing $L=N/P$ candidates, precisely one block contains the mark. All P workers begin in separate uniform block states and use the same number j of rounds. After measuring and checking each candidate, the success probability of finding the right key is $\sin^2((2j+1)\arcsin(L^{-1/2}))$ because the other blocks have no mark. For large L and a near-peak run, query depth is $\Theta(\sqrt{N/P})$ and total phase queries are $\Theta(\sqrt{NP})$, with P classical candidate checks after the run. Classical search can use P simultaneous tests per batch; its worst-case depth is L and its expected depth under the uniform key is $(L+1)/2$. This is not a wall-clock comparison, and it compares a fixed-query quantum run with a classical algorithm stopped at success. Jaques et al. (2020), §2.3, describe the square-root depth gain and its optimal order for parallel black-box Grover search.
+
+The AES oracle requires reversible encryption of known plaintexts, a comparison to ciphertexts, a conditional sign flip, and uncomputation so the workspace does not spoil interference. Enough pairs must be used to reject accidental matches. Jaques et al. (2020), Table 8, estimate 109,820 T gates and logical circuit width 3,329 for one AES-128 oracle in their two-pair in-place MixColumn design. Those are circuit resource estimates, not device measurements or full attack costs; they omit the repeated-round count, diffusion and the physical overhead of quantum error correction. The generic query exponent alone cannot compare the cost of AES-128 quantum search to classical 64-bit key search.
+
+For a random h-bit hash function on a domain of at least order $2^h$ inputs, a specified output has expected density $2^{-h}$ among independent inputs. With a sufficiently large domain that contains a preimage with high probability, generic classical random search has order $2^h$ evaluations for constant success, and amplitude amplification with coherent hash queries gives order $2^{h/2}$. A collision asks instead for distinct inputs with equal output, regardless of its value. The classical birthday bound is $\Theta(2^{h/2})$ evaluations for constant probability; in the balanced r-to-one black-box model with $2^h$ output values, the [Brassard-Høyer-Tapp algorithm (1997)](https://arxiv.org/abs/quant-ph/9705002) finds a collision using $O(2^{h/3})$ expected evaluations, with a table of size of that order and coherent access to its comparison test. Neither ideal model certifies a particular hash's security. These are query costs, not gate counts.
+
+[NIST IR 8547, October 2026, §4.1.3 and Table 6](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25) assigns AES-128 to category 1, AES-192 to category 3 and AES-256 to category 5. NIST considers approved symmetric primitives with at least 128 bits of classical strength less vulnerable to known quantum attacks than traditional public-key schemes; it does not anticipate replacing these symmetric standards as part of the post-quantum migration (§2.1.3). Increasing key size raises the cost of exhaustive search, but security categories are not an assertion of a specific number of physical gates or years of attack time.
+
+</Depth>
+
+<Lab title="Split a toy key search" intro="Choose a key width, parallel workers and Grover rounds. Compare ideal probability, phase queries and classical expected check rounds. Exactly one key matches in the entire search space." model={["Ideal probabilities", "Resource model"]} notShown="The model counts phase-oracle queries and classical predicate checks, not gates, elapsed time or measurements on a device. It omits reversible AES and hash circuits, diffusion costs, hardware, communication and error correction.">
+  <Guess {...guess} />
+  <MathLab id="grover-symmetric" lab={mathLab} />
+</Lab>
