@@ -22,6 +22,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Science audit P1-06: geometric locality and code distance delimit the Bravyi–König theorem; magic-state injection is one route.
 - Science audit P1-05: ion heating names the one-sided spectrum and its two-sided conversion.
 - Science audit P1-04: states both error-correction gadget conditions and gate correctness.
 - Science audit P1-03: specifies the cat-controlled check, X parity readout and preparation verification; tests eigenspace coherence.
