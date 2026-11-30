@@ -1,0 +1,73 @@
+---
+description: "Write a complex number using its size and angle, and use Euler's formula to see why multiplying adds angles."
+answer: "Euler's formula says e to the power iθ equals cos θ + i sin θ for every real angle θ in radians. It writes any nonzero complex number as its positive size times this unit-length number. Multiplying nonzero complex numbers multiplies their sizes and adds their angles modulo a full turn."
+myth:
+  claim: "The angles of a complex product always add as ordinary numbers, without any wrapping."
+  truth: "The product of −1 and −1 is 1. Their principal angles are both π, but the principal angle of the product is 0, not 2π. Angles agree modulo 2π."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/euler-formula.ts';
+
+<Depth level="kid">
+
+An arrow from the center of a grid has a size and, unless it has zero size, a direction. We can describe a complex number that way instead of giving its across and up parts.
+
+Euler's formula gives a short way to write an arrow of length one that points at angle $\theta$ (in radians): $e^{i\theta}=\cos\theta+i\sin\theta$. Multiply it by the size $r$ to get $re^{i\theta}$, the same arrow at the right length.
+
+To multiply two nonzero complex numbers, multiply their sizes and add their turns. For example, the arrow $2i$ points straight up. The arrow $i$ has size one and points up too. Multiply them and the new arrow has size two and points left, so it is $-2$.
+
+A full extra turn gives the same arrow, so the angle is not unique. At zero there is no direction at all. These arrows are pictures of numbers, not hands on a real clock.
+
+</Depth>
+
+<Depth level="student">
+
+Every nonzero complex number $z=x+iy$ (with real $x,y$) has a positive modulus $r=\sqrt{x^2+y^2}$ and an angle $\theta$ in radians, called its argument. We can use its polar form, where the size and direction replace the horizontal and vertical parts. Euler's formula connects the two:
+
+$$
+z=r(\cos\theta+i\sin\theta)=re^{i\theta}.
+$$
+
+Adding a full turn changes the angle but not the number. When we multiply, the sizes multiply and the angles add:
+
+$$
+(2e^{i\pi/2})(e^{i\pi/2})=2e^{i\pi}=-2.
+$$
+
+This is $2i$ times $i$. In general the sum of the angles may need to wrap around a full turn to get the chosen angle for the product. Also, zero has modulus zero but no defined argument; assigning it a direction would be misleading.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $z=x+iy\in\mathbb C\setminus\{0\}$ with $x,y\in\mathbb R$, write $r=|z|=\sqrt{x^2+y^2}>0$. Euler's formula holds for every real $\theta$ in radians:
+
+$$
+e^{i\theta}=\cos\theta+i\sin\theta.
+$$
+
+It follows by separating even and odd powers in the absolutely convergent complex exponential series $e^w=\sum_{n=0}^\infty w^n/n!$ at $w=i\theta$, using the real sine and cosine series. Then
+
+$$
+z=re^{i\theta},\qquad x=r\cos\theta,\qquad y=r\sin\theta.
+$$
+
+The argument $\theta$ is determined up to integer multiples of $2\pi$; a common principal choice is $\operatorname{Arg}(z)\in(-\pi,\pi]$. This choice jumps at the negative real axis. If $r,s$ are positive reals and $\theta,\phi$ real angles, multiplying and applying the sine and cosine addition formulas gives
+
+$$
+(re^{i\theta})(se^{i\phi})=rs e^{i(\theta+\phi)}.
+$$
+
+Thus the moduli multiply and the arguments add modulo $2\pi$. The sum need not be the principal argument: both factors $-1$ have principal argument $\pi$, but their product $1$ has principal argument $0$. If a modulus is zero then the product is zero and its argument is undefined. The exponential expression still equals zero for every choice of angle when multiplied by zero.
+
+See OpenStax Precalculus 2e, section 8.5, and Aaronson's Introduction to Quantum Information Science lecture notes, equation (3.4).
+
+</Depth>
+
+Used in [phase](/learn/phase/) for amplitude direction, and the [quantum Fourier transform](/learn/qft/) for complex numbers on the unit circle.
+
+<Lab title="Multiply sizes and add angles" intro="Enter two complex numbers with integer parts. Compare exact multiplication with multiplication in polar form, including angles that wrap around." model="Math calculation">
+  <MathLab id="euler-formula" lab={mathLab} />
+</Lab>
