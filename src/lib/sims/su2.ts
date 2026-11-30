@@ -1,5 +1,6 @@
+import { makeGuess } from '../guess.ts';
 // Axis-angle SU(2) matrices and the corresponding 3D rotations.
-import { InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { c, mul, sub, expi, abs, matMul, dagger, matVec, fromBloch, bloch, type Matrix, type C } from '../quantum.ts';
 import type { Point3 } from './spherical-coordinates.ts';
 
@@ -89,3 +90,12 @@ export const mathLab:MathLab={
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Bloch vector after V")?.value;
+const guessChoices = ["≈ (0, 0, 1)", "≈ (1, 0, 0)", "≈ (-1, 0, 0)"] as const;
+export const guess = makeGuess({
+  question: "Rotate the starting Bloch vector around z by 360°. Where does the Bloch vector end up?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "At α = 360° the SU(2) matrix is −I, changing the ket by a global sign but leaving the Bloch vector unchanged.",
+});

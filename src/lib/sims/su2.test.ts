@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { c, add, sub, mul, scale, abs, I, X, Y, Z, H, S, T, RX, RY, RZ, P, expi, matMul, dagger, matVec, fromBloch, bloch, norm2, rng, type Matrix, type C } from '../quantum.ts';
-import { su2Matrix, normalizeAxis, rotateVector, det2, withPhase, rotationStudy, mathLab } from './su2.ts';
+import { guess, su2Matrix, normalizeAxis, rotateVector, det2, withPhase, rotationStudy, mathLab } from './su2.ts';
 import type { Point3 } from './spherical-coordinates.ts';
 import { runMathLab, defaults } from './math-lab.ts';
 
@@ -121,4 +121,8 @@ test('Lab display and input validation at both full turn endpoints and phase-equ
   for(const [key,value] of [['axis','0,0,0'],['axis','1,2'],['axis','1,2,101'],['axis','1,2,NaN'],
     ['alpha','721'],['theta','-1'],['theta','181'],['phi','-721'],['gamma','721'],['gamma',''],['alpha','1e2']])
     assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),[key]:value}),RangeError);
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "≈ (1, 0, 0)");
 });

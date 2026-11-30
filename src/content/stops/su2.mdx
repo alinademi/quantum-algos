@@ -7,14 +7,15 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/su2.ts';
+import { mathLab, guess } from '../../lib/sims/su2.ts';
 
 <Depth level="kid">
 
 Imagine an arrow from the center of a ball to a point on its surface. A pure qubit state has such a point on the surface; a mixed state is represented by an arrow ending inside the ball. Every unitary gate acting on one qubit turns this whole ball around some axis. For example, a quarter turn about the positive z axis takes the arrow pointing toward positive x to positive y.
 
-The numbers that describe the qubit are not quite like the arrow. In the special family of rotation rules called SU(2), keep turning around the same axis. After a full turn of $360^\circ$ both amplitudes have the opposite sign. Turn a second full turn, $720^\circ$ in total, and both amplitudes are back to their starting values.
+The numbers that describe the qubit are not quite like the arrow. In the special family of rotation rules called SU(2), keep turning around the same axis. The two special phase factors turn at half the arrow's speed, in opposite directions. One full turn of the arrow is therefore a half turn for both and flips their signs. After a full turn of $360^\circ$ both amplitudes have the opposite sign. Turn a second full turn, $720^\circ$ in total, and both amplitudes are back to their starting values.
 
 Both signs give the same arrow, because changing the overall sign of a state does not change its measurement odds. Other unitary matrices for the same turn can also add a common phase. We are turning a map of a quantum state, not spinning a little solid ball inside the qubit.
 
@@ -71,7 +72,7 @@ V(\hat n,\alpha)=e^{-i\alpha\hat n\cdot\sigma/2}
 =\cos(\alpha/2)I-i\sin(\alpha/2)\hat n\cdot\sigma .
 $$
 
-The Hermitian matrix $\hat n\cdot\sigma$ has squared matrix $I$ and trace zero, so its eigenvalues are $1,-1$. The two eigenvalues of $V$ are therefore $e^{-i\alpha/2},e^{i\alpha/2}$, giving unitarity and determinant one. The unit-axis assumption is essential for this cosine-sine form: replacing $\hat n$ with $(2,0,0)$ at $\alpha=\pi$ would produce $-2iX$, whose adjoint times itself is $4I$, not $I$.
+The Hermitian matrix $\hat n\cdot\sigma$ has squared matrix $I$ and trace zero, so its eigenvalues are $1,-1$. $V$ is diagonal in the orthonormal eigenbasis of $\hat n\cdot\sigma$. Its two eigenvalues are therefore $e^{-i\alpha/2},e^{i\alpha/2}$, giving unitarity and determinant one. The unit-axis assumption is essential for this cosine-sine form: replacing $\hat n$ with $(2,0,0)$ at $\alpha=\pi$ would produce $-2iX$, whose adjoint times itself is $4I$, not $I$.
 
 Conversely, a determinant-one two-by-two unitary has the form
 
@@ -105,5 +106,6 @@ See Aaronson's Introduction to Quantum Information Science lecture notes, sectio
 Used in [rotation gates](/learn/rotations/) and [single-qubit unitaries](/learn/single-qubit-unitary/) to turn the Bloch vector around an axis; the global phase does not shift the Bloch point.
 
 <Lab title="Compare spinor and 3D rotation" intro="Enter an axis and a rotation angle, choose the initial Bloch point and an extra global phase. Compare the SU(2) matrix and its action on the ket with the ordinary 3D rotation. Try 360° and 720°." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="su2" lab={mathLab} />
 </Lab>
