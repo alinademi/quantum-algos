@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Shared rules for every AI working on this repo (GPT builds, Claude audits). Read this before any work.
+Shared rules for every AI working on this repo. Read this before any work.
 
 This is a quantum computing learning site. It is not a SimpliCity project: skip SimpliCity context, skills and plugins.
 
@@ -27,7 +27,7 @@ This is a quantum computing learning site. It is not a SimpliCity project: skip 
 ## Roles
 
 - The owner decides scope and order.
-- GPT builds and fixes. Claude audits. No one signs off their own work.
+- Claude builds and fixes (GPT no longer builds). A separate auditor that did not write the work reviews it before commit. No one signs off their own work.
 - An audit finding is a claim to check, not an order. If it is wrong, say why.
 - Read the actual audit file, not a summary. Track every finding individually. When fixing an audit file, report every item: done with its commit, or not done with the reason. If an audit file is missing, say so; never report its fixes as complete.
 
