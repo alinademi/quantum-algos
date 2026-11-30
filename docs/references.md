@@ -940,8 +940,8 @@ Rules:
 | entanglement | aaronson-2018-qclec | Section 5.3.2, Entanglement | https://www.scottaaronson.com/qclec.pdf#page=40 |
 | entanglement | zwiebach-2013-805 | Tensor product notes, Section 2, Entangled States | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/ffe665c0cba2eae19a83e88dec42925c_MIT8_05F13_Chap_08.pdf#page=8 |
 | epr | epr-1935 | Original argument, pp. 777–780 | https://s2.smu.edu/~mitch/class/5395/papers/EPR.pdf#page=1 |
-| epr | bohm-1957-epr | Section I, spin formulation | https://www.informationphilosopher.com/solutions/scientists/bohm/Bohm_Aharonov.pdf#page=1 |
-| epr | bell-1964-epr | Original theorem | https://quantum.country/assets4/Bell1964.pdf#page=1 |
+| epr | bohm-1957-epr | Section 1, Introduction | https://www.informationphilosopher.com/solutions/scientists/bohm/Bohm_Aharonov.pdf#page=1 |
+| epr | bell-1964-epr | Section I, Introduction | https://quantum.country/assets4/Bell1964.pdf#page=1 |
 | bell-test | dewolf-notes | Section 17.2, CHSH: Clauser-Horne-Shimony-Holt | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=159 |
 | bell-test | hensen-2015-loophole | Experimental setup and results | https://arxiv.org/abs/1508.05949 |
 | bell-test | shalm-2015-bell | Experimental design and results | https://arxiv.org/abs/1511.03189 |
