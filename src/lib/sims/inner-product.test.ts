@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { innerProduct, orthogonalRemainder, orthogonalColumns, normalizedColumnText, mathLab } from './inner-product.ts';
+import { guess, innerProduct, orthogonalRemainder, orthogonalColumns, normalizedColumnText, mathLab } from './inner-product.ts';
 import { parseVector, vectorAdd, vectorScale, lengthSquared, zabs2, zadd, zconj, zmul, type ZComplex, type ZVector } from './vectors.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 import * as q from '../quantum.ts';
@@ -72,7 +72,7 @@ test('calculator initial, independent/dependent/zero examples and invalid input'
   const d=defaults(mathLab),start=runMathLab(mathLab,d);
   assert.equal(start[1].value,'0');
   assert.equal(start[5].value,'0 ≤ 4 (strict)');
-  assert.equal(start[6].value,'[1, i]ᵀ / √2; [2i, 2]ᵀ / √8');
+  assert.equal(start[6].value,'[1, i]ᵀ / √2; [i, 1]ᵀ / √2');
   assert.equal(runMathLab(mathLab,{...d,v:'2,2i'})[6].value,'[1, i]ᵀ / √2');
   assert.equal(runMathLab(mathLab,{u:'0,0',v:'0,0'})[6].value,'Empty basis (zero span).');
   assert.throws(()=>runMathLab(mathLab,{...d,v:'1'}),/same positive number/);
@@ -82,4 +82,8 @@ test('calculator initial, independent/dependent/zero examples and invalid input'
 test('dropping positivity can break Cauchy-Schwarz: diagonal form (1,-1)',()=>{
   const u=[1,1],v=[1,-1],indef=(a:number[],b:number[])=>a[0]*b[0]-a[1]*b[1];
   assert.equal(indef(u,u),0);assert.equal(indef(v,v),0);assert.equal(indef(u,v),2);
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "0");
 });

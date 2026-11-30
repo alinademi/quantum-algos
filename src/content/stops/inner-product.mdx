@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/inner-product.ts';
+import { mathLab, guess } from '../../lib/sims/inner-product.ts';
 
 <Depth level="kid">
 
@@ -24,7 +25,7 @@ The size of an inner product can never be more than the product of the two lengt
 
 The usual complex inner product takes two columns of the same finite length, flips the sign of the imaginary part of each entry of the first column (conjugates it), multiplies matching entries and adds them. Written as a bra times a ket, it is $\langle u|v\rangle$.
 
-Take $u=(1,i)^\mathsf T$ and $v=(i,1)^\mathsf T$, with $i^2=-1$. Conjugate $u$, then multiply and add: $\langle u|v\rangle=i-i=0$. The vectors are orthogonal, meaning their inner product is zero. The length of $u$ is $\sqrt{\langle u|u\rangle}=\sqrt{2}$, and so is the length of $v$. Divide each vector by $\sqrt{2}$ to get an orthonormal basis of the space $\mathbb C^2$: the two vectors have length one, are orthogonal, and span it.
+Take $u=(1,i)^T$ and $v=(i,1)^T$, with $i^2=-1$. Conjugate $u$, then multiply and add: $\langle u|v\rangle=i-i=0$. The vectors are orthogonal, meaning their inner product is zero. The length of $u$ is $\sqrt{\langle u|u\rangle}=\sqrt{2}$, and so is the length of $v$. Divide each vector by $\sqrt{2}$ to get an orthonormal basis of the space $\mathbb C^2$: the two vectors have length one, are orthogonal, and span it.
 
 For a pair that is not already orthogonal, normalize the first nonzero vector, subtract its part from the next one, and normalize the remainder. If the remainder is zero, there is no new direction. The zero vector cannot be normalized. This method is called Gram-Schmidt.
 
@@ -51,7 +52,7 @@ r_k=v_k-\sum_{j<k}e_j\langle e_j|v_k\rangle,
 \qquad e_k=\frac{r_k}{\|r_k\|}.
 $$
 
-Independence ensures every $r_k\ne 0$. A dependent list can be processed by skipping zero remainders; for example $u=(1,i)^\mathsf T$ and $2u$ give no second basis vector. The lab computes the second remainder scaled by the positive factor $\|u\|^2$, namely $w=\|u\|^2v-u\langle u|v\rangle$, to keep exact integer arithmetic.
+Independence ensures every $r_k\ne 0$. A dependent list can be processed by skipping zero remainders; for example $u=(1,i)^T$ and $2u$ give no second basis vector. The lab computes the second remainder scaled by the positive factor $\|u\|^2$, namely $w=\|u\|^2v-u\langle u|v\rangle$, to keep exact integer arithmetic.
 
 The Cauchy-Schwarz inequality for the standard inner product holds for **all** $u,v\in\mathbb C^d$:
 
@@ -59,12 +60,13 @@ $$
 |\langle u|v\rangle|\leq\|u\|\|v\|.
 $$
 
-For $u\ne 0$, expand the nonnegative squared length of $v-u\langle u|v\rangle/\|u\|^2$ to obtain $\|v\|^2-|\langle u|v\rangle|^2/\|u\|^2\geq 0$. Equality means that remainder is zero. If $u=0$, both sides are zero. Hence equality in all cases means linear dependence. Positivity matters: for the indefinite form $B(a,b)=\overline{a_1}b_1-\overline{a_2}b_2$, the columns $(1,1)^\mathsf T$ and $(1,-1)^\mathsf T$ have self-products zero but cross-product $2$, violating the corresponding inequality. See Zwiebach, Linear Algebra notes §4, and de Wolf, Appendix A.3.
+For $u\ne 0$, expand the nonnegative squared length of $v-u\langle u|v\rangle/\|u\|^2$ to obtain $\|v\|^2-|\langle u|v\rangle|^2/\|u\|^2\geq 0$. Equality means that remainder is zero. If $u=0$, both sides are zero. Hence equality in all cases means linear dependence. Positivity matters: for the indefinite form $B(a,b)=\overline{a_1}b_1-\overline{a_2}b_2$, the columns $(1,1)^T$ and $(1,-1)^T$ have self-products zero but cross-product $2$, violating the corresponding inequality. See Zwiebach, Linear Algebra notes §4, and de Wolf, Appendix A.3.
 
 </Depth>
 
 Used in [measurement](/learn/measurement/) and [measurement bases](/learn/bases/): the squared size of an inner product of unit kets gives an ideal basis measurement probability.
 
 <Lab title="Calculate the overlap" intro="Enter a pair of complex vectors. Find their inner product, lengths, orthogonality, the Cauchy-Schwarz bound and an orthonormal basis of their span." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="inner-product" lab={mathLab} />
 </Lab>

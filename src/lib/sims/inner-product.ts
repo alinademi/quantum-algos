@@ -1,6 +1,7 @@
+import { makeGuess } from '../guess.ts';
 // Exact standard inner products and symbolic normalization on integer complex vectors.
-import { InputError, type MathLab } from './math-lab.ts';
-import { columnText, lengthSquared, parseVector, sqrtExact, vectorAdd, vectorScale, zabs2, zadd, zconj, zmul, ztext, type ZComplex, type ZVector } from './vectors.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
+import { columnText, lengthSquared, parseVector, sqrtExact, primitiveColumn, vectorAdd, vectorScale, zabs2, zadd, zconj, zmul, ztext, type ZComplex, type ZVector } from './vectors.ts';
 
 export function innerProduct(u: ZVector, v: ZVector): ZComplex {
   if (!u.length || u.length !== v.length) throw new InputError('Both vectors must have the same positive number of entries.');
@@ -23,9 +24,9 @@ export function orthogonalColumns(u: ZVector, v: ZVector): ZVector[] {
 }
 
 export const normalizedColumnText=(v:ZVector):string=>{
-  const n=lengthSquared(v);
+  const primitive=primitiveColumn(v), n=lengthSquared(primitive);
   if (!n) throw new InputError('The zero vector cannot be normalized.');
-  return n===1n?columnText(v):columnText(v)+' / '+sqrtExact(n);
+  return n===1n?columnText(primitive):columnText(primitive)+' / '+sqrtExact(n);
 };
 
 export const mathLab: MathLab = {
@@ -49,3 +50,12 @@ export const mathLab: MathLab = {
     ];
   }
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "⟨u|v⟩ (exact)")?.value;
+const guessChoices = ["2", "0", "2i"] as const;
+export const guess = makeGuess({
+  question: "What is ⟨u|v⟩ for u = (1, i)ᵀ and v = (i, 1)ᵀ?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "With the starting columns, conjugating u gives the row (1, −i), so the terms i and −i cancel.",
+});
