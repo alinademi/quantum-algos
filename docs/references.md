@@ -440,7 +440,7 @@ Rules:
 | ma-2016-qrng | Ma et al. | 2016 | Quantum random number generation | npj Quantum Information | Review | University | 10.1038/npjqi.2016.21 | arXiv:1510.08957 | - | - |
 | mackay-2003-itila | MacKay | 2003 | Information Theory, Inference, and Learning Algorithms | Cambridge University Press | Textbook (free) | University | - | - | http://www.inference.org.uk/mackay/itila/ | - |
 | madsen-2022-borealis | Madsen et al. | 2022 | Quantum computational advantage with a programmable photonic processor | Nature | Paper | Research | 10.1038/s41586-022-04725-x | - | https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=933674#page=1 | - |
-| magesan-2011-rb | Magesan, Gambetta and Emerson | 2011 | Scalable and Robust Randomized Benchmarking of Quantum Processes | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.106.180504 | arXiv:1009.3639 | - | - |
+| magesan-2011-rb | Magesan, Gambetta and Emerson | 2011 | Scalable and Robust Randomized Benchmarking of Quantum Processes | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.106.180504 | arXiv:1009.3639 | - | arXiv title: "Robust randomized benchmarking of quantum processes" |
 | magniez-2007-triangle | Magniez, Santha and Szegedy | 2007 | Quantum Algorithms for the Triangle Problem | SIAM Journal on Computing | Paper | Research | 10.1137/050643684 | arXiv:quant-ph/0310134 | https://arxiv.org/abs/quant-ph/0310134 | - |
 | magniez-2011-search | Magniez et al. | 2011 | Search via Quantum Walk | SIAM Journal on Computing | Paper | Research | 10.1137/090745854 | arXiv:quant-ph/0608026 | https://arxiv.org/abs/quant-ph/0608026 | - |
 | mahadev-2022-verification | Mahadev | 2022 | Classical Verification of Quantum Computations | SIAM Journal on Computing | Paper | Research | 10.1137/20M1371828 | arXiv:1804.01082 | https://arxiv.org/abs/1804.01082 | - |
@@ -1325,10 +1325,10 @@ Rules:
 | holevo-bound | preskill-2016-shannon | Section 10.6.2, Holevo bound | https://arxiv.org/pdf/1604.07450v5#page=47 |
 | holevo-bound | watrous-tqi | Section 5.3.3, Holevo's theorem (Theorem 5.49) | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=307 |
 | random-access-codes | dewolf-notes | Section 15.2, Random access codes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=141 |
-| random-access-codes | ambainis-2002-dense | Full paper: dense quantum coding | https://arxiv.org/abs/quant-ph/9804043v2 |
+| random-access-codes | ambainis-2002-dense | Full paper: dense quantum coding | https://arxiv.org/abs/quant-ph/9804043 |
 | random-access-codes | nayak-1999-rac | Full paper: the Nayak bound | https://arxiv.org/abs/quant-ph/9904093v3 |
-| schumacher | preskill-2016-shannon | Section 10.3.2, Schumacher compression in general | https://arxiv.org/abs/1604.07450v5 |
-| schumacher | wilde-qit | Section 18.2, The Quantum Data-Compression Theorem | https://arxiv.org/abs/1106.1445v8 |
+| schumacher | schumacher-1995-coding | Full paper: Quantum coding | https://www.cpt.univ-mrs.fr/~verga/pdfs/Schumacher-1995uq.pdf#page=1 |
+| schumacher | wilde-qit | Section 18.2, The Quantum Data-Compression Theorem | https://arxiv.org/pdf/1106.1445v8#page=524 |
 | schumacher | watrous-tqi | Section 5.3.2, Quantum source coding | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=297 |
 | classical-capacity | wilde-qit | Section 20.3, The Classical Capacity Theorem | https://arxiv.org/pdf/1106.1445v8#page=564 |
 | classical-capacity | preskill-2016-shannon | Section 10.6.5, Classical capacity of a quantum channel | https://arxiv.org/pdf/1604.07450v5#page=52 |
@@ -1339,7 +1339,7 @@ Rules:
 | ea-capacity | wilde-qit | Section 21.3, Entanglement-Assisted Capacity Theorem | https://arxiv.org/abs/1106.1445v8 |
 | ea-capacity | watrous-tqi | Section 8.1.3, The entanglement-assisted classical capacity | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=501 |
 | ea-capacity | bennett-2002-ea | Full paper: entanglement-assisted capacity | https://arxiv.org/abs/quant-ph/0106052v2 |
-| private-capacity | wilde-qit | Section 23.2, The Private Classical Capacity Theorem | https://arxiv.org/abs/1106.1445v8 |
+| private-capacity | wilde-qit | Section 23.2, The Private Classical Capacity Theorem | https://arxiv.org/pdf/1106.1445v8#page=642 |
 | private-capacity | devetak-2005-private | Full paper: private classical capacity and quantum capacity | https://arxiv.org/abs/quant-ph/0304127v6 |
 | superactivation | wilde-qit | Section 24.8.2, Superactivation of Quantum Capacity | https://arxiv.org/abs/1106.1445v8 |
 | superactivation | watrous-tqi | Section 8.3.2, Super-activation of quantum channel capacity | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=553 |
@@ -1362,21 +1362,22 @@ Rules:
 | self-testing | mayers-2003-selftesting | Full paper: self testing quantum apparatus | https://arxiv.org/abs/quant-ph/0307205v3 |
 | discord | modi-2012-discord | Section II.A, Quantum discord | https://www.tomasz.paterek.info/physics/34_discord_review.pdf#page=3 |
 | discord | ollivier-2001-discord | Full paper: introducing quantum discord | https://arxiv.org/abs/quant-ph/0105072v3 |
-| resource-theories | chitambar-2019-resource | Section III, The general structure of quantum resource theories | https://arxiv.org/abs/1806.06107v3 |
-| resource-theories | brandao-2015-reversible | Full paper: general structure of quantum resource theories | https://arxiv.org/abs/1502.03149v2 |
-| coherence-resource | streltsov-2017-coherence | Section II, Resource theories of quantum coherence | https://arxiv.org/abs/1609.02439v3 |
+| resource-theories | chitambar-2019-resource | Section III, The general structure of quantum resource theories | https://arxiv.org/pdf/1806.06107v3#page=6 |
+| resource-theories | nielsen-1999-conversion | Full paper: majorization and LOCC conversion of pure states | https://arxiv.org/abs/quant-ph/9811053 |
+| resource-theories | brandao-2015-reversible | Full paper: general structure of quantum resource theories | https://arxiv.org/abs/1502.03149 |
+| coherence-resource | streltsov-2017-coherence | Section II, Resource theories of quantum coherence | https://arxiv.org/pdf/1609.02439v3#page=3 |
 | coherence-resource | baumgratz-2014-coherence | Full paper: quantifying coherence | https://arxiv.org/abs/1311.0275v3 |
 | magic | dewolf-notes | Section 20.4, T-gates and magic states | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=188 |
 | magic | veitch-2014-magic | Full paper: resource theory of stabilizer computation | https://arxiv.org/abs/1307.7171v1 |
-| quantum-thermo | goold-2016-thermo | Section III, Example 3: Landauer's principle | https://arxiv.org/abs/1505.07835v3 |
-| quantum-thermo | goold-2016-thermo | Section VI, Quantum thermal machines | https://arxiv.org/abs/1505.07835v3 |
+| quantum-thermo | goold-2016-thermo | Section III, Example 3: Landauer's principle | https://arxiv.org/pdf/1505.07835v3#page=16 |
+| quantum-thermo | goold-2016-thermo | Section VI, Quantum thermal machines | https://arxiv.org/pdf/1505.07835v3#page=24 |
 | process-tomography | nielsen-2021-gst | Section 2.2, State, Process, and Measurement Tomography | https://quantum-journal.org/papers/q-2021-10-05-557/pdf/#page=9 |
 | process-tomography | greenbaum-2015-gst | Section 3.2, Quantum process tomography | https://arxiv.org/pdf/1509.02921v1#page=19 |
 | gate-set-tomography | nielsen-2021-gst | Full paper: gate set tomography | https://quantum-journal.org/papers/q-2021-10-05-557/pdf/ |
 | gate-set-tomography | greenbaum-2015-gst | Section 3.3, Gate set tomography | https://arxiv.org/pdf/1509.02921v1#page=19 |
-| randomized-benchmarking | kliesch-2021-certification | Section III.C, Randomized benchmarking | https://arxiv.org/abs/2010.05925v3 |
-| randomized-benchmarking | magesan-2011-rb | Full paper: scalable and robust randomized benchmarking | https://arxiv.org/abs/1009.3639v1 |
-| randomized-benchmarking | helsen-2022-rb | Full paper: general framework for randomized benchmarking | https://arxiv.org/abs/2010.07974v2 |
+| randomized-benchmarking | kliesch-2021-certification | Section III.C, Randomized benchmarking | https://arxiv.org/pdf/2010.05925v3#page=39 |
+| randomized-benchmarking | magesan-2011-rb | Full paper: scalable and robust randomized benchmarking | https://arxiv.org/abs/1009.3639 |
+| randomized-benchmarking | knill-2008-rb | Full paper: randomized benchmarking of quantum gates | https://arxiv.org/abs/0707.0963 |
 | certification | flammia-2011-dfe | Full paper: direct fidelity estimation | https://arxiv.org/abs/1104.4695 |
 | certification | kliesch-2021-certification | Full paper: theory of quantum system certification (tutorial) | https://arxiv.org/abs/2010.05925v3 |
 | certification | eisert-2020-certification | Full paper: quantum certification and benchmarking | https://arxiv.org/abs/1910.06343v2 |
