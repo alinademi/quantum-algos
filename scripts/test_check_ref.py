@@ -61,6 +61,7 @@ class LessonLinks(unittest.TestCase):
             'https://www.science.org/doi/10.1126/science.123',
             'https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.1.1',
             'https://link.aps.org/doi/10.1103/PhysRevLett.1.1',
+            'https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevA.52.R2493/fulltext',
             'https://epubs.siam.org/doi/10.1137/example',
             'https://pubs.acs.org/doi/10.1021/example',
             'https://www.nature.com/articles/s41586-026-12345-1',

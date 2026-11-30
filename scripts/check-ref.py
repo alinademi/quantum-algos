@@ -126,7 +126,7 @@ def external_link_problem(link):
         if not re.match(r'^/doi/10\.1103/(?:PhysRevX|PRXQuantum|PhysRevResearch|PhysRevPhysEducRes)\.', url.path):
             return 'use a free copy rather than a potential paywall'
     elif any(host == publisher or host.endswith('.' + publisher) for publisher in (
-        'springer.com', 'sciencedirect.com', 'wiley.com', 'ieeexplore.ieee.org',
+        'harvest.aps.org', 'springer.com', 'sciencedirect.com', 'wiley.com', 'ieeexplore.ieee.org',
         'epubs.siam.org', 'pubs.acs.org', 'dl.acm.org', 'tandfonline.com', 'academic.oup.com', 'cambridge.org'
     )):
         return 'use a free copy rather than a potential paywall'
