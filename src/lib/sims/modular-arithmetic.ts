@@ -1,11 +1,11 @@
 import { makeGuess } from '../guess.ts';
 // Integer arithmetic, with no conversion to floating point.
-import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, numericInput, type MathLab } from './math-lab.ts';
 
 export const absInteger = (a: bigint): bigint => a < 0n ? -a : a;
 
 export function parseInteger(value: string, label: string, maxDigits = 40): bigint {
-  const s = value.trim();
+  const s = numericInput(value);
   if (!new RegExp('^[+-]?\\d{1,' + maxDigits + '}$').test(s))
     throw new InputError(label + ' must be an integer of at most ' + maxDigits + ' digits.');
   return BigInt(s);

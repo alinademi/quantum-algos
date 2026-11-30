@@ -1,6 +1,6 @@
 import { makeGuess } from '../guess.ts';
 // Axis-angle SU(2) matrices and the corresponding 3D rotations.
-import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, parseDecimal, type MathLab } from './math-lab.ts';
 import { c, mul, sub, expi, abs, matMul, dagger, matVec, fromBloch, bloch, type Matrix, type C } from '../quantum.ts';
 import type { Point3 } from './spherical-coordinates.ts';
 
@@ -48,13 +48,6 @@ const ketText = (s:C[]) => '≈ ['+s.map(ztext).join(', ')+']ᵀ';
 const pointText = (r:Point3) => '≈ ('+r.map(fmt).join(', ')+')';
 const radians = (d:number) => d/180*Math.PI;
 
-function number(text:string, label:string, low:number, high:number) {
-  if (!/^[+-]?(?:\d{1,4}(?:\.\d{0,6})?|\.\d{1,6})$/.test(text.trim()))
-    throw new InputError(label+' must be a decimal number with at most six decimal places.');
-  const n=Number(text);
-  if (!Number.isFinite(n)||n<low||n>high) throw new InputError(label+' must be between '+low+' and '+high+'.');
-  return n;
-}
 
 export const mathLab:MathLab={
   controls:[
@@ -67,9 +60,9 @@ export const mathLab:MathLab={
   run: values=>{
     const coords=values.axis.split(',');
     if (coords.length!==3) throw new InputError('Enter exactly three axis coordinates separated by commas.');
-    const axis=coords.map((x,j)=>number(x,'Axis coordinate '+(j+1),-100,100)) as Point3;
-    const a=radians(number(values.alpha,'Rotation angle',-720,720)), t=radians(number(values.theta,'Polar angle',0,180)),
-      p=radians(number(values.phi,'Azimuth',-720,720)), g=radians(number(values.gamma,'Global phase',-720,720));
+    const axis=coords.map((x,j)=>parseDecimal(x,'Axis coordinate '+(j+1),-100,100)) as Point3;
+    const a=radians(parseDecimal(values.alpha,'Rotation angle',-720,720)), t=radians(parseDecimal(values.theta,'Polar angle',0,180)),
+      p=radians(parseDecimal(values.phi,'Azimuth',-720,720)), g=radians(parseDecimal(values.gamma,'Global phase',-720,720));
     const s=rotationStudy(axis,a,t,p,g);
     return [
       {label:'Unit rotation axis',value:pointText(s.n)},

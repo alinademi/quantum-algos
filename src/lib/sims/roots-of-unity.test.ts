@@ -78,6 +78,7 @@ test('Lab default and valid boundary inputs; rejects empty, fractional, oversize
   assert.ok(rows[2].value.startsWith('≈'));
   assert.equal(runMathLab(mathLab, { n: '1', m: '-1000000' })[4].value, '1');
   assert.equal(runMathLab(mathLab, { n: '32', m: '0' })[4].value, '32');
+  assert.deepEqual(runMathLab(mathLab,{n:'4',m:'−1'}),runMathLab(mathLab,{n:'4',m:'-1'}));
   for (const n of ['', '0', '-1', '33', '1.5', '1e1', 'NaN']) assert.throws(() => runMathLab(mathLab, { n, m: '1' }), RangeError);
   for (const m of ['', '1.5', '1e3', '1000001', '-1000001']) assert.throws(() => runMathLab(mathLab, { n: '4', m }), RangeError);
 });

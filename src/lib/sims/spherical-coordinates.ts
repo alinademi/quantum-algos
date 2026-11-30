@@ -1,6 +1,6 @@
 import { makeGuess } from '../guess.ts';
 // Spherical coordinates in the Bloch convention: theta polar, phi azimuth.
-import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, parseDecimal, type MathLab } from './math-lab.ts';
 
 export type Point3 = [number, number, number];
 
@@ -38,13 +38,6 @@ const angle = (a: number | null, azimuth = false) => {
   return '≈ ' + (azimuth && rounded === '360' ? '0' : rounded) + '°';
 };
 
-function decimal(s: string, label: string, low: number, high: number) {
-  if (!/^[+-]?(?:\d{1,4}(?:\.\d{0,6})?|\.\d{1,6})$/.test(s.trim()))
-    throw new InputError(label + ' must be a decimal number with at most six decimal places.');
-  const n = Number(s);
-  if (!Number.isFinite(n) || n < low || n > high) throw new InputError(label + ' must be between ' + low + ' and ' + high + '.');
-  return n;
-}
 
 export const mathLab: MathLab = {
   controls: [
@@ -53,8 +46,8 @@ export const mathLab: MathLab = {
     { key: 'phi', label: 'Azimuth φ (degrees)', initial: '90', hint: 'From −720° to 720°. Rotates from positive x toward positive y.' },
   ],
   run: ({ r, theta, phi }) => {
-    const radius = decimal(r, 'Radius', 0, 100), t = degreesToRadians(decimal(theta, 'Polar angle', 0, 180)),
-      p = degreesToRadians(decimal(phi, 'Azimuth', -720, 720));
+    const radius = parseDecimal(r, 'Radius', 0, 100), t = degreesToRadians(parseDecimal(theta, 'Polar angle', 0, 180)),
+      p = degreesToRadians(parseDecimal(phi, 'Azimuth', -720, 720));
     const point = toCartesian(radius, t, p), recovered = toSpherical(point);
     return [
       { label: 'Cartesian point (x, y, z)', value: '≈ (' + point.map(fmt).join(', ') + ')' },

@@ -123,6 +123,11 @@ test('Lab display and input validation at both full turn endpoints and phase-equ
     assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),[key]:value}),RangeError);
 });
 
+test('Unicode minus parses the same axis and angles as ASCII minus',()=>{
+  const a={...defaults(mathLab),axis:'−1, 2, −3',alpha:'−90',phi:'−45',gamma:'−180'};
+  const b=Object.fromEntries(Object.entries(a).map(([k,v])=>[k,v.replaceAll('−','-')]));
+  assert.deepEqual(runMathLab(mathLab,a),runMathLab(mathLab,b));
+});
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "≈ (1, 0, 0)");
 });

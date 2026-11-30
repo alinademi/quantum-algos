@@ -2,6 +2,7 @@ import { makeGuess } from '../guess.ts';
 // Roots on the unit circle and the geometric-sum identity.
 import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { c, add, expi } from '../quantum.ts';
+import { parseInteger } from './modular-arithmetic.ts';
 
 export function rootStudy(n: number, m: number) {
   if (!Number.isInteger(n) || n < 1 || n > 32)
@@ -19,10 +20,7 @@ export function rootStudy(n: number, m: number) {
 
 const fmt = (x: number) => Number(x.toFixed(10)).toString();
 const ztext = (z: { re: number; im: number }) => fmt(z.re) + (z.im < 0 && fmt(z.im) !== '0' ? ' - ' : ' + ') + fmt(Math.abs(z.im)) + 'i';
-const integer = (s: string, name: string) => {
-  if (!/^[+-]?\d{1,7}$/.test(s.trim())) throw new InputError(name + ' must be a signed whole number with at most seven digits.');
-  return Number(s);
-};
+
 
 export const mathLab: MathLab = {
   controls: [
@@ -30,7 +28,7 @@ export const mathLab: MathLab = {
     { key: 'm', label: 'Power m', initial: '1', hint: 'A signed whole number between −1000000 and 1000000.' },
   ],
   run: values => {
-    const n = integer(values.n, 'N'), m = integer(values.m, 'm');
+    const n = Number(parseInteger(values.n, 'N', 7)), m = Number(parseInteger(values.m, 'm', 7));
     const result = rootStudy(n, m);
     return [
       { label: 'Roots in order of k', value: '≈ [' + result.roots.map(ztext).join(', ') + ']' },

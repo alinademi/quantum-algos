@@ -4,10 +4,23 @@ export class InputError extends RangeError {
   constructor(message: string) { super(message); this.name = 'InputError'; }
 }
 
+// Accept the minus sign printed in lesson hints as well as ASCII minus.
+export const numericInput = (text: string): string => text.trim().replaceAll('−', '-');
+
+export function parseDecimal(text: string, label: string, low: number, high: number): number {
+  const s = numericInput(text);
+  if (!/^[+-]?(?:\d{1,4}(?:\.\d{0,6})?|\.\d{1,6})$/.test(s))
+    throw new InputError(label + ' must be a decimal number with at most six decimal places.');
+  const n = Number(s);
+  if (!Number.isFinite(n) || n < low || n > high)
+    throw new InputError(label + ' must be between ' + low + ' and ' + high + '.');
+  return n;
+}
+
 /** Shared Gaussian-integer syntax. Legacy coordinate pairs remain accepted
  * where a comma is not the separator between vector entries. */
 export function parseComplexParts(text: string, label: string, digits: number, allowPair = false, bound?: bigint): [bigint, bigint] {
-  const s = text.trim().replaceAll('−', '-'), integer = '[+-]?\\d{1,' + digits + '}';
+  const s = numericInput(text), integer = '[+-]?\\d{1,' + digits + '}';
   const both = s.match(new RegExp('^(' + integer + ')\\s*([+-])\\s*(\\d{0,' + digits + '})i$'));
   const imag = s.match(new RegExp('^([+-]?)(\\d{0,' + digits + '})i$'));
   const pair = allowPair ? s.match(new RegExp('^(' + integer + ')\\s*,\\s*(' + integer + ')$')) : null;
