@@ -1,0 +1,41 @@
+---
+description: "Learn how the classical capacity of a noisy quantum channel is defined and why its general formula requires many uses."
+answer: "The classical capacity of a quantum channel is the maximum asymptotic reliable classical bit rate without shared entanglement. The Holevo–Schumacher–Westmoreland coding theorem uses optimized Holevo information; general quantum channels require regularization over many uses."
+myth:
+  claim: "The one-use Holevo quantity is always the classical capacity of a quantum channel."
+  truth: "Joint encoding across uses can increase the Holevo information per use, so the general unassisted capacity is regularized."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/classical-capacity.ts';
+
+<Depth level="kid">
+
+A courier takes one quantum envelope at a time. Some envelopes get lost, and the receiver knows which ones. Clever repeated codes repair the missing words. The best reliable rate counts message bits for each envelope, not how many details a quantum envelope can hold. For general quantum couriers, groups of envelopes can work better than separate ones.
+
+</Depth>
+
+<Depth level="student">
+
+A memoryless noisy quantum channel is used many times to send classical messages with error approaching zero. Its unassisted classical capacity C is the largest reliable number of bits per use. For a qubit erasure channel the receiver sees the original qubit with probability 1−e or a distinct erasure flag with probability e. Send orthogonal |0⟩ and |1⟩ with equal odds: at e=1/4, the received flag leaves 3/4 bit of mutual information per use. Classical erasure codes attain this asymptotically. For general quantum channels joint encodings across uses may beat the best one-use Holevo value.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a memoryless channel $\mathcal N$, define $\chi^*(\mathcal N)=\max_{\{p_x,\rho_x\}}\chi(\{p_x,\mathcal N(\rho_x)\})$, with χ defined in [Holevo bound](/learn/holevo-bound/). HSW (Holevo 1998, Schumacher and Westmoreland 1997) gives the achievable one-use optimized Holevo rate with product encoding and collective decoding. The general unassisted classical capacity allows entangled input codewords and is
+
+$$
+C(\mathcal N)=\lim_{n\to\infty}\frac{\chi^*(\mathcal N^{\otimes n})}{n}.
+$$
+
+See [Watrous §8.1.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=484) and [Holevo (1998)](https://arxiv.org/abs/quant-ph/9611023). For a qubit erasure channel, each output is a direct sum $(1-e)\rho\oplus e|\bot\rangle\langle\bot|$. The entropy difference cancels the flag entropy, giving $(1-e)\chi$ of the input ensemble. Across n independent uses the erasure pattern is independent of the message; conditioned on k survivors the Holevo bound is k bits. Hence C=1−e, attained with orthogonal codewords and classical erasure codes. This single-letter result is special, not a general additivity claim.
+
+</Depth>
+
+<Lab title="Send through a flagged erasure channel" intro="Change the erasure chance to compare ideal bit information and asymptotic capacity." model="Math calculation" notShown="Known memoryless erasure channel; no coding experiment, finite-block error or generic capacity optimizer.">
+  <Guess {...guess} />
+  <MathLab id="classical-capacity" lab={mathLab} />
+</Lab>
