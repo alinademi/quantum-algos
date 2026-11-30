@@ -22,6 +22,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Science audit P1-03: specifies the cat-controlled check, X parity readout and preparation verification; tests eigenspace coherence.
 - Science audit P1-02: distinguishes ideal Pauli twirling from noisy inserted gates and compiled-cycle noise tailoring.
 
 - Science audit P1-01: Werner steering has exact threshold 1/2 for arbitrary local POVMs; the Bell-local lower bound is updated.

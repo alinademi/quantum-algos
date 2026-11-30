@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { c, X, Y, Z, H, apply1, cnot, tensor, probOne, inner, norm2, type State, type Matrix } from '../quantum.ts';
+import { c, X, Y, Z, H, apply1, cnot, controlled, tensor, probOne, inner, norm2, type State, type Matrix } from '../quantum.ts';
 import { mathLab, guess, circuits, allFaults, summary, runFault, asString, supports, info, type Run } from './fault-tolerance.ts';
 import { defaults, runMathLab, InputError } from './math-lab.ts';
 
@@ -85,6 +85,26 @@ test('logical states are +1 eigenstates of all six generators; logical X^7 and Z
   }
   near(overlap(logical('+'), applyString(logical('+'), 'ZZZZZZZ', 7)), 0); // Z^7 sends |+_L> to |-_L>
   near(overlap(logical('0'), applyString(logical('0'), 'XXXXXXX', 7)), 0); // X^7 sends |0_L> to |1_L>
+});
+
+test('cat-controlled Z gates and X-basis readout project onto parity without revealing data bits', () => {
+  const cat: State = Array.from({ length: 16 }, (_, i) => c(i === 0 || i === 15 ? Math.SQRT1_2 : 0));
+  // Coherent superposition of two even-parity words and an odd one, with a relative phase.
+  const data: State = Array.from({ length: 16 }, (_, i) => c(i === 0 || i === 1 ? 1 / Math.sqrt(3) : 0, i === 12 ? 1 / Math.sqrt(3) : 0));
+  let joint = tensor(cat, data);
+  for (let q = 0; q < 4; q++) joint = controlled(joint, Z, [q], q + 4, 8);
+  for (let q = 0; q < 4; q++) joint = apply1(joint, H, q, 8);
+  const parity = (i: number) => i.toString(2).split('').filter(b => b === '1').length % 2;
+  for (let a = 0; a < 16; a++) {
+    const branch = joint.slice(a * 16, (a + 1) * 16);
+    // Each of the eight outcomes for a given parity has the same unnormalized projector.
+    for (let d = 0; d < 16; d++) {
+      const factor = parity(a) === parity(d) ? 1 / Math.sqrt(8) : 0;
+      near(branch[d].re, factor * data[d].re);
+      near(branch[d].im, factor * data[d].im);
+    }
+    near(norm2(branch), (parity(a) === 0 ? 2 / 3 : 1 / 3) / 8);
+  }
 });
 
 function simulate(run: Run, kind: '0' | '+') {
