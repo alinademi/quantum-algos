@@ -1,14 +1,15 @@
 ---
 description: "Apply a function to a normal matrix through its eigenvalues, including the matrix exponential used in quantum time evolution."
-answer: "For a finite normal complex matrix A, a function f defined on its eigenvalues gives f(A) by weighting each eigenspace projector with f of that eigenvalue. The exponential of a constant Hermitian Hamiltonian gives unitary time evolution."
+answer: "For a finite normal complex matrix A, a function f defined on its eigenvalues gives f(A) by weighting each eigenspace projector with f of that eigenvalue. For constant Hermitian H, real t and ħ = 1, e^(−iHt) is unitary and gives the time evolution."
 myth:
   claim: "To take a matrix exponential, exponentiate each entry separately."
   truth: "For the coordinate-swap matrix X, e^(iπX/2) = iX, whose diagonal is zero. Exponentiating the zero diagonal entries separately would give 1 instead."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/matrix-functions.ts';
+import { mathLab, guess } from '../../lib/sims/matrix-functions.ts';
 
 <Depth level="kid">
 
@@ -27,7 +28,7 @@ If a square complex matrix $A$ is normal, it has perpendicular eigenspaces. Its 
 For the swap matrix $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, the eigenvalues are 1 and -1. Squaring both gives 1, so $X^2=P_++P_-=I$. Here $P_+$ and $P_-$ project onto the eigenspaces for 1 and -1, and $I$ is the identity. Its exponential for a real angle $\theta$ in radians is
 
 $$
-e^{i\theta X}=\cos\theta\,I+i\sin\theta\,X.
+e^{i\theta X}=e^{i\theta}P_++e^{-i\theta}P_-=\cos\theta\,I+i\sin\theta\,X.
 $$
 
 At $\theta=\pi/2$ this is $iX$. This is not the same as exponentiating the entries of $i\theta X$.
@@ -64,8 +65,9 @@ The real eigenvalues make every multiplier a unit complex number. Orthogonal pro
 
 </Depth>
 
-Used in [Time evolution](/learn/time-evolution/) and [Pauli rotations](/learn/pauli-rotations/): the exponential of the Hamiltonian or Pauli matrix gives the desired operation.
+Used in [Time evolution](/learn/time-evolution/) and [Pauli rotations](/learn/pauli-rotations/): the exponential of the Hamiltonian or Pauli matrix gives the desired operation. In our rotation convention, $R_X(\theta)=\cos(\theta/2)I-i\sin(\theta/2)X$.
 
 <Lab title="Compute a function of a matrix" intro="Enter a Hermitian matrix and a time. Compare squaring its spectrum with ordinary multiplication, calculate its time evolution and check the Pauli X exponential." model="Math calculation" notShown="The lab uses 2 by 2 Hermitian matrices with complex integer entries and a fixed Hamiltonian.">
+  <Guess {...guess} />
   <MathLab id="matrix-functions" lab={mathLab} />
 </Lab>

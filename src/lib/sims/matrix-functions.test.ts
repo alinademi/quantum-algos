@@ -3,7 +3,7 @@ import test from 'node:test';
 import { c, expi, mul, matMul, dagger, I, X, Z, type Matrix } from '../quantum.ts';
 import { g, type GMatrix } from './conjugate-transpose.ts';
 import { parseSpectralMatrix, toNumeric, matrixSum, matrixGap, scaleMatrix, spectralTolerance } from './spectral-theorem.ts';
-import { matrixFunction, timeEvolution, pauliXExponential, mathLab } from './matrix-functions.ts';
+import { guess, matrixFunction, timeEvolution, pauliXExponential, mathLab } from './matrix-functions.ts';
 
 const get=(a:string)=>parseSpectralMatrix(a);
 const close=(a:Matrix,b:Matrix)=>assert.ok(matrixGap(a,b)<=spectralTolerance,JSON.stringify({a,b}));
@@ -25,7 +25,8 @@ test('worked examples and myth: f(±1)=1 for squares; full exponential is not en
   close(result,scaleMatrix(c(0,1),X));
   close(matrixFunction(x,z=>expi(theta*z.re)),result);
   close(timeEvolution(x,theta),scaleMatrix(c(0,-1),X));
-  assert.equal(Math.exp(0),1);
+  const entrywise=X.map(row=>row.map(z=>expi(theta*z.re)));
+  assert.ok(Math.abs(matrixGap(result,entrywise)-1)<spectralTolerance);
   assert.ok(Math.abs(result[0][0].re)<1e-8&&Math.abs(result[1][1].re)<1e-8);
   close(timeEvolution(x,0),I);
 });
@@ -74,7 +75,7 @@ test('hypotheses matter: defective matrix, non-Hermitian H, and a varying H',()=
   const nonHermitian=get('0,1 0;0 0,1');
   assert.throws(()=>timeEvolution(nonHermitian,1),/conjugate transpose/);
   close(seriesExp(scaleMatrix(c(0,-1),toNumeric(nonHermitian))),scaleMatrix(c(Math.E),I));
-  assert.ok(Math.E>1);
+  assert.ok(matrixGap(seriesExp(scaleMatrix(c(0,-1),toNumeric(nonHermitian))),I)>1);
   // H=X first, then H=Z. Both intervals last π/2, so the later operator multiplies on the left.
   const z=get('1 0;0 -1'), duration=Math.PI/2;
   const actual=matMul(timeEvolution(z,duration),timeEvolution(x,duration));
@@ -100,7 +101,16 @@ test('lab uses independent power and exponential paths; rejects invalid inputs',
   const rows=mathLab.run({h:'0 1;1 0',t:'0'});
   assert.equal(rows.find(r=>r.label==='H² via matrix multiplication (exact)')?.value,'[1, 0] [0, 1]');
   assert.equal(rows.find(r=>r.label==='e^(−iHt) via eigenvalues (approx.)')?.value,'[1, 0] [0, 1]');
-  assert.equal(rows.find(r=>r.label==='e^(itX) via eigenvalues (approx.)')?.value,rows.find(r=>r.label==='cos(t)I + i sin(t)X (approx.)')?.value);
+  assert.equal(rows.find(r=>r.label==='e^(itX) via eigenvalues (approx.)')?.value,'[1, 0] [0, 1]');
+  for (const r of rows.filter(r=>r.label.startsWith('max |'))) assert.match(r.value,/Yes\)$/);
+  assert.equal(rows.filter(r=>r.label.startsWith('max |')).length,3);
+  const nontrivial=mathLab.run({h:'2 i; -i 3',t:'1.234'}).filter(r=>r.label.startsWith('max |'));
+  assert.equal(nontrivial.length,3);
+  for(const r of nontrivial){assert.match(r.value,/Yes\)$/);assert.ok(Number(r.value.split(' ')[1])<=spectralTolerance);}
   for(const t of ['','11','nan','1e100','Infinity']) assert.throws(()=>mathLab.run({h:'0 1;1 0',t}));
   assert.throws(()=>mathLab.run({h:'1 1;0 1',t:'0'}),/Hermitian|conjugate transpose/);
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "[1, 0] [0, 1]");
 });
