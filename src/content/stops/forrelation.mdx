@@ -1,0 +1,35 @@
+---
+description: "Compare a sign function with the Fourier transform of another."
+answer: "Forrelation distinguishes high Fourier correlation from near zero with constant quantum queries versus Ω(√N/log N) randomized classical queries."
+myth:
+  claim: "High forrelation requires identical original tables."
+  truth: "The comparison is after a Fourier transform, not direct equality."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/forrelation.ts';
+
+<Depth level="kid">
+
+Two patterns may look unrelated until a special lens changes one into waves. Ask how well the other pattern matches those waves. Quantum interference can test the match with few calls. The lens picture breaks because the transformation is a precise change of basis on signs.
+
+</Depth>
+
+<Depth level="student">
+
+Two tables f,g contain ±1 at N addresses. Compare g with the Fourier transform of f. For four values f=(1,1,1,−1) has the same normalized Hadamard transform. With g=f the normalized match is 1; flip two of g and it is 0. A one-query interference test gives a constant gap; repeat a constant number of times for bounded error. The simple two-query circuit measures the squared match. Classical randomized calls need roughly √N up to logarithms. This does not count building the oracles.
+
+</Depth>
+
+<Depth level="engineer">
+
+For N=2ⁿ and f,g:{0,1}ⁿ→{±1}, let Hₙ=H⊗ⁿ. Define $\Phi=N^{-3/2}\sum_{x,y}f(x)(-1)^{x\cdot y}g(y)$, where bit dot product is modulo 2. Φ∈[−1,1]. The promise is |Φ|≤0.01 or Φ≥0.6. A one-query interference construction on the combined oracle accepts with probability (1+Φ)/2; constant repetitions suffice for bounded error. The two-query circuit Hₙ D_g Hₙ D_f Hₙ|0ⁿ⟩ has zero-state amplitude Φ and probability Φ². [Aaronson–Ambainis (2018)](https://arxiv.org/abs/1411.5729) prove classical randomized query lower bound Ω(√N/log N). Raz–Tal extend the related ideas to a PH oracle separation. The lab uses self-dual bent signs for even n and flips half of g, making its correlation zero.
+
+</Depth>
+
+<Lab title="Compute Fourier correlation" intro="Select aligned signs or flip half; sum the two-query amplitude." model="Ideal probabilities" notShown="A one-query circuit, lower-bound proof, or runtime measurement.">
+  <Guess {...guess} />
+  <MathLab id="forrelation" lab={mathLab} />
+</Lab>
