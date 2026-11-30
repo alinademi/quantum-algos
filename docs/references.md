@@ -737,6 +737,9 @@ Rules:
 | muller-2019-tls | Müller, Cole and Lisenfeld | 2019 | Towards understanding two-level-systems in amorphous solids: insights from quantum circuits | Reports on Progress in Physics | Review | Graduate | 10.1088/1361-6633/ab3a7e | arXiv:1705.01108 | https://arxiv.org/abs/1705.01108 | arXiv title: "Towards understanding two-level-systems in amorphous solids -- Insights from quantum circuits" |
 | paladino-2014-1f | Paladino et al. | 2014 | 1/f noise: Implications for solid-state quantum information | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.86.361 | arXiv:1304.7925 | https://arxiv.org/abs/1304.7925 | - |
 | harty-2014-spam | Harty et al. | 2014 | High-Fidelity Preparation, Gates, Memory, and Readout of a Trapped-Ion Quantum Bit | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.113.220501 | arXiv:1403.1524 | https://arxiv.org/abs/1403.1524 | arXiv title: "High-fidelity preparation, gates, memory and readout of a trapped-ion quantum bit" |
+| walter-2017-readout | Walter et al. | 2017 | Rapid High-Fidelity Single-Shot Dispersive Readout of Superconducting Qubits | Physical Review Applied | Paper | Research | 10.1103/PhysRevApplied.7.054020 | arXiv:1701.06933 | - | arXiv title: "Realizing Rapid, High-Fidelity, Single-Shot Dispersive Readout of Superconducting Qubits" |
+| gambetta-2007-readout | Gambetta et al. | 2007 | Protocols for optimal readout of qubits using a continuous quantum nondemolition measurement | Physical Review A | Paper | Research | 10.1103/PhysRevA.76.012325 | arXiv:cond-mat/0701078 | - | - |
+| sank-2016-mist | Sank et al. | 2016 | Measurement-Induced State Transitions in a Superconducting Qubit: Beyond the Rotating Wave Approximation | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.117.190503 | arXiv:1606.05721 | - | - |
 
 ## Learn more
 
