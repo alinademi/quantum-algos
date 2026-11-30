@@ -1,4 +1,5 @@
-import { InputError, type MathLab } from './math-lab.ts';
+import { makeGuess } from '../guess.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { parseGaussianMatrix } from './conjugate-transpose.ts';
 
 export type IntMatrix2 = [[bigint,bigint],[bigint,bigint]];
@@ -24,8 +25,14 @@ export function formatRadical(z: Radical): string {
   const magnitude=z.delta<0n?-z.delta:z.delta;
   const sq=integerSqrt(magnitude), perfect=sq*sq===magnitude;
   if(z.delta>0n && perfect) return half(z.r+z.q*sq);
-  const term=z.delta<0n&&perfect?'i':z.delta<0n?'i√'+magnitude:'√'+magnitude;
-  let coeff=z.delta<0n&&perfect?z.q*sq:z.q;
+  let rest=perfect?1n:magnitude, outside=perfect?sq:1n;
+  // All radicands from the lab are <= 12,000,000. For larger direct
+  // calls, still preserve the exact value without unbounded factoring.
+  for(let p=2n; p*p<=rest && p<=3500n; p++){
+    while(rest%(p*p)===0n){rest/=p*p;outside*=p;}
+  }
+  const term=z.delta<0n?(rest===1n?'i':'i√'+rest):'√'+rest;
+  let coeff=z.q*outside;
   let r=z.r;
   const divisible = r%2n===0n&&coeff%2n===0n;
   if(divisible){r/=2n;coeff/=2n;}
@@ -52,7 +59,7 @@ export function eigenpairs(A: IntMatrix2): { trace: bigint; determinant: bigint;
   return {trace,determinant,delta,pairs,scalar};
 }
 export function parseReal2(text: string): IntMatrix2 {
-  const parsed=parseGaussianMatrix(text);
+  const parsed=parseGaussianMatrix(text, "Real matrix A");
   if(parsed.length!==2||parsed[0].length!==2||parsed.some(row=>row.some(z=>z.im!==0n))) throw new InputError('Enter a two-row, two-column matrix of real whole numbers.');
   return [[parsed[0][0].re,parsed[0][1].re],[parsed[1][0].re,parsed[1][1].re]];
 }
@@ -71,3 +78,12 @@ export const mathLab: MathLab = {
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Eigenvalue and vector 1")?.value;
+const guessChoices = ["2; (1, 1)ᵀ", "1; (1, 1)ᵀ", "3; (1, 1)ᵀ"] as const;
+export const guess = makeGuess({
+  question: "What is the larger eigenvalue of the starting matrix, with an eigenvector?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "For the starting A, multiplying (1, 1)ᵀ returns (3, 3)ᵀ, and the other eigenvalue is 1.",
+});

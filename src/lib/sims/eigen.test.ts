@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
-import { eigenpairs, formatRadical, formatVector, parseReal2, mathLab } from './eigen.ts';
+import { guess, eigenpairs, formatRadical, formatVector, parseReal2, mathLab } from './eigen.ts';
 import type { Radical, IntMatrix2 } from './eigen.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 
@@ -51,6 +51,8 @@ test('worked examples and edge cases, independently multiplied',()=>{
   check(scalar);assert.equal(eigenpairs(scalar).scalar,true);
   const irrational=eigenpairs([[1n,1n],[1n,0n]]);
   assert.deepEqual(irrational.pairs.map(p=>formatRadical(p.lambda)),['(1+√5)/2','(1-√5)/2']);
+  assert.equal(formatRadical({r:2n,q:1n,delta:-8n}),'1+i√2');
+  assert.equal(formatRadical({r:0n,q:1n,delta:12000000n}),'1000√3');
 });
 
 test('all small real matrices satisfy the characteristic polynomial and Av = λv exactly',()=>{
@@ -63,4 +65,8 @@ test('lab allows bounded whole-number matrices and reports exact output',()=>{
   assert.deepEqual(parseReal2('-1000 1000; 0 -5'),[[-1000n,1000n],[0n,-5n]]);
   for(const a of ['1 2','1 2; 3','1,1 2; 3 4','1.5 2; 3 4','1001 2; 3 4',''])assert.throws(()=>runMathLab(mathLab,{a}));
   assert.ok(runMathLab(mathLab,{a:'0 0; 0 0'}).some(row=>row.value==='Every nonzero vector'));
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "3; (1, 1)ᵀ");
 });

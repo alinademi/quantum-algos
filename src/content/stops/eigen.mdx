@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/eigen.ts';
+import { mathLab, guess } from '../../lib/sims/eigen.ts';
 
 <Depth level="kid">
 
@@ -22,7 +23,7 @@ An arrow may reverse or even shrink to the zero arrow. The starting arrow cannot
 
 <Depth level="student">
 
-An eigenvector is a nonzero vector that, when multiplied by a square matrix A, becomes a scalar multiple of itself: $Av=\lambda v$. The scalar λ is its eigenvalue. We work with complex numbers, so both the vector and λ may be complex, even when A has real entries.
+An eigenvector is a nonzero vector that, when multiplied by a square matrix A, becomes a scalar multiple of itself: $Av=\lambda v$. The scalar λ is its eigenvalue. We work with complex numbers, so both the vector and λ may be complex, even when A has real entries. Every nonempty square complex matrix has at least one eigenvalue.
 
 For example, let $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$. Multiplication gives $A(1,1)^T=(3,3)^T$ and $A(1,-1)^T=(1,-1)^T$. These are eigenvectors for the eigenvalues 3 and 1. But $A(1,0)^T=(2,1)^T$ is not a multiple of $(1,0)^T$.
 
@@ -34,7 +35,7 @@ A zero eigenvalue is allowed, but a zero eigenvector is not. A repeated eigenval
 
 <Depth level="engineer">
 
-For $A\in\mathbb C^{n\times n}$ with $n\geq1$, a pair $(\lambda,v)$ consists of an eigenvalue $\lambda\in\mathbb C$ and eigenvector $v\in\mathbb C^n\setminus\{0\}$ exactly when $Av=\lambda v$. The eigenspace of λ is $\ker(A-\lambda I)$; it includes zero, although zero is never an eigenvector. Such a nonzero solution exists if and only if $\det(A-\lambda I)=0$.
+For $A\in\mathbb C^{n\times n}$ with $n\geq1$, a pair $(\lambda,v)$ consists of an eigenvalue $\lambda\in\mathbb C$ and eigenvector $v\in\mathbb C^n\setminus\{0\}$ exactly when $Av=\lambda v$. The eigenspace of λ is $\ker(A-\lambda I)$; it includes zero, although zero is never an eigenvector. The characteristic polynomial has degree n and therefore at least one complex root by the fundamental theorem of algebra. Such a nonzero solution exists if and only if $\det(A-\lambda I)=0$.
 
 For $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, the characteristic polynomial is
 
@@ -53,5 +54,6 @@ See Zwiebach, *Linear algebra: vector spaces and operators*, §3.
 Eigenvalues encode phase in [phase estimation](/learn/phase-estimation/) and possible outcomes in [observables](/learn/observables/).
 
 <Lab title="Find special vectors" intro="Enter a real matrix of whole numbers. Read its exact eigenvalues and one vector for each, including complex roots." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="eigen" lab={mathLab} />
 </Lab>
