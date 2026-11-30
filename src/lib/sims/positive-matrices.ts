@@ -59,7 +59,7 @@ export const mathLab:MathLab={
         {label:'Density matrix A / trace(A)',value:result.psd&&trace>0n?formatMatrix(a)+' / '+trace:'Requires a nonzero positive semidefinite A.'},
         {label:'Can A be one of two measurement effects?',value:isEffect(a)?'Yes: A and I − A are both positive semidefinite.':'No: A and I − A must both be positive semidefinite.'},
         {label:'max |U†AU − D|',value:checkErrorText(matrixGap(diagonal,s.d))},
-        {label:'Precision',value:'The positivity tests and quadratic form are exact; eigenvalue checks use absolute tolerance 10⁻⁸.'},
+        {label:'Precision',value:'The positivity tests and quadratic form are exact; eigenvalues are approximate; numerical checks use absolute tolerance 10⁻⁸ (runtime-dependent).'},
       );
     }
     return rows;

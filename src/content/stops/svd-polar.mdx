@@ -46,7 +46,7 @@ If a two-part pure state has coefficient matrix $A$ (rows for the first part, co
 
 Indeed $A^\dagger A$ is positive semidefinite. Take an orthonormal eigenbasis $v_j$ of this Gram matrix. For $s_j>0$, define $u_j=Av_j/s_j$; these vectors are orthonormal because $\langle Av_j|Av_k\rangle=\langle v_j|A^\dagger A|v_k\rangle$. This gives the SVD on the nonzero directions. Complete the left basis orthonormally to obtain square $U$. The rank equals the number of positive singular values. When $s_j=0$, $Av_j=0$, so these singular values must not be used as denominators; the zero matrix has all singular values zero. The singular values are unique in sorted order, but the singular vectors in a repeated eigenspace are not.
 
-The canonical polar decomposition with the positive factor on the right (called the left polar decomposition in Nielsen and Chuang, Theorem 2.3) is
+The canonical polar decomposition with the positive factor on the right is
 
 $$
 A=WP,\qquad
@@ -54,7 +54,7 @@ P=(A^\dagger A)^{1/2}=V(\Sigma^\dagger\Sigma)^{1/2}V^\dagger,
 \qquad W=UJ V^\dagger ,
 $$
 
-where $J$ is an $m\times n$ rectangular diagonal matrix with entry one for each positive singular value and zero otherwise. The square root of a positive semidefinite matrix is its unique positive semidefinite square root. Then $W^\dagger W$ is the orthogonal projector onto $(\ker A)^\perp$, so $W$ is a partial isometry, isometric on that subspace and zero on the kernel. If $A$ is square and invertible, $P$ is invertible and $W=AP^{-1}$ is the unique unitary factor. If $A$ is singular and square, a unitary extension of $W$ can act arbitrarily by a unitary between the missing input and output subspaces; for the zero matrix, any unitary works with $P=0$.
+where $J$ is an $m\times n$ rectangular diagonal matrix with entry one for each positive singular value and zero otherwise. The square root of a positive semidefinite matrix is its unique positive semidefinite square root. Then $W^\dagger W$ is the orthogonal projector onto $(\ker A)^\perp$, so $W$ is a partial isometry, isometric on that subspace and zero on the kernel. If $A$ is square and invertible, $P$ is invertible and $W=AP^{-1}$ is the unique unitary factor. If $A$ is singular and square, a unitary extension of $W$ can act arbitrarily by a unitary between the missing input and output subspaces; for the zero matrix, any unitary works with $P=0$. For square matrices such a unitary factor gives the left polar decomposition of Nielsen and Chuang, Theorem 2.3.
 
 For the two-part state $|\psi\rangle=\sum_{ij} A_{ij}|i\rangle|j\rangle$ with unit length, its coefficient matrix SVD gives
 

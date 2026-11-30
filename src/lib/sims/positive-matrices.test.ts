@@ -46,6 +46,20 @@ test('random Gram matrices are PSD and their quadratic forms equal squared norms
   }
 });
 
+test('independent literal complex Gram and quadratic-form fixtures',()=>{
+  const b=get('1+i 2-i;3 1-i'), gram=get('11 4-6i;4+6i 7');
+  const v=[g(1n,1n),g(2n,-1n)];
+  // Bv=(3-2i,4), so |Bv|²=9+4+16=29.
+  assert.deepEqual(multiply(adjoint(b),b),gram);
+  assert.deepEqual(quadraticForm(gram,v),g(29n));
+  assert.equal(positiveStatus(gram).pd,true);
+  const a=get('3 1+i;1-i 2');
+  // Av=(6+4i,6-2i), so v†Av=24; determinant 6-2=4.
+  assert.deepEqual(quadraticForm(a,v),g(24n));
+  assert.equal(positiveStatus(a).determinant,4n);
+  assert.equal(positiveStatus(a).psd,true);
+});
+
 test('exact minor test agrees with independent eigenvalue construction for random Hermitian matrices',()=>{
   let seed=913;
   const r=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return BigInt(seed%13-6);};

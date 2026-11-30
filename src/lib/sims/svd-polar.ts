@@ -104,7 +104,7 @@ export const mathLab:MathLab={
       {label:'Positive polar factor P (approx.)',value:formatApproxMatrix(s.p)},
       {label:'Canonical partial isometry W (approx.)',value:formatApproxMatrix(s.w)},
       {label:'WP (approx.)',value:formatApproxMatrix(matMul(s.w,s.p))},
-      {label:'Precision',value:'Rank is exact; numerical tests use absolute tolerance 10⁻⁸ per complex entry or singular value.'},
+      {label:'Precision',value:'Rank is exact; numerical tests use absolute tolerance 10⁻⁸ per complex entry or singular value (runtime-dependent).'},
     ];
   },
 };
