@@ -615,6 +615,7 @@ Rules:
 | modular-arithmetic | lehman-2015-mcs | Section 8.2, The Greatest Common Divisor (Euclid's algorithm) | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf#page=257 |
 | modular-arithmetic | watrous-2025-understanding | Shor's algorithm: Some basic number theory (order mod N) | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/shor-algorithm#some-basic-number-theory |
 | groups | dewolf-notes | Section 6.1.1, Group theory reminder | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=57 |
+| groups | dewolf-notes | Section 20.1, Stabilizer states (Pauli group) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=185 |
 | gf2 | watrous-2025-understanding | Simon's algorithm: Classical post-processing | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm#classical-post-processing |
 | gf2 | dewolf-notes | Section 3.2, The quantum algorithm (Simon) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=35 |
 | continued-fractions | dewolf-notes | Section 5.4, Continued fractions | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=53 |
