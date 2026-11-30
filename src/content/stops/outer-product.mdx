@@ -1,0 +1,66 @@
+---
+description: "Build matrices from pairs of complex vectors and see why the outer products of any orthonormal basis add to the identity."
+answer: "The outer product of a ket and a bra is a matrix, not a scalar. It maps every input to a multiple of the ket. Summing the self outer products of all vectors in an orthonormal basis gives the identity matrix."
+myth:
+  claim: "If two vectors are orthogonal, their outer product must be zero."
+  truth: "The inner product of (1, 0)ᵀ with (0, 1)ᵀ is zero, but their outer product maps (0, 1)ᵀ to (1, 0)ᵀ. It is a nonzero matrix."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/outer-product.ts';
+
+<Depth level="kid">
+
+Imagine a machine with a measuring direction and an output direction. Feed in an arrow. The machine reads the overlap with the measuring arrow, then scales the output arrow by that overlap, which may reverse its direction. Even at right angles to the output arrow, an input can produce a nonzero answer if it points along the measuring arrow. The machine is an outer product; it is a whole rule for changing arrows, not just one overlap number.
+
+Now take one unit arrow east and one unit arrow north. Make two machines, each using the same arrow to measure and to build its output. Feed in the same arrow to both and add their outputs. You get the original arrow, unchanged. This works for a full set of measuring directions of unit length that are at right angles to one another. Drop a direction, or let the measuring arrows have the wrong lengths or overlaps, and the result need not be the original arrow.
+
+This picture is for real arrows on a map. Complex columns use complex weights, with the measuring column conjugated; the same rule applies but cannot in general be drawn on a flat map.
+
+</Depth>
+
+<Depth level="student">
+
+The inner product $\langle b|x\rangle$ gives a number. Reverse the order of a ket and bra to get an outer product $|a\rangle\langle b|$: a column times a row gives a matrix. Its action is simple: find the inner product with $b$, then scale $a$ by that number. The output is a complex multiple of $a$, possibly zero.
+
+For example, use complex columns $a=(1,i)^\mathsf T$ and $b=(i,1)^\mathsf T$ (T means transpose). With $i^2=-1$, the bra of $b$ is $(-i,1)$. Multiplying the column and row gives
+
+$$
+|a\rangle\langle b|=
+\begin{pmatrix}-i & 1\\ 1 & i\end{pmatrix}.
+$$
+
+Act on $x=(1,-i)^\mathsf T$. The inner product is $-2i$, so the output is $(-2i,2)^\mathsf T$. The outer product can also be rectangular if $a$ and $b$ have different lengths.
+
+For a full orthonormal basis (unit length and mutually orthogonal), taking the outer product of each column with its own bra and adding the matrices gives the identity. This is the completeness relation. The same basis used on both sides of each product matters. The relation can fail with a merely orthogonal basis: $(2,0)^\mathsf T$ and $(0,1)^\mathsf T$ give diagonal entries $4$ and $1$, not the identity.
+
+</Depth>
+
+<Depth level="engineer">
+
+For positive integers $m,n$, choose $a\in\mathbb C^m$ and $b\in\mathbb C^n$. The outer product $A=|a\rangle\langle b|=ab^\dagger$ is the $m\times n$ complex matrix with entries
+
+$$
+A_{jk}=a_j\overline{b_k},\qquad Ax=a\langle b|x\rangle\quad (x\in\mathbb C^n).
+$$
+
+Its range lies in $\operatorname{span}(a)$, so it has rank one if both $a$ and $b$ are nonzero: taking $x=b$ yields $\|b\|^2a\ne0$. Otherwise it is zero and has rank zero. The adjoint swaps the two vectors: $(ab^\dagger)^\dagger=ba^\dagger$.
+
+Let $e_1,\ldots,e_d$ be an orthonormal basis of $\mathbb C^d$. Every $x\in\mathbb C^d$ is the sum of $e_j\langle e_j|x\rangle$, since the coefficients in the basis expansion are obtained by taking inner products. Therefore
+
+$$
+\sum_{j=1}^d|e_j\rangle\langle e_j|=I_d,
+$$
+
+where $I_d$ leaves every column unchanged. This is completeness (Zwiebach, Bra-ket notes §2.1, and de Wolf, Appendix A.10). It applies to any orthonormal basis, not only the standard basis. For two complex columns $u=(1,i)^\mathsf T$ and $v=(i,1)^\mathsf T$, the normalized pair $u/\sqrt{2},v/\sqrt{2}$ is an orthonormal basis; the relation gives $(uu^\dagger+vv^\dagger)/2=I_2$.
+
+Without orthonormality or spanning this identity is not guaranteed. For the orthogonal but unnormalized columns $(2,0)^\mathsf T$ and $(0,1)^\mathsf T$, the sum is $\operatorname{diag}(4,1)$. For the two unit but nonorthogonal columns $(1,1)^\mathsf T/\sqrt 2$ and $(1,i)^\mathsf T/\sqrt 2$, the sum has off-diagonal entry $(1-i)/2$, not zero. And the single unit column $(1,0)^\mathsf T$ is not a full basis of $\mathbb C^2$: its self outer product is $\operatorname{diag}(1,0)$, not $I_2$.
+
+</Depth>
+
+Used in [measurement](/learn/measurement/) for basis projectors and in [measuring in other bases](/learn/bases/) for a change of basis.
+
+<Lab title="Build a matrix and check completeness" intro="Enter two columns and an input. See their outer product act on the input, then choose sets of columns to check when completeness holds." model="Math calculation">
+  <MathLab id="outer-product" lab={mathLab} />
+</Lab>
