@@ -1,0 +1,79 @@
+---
+description: "Explore how nearby checks on a flat grid reveal error chains, and why the length of a chain matters for protecting a qubit."
+answer: "A surface code stores quantum information across a two-dimensional array of data qubits. Nearby check qubits read commuting X and Z checks to reveal errors without reading the logical state. Under suitable noise and decoding assumptions, its relatively high error threshold allows larger code distances to suppress logical errors."
+myth:
+  claim: "If every surface-code check says nothing went wrong, the stored information must be safe."
+  truth: "A chain of faults crossing the patch between the appropriate boundaries can act as a logical error while leaving every check unchanged."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/surface-code.ts';
+
+<Depth level="kid">
+
+Imagine a flat floor of tiles. The tiles carry one secret together, and small guards between them check only their neighbors. There are two kinds of checks, one for each kind of damage. A single damaged tile inside the floor sounds two nearby alarms of the right kind. At the edge it may sound only one. Damage to touching tiles can cancel the alarms in between, leaving alarms just at the ends of the trail.
+
+If the trail reaches all the way from one side to the other in the right direction, even the end alarms can be quiet. Yet the secret may have changed. On a small square with three tiles across, three damages along the middle row can do just that. Making the square wider makes this kind of hidden damage harder, but it also adds more places that can fail.
+
+This idea is a leading plan for protecting quantum information. It needs only nearby connections, and it can cope with a relatively high rate of small local faults. If faults are rare enough and the repairs work well, a larger floor protects better. If faults are too common, that promise breaks. Real quantum checks do not look at the secret itself, and unlike our guard story, they can also fail.
+
+</Depth>
+
+<Depth level="student">
+
+A surface code stores a logical qubit using data qubits on a flat grid. Extra check qubits each interact with a few nearby data qubits, usually four in the interior and fewer at the boundary. With suitable gates and measurement, they read products of X or Z on these data qubits, not the encoded state itself. The results form a [syndrome](/learn/syndrome/). X checks change sign where they overlap an odd number of Z faults; Z checks work the other way round. Y faults affect both kinds of check.
+
+Our lab uses a small rotated surface code, with nine data qubits numbered by rows:
+
+| | | |
+|---|---|---|
+| q0 | q1 | q2 |
+| q3 | q4 | q5 |
+| q6 | q7 | q8 |
+
+There are eight checks, each on the corners of a square or a pair at an edge. In the start state all checks give +1. Add a Z fault to q4. Two X checks give −1. Add another Z fault on q3 and only one check gives −1. Add Z on q5 too and all checks give +1 again. The chain from left to right is now a logical Z error. No single check can see it. A column of three X faults can instead act as a logical X error.
+
+This patch has [code distance](/learn/code-distance/) three. It can correct any one data-qubit error with ideal checks and a suitable decoder. It cannot promise to correct two arbitrary errors. A larger patch increases the length of the shortest undetected logical chain. In real hardware, checks are repeated because their results can also be wrong.
+
+Local connections and a relatively high threshold for physical errors make the surface code a leading route to fault-tolerant computing. For example, Fowler et al. (2012, Fig. 4) found a threshold of about 0.57% error probability per circuit step in their particular computer model. Below the threshold, increasing distance reduced logical errors in that model. This is not a universal number for every device or decoder. Extra data and check qubits cost resources, and more fails to help if the noise or decoding is unsuitable.
+
+</Depth>
+
+<Depth level="engineer">
+
+A planar surface code is a stabilizer code on a two-dimensional lattice with boundaries. In the original lattice construction of Bravyi and Kitaev, data qubits sit on edges and the checks are local X products around vertices and Z products around faces. A rotated surface code uses a square layout of data qubits with X and Z checks on alternating tiles and weight-two checks at suitable boundaries. Each check can be read using an adjacent ancilla and nearest-neighbor interactions. For example, Z parity can be accumulated onto a helper initially in the zero state by CNOTs from its supported data sites; for X parity use the same measurement in the Hadamard basis. In practice the schedule must also account for propagated faults.
+
+Number the lab's $3\times3$ data sites q0 through q8 row by row. Its eight commuting check generators are
+
+$$
+\begin{aligned}
+S^X_1&=X_0X_1X_3X_4,&S^X_2&=X_4X_5X_7X_8,\\
+S^X_3&=X_1X_2,&S^X_4&=X_6X_7,\\
+S^Z_1&=Z_1Z_2Z_4Z_5,&S^Z_2&=Z_3Z_4Z_6Z_7,\\
+S^Z_3&=Z_0Z_3,&S^Z_4&=Z_5Z_8.
+\end{aligned}
+$$
+
+Each X product overlaps each Z product at an even number of sites, so they commute. The four X supports are independent over the two-element field (q0, q8, q2, q6 belong to only one X check each). Similarly q1, q6, q0, q8 witness independence of the Z supports. These two types together give eight independent checks. Their common +1 space has dimension $2^{9-8}=2$, encoding one logical qubit. Eight additional check qubits, one per check, make 17 physical qubits in this simple extraction layout; the code label counts only the nine data qubits.
+
+Ignoring global phase, write a Pauli error as $E=\prod_j X_j^{a_j}Z_j^{b_j}$ with binary coordinates $a_j,b_j$. If $C_i^X,C_i^Z$ are the support sets of the respective checks, the ideal syndrome bits are
+
+$$
+s_i^X=\sum_{j\in C_i^X} b_j\bmod 2,\qquad
+s_i^Z=\sum_{j\in C_i^Z} a_j\bmod 2.
+$$
+
+Bit zero means eigenvalue +1; bit one means −1. Adjacent same-type faults can share a check and cancel its syndrome bit. For a Z fault on q4, the X syndrome is 1100. For Z faults on q3 and q4 it is 0100. The Z syndrome remains 0000. Z on q3, q4 and q5 crosses the patch and has no syndrome at all. It is a logical operator $\bar Z=Z_3Z_4Z_5$. The column $\bar X=X_1X_4X_7$ also commutes with all checks. They intersect at exactly one site, q4, so the two logical operators anticommute.
+
+To find the distance, separately consider the X-only and Z-only errors. Every weight-one error of either type has a nonzero syndrome. For weight two with zero syndrome, the individual syndrome columns must match. The only duplicate X-error columns correspond to q1 with q2 or q6 with q7; the only duplicate Z-error columns correspond to q0 with q3 or q5 with q8. Each of these pairs is itself a boundary check. Since a general Pauli with no syndrome must have both its X and Z parts commute with all checks, no general Pauli of weight at most two can be a nontrivial logical operator either. The row and column above provide weight-three logical examples. The quantum parameters are thus [[9,1,3]], and ideal correction covers arbitrary errors on one data qubit. An error equal to a check or a product of checks is harmless even when it has large weight. Merely seeing a zero syndrome is not enough to distinguish such errors from a logical operator.
+
+Repeated syndrome extraction and a classical decoder infer a correction from changes in check outcomes, including the time dimension when measurement faults are possible. Many error chains can have the same signature; a correction need only differ from the true error by a harmless stabilizer. There is no general guarantee of correcting arbitrary high-weight errors. Fowler et al. (2012), §VII and Fig. 4, numerically estimated a per-step physical fault threshold $p_{\mathrm{th}}\approx0.0057$ for their local circuit, independent stochastic errors at gates, idle steps, preparation and measurement, and minimum-weight matching decoder. Below this model's threshold, logical errors decreased rapidly with distance. The threshold depends on the noise, layout, circuit and decoder; it is not an observed gate-error threshold for all hardware. The comparatively high threshold and local coupling make this family a leading architecture for fault-tolerant computing, not proof that it is optimal. See Watrous, Other code families: Surface codes, for the rotated layout and Bravyi and Kitaev, Quantum codes on a lattice with boundary, for the boundary construction.
+
+</Depth>
+
+<Lab title="Trace a fault chain on the patch" intro="Choose a Pauli fault and a set of data qubits. Start with every check +1 and calculate which checks change sign, whether the error has a nonzero syndrome, and whether it silently changes the logical state." model="Math calculation" notShown="Encoding and check extraction circuits, repeated noisy checks, decoder recovery, threshold estimation or hardware measurements. The lab computes exact ideal Pauli syndromes and their effect on a distance-three patch.">
+  <Guess {...guess} />
+  <MathLab id="surface-code" lab={mathLab} />
+</Lab>
