@@ -2,7 +2,7 @@
 description: "Explore why processing quantum states cannot improve their relative entropy or distinguishability."
 answer: "The data processing inequality says quantum relative entropy cannot increase when the same completely positive trace-preserving channel acts on both states. Trace distance also contracts, and mutual information cannot increase under local channels."
 myth:
-  claim: "Adding a clever noise filter can always make two unknown states easier to tell apart."
+  claim: "A clever noise filter can make two unknown states easier to tell apart."
   truth: "For deterministic quantum channels, processing the same two candidate states cannot increase their optimal distinguishability. Conditioning on a successful outcome is a different task."
 ---
 import Depth from '../../components/stop/Depth.astro';
@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/data-processing.ts';
 
 <Depth level="kid">
 
-Two faded messages may look alike. If you pass both through the same blurring machine, you cannot make the best possible reader tell them apart more reliably. You might pick only clear results, but that throws some away. A machine acting on just one side of two linked messages cannot create more shared information with the other side.
+Two faded messages may look alike. If you pass both through the same blurring machine, you cannot make the best possible reader tell them apart more reliably. Here the "reader" is one quantum measurement, not a look at every detail. You might pick only clear results, but that throws some away. A machine acting on just one side of two linked messages cannot create more shared information with the other side.
 
 </Depth>
 
