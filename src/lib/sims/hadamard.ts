@@ -8,6 +8,7 @@
 // because P(0 after H) = |<0|H|psi>|^2 = |<+|psi>|^2 and H = H^dagger (de Wolf, Quantum Computing: Lecture Notes, 1.4; Watrous, Single systems).
 import { H, abs2, bloch, fromBloch, inner, matVec, minus, plus, probs, type State } from '../quantum.ts';
 import { pct } from '../draw.ts';
+import { makeGuess } from '../guess.ts';
 
 /** Fresh copies in each of the four piles. */
 export const SHOTS = 100;
@@ -138,3 +139,13 @@ export function readout(t: number, counts: Record<Cell, number>, n = SHOTS): str
   );
   return parts.join(' ');
 }
+
+/** Guess then run. Start in |+>, apply one H, measure Z. The answer index is read from the sim's own odds. */
+const plusAfterZ = oddsZ(hadamard(startState(90)));
+const guessChoices = ['Always 0', 'Always 1', '0 or 1, half the time each'] as const;
+export const guess = makeGuess({
+  question: 'Start in |+⟩ and apply one H. What does a Z measurement give?',
+  choices: guessChoices,
+  answer: plusAfterZ[0] === 1 ? 0 : plusAfterZ[1] === 1 ? 1 : 2,
+  why: 'H turns |+⟩ into |0⟩. H swaps the Z and X odds: before the gate, an X measurement of |+⟩ always gave +, so after it a Z measurement always gives 0. Pick |+⟩ in the lab to see the piles.',
+});

@@ -41,7 +41,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 | Learn more links (free, open at the exact part) | Built |
 | Map of regions and lines | Built |
 | Four ways to see one state (words, ket, matrix, circuit) | Planned |
-| Guess then run (predict before the lab answers) | Planned |
+| Guess then run (predict before the lab answers) | Built: `Guess` component; in use on hadamard. Every new lesson gets one |
 | Gate golf (reach a target with the fewest gates) | Planned |
 
 ## Capabilities and Constraints

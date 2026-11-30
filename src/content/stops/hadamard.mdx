@@ -8,6 +8,8 @@ myth:
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import HadamardMirror from '../../components/tools/HadamardMirror.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/hadamard.ts';
 
 <Depth level="kid">
 
@@ -56,5 +58,6 @@ On the [Bloch sphere](/learn/bloch/), $(x, y, z) \mapsto (z, -y, x)$: a half tur
 </Depth>
 
 <Lab title="Turn a qubit with H" intro="Pick a start state, then compare the Z and X piles before and after one Hadamard gate, and look for the swap." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <HadamardMirror />
 </Lab>

@@ -342,3 +342,10 @@ test('H is i times the half-turn rotation about (x + z)/sqrt2: R(pi) = -i(X + Z)
   const r = q.X.map((row, i) => row.map((x, j) => q.scale(q.mul(q.c(0, -1), q.add(x, q.Z[i][j])), Math.SQRT1_2)));
   closeM(q.H, r.map((row) => row.map((x) => q.mul(q.c(0, 1), x))));
 });
+
+test('guess: |+> then H always reads 0 in Z, checked against H built by hand', () => {
+  const r = Math.SQRT1_2, plus = [r, r];
+  const after = [r * plus[0] + r * plus[1], r * plus[0] - r * plus[1]];
+  assert.ok(Math.abs(after[0] ** 2 - 1) < 1e-12 && Math.abs(after[1]) < 1e-12);
+  assert.equal(s.guess.choices[s.guess.answer], 'Always 0');
+});
