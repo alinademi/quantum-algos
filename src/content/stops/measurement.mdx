@@ -1,12 +1,14 @@
 ---
 description: "An ideal standard-basis qubit measurement gives 0 or 1 with Born-rule probabilities. Simulate the measurement and repeat it on the same state or fresh copies."
-answer: "An ideal standard measurement of a qubit gives one result, 0 or 1, at random. For a pure state the chance of each result is |amplitude|² (the Born rule), and afterwards the qubit's state is just the result it gave."
+answer: "An ideal standard measurement of a qubit gives one result, 0 or 1, according to the Born-rule probabilities. A qubit already in |0⟩ always gives 0, and one in |1⟩ always gives 1. For a pure state the chance of each result is |amplitude|² (the Born rule), and afterwards the qubit's state is just the result it gave."
 myth:
   claim: "Measuring a qubit shows you its amplitudes."
   truth: "An ideal standard measurement shows one result, 0 or 1. The state then jumps to that result, so measuring the same qubit again right away gives the same answer and tells you nothing new about the old amplitudes."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/measurement.ts';
 import MeasureAgain from '../../components/tools/MeasureAgain.astro';
 
 <Depth level="kid">
@@ -50,5 +52,6 @@ To estimate $p = |\beta|^2$, prepare $n$ identical, independent copies and count
 </Depth>
 
 <Lab title="Measure, then measure again" intro="Set the amplitude of 1 and run. Check the first results against the Born rule odds, then see if the repeats match the first result." model="Sampled from ideal model">
+  <Guess {...guess} />
   <MeasureAgain />
 </Lab>

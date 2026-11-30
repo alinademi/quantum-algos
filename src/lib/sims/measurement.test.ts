@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
-import { prepare, turn, born, run, matchChance, tally, binomial, amp, ket, percent, chance, about, type Bit, type Mode } from './measurement.ts';
+import { guess, prepare, turn, born, run, matchChance, tally, binomial, amp, ket, percent, chance, about, type Bit, type Mode } from './measurement.ts';
 
 const close = (a: number, b: number, eps = 1e-12) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
 const B = [-1, -0.8, -Math.SQRT1_2, -0.5, -0.01, 0, 0.01, 0.3, 0.5, Math.SQRT1_2, 0.8, 0.99, 1];
@@ -75,6 +75,11 @@ test('certain states: |0> always gives 0 and |1> always gives 1, in both modes',
     assert.deepEqual(run(prepare(1), mode, rand), [1, 1, 1]);
     assert.deepEqual(run(prepare(-1), mode, rand), [1, 1, 1]);
   }
+});
+
+test('guess: measurement of independently prepared basis state |1> is certain even on fresh copies', () => {
+  assert.deepEqual(born(q.ket1()), [0, 1]);
+  assert.equal(guess.choices[guess.answer], 'All three give 1, every time');
 });
 
 test('the jump: after result r the state is |r> (up to a global phase), so its odds are certain', () => {

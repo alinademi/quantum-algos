@@ -1,6 +1,7 @@
 // Pure math for the Measurement stop: Born rule odds, the jump to the result, and the tallies the tool shows.
 // No DOM here. Core math comes from ../quantum.ts.
 import { c, probs, measureQubit, type State } from '../quantum.ts';
+import { makeGuess } from '../guess.ts';
 
 export type Bit = 0 | 1;
 /** 'same': measure one qubit, then the same qubit twice more. 'fresh': the repeats use new copies. */
@@ -48,6 +49,13 @@ export function matchChance(s: State, mode: Mode): number {
   const [p0, p1] = born(s);
   return mode === 'same' ? 1 : p0 * p0 + p1 * p1;
 }
+
+export const guess = makeGuess({
+  question: 'Pick the state |1⟩ and choose two fresh copies. What can the three measurements give?',
+  choices: ['All three give 1, every time', 'All three give 0, every time', 'Both 0 and 1 can appear'],
+  answer: born(prepare(1))[1] === 1 ? 0 : born(prepare(1))[0] === 1 ? 1 : 2,
+  why: 'With |1⟩, the chance of 1 is 100%, even for a fresh copy. Pick |1⟩, select two fresh copies and run 10 times.',
+});
 
 export type Tally = { runs: number; zeros: number; ones: number; repeats: number; matches: number };
 
