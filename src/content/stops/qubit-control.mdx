@@ -1,0 +1,72 @@
+---
+description: "See how the frequency, phase, strength, shape and timing of a microwave or laser pulse control a qubit."
+answer: "A resonant drive rotates the qubit's Bloch vector; pulse phase sets the horizontal rotation axis and pulse area sets the turning angle in the ideal two-level model."
+myth:
+  claim: "A longer or stronger pulse always makes the qubit more likely to read 1."
+  truth: "A coherent qubit keeps rotating, so the odds can rise and then fall. Frequency and phase also matter, and a poorly tuned pulse can fail to flip the qubit."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/qubit-control.ts';
+
+<Depth level="kid">
+
+Imagine pushing a swing in time with its rhythm. A push at the right speed and time builds a regular motion. A quantum computer also sends carefully timed waves to a qubit. A chip might use microwaves; an atom might use light or microwaves. A pulse is a short burst of this wave, with a chosen shape and length.
+
+On the qubit's arrow map, the wave can turn the arrow instead of simply pushing it upward. A short, well-tuned pulse can turn a starting arrow from the top to the side, giving equal chances of the answers 0 and 1. A pulse twice as long can send it all the way to the bottom. Double the length again and it returns to the top. This repeating rise and fall in the chance of 1 is called a Rabi oscillation. The wave's phase chooses the direction of the turn; choosing the wrong frequency can spoil the turn.
+
+Unlike a real swing, the arrow here describes quantum probabilities, not a moving piece of matter.
+
+</Depth>
+
+<Depth level="student">
+
+A [rotation gate](/learn/rotations/) can come from the timed interaction of a qubit with a drive. For a superconducting qubit, this can be an oscillating microwave voltage or current. For an ion, the qubit transition may be driven by a resonant laser, two laser beams driving a Raman transition, or microwaves, depending on the qubit encoding. The drive must couple the chosen two levels.
+
+In the rotating frame, where the fast motion at the drive frequency is removed, use a resonant pulse with a fixed phase. Its phase selects an axis in the horizontal plane of the [Bloch sphere](/learn/bloch/). Its angular Rabi rate sets the rotation speed, and its pulse area (rate times time for a flat pulse) sets the angle. Starting at |0⟩, a half-turn about X takes the qubit to |1⟩ up to an overall phase. A quarter-turn puts it on the equator. The chance of reading 1 is $\sin^2(\theta/2)$ for a resonant pulse of area $\theta$ in radians.
+
+For a flat resonant drive at angular rate $\Omega$, the time for a half-turn is $\pi/\Omega$. At half this time the chance of 1 is 1/2, at the full time it is 1, and at twice the full time it returns to 0. Sweeping pulse length and measuring these Rabi oscillations is one way to calibrate the pulse. Two pulses with the same angle but different phases can produce different quantum states even when their measured 0/1 probabilities agree.
+
+A pulse envelope describes how the drive amplitude varies in time. For ideal resonance at a fixed phase, changing the shape while keeping the area fixed makes the same rotation. If the drive is detuned from the qubit frequency, the axis tilts out of the horizontal plane, and the whole pulse shape matters. A real device also has limits from unwanted transitions, finite coherence time and the hardware controlling the pulses.
+
+</Depth>
+
+<Depth level="engineer">
+
+For an effective two-level system in the rotating-wave approximation, work in the frame rotating at drive angular frequency $\omega_d$. Take the convention where the undriven qubit Hamiltonian in the lab frame is $-\hbar\omega_q Z/2$ and |0⟩ is the lower-energy state. Define angular detuning $\Delta=\omega_d-\omega_q$, angular Rabi rate $\Omega(t)$, and drive phase $\phi$ as the angle of the transverse drive axis from X toward Y. The effective driven Hamiltonian is
+
+$$
+H(t)=\frac{\hbar}{2}\big[\Omega(t)(\cos\phi\,X+\sin\phi\,Y)+\Delta Z\big].
+$$
+
+The rotating-wave approximation drops rapidly oscillating counter-rotating terms and applies for near-resonant driving weak compared with the transition frequency. Levels outside the qubit pair are neglected. See [Krantz et al. (2019), §IV.D.1](https://arxiv.org/abs/1904.06560) for superconducting control and [Bruzewicz et al. (2019), §III.B.1–2](https://arxiv.org/abs/1904.04178) for trapped-ion control.
+
+At resonance ($\Delta=0$), with fixed $\phi$, the Hamiltonians at different times commute since they all point along the same Pauli axis. Thus
+
+$$
+\theta=\int_0^t\Omega(s)\,ds,\qquad
+U(t)=\exp[-i\theta(\cos\phi\,X+\sin\phi\,Y)/2].
+$$
+
+On |0⟩ this gives $\cos(\theta/2)|0\rangle-i e^{i\phi}\sin(\theta/2)|1\rangle$. It is a Bloch rotation of angle $\theta$. Take $\theta=\pi/2$: for $\phi=0$ the Bloch vector becomes $(0,-1,0)$, whereas for $\phi=\pi/2$ it becomes $(1,0,0)$. Both states have $P(1)=1/2$. With a flat resonant drive the expression $P(1)=\sin^2(\Omega t/2)$ gives Rabi oscillations of period $2\pi/\Omega$ for $\Omega>0$.
+
+For constant, nonzero transverse rate $\Omega$ and detuning $\Delta$, define $\omega_R=\sqrt{\Omega^2+\Delta^2}$. The fixed rotation axis is the normalized vector $(\Omega\cos\phi,\Omega\sin\phi,\Delta)/\omega_R$, with angular velocity of magnitude $\omega_R$. Exponentiating the Pauli matrix along that axis gives, for initial |0⟩,
+
+$$
+P(1)=\frac{\Omega^2}{\Omega^2+\Delta^2}\sin^2\left(\frac{\omega_R t}{2}\right).
+$$
+
+For instance, with $\Delta=\Omega>0$ the maximal excitation probability of a constant drive is 1/2, even at its optimal length $\pi/(\sqrt2\,\Omega)$. If $\Delta\ne0$ and the amplitude varies, Hamiltonians at different times need not commute; integrating the transverse drive area alone no longer determines the unitary.
+
+The lab uses a reference rate $\Omega_{\rm ref}>0$ and flat resonant flip time $t_\pi=\pi/\Omega_{\rm ref}$. The flat, rising and falling envelopes have two equal-length segments of rates $(1,1)$, $(0.5,1.5)$ and $(1.5,0.5)$ in units of $\Omega_{\rm ref}$. For a duration $\ell t_\pi$, all have transverse area $\ell\pi$. Each segment acts by exponentiating its own constant Hamiltonian (equivalently a Bloch rotation); the second segment acts on the state left by the first. No off-resonant area-only shortcut is used. The outputs use $P(0)=(1+z)/2$ and $P(1)=(1-z)/2$.
+
+Pulse areas and phases must be calibrated on hardware. Smooth envelopes and additional quadratures can help reduce unintended coupling to other levels and phase errors; they are not guaranteed to fix all errors. Decoherence, distortion and leakage are absent from this coherent two-level calculation.
+
+</Depth>
+
+<Lab title="Drive a qubit with a pulse" intro="Choose a pulse length, phase, shape and frequency offset. Compare the Bloch vector and ideal readout odds. At resonance, all three pulse shapes have equal area for the same length." model="Exact simulation" notShown="Not a calibrated microwave or laser pulse. No drawn shots, hardware noise, distortion, decoherence, other levels, counter-rotating terms or device-specific frequencies.">
+  <Guess {...guess} />
+  <MathLab id="qubit-control" lab={mathLab} />
+</Lab>

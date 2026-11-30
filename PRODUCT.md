@@ -23,10 +23,10 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 ## Operating Context
 
 - Curriculum (`docs/curriculum.md`): 12 regions, 62 lines, 530 planned stops.
-- Built: 254 stops. Foundations (51), Gates and circuits (52), Algorithms (90), Math toolkit (40), Complexity and theory (2), Quantum information (1), Protocols and crypto (2), Hardware and machines (6), Error correction and fault tolerance (9), Industry and business (1). The other 276 show as planned on the map.
-- Math toolkit complete (40 stops). Prerequisite gap build: 21/27 new stops built.
+- Built: 255 stops. Foundations (51), Gates and circuits (52), Algorithms (90), Math toolkit (40), Complexity and theory (2), Quantum information (1), Protocols and crypto (2), Hardware and machines (7), Error correction and fault tolerance (9), Industry and business (1). The other 275 show as planned on the map.
+- Math toolkit complete (40 stops). Prerequisite gap build: 22/27 new stops built.
 - Math audit round 1: math labs distinguish reader input errors from internal calculation failures; references reject known paywall destinations and math tests catch bare TeX commands. The same complex integer syntax is shared across labs. Round 1 P2/P3 lesson corrections, numerical checks, exact readouts, notation and free source sections implemented. Independent GPT review passed; pending the owner’s next audit. Reference checker regression tests run in CI.
-- Needs met: 249/254 built stops have every immediate prerequisite built; 5 still miss a prerequisite.
+- Needs met: 251/255 built stops have every immediate prerequisite built; 4 still miss a prerequisite.
 - Existing stops now with all Needs met thanks to math: `abelian-hsp`, `bell-test`, `circuit-cost`, `classical-gates`, `classical-simulation`, `density-matrix`, `distance-measures`, `entanglement-entropy`, `expectation-values`, `gottesman-knill`, `measurement`, `observables`, `order-finding`, `partial-trace`, `pauli-rotations`, `pauli-strings`, `postulates`, `povm`, `probabilistic-bits`, `qft`, `qtm`, `qudits`, `schmidt`, `shots`, `simon`, `single-qubit-unitary`, `solovay-kitaev`, `state-discrimination`, `swap-test`, `szegedy-walk`, `time-evolution`, `topological-model`, `uncertainty`.
 - First stop: probabilistic-bits.
 - A blog sits beside the courses.
