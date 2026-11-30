@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { outerProduct, outerAction, basisSum, mathLab, basisCases } from './outer-product.ts';
+import { guess, outerProduct, outerAction, basisSum, mathLab, basisCases } from './outer-product.ts';
 import { parseVector, zadd, zconj, zmul, lengthSquared, type ZComplex } from './vectors.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 import * as q from '../quantum.ts';
@@ -81,4 +81,8 @@ test('calculator exercises all basis options, zero, rectangular and invalid inpu
   assert.throws(()=>runMathLab(mathLab,{...d,a:'1.2'}),/whole-number/);
   assert.throws(()=>basisSum('unknown'),/listed bases/);
   assert.throws(()=>outerProduct([],vec('1')),/at least one/);
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "-2i");
 });
