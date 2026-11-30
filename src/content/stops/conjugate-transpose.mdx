@@ -1,0 +1,58 @@
+---
+description: "Flip and conjugate a complex matrix, then see why taking the adjoint of a product reverses the order."
+answer: "The adjoint of a finite complex matrix swaps its rows and columns and takes the complex conjugate of every entry. For compatible products, (AB)† = B†A†."
+myth:
+  claim: "Taking the dagger always undoes a matrix."
+  truth: "The matrix [2] has adjoint [2], not its inverse [1/2]. Being equal to the inverse is a special property of unitary matrices."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/conjugate-transpose.ts';
+
+<Depth level="kid">
+
+Picture a table of numbers. Make its rows into columns. Some numbers have an imaginary part, marked i. Switch the sign of that part too. Both moves together give the dagger of a table.
+
+Take the row (i, 2). Its dagger is the column with -i above 2. Take another table, the column with 3 above i. Multiplying the first table by the second gives 5i. Taking the dagger gives -5i. You get the same answer if you dagger each table and multiply in the **opposite** order.
+
+This is a picture of the arrangement of the numbers, not an ordinary mirror. The sign switch matters for complex numbers. A dagger does not always undo the action of a table.
+
+</Depth>
+
+<Depth level="student">
+
+For a matrix A with real or complex entries, the dagger A†, also called its adjoint, takes the transpose and conjugates each entry. Transpose alone only moves the entries; conjugation changes the sign of each imaginary part.
+
+Let $A=(i,2)$ and $B=(3,i)^T$. Then $A^\dagger=(-i,2)^T$ and $B^\dagger=(3,-i)$. Their original product is the one-entry matrix $AB=(5i)$. Taking its dagger gives $(-5i)$. The reversed product $B^\dagger A^\dagger=(-5i)$ agrees exactly, whereas $A^\dagger B^\dagger$ has a different shape.
+
+In general $(AB)^\dagger=B^\dagger A^\dagger$ whenever A has as many columns as B has rows. A real matrix has no imaginary part to change, so its dagger is just its transpose. Even a square matrix's dagger need not be its inverse.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $A\in\mathbb C^{m\times n}$, viewed as a map between spaces with the standard inner product, $A^\dagger\in\mathbb C^{n\times m}$ is defined by $(A^\dagger)_{jk}=\overline{A_{kj}}$. Thus $A^\dagger=(\overline A)^T$, $(A^\dagger)^\dagger=A$, and $\langle u|Av\rangle=\langle A^\dagger u|v\rangle$ for $u\in\mathbb C^m$ and $v\in\mathbb C^n$.
+
+If $B\in\mathbb C^{n\times p}$, then
+
+$$
+\begin{aligned}
+((AB)^\dagger)_{jk}
+&=\overline{\sum_{\ell=1}^n A_{k\ell}B_{\ell j}}\\
+&=\sum_{\ell=1}^n\overline{B_{\ell j}}\,\overline{A_{k\ell}}
+=(B^\dagger A^\dagger)_{jk}.
+\end{aligned}
+$$
+
+Without the matching dimensions, AB is not defined: even two row matrices of shape $1\times2$ cannot be multiplied in that order. For $A=(i,2)$ and $B=(3,i)^T$, the rule gives $(AB)^\dagger=B^\dagger A^\dagger=(-5i)$. A dagger is not an inverse in general.
+
+See Zwiebach, *Dirac's bra and ket notation*, §2.2, for the adjoint rule with the conjugate-linear first argument.
+
+</Depth>
+
+This is used in the [uncomputation](/learn/uncomputation/), [density matrices](/learn/density-matrix/) and [observables](/learn/observables/) lessons.
+
+<Lab title="Multiply, then dagger" intro="Enter compatible matrices of whole-number complex entries. Compare taking the dagger of the product with reversing the order." model="Math calculation">
+  <MathLab id="conjugate-transpose" lab={mathLab} />
+</Lab>
