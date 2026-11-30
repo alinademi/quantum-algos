@@ -1,12 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { g, multiply, adjoint, type GMatrix } from './conjugate-transpose.ts';
+import { g, multiply, type GMatrix } from './conjugate-transpose.ts';
 import { guess, projectOnLine, projectorCheck, mathLab } from './projectors.ts';
 import { runMathLab, defaults } from './math-lab.ts';
-import { rng } from '../quantum.ts';
+import * as q from '../quantum.ts';
 
 const r = (rows: number[][]): GMatrix => rows.map(row => row.map(x => g(BigInt(x))));
 const scale = (a: GMatrix, d: bigint): GMatrix => a.map(row => row.map(z => g(z.re * d, z.im * d)));
+const numeric = (m:GMatrix):q.Matrix => m.map(row=>row.map(z=>q.c(Number(z.re),Number(z.im))));
+const integers = (m:q.Matrix):GMatrix => m.map(row=>row.map(z=>g(BigInt(z.re),BigInt(z.im))));
 
 test('Text example: projection onto the line through (1,1) keeps (2,2) of (3,1)', () => {
   const v = r([[1], [1]]), x = r([[3], [1]]), s = projectOnLine(v, x);
@@ -38,7 +40,7 @@ test('Counterexamples to dropping either axiom, and the zero and identity projec
 });
 
 test('Exact projectors are Hermitian and idempotent; the removed part is orthogonal and the kept part lies along v', () => {
-  const random = rng(983);
+  const random = q.rng(983);
   const sample = (n: number): GMatrix => Array.from({length: n}, () =>
     [g(BigInt(Math.floor(random() * 21) - 10), BigInt(Math.floor(random() * 21) - 10))]);
   for (let k = 0; k < 200; k++) {
@@ -50,9 +52,32 @@ test('Exact projectors are Hermitian and idempotent; the removed part is orthogo
     assert.deepEqual(s.projectedTwice, scale(s.projected, s.d));
     assert.deepEqual(s.residualOverlap, g(0n));
     assert.deepEqual(multiply(s.numerator, s.residual), Array.from({length: n}, () => [g(0n)]));
-    assert.deepEqual(s.projected, multiply(v, multiply(adjoint(v), x)));
+    const V=numeric(v),X=numeric(x),H=q.dagger(V),M=q.matMul(V,H);
+    const projected=q.matMul(M,X);
+    const d=q.matMul(H,V)[0][0].re;
+    const residual=X.map((row,j)=>[q.sub(q.scale(row[0],d),projected[j][0])]);
+    assert.equal(s.d,BigInt(d));
+    assert.deepEqual(s.numerator,integers(M));
+    assert.deepEqual(s.projected,integers(projected));
+    assert.deepEqual(s.residual,integers(residual));
+    assert.deepEqual(s.projectedTwice,integers(q.matMul(M,projected)));
+    assert.equal(s.projectedNorm2Num,BigInt(q.norm2(projected.map(row=>row[0]))));
+    assert.equal(s.residualNorm2Num,BigInt(q.norm2(residual.map(row=>row[0]))));
     assert.equal(s.projectedNorm2Num + s.residualNorm2Num, s.inputNorm2 * s.d * s.d);
   }
+});
+
+test('literal complex projection onto (1,i): keeping and removing perpendicular halves',()=>{
+  const s=projectOnLine([[g(1n)],[g(0n,1n)]],r([[1],[0]]));
+  assert.equal(s.d,2n);
+  assert.deepEqual(s.numerator,[[g(1n),g(0n,-1n)],[g(0n,1n),g(1n)]]);
+  assert.deepEqual(s.check.squareNum,[[g(2n),g(0n,-2n)],[g(0n,2n),g(2n)]]);
+  assert.deepEqual(s.projected,[[g(1n)],[g(0n,1n)]]);
+  assert.deepEqual(s.residual,[[g(1n)],[g(0n,-1n)]]);
+  assert.deepEqual(s.projectedTwice,[[g(2n)],[g(0n,2n)]]);
+  assert.deepEqual(s.residualOverlap,g(0n));
+  assert.equal(s.inputNorm2,1n); assert.equal(s.projectedNorm2Num,2n); assert.equal(s.residualNorm2Num,2n);
+  assert.ok(s.check.hermitian && s.check.idempotent);
 });
 
 test('Controls validate domain and include zero input and perpendicular input cases', () => {

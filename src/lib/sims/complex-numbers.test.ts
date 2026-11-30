@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { guess, addGaussian, conjGaussian, exactModulus, modulusSquared, mulGaussian, parseGaussian, mathLab } from './complex-numbers.ts';
 import { defaults, runMathLab } from './math-lab.ts';
-import { rng } from '../quantum.ts';
+import * as q from '../quantum.ts';
 
 const z = (re: bigint, im: bigint) => ({ re, im });
 
@@ -20,16 +20,30 @@ test('Worked numbers and myths in the text, using exact integer arithmetic', () 
 });
 
 test('Exact conjugation, distributive law and modulus product invariants', () => {
-  const random = rng(993);
+  const random = q.rng(993);
   const sample = () => z(BigInt(Math.floor(random() * 41) - 20), BigInt(Math.floor(random() * 41) - 20));
   for (let k = 0; k < 200; k++) {
     const a = sample(), b = sample(), c = sample();
+    const toC = (x: { re: bigint; im: bigint }) => q.c(Number(x.re), Number(x.im));
+    const toZ = (x: q.C) => z(BigInt(x.re), BigInt(x.im));
+    assert.deepEqual(addGaussian(a, b), toZ(q.add(toC(a), toC(b))));
+    assert.deepEqual(mulGaussian(a, b), toZ(q.mul(toC(a), toC(b))));
+    assert.deepEqual(conjGaussian(a), toZ(q.conj(toC(a))));
+    assert.equal(modulusSquared(a), BigInt(q.abs2(toC(a))));
     assert.deepEqual(conjGaussian(conjGaussian(a)), a);
     assert.deepEqual(mulGaussian(a, conjGaussian(a)), z(modulusSquared(a), 0n));
     assert.equal(modulusSquared(mulGaussian(a, b)), modulusSquared(a) * modulusSquared(b));
     assert.deepEqual(mulGaussian(a, addGaussian(b, c)), addGaussian(mulGaussian(a, b), mulGaussian(a, c)));
     assert.deepEqual(conjGaussian(mulGaussian(a, b)), mulGaussian(conjGaussian(a), conjGaussian(b)));
   }
+});
+
+test('independent signed literal product and squared magnitude', () => {
+  const a = z(-7n, 11n), b = z(13n, -17n);
+  const product = mulGaussian(a, b);
+  assert.deepEqual(product, z(96n, 262n));
+  assert.equal(modulusSquared(product), 77860n);
+  assert.deepEqual(conjGaussian(product), z(96n, -262n));
 });
 
 test('Exact large inputs, perfect and imperfect square roots, and invalid controls', () => {

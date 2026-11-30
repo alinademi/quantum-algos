@@ -23,6 +23,7 @@ function check(A:IntMatrix2){
     assert.ok([x,y].some(v=>v.q===0n&&v.r!==0n));
   }
   assert.equal(r.trace,a+d);assert.equal(r.determinant,a*d-b*c);
+  assert.equal(r.pairs.length,(a-d)**2n+4n*b*c===0n?1:2);
   if(r.pairs.length===2){
     const [l,m]=r.pairs.map(p=>p.lambda);
     assert.deepEqual([l.r+m.r,l.q+m.q],[2n*(a+d),0n]);
