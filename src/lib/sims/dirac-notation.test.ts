@@ -61,6 +61,14 @@ test('zero vector and malformed input are handled',()=>{
   assert.throws(()=>mathLab.run({a:'1',b:'what?'}),/whole-number coordinates/);
 });
 
+test('compound radical denotes a single denominator in both exact readouts',()=>{
+  // Squared norm = 1+9+1+1 = 12; the denominator is the product 2√3.
+  const rows=mathLab.run({a:'1+3i',b:'1+i'});
+  assert.equal(rows.find(row=>row.label==='Squared length (exact)')?.value,'12');
+  assert.equal(rows.find(row=>row.label==='Normalized ket |ψ⟩')?.value,'[1 + 3i, 1 + i]ᵀ / (2√3)');
+  assert.equal(rows.find(row=>row.label==='Normalized bra ⟨ψ|')?.value,'[1 - 3i, 1 - i] / (2√3)');
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "2");
 });

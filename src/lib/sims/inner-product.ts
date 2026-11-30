@@ -1,7 +1,7 @@
 import { makeGuess } from '../guess.ts';
 // Exact standard inner products and symbolic normalization on integer complex vectors.
 import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
-import { columnText, lengthSquared, parseVector, sqrtExact, primitiveColumn, vectorAdd, vectorScale, zabs2, zadd, zconj, zmul, ztext, type ZComplex, type ZVector } from './vectors.ts';
+import { columnText, lengthSquared, parseVector, sqrtExact, sqrtDenominator, primitiveColumn, vectorAdd, vectorScale, zabs2, zadd, zconj, zmul, ztext, type ZComplex, type ZVector } from './vectors.ts';
 
 export function innerProduct(u: ZVector, v: ZVector): ZComplex {
   if (!u.length || u.length !== v.length) throw new InputError('Both vectors must have the same positive number of entries.');
@@ -26,7 +26,7 @@ export function orthogonalColumns(u: ZVector, v: ZVector): ZVector[] {
 export const normalizedColumnText=(v:ZVector):string=>{
   const primitive=primitiveColumn(v), n=lengthSquared(primitive);
   if (!n) throw new InputError('The zero vector cannot be normalized.');
-  return n===1n?columnText(primitive):columnText(primitive)+' / '+sqrtExact(n);
+  return n===1n?columnText(primitive):columnText(primitive)+' / '+sqrtDenominator(n);
 };
 
 export const mathLab: MathLab = {

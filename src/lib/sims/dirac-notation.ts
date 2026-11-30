@@ -1,7 +1,7 @@
 import { makeGuess } from '../guess.ts';
 // Exact bra/ket conversion for complex integer coordinates; normalization is symbolic.
 import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
-import { parseComplex, zconj, ztext, columnText, lengthSquared, sqrtExact, primitiveColumn, type ZVector, type ZComplex } from './vectors.ts';
+import { parseComplex, zconj, ztext, columnText, lengthSquared, sqrtDenominator, primitiveColumn, type ZVector, type ZComplex } from './vectors.ts';
 
 export const bra = (v: ZVector): ZComplex[] => v.map(zconj);
 export const rowText = (v: ZVector): string => '[' + v.map(ztext).join(', ') + ']';
@@ -10,7 +10,7 @@ const divide = (text:string,denominator:string):string => denominator==='1'?text
 export function diracReadout(v: ZVector) {
   if(v.length!==2) throw new InputError('This lab uses two entries for a single qubit.');
   const b=bra(v), norm2=lengthSquared(v);
-  const primitive=primitiveColumn(v), denominator=sqrtExact(lengthSquared(primitive));
+  const primitive=primitiveColumn(v), denominator=sqrtDenominator(lengthSquared(primitive));
   return {
     ket:columnText(v), bra:rowText(b),
     expansion:'('+ztext(v[0])+')|0⟩ + ('+ztext(v[1])+')|1⟩',

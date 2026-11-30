@@ -85,6 +85,14 @@ test('dropping positivity can break Cauchy-Schwarz: diagonal form (1,-1)',()=>{
   assert.equal(indef(u,u),0);assert.equal(indef(v,v),0);assert.equal(indef(u,v),2);
 });
 
+test('both normalized basis columns group their compound radical denominator',()=>{
+  // The two integer columns have norm squared 12 and overlap zero.
+  const u='1+3i,1+i', v='-1+i,1-3i';
+  assert.equal(runMathLab(mathLab,{u,v:'0,0'})[6].value,'[1 + 3i, 1 + i]ᵀ / (2√3)');
+  assert.equal(runMathLab(mathLab,{u,v})[6].value,
+    '[1 + 3i, 1 + i]ᵀ / (2√3); [-1 + i, 1 - 3i]ᵀ / (2√3)');
+});
+
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "0");
 });

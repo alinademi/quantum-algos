@@ -61,6 +61,12 @@ export function sqrtExact(n: bigint): string {
   return (outside === 1n ? '' : String(outside)) + '√' + rest;
 }
 
+/** A compound radical is one denominator, not a division followed by multiplication. */
+export function sqrtDenominator(n: bigint): string {
+  const root = sqrtExact(n);
+  return /^\d+√/.test(root) ? '(' + root + ')' : root;
+}
+
 export function ztext([re,im]: ZComplex): string {
   if (im === 0n) return String(re);
   const mag = im < 0n ? -im : im;
