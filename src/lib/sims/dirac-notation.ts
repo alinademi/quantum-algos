@@ -1,0 +1,38 @@
+// Exact bra/ket conversion for complex integer coordinates; normalization is symbolic.
+import type { MathLab } from './math-lab.ts';
+import { parseComplex, zconj, ztext, columnText, lengthSquared, sqrtExact, type ZVector, type ZComplex } from './vectors.ts';
+
+export const bra = (v: ZVector): ZComplex[] => v.map(zconj);
+export const rowText = (v: ZVector): string => '[' + v.map(ztext).join(', ') + ']';
+const divide = (text:string,denominator:string):string => denominator==='1'?text:text+' / '+denominator;
+
+export function diracReadout(v: ZVector) {
+  if(v.length!==2) throw new Error('This lab uses two entries for a single qubit.');
+  const b=bra(v), norm2=lengthSquared(v);
+  const denominator=sqrtExact(norm2);
+  return {
+    ket:columnText(v), bra:rowText(b),
+    expansion:'('+ztext(v[0])+')|0⟩ + ('+ztext(v[1])+')|1⟩',
+    norm2,
+    normalizedKet: norm2===0n?null:divide(columnText(v),denominator),
+    normalizedBra: norm2===0n?null:divide(rowText(b),denominator),
+  };
+}
+
+export const mathLab:MathLab={
+  controls:[
+    {key:'a',label:'Coefficient of |0⟩',initial:'1',hint:'A real whole number or a complex number with whole-number parts (3-2i).'},
+    {key:'b',label:'Coefficient of |1⟩',initial:'1',hint:'Try i, -i or 0.'},
+  ],
+  run:({a,b})=>{
+    const result=diracReadout([parseComplex(a,'Coefficient of |0⟩'),parseComplex(b,'Coefficient of |1⟩')]);
+    return [
+      {label:'Ket |v⟩ (column)',value:result.ket},
+      {label:'Expansion in basis kets',value:result.expansion},
+      {label:'Bra ⟨v| (row)',value:result.bra},
+      {label:'Squared length (exact)',value:String(result.norm2)},
+      {label:'Normalized ket |ψ⟩',value:result.normalizedKet??'Undefined: the zero vector cannot be normalized.'},
+      {label:'Normalized bra ⟨ψ|',value:result.normalizedBra??'Undefined: there is no normalized ket.'},
+    ];
+  },
+};

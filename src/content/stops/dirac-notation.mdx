@@ -1,0 +1,61 @@
+---
+description: "Read and write a ket as a column of amplitudes and its bra as the conjugate row."
+answer: "Dirac notation writes a complex column vector as a ket |v⟩ and its conjugate-transpose row as a bra ⟨v|. A pure quantum state is represented by a unit ket."
+myth:
+  claim: "A bra is just a ket turned sideways."
+  truth: "The ket with 1 above i has bra (1, -i), not (1, i). Turning a column into a row must also reverse the sign of each imaginary part."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/dirac-notation.ts';
+
+<Depth level="kid">
+
+Think of a column of two slots, each holding a number. The name |0⟩ means 1 in the first slot and 0 in the second; |1⟩ means 0 in the first and 1 in the second. These names label two whole columns, not individual slots. The name |+⟩ means equal positive numbers in the two slots, scaled so the column has length one. A name like |ψ⟩ can mean any given column of length one.
+
+Read the column as a row for the partner notation, changing the sign of each number's imaginary part. For example, 1 above i becomes a row with 1 followed by -i. Here i is our chosen number whose square is -1. The picture breaks if you only imagine real numbers: putting the entries sideways is not enough. There is a sign change to make too. A column of all zeros cannot be made into a column of length one.
+
+</Depth>
+
+<Depth level="student">
+
+A ket is a column vector over the complex numbers, written with a vertical bar and angle bracket. A bra has the bracket on the other side, and is a row of the same entries with each imaginary part negated (complex conjugation).
+
+The standard single-qubit basis columns are $|0\rangle=(1,0)^T$ and $|1\rangle=(0,1)^T$. The plus ket is $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$. The factor $1/\sqrt2$ makes its length one.
+
+A general ket may be called $|v\rangle$. If $|v\rangle=(1,i)^T$, the bra is $\langle v|=(1,-i)$, not the ordinary transpose $(1,i)$. To represent a pure state, divide a nonzero ket by its length: here $|\psi\rangle=(1,i)^T/\sqrt2$. Its bra is $(1,-i)/\sqrt2$.
+
+Every pure-state ket has length one. Not every ket does, and the zero ket has no normalized version.
+
+</Depth>
+
+<Depth level="engineer">
+
+In the standard qubit basis, $|0\rangle=(1,0)^T$, $|1\rangle=(0,1)^T$, and $|+\rangle=(|0\rangle+|1\rangle)/\sqrt{2}$.
+
+In a chosen orthonormal basis of a finite-dimensional complex Hilbert space, with dimension $n\ge1$, Dirac notation sets $|v\rangle=v\in\mathbb C^{n\times1}$. Its corresponding bra is the conjugate transpose,
+
+$$
+\langle v|=(|v\rangle)^\dagger=(\overline{v_1},\dots,\overline{v_n})\in\mathbb C^{1\times n}.
+$$
+
+An overbar denotes complex conjugation. In the computational basis of one qubit, a normalized representative of a pure state has the form
+
+$$
+\begin{aligned}
+|\psi\rangle&=\alpha|0\rangle+\beta|1\rangle,\\
+\langle\psi|&=\overline\alpha\langle0|+\overline\beta\langle1|,\\
+|\alpha|^2+|\beta|^2&=1,\qquad \alpha,\beta\in\mathbb C.
+\end{aligned}
+$$
+
+For any nonzero vector $v$, normalize by setting $|\psi\rangle=|v\rangle/\|v\|$, where $\|v\|$ is the positive real Euclidean norm. Its bra is $\langle v|/\|v\|$. At $v=0$ this expression is undefined. The notation itself does not require normalization; a physical pure state is a unit ket up to a global phase.
+
+</Depth>
+
+Used in [Qubits](/learn/qubit/) and [Bases](/learn/bases/): ket names label states and their components in a basis.
+
+<Lab title="Turn a ket into a bra" intro="Enter two complex coefficients with whole-number parts. See the conjugate row and normalize the ket exactly." model="Math calculation">
+  <MathLab id="dirac-notation" lab={mathLab} />
+</Lab>
