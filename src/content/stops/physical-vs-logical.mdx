@@ -1,0 +1,61 @@
+---
+description: "Learn the difference between a noisy physical qubit and a protected logical qubit, and what the protection costs in qubits."
+answer: "A physical qubit is a real device. A logical qubit is quantum information encoded across many physical qubits plus check qubits, written [[n,k,d]] for a code. Below the threshold of its code family and decoder, a larger code lowers the logical error rate per cycle, at a cost of many physical qubits per logical qubit. In one surface-code fit, 0.1% physical error and a 10^-12 target need about 2800 qubits."
+myth:
+  claim: "A machine with 1000 physical qubits has 1000 qubits to run an algorithm."
+  truth: "Protected qubits are built from many physical ones. In the lab's surface-code model, one logical qubit with 10^-12 logical X error per cycle at 0.1% physical error takes 2809 physical qubits, so 1000 physical qubits hold none. Qubit counts also differ between codes, error rates and tasks."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/physical-vs-logical.ts';
+
+<Depth level="kid">
+
+Picture one important note that must last a whole year. If you give it to one forgetful friend, the note may be lost. Instead, give the note to a big crowd. The friends keep checking with their neighbors: "Do we still agree?" Nobody reads the note aloud. They only compare. When one friend slips, the neighbors notice and fix it.
+
+The note is the logical qubit. Each friend is a physical qubit, a real fragile device. The crowd costs a lot. One safe note can need hundreds or thousands of friends, and some of them only do the checking.
+
+The picture breaks in two places. The friends do not hold copies of the note. The information is spread across all of them in a way that cannot be copied. Also, a bigger crowd helps only if each friend slips rarely enough. If everyone slips too often, the checking cannot keep up, and a bigger crowd does not help.
+
+</Depth>
+
+<Depth level="student">
+
+A **physical qubit** is a real device that can be a qubit: a trapped ion, a superconducting circuit or a neutral atom. It makes errors on every gate, wait and measurement. A **logical qubit** is a qubit of information stored in a [code](/learn/error-correction/): a two-dimensional piece of the state space of many physical qubits, guarded by parity checks. A code is written $[[n,k,d]]$. It uses n physical qubits to hold k logical qubits and has [distance](/learn/code-distance/) d, which is the fewest physical errors that can change the stored information without any check noticing. The check qubits that read the parities are extra and are not counted in n.
+
+Two examples. The [Shor code](/learn/shor-code/) is $[[9,1,3]]$: 9 physical qubits for 1 logical qubit that can correct any one error. A [surface code](/learn/surface-code/) patch of distance d in the rotated layout has d² data qubits and d² − 1 check qubits. The unrotated layout used by Fowler et al. (2012) takes (2d − 1)² qubits in all: 25 for distance 3 and 81 for distance 5.
+
+What matters is the cost. In the lab's model, a physical error of 0.1% per step and a target of 10⁻¹² logical X errors per cycle call for distance 27. That is 53 × 53 = 2809 physical qubits for one logical qubit. At 0.5% the same target needs 543,169. If the physical error is above the [threshold](/learn/threshold/) of that model (0.57% per step), no number of qubits reaches it.
+
+Real numbers. Fowler et al. estimate that a reasonably protected logical qubit needs of order 10³ to 10⁴ physical qubits when the physical error is about 10⁻³. In Google's 2024 experiment, a distance-7 memory of 101 physical qubits had a logical error of 0.143% per cycle, and each distance step of two cut it by a factor of about 2.14. Gidney (2025, an arXiv preprint) estimated that factoring a 2048-bit RSA number takes fewer than one million noisy qubits and under a week, if gate errors are 0.1%, in one specific design. The earlier estimate by Gidney and Ekerå (arXiv 2019, Quantum 2021) was 20 million qubits and 8 hours.
+
+Limits. More physical qubits lower the logical error only below threshold, for a given code family and decoder. The lab is a fitted model for one noise model, not a forecast for any device.
+
+</Depth>
+
+<Depth level="engineer">
+
+A stabilizer code $[[n,k,d]]$ encodes $k$ logical qubits into $n$ data qubits, with distance $d$ equal to the lowest weight of a Pauli operator that commutes with all stabilizers and is not in the stabilizer group. It corrects any error on at most $\lfloor(d-1)/2\rfloor$ qubits under ideal recovery. $n$ excludes ancillas, so the hardware count is larger. A logical error rate needs a definition: for a memory, an error probability per syndrome-extraction cycle (or per $d$ cycles); for gates, an error per logical operation. These are different numbers ([Terhal 2015](https://arxiv.org/abs/1302.3428) reviews the memory setting). A claim of "logical error rate" needs the device, year, code, decoder and which quantity it is.
+
+Surface-code fit used by the lab. [Fowler et al. (2012), Sec. VII](https://arxiv.org/abs/1208.0928) simulate an unrotated surface code with independent circuit-level errors and minimum-weight matching. Their per-step threshold is $p_{\rm th}=0.57\%$. For odd $d$ and $p<p_{\rm th}$ they fit, per surface-code cycle (8 steps), the logical $X$ error rate (they count $X_L$ errors only, their footnote 14; $Z_L$ errors occur at about the same rate)
+
+$$
+P_L\approx0.03\,(p/p_{\rm th})^{(d+1)/2},
+$$
+
+with $n_q=(2d-1)^2$ data plus measure qubits (their Eq. 11 in Sec. VII; Fig. 6 and $n_q$ in Sec. VII A). The fit is empirical for this noise model and decoder. It is not a bound. The lab solves it for the smallest odd $d$ with $P_L$ at most a target, up to $d=1001$. At $p=0.1\%$ and target $10^{-12}$ it gives $d=27$ and $2809$ qubits. At $p=0.1\%$ and targets $10^{-14}$ to $10^{-15}$ it gives counts between $10^3$ and $10^4$, as Fowler et al. state in their text. For $p\ge p_{\rm th}$ the lab gives no plan, because in that model $P_L$ does not fall with $d$ (their Fig. 4).
+
+The suppression factor $\Lambda=P_L(d)/P_L(d+2)$ is the experimental analogue. [Google Quantum AI (2024)](https://arxiv.org/abs/2408.13687) reported $\Lambda=2.14\pm0.02$ with a neural-network decoder and $p_L=(0.143\pm0.003)\%$ per cycle for the 101-qubit distance-7 memory. Extrapolating a measured $\Lambda$ to large $d$ assumes it stays constant. That is not shown beyond $d=7$; their repetition codes (to $d=29$) hit a floor of about $10^{-10}$.
+
+Overhead is not fixed by physics. Other codes have different rates. [Bravyi et al. (2024)](https://arxiv.org/abs/2308.07915) numerically simulated a high-rate LDPC code family with 288 physical qubits preserving 12 logical qubits for nearly one million syndrome cycles at 0.1% physical error, and estimated that a surface code would need nearly 3000 qubits for the same suppression. It needs non-planar connectivity (a degree-6 graph) and the figures come from simulation under a circuit noise model.
+
+Total machine size adds space for logical operations and for non-Clifford resources such as [magic state](/learn/magic-states/) factories. [Gidney and Ekerå (2021)](https://arxiv.org/abs/1905.09749) estimated 20 million noisy qubits and 8 hours for RSA-2048. [Gidney (2025, arXiv preprint)](https://arxiv.org/abs/2505.15917) estimated under one million noisy qubits and under a week, with uniform gate error of 0.1%, a surface-code cycle of 1 μs, a 10 μs control reaction time and a square grid with nearest-neighbor connections. Both are resource estimates, not experiments. More physical qubits give fewer logical errors only below threshold, for a code family with a decoder. Compare the qubit counts of devices only with the code, error rate, decoder and task stated, as in [logical qubits in practice](/learn/logical-qubits/).
+
+</Depth>
+
+<Lab title="Qubits needed for one logical qubit" intro="Choose the physical error per step and a target logical X error per cycle. See the code distance and the number of physical qubits in a surface-code fit, and how many logical qubits fit in 1,000 or 1,000,000 physical qubits." model="Resource model" notShown="Real device data, a decoder simulation, the extra qubits for logical gates and magic states, and other code families. The numbers are one empirical fit (Fowler et al. 2012) for one noise model, not a forecast for a machine.">
+  <Guess {...guess} />
+  <MathLab id="physical-vs-logical" lab={mathLab} />
+</Lab>
