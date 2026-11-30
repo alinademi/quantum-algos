@@ -622,6 +622,12 @@ Rules:
 | wootters-1998-formation | Wootters | 1998 | Entanglement of Formation of an Arbitrary State of Two Qubits | Physical Review Letters | Paper | Research | - | arXiv:quant-ph/9709029 | https://arxiv.org/abs/quant-ph/9709029 | - |
 | vidal-2002-negativity | Vidal and Werner | 2002 | A computable measure of entanglement | Physical Review A | Paper | Research | - | arXiv:quant-ph/0102117 | https://arxiv.org/abs/quant-ph/0102117 | - |
 | christandl-2004-squashed | Christandl and Winter | 2004 | "Squashed Entanglement" - An Additive Entanglement Measure | Journal of Mathematical Physics | Paper | Research | - | arXiv:quant-ph/0308088 | https://arxiv.org/abs/quant-ph/0308088 | - |
+| bennett-1996-purification | Bennett et al. | 1996 | Purification of Noisy Entanglement and Faithful Teleportation via Noisy Channels | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.76.722 | arXiv:quant-ph/9511027 | https://arxiv.org/abs/quant-ph/9511027 | BBPSSW recurrence protocol |
+| deutsch-1996-qpa | Deutsch et al. | 1996 | Quantum Privacy Amplification and the Security of Quantum Cryptography over Noisy Channels | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.77.2818 | arXiv:quant-ph/9604039 | https://arxiv.org/abs/quant-ph/9604039 | DEJMPS recurrence variant |
+| tomamichel-2011-uncertainty | Tomamichel and Renner | 2011 | Uncertainty Relation for Smooth Entropies | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.106.110506 | arXiv:1009.2015 | https://arxiv.org/abs/1009.2015 | arXiv title: "The Uncertainty Relation for Smooth Entropies" |
+| horodecki-1996-inseparability | Horodecki and Horodecki | 1996 | Information-theoretic aspects of inseparability of mixed states | Physical Review A | Paper | Research | 10.1103/PhysRevA.54.1838 | arXiv:quant-ph/9607007 | https://arxiv.org/abs/quant-ph/9607007 | Theorem 1: separable states have S(AB) >= max(S(A), S(B)). arXiv title: "Information-theoretic aspects of quantum inseparability of mixed states" |
+| henderson-2001-correlations | Henderson and Vedral | 2001 | Classical, quantum and total correlations | Journal of Physics A: Mathematical and General | Paper | Research | 10.1088/0305-4470/34/35/315 | arXiv:quant-ph/0105028 | https://arxiv.org/abs/quant-ph/0105028 | - |
+| ruskai-2002-equality | Ruskai | 2002 | Inequalities for Quantum Entropy: A Review with Conditions for Equality | Journal of Mathematical Physics | Paper | Research | 10.1063/1.1497701 | arXiv:quant-ph/0205064 | https://arxiv.org/abs/quant-ph/0205064 | Sec. 7.2: Holevo bound equality only for commuting states |
 
 ## Learn more
 
@@ -1362,6 +1368,7 @@ Rules:
 | self-testing | mayers-2003-selftesting | Full paper: self testing quantum apparatus | https://arxiv.org/abs/quant-ph/0307205v3 |
 | discord | modi-2012-discord | Section II.A, Quantum discord | https://www.tomasz.paterek.info/physics/34_discord_review.pdf#page=3 |
 | discord | ollivier-2001-discord | Full paper: introducing quantum discord | https://arxiv.org/abs/quant-ph/0105072v3 |
+| discord | henderson-2001-correlations | Full paper: classical correlation as a maximum over measurements | https://arxiv.org/abs/quant-ph/0105028 |
 | resource-theories | chitambar-2019-resource | Section III, The general structure of quantum resource theories | https://arxiv.org/pdf/1806.06107v3#page=6 |
 | resource-theories | nielsen-1999-conversion | Full paper: majorization and LOCC conversion of pure states | https://arxiv.org/abs/quant-ph/9811053 |
 | resource-theories | brandao-2015-reversible | Full paper: general structure of quantum resource theories | https://arxiv.org/abs/1502.03149 |
