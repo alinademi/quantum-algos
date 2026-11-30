@@ -1,0 +1,58 @@
+---
+description: "Multiply matrices by vectors or other matrices, use identity and transpose, and see when a matrix can be undone."
+answer: "A matrix is a rectangular table over a number field. It acts on a column vector by weighted row sums. Matrix products combine these actions in order, and a square matrix has an inverse only when its action is reversible."
+myth:
+  claim: "Matrix multiplication always gives the same result in either order."
+  truth: "With rows (1, 1), (0, 1) for A and (1, 0), (1, 1) for B, AB has top-left entry 2 while BA has top-left entry 1."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/matrices.ts';
+
+<Depth level="kid">
+
+Think of a table as a rule for changing a list of numbers. Each row tells you how much of each old number to use in one new number. Try a table with rows (1, 1) and (0, 1), and a column with 2 above 3. The first row says add the two numbers, giving 5. The second says keep the lower number, giving 3.
+
+You can join tables by applying one rule and then the other, but the order can matter. You can also make a table that leaves every number as it was, or switch a table's rows and columns.
+
+Sometimes a second table can undo the first; sometimes information is lost, so no table can undo it. The rule picture works even with numbers that have a real and an imaginary part, not just numbers you can count on your fingers. You need the right number of inputs for each rule.
+
+</Depth>
+
+<Depth level="student">
+
+A matrix is a rectangular table of real or complex numbers. It has rows across and columns down. Multiplying a matrix by a vector means multiplying the entries of each row with the corresponding entries of the input column and adding those products.
+
+Let $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ and $v=(2,3)^T$. Then $Av=(5,3)^T$. The matrix needs as many columns as the vector has entries.
+
+If $B=\begin{pmatrix}1&0\\1&1\end{pmatrix}$, then $AB$ means apply $B$ first and $A$ second. The products need not agree: the top-left entries of $AB$ and $BA$ are 2 and 1. The number of columns of the left matrix must match the number of rows of the right matrix.
+
+The identity matrix has ones on its main diagonal and zeros elsewhere, leaving a vector unchanged. The transpose of $A$ has rows (1, 0) and (1, 1): row and column indices swap. Transposition does not conjugate complex numbers. The inverse of $A$ has rows (1, -1) and (0, 1), undoing the original action. Not every square matrix has an inverse: if both rows are (1, 1), then the input $(1,-1)^T$ becomes zero, so the original input cannot always be recovered.
+
+</Depth>
+
+<Depth level="engineer">
+
+Over the field $\mathbb{F}=\mathbb{R}$ or $\mathbb{C}$, with positive finite dimensions, $A\in\mathbb{F}^{m\times n}$ maps columns in $\mathbb{F}^n$ to columns in $\mathbb{F}^m$ by $(Av)_i=\sum_{k=1}^n A_{ik}v_k$. For $B\in\mathbb{F}^{n\times p}$, the product is $AB\in\mathbb{F}^{m\times p}$ with $(AB)_{ij}=\sum_{k=1}^n A_{ik}B_{kj}$. It represents applying $B$ before $A$.
+
+The square identity $I_n$ has entries equal to one on its diagonal and zero off it; $I_m A=AI_n=A$. The transpose has shape $n\times m$, with $(A^T)_{ji}=A_{ij}$ and no conjugation.
+
+A square matrix $A$ is invertible when there is a matrix $A^{-1}$ with $AA^{-1}=A^{-1}A=I$. For a $2\times2$ matrix the condition and formula are
+
+$$
+\begin{aligned}
+A&=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad \Delta=ad-bc\ne0,\\
+A^{-1}&=\frac{1}{\Delta}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.
+\end{aligned}
+$$
+
+If $\Delta=0$, there is no two-sided inverse. For example a matrix with both rows $(1,1)$ sends the nonzero vector $(1,-1)^T$ and the zero vector to the same output. The formula also requires a $2\times2$ matrix; a non-square matrix cannot have a two-sided inverse, even though it can have a one-sided inverse.
+
+</Depth>
+
+Used in [Quantum gates](/learn/gates/): an ideal gate acts on amplitudes by matrix multiplication.
+
+<Lab title="Try matrix rules" intro="Enter two integer matrices and a vector. Apply, combine, transpose and try to invert the first matrix. All results are exact, including fractions." model="Math calculation">
+  <MathLab id="matrices" lab={mathLab} />
+</Lab>
