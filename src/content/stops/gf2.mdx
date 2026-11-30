@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/gf2.ts';
+import { mathLab, guess } from '../../lib/sims/gf2.ts';
 
 <Depth level="kid">
 
@@ -42,7 +43,7 @@ Simon uses linear equations to narrow down a hidden string; stabilizer table upd
 
 On the field $\mathbb F_2=\mathrm{GF}(2)$, addition and multiplication are integer addition and multiplication reduced modulo 2. For $A\in\mathbb F_2^{m\times n}$ and $b\in\mathbb F_2^m$, with positive integer dimensions, solve $Ax=b$ for $x\in\mathbb F_2^n$.
 
-Swapping rows, or replacing one row with its XOR with a different row, preserves the solution set because both operations are their own inverses when applied to the augmented matrix $[A\mid b]$. Each nonzero pivot is 1, so no division is needed. Gaussian elimination removes all other ones in a pivot column. If a zero coefficient row has right side 1, the system is inconsistent.
+Swapping rows, or replacing one row with its XOR with a different row, preserves the solution set because each new row is a sum of old rows, so old solutions still satisfy it. Both operations on the augmented matrix $[A\mid b]$ are their own inverses, so the new solutions also satisfy the old rows. Each nonzero pivot is 1, so no division is needed. Gaussian elimination removes all other ones in a pivot column. If a zero coefficient row has right side 1, the system is inconsistent.
 
 Otherwise, if r is the number of pivot columns, there are $n-r$ free variables. Set them all to zero to obtain one solution $x_0$. A basis $v_1,\ldots,v_{n-r}$ of $\ker A$ is obtained by setting each free coordinate to 1 in turn, the others to 0, and solving the homogeneous equations. The distinct solutions are
 
@@ -61,5 +62,6 @@ See de Wolf, *Quantum Computing: Lecture Notes*, §3.2, for the linear equations
 This is used in [Simon's algorithm](/learn/simon/) and [stabilizer states](/learn/stabilizer-states/).
 
 <Lab title="Solve bit equations" intro="Enter a coefficient matrix and the bits on the right side. Read the reduced rows, the number of solutions and their exact family." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="gf2" lab={mathLab} />
 </Lab>

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseSystem, solveGF2, mathLab } from './gf2.ts';
+import { guess, parseSystem, solveGF2, mathLab } from './gf2.ts';
 import type { Bit } from './gf2.ts';
 import { defaults,runMathLab } from './math-lab.ts';
 import * as q from '../quantum.ts';
@@ -93,4 +93,8 @@ test('stabilizer X and Z bit products are XOR, up to a separately tracked phase'
       return v.re===z.re&&v.im===z.im;
     }))));
   }
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "2");
 });

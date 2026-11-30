@@ -1,4 +1,5 @@
-import { InputError, type MathLab } from './math-lab.ts';
+import { makeGuess } from '../guess.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 export type Bit=0|1;
 const MAX_DIM=12;
 const zeroes=(n:number):Bit[]=>Array<Bit>(n).fill(0);
@@ -85,3 +86,12 @@ export const mathLab:MathLab={
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Number of solutions")?.value;
+const guessChoices = ["4", "2", "1"] as const;
+export const guess = makeGuess({
+  question: "How many solutions does the starting system over GF(2) have?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "The starting two independent rows have rank 2 and three columns; the consistent system has one free bit, giving two solutions.",
+});
