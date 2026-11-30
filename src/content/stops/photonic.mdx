@@ -1,0 +1,57 @@
+---
+description: "Learn how a photon carries a qubit, how optical paths interfere and how loss affects arrival probabilities."
+answer: "A photonic qubit stores quantum information in light, such as a single photon occupying two possible paths. Light is easy to send through optical links, but making photons interact and preventing loss are major engineering challenges."
+myth:
+  claim: "If light can travel through optical fiber at room temperature, photonic quantum computing must be easy."
+  truth: "A photon can travel without a cold chip, but it may be lost, two photons do not easily interact, and some of the best sources and detectors need cooling."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/photonic.ts';
+
+<Depth level="kid">
+
+Think of a tiny piece of light traveling along one of two roads. A quantum bit can be carried by that light, with a wave along both roads. Looking for the photon gives only one location. We can split and join the roads with special mirrors and change how the waves line up. The waves can help each other reach one exit, or cancel at that exit. Light can travel at room temperature and along glass fibers, so it can carry quantum information between places.
+
+But it is hard to make two pieces of light change each other. They can usually pass through one another without a strong direct effect. Extra light and careful checks can make the state of one quantum bit affect another. Another problem is that light may never arrive. Two sections that each let half the light through will let only a quarter of the pieces reach the end on average. The road picture breaks because we do not split one photon into two half-photons, and sometimes a special device that makes or detects light must be very cold.
+
+</Depth>
+
+<Depth level="student">
+
+A photon is a quantum of light. One way to make a qubit is dual-rail encoding: one photon in path 0 represents $|0\rangle$ and one photon in path 1 represents $|1\rangle$. The photon can be in a superposition of the two paths. Polarization, the direction of the light's electric field oscillation, is another common encoding. A beam splitter combines or divides path amplitudes, and phase shifts change how those amplitudes interfere. This makes many single-qubit operations practical using mirrors, fibers and chip waveguides that can operate near room temperature.
+
+In the lab, send a single photon along path 0 into a balanced splitter, change the relative phase of the two paths by 90°, then recombine them in a second balanced splitter. Each output has probability 1/2 if the photon survives. If it also passes two independent loss sections, each with 50% survival, its overall survival probability is $1/2\cdot1/2=1/4$. The probability of arrival at each output is then 1/8, and the probability of losing the photon is 3/4. Among photons that arrive, the split is still half and half. These are ideal probabilities, not data from a device.
+
+Photons move through optical links and do not usually need cooling during propagation. Optical absorption, scattering, imperfect coupling and detection can nevertheless cause errors or loss. Some photon sources and sensitive detectors require cryogenic cooling. A stronger obstacle for computing is that ordinary passive optical components do not supply a direct deterministic two-qubit gate on independently encoded photons. Extra photons, detection and conditional changes to optical settings can implement such gates, as Knill, Laflamme and Milburn showed. The single-photon lab does not implement them.
+
+</Depth>
+
+<Depth level="engineer">
+
+A dual-rail path qubit uses the one-photon subspace of two optical modes: $|0\rangle=|1,0\rangle$ and $|1\rangle=|0,1\rangle$, where the right-hand labels are photon occupation numbers, not two logical qubits. A normalized state is $\alpha|1,0\rangle+\beta|0,1\rangle$ with $|\alpha|^2+|\beta|^2=1$. Two orthogonal polarization modes of one photon give a different choice of rails. Passive lossless mode mixing and phase shifts implement single-qubit unitaries (Slussarenko and Pryde, 2019, §I.A).
+
+For a balanced interferometer, choose phase conventions where each beam splitter implements the Hadamard matrix H in the two-mode basis. A phase shifter on path 1 implements $P(\phi)=\operatorname{diag}(1,e^{i\phi})$. For input $|0\rangle$, the output of $HP(\phi)H$ has amplitudes
+
+$$
+\frac{1+e^{i\phi}}{2}|0\rangle+\frac{1-e^{i\phi}}{2}|1\rangle.
+$$
+
+Its ideal probabilities at the ports are $\cos^2(\phi/2)$ and $\sin^2(\phi/2)$. Assume each rail experiences the same independent loss per section, with single-photon survival probability $\eta\in[0,1]$, identical sections and no phase noise. Let m be the number of sections. The probability of surviving all of them is $s=\eta^m$ (s = 1 for m = 0), and assuming ideal detection,
+
+$$
+p_0=s\cos^2(\phi/2),\qquad p_1=s\sin^2(\phi/2),\qquad p_{\rm loss}=1-s.
+$$
+
+These probabilities sum to 1. Uniform pure loss takes the photon to the vacuum outside the code space, while leaving the conditional state of a surviving photon unchanged. At $\phi=\pi/2$, $\eta=1/2$ and m = 2, both arrival probabilities are 1/8 and loss is 3/4. Conditional output probabilities are defined only if $s>0$. The lab's listed phases have rational squared trigonometric values, so all its displayed probabilities are exact fractions. Unequal rail loss and dephasing would not obey this simple model.
+
+Photons are flying qubits suitable for communication through fiber or free space. Passive waveguides and fibers can work at room temperature; generating and detecting single photons can require much colder equipment. See Slussarenko and Pryde, §II (photon technology). Ordinary passive linear optics is not enough for a deterministic entangling gate confined to the two independent dual-rail code spaces: photons have very weak direct coupling. Knill, Laflamme and Milburn (2001) showed that auxiliary single photons, linear optical elements, measurements and classical feed-forward can support scalable quantum computation. Two-photon interference and conditional (heralded) operations change the resources required, while loss, imperfect photon indistinguishability and detector errors reduce performance. This lab demonstrates single-photon interference and loss only; see [boson sampling](/learn/boson-sampling/) for a two-photon interference example.
+
+</Depth>
+
+<Lab title="Interference and survival" intro="Start with one photon in path 0. Change the phase in a balanced two-output interferometer and the transmission and number of identical loss sections. Calculate the ideal probabilities of arrival at both outputs or loss." model="Ideal probabilities" notShown="Photon sources, coupling, unequal loss, detector errors, thermal equipment, multi-photon gates or hardware measurements.">
+  <Guess {...guess} />
+  <MathLab id="photonic" lab={mathLab} />
+</Lab>
