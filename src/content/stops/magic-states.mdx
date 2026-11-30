@@ -1,0 +1,65 @@
+---
+description: "See how a T gate is made inside an error-correcting code by injecting a prepared magic state, how 15 noisy states are cleaned into one, and what cultivation changes."
+answer: "Gates that act qubit by qubit cannot be universal on any code that detects every single-qubit error (Eastin and Knill, 2009), so a code adds a T gate by consuming one prepared magic state |T⟩ = (|0⟩ + e^(iπ/4)|1⟩)/√2, using a CNOT, a measurement and a Clifford fix-up. If the states are noisy, Bravyi and Kitaev's 15-to-1 protocol (2005) turns 15 of them into one with error about 35ε³ to leading order, when ε is below about 0.141, if the Clifford steps are perfect. Magic state cultivation (Gidney, Shutty and Jones, 2024 preprint) is an alternative that simulations put at about 2×10⁻⁹ error at circuit noise 10⁻³ without a distillation round. A December 2025 preprint (Rosenfeld et al.) ran distance-3 cultivation on hardware."
+myth:
+  claim: "15-to-1 distillation can turn any noisy magic state into a nearly perfect one if you repeat it enough times."
+  truth: "The 15-to-1 protocol only helps below about 14.1% error. Above it, each round makes things worse. At ε = 0.145 the lab's error rises from 0.152 after one round to 0.247 after three, even though that state is still outside the stabilizer octahedron."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/magic-states.ts';
+
+<Depth level="kid">
+
+Imagine a machine that can do every move in a dance except one special turn. You cannot build that turn into the machine. Instead you prepare a special ingredient far away, bring it in, and use it up to make the turn happen once. The ingredient is called a magic state. Each turn eats one ingredient.
+
+The ingredient may be a little spoiled. Say one in 100 is bad. You can clean them. Take 15 ingredients and run a set of checks on them. If every check passes, throw away 14 and keep one. The kept one is bad only about 0.0036 times in 100, much better than 1 in 100. If a check fails, you throw all 15 away and try again. Clean again, and you get much better still. A newer idea grows one good ingredient inside a small guarded room by checking it again and again, and throws away every try where a guard sounds an alarm.
+
+The picture breaks in three places. First, the cleaning only works when the starting ingredients are good enough, and it fails if they are too spoiled. Second, we assumed that the checking itself is done perfectly, but in a real machine the checking can also slip. Third, you are not making ingredient out of nothing: about 17 spoiled ones are used up to make one clean one in the example, and more rounds cost much more.
+
+</Depth>
+
+<Depth level="student">
+
+The [Steane code](/learn/steane-code/) does H, S and CNOT qubit by qubit, but T on every qubit fails (see [transversal gates](/learn/transversal-gates/)). A theorem of Eastin and Knill says no code that detects any single-qubit error can do every gate this way. So a T gate is made by another route: **injection**.
+
+Take a data qubit in state |ψ⟩ = (3|0⟩ + 4i|1⟩)/5. Prepare a second qubit in the magic state |T⟩ = (|0⟩ + e^(iπ/4)|1⟩)/√2. Apply a CNOT from the data qubit to the magic qubit, then measure the magic qubit. Each answer has chance one half. If the answer is 0, the data qubit is T|ψ⟩. If it is 1, the data qubit is T†|ψ⟩, and applying S gives T|ψ⟩ because S T† = T. S is a Clifford gate, so the fix-up is cheap. The T gate has been applied without a T gate on the data. The magic state was used up.
+
+If the magic state has a Z error, the data qubit gets a Z error. The injected gate is only as good as the state.
+
+**Distillation.** Say each copy has a Z error with chance ε = 0.01. Take 15 copies. Measure four parity checks (those of the 15-qubit Reed-Muller code). Accept if all four pass. One or two errors always fail a check. The smallest set of errors that passes has 3 errors, and there are 35 such sets, so the output error is about 35 ε³. For ε = 0.01 the exact value is 3.609 × 10⁻⁵, and the attempt passes with chance 0.860, so about 17.4 raw states are used per output. A second round gives error 1.645 × 10⁻¹², using about 262 raw states per output. A third round gives about 10⁻³⁴ and uses about 3900.
+
+The limit is the starting error. This protocol helps only if ε is below about 0.1415. At ε = 0.14 the error creeps down slowly: 0.137 after one round, 0.129 after two. At ε = 0.145 it goes up. The stabilizer octahedron of the [magic lesson](/learn/magic/) ends at ε ≈ 0.1464, so there is a thin band of states with magic that this protocol cannot clean. Whether another protocol can clean them is a question Bravyi and Kitaev left open, and Campbell and Browne showed that some states outside the octahedron cannot be distilled with finite resources.
+
+A newer idea, **magic state cultivation**, builds a good |T⟩ inside a small code by repeated cross-checks and discards the run on any alarm. It then grows the state into a larger surface-code patch. In simulations at a circuit noise of 10⁻³, the authors reach logical error about 2 × 10⁻⁹ and estimate a cost close to a lattice-surgery CNOT of the same quality. The 2×10⁻⁹ figure is a simulation result, and most attempts are discarded. A December 2025 preprint by Rosenfeld et al. ran distance-3 cultivation on a superconducting chip, then switched into a surface code. It reports state fidelity 0.9999(1) with about 8% of attempts kept. That is a small-code test, not the simulated 2×10⁻⁹ regime.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Which magic state.** The state used here is $|T\rangle=T|+\rangle=(|0\rangle+e^{i\pi/4}|1\rangle)/\sqrt2$, with Bloch vector $(1,1,0)/\sqrt2$. In the naming of [Bravyi and Kitaev (2005)](https://arxiv.org/pdf/quant-ph/0403025v2#page=3) this is an H-type state, Clifford-equivalent to the eigenstate of $H$. Their T-type state has Bloch vector $(1,1,1)/\sqrt3$ and is distilled with a five-qubit-code protocol with break-even error about 0.173. The name clash is only historical: both give a T gate by injection. The [magic lesson](/learn/magic/) defines the free states: the stabilizer octahedron $|x|+|y|+|z|\le1$.
+
+**Injection.** For $|\psi\rangle=a|0\rangle+b|1\rangle$ and CNOT from the data qubit to the magic qubit, measuring the magic qubit in the Z basis gives, with probability $1/2$ each, $a|0\rangle+e^{i\pi/4}b|1\rangle=T|\psi\rangle$ (outcome 0) or $e^{i\pi/4}(a|0\rangle+e^{-i\pi/4}b|1\rangle)\propto T^\dagger|\psi\rangle$ (outcome 1), and $ST^\dagger=T$. The step is measurement plus feed-forward, not a unitary on the code space, so the Eastin-Knill theorem ([2009](https://arxiv.org/abs/0811.4262)) does not forbid it. If the magic state is $Z|T\rangle$, the output is $ZT|\psi\rangle$ in both branches. So the injected gate has Z-error chance equal to the state's error. In the lab, for $\psi=(3|0\rangle+4i|1\rangle)/5$, the infidelity is $\varepsilon(1-(|a|^2-|b|^2)^2)=\varepsilon(1-49/625)$.
+
+**Protocol.** The 15-to-1 protocol of [Bravyi and Kitaev, Sec. VI (page 9)](https://arxiv.org/pdf/quant-ph/0403025v2#page=9) works as follows. Twirl each noisy copy with a Clifford that fixes $|T\rangle$, so the copy is $\rho=(1-\varepsilon)|T\rangle\langle T|+\varepsilon Z|T\rangle\langle T|Z$. Take 15 copies. Let $L_1$ be the span of the four coordinate functions on $\mathbb F_2^4\setminus\{0\}$ (the dual of the $[15,11,3]$ Hamming code $\mathcal H$) and $L_2$ the span of the polynomials of degree at most 2 with $f(0)=0$ (dimension 10). Measure the ten Z-type checks of the $[[15,1,3]]$ Reed-Muller code, apply a Clifford correction chosen from those outcomes, measure the four X-type checks $X^{h}$ with $h\in L_1$, and accept if all are $+1$. Decode to one qubit. A Z-error pattern $u\in\mathbb F_2^{15}$ is accepted exactly when $u\in\mathcal H$. The output is wrong exactly when $u$ has odd weight, because the even-weight words of $\mathcal H$ are the Z-stabilizers $L_2$ and the odd ones are the logical $Z$. With $\mathcal H$ having 35 words of weight 3, this gives, with $\delta=1-2\varepsilon$,
+
+$$
+p_{\mathrm{acc}}=\frac{1+15\delta^{8}}{16},\qquad
+\varepsilon_{\mathrm{out}}=\frac{1-15\delta^{7}+15\delta^{8}-\delta^{15}}{2\,(1+15\delta^{8})},\qquad
+\varepsilon_{\mathrm{out}}=35\varepsilon^{3}+O(\varepsilon^{4}).
+$$
+
+These are Eqs. (35), (36) and (38) on page 13. The break-even error ($\varepsilon_{\mathrm{out}}=\varepsilon$) is $\varepsilon_0\approx0.141$; the lab finds 0.14148. Recursion gives $\varepsilon_{\mathrm{out}}\sim(\sqrt{35}\,\varepsilon)^{3^k}/\sqrt{35}$ from about $15^k$ inputs, so the number of raw states grows like $\log^{\gamma}(1/\varepsilon_{\mathrm{out}})$ with $\gamma=\log_3 15\approx2.46$ (their Eq. 39, [page 13](https://arxiv.org/pdf/quant-ph/0403025v2#page=13)). Each round also discards attempts, and the lab counts expected raw states as $\prod 15/p_{\mathrm{acc}}$ per round. Bravyi and Haah ([2012](https://arxiv.org/abs/1209.2426)) found protocols from triorthogonal codes with $\gamma=\log_2 3\approx1.6$. Hastings and Haah ([Phys. Rev. Lett. 120, 050504, 2018](https://arxiv.org/abs/1709.03543)) lowered it to about 0.678, and Wills, Hsieh and Yamasaki ([Nat. Phys. 21, 1842, 2025](https://arxiv.org/abs/2408.07764)) reached $\gamma=0$, constant overhead, with asymptotically good codes on $2^{10}$-dimensional qudits. These are asymptotic results, not small-size protocols.
+
+**What is assumed.** Clifford gates and Pauli measurements are exact, and copies fail independently with Z errors only after twirling (BK, Sec. I and VII). In a real machine the Clifford steps run on encoded qubits and have their own logical error, which sets a floor on the output error. The "35ε³" is a leading-order term. The lab uses the exact sums. In the model's own terms, the break-even $0.1415$ lies just below the octahedron boundary $\varepsilon=(1-1/\sqrt2)/2\approx0.1464$ (Bloch sum $\sqrt2(1-2\varepsilon)=1$), so between them the state has magic but this protocol fails. Bravyi and Kitaev ([Sec. VII, page 13](https://arxiv.org/pdf/quant-ph/0403025v2#page=13)) pose the question of distilling every state outside the octahedron as open. Campbell and Browne ([2010](https://arxiv.org/abs/0908.0836)) showed that, with finite resources, non-distillable "bound" states exist outside the octahedron. No claim is made here about the unbounded-resource case.
+
+**Cultivation.** [Gidney, Shutty and Jones (arXiv preprint, 2024)](https://arxiv.org/pdf/2409.17595v1#page=1) prepare $|T\rangle$ in three stages: injection into a distance-3 color code, a cultivation stage that grows the fault distance by "double-check" measurements of a transversal Clifford (the $H_{XY}$ operator, which has $|T\rangle$ as an eigenstate) with post-selection, and an escape stage that moves the state into a large surface-code patch. Their simulations at uniform depolarizing circuit noise $10^{-3}$ give end-to-end logical error $2\times10^{-9}$ with a discard rate of 99% ([table, page 2](https://arxiv.org/pdf/2409.17595v1#page=2)), and $4\times10^{-11}$ at noise $5\times10^{-4}$. They report about an order of magnitude fewer qubit-rounds than earlier approaches. Cultivation fits inside one surface-code patch and uses roughly the same number of physical gates as a lattice-surgery CNOT of equal reliability. The error rates come from simulation, with their noise and decoder assumptions. Rosenfeld et al. ([arXiv preprint, December 2025](https://arxiv.org/abs/2512.13908)) ran the first stages on a superconducting processor: distance-3 color-code cultivation, then code switching into a surface code. They report error reduced by a factor of 40, state fidelity $0.9999(1)$ (a bound from their fault-tolerant measurement protocol) and about 8% of attempts kept. This tests the proposal's assumptions at small size. It does not reach the simulated $2\times10^{-9}$. The authors of the original proposal suggest that further distillation "may never be needed in practice". That is their view, not a settled result. For the color code see [color codes](/learn/color-codes/), and for the patch operations see [lattice surgery](/learn/lattice-surgery/).
+
+</Depth>
+
+<Lab title="Clean 15 noisy T states into one" intro="Choose how often each T state is wrong and how many rounds of 15-to-1 distillation to run. See the output error, the raw states used, and what the same states do when injected into a T gate. Try 0.01, then 0.14 and 0.145." model={["Ideal probabilities", "Resource model"]} notShown="Errors in the Clifford gates and checks, errors other than Z on the T state, other protocols, magic state cultivation, and the cost of the code the protocol runs on. Failed attempts are discarded and rerun. Raw-state counts are expected values.">
+  <Guess {...guess} />
+  <MathLab id="magic-states" lab={mathLab} />
+</Lab>
