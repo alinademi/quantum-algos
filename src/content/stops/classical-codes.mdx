@@ -1,0 +1,57 @@
+---
+description: "See how parity, repetition, Hamming codes and distance protect ordinary bits."
+answer: "Classical error correction adds redundant bits so a decoder can detect and correct a limited number of flipped bits."
+myth:
+  claim: "If all the parity checks pass, the message must be right."
+  truth: "Two flips can cancel an even-parity check: 000 and 110 both have even parity."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/classical-codes.ts';
+
+<Depth level="kid">
+
+Imagine a friend sends you two words and then says whether the total number of letters is odd or even. If one letter goes missing, the extra clue fails. That is the idea of a parity bit. It spots one change but not where it happened. Two changes may cancel the clue.
+
+Now send each of two possible marks three times. If 000 becomes 010, two marks still say 0, so you vote for 0. Two wrong marks can win the vote instead. There are three places where 000 and 111 differ: that gap gives you room to fix one wrong mark. A Hamming code is a smarter set of clues. It sends four marks in seven slots and uses three overlapping checks to point to the wrong slot. It fixes one wrong mark in the seven. Two wrong marks may point to an innocent slot.
+
+Real messages are made of 0s and 1s, so the checks count 1s, not letters. A quantum computer borrows the trick of extra places and shared checks, but its unknown information cannot be copied and read like ordinary marks.
+
+</Depth>
+
+<Depth level="student">
+
+A bit is 0 or 1. An even-parity code sends one extra bit so the total count of 1s is even. For example, send 1100 with extra 0, giving 11000. One changed bit gives odd parity, but that check alone cannot locate it. Two changes still give even parity.
+
+A 3-bit repetition code sends 0 as 000 and 1 as 111. If 000 becomes 010, majority vote returns 0. It fails for 011. Hamming distance counts positions that differ; 000 and 111 have distance 3. The smallest distance between valid words is the code's minimum distance. Larger gaps allow more flips to be spotted or fixed.
+
+The Hamming (7,4) code places four data bits in positions 3, 5, 6 and 7 and check bits in 1, 2 and 4 (count from the left, starting at 1). Check whether each group has even parity:
+
+- Check 1: positions 1, 3, 5, 7.
+- Check 2: positions 2, 3, 6, 7.
+- Check 4: positions 4, 5, 6, 7.
+
+For data 1100, the seven bits are 0111100. Flip position 5 to get 0111000. Checks 1 and 4 fail, so 1 + 4 = 5 identifies the error if there is at most one flip. The minimum distance is 3. Like repetition, it fixes one error, using fewer extra bits for four data bits. It can detect two flips when only checking, but cannot safely tell one from two when correcting. This is why the analogous quantum codes use extra qubits and checks rather than reading copies of an unknown qubit.
+
+</Depth>
+
+<Depth level="engineer">
+
+A binary block code C is a set of valid words of length n. For k message bits there are $2^k$ codewords; rate is $k/n$. For $x,y\in C$, Hamming distance is $d(x,y)=\sum_{j=1}^n \mathbf{1}[x_j\ne y_j]$. The minimum distance $d=\min_{x\ne y}d(x,y)$ ensures detection of up to $d-1$ flipped positions when testing membership in C and unique nearest-word correction of up to $\lfloor(d-1)/2\rfloor$. The error balls of this radius cannot intersect by the triangle inequality. The bounds apply to flipped bits within one block, not arbitrary noise.
+
+Even parity appends the XOR (sum modulo two) of the data, so its minimum distance is 2. It detects any single flip; it cannot uniquely fix one. Repetition maps 0 to 000 and 1 to 111. It has distance 3, with majority decoding. Repeating each of four bits three times gives a 12-bit block with minimum distance 3 and rate 1/3.
+
+The Hamming (7,4) code is linear over $\mathbb F_2$ (arithmetic modulo two). Its parity-check matrix H has columns given by the length-three binary forms of 1 through 7, high bit first. The rows correspond to checks 4, 2 and 1. Codewords satisfy $Hx=0$. The three independent checks leave four free bits. If the received word is $r=x+e_j$, where $e_j$ is the unit vector at position j, the syndrome (the vector of check failures) is $Hr=He_j$, the binary label of j. For codeword 0111100 and received word 0111000 it is 101, so invert bit 5. No column is zero and no two columns coincide; columns 1, 2 and 3 sum to zero. Thus no codeword has weight 1 or 2, and one has weight 3, giving distance 3 and rate 4/7. Two errors may give a nonzero syndrome of a third position, leading to a wrong decoded word. The all-zero syndrome does not rule out errors beyond the guaranteed distance. See Hamming (1950), §§3 and 5, for the checks and distance.
+
+Quantum error correction uses the same ideas of distance and check results, but must preserve superpositions and avoid reading logical data directly.
+
+</Depth>
+
+Next: [quantum error correction](/learn/error-correction/).
+
+<Lab title="Send bits through a code" intro="Choose a code, enter four message bits and flip selected positions. Compare the valid word, received word, checks and decoded candidate. Try two flips as well as one." model="Classical demo">
+  <Guess {...guess} />
+  <MathLab id="classical-codes" lab={mathLab} />
+</Lab>
