@@ -1,0 +1,61 @@
+---
+description: "Measure turns in radians, read sine and cosine on a circle, and calculate their half-angle values."
+answer: "Sine and cosine give the vertical and horizontal coordinates of a point on the real unit circle. Radians measure the turn by signed arc length on that circle, and half-angle formulas connect the squared coordinates at half the original angle to the cosine of the original angle."
+myth:
+  claim: "Taking the positive square root always gives the cosine of half an angle."
+  truth: "The sign depends on the half angle. For a full turn, 360°, the half angle is 180°, where the cosine is −1, not +1."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/trigonometry.ts';
+
+<Depth level="kid">
+
+Picture an arrow of length one on a circle. Start it pointing right. Turn it left around the circle for a positive angle, or right for a negative one. You can measure the turn in degrees or in radians. An angle in radians measures signed path length along this circle. A full turn is $360^\circ = 2\pi$ radians.
+
+The horizontal position of the arrow's tip is its cosine, and the vertical position is its sine. Half the original angle means the arrow turns only half as far. To get the squared horizontal position of that halfway arrow, add one to the original horizontal position and halve the sum. For the squared vertical position, subtract the original horizontal position from one and halve the result.
+
+You cannot read the sign of the halfway positions from these squares alone. A full turn ends where you started, but half of that turn points left, not right. The picture shows the angle, not a real arrow inside a qubit.
+
+</Depth>
+
+<Depth level="student">
+
+For any real angle $\theta$, start at the right of a circle of radius 1. Measure counterclockwise as positive and clockwise as negative. The angle in radians is signed arc length on this circle, counting complete turns too. A quarter turn is $90^\circ = \pi/2$ radians.
+
+The point on the circle is $(\cos\theta,\sin\theta)$, its horizontal and vertical coordinates. At $\theta=\pi/2$, the point is $(0,1)$. At half that angle, $\pi/4$, both coordinates are $1/\sqrt{2}$.
+
+Half-angle formulas give the squares exactly:
+
+$$
+\cos^2(\theta/2)=\frac{1+\cos\theta}{2},\qquad
+\sin^2(\theta/2)=\frac{1-\cos\theta}{2}.
+$$
+
+At a quarter turn, both squares are $1/2$. To find the signed coordinates, choose the root in the right direction for the half angle, not always the positive root. Angles are real numbers here, and both sine and cosine stay between −1 and 1 even as the angle keeps growing.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a real angle $\theta$, measured in radians, use signed arc length on the circle $x^2+y^2=1$ centered at the origin, with initial point $(1,0)$ and positive direction counterclockwise. A degree measure $d$ gives $\theta=d\pi/180$. Define $\cos\theta=x$ and $\sin\theta=y$, with $\cos^2\theta+\sin^2\theta=1$ for all $\theta\in\mathbb{R}$.
+
+Using $\cos(2t)=\cos^2 t-\sin^2 t$ at $t=\theta/2$ with the unit-circle identity gives
+
+$$
+\cos^2(\theta/2)=\frac{1+\cos\theta}{2},\qquad
+\sin^2(\theta/2)=\frac{1-\cos\theta}{2}.
+$$
+
+Taking square roots requires the sign of the relevant half-angle coordinate. For example, at $\theta=2\pi$, the original cosine is $1$ but $\cos(\theta/2)=\cos\pi=-1$. Adding a full turn leaves the original coordinates unchanged, yet it negates the half-angle coordinates. Do not discard complete turns before halving an angle.
+
+See OpenStax Precalculus 2e, sections 5.1, 5.2 and 7.3, for the angle, circle and half-angle identities.
+
+</Depth>
+
+Used in [rotation gates](/learn/rotations/) and the [Bloch sphere](/learn/bloch/), where qubit amplitudes contain half angles.
+
+<Lab title="Read the unit circle" intro="Enter a signed angle and choose degrees or radians. Compare its coordinates with those at the half angle." model="Math calculation">
+  <MathLab id="trigonometry" lab={mathLab} />
+</Lab>
