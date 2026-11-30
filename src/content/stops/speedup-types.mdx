@@ -1,0 +1,37 @@
+---
+description: "Compare growth rates and distinguish saved oracle calls from saved total time."
+answer: "A speedup compares costs for the same task, input access and accuracy. Polynomial savings include quadratic savings, while exponential savings compare much faster growth with slower growth; a query speedup need not be a time speedup."
+myth:
+  claim: "A quantum algorithm with fewer queries necessarily finishes sooner."
+  truth: "An oracle call may hide data loading and a large reversible circuit. Extra work and error correction can outweigh fewer calls."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/speedup-types.ts';
+
+<Depth level="kid">
+
+Imagine a race on a road that doubles in length each time a new bit is added. Some runners save a few steps, others save a fraction, and others travel only the square root of the distance. These are different kinds of savings. If two runners travel the same distance, there is no saving. A shortcut that needs very heavy equipment can still take longer. The picture breaks because quantum computers use waves and measurements, not actual runners.
+
+</Depth>
+
+<Depth level="student">
+
+A cost grows with input length n. Comparing n² with n gives a quadratic saving between those two costs, and comparing n³ with n is another polynomial saving. Comparing 2ⁿ with n gives an exponential saving in this example. Equal costs give no saving. In an ideal search with N = 2ⁿ items and one marked item, classical bounded-error search needs order N checks, while [Grover](/learn/grover/) needs order √N coherent queries. This is a quadratic query saving. If N = 256, 256 versus 16 are illustrative counts of the two growth rates, not exact optimal query budgets. If each quantum call costs 20 units, 16 calls cost 320, more than 256 ordinary calls. A fair comparison must match input access, output and success chance. Real time adds preparation, reading, gates and error handling.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a family of inputs of length n, let C(n) and Q(n) be costs in the same resource units at the same target error. A ratio C/Q can indicate a saving. Examples: $C=n^2,Q=n$ (quadratic), $C=n^3,Q=n$ (polynomial), $C=2^n,Q=n$ (exponential), and $C=Q$ (none). The term quadratic refers to a square relationship between the costs, not necessarily to a ratio of n². The input size must be stated: N = 2ⁿ addressable items is exponential in n but √N versus N is only quadratic in N.
+
+For a Boolean oracle with one mark, the proven optimal bounded-error query complexities are $\Theta(N)$ and $\Theta(\sqrt N)$ (de Wolf, §§7.2 and 11.3). The oracle must be available coherently in the quantum case. Neither theorem counts the cost of building that oracle or gives a lower bound for structured inputs. The lab compares only exact arithmetic growth proxies $N,\sqrt N,n^2,n^3,n$ (even n); with per-call weights c and q, the modeled costs are N and $q\sqrt N$. Montanaro (2016) and [Hoefler et al. (2023)](https://arxiv.org/abs/2307.00523) distinguish asymptotic complexity from end-to-end costs, including data movement, slow logical gates and constants. The model is not timing or a claim about an actual machine.
+
+</Depth>
+
+<Lab title="Compare growth and call costs" intro="Choose an even address width and a hypothetical cost of one quantum call. Compare exact example counts." model="Resource model" notShown="Actual Grover constants, a device, error correction, data access, or a proof of optimal end-to-end runtime.">
+  <Guess {...guess} />
+  <MathLab id="speedup-types" lab={mathLab} />
+</Lab>
