@@ -81,10 +81,13 @@ test('logical states are +1 eigenstates of all six generators; logical X^7 and Z
   for (const kind of ['0', '+'] as const) {
     const s = logical(kind);
     near(norm2(s), 1);
-    for (const g of info.generators) near(overlap(s, applyString(s, g, 7)), 1);
+    for (const g of info.generators) near(inner(s, applyString(s, g, 7)).re, 1);
   }
   near(overlap(logical('+'), applyString(logical('+'), 'ZZZZZZZ', 7)), 0); // Z^7 sends |+_L> to |-_L>
-  near(overlap(logical('0'), applyString(logical('0'), 'XXXXXXX', 7)), 0); // X^7 sends |0_L> to |1_L>
+  // A gadget could pass the residual-error criterion even with s=0, yet perform the wrong logical action.
+  const flipped = applyString(logical('0'), 'XXXXXXX', 7);
+  for (const g of info.generators) near(inner(flipped, applyString(flipped, g, 7)).re, 1); // valid codeword
+  near(overlap(logical('0'), flipped), 0); // X^7 sends |0_L> to |1_L>
 });
 
 test('cat-controlled Z gates and X-basis readout project onto parity without revealing data bits', () => {
