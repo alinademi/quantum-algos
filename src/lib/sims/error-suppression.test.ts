@@ -111,3 +111,19 @@ test('every setting runs, coherence is in (0,1], and any echo train removes stat
 test('rejects settings outside the listed options', () => {
   for (const c of mathLab.controls) assert.throws(() => runMathLab(mathLab, { ...defaults(mathLab), [c.key]: 'invalid' }), InputError);
 });
+
+test('Hahn echo can suppress fast narrowband noise: direct integration at off-resonant tones', () => {
+  // A different tone from the lab. Numerical integration is independent of the page's closed forms.
+  for (const k of [1, 2, 8, 32]) {
+    const omega = 4 * k * Math.PI + 0.2, M = 200000;
+    const free = [0, 0], echo = [0, 0];
+    for (let j = 0; j < M; j++) {
+      const u = (j + 0.5) / M, s = u < 0.5 ? 1 : -1;
+      const g = [Math.cos(omega * u), Math.sin(omega * u)];
+      g.forEach((v, i) => { free[i] += v / M; echo[i] += s * v / M; });
+    }
+    const ratio = Math.hypot(...echo) / Math.hypot(...free);
+    near(ratio, Math.abs(Math.tan(omega / 4)), 1e-8);
+    near(ratio ** 2, 0.0025, 5e-6);
+  }
+});

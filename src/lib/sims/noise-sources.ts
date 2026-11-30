@@ -55,5 +55,5 @@ export const guess = makeGuess({
   question: 'The frequency noise changes slowly: its correlation time is 10 times the total wait, and the rms frequency offset times the wait is 1 radian. What does the echo do to the coherence at the end?',
   choices: ['Lowers it', 'Leaves it about the same', 'Raises it a lot'],
   answer: m.echo < m.ramsey - 0.05 ? 0 : m.echo > m.ramsey + 0.2 ? 2 : 1,
-  why: 'Slow noise looks almost constant during one run, so the half turn in the middle cancels most of it. Set the correlation time to 0.01 to see fast noise, which the echo cannot cancel.',
+  why: 'Slow noise looks almost constant during one run, so the half turn in the middle cancels most of it. Set the correlation time to 0.01 to see fast white-like noise in this model, which the echo barely reduces.',
 });
