@@ -1,0 +1,51 @@
+// Check a rational complex matrix exactly using a Gaussian integer numerator A.
+import type { MathLab } from './math-lab.ts';
+import { type G, type GMatrix, adjoint, multiply, g, formatG, formatMatrix, parseGaussianMatrix } from './conjugate-transpose.ts';
+
+export function unitaryStudy(a: GMatrix, d: bigint, x: GMatrix, y: GMatrix) {
+  if (d <= 0n) throw new RangeError('The common denominator must be a positive whole number.');
+  const n = a.length;
+  if (!n || a.some(row => row.length !== n)) throw new RangeError('Matrix U must be square.');
+  if (x.length !== n || y.length !== n || [...x, ...y].some(row => row.length !== 1))
+    throw new RangeError('Enter each vector as a column with the same number of rows as U.');
+  const dagger = adjoint(a), gram = multiply(dagger, a), d2 = d * d;
+  const unitary = gram.every((row, i) => row.every((z, j) => z.re === (i === j ? d2 : 0n) && z.im === 0n));
+  const ax = multiply(a, x), ay = multiply(a, y), restored = multiply(dagger, ax);
+  const inner = (u: GMatrix, v: GMatrix): G => multiply(adjoint(u), v)[0][0];
+  return {
+    gram, d2, unitary, ax, ay, restored,
+    initialNorm2: inner(x, x).re, outputNorm2Num: inner(ax, ax).re,
+    initialInner: inner(x, y), outputInnerNum: inner(ax, ay),
+  };
+}
+
+const matrixOver = (m: GMatrix, d: bigint) => d === 1n ? formatMatrix(m) : '(' + formatMatrix(m) + ') / ' + d;
+const complexOver = (z: G, d: bigint) =>
+  z.re % d === 0n && z.im % d === 0n ? formatG(g(z.re / d, z.im / d)) : '(' + formatG(z) + ') / ' + d;
+
+export const mathLab: MathLab = {
+  controls: [
+    { key: 'a', label: 'Numerator matrix A', initial: '3 -4; 4 3', hint: 'Square matrix, up to three rows. Space between entries, semicolon between rows. Use real,imaginary for complex entries.' },
+    { key: 'd', label: 'Denominator d (U = A/d)', initial: '5', hint: 'A positive whole number up to 1000.' },
+    { key: 'x', label: 'Vector x (column)', initial: '3; 4', hint: 'Semicolons between entries. Same number of rows as U.' },
+    { key: 'y', label: 'Vector y (column)', initial: '1; 0', hint: 'A second complex integer column of the same size.' },
+  ],
+  run: ({ a, d, x, y }) => {
+    if (!/^\d{1,4}$/.test(d.trim()) || BigInt(d) < 1n || BigInt(d) > 1000n)
+      throw new RangeError('Enter a whole denominator from 1 to 1000.');
+    const A = parseGaussianMatrix(a), X = parseGaussianMatrix(x), Y = parseGaussianMatrix(y), D = BigInt(d);
+    const s = unitaryStudy(A, D, X, Y);
+    return [
+      { label: 'U = A/d', value: matrixOver(A, D) },
+      { label: 'U†U', value: matrixOver(s.gram, s.d2) },
+      { label: 'Unitary?', value: s.unitary ? 'Yes: U†U is the identity.' : 'No: U†U is not the identity.' },
+      { label: 'Ux', value: matrixOver(s.ax, D) },
+      { label: 'U†Ux', value: matrixOver(s.restored, s.d2) },
+      { label: 'Squared length of x', value: String(s.initialNorm2) },
+      { label: 'Squared length after U', value: complexOver(g(s.outputNorm2Num), s.d2) },
+      { label: 'Inner product ⟨x|y⟩', value: formatG(s.initialInner) },
+      { label: 'Inner product ⟨Ux|Uy⟩', value: complexOver(s.outputInnerNum, s.d2) },
+      { label: 'Arithmetic', value: 'Exact integer and rational arithmetic.' },
+    ];
+  },
+};

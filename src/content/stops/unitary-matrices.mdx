@@ -1,0 +1,68 @@
+---
+description: "Check whether a square complex matrix keeps inner products and lengths, and use its conjugate transpose to undo the map."
+answer: "A unitary matrix U is a square complex matrix with U†U = I. It preserves inner products, hence lengths and angles, and its inverse is U†."
+myth:
+  claim: "A matrix is unitary as long as each column has length one."
+  truth: "Its columns must also be mutually orthogonal. A matrix with both columns (1,0) has unit-length columns but sends two right-angle unit vectors to the same vector; it is not unitary."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/unitary-matrices.ts';
+
+<Depth level="kid">
+
+Draw two arrows on a stiff card. Turn the card or flip it over. Their lengths and the angle between them stay the same. And you can undo the move.
+
+A unitary rule works that way for lists of complex numbers. It is written as a square grid of numbers, called a matrix. There is a test: swap its rows and columns and change the sign on each imaginary part (the part with $i$). Multiply this new grid by the original grid. The result must be the grid that leaves every list unchanged.
+
+The same new grid takes us back to the original list. A unitary rule keeps the length of a list and how closely two lists line up. Merely keeping the lengths of the basic arrows is not enough if it sends distinct right-angle arrows to the same one.
+
+The card is only a picture. The lists can have many complex entries, and a unitary rule keeps their complex inner product, not just angles drawn on a flat card.
+
+</Depth>
+
+<Depth level="student">
+
+Take a square complex matrix $U$ acting on complex column vectors. Its conjugate transpose $U^\dagger$ swaps rows with columns and conjugates every entry. The matrix is unitary exactly when $U^\dagger U=I$, where $I$ leaves every vector unchanged.
+
+For example,
+
+$$
+U=\begin{pmatrix}1&0\\0&i\end{pmatrix},\qquad
+U^\dagger=\begin{pmatrix}1&0\\0&-i\end{pmatrix}.
+$$
+
+Their product is the identity. Apply $U$ to $(3,4)^T$ to get $(3,4i)^T$: both have length $5$. Apply $U^\dagger$ to the result to get the original vector back. The inner product with $(1,0)^T$ before the map is $3$; the inner product of the two transformed vectors is still $3$.
+
+Unitary maps preserve every inner product, not just every length. So they preserve the angles defined by those products too. The zero vector has length zero and no angle with another vector. A square matrix whose columns each have length one but are not orthogonal can fail this test.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a positive integer $n$, take $U\in\mathbb C^{n\times n}$ acting on $\mathbb C^n$ with its standard inner product. By definition, $U$ is unitary iff $U^\dagger U=I_n$. Its columns therefore form an orthonormal basis. Since $U^\dagger$ is a left inverse of a square matrix in finite dimension, it is also the right inverse:
+
+$$
+U^{-1}=U^\dagger,\qquad UU^\dagger=I_n.
+$$
+
+For any column vectors $x,y\in\mathbb C^n$,
+
+$$
+\langle Ux|Uy\rangle=x^\dagger U^\dagger Uy=x^\dagger y=\langle x|y\rangle.
+$$
+
+Setting $y=x$ gives $\|Ux\|=\|x\|$. For nonzero vectors this preserves the usual real Euclidean angle (cosine $\operatorname{Re}\langle x|y\rangle/(\|x\|\|y\|)$) and also the angle between their complex lines (cosine $|\langle x|y\rangle|/(\|x\|\|y\|)$). Both use ratios between lengths, so neither is defined for zero vectors.
+
+Why square? The rectangular matrix $A=(1,0)^T$ has $A^\dagger A=(1)$ but $AA^\dagger=\operatorname{diag}(1,0)$. It embeds a complex line into a plane without stretching it, but does not map onto the plane. It has no two-sided inverse.
+
+See de Wolf's Quantum Computing lecture notes, Appendix A.4, and Zwiebach's Linear Algebra lecture notes, section 7.
+
+</Depth>
+
+Used in [gates](/learn/gates/) and [rotation gates](/learn/rotations/), where ideal gate matrices preserve the state vector's length and their conjugate transposes undo them.
+
+<Lab title="Check and undo a matrix" intro="Enter a complex integer numerator matrix, a positive common denominator and two columns. Check U†U, apply U and U†, and compare lengths and inner products exactly." model="Math calculation">
+  <MathLab id="unitary-matrices" lab={mathLab} />
+</Lab>
