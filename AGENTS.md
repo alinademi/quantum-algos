@@ -16,6 +16,7 @@ This is a quantum computing learning site. It is not a SimpliCity project: skip 
 - Ideas before building. Build only when asked.
 - Smallest change that solves it. No over-engineering.
 - Ideas live in `docs/brain-dump.md`.
+- `PRODUCT.md` is a living document. When a piece is built or changed, update it in the same change.
 
 ## Git
 
