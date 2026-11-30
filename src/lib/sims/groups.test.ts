@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {generatedSubgroup,inverse,residueGroup,pauliGroup,pauliMultiply,pauliText,mathLab} from './groups.ts';
+import {guess, generatedSubgroup,inverse,residueGroup,pauliGroup,pauliMultiply,pauliText,mathLab} from './groups.ts';
 import {defaults,runMathLab} from './math-lab.ts';
 import * as q from '../quantum.ts';
 
@@ -93,4 +93,8 @@ test('calculator examples and rejected memberships or invalid input',()=>{
   assert.throws(()=>runMathLab(mathLab,{...d,N:'0'}),/1 to 64/);
   assert.throws(()=>runMathLab(mathLab,{...d,N:'65'}),/1 to 64/);
   assert.throws(()=>pauliMultiply(16,0),/Pauli/);
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "3");
 });

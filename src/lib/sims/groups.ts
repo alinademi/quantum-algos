@@ -1,5 +1,6 @@
+import { makeGuess } from '../guess.ts';
 // Finite groups of integer residues and one-qubit Pauli matrices with phases.
-import { InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { mod, gcd, orderOrbit, parseInteger } from './modular-arithmetic.ts';
 
 type Operation = 'add'|'multiply';
@@ -106,3 +107,12 @@ export const mathLab:MathLab={
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Inverse of a")?.value;
+const guessChoices = ["5", "7", "3"] as const;
+export const guess = makeGuess({
+  question: "In the starting multiplication group mod 8, what is the inverse of 3?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "With a = 3 and N = 8, 3 × 3 = 9 ≡ 1 mod 8.",
+});

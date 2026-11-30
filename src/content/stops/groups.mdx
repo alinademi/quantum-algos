@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/groups.ts';
+import { mathLab, guess } from '../../lib/sims/groups.ts';
 
 <Depth level="kid">
 
@@ -34,8 +35,7 @@ The one-qubit Pauli group uses matrix multiplication. It has the four matrices I
 
 <Depth level="engineer">
 
-A group $(G,\circ)$ is a nonempty set $G$ with a binary operation satisfying four axioms (de Wolf, Section 6.1.1):
-- Closure: $a\circ b\in G$ for all $a,b\in G$.
+A group $(G,\circ)$ is a nonempty set $G$ with a closed binary operation $\circ:G\times G\to G$ and three further axioms (de Wolf, Section 6.1.1):
 - Associativity: $(a\circ b)\circ c=a\circ(b\circ c)$ for all $a,b,c\in G$.
 - Identity: there exists $e\in G$ with $e\circ a=a\circ e=a$ for all $a\in G$.
 - Inverses: for each $a\in G$ there exists $a^{-1}\in G$ with $a\circ a^{-1}=a^{-1}\circ a=e$.
@@ -67,5 +67,6 @@ The group operation is ordinary matrix multiplication, with the right factor act
 Used in [the Pauli gates](/learn/pauli/) and [the abelian hidden subgroup problem](/learn/abelian-hsp/), where many algorithms search for a hidden group inside a known one.
 
 <Lab title="Combine group elements" intro="Choose a modulus and operation, then two residues. Try the group operations, inverses and generated subgroups. Compare two Pauli products with their factors included." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="groups" lab={mathLab} />
 </Lab>
