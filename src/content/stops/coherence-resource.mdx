@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/coherence-resource.ts';
 
 <Depth level="kid">
 
-A quantum wave can join two paths in a way that changes how they meet. A random phase spoils that connection. If you choose a different pair of paths, the same state may look ordinary. The resource is always measured relative to a chosen set of paths and to machines that cannot create the connection from an ordinary mixture.
+A quantum wave can join two paths in a way that changes how they meet. A random phase spoils that connection. The resource is always measured relative to a chosen set of paths and to machines that cannot create the connection from an ordinary mixture. The picture breaks here: a qubit is not literally two routes, and the same state can have no connection at all in another choice of paths.
 
 </Depth>
 
@@ -25,7 +25,7 @@ Fix the computational basis. Diagonal density matrices are free; incoherent oper
 
 <Depth level="engineer">
 
-Following [Baumgratz, Cramer and Plenio (2014)](https://arxiv.org/abs/1311.0275v3), the free states are diagonal in a specified basis and incoherent operations (IO) admit Kraus operators Kⱼ such that every nonzero normalized KⱼδKⱼ† is diagonal for diagonal δ. Let Δ erase off-diagonal entries. Two coherence monotones are $C_{l_1}(\rho)=\sum_{i\ne j}|\rho_{ij}|$ and $C_r(\rho)=S(\Delta\rho)-S(\rho)$, measured relative to the same basis (C_r in bits). See [Streltsov et al. §II](https://arxiv.org/pdf/1609.02439v3#page=3). For $\rho=(I+rX)/2$, 0≤r≤1, the density matrix has eigenbasis X with eigenvalues (1±r)/2 for ρ. A phase-flip channel with probability e≤1/2 maps r→(1−2e)r. Hence C_l1=r and C_r=1−h₂((1+r)/2) before the channel, with the same formulas at the new r. The lab displays the two monotones, not a generic task success rate.
+Following [Baumgratz, Cramer and Plenio (2014)](https://arxiv.org/abs/1311.0275v3), the free states are diagonal in a specified basis and incoherent operations (IO) admit Kraus operators Kⱼ such that every nonzero normalized KⱼδKⱼ† is diagonal for diagonal δ. Let Δ erase off-diagonal entries. Two coherence monotones are $C_{l_1}(\rho)=\sum_{i\ne j}|\rho_{ij}|$ and $C_r(\rho)=S(\Delta\rho)-S(\rho)$, measured relative to the same basis (C_r in bits). See [Streltsov et al. §II](https://arxiv.org/pdf/1609.02439v3#page=3). For $\rho=(I+rX)/2$, 0≤r≤1, the density matrix has eigenbasis X with eigenvalues (1±r)/2 for ρ. A phase-flip channel with probability e≤1/2 maps r→(1−2e)r. Hence C_l1=r and C_r=1−h₂((1+r)/2) before the channel, with the same formulas at the new r. Coherence is a fuel in two exact senses. $C_r$ is the distillable coherence: the best rate of maximally coherent qubits $|+\rangle$ obtainable per copy of ρ by IO, and the coherence cost is the coherence of formation ([Winter and Yang 2016](https://arxiv.org/abs/1506.07975), PRL 116, 120404). IO can also turn coherence into entanglement: any coherent state, with an incoherent ancilla, can become entangled ([Streltsov et al. 2015](https://arxiv.org/abs/1502.05876), PRL 115, 020403). The lab displays the two monotones, not a generic task success rate.
 
 </Depth>
 
