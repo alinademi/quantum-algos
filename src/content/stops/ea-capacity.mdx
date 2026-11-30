@@ -1,0 +1,51 @@
+---
+description: "Free shared entanglement raises the classical rate of a noisy quantum channel, and the best rate has a simple formula: the largest quantum mutual information."
+answer: "The entanglement-assisted classical capacity of a channel is C_E = max over inputs of the quantum mutual information I(A:B) between a reference and the channel output. It is a single-letter formula (Bennett, Shor, Smolin and Thapliyal 2002), and it is never below the unassisted classical capacity."
+myth:
+  claim: "Free shared entanglement just doubles the bits a channel carries, as in superdense coding."
+  truth: "Doubling is not a rule: it holds for noiseless and erasure channels. For qubit depolarizing error p = 1/2 the rate rises from 0.0817 to 0.2075 bits per use, a factor of about 2.5. A fully dephasing channel gains nothing."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/ea-capacity.ts';
+
+<Depth level="kid">
+
+A phone line garbles part of what you say, so you can pass only a few bits per call. Now suppose the two friends hold linked magic coins from before. The same garbling line can then carry more bits per call, because the message can sit in how the two coins match each other, and a garbled line still passes part of that match. How much more depends on the line. A perfect quantum line carries twice as much, and so does a line that only loses some coins. A line that scrambles hard can carry more than twice as much. A line that is already an ordinary bit line gets no help at all. The best rate with linked coins also comes from one short rule: how much what comes out tells you about what went in. The usual best rate without coins has no rule that short. The picture breaks in two places. The linked coins are not a second phone line and carry no message. And each call uses up fresh coins, so they must be made and shared beforehand.
+
+</Depth>
+
+<Depth level="student">
+
+Alice and Bob may share as many Bell pairs as they like for free, then use a noisy qubit channel many times to send classical bits. The best rate is the entanglement-assisted capacity C_E. Its rule: send half of a pure entangled state through the channel, and keep the other half as a reference. Then C_E is the largest value of I(A:B) = S(A) + S(B) − S(AB), where A is the reference, B the channel output and S is von Neumann entropy in bits. Take a qubit that flips with depolarizing error p = 1/2, meaning the state is replaced by X, Y or Z applied to it with chance p/3 each, and left alone with chance 1 − p. With a maximally mixed input, S(A) = S(B) = 1. The pair A,B ends with eigenvalues 1/2, 1/6, 1/6, 1/6, so S(AB) = 0.5 + 0.5·log₂6 ≈ 1.7925. Then I(A:B) ≈ 0.2075 bits per use. Without entanglement the best rate is about 0.0817, so entanglement helps by a factor of about 2.5. For a perfect qubit channel, S(AB) = 0 and C_E = 2: that is [superdense coding](/learn/superdense/). The limits: the count of entanglement is not charged, so this is the rate with free pairs. Pairs are used up. It is also a many-use limit with vanishing error, not a one-shot code.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a CPTP map N, input purified as |φ_ρ⟩ with reference A, define the quantum mutual information of the output state. [Bennett, Shor, Smolin and Thapliyal (2002), Theorem 1](https://arxiv.org/abs/quant-ph/0106052) shows
+
+$$
+C_E(\mathcal N)=\max_\rho\, I(A\!:\!B)=\max_\rho\,[S(\rho)+S(\mathcal N(\rho))-S((\mathrm{id}\otimes\mathcal N)(\varphi_\rho))],
+$$
+
+in bits per use, with vanishing error as the number of uses grows, with unlimited prior entanglement and no side channel. The last term equals S(E) for the environment E of a Stinespring dilation. The formula is concave in ρ and additive over tensor products, $C_E(\mathcal N_1\otimes\mathcal N_2)=C_E(\mathcal N_1)+C_E(\mathcal N_2)$, so no regularization is needed. Their proofs of both use [strong subadditivity](/learn/strong-subadditivity/). It satisfies C ≤ C_E ≤ 2 log₂ d_in, and C_E = 2Q_E, where Q_E is the entanglement-assisted quantum capacity, by teleportation and superdense coding. By contrast the classical capacity C needs the regularization limit $\lim_n\frac1n\chi(\mathcal N^{\otimes n})$ in general, and quantum capacity Q needs one too (see [Quantum capacity](/learn/quantum-capacity/) and [Superadditivity](/learn/superactivation/)).
+
+For the qubit depolarizing channel $\mathcal N(\rho)=(1-p)\rho+\tfrac p3(X\rho X+Y\rho Y+Z\rho Z)$, the map is covariant under all unitaries, so the maximum is at the maximally mixed input. The joint state is Bell-diagonal with eigenvalues (1−p, p/3, p/3, p/3), giving
+
+$$
+C_E=2-h_2(p)-p\log_2 3,
+$$
+
+where h₂ is the binary entropy. The classical capacity is $C=1-h_2(2p/3)$ ([King 2003](https://arxiv.org/abs/quant-ph/0204172) proved additivity of the Holevo quantity for this channel, so it is single-letter here, though not in general). At p = 1/2 these are 0.2075 and 0.0817, as in Table 1 of BSST, where this channel is called "2/3 depolarizing": with chance 2/3 the state is replaced by I/2, and $(1-\tfrac{4p}3)\rho+\tfrac{4p}3\tfrac I2$ at p = 1/2 is exactly that. Doubling is not general: for the erasure channel with erasure probability e, $C=1-e$ ([Bennett, DiVincenzo and Smolin 1997](https://arxiv.org/abs/quant-ph/9701015)) and $C_E=2(1-e)$ (the formula above at the maximally mixed input), so $C_E=2C$ for every e (BSST, Table 1 at e = 1/2). A 100% dephasing channel is a noiseless bit channel, with $C=C_E=1$. As p → 3/4, the channel becomes completely depolarizing, both rates go to 0, and C_E/C goes to 3 (BSST). The single-use coherent information at the maximally mixed input is C_E − 1 = 1 − h₂(p) − p log₂3. It is positive for p below about 0.1893, and it lower-bounds Q. Better degenerate codes beat it for some p ([DiVincenzo, Shor and Smolin 1998](https://arxiv.org/abs/quant-ph/9706061)), and the exact Q of the depolarizing channel is not known.
+
+Prerequisites: [Superdense coding](/learn/superdense/), [Quantum capacity](/learn/quantum-capacity/).
+
+</Depth>
+
+<Lab title="Entanglement-assisted rate of a noisy qubit" intro="Choose depolarizing noise and an input. Compare its mutual information with the best input and with the rate that needs no shared entanglement." model="Math calculation" notShown="Only the qubit depolarizing channel, and one channel use at a time. The capacity is a many-use limit: no code, no shared pairs consumed and no shots are shown. Quantum capacity is not shown exactly, because it is not known for this channel.">
+  <Guess {...guess} />
+  <MathLab id="ea-capacity" lab={mathLab} />
+</Lab>
