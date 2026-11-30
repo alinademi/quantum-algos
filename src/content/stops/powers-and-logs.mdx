@@ -1,6 +1,6 @@
 ---
 description: "Count the patterns in a row of bits and use base-two logs to find how many bits are needed."
-answer: "A row of n bits has 2^n possible strings. The base-two logarithm of y > 0 is the exponent x with 2^x = y; round up to get a whole number of bits for a count of patterns."
+answer: "A row of n unrestricted bits has 2^n possible strings, including one empty string at n = 0. For a positive integer count M of distinct labels, round log base 2 of M up to get the fewest fixed-length bits. The base-two logarithm of y > 0 is the exponent x with 2^x = y."
 myth:
   claim: "For five different labels, round the base-two log down to get the number of bits."
   truth: "Two bits give only four patterns, not five. Three bits give eight patterns, so three is the minimum."

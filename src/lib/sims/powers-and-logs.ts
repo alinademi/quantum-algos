@@ -36,10 +36,33 @@ export function logBounds(m: bigint): { floor: number; ceil: number; exact: bool
   return { floor, ceil: exact ? floor : floor + 1, exact };
 }
 
-/** A six-decimal numerical log2, stated tolerance of 1e-6. */
+const LOG_SCALE = 10n ** 18n;
+// For 0 <= t = n/d <= 1/3, ln((1+t)/(1-t)) is twice the sum of
+// t^(2j+1)/(2j+1). Sixteen terms leave a tail < 2e-17, and flooring
+// each scaled term loses < 16e-18. Thus the absolute error is < 4e-17.
+function scaledLnRatio(n: bigint, d: bigint): bigint {
+  let p = n, q = d, sum = 0n;
+  for (let k = 1n; k <= 31n; k += 2n) {
+    sum += 2n * LOG_SCALE * p / (k * q);
+    p *= n * n;
+    q *= d * d;
+  }
+  return sum;
+}
+const SCALED_LN2 = scaledLnRatio(1n, 3n);
+
+/** Six-decimal approximation with absolute error < 1e-6 using only exact integers. */
 export function displayedLog(m: bigint): string {
   const { floor, exact } = logBounds(m);
-  return exact ? String(floor) : Math.log2(Number(m)).toFixed(6);
+  if (exact) return String(floor);
+  const p = patternCount(floor);
+  // m/p ∈ [1,2), so t=(m-p)/(m+p) < 1/3. The scaled ln(2) is > 0.66;
+  // dividing the two approximations and flooring costs < 1e-16 in total.
+  const scaled = BigInt(floor) * LOG_SCALE + LOG_SCALE * scaledLnRatio(m - p, m + p) / SCALED_LN2;
+  const places = 1_000_000n, step = LOG_SCALE / places;
+  const rounded = (scaled + step / 2n) / step;
+  // Final rounding contributes at most 0.5e-6, leaving ample error margin.
+  return String(rounded / places) + '.' + String(rounded % places).padStart(6, '0');
 }
 
 export const mathLab: MathLab = {

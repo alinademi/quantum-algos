@@ -64,6 +64,16 @@ test('numerical display inverts by exponentiation to the stated precision', () =
   }
 });
 
+test('six-decimal log display matches independent high-precision reference values', () => {
+  // 60-digit mpmath values rounded to six places, including a huge non-power.
+  assert.equal(displayedLog(3n), '1.584963');
+  assert.equal(displayedLog(7n), '2.807355');
+  assert.equal(displayedLog(10n), '3.321928');
+  assert.equal(displayedLog((1n << 255n) + (1n << 254n)), '255.584963');
+  assert.equal(displayedLog(MAX_PATTERNS - 1n), '256.000000');
+  assert.equal(logBounds(MAX_PATTERNS - 1n).exact, false);
+});
+
 test('invalid real log targets and input bounds; lab defaults', () => {
   for (const n of [-1, 0.1, 257, NaN, Infinity]) assert.throws(() => patternCount(n));
   for (const m of [0n, -1n, MAX_PATTERNS + 1n]) assert.throws(() => logBounds(m));
