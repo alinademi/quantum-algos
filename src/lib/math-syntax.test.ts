@@ -16,6 +16,12 @@ test('more bare typesetting commands are detected', () => {
   assert.deepEqual(bareMathCommands('$' + commands.map(x => '\\' + x).join(' ') + '$'), []);
 });
 
+test('text groups are prose but an unescaped theta following i is caught',()=>{
+  assert.deepEqual(bareMathCommands(String.raw`$\text{plain text with sqrt {nested} and theta}$`),[]);
+  assert.deepEqual(bareMathCommands(String.raw`$\text{a \{word\} with text} + e^{itheta}$`).map(x=>x.command),['theta']);
+  assert.deepEqual(bareMathCommands(String.raw`$e^{i\theta}+\text{plain text}$`),[]);
+});
+
 test('lesson equations do not contain bare typesetting commands', () => {
   const dir = new URL('../content/stops/', import.meta.url);
   const problems = readdirSync(dir).filter(f => f.endsWith('.mdx')).flatMap(file =>

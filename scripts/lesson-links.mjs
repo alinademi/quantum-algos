@@ -10,13 +10,38 @@ const parser = createProcessor({ remarkPlugins: [remarkMath, remarkGfm] });
 
 // Math nodes are parsed by the same remark-math plugin as the site. Do not
 // match ordinary prose or code. These are TeX commands, not variable names.
+// Skip prose in escaped TeX text groups, including nested and escaped braces.
+function withoutTextGroups(value) {
+  const pieces = [];
+  let from = 0;
+  for (const match of value.matchAll(/(?<!\\)\\text\s*\{/g)) {
+    if (match.index < from) continue;
+    const open = match.index + match[0].length - 1;
+    let depth = 1, end = open + 1;
+    for (; end < value.length && depth; end++) {
+      if (value[end] === '\\') { end++; continue; }
+      if (value[end] === '{') depth++;
+      else if (value[end] === '}') depth--;
+    }
+    if (depth !== 0) continue;
+    pieces.push(value.slice(from, match.index), ' '.repeat(end - match.index));
+    from = end;
+  }
+  pieces.push(value.slice(from));
+  return pieces.join('');
+}
+
 export function bareMathCommands(text) {
   const tree = parser.parse(text.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, s => s.replace(/[^\n]/g, '')));
   const issues = [];
   function visit(node) {
     if (node.type === 'math' || node.type === 'inlineMath') {
-      for (const m of node.value.matchAll(/(?<![\\A-Za-z])(?:qquad|quad|frac|dfrac|tfrac|sqrt|mathbb|mathsf|mathbf|mathrm|mathcal|langle|rangle|cdot|otimes|oplus|infty|ldots|cdots|operatorname|(?:begin|end)(?=\s*\{)|overline|dagger|text|theta|preceq)(?![A-Za-z])/g))
+      const math = withoutTextGroups(node.value);
+      for (const m of math.matchAll(/(?<![\\A-Za-z])(?:qquad|quad|frac|dfrac|tfrac|sqrt|mathbb|mathsf|mathbf|mathrm|mathcal|langle|rangle|cdot|otimes|oplus|infty|ldots|cdots|operatorname|(?:begin|end)(?=\s*\{)|overline|dagger|text|theta|preceq)(?![A-Za-z])/g))
         issues.push({ line: node.position.start.line, command: m[0] });
+      // The common exponent spelling e^{itheta} accidentally merges i and theta.
+      for (const m of math.matchAll(/(?<![\\A-Za-z])i(theta)(?![A-Za-z])/g))
+        issues.push({ line: node.position.start.line, command: m[1] });
     }
     for (const child of node.children ?? []) visit(child);
   }
