@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/derivatives.ts';
+import { mathLab, guess } from '../../lib/sims/derivatives.ts';
 
 <Depth level="kid">
 
@@ -57,5 +58,6 @@ See Strang and Herman, *Calculus*, volume 1 §3.1 and volume 3 §4.6.
 Derivatives of gate-angle costs guide [variational circuits](/learn/variational/) and [parameter-shift gradients](/learn/parameter-shift/).
 
 <Lab title="Shrink the step" intro="Enter a point and an exact fractional step. Compare the two one-sided slopes and the derivative. Try a corner at zero, then inspect the gradient of a two-variable function." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="derivatives" lab={mathLab} />
 </Lab>

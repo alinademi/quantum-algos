@@ -1,4 +1,5 @@
-import { InputError, type MathLab } from './math-lab.ts';
+import { makeGuess } from '../guess.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { fraction } from './matrices.ts';
 import type { Fraction } from './matrices.ts';
 import { parseInteger } from './vectors.ts';
@@ -38,3 +39,12 @@ export const mathLab:MathLab={
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Derivative at x")?.value;
+const guessChoices = ["4", "7/2", "9/2"] as const;
+export const guess = makeGuess({
+  question: "For the starting curve f(x) = x² at x = 2, what is the exact derivative?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "At x = 2 the derivative is 2x = 4; the left and right finite-step slopes need not equal it.",
+});

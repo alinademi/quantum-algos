@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { differenceRates,gradient,mathLab } from './derivatives.ts';
+import { guess, differenceRates,gradient,mathLab } from './derivatives.ts';
 import { defaults,runMathLab } from './math-lab.ts';
 import * as q from '../quantum.ts';
 import { fraction } from './matrices.ts';
@@ -35,8 +35,11 @@ test('finite difference quotient independently expands to 2x ± h; gradient coor
     const residual=F(x+p,y+r)-F(x,y)-a*p-b*r;
     assert.equal(residual,p*p+2n*r*r);
     assert.ok((a*p+b*r)**2n<=(a*a+b*b)*(p*p+r*r));
-    // Choose the displacement parallel to the gradient; Cauchy-Schwarz is tight.
-    assert.equal((a*a+b*b)**2n,(a*a+b*b)*(a*a+b*b));
+    // Central difference along the sim's gradient checks its predicted directional change.
+    const along=F(x+a,y+b)-F(x-a,y-b);
+    const independentNorm=(2n*x)**2n+(4n*y)**2n;
+    assert.equal(along,2n*independentNorm);
+    assert.equal(a*a+b*b,independentNorm);
     const abs=differenceRates('absolute',x,k);
     if(x!==0n)assert.equal(abs.derivative,x<0n?-1n:1n);
   }
@@ -49,4 +52,8 @@ test('lab validates the selected curve, point and positive step',()=>{
   for(const k of ['0','-1','0.1','bad'])assert.throws(()=>runMathLab(mathLab,{curve:'square',x:'2',y:'1',k}));
   assert.throws(()=>runMathLab(mathLab,{curve:'unknown',x:'1',y:'0',k:'1'}));
   assert.throws(()=>runMathLab(mathLab,{curve:'square',x:'1.1',y:'0',k:'1'}));
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "4");
 });
