@@ -1,5 +1,6 @@
+import { makeGuess } from '../guess.ts';
 // Matrix arithmetic on integer entries; inverses are represented by exact reduced fractions.
-import { InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { parseInteger } from './vectors.ts';
 
 export type IntMatrix = bigint[][];
@@ -86,3 +87,12 @@ export const mathLab: MathLab = {
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Av (column)")?.value;
+const guessChoices = ["[2, 5]ᵀ", "[2, 3]ᵀ", "[5, 3]ᵀ"] as const;
+export const guess = makeGuess({
+  question: "For the starting A and v = (2, 3)ᵀ, what is Av?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "In the starting A, the first row adds both coordinates and the second row keeps the second coordinate.",
+});

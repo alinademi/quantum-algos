@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { c, matMul, matVec } from '../quantum.ts';
-import { matrixVector, matrixMultiply, transpose, identity, determinant2, inverse2, parseMatrix2, mathLab, type IntMatrix, type Fraction } from './matrices.ts';
+import { guess, matrixVector, matrixMultiply, transpose, identity, determinant2, inverse2, parseMatrix2, mathLab, type IntMatrix, type Fraction } from './matrices.ts';
 
 test('all worked examples, including order of products and singular matrix counterexample',()=>{
   const a=parseMatrix2('1,1;0,1','A'),b=parseMatrix2('1,0;1,1','B'),v=[2n,3n];
@@ -70,4 +70,8 @@ test('shape, number and input errors; rectangular products require compatible di
   assert.throws(()=>parseMatrix2('1,2;3','A'),/2 by 2/);
   assert.throws(()=>parseMatrix2('1,2.5;3,4','A'),/whole number/);
   assert.throws(()=>mathLab.run({a:'1,2;3,4',b:'1,2;3,4',v:'3'}),/two whole numbers/);
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "[5, 3]ᵀ");
 });

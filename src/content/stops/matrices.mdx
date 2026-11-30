@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/matrices.ts';
+import { mathLab, guess } from '../../lib/sims/matrices.ts';
 
 <Depth level="kid">
 
@@ -54,5 +55,6 @@ If $\Delta=0$, there is no two-sided inverse. For example a matrix with both row
 Used in [Quantum gates](/learn/gates/): an ideal gate acts on amplitudes by matrix multiplication.
 
 <Lab title="Try matrix rules" intro="Enter two integer matrices and a vector. Apply, combine, transpose and try to invert the first matrix. All results are exact, including fractions." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="matrices" lab={mathLab} />
 </Lab>
