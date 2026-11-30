@@ -1,0 +1,70 @@
+---
+description: "Separate energy relaxation from phase loss and compare decay, Ramsey and echo sequences in an ideal noise model."
+answer: "T1 is the time scale for a qubit's energy relaxation. T2 is the time scale for loss of transverse coherence; Ramsey traces also include slow frequency spread (T2*), and echo pulses can remove some slow phase noise."
+myth:
+  claim: "A long energy lifetime means the qubit must also keep its phase for a long time."
+  truth: "Noise can scramble the relative phase without moving energy out of the qubit. Ramsey fringes may fade while the excited-state population barely changes."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/t1-t2.ts';
+
+<Depth level="kid">
+
+Think of a wind-up watch. It can lose its stored energy, or keep running but tell the wrong time. A qubit can lose energy too. If it starts in the high-energy state, the chance of finding it there fades toward zero in a cold device. The time scale for this is called T1. Or its internal wave can keep its size but fall out of step with other waves. That loss of a shared rhythm is called phase loss; T2 describes how long this wave pattern lasts.
+
+To find T1, start many copies in the high-energy state and look for how many still have energy after different waits. To check the wave pattern, start each copy with its arrow sideways, wait, and use a second short push to turn the wave pattern into readable odds. This is called Ramsey: the fading pattern tells you T2*. A slightly different clock speed in each run can make the patterns fade quickly. Add a half turn of the arrow halfway through the wait, and steady clock errors unwind. This is called an echo. It often gives a longer phase lifetime, called the echo T2.
+
+The picture breaks because the arrow is a map of quantum odds, not a real clock hand. An echo cannot undo energy already lost or all fast changes in the wave's speed. Neither time is a hard deadline.
+
+</Depth>
+
+<Depth level="student">
+
+On the [Bloch sphere](/learn/bloch/), energy relaxation moves the average arrow toward the low-energy state |0⟩ for a cold qubit. Pure dephasing loses the shared phase in the horizontal plane without changing the energy populations. These processes are parts of [decoherence](/learn/decoherence/). A longer T1 does not guarantee a longer phase lifetime.
+
+To find T1 in a cold, exponentially decaying model, prepare |1⟩ with a half-turn pulse, wait t, then repeat the readout many times. The ideal excited population is $e^{-t/T_1}$. At t = T1 it is about 0.368, not zero. Fitting the decay gives T1.
+
+For a Ramsey run, prepare |+⟩ with a quarter-turn pulse, leave it to precess, then use another pulse to convert phase into 0/1 odds. Change the wait and repeat each setting. The fading fringe contrast gives a Ramsey coherence time T2*. Its envelope can include frequency differences between separate runs. A Hahn echo adds a half turn about X halfway through the wait. It cancels a frequency offset that stays fixed during one run, even if that offset varies from run to run. Its contrast gives an echo coherence time, often called T2 (or T2E to distinguish the protocol). The echo does not remove energy loss or all fast phase noise.
+
+For the lab's illustrative slow-detuning model, at one T1 of waiting, without fast pure dephasing, the Ramsey contrast with a spread of one radian per T1 is about 0.368. The echoed contrast is about 0.607. Without any pure dephasing, the exponential transverse lifetime is twice T1, not equal to it. Real envelopes need not be exponential and different noise spectra give different fit times.
+
+</Depth>
+
+<Depth level="engineer">
+
+In a two-level description, let |0⟩ be the lower-energy state. In a zero-temperature Markov amplitude-damping model with relaxation rate $\Gamma_1=1/T_1$, the excited-state population and off-diagonal matrix element of the [density matrix](/learn/density-matrix/) obey
+
+$$
+\rho_{11}(t)=e^{-\Gamma_1t}\rho_{11}(0),\qquad
+\rho_{01}(t)=e^{-\Gamma_1t/2}\rho_{01}(0)
+$$
+
+in a rotating frame (no free phase shown). An independent Markov pure-dephasing process with rate $\Gamma_\phi\ge0$ multiplies the off-diagonal by $e^{-\Gamma_\phi t}$ and leaves the diagonal unchanged. The rates add:
+
+$$
+\frac1{T_2}=\frac1{2T_1}+\Gamma_\phi,\qquad T_2\le 2T_1.
+$$
+
+Equality needs no pure dephasing. This relation assumes independent exponential decay processes; it is not a general formula for every fitted envelope. At finite temperature the energy population may instead relax toward a nonzero thermal value. See [Krantz et al. (2019), §III.B.2, eqs. 41–42 and Fig. 5](https://arxiv.org/abs/1904.06560).
+
+A T1 sequence prepares |1⟩, waits t and reads in the computational basis. For transverse coherence, two ideal Hadamard gates (built from control pulses) provide an example Ramsey sequence: first prepare |+⟩ from |0⟩, then wait, then use H to read the former X component. With an intentional angular detuning $\Delta$ and slow frequency variations, the Ramsey fringe is $P(0)=\tfrac12(1+C_R(t)\cos(\Delta t))$. Ramsey measures T2* from the envelope $C_R$, not generally the homogeneous T2. Echo inserts X at t/2. A static Z phase cancels because $XR_Z(\theta)X=R_Z(-\theta)$. The same analysis pulse then reads the refocused X contrast. This measures echo T2E; a different noise spectrum, pulse sequence or fit can give a different time.
+
+In the lab, take zero mean detuning, with Gaussian offset $\delta$ of standard deviation $\sigma$ fixed during each run and independently redrawn between runs. The Gaussian characteristic function $\mathbb E[e^{i\delta t}]=e^{-\sigma^2t^2/2}$ reduces Ramsey contrast. With the independent Markov processes above, the ideal pulse model gives
+
+$$
+C_R(t)=e^{-t/T_2}e^{-\sigma^2t^2/2},\qquad C_E(t)=e^{-t/T_2}.
+$$
+
+Ideal H preparation and analysis give $P_R(0)=(1+C_R)/2$ and $P_E(0)=(1+C_E)/2$. Only in this model is the echo 1/e time exactly the homogeneous T2; Ramsey T2* is the positive time when $t/T_2+\sigma^2t^2/2=1$, which equals T2 if $\sigma=0$. The lab uses T1 as the time unit. At t/T1 = 1, $\Gamma_\phi=0$ and $\sigma T_1=1$, $C_R=e^{-1}$ and $C_E=e^{-1/2}$. Instantaneous perfect pulses and stationary, independent decoherence are assumed.
+
+For a dated example, Krantz et al. (2019), Fig. 5, report one transmon qubit with T1 = 85 µs, Ramsey T2* ≈ 95 µs, and echo T2E ≈ 120 µs. The lab uses no device parameters from that example and draws no shots.
+
+</Depth>
+
+<Lab title="Compare relaxation, Ramsey and echo" intro="Change a normalized wait, an independent pure-dephasing rate and a slow static detuning spread. Compare ideal populations, contrasts and 1/e times." model="Ideal probabilities" notShown="No recorded device data, drawn shots, actual pulse calibration, intentional Ramsey fringe frequency, thermal excitation or arbitrary noise spectra. The echo cancels only detuning fixed during a run in this simple model.">
+  <Guess {...guess} />
+  <MathLab id="t1-t2" lab={mathLab} />
+</Lab>
