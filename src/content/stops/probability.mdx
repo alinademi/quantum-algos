@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/probability.ts';
+import { mathLab, guess } from '../../lib/sims/probability.ts';
 
 <Depth level="kid">
 
@@ -24,7 +25,7 @@ The bag picture needs equally likely cards. Replace each drawn card before mixin
 
 <Depth level="student">
 
-A finite sample space is the set of possible outcomes. Let a probability assign each outcome a real number between zero and one, with the sum of those numbers equal to one. An event is any set of outcomes; add their probabilities to find its chance. Events can overlap, so their chances do not always add to one.
+A finite sample space is the set of possible outcomes. Let a probability assign each outcome a real number between zero and one, with the sum of those numbers equal to one. An event is any set of outcomes; add their probabilities to find its chance. For disjoint events, $P(A\cup B)=P(A)+P(B)$. If they overlap, subtract $P(A\cap B)$ to avoid counting the overlap twice.
 
 With one equally likely ticket for each pair 00, 01, 10 and 11, all four labels have probability $1/4$. Let A mean the first bit is 1 and B mean the second is 1. Each event has chance $1/2$. Both occur on label 11, with chance $1/4$. The conditional probability of A given B is written $P(A\mid B)=P(A\cap B)/P(B)$, provided $P(B)>0$. In this case it is $(1/4)/(1/2)=1/2$. These events are independent, since $P(A\cap B)=P(A)P(B)$. Change the bag to just 00 and 11: each marginal chance stays $1/2$ but the joint chance becomes $1/2$, and the conditional becomes one. Independence fails. If B has zero probability, the conditional formula has zero denominator and is undefined.
 
@@ -52,5 +53,6 @@ In the lab $\Omega=\{00,01,10,11\}$ and each probability is its integer ticket c
 Used in [probabilistic bits](/learn/probabilistic-bits/), [partial measurement](/learn/partial-measurement/) and [expectation values](/learn/expectation-values/), where the probabilities of quantum outcomes describe what we can read.
 
 <Lab title="Calculate chances and spread" intro="Change the counts of four kinds of equally likely tickets. Compare the joint and conditional chances of their bits, and the average and spread of the number of ones." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="probability" lab={mathLab} />
 </Lab>

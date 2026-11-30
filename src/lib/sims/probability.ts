@@ -1,6 +1,7 @@
+import { makeGuess } from '../guess.ts';
 // A finite distribution of pairs of bits, using exact integer ticket weights.
 // Every displayed probability and moment is a rational number.
-import { InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 
 export type Rational = { num: bigint; den: bigint };
 export type Weights = readonly [bigint, bigint, bigint, bigint];
@@ -64,7 +65,16 @@ export const mathLab: MathLab = {
       { label: 'Are A and B independent?', value: r.independent ? 'Yes' : 'No' },
       { label: 'Average number of ones', value: formatFraction(r.mean) },
       { label: 'Variance of number of ones', value: variance },
-      { label: 'Standard deviation (exact)', value: r.variance.num === 0n ? '0' : '√(' + variance + ')' },
+      { label: 'Standard deviation (exact)', value: r.variance.num === 0n || r.variance.num === r.variance.den ? formatFraction(r.variance) : '√(' + variance + ')' },
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Chance of both A and B")?.value;
+const guessChoices = ["1", "1/4", "1/2"] as const;
+export const guess = makeGuess({
+  question: "With one ticket for each of 00, 01, 10 and 11, what is the chance that both bits are 1?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "At all four weights equal to 1, only one of the four tickets has both bits set.",
+});

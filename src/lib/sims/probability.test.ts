@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MAX_WEIGHT, pairDistribution, formatFraction, mathLab, type Rational, type Weights } from './probability.ts';
+import { guess, MAX_WEIGHT, pairDistribution, formatFraction, mathLab, type Rational, type Weights } from './probability.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 
 const F = (num: bigint, den = 1n): Rational => ({ num, den });
@@ -88,4 +88,16 @@ test('lab invalid weights and zero total; zero-event message', () => {
     assert.throws(() => runMathLab(mathLab, { ...defaults(mathLab), w00 }));
   const rows = runMathLab(mathLab, { w00: '1', w01: '0', w10: '1', w11: '0' });
   assert.equal(rows.find(row => row.label === 'Chance of A given B')?.value, 'Undefined: B has zero chance.');
+});
+
+test('union of overlapping events subtracts the shared outcome exactly', () => {
+  const r = pairDistribution([2n,3n,5n,7n]);
+  // A or B contains 01, 10, 11. Express the sum from the sim's marginals.
+  const { a,b,both }=r;
+  assert.equal((a.num*b.den*both.den+b.num*a.den*both.den-both.num*a.den*b.den)*17n,15n*a.den*b.den*both.den);
+  assert.equal(runMathLab(mathLab,{w00:'1',w01:'0',w10:'0',w11:'1'}).at(-1)?.value,'1');
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "1/4");
 });
