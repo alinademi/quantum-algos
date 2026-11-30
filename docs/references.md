@@ -17,6 +17,7 @@ Rules:
 
 | key | Authors | Year | Title | Venue | Type | Level | DOI | arXiv | URL | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
+| barnum-1996-broadcast | Barnum et al. | 1996 | Noncommuting Mixed States Cannot Be Broadcast | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.76.2818 | arXiv:quant-ph/9511010 | https://arxiv.org/abs/quant-ph/9511010 | - |
 | holevo-1998-capacity | Holevo | 1998 | The capacity of the quantum channel with general signal states | IEEE Transactions on Information Theory | Paper | Research | 10.1109/18.651037 | arXiv:quant-ph/9611023 | https://arxiv.org/abs/quant-ph/9611023 | arXiv title: "The Capacity of Quantum Channel with General Signal States" |
 | faisal-2026-npt | Faisal | 2026 | Bound Entanglement with Negative Partial Transpose Exists | arXiv | Preprint | Research | - | arXiv:2611.34921 | https://arxiv.org/abs/2611.34921v1 | Posted 25 November 2026; unconfirmed claim |
 | maassen-1988-uncertainty | Maassen and Uffink | 1988 | Generalized entropic uncertainty relations | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.60.1103 | - | https://www.math.ru.nl/~maassen/papers/EntrUncert.pdf#page=1 | - |

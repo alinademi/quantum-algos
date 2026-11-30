@@ -1,0 +1,35 @@
+---
+description: "Understand the precise limits of cloning, broadcasting, deleting and signaling using quantum states."
+answer: "No-cloning forbids a universal perfect copier for unknown pure states. No-broadcasting forbids broadcasting noncommuting mixed states. No-deleting forbids reversible erasure of an unknown duplicate without transferring its state elsewhere; no-signaling prevents local choices alone from sending information."
+myth:
+  claim: "Quantum information cannot be copied, erased or communicated at all."
+  truth: "Known orthogonal states can be copied; reset channels can discard information to an environment; sending systems or classical messages can communicate. The no-go theorems specify what is impossible."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/no-go-theorems.ts';
+
+<Depth level="kid">
+
+A machine can make a second copy of an ordinary 0 or 1, but not of every unknown quantum coin. Even asking for two objects whose separate descriptions match a general mixed coin is too much. You can throw away a coin, but a reversible machine cannot make a copy disappear without moving its information somewhere. And playing with one half of a linked pair cannot send a message to the other half.
+
+</Depth>
+
+<Depth level="student">
+
+A CNOT with a blank target |0⟩ copies |0⟩ and |1⟩. But with |+⟩ it makes a Bell pair rather than two |+⟩ states; each reduced state is I/2, with fidelity 1/2 to |+⟩. This illustrates [no-cloning](/learn/no-cloning/). No-broadcasting extends the restriction: two mixed states with noncommuting density matrices cannot both be copied even just as reduced states of a joint output. No-deleting forbids a reversible operation that erases an unknown pure duplicate while leaving one original and no record in the environment. Local trace-preserving choices leave the remote marginal unchanged ([no-signaling](/learn/no-signaling/)); a classical message or transmitted quantum system is needed to communicate.
+
+</Depth>
+
+<Depth level="engineer">
+
+If a unitary clones an unknown |ψ⟩ and |φ⟩ with the same fixed blank, preservation of inner products gives $|\langle\psi|\phi\rangle|=|\langle\psi|\phi\rangle|^2$ (even allowing output phases), hence distinct nonorthogonal states cannot both be perfectly cloned. [Barnum et al. (1996)](https://arxiv.org/abs/quant-ph/9511010) prove a family of density operators has a common broadcasting channel with both output marginals equal to its input iff the states commute. [Pati and Braunstein (2000)](https://arxiv.org/abs/quant-ph/9911090) show an unknown duplicate cannot be deleted by reversible dynamics with an unchanged environment independent of the input: $|\psi\rangle|\psi\rangle|a\rangle\mapsto|\psi\rangle|0\rangle|a'\rangle$ would require the same inner-product constraint. Resetting or swapping the duplicate into an environment is allowed, but transfers or discards the information. For any local CPTP map on A, $\operatorname{tr}_A[(\mathcal E_A\otimes I_B)(\rho_{AB})]=\rho_B$: the adjoint maps I to I, so every B expectation is unchanged. Conditional remote states can differ when a classical flag is sent. The lab evolves the fixed CNOT copy attempt and compares output marginals with the pure input.
+
+</Depth>
+
+<Lab title="Try copying with CNOT" intro="Choose the input to a CNOT with a blank target, and compare both output marginals with the original state." model="Exact simulation" notShown="Specific CNOT copy attempt, not a universal search or a full demonstration of the other three theorems.">
+  <Guess {...guess} />
+  <MathLab id="no-go-theorems" lab={mathLab} />
+</Lab>
