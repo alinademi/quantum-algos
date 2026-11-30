@@ -1,0 +1,56 @@
+---
+description: "Work with chances, conditional probability, independent events, average values and spread in finite distributions."
+answer: "In a finite probability model, outcomes have nonnegative chances that sum to one. Event chances add outcome chances; dependence, mean and spread describe how results relate and vary."
+myth:
+  claim: "Two fair bits must be independent."
+  truth: "A bag with equally likely labels 00 and 11 gives each bit a fair chance of 1, but knowing one bit tells you the other."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/probability.ts';
+
+<Depth level="kid">
+
+Put cards marked 00, 01, 10 and 11 into a bag, one of each. Pick one without looking. Each of the four labels is a possible result, with chance one quarter. Their chances add up to one whole. To ask whether the first mark is 1, count the two matching cards. The chance is one half.
+
+Now suppose a friend tells you the second mark is 1. Keep only those cards in mind. One of the two left has its first mark also 1, so the chance stays one half. The two marks are independent in this bag: learning the second mark does not change the chance of the first. With only cards 00 and 11, the two marks still have equal chances of being 1, but learning the second is 1 tells you the first is 1 for sure. If no card has second mark 1, asking for the chance given that mark makes no sense.
+
+Count the ones on each of the four original cards. The counts are 0, 1, 1 and 2, whose average is 1. To measure spread, square each count's distance from the average; the square distances are 1, 0, 0 and 1. Their average is one half. The standard deviation is the square root of that half. A bag with only one kind of card has no spread in its count of ones.
+
+The bag picture needs equally likely cards. Replace each drawn card before mixing afresh for repeated independent draws. Not every real experiment uses cards or has equally likely result labels. The average describes the chances, not what a single draw must give.
+
+</Depth>
+
+<Depth level="student">
+
+A finite sample space is the set of possible outcomes. Let a probability assign each outcome a real number between zero and one, with the sum of those numbers equal to one. An event is any set of outcomes; add their probabilities to find its chance. Events can overlap, so their chances do not always add to one.
+
+With one equally likely ticket for each pair 00, 01, 10 and 11, all four labels have probability $1/4$. Let A mean the first bit is 1 and B mean the second is 1. Each event has chance $1/2$. Both occur on label 11, with chance $1/4$. The conditional probability of A given B is written $P(A\mid B)=P(A\cap B)/P(B)$, provided $P(B)>0$. In this case it is $(1/4)/(1/2)=1/2$. These events are independent, since $P(A\cap B)=P(A)P(B)$. Change the bag to just 00 and 11: each marginal chance stays $1/2$ but the joint chance becomes $1/2$, and the conditional becomes one. Independence fails. If B has zero probability, the conditional formula has zero denominator and is undefined.
+
+A random variable gives a number to each outcome. For the four equally likely labels, use X, the number of ones, with values 0, 1, 1 and 2. Its expected value (mean) is the weighted average, here $(0+1+1+2)/4=1$. The variance is the weighted average of squared distances from the mean, here $(1+0+0+1)/4=1/2$. The standard deviation is its square root, $\sqrt{1/2}$. A distribution where every outcome has the same value has zero variance. None of these quantities says the next draw must match the mean.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a nonempty finite set of outcomes $\Omega$, take $p:\Omega\to[0,1]\subset\mathbb R$ with $\sum_{\omega\in\Omega}p(\omega)=1$. The probability of an event $A\subseteq\Omega$ is $P(A)=\sum_{\omega\in A}p(\omega)$. In particular $P(\Omega)=1$ and $P(\varnothing)=0$. For events A and B, independence means $P(A\cap B)=P(A)P(B)$, whether or not either has positive probability. The identity $P(A\mid B)=P(A\cap B)/P(B)$ defines conditioning only for $P(B)>0$. When that hypothesis holds, independence is equivalent to $P(A\mid B)=P(A)$ (OpenStax, Introductory Statistics §3.1 and §3.2). An event with zero probability is independent of any event by the product definition, though conditioning on it by this formula is undefined.
+
+For a real-valued random variable $X:\Omega\to\mathbb R$, the mean and variance are
+
+$$
+\mu=\mathbb E X=\sum_{\omega}X(\omega)p(\omega),\quad
+\sigma^2=\sum_{\omega}(X(\omega)-\mu)^2p(\omega).
+$$
+
+The standard deviation is $\sigma=\sqrt{\sigma^2}$ (§4.2). Expanding the square and using normalization gives $\sigma^2=\mathbb E[X^2]-\mu^2$. Variance is zero precisely when X is constant on the positive-probability outcomes. Finite distributions make all these moments finite.
+
+In the lab $\Omega=\{00,01,10,11\}$ and each probability is its integer ticket count divided by the positive total count. With equal weights and A and B as above, $P(A)=P(B)=1/2$, $P(A\cap B)=1/4$, $P(A\mid B)=1/2$, and the events are independent. But with only the equally likely labels 00 and 11, both marginal probabilities are still $1/2$ while $P(A\cap B)=1/2\ne1/4$. For the count X of ones, the four equally likely labels give $\mathbb E X=1$ and $\mathbb E[X^2]=3/2$, hence variance $1/2$. The lab computes rational probabilities and moments exactly, with the standard deviation in radical form.
+
+</Depth>
+
+Used in [probabilistic bits](/learn/probabilistic-bits/), [partial measurement](/learn/partial-measurement/) and [expectation values](/learn/expectation-values/), where the probabilities of quantum outcomes describe what we can read.
+
+<Lab title="Calculate chances and spread" intro="Change the counts of four kinds of equally likely tickets. Compare the joint and conditional chances of their bits, and the average and spread of the number of ones." model="Math calculation">
+  <MathLab id="probability" lab={mathLab} />
+</Lab>
