@@ -1,0 +1,35 @@
+---
+description: "Use sequence survival decay to estimate average gate error while separating preparation and readout effects."
+answer: "Randomized benchmarking estimates a mean error rate from survival probabilities after random gate sequences and an inverse gate. Under gate-independent stationary Markovian noise on a Clifford gate set, exponential decay yields average gate infidelity, while preparation and measurement enter fit constants."
+myth:
+  claim: "Randomized benchmarking measures the process fidelity of each individual gate."
+  truth: "A standard RB decay estimates an average gate-set error under assumptions. It does not directly characterize individual gates or arbitrary time-dependent noise."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/randomized-benchmarking.ts';
+
+<Depth level="kid">
+
+Make a random chain of turns and finish with a turn that should undo them all. If the box is perfect, your coin returns to the start. Repeat with longer chains and look at how much of the signal fades. A faulty maker or reader can shift the starting score. How quickly the score falls tells something different: the average error of the chosen moves.
+
+</Depth>
+
+<Depth level="student">
+
+For a qubit, choose random Clifford gates, append their inverse and estimate the probability of returning to the prepared state. Average over random sequences and fit A fᵐ+B, where m is the number of random gates. With depolarizing decay parameter f=0.98, average gate infidelity is (1−f)/2=0.01. Changing preparation or measurement visibility changes A and B, not f in the idealized model. The fit assumes gate-independent stationary Markovian noise and adequate sampling; it is not a report of one primitive gate's fidelity.
+
+</Depth>
+
+<Depth level="engineer">
+
+In standard Clifford RB, twirling gate-independent trace-preserving noise by a unitary 2-design produces a depolarizing parameter f. With stationary Markovian noise and an inverse whose noise is absorbed into the fit constants, the mean survival is $F(m)=A f^m+B$. The average gate infidelity is $r=(d-1)(1-f)/d$ in dimension d (average state fidelity to ideal gates, not squared process fidelity). See [Magesan, Gambetta and Emerson (2011)](https://arxiv.org/abs/1009.3639) and [Kliesch and Roth §III.C](https://arxiv.org/pdf/2010.05925v3#page=39). Gate-dependent noise can require more careful analysis, leakage and drift can invalidate the simple model, and native primitive errors do not follow directly from a Clifford average. For the lab's qubit A=v/2 and B=1/2, v is visibility. The ratio (F(m+1)−B)/(F(m)−B)=f recovers the known input f for v>0. In experiments these probabilities are estimated with shots and an uncertain fit, not exact numbers.
+
+</Depth>
+
+<Lab title="Compare two ideal RB decay points" intro="Change the gate retention, visibility and sequence length. Recover the average infidelity from two probabilities." model="Ideal probabilities" notShown="Model of exact averaged survival, known offset and no shots, sequence sampling, fitting uncertainty or gate-dependent noise.">
+  <Guess {...guess} />
+  <MathLab id="randomized-benchmarking" lab={mathLab} />
+</Lab>

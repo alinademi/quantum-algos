@@ -17,6 +17,7 @@ Rules:
 
 | key | Authors | Year | Title | Venue | Type | Level | DOI | arXiv | URL | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
+| knill-2008-rb | Knill et al. | 2008 | Randomized Benchmarking of Quantum Gates | Physical Review A | Paper | Research | 10.1103/PhysRevA.77.012307 | arXiv:0707.0963 | https://arxiv.org/abs/0707.0963 | - |
 | lloyd-1997-capacity | Lloyd | 1997 | The capacity of the noisy quantum channel | Physical Review A | Paper | Research | 10.1103/PhysRevA.55.1613 | arXiv:quant-ph/9604015 | https://arxiv.org/abs/quant-ph/9604015 | - |
 | chuang-1997-qpt | Chuang and Nielsen | 1997 | Prescription for experimental determination of the dynamics of a quantum black box | Journal of Modern Optics | Paper | Research | 10.1080/09500349708231894 | arXiv:quant-ph/9610001 | https://arxiv.org/abs/quant-ph/9610001 | - |
 | gorini-1976-semigroups | Gorini, Kossakowski and Sudarshan | 1976 | Completely positive dynamical semigroups of N-level systems | Journal of Mathematical Physics | Paper | Research | 10.1063/1.522979 | - | - | Derivation in Lidar §IX |
