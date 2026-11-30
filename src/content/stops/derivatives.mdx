@@ -1,0 +1,61 @@
+---
+description: "Find a rate of change at a point, then put several rates together into a gradient."
+answer: "A derivative is the limit of a function's average rate of change over a shrinking interval, when a finite two-sided limit exists at an interior point. A gradient collects the partial derivatives of a real-valued function."
+myth:
+  claim: "Every continuous curve has a derivative at every point."
+  truth: "The continuous curve f(x) = |x| has left slope -1 and right slope 1 at zero. There is no derivative there."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/derivatives.ts';
+
+<Depth level="kid">
+
+Picture a road going up a hill. If you move a little to the right, how much do you rise? Divide the rise by the distance you moved to the right. On a curved road that number can change as your step gets smaller. The number it approaches is the slope at that spot, called the derivative.
+
+On the curve x², start at x = 2. A half-unit step to the right gives an average slope of 9/2. Using shorter steps makes these slopes approach 4. But at a sharp corner the slopes from the left and the right can disagree, so there is no single answer.
+
+On a hill with two horizontal directions, collect the slope along each direction into a list. That list is the gradient. It points uphill most steeply if the hill is smooth and the gradient is not zero. The hill picture is about a changing number, not always a real place. In circuit training the number can be the cost, and the positions can be gate angles.
+
+</Depth>
+
+<Depth level="student">
+
+For a real function f on an open interval, its derivative at x is
+
+$$
+f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h},
+$$
+
+if that limit exists as a finite number. The quotient is the average rate of change over a nonzero step h; it is not generally the derivative itself.
+
+For $f(x)=x^2$, the numerator is $2xh+h^2$, so the quotient is $2x+h$. Letting h tend to zero gives $f'(x)=2x$. At x = 2 the derivative is 4, but the right-hand step $h=1/2$ gives a quotient of $9/2$, not 4. For $f(x)=|x|$ at x = 0 the left and right limits are -1 and 1; continuity alone is not enough.
+
+For a real-valued function F of several real variables, each partial derivative changes only one variable. The gradient lists these partial derivatives. For $F(x,y)=x^2+2y^2$, the gradient at (2,1) is (4,4). When F is differentiable and this gradient is nonzero, its direction is the steepest uphill direction per unit distance.
+
+</Depth>
+
+<Depth level="engineer">
+
+Let $f:I\to\mathbb R$ with I an open interval in $\mathbb R$, and let $x\in I$. Differentiability at x means the two-sided difference quotient converges to a finite value $f'(x)$ as $h\to0$, $h\ne0$. At an endpoint of a closed interval, a one-sided derivative can instead be defined, but that is not a two-sided derivative. At an interior corner such as $|x|$ at 0, the distinct one-sided limits rule out differentiability.
+
+Let $F:U\subseteq\mathbb R^n\to\mathbb R$ with U open. Differentiability at a means there is a vector g such that
+
+$$
+F(a+v)=F(a)+g\cdot v+o(\|v\|),
+$$
+
+where $o(\|v\|)$ means a remainder whose ratio to $\|v\|$ tends to zero as $v\to0$, $v\ne0$. This vector g equals the gradient. In Euclidean coordinates $\nabla F=(\partial F/\partial x_1,\ldots,\partial F/\partial x_n)^T$. For a unit direction u, the directional derivative is $D_uF(a)=\nabla F(a)\cdot u$. By Cauchy-Schwarz its maximum over unit u is $\|\nabla F(a)\|$, reached in the gradient direction if nonzero. If the gradient is zero, all these first-order slopes vanish.
+
+For $F(x,y)=x^2+2y^2$, differentiating in each coordinate gives $(2x,4y)^T$, so $\nabla F(2,1)=(4,4)^T$. Existence of partial derivatives alone does not imply differentiability: define $G(x,y)=xy/(x^2+y^2)$ off the origin and $G(0,0)=0$. Its partial derivatives at the origin are both zero, whereas $G(t,t)=1/2$ for real $t\ne0$, so it is not even continuous there.
+
+See Strang and Herman, *Calculus*, volume 1 §3.1 and volume 3 §4.6.
+
+</Depth>
+
+Derivatives of gate-angle costs guide [variational circuits](/learn/variational/) and [parameter-shift gradients](/learn/parameter-shift/).
+
+<Lab title="Shrink the step" intro="Enter a point and an exact fractional step. Compare the two one-sided slopes and the derivative. Try a corner at zero, then inspect the gradient of a two-variable function." model="Math calculation">
+  <MathLab id="derivatives" lab={mathLab} />
+</Lab>
