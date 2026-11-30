@@ -1,0 +1,63 @@
+---
+description: "Sort yes-or-no problems by the time, proof checking, randomness or memory they need as inputs grow."
+answer: "P uses deterministic polynomial time, NP checks a short proof of a yes answer in polynomial time, BPP uses random choices in polynomial time with error at most one third on every input, and PSPACE uses deterministic polynomial space."
+myth:
+  claim: "NP means a problem cannot be solved in polynomial time."
+  truth: "NP means a yes answer has a short proof that is easy to check. Every problem in P is also in NP: the checker can solve the problem itself. Whether P equals NP is open."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/complexity-basics.ts';
+
+<Depth level="kid">
+
+Think of a row of numbered blocks. Can we pick some that sum to 8? With blocks 2, 3 and 5, picking 3 and 5 gives 8. We can check that answer with just a few steps. Picking 2 and 5 fails, but that does not mean no choice works.
+
+We sort yes-or-no puzzles by what a machine needs as the written question gets longer. A count is called polynomial when it grows no faster than a fixed power of that length, such as its square. We sort whole kinds of puzzle, not a single small puzzle.
+
+- **P:** a method gets the correct answer within a polynomial number of steps, without guessing.
+- **NP:** for a yes answer, someone can give a short (polynomial-length) proof. A method can check it in polynomial time. No fake proof passes for a no answer.
+- **BPP:** the method can use coin tosses to decide in polynomial time. Its chance of being right must be at least 2/3 for every question.
+- **PSPACE:** a method without coin tosses needs only polynomial memory. It might take many more steps, as long as it can erase old notes and reuse the same space.
+
+These groups can overlap. Every puzzle kind in P is also in NP and BPP; both NP and BPP fit in PSPACE. We still do not know if every NP puzzle kind is also in P. The block game shows one way to search and one way to check a proposed answer; it cannot tell us the best method for every possible long list.
+
+</Depth>
+
+<Depth level="student">
+
+A decision problem asks for yes or no from a binary input. Let n be the number of bits used to write the input. A complexity class collects problems with a shared resource bound, such as polynomial [time or space](/learn/big-o/). The bound must hold for every sufficiently large input size, not just the cases we tried. A promise problem may limit the valid inputs; the answer is not required to be correct outside the promised sets.
+
+**P** consists of problems solved by a deterministic classical algorithm in polynomial time. **NP** consists of problems for which a yes instance has a polynomial-length witness that a deterministic polynomial-time checker accepts, while every witness fails on no instances. **BPP** allows random bits in polynomial time, with at least 2/3 chance of the correct answer on each valid input. **PSPACE** requires a deterministic decision algorithm using polynomial space; its running time need not be polynomial.
+
+Take subset sum. Given weights 2, 3 and 5 and target 8, is there a subset whose sum equals the target? The witness 011 means pick the last two weights; its sum is 8, so it proves yes. Checking a proposed subset takes one scan of the list plus additions, polynomial time in the encoded input length. The witness 101 gives 7, which only rejects that witness. If we try every possible subset instead, there are eight masks. In general there are 2ᵐ choices for m items, and we can scan them using only polynomial memory by reusing the storage each time.
+
+NP does not mean exponential time. P is inside both NP and BPP, which are both inside PSPACE. The names do not imply these are strict containments. P versus NP is open. The full search in the lab is just one algorithm, not a proof that a different search cannot be faster.
+
+</Depth>
+
+<Depth level="engineer">
+
+For decision problems, a language $L\subseteq\{0,1\}^*$ collects the strings with yes answers. The input size is $n=|x|$ bits, not the integer value of x. For a promise version, replace the language and its complement by disjoint yes and no sets, and require guarantees only on their union. Define the classical classes for binary languages using uniform Turing machines:
+
+- $P$: a deterministic machine decides membership in at most a fixed polynomial in n steps on all inputs.
+- $NP$: there is a deterministic polynomial-time predicate $V(x,w)$ and polynomial p such that $x\in L$ exactly when some binary witness w with $|w|\le p(n)$ has $V(x,w)=1$. Every such w must be rejected on a no instance.
+- $BPP$: a randomized machine using independent fair bits and worst-case polynomial time outputs the correct membership bit with probability at least 2/3 on every input. The error is over its random bits, not over a distribution of inputs.
+- $PSPACE$: a halting deterministic machine decides membership with at most polynomially many work-tape cells. No polynomial time bound is required.
+
+For example, subset sum with nonnegative binary integer weights $a_1,\ldots,a_m$ and target t asks whether some $w\in\{0,1\}^m$ satisfies $\sum_{j=1}^m w_j a_j=t$. This is in NP: m is at most n and the sum has polynomial bit length, even when the individual weights are large. For weights (2,3,5), target 8 and w = 011, the sum is 0 + 3 + 5 = 8. Trying all w uses $m2^m$ item checks if we scan every item for every mask, ignoring bit-level addition cost. The counter, current mask, integer sum and match information fit in polynomial space. These are costs of this explicit enumeration, not a lower bound on the problem.
+
+Known inclusions are $P\subseteq NP\subseteq PSPACE$ and $P\subseteq BPP\subseteq PSPACE$. For NP the space inclusion follows by enumerating all witnesses using a reusable polynomial-space counter. A BPP machine uses at most polynomially many random bits; enumerate their possible strings and count accepted runs using polynomial space. A strict majority gives the decision. Whether $P=NP$ or $P=BPP$ remains open; no strictness follows from the inclusion symbols. A language in NP to which every NP language has a polynomial-time many-one reduction is NP-complete: a polynomial-time decision algorithm for any such language would put all of NP in P.
+
+See de Wolf, *Quantum Computing: Lecture Notes*, §13.2, and Watrous, *Quantum Computation*, Lecture 22, “Promise Problems and Complexity Classes,” for these definitions and inclusions.
+
+</Depth>
+
+Next compare these classes to [BQP](/learn/bqp/), the bounded-error quantum time class.
+
+<Lab title="Check a witness or search the whole list" intro="Enter small positive integer weights, a target sum and one bit per item. Compare the proposed selection with a full enumeration of all masks." model="Classical demo" notShown="Randomized algorithms, bit-level running time, total storage and lower bounds on the best possible algorithm. The counts are for one specified exhaustive search.">
+  <Guess {...guess} />
+  <MathLab id="complexity-basics" lab={mathLab} />
+</Lab>
