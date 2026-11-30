@@ -7,8 +7,10 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/dqi.ts';
+import { guess } from '../../lib/sims/dqi.ts';
 
 <Depth level="kid">
 
@@ -34,10 +36,11 @@ The query/gate cost includes coherent state preparation, syndrome calculation, r
 
 For b = 111 and α = 1 in this toy, the four polynomial weights are −2, 2, 2, 2, so the output probabilities are uniform despite unequal scores.
 
-Prerequisites used by this method: [Classical error correction](/map/#classical-codes).
+Prerequisites used by this method: [Classical error correction](/learn/classical-codes/).
 
 </Depth>
 
 <Lab title="Polynomial weights" intro="Choose a sign pattern and polynomial strength. Follow syndrome calculation, reversible decoding, then Fourier interference." model={["Exact simulation", "Sampled from ideal model"]} notShown="General polynomial construction or decoding at scale. The speed comparison is runtime for the specified structured family with efficient reversible decoding, versus known classical algorithms, not a lower bound.">
+  <Guess {...guess} />
   <GateLab id="dqi" lab={lab} />
 </Lab>

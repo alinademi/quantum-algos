@@ -1,3 +1,5 @@
+import { makeGuess } from '../guess.ts';
+import { defaults } from './gate-lab.ts';
 import { c,normalize,probs } from '../quantum.ts';
 import { choice,gate,op,permutation,sequence,distribution,row,type Lab } from './gate-lab.ts';
 import { parity } from './algorithm-fourier.ts';
@@ -13,3 +15,13 @@ export const lab:Lab={controls:[choice('b','Desired parity signs',['000','101','
  steps.push(distribution('Polynomial-weighted output','The error register is zero. Samples from the two-bit result are proportional to the squared polynomial weights.', ['00','01','10','11'],p.slice(0,4),[...weight.map((x,i)=>row('Polynomial at '+i.toString(2).padStart(2,'0'),x)),row('Erased-register probability',p.slice(0,4).reduce((s,x)=>s+x,0))],[3,4]));
  return steps;
 }};
+
+const p = lab.run(defaults(lab)).at(-1)!.distribution!.p;
+const uniqueMaximum = (i: number) => p.every((x,j) => j===i || p[i] > x + 1e-10);
+const answer = p.every(x => Math.abs(x-p[0]) < 1e-10) ? 1 : uniqueMaximum(0) ? 0 : uniqueMaximum(3) ? 2 : -1;
+export const guess = makeGuess({
+  question: "For b = 000 and polynomial weight 0.25, which output has the largest ideal probability?",
+  choices: ["00", "All four equally likely", "11"],
+  answer,
+  why: "At the starting settings, the polynomial is 1.75 at 00 and 0.75 at each other string. Square these weights before normalizing.",
+});
