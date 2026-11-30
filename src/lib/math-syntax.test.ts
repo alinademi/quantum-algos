@@ -9,6 +9,13 @@ test('bare math commands are caught, not prose, code or escaped commands', () =>
   assert.deepEqual(bareMathCommands(String.raw`$x,\qquad \frac{1}{2}+\sqrt{x}+\mathbb C$`), []);
 });
 
+test('more bare typesetting commands are detected', () => {
+  const commands = ['operatorname', 'begin', 'end', 'overline', 'dagger', 'text', 'theta', 'preceq'];
+  assert.deepEqual(bareMathCommands('$' + commands.map(x => ['begin', 'end'].includes(x) ? x + '{matrix}' : x).join(' ') + '$').map(x => x.command), commands);
+  assert.deepEqual(bareMathCommands(String.raw`$\text{end at } 1$`), []);
+  assert.deepEqual(bareMathCommands('$' + commands.map(x => '\\' + x).join(' ') + '$'), []);
+});
+
 test('lesson equations do not contain bare typesetting commands', () => {
   const dir = new URL('../content/stops/', import.meta.url);
   const problems = readdirSync(dir).filter(f => f.endsWith('.mdx')).flatMap(file =>

@@ -109,7 +109,7 @@ def external_link_problem(link):
     # open-access journal is allowed; other links need a verified free copy.
     # This guard is not a proof that an arbitrary URL is free to read.
     if host == 'nature.com' or host.endswith('.nature.com'):
-        if not re.match(r'^/articles/(?:s41467-|s41598-)', url.path):
+        if not re.match(r'^/articles/(?:s41467-|s41598-|s41534-)', url.path):
             return 'use a free copy rather than a potential paywall'
     elif host == 'science.org' or host.endswith('.science.org'):
         if not re.match(r'^/doi/(?:full/|abs/|pdf/)?10\.1126/sciadv\.', url.path):
@@ -117,9 +117,12 @@ def external_link_problem(link):
     elif host == 'journals.aps.org' or host.endswith('.journals.aps.org'):
         if not re.match(r'^/(?:prx|prxquantum|prresearch|prper)/', url.path):
             return 'use a free copy rather than a potential paywall'
+    elif host == 'link.aps.org':
+        if not re.match(r'^/doi/10\.1103/(?:PhysRevX|PRXQuantum|PhysRevResearch|PhysRevPhysEducRes)\.', url.path):
+            return 'use a free copy rather than a potential paywall'
     elif any(host == publisher or host.endswith('.' + publisher) for publisher in (
         'springer.com', 'sciencedirect.com', 'wiley.com', 'ieeexplore.ieee.org',
-        'dl.acm.org', 'tandfonline.com', 'academic.oup.com', 'cambridge.org'
+        'epubs.siam.org', 'pubs.acs.org', 'dl.acm.org', 'tandfonline.com', 'academic.oup.com', 'cambridge.org'
     )):
         return 'use a free copy rather than a potential paywall'
     if url.path in ('', '/') and not url.fragment:

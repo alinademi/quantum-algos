@@ -60,6 +60,9 @@ class LessonLinks(unittest.TestCase):
         for url in [
             'https://www.science.org/doi/10.1126/science.123',
             'https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.1.1',
+            'https://link.aps.org/doi/10.1103/PhysRevLett.1.1',
+            'https://epubs.siam.org/doi/10.1137/example',
+            'https://pubs.acs.org/doi/10.1021/example',
             'https://www.nature.com/articles/s41586-026-12345-1',
             'https://link.springer.com/article/10.1007/example',
             'https://www.sciencedirect.com/science/article/pii/example',
@@ -67,6 +70,8 @@ class LessonLinks(unittest.TestCase):
             self.assertIn('paywall', refs.external_link_problem(url))
         for url in [
             'https://www.nature.com/articles/s41467-026-12345-1',
+            'https://www.nature.com/articles/s41534-026-12345-1',
+            'https://link.aps.org/doi/10.1103/PhysRevResearch.1.1',
             'https://www.nature.com/articles/s41598-026-12345-1',
             'https://journals.aps.org/prxquantum/abstract/10.1103/PRXQuantum.1.1',
             'https://www.science.org/doi/10.1126/sciadv.example',
