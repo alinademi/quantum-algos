@@ -1,0 +1,60 @@
+---
+description: "See why quantum error correction can protect an unknown qubit without copying or reading its value."
+answer: "Quantum error correction encodes a logical qubit across several physical qubits and measures checks that reveal correctable errors without revealing the logical state."
+myth:
+  claim: "To protect a qubit we must first make copies of its unknown state."
+  truth: "Two CNOT gates encode a qubit across three qubits. The encoded plus state is not three copies of plus."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/error-correction.ts';
+
+<Depth level="kid">
+
+Suppose three lamps should agree. Look at each pair and ask only, "Do these two agree?" If both pairs disagree, the middle lamp has changed, assuming no more than one change. Flip it back. You never asked whether the lamps are on or off.
+
+A quantum bit is not a lamp. You cannot make three separate copies of its unknown state, and looking at its actual value can destroy the mix of possibilities. Still, you can spread the information across three linked quantum bits. One shared part says all three are 0, and another says all three are 1. A helper can check whether neighbors agree without learning which of those possibilities holds. The middle-bit change then gives the same two "different" answers for both possibilities. You fix it without choosing between them.
+
+This example fixes a change between 0 and 1 in just one place. A quantum state also has a wave sign, which may change without the lamps seeming to change. The three-place trick does not fix that kind of damage or promise to fix two changes. Other codes and careful operations are needed.
+
+</Depth>
+
+<Depth level="student">
+
+A classical repetition code copies a bit. Quantum [no-cloning](/learn/no-cloning/) says there is no universal operation that makes a separate copy of an arbitrary unknown qubit. Also, measuring an unknown state in the 0/1 basis can destroy the relation between its two amplitudes.
+
+Instead, prepare two extra qubits in state $|0\rangle$. Apply CNOT from the unknown input (q0) to q1 and q2. The input $\alpha|0\rangle+\beta|1\rangle$ becomes $\alpha|000\rangle+\beta|111\rangle$. This is one encoded logical qubit, not three copies of the input. For example, $|+\rangle=(|0\rangle+|1\rangle)/\sqrt 2$ encodes to $(|000\rangle+|111\rangle)/\sqrt 2$, not $|+\rangle^{\otimes3}$.
+
+Now suppose the middle qubit flips: the result is $(|010\rangle+|101\rangle)/\sqrt 2$. Two extra helper qubits can store the parity (same = 0, different = 1) of the first pair and last pair. CNOTs from the two members of each pair to its helper, initially 0, compute that pair's parity. Both branches give 11, so reading the helpers reveals the error location without deciding between the two branches. This check result is called a syndrome. Flip the middle qubit again to restore the encoded state.
+
+The code corrects any single bit-flip error, not an arbitrary single-qubit error. A phase flip on one qubit changes the plus between the encoded terms into a minus but leaves both checks at 00. Two bit flips can also fool the decoder. A particular input may happen to survive those faults, even when the code cannot protect every input. Full quantum error correction needs checks for both kinds of damage.
+
+</Depth>
+
+<Depth level="engineer">
+
+Encode a unit ket $|\psi\rangle=\alpha|0\rangle+\beta|1\rangle$ by an isometry $V$ with $V|0\rangle=|000\rangle$ and $V|1\rangle=|111\rangle$. It is implemented by two CNOTs from q0 to q1 and q2 after appending $|00\rangle$. Linearity gives $V|\psi\rangle=\alpha|000\rangle+\beta|111\rangle$, which in general is not $|\psi\rangle^{\otimes3}$. Direct computational-basis measurement would return 000 or 111 with probabilities $|\alpha|^2,|\beta|^2$ and destroy their coherence.
+
+The commuting parity observables $Z_0Z_1$ and $Z_1Z_2$ both stabilize the code space (they have eigenvalue +1 there). Label a +1 result by bit 0 and −1 by bit 1. Use fresh $|0\rangle$ helpers and CNOTs to accumulate the two pairs' parities, then read the helpers. Under ideal encoding, checks and recovery, and at most one X error in the block, the syndromes are:
+
+| Error | Syndrome |
+|---|---|
+| None | 00 |
+| $X_0$ | 10 |
+| $X_1$ | 11 |
+| $X_2$ | 01 |
+
+For instance $X_1V|\psi\rangle=\alpha|010\rangle+\beta|101\rangle$. It is in the joint −1 eigenspace of the two checks, independently of the unknown amplitudes. The syndrome measurement leaves that state unchanged. Applying $X_1$ again recovers the codeword because $X_1^2=I$. In general the check-controlled inverse corrects each error from the set $I,X_0,X_1,X_2$. Their encoded subspaces are mutually orthogonal. This distinguishes the errors while preserving any superposition of logical 0 and 1. Correct the state before undoing the two encoding CNOTs. For a normalized decoded output $|\psi_{\rm out}\rangle$, the lab reports squared fidelity $F=|\langle\psi|\psi_{\rm out}\rangle|^2$: one means the input state is recovered up to global phase.
+
+This code does not correct all single-qubit errors. A single $Z_j$ acts as a logical Z, with syndrome 00; a single $Y_j=iX_jZ_j$ leaves a logical phase flip (up to global phase) after the bit-flip decoder acts. Two X faults on distinct qubits have the same syndrome as an X on the remaining qubit, so that decoder leaves a logical X. A fidelity of one for a particular input, such as a Z fault on the state $|0\rangle$, does not mean the code corrects that fault on every input. Quantum codes for arbitrary single-qubit noise must handle phase as well as bit flips. Error correction does not imply perfect hardware; this example assumes noiseless checks and corrections. See Aaronson, §27.2, and de Wolf, §21.4, for the encoding and its limits.
+
+</Depth>
+
+The same idea of checking relationships rather than reading data builds on [classical error correction](/learn/classical-codes/). Next: [repetition codes](/learn/repetition-code/) and [syndrome measurement](/learn/syndrome/).
+
+<Lab title="Protect one encoded qubit" intro="Choose a starting qubit and a fault. Follow the three-qubit codeword, ideal parity checks and bit-flip recovery. Compare the decoded qubit with the input, including a phase fault or two bit flips." model="Exact simulation" notShown="Helper-qubit gates and real noisy encoding, checks or recovery. The lab computes the ideal syndrome for each selected fault without drawing shots.">
+  <Guess {...guess} />
+  <MathLab id="error-correction" lab={mathLab} />
+</Lab>
