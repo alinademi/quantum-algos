@@ -7,7 +7,7 @@ author: Quantum Computing Era
 
 ## The hardware got serious
 
-In 2024, [Google demonstrated below-threshold surface-code error correction](https://arxiv.org/abs/2408.13687). Each increase of two in code distance suppressed logical error per cycle by a factor of 2.14 ± 0.02. The distance-7, 101-qubit memory had 0.143% ± 0.003% logical error per cycle.
+In 2024, [Google demonstrated below-threshold surface-code error correction](https://arxiv.org/abs/2408.13687). With its neural-network decoder, each increase of two in code distance suppressed logical error per cycle by a factor of 2.14 ± 0.02. The distance-7, 101-qubit memory had 0.143% ± 0.003% logical error per cycle.
 
 ## Encryption is already changing
 
