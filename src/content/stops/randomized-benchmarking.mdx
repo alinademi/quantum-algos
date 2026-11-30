@@ -3,7 +3,7 @@ description: "Use sequence survival decay to estimate average gate error while s
 answer: "Randomized benchmarking estimates a mean error rate from survival probabilities after random gate sequences and an inverse gate. Under gate-independent stationary Markovian noise on a Clifford gate set, exponential decay yields average gate infidelity, while preparation and measurement enter fit constants."
 myth:
   claim: "Randomized benchmarking measures the process fidelity of each individual gate."
-  truth: "A standard RB decay estimates an average gate-set error under assumptions. It does not directly characterize individual gates or arbitrary time-dependent noise."
+  truth: "A standard RB decay estimates an average gate-set error under assumptions. It does not directly characterize individual gates or arbitrary time-dependent noise. A single gate needs a variant such as interleaved RB (Magesan et al. 2012)."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/randomized-benchmarking.ts';
 
 <Depth level="kid">
 
-Make a random chain of turns and finish with a turn that should undo them all. If the box is perfect, your coin returns to the start. Repeat with longer chains and look at how much of the signal fades. A faulty maker or reader can shift the starting score. How quickly the score falls tells something different: the average error of the chosen moves.
+Make a random chain of turns and finish with a turn that should undo them all. If the box is perfect, your coin returns to the start. Repeat with longer chains and look at how much of the signal fades. A faulty maker or reader can shift the starting score. How quickly the score falls tells something different: the average error of the chosen moves. The picture breaks in one place: real chains use only a fixed set of moves, and the final undo-turn is also a noisy move, so the score tells about the average, not about each move.
 
 </Depth>
 
@@ -25,11 +25,11 @@ For a qubit, choose random Clifford gates, append their inverse and estimate the
 
 <Depth level="engineer">
 
-In standard Clifford RB, twirling gate-independent trace-preserving noise by a unitary 2-design produces a depolarizing parameter f. With stationary Markovian noise and an inverse whose noise is absorbed into the fit constants, the mean survival is $F(m)=A f^m+B$. The average gate infidelity is $r=(d-1)(1-f)/d$ in dimension d (average state fidelity to ideal gates, not process fidelity). See [Knill et al. (2008)](https://arxiv.org/abs/0707.0963), [Magesan, Gambetta and Emerson (2011)](https://arxiv.org/abs/1009.3639) and [Kliesch and Roth §III.C](https://arxiv.org/pdf/2010.05925v3#page=39). Gate-dependent noise can require more careful analysis, leakage and drift can invalidate the simple model, and native primitive errors do not follow directly from a Clifford average. For the lab's qubit A=v/2 and B=1/2, v is visibility. The ratio (F(m+1)−B)/(F(m)−B)=f recovers the known input f for v>0. In experiments these probabilities are estimated with shots and an uncertain fit, not exact numbers.
+In standard Clifford RB, twirling gate-independent trace-preserving noise by a unitary 2-design produces a depolarizing parameter f (the twirling idea is from [Emerson, Alicki and Życzkowski 2005](https://arxiv.org/abs/quant-ph/0503243)). With stationary Markovian noise and an inverse whose noise is absorbed into the fit constants, the mean survival is $F(m)=A f^m+B$. The average gate infidelity is $r=(d-1)(1-f)/d$ in dimension d (average state fidelity to ideal gates, not process fidelity). See [Knill et al. (2008)](https://arxiv.org/abs/0707.0963), [Magesan, Gambetta and Emerson (2011)](https://arxiv.org/abs/1009.3639) and [Kliesch and Roth §III.C](https://arxiv.org/pdf/2010.05925v3#page=39). Gate-dependent noise can require more careful analysis, leakage and drift can invalidate the simple model, and native primitive errors do not follow directly from a Clifford average. For the lab's qubit A=v/2 and B=1/2, v is visibility; this assumes a noiseless final inverse, and a noisy inverse only changes the constants. To estimate one gate, [interleaved RB](https://arxiv.org/abs/1203.4550) (Magesan et al. 2012) compares a sequence with that gate interleaved to a reference sequence. The ratio (F(m+1)−B)/(F(m)−B)=f recovers the known input f for v>0. In experiments these probabilities are estimated with shots and an uncertain fit, not exact numbers.
 
 </Depth>
 
-<Lab title="Compare two ideal RB decay points" intro="Change the gate retention, visibility and sequence length. Recover the average infidelity from two probabilities." model="Ideal probabilities" notShown="Model of exact averaged survival, known offset and no shots, sequence sampling, fitting uncertainty or gate-dependent noise.">
+<Lab title="Compare two ideal RB decay points" intro="Change the gate retention, visibility and sequence length. Recover the average infidelity from two probabilities." model="Ideal probabilities" notShown="Model of exact averaged survival with a noiseless final inverse and known offset. No shots, sequence sampling, fitting uncertainty or gate-dependent noise.">
   <Guess {...guess} />
   <MathLab id="randomized-benchmarking" lab={mathLab} />
 </Lab>
