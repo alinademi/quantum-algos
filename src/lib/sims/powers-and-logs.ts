@@ -1,15 +1,18 @@
+import { makeGuess } from '../guess.ts';
 // Exact integer powers and capacity. The displayed real log is a numerical
 // approximation; it is never used to decide the minimum number of bits.
-import { InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 
 export const MAX_BITS = 256;
 export const LOG_TOL = 1e-6;
 export const MAX_PATTERNS = 1n << BigInt(MAX_BITS);
 
 function parseCount(s: string, max: bigint, label: string, allowZero: boolean): bigint {
-  if (!/^\d+$/.test(s) || s.length > String(max).length)
-    throw new InputError('Enter a whole number for ' + label + '.');
-  const value = BigInt(s);
+  const text = s.trim();
+  if (!/^\d+$/.test(text)) throw new InputError('Enter a whole number for ' + label + '.');
+  const digits = text.replace(/^0+(?=\d)/, '');
+  if (digits.length > String(max).length) throw new InputError(label + ' must be at most ' + max + '.');
+  const value = BigInt(digits);
   if (value > max || (!allowZero && value === 0n))
     throw new InputError(label + ' must be from ' + (allowZero ? '0' : '1') + ' to ' + String(max) + '.');
   return value;
@@ -57,3 +60,12 @@ export const mathLab: MathLab = {
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Minimum number of bits (exact)")?.value;
+const guessChoices = ["2", "5", "3"] as const;
+export const guess = makeGuess({
+  question: "What is the minimum number of bits needed for 5 distinct labels?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "At target 5, two bits give only four patterns, while three give eight.",
+});

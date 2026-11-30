@@ -1,14 +1,15 @@
 ---
 description: "Count the patterns in a row of bits and use base-two logs to find how many bits are needed."
-answer: "A row of n bits has 2^n possible strings. A base-two logarithm gives the power of two that yields a positive number; round up to get a whole number of bits for a count of patterns."
+answer: "A row of n bits has 2^n possible strings. The base-two logarithm of y > 0 is the exponent x with 2^x = y; round up to get a whole number of bits for a count of patterns."
 myth:
   claim: "For five different labels, round the base-two log down to get the number of bits."
   truth: "Two bits give only four patterns, not five. Three bits give eight patterns, so three is the minimum."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/powers-and-logs.ts';
+import { mathLab, guess } from '../../lib/sims/powers-and-logs.ts';
 
 <Depth level="kid">
 
@@ -41,5 +42,6 @@ For an integer count $M\ge1$, the least integer $n\ge0$ satisfying $2^n\ge M$ is
 Used in [multi-qubit states](/learn/multi-qubit/), where each extra qubit doubles the number of amplitudes, and in [classical simulation](/learn/classical-simulation/), where this determines the cost of storing a full state vector.
 
 <Lab title="Count patterns and undo doubling" intro="Choose a number of bits and a positive number of labels. See the exact capacity, its inverse log bound, and the minimum whole bits needed." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="powers-and-logs" lab={mathLab} />
 </Lab>

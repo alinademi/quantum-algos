@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MAX_BITS, MAX_PATTERNS, LOG_TOL, patternCount, logBounds, displayedLog, mathLab } from './powers-and-logs.ts';
+import { guess, MAX_BITS, MAX_PATTERNS, LOG_TOL, patternCount, logBounds, displayedLog, mathLab } from './powers-and-logs.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 
 test('all powers agree with repeated doubling; explicit empty string and examples', () => {
@@ -69,8 +69,13 @@ test('invalid real log targets and input bounds; lab defaults', () => {
   for (const m of [0n, -1n, MAX_PATTERNS + 1n]) assert.throws(() => logBounds(m));
   const values = runMathLab(mathLab, defaults(mathLab)).map(row => row.value);
   assert.deepEqual(values, ['8', '≈ 2.321928 (tolerance 0.000001)', '2 < log₂(5) < 3', '3', '8']);
+  assert.deepEqual(runMathLab(mathLab,{bits:' 0003 ',target:'0005'}).map(row=>row.value),values);
   for (const bits of ['', '-1', '2.5', '257', 'a'])
     assert.throws(() => runMathLab(mathLab, { bits, target: '5' }));
   for (const target of ['0', '-1', '0.5', 'abc', String(MAX_PATTERNS + 1n)])
     assert.throws(() => runMathLab(mathLab, { bits: '3', target }));
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "3");
 });
