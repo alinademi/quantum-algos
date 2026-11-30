@@ -1,0 +1,55 @@
+---
+description: "Distinguish a theoretical quantum saving, a benchmark advantage and a useful, verified speedup."
+answer: "Quantum advantage means doing a specified task better than a relevant classical method under a stated resource and accuracy requirement. A useful, verified practical speedup also needs a meaningful task and a fair end-to-end comparison."
+myth:
+  claim: "Fewer quantum queries means a quantum computer finishes a real job sooner."
+  truth: "A quantum query can cost many gates and time. A black-box query advantage does not include data access, state preparation, readout, noise or error correction."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/advantage.ts';
+
+<Depth level="kid">
+
+Imagine two ways of finding a key. One tries more keys, but each try is cheap. The other tries fewer keys, but each try takes much longer. Quantum advantage means the quantum way does a particular job better under fair rules. People used the name quantum supremacy for a job they thought had gone beyond what ordinary computers could practically do, even if the job was not useful. Utility means the answer is useful, even if an ordinary computer could also find it.
+
+The real prize is a useful and checked improvement. Give both ways the same job and chance of success. Count all their work, and make sure the answer can be trusted. A quantum method can be proved to need fewer ideal checks, while getting fewer checks need not save time on a real machine. The key picture breaks because quantum checks use waves to raise the chance of finding the answer, rather than opening keys one by one. Classical ways of doing a hard job can improve after a quantum demonstration, so a winning claim can change.
+
+</Depth>
+
+<Depth level="student">
+
+Quantum supremacy is a historical term popularized by Preskill (2012): a quantum task beyond practical classical reach, whether or not it solves a useful problem. Quantum advantage is now often used for that aim, and more broadly for saving a specified resource on a task. Quantum utility means obtaining a useful, reliable result, not necessarily faster than the best classical alternative. These words are not universal pass/fail standards.
+
+In our ideal search, one of 64 candidates is marked. A classical check can tell whether a candidate is marked. Checking without replacement gives a verified success chance of 43/64, at least two thirds, with at most 43 checks. [Grover search](/learn/grover/) starts evenly across candidates and uses four coherent rounds to give about 0.816 success; check the candidate after readout. If each quantum round costs 20 units, then four rounds plus the final check cost 81 units versus at most 43 classical units. The toy is not a time benchmark. It shows why counting ideal queries is not the same as counting end-to-end cost.
+
+For example, Google (2019) sampled random quantum circuits on Sycamore in about 200 seconds for a million samples and estimated about 10,000 years on a classical supercomputer. It was a benchmark, not a proof of a universal speedup. Classical sampling methods improved. IBM's 2023 Eagle work with 127 qubits reported evidence that noisy processors could estimate useful physical quantities, but classical methods in 2024 matched or improved the accuracy. A checked, useful speedup needs a meaningful task, the best relevant classical method, comparable result quality and all the costs counted.
+
+</Depth>
+
+<Depth level="engineer">
+
+Preskill (2012) introduced the term quantum supremacy for an experimentally accessible computational task inaccessible to practical classical computation. Harrow and Montanaro (2017) discuss experimental demonstrations, noting that the underlying complexity separations can be conditional. Quantum advantage often refers to the same goal, or more generally to a task-specific advantage in a resource such as queries, sample count, gates or runtime. Quantum utility refers to useful computation without requiring an advantage over classical methods.
+
+A fair comparison specifies the input and access model, output, success or error tolerance $\epsilon$, and resource C. A cost ratio may be written as $C_{\mathrm{classical}}/C_{\mathrm{quantum}}$, with both methods meeting the same task and quality requirement. An experimentally estimated ratio is not an asymptotic lower bound on every classical algorithm. Practical runtime must also include input loading, preparation, all rounds and repeats, readout, classical processing and error handling.
+
+For a unique marked item among N candidates, classical exhaustive search in a uniformly random order without replacement finds a verified key with probability k/N after at most k predicate queries. Its minimum fixed budget for success at least two thirds is $k=\lceil 2N/3\rceil$. Grover's algorithm assumes coherent phase access $|x\rangle\mapsto(-1)^{f(x)}|x\rangle$ to the same unique-mark predicate f. Starting uniformly, $\theta=\arcsin(1/\sqrt N)$ and j rounds with one phase query each have ideal verified success
+
+$$
+P_j=\sin^2((2j+1)\theta).
+$$
+
+With N = 64, the smallest j meeting the target is 4, with $P_4\approx0.816377$; one extra classical check verifies the read result. The lab counts maximum classical check budget and the cost of one ideal quantum attempt, with illustrative unit cost 1 per classical check and c per complete Grover round (oracle plus reflection). Then $C_{\mathrm{classical}}=43$ and $C_{\mathrm{quantum}}=4c+1$ in this example. It compares methods meeting the same minimum success criterion, not identical success probabilities, and excludes preparation and readout costs. The proven optimal bounded-error query orders are $\Theta(N)$ for classical and $\Theta(\sqrt N)$ for quantum search with this black-box input access (de Wolf, §§7.2 and 11.3). These bounds do not assume a speedup for a particular implementation of the oracle or for structured tasks. Whether NP lies in BQP is still open; no polynomial-time quantum algorithm is known for NP-complete problems in general.
+
+Experimental claims are distinct from query bounds. [Arute et al. (2019)](https://research.google/pubs/quantum-supremacy-using-a-programmable-superconducting-processor/) reported approximate random circuit sampling of one million outputs on 53-qubit Sycamore in about 200 seconds and a then-estimated classical runtime of 10,000 years. That comparison is to estimated classical time at comparable sampling quality, not exact sampling. [Pan, Chen and Zhang (2022)](https://arxiv.org/abs/2111.03011) later generated a million uncorrelated approximate outputs on the 53-qubit, 20-cycle circuit using a tensor network state of squared fidelity about 0.0037, and estimated still faster classical times on an exascale machine. [Zhao et al. (2024 online publication, 2025 issue), Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC11881702/) reported three million uncorrelated outputs in 86.4 seconds on 1,432 GPUs at comparable linear cross-entropy benchmarking (XEB, a measure of correlation with ideal output probabilities) score 0.002; that score alone does not establish closeness of entire output distributions. Classical simulators can exploit circuit structure and noise. Hardness of approximate random circuit sampling depends on complexity and distribution-quality assumptions.
+
+[Kim et al. (2023)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10266970/) reported physical observable estimates on 127-qubit Eagle as evidence for pre-fault-tolerant utility, not a proved speedup. [Tindall et al. (2024)](https://arxiv.org/abs/2306.14887) simulated those observables with a classical tensor network approach at greater accuracy and precision. More recent benchmark claims are being tested too: the [September 2026 preprint by Sedrakyan et al.](https://arxiv.org/abs/2609.28657) reports a million random-circuit samples in 19 seconds using 61 of Nighthawk r2’s 120 physical qubits and 36 cycles, and estimates over a century on Frontier under their bounded-fidelity rejection-sampling cost model at estimated XEB score 0.0023. That is a conditional comparison with a specified algorithm and target score, not a general classical runtime lower bound. It is a preprint, and random circuit sampling is a benchmark rather than proof of practical utility. Checking a result does not establish its sampling hardness, and verifying a few instances does not establish asymptotic advantage.
+
+</Depth>
+
+<Lab title="Count equal-goal search costs" intro="Choose the candidate count and illustrative Grover round cost. Compare ideal success at a target of at least two thirds, query counts, and modeled cost units." model={["Ideal probabilities", "Resource model"]} notShown="Hardware timing, an actual oracle implementation, preparation, readout, noise or error correction. One unique mark and a free uniform quantum start are assumed. The comparison counts worst-case classical checks at a fixed budget and the cost of one ideal Grover attempt, with a final verification check.">
+  <Guess {...guess} />
+  <MathLab id="advantage" lab={mathLab} />
+</Lab>
