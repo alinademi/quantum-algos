@@ -1,0 +1,35 @@
+---
+description: "Explain ground-energy estimation and its quantum complexity."
+answer: "The local Hamiltonian promise problem for general local terms is QMA-complete; a suitable guided version with a promised starting overlap is BQP-complete."
+myth:
+  claim: "Simulating a Hamiltonian efficiently means finding its ground state is efficient too."
+  truth: "Time evolution of an input state and finding a minimum-energy state are different tasks."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/local-hamiltonian.ts';
+
+<Depth level="kid">
+
+Imagine hills with many hidden valleys. Walking around is different from finding the deepest valley. A good starting map can make the search much easier. The picture breaks because a quantum valley is an energy eigenstate, not a location.
+
+</Depth>
+
+<Depth level="student">
+
+A Hamiltonian assigns energies to quantum states. The ground energy is the smallest eigenvalue. The problem asks whether it is ≤a or ≥b, with a promised gap. In general it is [QMA](/learn/qma/)-complete even for two-qubit local terms. For H=(I−ZZ)/2 + (I−XX)/2, the Bell state Φ+ has energy 0, Φ− has energy 1, and |00⟩ has mean energy 1/2. A guiding state with sufficient ground overlap can make promised energy estimation BQP-complete, using phase estimation. Mean energy of an arbitrary state is not the ground energy.
+
+</Depth>
+
+<Depth level="engineer">
+
+For H=ΣⱼHⱼ acting on n qubits with polynomially many bounded-norm k-local Hermitian terms, k constant, Local Hamiltonian promises λ_min(H)≤a or λ_min(H)≥b, b−a≥1/poly(n). It is QMA-complete in general even for 2-local Hamiltonians ([Kempe–Kitaev–Regev 2006](https://arxiv.org/abs/quant-ph/0406180)). An efficiently preparable guiding state with inverse-polynomial squared overlap on the ground state permits phase estimation and polynomial repetitions at inverse-polynomial precision; guided variants with appropriate guide/access promises are BQP-complete ([Gharibian–Le Gall 2022](https://arxiv.org/abs/2111.09079)). This is not a claim that every Hamiltonian requires a guide. The lab's commuting H=(I−ZZ)/2+λ(I−XX)/2 with λ>0 has Bell-basis eigenvalues 0,λ,1,1+λ on Φ+,Φ−,Ψ+,Ψ−, respectively. It computes expectations, gap min(1,λ) and exact ground energy for that family only.
+
+</Depth>
+
+<Lab title="Explore two commuting local terms" intro="Choose a state and positive coupling; calculate energy and spectral gap." model="Math calculation" notShown="Ground-state search in general or a phase-estimation simulation.">
+  <Guess {...guess} />
+  <MathLab id="local-hamiltonian" lab={mathLab} />
+</Lab>
