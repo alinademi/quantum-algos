@@ -1,0 +1,85 @@
+---
+description: "Compare five ways to quantify entanglement in pure and mixed states, including what each measure can and cannot tell you."
+answer: "Entanglement measures quantify nonclassical correlations between systems. Pure bipartite states have an entropy of entanglement. Concurrence is used for two qubits, negativity uses the partial transpose, distillable entanglement counts extractable Bell pairs, and squashed entanglement optimizes conditional correlations over extensions."
+myth:
+  claim: "The entropy of either qubit measures entanglement even when the pair is mixed."
+  truth: "The maximally mixed two-qubit state I/4 has one bit of entropy in each qubit but no entanglement. Mixed states require measures that distinguish entanglement from ordinary uncertainty."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/entanglement-measures.ts';
+
+<Depth level="kid">
+
+Imagine two people sharing sets of puzzle pieces. They want to know how much of their shared collection is truly linked in a special quantum way, rather than just containing matching pictures from the same factory. One number is not enough to answer every question.
+
+If the whole pair is in one exact quantum state, the uncertainty in one part counts how strongly the two are linked. A perfectly linked pair counts as one Bell pair. Concurrence is another score for two qubits, going from zero for an unlinked pair to one for a perfectly linked pair. Negativity uses a mathematical test: it counts how far below zero some numbers go when we reverse the matrix entries for just one part.
+
+Distillable entanglement asks how many perfect Bell pairs the two people could pull out of many imperfect pairs while working separately and sending ordinary messages. Squashed entanglement asks how much quantum link remains when we give an extra system every chance to explain away their shared correlations. It gives an upper bound on what they can distill. These questions have different answers for mixed states.
+
+For a Bell pair, the first score is one, concurrence is one and negativity is one half. Both the distillable and squashed scores are one Bell pair per copy. Adding random noise can make the concurrence and negativity zero even while each part alone is still random. The pieces are only a picture: quantum correlations are not just ordinary matching patterns.
+
+</Depth>
+
+<Depth level="student">
+
+[Entropy of entanglement](/learn/von-neumann-entropy/) works for a pure pair: the von Neumann entropy of either reduced density matrix, in ebits. For $\sqrt{p}|00\rangle+\sqrt{1-p}|11\rangle$ it is the binary entropy $h_2(p)$. It is zero for a product and one ebit at p = 1/2. For mixed pairs a shared classical mixture can create local entropy with no entanglement.
+
+Here are four other measures:
+
+- Concurrence C is a score from 0 to 1 for two qubits. For the pure pair above, $C=2\sqrt{p(1-p)}$. For an arbitrary mixed two-qubit state it is calculated using a spin-flipped copy of its density matrix. Zero means separable.
+- Negativity measures the total magnitude of negative eigenvalues of the partial transpose. A positive value proves entanglement. For two qubits, zero also proves separability; in higher dimensions that converse can fail.
+- Distillable entanglement is the best long-run yield of near-perfect Bell pairs per copy using local operations and ordinary messages. One Bell pair per copy gives one ebit.
+- Squashed entanglement is half the smallest conditional quantum mutual information between the parties, when we allow any extra quantum system that extends their shared state. It upper-bounds the distillable yield and equals the local entropy on pure pairs.
+
+For an ideal Bell pair, C = 1 and negativity is 1/2; entropy of entanglement, distillable entanglement and squashed entanglement are all one ebit. In the Bell-plus-white-noise family of the lab, a Bell fraction of 1/2 gives C = 1/4 and negativity = 1/8. At Bell fraction 1/4 both are zero even though either half has entropy one bit. The lab also gives entanglement of formation, a minimum average pure-state entanglement. It does not solve the general mixed-state distillation and squashed optimizations.
+
+</Depth>
+
+<Depth level="engineer">
+
+Let $\rho_{AB}$ be a finite-dimensional bipartite density operator. A pure-state entanglement measure normalized in ebits is
+
+$$
+E(|\psi\rangle)=S(\operatorname{tr}_B|\psi\rangle\langle\psi|).
+$$
+
+The Schmidt probabilities are its spectrum. This measure is invariant under local unitaries. On pure bipartite states the asymptotic Bell-pair concentration and dilution rates are E. For mixed states an average over a decomposition is not unique.
+
+For two qubits define $\tilde\rho=(Y\otimes Y)\rho^*(Y\otimes Y)$, with elementwise conjugate in the computational basis. Order the nonnegative square roots $s_1\ge s_2\ge s_3\ge s_4$ of the eigenvalues of $\rho\tilde\rho$. [Wootters (1998), Eqs. 9–10](https://arxiv.org/abs/quant-ph/9709029) gives
+
+$$
+C(\rho)=\max(0,s_1-s_2-s_3-s_4),\qquad \tau=C^2.
+$$
+
+Here $\tau$ is the two-qubit tangle. For pure Schmidt populations p and 1−p, $C=2\sqrt{p(1-p)}$. For arbitrary two-qubit states, the entanglement of formation (the minimum average E over pure ensembles of $\rho$) is $E_F=h_2((1+\sqrt{1-C^2})/2)$, where $h_2(p)=-p\log_2 p-(1-p)\log_2(1-p)$ with zero terms omitted.
+
+For any finite bipartite state, [Vidal and Werner (2002), Eq. 1](https://arxiv.org/abs/quant-ph/0102117) define negativity as
+
+$$
+\mathcal N(\rho)=\frac{\|\rho^{T_B}\|_1-1}{2}
+=\sum_{\mu_j<0} |\mu_j|,
+$$
+
+where $T_B$ transposes only system B in a product basis, $\|\cdot\|_1$ is the trace norm, and $\mu_j$ are the partial-transpose eigenvalues. Zero means positive partial transpose (PPT). For dimensions 2×2 and 2×3, PPT is equivalent to separability, but there are PPT-entangled states in higher dimensions. Logarithmic negativity is the distinct quantity $\log_2(1+2\mathcal N)$.
+
+Distillable entanglement $E_D(\rho)$ is the supremum of rates R for which local operations and classical communication (LOCC) can convert n independent copies into $\lfloor Rn\rfloor$ Bell pairs with fidelity tending to one as n tends to infinity. It is zero for separable states. A positive mixed-state entanglement measure alone does not generally imply a positive distillable rate.
+
+[Christandl and Winter (2004)](https://arxiv.org/abs/quant-ph/0308088) define squashed entanglement as
+
+$$
+E_{\mathrm{sq}}(\rho_{AB})=\tfrac12\inf_{\omega_{ABE}:\operatorname{tr}_E\omega=\rho_{AB}} I(A:B|E)_\omega,
+$$
+
+where $I(A:B|E)=S(AE)+S(BE)-S(E)-S(ABE)$. Strong subadditivity makes this nonnegative. The infimum is over quantum extensions, not merely classical labels for an ensemble. One has $E_D\le E_{\mathrm{sq}}\le E_F$; these measures are not generally equal for mixed states. On pure bipartite states $E_D=E_{\mathrm{sq}}=E_F=E$. For separable states all three vanish. See Plenio and Virmani for the general mixed-state measures and LOCC.
+
+For the lab's mixed family $\rho(x)=x|\Phi^+\rangle\langle\Phi^+|+(1-x)I/4$, $0\le x\le1$, the Bell-basis eigenvalues are $(1+3x)/4$ once and $(1-x)/4$ three times. Spin flip leaves the Bell-diagonal state unchanged; therefore $C=\max(0,(3x-1)/2)$. The partial transpose has eigenvalues $(1+x)/4$ three times and $(1-3x)/4$ once, giving $\mathcal N=\max(0,(3x-1)/4)$. These two formulas, and the pure Schmidt formulas $C=2\sqrt{p(1-p)}$ and $\mathcal N=\sqrt{p(1-p)}$, are special to these families. In both families $\mathcal N=C/2$; do not use that equality for an arbitrary mixed state. The mixed family is separable for $x\le1/3$. The lab reports the exact known values of distillable and squashed entanglement for pure or separable states, but does not claim their values for other mixed states.
+
+</Depth>
+
+<Lab title="Compare entanglement scores" intro="Choose a pure Schmidt pair or a Bell pair plus white noise. Change the weight and compare the numerical scores, including the cases where the asymptotic measures are known." model="Math calculation" notShown="General mixed-state diagonalization, distillation, squashed-entanglement optimization or experimental data. The closed forms apply to the two displayed state families.">
+  <Guess {...guess} />
+  <MathLab id="entanglement-measures" lab={mathLab} />
+</Lab>

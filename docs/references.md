@@ -550,6 +550,9 @@ Rules:
 | reichardt-2024-neutral | Reichardt et al. | 2024 | Logical computation demonstrated with a neutral atom quantum processor | arXiv | Paper | Research | - | arXiv:2411.11822 | https://arxiv.org/abs/2411.11822 | - |
 | microsoft-2024-ions | Microsoft and Quantinuum | 2024 | How Microsoft and Quantinuum achieved reliable quantum computing | Microsoft Azure Quantum Blog | Report | Intro | - | - | https://azure.microsoft.com/en-us/blog/quantum/2024/04/03/how-microsoft-and-quantinuum-achieved-reliable-quantum-computing/ | Primary experiment announcement |
 | quantinuum-2026-skinny | Quantinuum | 2026 | Skinny Logic: Quantum Codes Go on a Diet | Quantinuum | Report | Intro | - | - | https://www.quantinuum.com/blog/skinny-logic-quantum-codes-go-on-a-diet | March 4 announcement |
+| wootters-1998-formation | Wootters | 1998 | Entanglement of Formation of an Arbitrary State of Two Qubits | Physical Review Letters | Paper | Research | - | arXiv:quant-ph/9709029 | https://arxiv.org/abs/quant-ph/9709029 | - |
+| vidal-2002-negativity | Vidal and Werner | 2002 | A computable measure of entanglement | Physical Review A | Paper | Research | - | arXiv:quant-ph/0102117 | https://arxiv.org/abs/quant-ph/0102117 | - |
+| christandl-2004-squashed | Christandl and Winter | 2004 | "Squashed Entanglement" - An Additive Entanglement Measure | Journal of Mathematical Physics | Paper | Research | - | arXiv:quant-ph/0308088 | https://arxiv.org/abs/quant-ph/0308088 | - |
 
 ## Learn more
 
