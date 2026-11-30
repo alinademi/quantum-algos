@@ -1,0 +1,35 @@
+---
+description: "Understand quantum witnesses and efficient verification."
+answer: "QMA has a polynomial-size quantum witness and a polynomial-time quantum verifier with a completeness and soundness gap."
+myth:
+  claim: "Any quantum witness makes a false answer pass."
+  truth: "For a no instance every quantum witness must have low acceptance."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/qma.ts';
+
+<Depth level="kid">
+
+A puzzle maker gives a judge a special key. The judge can check if it fits without hunting for the key. A true claim has a good key; a false claim has none that fits well enough. The picture breaks because a quantum key can be a wave state and checking can destroy it.
+
+</Depth>
+
+<Depth level="student">
+
+[BQP](/learn/bqp/) runs a quantum decision algorithm without a witness. QMA adds a quantum proof from an untrusted prover. For a yes instance at least one witness passes with probability ≥2/3; for a no instance every witness passes with probability ≤1/3. A verifier looking for (|00⟩+|11⟩)/√2 can undo Bell preparation and accept 00. That Bell state passes with probability 1; input |00⟩ passes with probability 1/2. This toy yes-instance test does not prove a problem is QMA-hard, nor does a verifier necessarily know how to prepare a witness.
+
+</Depth>
+
+<Depth level="engineer">
+
+For promise problem (Y,N), a uniform polynomial-size verifier Vₓ on m=poly(|x|) witness qubits and clean ancillas satisfies: x∈Y ⇒ ∃ρ, Tr(Eₓρ)≥2/3; x∈N ⇒ ∀ρ, Tr(Eₓρ)≤1/3, where Eₓ is the acceptance POVM element induced by Vₓ and 0≤Eₓ≤I. Maximizing over density operators gives λ_max(Eₓ); a pure eigenvector suffices. The gap can be amplified (de Wolf §14.1; Watrous Lecture 22). BQP⊆QMA and NP⊆QMA, with equality unknown. The lab uses E=yes=|Φ⁺⟩⟨Φ⁺| or E=no=0 (always reject); for a chosen witness it computes |⟨Φ⁺|ψ⟩|² or zero. It is a two-qubit example, not witness search or a hardness proof.
+
+</Depth>
+
+<Lab title="Check a two-qubit witness" intro="Select a witness and yes/no verifier; compute acceptance." model="Ideal probabilities" notShown="Finding the witness, error amplification or QMA-hardness.">
+  <Guess {...guess} />
+  <MathLab id="qma" lab={mathLab} />
+</Lab>
