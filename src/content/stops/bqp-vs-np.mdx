@@ -1,0 +1,37 @@
+---
+description: "Explore the open relation between bounded-error quantum computation and NP, using generic assignment search."
+answer: "BQP and NP are different definitions of efficient computation and proof checking. Whether NP is contained in BQP is open; Grover gives only a quadratic query improvement for generic searches through an exponentially large assignment space."
+myth:
+  claim: "Because BQP can use superposition, it solves all NP-complete problems quickly."
+  truth: "Checking a proposed assignment is not the same as finding one. Even a square-root speedup on exhaustive search is exponential in the number of bits."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/bqp-vs-np.ts';
+
+<Depth level="kid">
+
+Think of trying combinations on a lock. A friend can hand you the right one and you can check it quickly, but finding it from scratch may take a lot of tries. Quantum search can cut the number of tries to roughly the square root, not necessarily to a small number growing gently with the lock length. With sixteen choices, about four rather than sixteen describes the growth. We do not know whether some different quantum method solves every hard proof-checking puzzle quickly. The lock picture breaks because quantum tests are coherent wave operations.
+
+</Depth>
+
+<Depth level="student">
+
+NP means that yes instances have polynomial-size witnesses checkable in polynomial time. SAT asks whether a Boolean formula has a satisfying assignment; it is NP-complete. BQP means a uniform quantum polynomial-time decision procedure with success at least two thirds. If an NP-complete problem is in BQP, then NP is contained in BQP by polynomial-time reductions. This is not known. With n Boolean variables there are 2ⁿ assignments. Grover with a coherent predicate gets a quadratic query saving in the unique-solution black-box case. For 8 variables the search space is 256 and the square-root growth proxy is 16. For 16 variables it is 65,536 and 256; both sequences are exponential in variable count. Faster classical SAT algorithms exploit structure, so the black-box bounds are not statements about the best SAT solver for every formula.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a uniform polynomial-time classical verifier $V(x,w)$, NP consists of languages with $x\in L$ iff some polynomial-length w is accepted. BQP instead uses a uniform polynomial-size quantum circuit and a decision bit with success at least 2/3 on each input. Both contain P; neither $NP\subseteq BQP$ nor $BQP\subseteq NP$ is known. If SAT is in BQP, the many-one reductions to SAT put NP in BQP. BQP being contained in PP and PSPACE does not resolve this.
+
+Take the promise of exactly one satisfying witness among $N=2^n$ bit strings, and access to $V$ as an ideal reversible predicate oracle. Classical random search without replacement succeeds with probability k/N after k checked strings. In a uniform Grover start, after j phase-oracle calls the ideal probability is $\sin^2((2j+1)\arcsin(N^{-1/2}))$. With bounded error the optimal worst-case query orders are N and √N in this oracle model (Bennett et al. 1997). The lab compares fixed budgets at success at least 2/3. Counts exclude reversible verifier implementation and other gates, and do not prove a time lower bound for structured SAT. Read [Bennett et al.](https://arxiv.org/abs/quant-ph/9701001), Aaronson, Lecture 25.1.
+
+</Depth>
+
+<Lab title="Search all possible witnesses" intro="Choose a witness length. Compare the classical and ideal Grover query budgets for at least two-thirds success." model="Ideal probabilities" notShown="Multiple or zero solutions, oracle implementation, structured SAT algorithms and an unrestricted class separation.">
+  <Guess {...guess} />
+  <MathLab id="bqp-vs-np" lab={mathLab} />
+</Lab>
