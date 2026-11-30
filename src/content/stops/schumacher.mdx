@@ -1,0 +1,35 @@
+---
+description: "Understand asymptotically faithful quantum compression of an independent identically distributed source."
+answer: "Schumacher compression encodes a long i.i.d. quantum source into approximately nS(ρ) qubits with fidelity tending to one, where ρ is the ensemble’s average state and S is von Neumann entropy in bits."
+myth:
+  claim: "An arbitrary n-qubit unknown state can always be compressed into fewer than n qubits."
+  truth: "Compression exploits a known source distribution and many independent draws. The maximally mixed qubit source still needs one qubit per draw in the asymptotic faithful limit."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/schumacher.ts';
+
+<Depth level="kid">
+
+A message maker sends many quantum coins following the same known pattern of odds. Most long messages then lie in a much smaller set of likely patterns. A clever quantum packer keeps that whole space rather than reading every coin, so it preserves waves inside it. The saving gets reliable for long independent messages, not every short message.
+
+</Depth>
+
+<Depth level="student">
+
+For a source emitting |0⟩ with probability 3/4 and |1⟩ with probability 1/4 independently, the average state has entropy h₂(1/4)≈0.811 bits. Long blocks can be compressed at any rate above about 0.811 qubits per draw with fidelity tending to one. The typical subspace is spanned by strings whose relative frequency is close to the source odds. At n=8 and a frequency window of 0.15 around 1/4, the retained counts are 1,2,3; the subspace dimension is 92 out of 256. A finite block has nonzero probability of falling outside; asymptotic entropy does not guarantee exact finite compression.
+
+</Depth>
+
+<Depth level="engineer">
+
+[Schumacher (1995)](https://www.cpt.univ-mrs.fr/~verga/pdfs/Schumacher-1995uq.pdf#page=1) proves the source coding theorem for an i.i.d. quantum ensemble with average density operator ρ. For any rate R>S(ρ), encoding n signals into about nR qubits and decoding can achieve fidelity tending to 1 as n grows, including preservation of purification; R<S(ρ) cannot achieve that limit. See [Watrous §5.3.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=297) and [Wilde §18.2](https://arxiv.org/pdf/1106.1445v8#page=524). A typical projector in the eigenbasis of ρ retains most of $\rho^{\otimes n}$ as n increases and has dimension exponential in roughly nS(ρ) for sufficiently narrow typicality tolerance. The lab uses a simple frequency-typical subspace for binary eigenvalues (1−p,p): include strings with $|k/n-p|\le0.15$. Dimension is Σ_k binomial(n,k) over retained counts; probability mass is the sum of their independent probabilities. A register for that subspace needs ceil(log₂ dimension) qubits. Probability mass is not the achieved fidelity of a specified compression/decompression channel, and finite-register rounding can erase a saving. The lab calculates dimension and mass, not an asymptotic theorem or physical encoding.
+
+</Depth>
+
+<Lab title="Count typical eigenstrings" intro="Change the source weight and block size. Compare typical subspace dimension, retained mass and asymptotic rate." model="Math calculation" notShown="Binary source, fixed frequency window and no actual compression channel or guaranteed finite-block fidelity.">
+  <Guess {...guess} />
+  <MathLab id="schumacher" lab={mathLab} />
+</Lab>

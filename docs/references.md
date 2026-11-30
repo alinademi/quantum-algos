@@ -17,6 +17,7 @@ Rules:
 
 | key | Authors | Year | Title | Venue | Type | Level | DOI | arXiv | URL | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
+| schumacher-1995-coding | Schumacher | 1995 | Quantum coding | Physical Review A | Paper | Research | 10.1103/PhysRevA.51.2738 | - | https://www.cpt.univ-mrs.fr/~verga/pdfs/Schumacher-1995uq.pdf#page=1 | - |
 | brandao-2013-thermal | Brandão et al. | 2013 | Resource Theory of Quantum States Out of Thermal Equilibrium | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.111.250404 | arXiv:1111.3882 | https://arxiv.org/abs/1111.3882 | arXiv title: "The Resource Theory of Quantum States Out of Thermal Equilibrium" |
 | landauer-1961-heat | Landauer | 1961 | Irreversibility and Heat Generation in the Computing Process | IBM Journal of Research and Development | Paper | Research | 10.1147/rd.53.0183 | - | https://www.cpt.univ-mrs.fr/~verga/pdfs/Landauer-1961uq.pdf#page=1 | - |
 | nielsen-1999-conversion | Nielsen | 1999 | Conditions for a Class of Entanglement Transformations | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.83.436 | arXiv:quant-ph/9811053 | https://arxiv.org/abs/quant-ph/9811053 | - |
