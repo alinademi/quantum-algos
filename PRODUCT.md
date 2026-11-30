@@ -18,13 +18,15 @@ Quantum Computing Era teaches quantum computing from A to Z: principles, algorit
 
 ## Positioning
 
-Learn by doing, not reading: lessons come with interactive labs in the browser, each lab says honestly what it is (exact simulation, ideal odds, classical demo, resource model), three reading levels retell the same lesson, and a map shows how topics connect.
+Learn by doing, not reading: lessons come with interactive labs in the browser, each lab says honestly what it is (exact simulation, ideal odds, math calculation, classical demo, resource model), three reading levels retell the same lesson, and a map shows how topics connect.
 
 ## Operating Context
 
 - Curriculum (`docs/curriculum.md`): 12 regions, 62 lines, 530 planned stops.
-- Built: 193 stops. Foundations (51), Gates and circuits (52), Algorithms (90). The other 337 show as planned on the map.
-- Next: Math toolkit (40), because most built lessons need it.
+- Built: 194 stops. Foundations (51), Gates and circuits (52), Algorithms (90), Math toolkit (1). The other 336 show as planned on the map.
+- Next: Math toolkit (39 remaining): Math warm-up.
+- Needs met: 148/194 built stops have every immediate prerequisite built.
+- Existing stops now with all Needs met thanks to math: `classical-gates`.
 - First stop: probabilistic-bits.
 - A blog sits beside the courses.
 

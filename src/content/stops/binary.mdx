@@ -1,0 +1,41 @@
+---
+description: "Read binary place values, count with bits and calculate XOR and the binary dot product."
+answer: "Binary writes nonnegative integers using powers of two and bits 0 and 1. XOR adds bits modulo 2; the binary dot product counts shared ones modulo 2."
+myth:
+  claim: "The binary string 10 means ten."
+  truth: "In base two, 10 means two. Its left digit is worth twice the right one."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/binary.ts';
+
+<Depth level="kid">
+
+Think of a row of lamps. Each can be off (0) or on (1). Start at the right: that lamp is worth one point, the next is worth two, and the next is worth four. Each place to the left is worth twice the one before it. Add the points of the lamps that are on. The row 101 is worth five. Count up: 0, 1, 10, 11, 100. The picture gives a number only because we chose those place values; a row of bits can also be a label.
+
+Take two rows of the same length. Make a new row with a 1 exactly where the two differ. That rule is called XOR. For 101 and 110 it gives 011. A different rule looks for places where both rows have 1, then asks if their count is odd. Here just one place matches with both lamps on, so the answer is 1. If no such place or an even number of places matches, the answer is 0. This last rule is the binary dot product. It gives only one bit, not the whole row.
+
+</Depth>
+
+<Depth level="student">
+
+A bit is a digit, either 0 or 1. Here we read unsigned binary integers (not signed or fractional numbers). Each position from right to left stands for the next power of two, starting at one. Thus $101_2=1\cdot4+0\cdot2+1\cdot1=5$. Counting carries when a place reaches two: $11_2+1=100_2$. Leading zeros do not change the value, but do change a string's length.
+
+XOR is bit-by-bit addition without a carry. For equal-length strings $a=101$ and $b=110$, $a\oplus b=011$. Multiply corresponding bits instead to get $100$, then add those products and keep the remainder on division by two: $a\cdot b=1$. That is the binary dot product. Do not use the ordinary dot product on real numbers: 11 and 11 have ordinary dot product 2, but their binary dot product is 0. The strings must have the same length.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a string $a=a_0a_1\dots a_{n-1}$ of $n\ge1$ bits, its unsigned integer value is $v(a)=\sum_{j=0}^{n-1}a_j2^{n-1-j}$. Conversely, repeated integer division by two reads its digits from right to left as remainders. The leftmost bit is q0 when we use a string as a register label. An integer and a fixed-width label differ: for example, $00101_2=101_2=5$ but the strings have different lengths.
+
+For Boolean arithmetic, regard equal-length strings as vectors over $\mathbb F_2$, the field of two elements. Addition is XOR, $(a\oplus b)_j=(a_j+b_j)\bmod 2$. Multiplication of bits is ordinary multiplication of 0 and 1. The binary dot product is $a\cdot b=(\sum_j a_jb_j)\bmod 2$, not an inner product over complex numbers. On $a=101$ and $b=110$, the XOR is 011, the products are 100, and the dot product is 1. Equal dimensions are required; one cannot match every coordinate of 10 with 1. In particular $11\cdot11=0$ in this field even though the vector is not zero. See OpenStax, Contemporary Mathematics §4.3 for place values and Watrous, The Bernstein-Vazirani problem, for binary dot products.
+
+</Depth>
+
+Used in [classical gates](/learn/classical-gates/), [register order](/learn/multi-qubit/) and [Bernstein-Vazirani](/learn/bernstein-vazirani/), where parity decides wave signs.
+
+<Lab title="Read and combine bits" intro="Enter two strings of the same length. Read their integer values, count one higher, and see both XOR and the products whose parity gives their dot product." model="Math calculation">
+  <MathLab id="binary" lab={mathLab} />
+</Lab>
