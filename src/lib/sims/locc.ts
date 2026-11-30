@@ -20,6 +20,7 @@
 //   permutations. Alice measures with diagonal Kraus operators M_k, written in the Schmidt basis of psi:
 //   (M_k)_ii^2 = p_k (P_k y)_i / x_i. They add up to the identity, outcome k has chance p_k, and it leaves a state with
 //   weights P_k y. Alice tells Bob k, and both relabel their levels with that permutation: the state is phi again.
+import { makeGuess } from '../guess.ts';
 import { c, abs2, add, mul, conj, scale, type C, type State, type Matrix } from '../quantum.ts';
 
 export const MAXD = 4;
@@ -293,3 +294,5 @@ export function verdictText(from: Named, to: Named): string {
     : ` Counting ebits alone would allow it (${ebitText(v.eFrom)} is at least ${ebitText(v.eTo)}), but the ebit count does not decide this.`;
   return `No, not every time. ${fall}${more}`;
 }
+
+export const guess = makeGuess({question:"Can the starting Bell pair become the 90/10 pair every time using only local actions and messages?",choices:["Yes","No"],answer:canConvert(stateById("bell").w,stateById("p90").w)?0:1,why:"At the starting settings the Bell pair has weights 1/2, 1/2, majorized by 0.9, 0.1. The change is allowed, but the reverse is not deterministic."});

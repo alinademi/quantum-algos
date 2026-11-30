@@ -55,7 +55,7 @@ $$
 
 If m is the size of the positive-probability support, then $0\le H(X)\le\log_2 m$. The upper bound is reached by the uniform distribution; a certain source has entropy zero (MIT Information and Entropy, §§5.6–5.7).
 
-Assume at least two possible symbols and known probabilities. Let $\ell_x$ be the integer binary code word lengths of a lossless, uniquely decodable code. Its expected length is $L=\sum_x p_x\ell_x$. The Kraft-McMillan inequality gives $K=\sum_x 2^{-\ell_x}\le1$ (Duchi, Theorem 2.4.2). Put $q_x=2^{-\ell_x}/K$. Nonnegativity of relative entropy, from concavity of the log, gives $\sum_xp_x\log_2(p_x/q_x)\ge0$. Thus
+Assume at least two possible symbols and known probabilities. Code only symbols with positive probability; all codeword lengths and sums in the rest of this argument are on that support. Let $\ell_x$ be the integer binary code word lengths of a lossless, uniquely decodable code. Its expected length is $L=\sum_x p_x\ell_x$. The Kraft-McMillan inequality gives $K=\sum_x 2^{-\ell_x}\le1$ (Duchi, Theorem 2.4.2). Put $q_x=2^{-\ell_x}/K$. Nonnegativity of relative entropy, from concavity of the log, gives $\sum_xp_x\log_2(p_x/q_x)\ge0$. Thus
 
 $$
 L-H(X)=\sum_xp_x\log_2(p_x/q_x)-\log_2 K\ge0.

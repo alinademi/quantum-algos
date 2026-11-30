@@ -289,3 +289,5 @@ test('verdict text names the start state, the rule and the ebits', () => {
   assert.match(L.verdictText(L.stateById('bell'), L.stateById('bell')), /same state up to relabeling/);
   assert.match(L.describe(L.stateById('p90')), /^Two levels, 90\/10 \(weights 0\.9, 0\.1; 0\.47 ebits\)$/);
 });
+
+test("Guess: Bell to 90/10 is allowed by the first cumulative weight",()=>{assert.equal(L.guess.choices[L.guess.answer],"Yes");assert.ok(0.5<=0.9);});

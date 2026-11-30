@@ -1614,7 +1614,7 @@ Rules:
 | cat-qubits | mirrahimi-2014-cat | Full paper: cat qubits | https://arxiv.org/abs/1312.2017 |
 | cat-qubits | kjaergaard-2020-superconducting | Section 2.4, Bosonic encoded qubits | https://arxiv.org/abs/1905.13641 |
 | cat-qubits | blais-2021-cqed | Section VII.C, Encoding a qubit in an oscillator | https://arxiv.org/abs/2005.12667 |
-| annealing | aaronson-2018-notes | Lecture 26, The adiabatic algorithm (D-Wave) | https://www.scottaaronson.com/qclec.pdf#page=223 |
+| annealing | aaronson-2018-notes | Section 26.2, D-Wave quantum annealing | https://www.scottaaronson.com/qclec.pdf#page=231 |
 | annealing | preskill-nisq | Section 6.3, Quantum annealing | https://quantum-journal.org/papers/q-2018-08-06-79/pdf/#page=8 |
 | annealing | hauke-2020-annealing | Full review: transverse-field annealing and implementations | https://arxiv.org/abs/1903.06559 |
 | nmr | vandersypen-2001-shor | Full paper: factoring 15 with NMR | https://arxiv.org/abs/quant-ph/0112176 |

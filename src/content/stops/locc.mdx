@@ -8,6 +8,8 @@ myth:
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import PairConverter from '../../components/tools/PairConverter.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/locc.ts';
 
 <Depth level="kid">
 
@@ -47,10 +49,11 @@ One message from Alice to Bob is enough. Since $E$ is Schur-concave, such a conv
 
 Without certainty, a lucky outcome can gain; the average cannot. From $\lambda = (0.9, 0.1)$, Alice measures her half with $M_0 = \mathrm{diag}(\tfrac13, 1)$ and $M_1 = \mathrm{diag}(\tfrac{\sqrt8}{3}, 0)$. Outcome 0, chance 0.2, leaves a Bell pair. Outcome 1 leaves a product state. The average is 0.2 ebits, below 0.47. From a pure state, the expected $E$ never rises under LOCC. Luck cannot raise the number of nonzero weights (the Schmidt rank): a product state stays a product state on every outcome. Here 0.2 is the best possible chance.
 
-Teleporting a qubit costs one ebit and two classical bits. For pure states, many copies convert to $E$ ebits per copy and back, in the limit ([entanglement concentration and dilution](/learn/entanglement-distillation/)).
+[Teleporting a qubit](/learn/teleportation/) costs one ebit and two classical bits. For pure states, many copies convert to $E$ ebits per copy and back, in the limit ([entanglement concentration and dilution](/learn/entanglement-distillation/)).
 
 </Depth>
 
 <Lab title="Turn one pair into another" intro="Pick the pair Alice and Bob share and the pair they want. See if local actions and phone calls can do it, then run the protocol and count the ebits." model="Sampled from ideal model">
+  <Guess {...guess} />
   <PairConverter />
 </Lab>

@@ -46,7 +46,21 @@ test('all modes, starts and faults against explicit encoding, five-wire ancilla 
     for(const s of [r.input,r.encoded,r.damaged,r.repaired,r.output]) near(norm2(s),1);
     near(r.probabilities.reduce((a,b)=>a+b,0),1);
     near(r.fidelity,abs2(inner(input,logical)));
-    assert.equal(runMathLab(mathLab,{mode,start,fault}).length,9);
+    const rows=Object.fromEntries(runMathLab(mathLab,{mode,start,fault}).map(row=>[row.label,row.value]));
+    assert.equal(rows['Ideal syndrome'],syndrome.toString(2).padStart(2,'0'));
+    assert.equal(rows['Physical correction'],repair===null?'None':(mode==='phase'?'Z':'X')+' on q'+repair);
+    const fidelity=abs2(inner(input,logical));
+    assert.ok(Math.abs(Number(rows['Squared fidelity with input'].slice(2))-fidelity)<=5e-7);
+    assert.equal(rows['Selected state restored?'],Math.abs(fidelity-1)<1e-10?'Yes':'No');
+    const displayed=rows['Decoded logical state'];
+    for(const [i,z] of logical.entries()){
+      const term=displayed.match(new RegExp('\\(([^)]+)\\)\\|'+i+'⟩'));
+      const coefficient=term?.[1] ?? '0';
+      const parts=coefficient.match(/^(-?\d+(?:\.\d+)?)([+-]\d+(?:\.\d+)?)i$/);
+      const real=parts?Number(parts[1]):coefficient.endsWith('i')?0:Number(coefficient);
+      const imag=parts?Number(parts[2]):coefficient.endsWith('i')?Number(coefficient.slice(0,-1)):0;
+      assert.ok(Math.abs(real-z.re)<=5e-7&&Math.abs(imag-z.im)<=5e-7);
+    }
   }
 });
 test('each code has the opposite blind spot, including a state-specific survival',()=>{

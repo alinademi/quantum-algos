@@ -40,7 +40,20 @@ test('all inputs and errors versus actual CNOT circuits and projection on a five
     for(const [i,b] of r.branches.entries()){
       const bits=i.toString(2).padStart(2,'0');
       assert.equal(rows.find(row=>row.label==='Ideal chance of helpers '+bits)?.value,'≈ '+norm2(expected[i]).toFixed(6));
-      assert.equal(rows.some(row=>row.label==='Data conditional on helpers '+bits),b.data!==null);
+      const displayed=rows.find(row=>row.label==='Data conditional on helpers '+bits)?.value;
+      assert.equal(displayed!==undefined,b.data!==null);
+      if(norm2(expected[i])>0){
+        const state=normalize(expected[i]);
+        for(const [j,z] of state.entries()){
+          const label=j.toString(2).padStart(3,'0');
+          const term=displayed!.match(new RegExp('\\(([^)]+)\\)\\|'+label+'⟩'));
+          const coefficient=term?.[1] ?? '0';
+          const parts=coefficient.match(/^(-?\d+(?:\.\d+)?)([+-]\d+(?:\.\d+)?)i$/);
+          const real=parts?Number(parts[1]):coefficient.endsWith('i')?0:Number(coefficient);
+          const imag=parts?Number(parts[2]):coefficient.endsWith('i')?Number(coefficient.slice(0,-1)):0;
+          assert.ok(Math.abs(real-z.re)<=5e-7&&Math.abs(imag-z.im)<=5e-7);
+        }
+      }
     }
   }
 });

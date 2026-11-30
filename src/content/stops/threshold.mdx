@@ -25,13 +25,13 @@ In 2024, Google's Willow experiment found that a larger quantum memory made fewe
 
 <Depth level="student">
 
-A physical error is a fault in a device or operation. A logical error changes the information encoded across many devices even after the decoder uses the error checks to choose a recovery. A code's distance d tells us the minimum number of physical changes needed for an undetectable logical change, for the relevant error model.
+A physical error is a fault in a device or operation. A logical error changes the information encoded across many devices even after the decoder uses the error checks to choose a recovery. A code's [distance](/learn/code-distance/) d tells us the minimum number of physical changes needed for an undetectable logical change, for the relevant error model.
 
 Try the simple [repetition code](/learn/repetition-code/). Encode one bit in three bits and repair by majority vote. For independent bit flips of chance p, failure means two or three flips. Its probability is $3p^2(1-p)+p^3$. At p = 0.1 this is 0.028, or 2.8%, compared with 10% for one unprotected bit. At p = 0.5 every odd block fails half the time. At p = 0.75 longer blocks fail more often with this same majority rule. This toy code protects only bit flips and assumes perfect recovery.
 
-In a [surface code](/learn/surface-code/), both bit and phase faults and noisy checks matter. The threshold depends on the noise model, the check circuits and the decoder. Below the appropriate threshold, larger distances suppress the logical error rate; above it, distance scaling does not provide that protection. There is no single physical gate error rate that works as the threshold for every machine.
+In [quantum error correction](/learn/error-correction/), for example a [surface code](/learn/surface-code/), both bit and phase faults and noisy checks matter. The threshold depends on the noise model, the check circuits and the decoder. Below the appropriate threshold, larger distances suppress the logical error rate; above it, distance scaling does not provide that protection. There is no single physical gate error rate that works as the threshold for every machine.
 
-The fault-tolerance theorem says that under suitable local noise assumptions below a fixed threshold, we can in principle do a computation of any finite size to a chosen accuracy, with extra gates and qubits. A finite experiment is not a proof of a universal quantum computer. Google's 2024 Willow distance-seven memory used 101 physical qubits and reported 0.143% ± 0.003% logical error per cycle. Raising distance by two suppressed the error by a factor of 2.14 ± 0.02 in their measured range.
+The fault-tolerance theorem connects reliable devices to the ideal [BQP](/learn/bqp/) circuit model: under suitable local noise assumptions below a fixed threshold, we can in principle do a computation of any finite size to a chosen accuracy, with extra gates and qubits. A finite experiment is not a proof of a universal quantum computer. Google's 2024 Willow distance-seven memory used 101 physical qubits and reported 0.143% ± 0.003% logical error per cycle. Raising distance by two suppressed the error by a factor of 2.14 ± 0.02 in their measured range.
 
 </Depth>
 

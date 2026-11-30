@@ -65,6 +65,14 @@ test('all Pauli strings against direct code-space matrix elements, all lab setti
       const rows=runMathLab(mathLab,{code,family});
       assert.equal(rows.find(r=>r.label==='Quantum code parameters [[n,k,d]] (all Pauli types)')?.value,`[[${n},1,${expected[code][0]}]]`);
       assert.equal(rows.find(r=>r.label==='Smallest harmful undetected weight in chosen family')?.value,String(d));
+      const witness=rows.find(r=>r.label==='Example in chosen family')?.value ?? '';
+      assert.ok(eligible.includes(witness));
+      assert.equal(witness.replaceAll('I','').length,d);
+      const allWitness=rows.find(r=>r.label==='Example of smallest harmful undetected error (all types)')?.value ?? '';
+      assert.ok(logical.includes(allWitness));
+      assert.equal(allWitness.replaceAll('I','').length,expected[code][0]);
+      assert.equal(rows.find(r=>r.label==='Guaranteed detectable or harmless weight in chosen family')?.value,'At most '+(d-1));
+      assert.equal(rows.find(r=>r.label==='Guaranteed correctable weight in chosen family')?.value,'At most '+Math.floor((d-1)/2));
     }
   }
 });
