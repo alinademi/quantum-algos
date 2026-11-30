@@ -628,6 +628,14 @@ Rules:
 | horodecki-1996-inseparability | Horodecki and Horodecki | 1996 | Information-theoretic aspects of inseparability of mixed states | Physical Review A | Paper | Research | 10.1103/PhysRevA.54.1838 | arXiv:quant-ph/9607007 | https://arxiv.org/abs/quant-ph/9607007 | Theorem 1: separable states have S(AB) >= max(S(A), S(B)). arXiv title: "Information-theoretic aspects of quantum inseparability of mixed states" |
 | henderson-2001-correlations | Henderson and Vedral | 2001 | Classical, quantum and total correlations | Journal of Physics A: Mathematical and General | Paper | Research | 10.1088/0305-4470/34/35/315 | arXiv:quant-ph/0105028 | https://arxiv.org/abs/quant-ph/0105028 | - |
 | ruskai-2002-equality | Ruskai | 2002 | Inequalities for Quantum Entropy: A Review with Conditions for Equality | Journal of Mathematical Physics | Paper | Research | 10.1063/1.1497701 | arXiv:quant-ph/0205064 | https://arxiv.org/abs/quant-ph/0205064 | Sec. 7.2: Holevo bound equality only for commuting states |
+| hastings-2009-superadditivity | Hastings | 2009 | Superadditivity of communication capacity using entangled inputs | Nature Physics | Paper | Research | 10.1038/nphys1224 | arXiv:0809.3972 | https://arxiv.org/abs/0809.3972 | - |
+| nussbaum-2009-chernoff | Nussbaum and Szkoła | 2009 | The Chernoff lower bound for symmetric quantum hypothesis testing | The Annals of Statistics | Paper | Research | 10.1214/08-AOS593 | arXiv:quant-ph/0607216 | https://arxiv.org/abs/quant-ph/0607216 | - |
+| kalev-2008-broadcast | Kalev and Hen | 2008 | No-Broadcasting Theorem and Its Classical Counterpart | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.100.210502 | arXiv:0704.1754 | https://arxiv.org/abs/0704.1754 | arXiv title: "The No-Broadcasting Theorem and its Classical Counterpart" |
+| divincenzo-1998-noisy | DiVincenzo, Shor and Smolin | 1998 | Quantum-channel capacity of very noisy channels | Physical Review A | Paper | Research | 10.1103/PhysRevA.57.830 | arXiv:quant-ph/9706061 | https://arxiv.org/abs/quant-ph/9706061 | arXiv title: "Quantum Channel Capacity of Very Noisy Channels" |
+| devetak-2005-simultaneous | Devetak and Shor | 2005 | The Capacity of a Quantum Channel for Simultaneous Transmission of Classical and Quantum Information | Communications in Mathematical Physics | Paper | Research | 10.1007/s00220-005-1317-6 | arXiv:quant-ph/0311131 | https://arxiv.org/abs/quant-ph/0311131 | Degradable channels: Appendix B |
+| renner-2005-thesis | Renner | 2005 | Security of Quantum Key Distribution | PhD thesis, ETH Zurich | Paper | Research | - | arXiv:quant-ph/0512258 | https://arxiv.org/abs/quant-ph/0512258 | Min- and max-entropy: Section 3.1; H_max is log rank |
+| poyatos-1997-qpt | Poyatos, Cirac and Zoller | 1997 | Complete Characterization of a Quantum Process: The Two-Bit Quantum Gate | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.78.390 | arXiv:quant-ph/9611013 | https://arxiv.org/abs/quant-ph/9611013 | arXiv title: "Complete Characterization of a Quantum Process: the Two-Bit Quantum Gate" |
+| blume-kohout-2017-gst | Blume-Kohout et al. | 2017 | Demonstration of qubit operations below a rigorous fault tolerance threshold with gate set tomography | Nature Communications | Paper | Research | 10.1038/ncomms14485 | arXiv:1605.07674 | https://arxiv.org/abs/1605.07674 | - |
 
 ## Learn more
 
@@ -1380,8 +1388,10 @@ Rules:
 | quantum-thermo | goold-2016-thermo | Section VI, Quantum thermal machines | https://arxiv.org/pdf/1505.07835v3#page=24 |
 | process-tomography | nielsen-2021-gst | Section 2.2, State, Process, and Measurement Tomography | https://quantum-journal.org/papers/q-2021-10-05-557/pdf/#page=9 |
 | process-tomography | greenbaum-2015-gst | Section 3.2, Quantum process tomography | https://arxiv.org/pdf/1509.02921v1#page=19 |
+| process-tomography | poyatos-1997-qpt | Full paper: two-qubit gate process tomography | https://arxiv.org/abs/quant-ph/9611013 |
 | gate-set-tomography | nielsen-2021-gst | Full paper: gate set tomography | https://quantum-journal.org/papers/q-2021-10-05-557/pdf/ |
 | gate-set-tomography | greenbaum-2015-gst | Section 3.3, Gate set tomography | https://arxiv.org/pdf/1509.02921v1#page=19 |
+| gate-set-tomography | blume-kohout-2017-gst | Full paper: GST on a trapped-ion qubit, gauge optimization | https://arxiv.org/abs/1605.07674 |
 | randomized-benchmarking | kliesch-2021-certification | Section III.C, Randomized benchmarking | https://arxiv.org/pdf/2010.05925v3#page=39 |
 | randomized-benchmarking | magesan-2011-rb | Full paper: scalable and robust randomized benchmarking | https://arxiv.org/abs/1009.3639 |
 | randomized-benchmarking | knill-2008-rb | Full paper: randomized benchmarking of quantum gates | https://arxiv.org/abs/0707.0963 |
