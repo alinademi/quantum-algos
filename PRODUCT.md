@@ -23,10 +23,10 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 ## Operating Context
 
 - Curriculum (`docs/curriculum.md`): 12 regions, 62 lines, 530 planned stops.
-- Built: 215 stops. Foundations (51), Gates and circuits (52), Algorithms (90), Math toolkit (22). The other 315 show as planned on the map.
-- Next: Math toolkit (18 remaining): Math for algorithms.
-- Needs met: 187/215 built stops have every immediate prerequisite built.
-- Existing stops now with all Needs met thanks to math: `bell-test`, `classical-gates`, `classical-simulation`, `entanglement-entropy`, `expectation-values`, `measurement`, `observables`, `partial-trace`, `pauli-rotations`, `pauli-strings`, `postulates`, `probabilistic-bits`, `qudits`, `shots`, `single-qubit-unitary`, `state-discrimination`, `swap-test`, `time-evolution`, `uncertainty`.
+- Built: 216 stops. Foundations (51), Gates and circuits (52), Algorithms (90), Math toolkit (23). The other 314 show as planned on the map.
+- Next: Math toolkit (17 remaining): Math for algorithms.
+- Needs met: 190/216 built stops have every immediate prerequisite built.
+- Existing stops now with all Needs met thanks to math: `bell-test`, `circuit-cost`, `classical-gates`, `classical-simulation`, `entanglement-entropy`, `expectation-values`, `measurement`, `observables`, `partial-trace`, `pauli-rotations`, `pauli-strings`, `postulates`, `probabilistic-bits`, `qtm`, `qudits`, `shots`, `single-qubit-unitary`, `state-discrimination`, `swap-test`, `time-evolution`, `uncertainty`.
 - First stop: probabilistic-bits.
 - A blog sits beside the courses.
 

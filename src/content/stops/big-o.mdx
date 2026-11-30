@@ -1,0 +1,56 @@
+---
+description: "Compare how the number of operations grows with input size, and distinguish polynomial from exponential growth."
+answer: "Big-O describes an eventual upper bound on how fast a cost grows with input size. Fixed positive multipliers and changes at small inputs do not change that bound's growth class."
+myth:
+  claim: "An O(n²) algorithm must take longer than an O(n) algorithm on every input size."
+  truth: "Big-O is an upper bound, not an exact cost or even a tight growth rate. At n = 10, a quadratic count n² is 100 while a linear count 100n is 1000."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/big-o.ts';
+
+<Depth level="kid">
+
+Imagine three jobs with n cards. The first job checks each card once, so it takes n checks. The second checks every ordered pair of cards, including a card with itself, so it takes n² checks. The third checks every choice of which cards to keep, so it takes 2ⁿ checks.
+
+With 4 cards, the three jobs take 4, 16 and 16 checks. With 8 cards, they take 8, 64 and 256. The first two counts grow as powers of n. That is polynomial growth. The last count multiplies by the same factor for each new card. That is exponential growth.
+
+Big-O tells us a ceiling on how fast the count grows once the input is large enough. It lets us ignore a fixed multiplier and the small inputs. The card picture counts checks, not seconds; it cannot tell you which job finishes first on a real machine.
+
+</Depth>
+
+<Depth level="student">
+
+Let n be the number of input bits, and count a fixed kind of operation, such as a gate or a check. A possible cost T(n) is the number of such operations on the worst input of length n. Writing $T\in O(n^2)$ means that from some input size onward, the count never exceeds a fixed constant times n². That constant does not depend on n.
+
+The counts n and n² grow as powers of n. When we double n, they double and quadruple, respectively. For 2ⁿ the count instead squares. At n = 4 those counts are 4, 16 and 16; at n = 8 they are 8, 64 and 256.
+
+A cost is polynomially bounded if it has a Big-O upper bound that is a fixed power of n. The count 2ⁿ eventually grows faster than every fixed power of n. A linear cost is also in $O(n^2)$, so Big-O is not necessarily tight. Comparing growth rates does not give an exact running time. We must count the same operations and use the same input-size definition for a fair comparison.
+
+</Depth>
+
+<Depth level="engineer">
+
+For nonnegative functions $T,f:\mathbb N_{>0}\to\mathbb R_{\ge0}$, we define
+
+$$
+T\in O(f)\quad\Longleftrightarrow\quad
+\exists C>0,\ n_0\in\mathbb N_{>0}:\ \forall n\ge n_0,\quad T(n)\le C f(n).
+$$
+
+For instance $3n+5\in O(n)$ with $C=8$ and $n_0=1$. Because n ≤ n² for n ≥ 1, $n\in O(n^2)$ too. A polynomially bounded cost is in $O(n^k)$ for some fixed nonnegative integer k.
+
+In contrast, $2^n\notin O(n^k)$ for any fixed such k. For $r_n=2^n/n^k$, the ratio of consecutive terms is $r_{n+1}/r_n=2(n/(n+1))^k$, which tends to 2. It is eventually at least $3/2$, so the positive sequence grows without bound. The assumption that k is fixed matters; the power $n^n$ is at least $2^n$ for all $n\ge2$.
+
+Always say which resource is counted, for example elementary gates, oracle queries or time under a stated model. The size n of a binary input is not its number of possible values, $N=2^n$. A count linear in N is exponential in n. The lab compares mathematical count functions only, so it makes no speed or accuracy claim about any quantum algorithm.
+
+See Lehman, Leighton and Meyer, *Mathematics for Computer Science*, §13.7.2, and Watrous, *Measuring computational cost*, Asymptotic notation.
+
+</Depth>
+
+This distinction is needed when comparing query or gate costs in [Grover's algorithm](/learn/grover/) and [Simon's algorithm](/learn/simon/).
+
+<Lab title="Double the input" intro="Change the input length and compare the exact number of operations for several possible cost functions." model="Math calculation">
+  <MathLab id="big-o" lab={mathLab} />
+</Lab>
