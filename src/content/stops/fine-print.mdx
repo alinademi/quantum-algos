@@ -1,0 +1,35 @@
+---
+description: "Include data loading, output, gate cost and repetitions in speed claims."
+answer: "A query or subroutine speedup need not yield end-to-end advantage. Equal access, output and accuracy plus realistic setup, gate, repetition and readout costs are essential."
+myth:
+  claim: "A square-root query saving always makes quantum cheaper."
+  truth: "Slow logical operations and loading can exceed the saved calls, especially for quadratic savings."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/fine-print.ts';
+
+<Depth level="kid">
+
+A fast blender may mix a drink in a second, but someone must still peel the fruit, wash the blender and pour the drink. Counting only mixing time is unfair. The picture breaks because quantum reading can reveal only certain information, unlike pouring out a whole drink.
+
+</Depth>
+
+<Depth level="student">
+
+A quantum search of N items has a square-root query saving, but [state preparation](/learn/state-prep/) and coherent data access cost extra, and reading a full amplitude vector is expensive. As a cost proxy, 256 ordinary checks cost 256 units; 16 quantum checks at 20 units cost 320 before preparation or readout. A hypothetical extra setup cost of 100 widens the gap. An exponential asymptotic gap can absorb larger overheads than a quadratic one, but neither guarantees a finite-size win. Compare with the best classical method, not just a slow baseline; for some data algorithms, equal sampling access leads to dequantization.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a fixed task and target accuracy, model end-to-end cost as C_load+C_compute+C_read+C_repeat, with fault tolerance included in quantum compute and repetition cost. Costs must be in a common unit and include data access construction or justified amortization. For ideal unstructured bounded-error Boolean search with a coherent oracle, classical Θ(N) and quantum Θ(√N) calls are proved; the lab deliberately uses illustrative N and √N counts rather than exact success-matched constants, then adds assumed setup s, readout r and effective quantum per-call cost q, comparing N with s+q√N+r. This is a proxy, not actual runtime or resource estimate. For QML, efficient state preparation and small output promises are crucial; classical sample-and-query access may dequantize some algorithms. [Aaronson (2015)](https://www.scottaaronson.com/papers/qml.pdf) and [Hoefler et al. (2023)](https://arxiv.org/abs/2307.00523) discuss these hidden costs, including slow logical gates.
+
+</Depth>
+
+<Lab title="Account for overheads" intro="Change database size, hypothetical quantum loading and effective cost per query." model="Resource model" notShown="Actual timing, exact matched success budgets, or calibrated hardware and error correction.">
+  <Guess {...guess} />
+  <MathLab id="fine-print" lab={mathLab} />
+</Lab>
