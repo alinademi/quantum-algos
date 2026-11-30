@@ -1,0 +1,51 @@
+---
+description: "Meet noisy quantum processors and calculate how independent gate faults can build up across a circuit."
+answer: "NISQ (Noisy Intermediate-Scale Quantum) describes quantum processors with many physical qubits but without full fault-tolerant error correction. Their noise limits reliable circuit size, even when many qubits are available."
+myth:
+  claim: "A machine with more physical qubits can always run a longer, more reliable quantum circuit."
+  truth: "With a fixed fault chance per operation, more operations give more chances for faults. Qubit count alone says little about how accurately a task can be solved."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/nisq.ts';
+
+<Depth level="kid">
+
+Imagine a long line of people passing a dance signal. Each person usually gets the move right, but a small mistake can pass down the line. Quantum machines with tens to thousands of tiny quantum bits can have a similar problem. In 2018 John Preskill called this kind of machine NISQ, short for Noisy Intermediate-Scale Quantum. These machines can do interesting short jobs, but cannot protect every long job against errors.
+
+Even if each of a thousand moves has only one chance in a thousand of going wrong, there is less than a half chance that all moves go right, if mistakes happen independently. The picture breaks because quantum errors can alter waves, spread together, cancel out or leave an answer unchanged. We cannot simply watch every quantum bit to check it. Special ways of hiding and checking information are needed for reliable long calculations, and counting more tiny bits does not prove that enough of these checks work.
+
+</Depth>
+
+<Depth level="student">
+
+NISQ stands for Noisy Intermediate-Scale Quantum. Preskill introduced the term in 2018 and described 50 to 100 physical qubits as the approaching scale. The category has no fixed upper or lower qubit count; it covers noisy processors with tens, hundreds or even thousands of physical qubits whose general computations are not fully fault tolerant. A circuit uses operations called gates. Gates, idle time, preparation and measurement can introduce errors.
+
+Consider a toy circuit of 100 qubits and 10 layers, with one gate on each qubit per layer. There are 1,000 gates. If each has an independent 0.1% chance of a fault, the chance of zero faults is $0.999^{1000}\approx0.368$. More qubits or layers at the same fault chance usually mean more faults. This does not predict answer accuracy: some faults can cancel or be harmless, and real noise need not be independent or purely random.
+
+The 2019 Google Sycamore experiment used 53 qubits for a sampling task. Manetsch et al. (2025) reported an optical tweezer array trapping over 6,100 atomic qubits; storing many qubits is not the same as running arbitrarily long reliable circuits on them. Noise reduction and [error correction](/learn/error-correction/) help in different ways. Partial demonstrations of encoded logical qubits and checks are possible even before machines can run large fully protected computations.
+
+</Depth>
+
+<Depth level="engineer">
+
+Preskill (2018), §4, introduced NISQ as a regime of noisy, intermediate-scale quantum processors. Width and reliable gate depth are separate resources. NISQ is a descriptive regime, not a formal complexity class or a fixed qubit threshold. In an unprotected execution, individual gate, preparation, idle and readout errors can accumulate; reducing or estimating their effect is not the same as fault-tolerant logical computation.
+
+For the independent Bernoulli gate-fault toy model, take n physical qubits, d layers with one gate at each qubit in each layer, and m = nd opportunities for a fault. Each gate has the same probability p of a fault, where $0\le p\le1$. The perfect preparation and readout are assumed fault-free. Independence gives
+
+$$
+P(\text{zero faults})=(1-p)^m,\qquad P(\text{at least one fault})=1-(1-p)^m.
+$$
+
+For n = 100, d = 10 and p = 0.001, m = 1,000 and the first probability is approximately 0.368. For small p, $(1-p)^m\approx e^{-mp}$ when $mp^2$ is small. These are probabilities of fault events, not circuit fidelity or probabilities of a correct outcome. Gate noise can include coherent errors and time or space correlations; errors may cancel, be undetectable, or produce wrong logical output. The toy model contains no quantum state evolution or physical device parameters.
+
+For dated scale examples, [Arute et al. (2019)](https://research.google/pubs/quantum-supremacy-using-a-programmable-superconducting-processor/) used 53 physical qubits on Sycamore. [Manetsch et al. (2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12589140/) reported a tweezer array with over 6,100 atomic qubits, not a demonstration of a circuit of arbitrary depth on that array. Full fault tolerance needs encoded logical operations, repeated syndrome information and fault-tolerant protocols that suppress logical failure under appropriate noise conditions. [Google Quantum AI (2024 preprint, 2025 Nature)](https://arxiv.org/abs/2408.13687) demonstrated a surface-code memory below threshold; a protected memory alone is not universal fault-tolerant computation. A larger physical-qubit count, by itself, establishes neither fault tolerance nor quantum advantage.
+
+</Depth>
+
+<Lab title="How faults build up" intro="Choose an illustrative number of qubits, layers and independent fault chance per gate. Compare the ideal odds of zero faults with the odds of at least one." model="Ideal probabilities" notShown="Hardware measurements, actual noise dynamics, fidelity, circuit output, state evolution or error correction. One gate per qubit per layer with independent, identical fault chance is an illustrative assumption.">
+  <Guess {...guess} />
+  <MathLab id="nisq" lab={mathLab} />
+</Lab>
