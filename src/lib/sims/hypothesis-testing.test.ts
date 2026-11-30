@@ -24,3 +24,8 @@ test('enumerate every bit string to check both finite-copy errors',()=>{
 test('rejects settings outside the listed options',()=>{
   for(const c of mathLab.controls)assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),[c.key]:'invalid'}),InputError);
 });
+test('majority average error is 1/4, 5/32, 53/512 for 1, 3, 5 copies (hand-counted fractions)',()=>{
+ const expected:Record<string,number>={'1':1/4,'3':5/32,'5':53/512};
+ for(const n of ['1','3','5'])close(+out({n,rule:'majority'})['Average error (equal priors)'],expected[n]);
+ close((53/512)/(5/32),53/80);
+});

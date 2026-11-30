@@ -3,7 +3,7 @@ description: "Compare error tradeoffs and asymptotic error exponents for many-co
 answer: "Quantum hypothesis testing distinguishes two possible states from many copies. With a fixed bound on false rejection, quantum Stein’s lemma gives the relative-entropy exponent for false acceptance; the optimal symmetric error has the quantum Chernoff exponent."
 myth:
   claim: "The error always drops by the same factor with each extra copy."
-  truth: "Finite-copy errors depend on the test, states and constraints; relative entropy and Chernoff information describe asymptotic exponents in different settings."
+  truth: "Finite-copy errors depend on the test, states and constraints. For the 3/4 and 1/4 boxes with a majority rule, the error is 1/4, 5/32 and 53/512 for 1, 3 and 5 copies: the factors from 1 to 3 and from 3 to 5 copies, 5/8 and 53/80, differ. Relative entropy and Chernoff information describe asymptotic exponents in different settings."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/hypothesis-testing.ts';
 
 <Depth level="kid">
 
-Two boxes make coins with different odds. One toss may not tell you which box you have. Several independent tosses help. You can make the rule more careful about accusing one box, but that makes the other kind of mistake more likely. One long-run limit holds when you cap one kind of mistake, and the other measures the average of both.
+Two boxes make coins with different odds. One toss may not tell you which box you have. Several independent tosses help. You can make the rule more careful about accusing one box, but that makes the other kind of mistake more likely. One long-run limit holds when you cap one kind of mistake, and the other measures the average of both. Quantum boxes break the picture: the best test may read many copies together.
 
 </Depth>
 
@@ -31,7 +31,7 @@ $$
 \lim_{n\to\infty}-\frac{1}{n}\log_2\beta_n^*(\epsilon)=D(\rho\|\sigma),
 $$
 
-where β* is minimized with α≤ε. For equal priors the optimal average error $P_e^*(n)=\min_{T_n}(\alpha_n+\beta_n)/2$ has exponent $-\log_2\min_{0\le s\le1}\operatorname{tr}(\rho^s\sigma^{1-s})$ ([Audenaert et al. 2007](https://arxiv.org/abs/quant-ph/0610027v1)). These are asymptotic statements, not exact finite-n error formulas. See [Tomamichel §7.1](https://arxiv.org/pdf/1504.00233v5#page=113). The lab's commuting Bernoulli states have $D=\tfrac12\log_2 3$ and Chernoff information $-\log_2(\sqrt3/2)$ by symmetry. It calculates α, β for count thresholds; majority is optimal for equal priors and odd n.
+where β* is minimized with α≤ε. Here $D(\rho\|\sigma)=\operatorname{tr}[\rho(\log_2\rho-\log_2\sigma)]$ when $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, and $+\infty$ otherwise. For equal priors the optimal average error $P_e^*(n)=\min_{T_n}(\alpha_n+\beta_n)/2$ has exponent $-\log_2\min_{0\le s\le1}\operatorname{tr}(\rho^s\sigma^{1-s})$ ([Audenaert et al. 2007](https://arxiv.org/abs/quant-ph/0610027v1) proved the achievability side; [Nussbaum and Szkoła 2009](https://arxiv.org/abs/quant-ph/0607216) proved that no test does better). These are asymptotic statements, not exact finite-n error formulas. See [Tomamichel §7.1](https://arxiv.org/pdf/1504.00233v5#page=113). The lab's commuting Bernoulli states have $D=\tfrac12\log_2 3$ and Chernoff information $-\log_2(\sqrt3/2)$ by symmetry. It calculates α, β for count thresholds; majority is optimal for equal priors and odd n.
 
 </Depth>
 
