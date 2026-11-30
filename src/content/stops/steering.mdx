@@ -1,6 +1,6 @@
 ---
 description: "See how EPR steering sits between entanglement and Bell nonlocality, using noisy singlet pairs, and what each threshold assumes about the measurements."
-answer: "Steering means one side, by measuring, can prepare ensembles of the other side's qubit that no local hidden state model explains, while the other side trusts only his own equipment. With projective measurements it sits strictly between entanglement and Bell nonlocality (Wiseman, Jones and Doherty 2007). For a singlet mixed with white noise at weight p, with projective measurements: entangled when p > 1/3, steerable when p > 1/2, Bell local up to about 0.6875, Bell violation known above about 0.6961. The exact Bell threshold is not known."
+answer: "Steering means one side, by measuring, can prepare ensembles of the other side's qubit that no local hidden state model explains, while the other side trusts only his own equipment. With projective measurements it sits strictly between entanglement and Bell nonlocality (Wiseman, Jones and Doherty 2007). For a singlet mixed with white noise at weight p, entangled when p > 1/3 and steerable when p > 1/2, for projective measurements or general POVMs (Zhang and Chitambar; Renner, both 2024). With projective measurements it is Bell local up to about 0.6875 and Bell violation is known above about 0.6961; for general POVMs it is Bell local at least up to p = 1/2. The exact Bell threshold is not known."
 myth:
   claim: "Every entangled state violates a Bell inequality."
   truth: "Not so. A singlet with probability 0.6 and white noise otherwise is entangled, yet a local hidden variable model reproduces every projective-measurement Bell test on it. Pure entangled states do violate one; mixed states can be entangled and still pass every such test."
@@ -37,7 +37,7 @@ Example, p = 0.6: 3 × 0.6 = 1.8, which beats 1.732. So the pair is steerable, e
 
 **The ladder.** For this family, with projective measurements: entangled for p > 1/3, steerable for p > 1/2, CHSH violated for p > 1/√2 ≈ 0.707. Each step needs a cleaner pair.
 
-**One limit.** The 1/√3 comes from three axes. Fewer axes need cleaner pairs (two axes need p > 0.707); more axes get closer to 1/2, the true limit for all projective measurements. And everything here is for one round of projective measurements.
+**One limit.** The 1/√3 comes from three axes. Fewer axes need cleaner pairs (two axes need p > 0.707); more axes get closer to 1/2, the true limit when any projective measurement is allowed. Even more general measurements (POVMs) cannot lower that steering threshold for this pair. Both results are for one round on one copy.
 
 </Depth>
 
@@ -64,14 +64,14 @@ $$
 | Property | Condition on p | Source |
 |---|---|---|
 | Entangled | p > 1/3 (smallest eigenvalue of ρ^Γ is (1 − 3p)/4) | Peres and Horodecki criteria; Werner 1989 |
-| Steerable by all projective measurements | p > 1/2 (an LHS model exists for p ≤ 1/2) | Wiseman et al. 2007; Werner 1989 |
+| Steerable using projective measurements | p > 1/2 (an LHS model exists for p ≤ 1/2) | Wiseman et al. 2007; Werner 1989 |
 | CHSH violated | p > 1/√2 ≈ 0.7071 | Horodecki et al. 1995 |
 | Bell local model for all projective measurements | known for p up to about 0.6875 | Designolle et al. 2023, Table I (earlier: 0.6829 Hirsch et al. 2017) |
 | Bell violation | known for p above about 0.6961 | Designolle et al. 2023, Table I (earlier: 0.6964 Diviánszky et al. 2017) |
 
 The exact Bell threshold equals 1/K_G(3), where K_G(3) is the Grothendieck constant of order 3 (Acín, Gisin and Toner 2006). Its value is not known: 1.4367 ≤ K_G(3) ≤ 1.4546 (Designolle et al. 2023), so the threshold lies between about 0.6875 and 0.6961. That is an open problem. The lab uses these two numbers as published values.
 
-**Assumptions behind the table.** Alice's measurements are projective, one round on one copy, and Bob can do tomography of his qubit. With POVMs the picture is less complete: Bell local models are known only up to p ≈ 0.4583 (Designolle et al. 2023; Barrett 2002 gave 5/12), and numerical evidence suggests that two-qubit states unsteerable for projective measurements stay unsteerable for POVMs ([Uola et al. 2020, §III.A](https://arxiv.org/abs/1903.06663)). Sequences of measurements can show more ("hidden" nonlocality, Popescu 1995, see [Brunner et al. 2014, §III.A](https://arxiv.org/abs/1303.2849); for steering, Quintino et al. 2015). None of this is shown in the lab.
+**Assumptions behind the table.** The measurements are projective, one round on one copy; for steering, Bob can do tomography of his qubit. For this Werner family the exact steering threshold stays at p = 1/2 when arbitrary POVMs are allowed: independently, [Zhang and Chitambar (2024), Sec. I](https://arxiv.org/abs/2309.09960) and [Renner (2024), Local models for entangled quantum states](https://arxiv.org/abs/2309.12290), prove an LHS model for p ≤ 1/2. Projective measurements already demonstrate steering for p > 1/2. For arbitrary local POVMs on both sides, the same LHS model gives a Bell-local model for p ≤ 1/2: Bob uses the response $p(b|y,\lambda)=\operatorname{tr}(N_{b|y}\rho_\lambda)$ for his POVM $\{N_{b|y}\}$. This is a lower bound on the Bell threshold, not its exact value. The stated steering equivalence applies to the Werner family; it does not by itself establish the equivalence for arbitrary two-qubit states. Sequences of measurements can show more ("hidden" nonlocality, Popescu 1995, see [Brunner et al. 2014, §III.A](https://arxiv.org/abs/1303.2849); for steering, Quintino et al. 2015). None of this is shown in the lab.
 
 </Depth>
 

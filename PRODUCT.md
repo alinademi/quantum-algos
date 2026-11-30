@@ -22,6 +22,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Science audit P1-01: Werner steering has exact threshold 1/2 for arbitrary local POVMs; the Bell-local lower bound is updated.
+
 - Curriculum (`docs/curriculum.md`): 12 regions, 62 lines, 530 planned stops.
 - Built: 340 stops. Foundations (51), Gates and circuits (52), Algorithms (90), Math toolkit (40), Complexity and theory (27), Quantum information (33, complete), Protocols and crypto (6), Hardware and machines (9), Error correction and fault tolerance (31), Industry and business (1). The other 190 show as planned on the map.
 - Math toolkit complete (40 stops). Prerequisite gap build: 27/27 new stops built. Independent GPT review of batch 4 passed after correcting hardware benchmark claims and strengthening entropy and entanglement tests. Long display equations remain scrollable on small screens. Follow-up independent reviews of gap batches 1–3 corrected prerequisite links, the annealing reading anchor and output-level code tests.

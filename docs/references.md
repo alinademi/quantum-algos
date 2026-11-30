@@ -674,6 +674,8 @@ Rules:
 | vertesi-2008-werner | Vértesi | 2008 | More efficient Bell inequalities for Werner states | Physical Review A | Paper | Research | 10.1103/PhysRevA.78.032112 | arXiv:0806.0096 | - | - |
 | hirsch-2017-werner | Hirsch et al. | 2017 | Better local hidden variable models for two-qubit Werner states and an upper bound on the Grothendieck constant K_G(3) | Quantum | Paper | Research | 10.22331/q-2017-04-25-3 | arXiv:1609.06114 | - | - |
 | designolle-2023-fw | Designolle et al. | 2023 | Improved local models and new Bell inequalities via Frank-Wolfe algorithms | Physical Review Research | Paper | Research | 10.1103/PhysRevResearch.5.043059 | arXiv:2302.04721 | - | Table I lists the bounds on the Werner threshold |
+| zhang-2024-werner-steering | Zhang and Chitambar | 2024 | Exact Steering Bound for Two-Qubit Werner States | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.132.250201 | arXiv:2309.09960 | https://arxiv.org/abs/2309.09960 | Exact single-round POVM steering threshold |
+| renner-2024-qubit-compatibility | Renner | 2024 | Compatibility of Generalized Noisy Qubit Measurements | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.132.250202 | arXiv:2309.12290 | https://arxiv.org/abs/2309.12290 | Local models for Werner states with arbitrary POVMs |
 | quintino-2015-general | Quintino et al. | 2015 | Inequivalence of entanglement, steering, and Bell nonlocality for general measurements | Physical Review A | Paper | Research | 10.1103/PhysRevA.92.032107 | arXiv:1501.03332 | - | - |
 | barrett-2002-povm | Barrett | 2002 | Nonsequential positive-operator-valued measurements on entangled mixed states do not always violate a Bell inequality | Physical Review A | Paper | Research | 10.1103/PhysRevA.65.042302 | arXiv:quant-ph/0107045 | - | - |
 | popescu-1995-hidden | Popescu | 1995 | Bell's inequalities and density matrices: revealing "hidden" nonlocality | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.74.2619 | - | - | See Brunner et al. §III.A |
@@ -1477,6 +1479,7 @@ Rules:
 | tsirelson | brunner-2014-bell | Section V, Information-theoretic perspective on nonlocality (PR boxes) | https://arxiv.org/abs/1303.2849v3 |
 | steering | uola-2020-steering | Section I.B, Steering as a formalization of the EPR argument | https://arxiv.org/abs/1903.06663v3 |
 | steering | wiseman-2007-steering | Full paper: steering, entanglement and nonlocality | https://arxiv.org/abs/quant-ph/0612147v3 |
+| steering | zhang-2024-werner-steering | Section I, Results: exact steering threshold for Werner states under general measurements | https://arxiv.org/abs/2309.09960 |
 | self-testing | supic-2020-selftesting | Full paper: self-testing review | https://quantum-journal.org/papers/q-2020-09-30-337/pdf/ |
 | self-testing | mayers-2003-selftesting | Full paper: self testing quantum apparatus | https://arxiv.org/abs/quant-ph/0307205v3 |
 | discord | modi-2012-discord | Section II.A, Quantum discord | https://www.tomasz.paterek.info/physics/34_discord_review.pdf#page=3 |
