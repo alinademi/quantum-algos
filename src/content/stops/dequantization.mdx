@@ -1,0 +1,35 @@
+---
+description: "Understand how comparable data access can remove some proposed quantum speedups."
+answer: "Dequantization uses classical sampling and query access to mimic some quantum machine-learning advantages, especially for low-rank data. It does not remove every quantum speedup."
+myth:
+  claim: "Every algorithm using amplitude encoding is exponentially faster than classical ones."
+  truth: "With comparable fast sampling and entry access, some quantum-inspired classical algorithms have similar dependence on input size."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/dequantization.ts';
+
+<Depth level="kid">
+
+Imagine a shop with a list of books sorted by weight. A new machine can pick a book with chance proportional to its weight. An ordinary shop might do the same if it builds a clever lookup table. The comparison must count the cost of building the table. The picture breaks because quantum amplitudes are not ordinary weights.
+
+</Depth>
+
+<Depth level="student">
+
+In some quantum machine-learning algorithms, efficient amplitude preparation or QRAM is assumed. A classical comparison can be given sample-and-query access: entries, norms and samples with probability proportional to squared magnitude. [Recommendation](/learn/recommendation/) was a famous example; Tang found a classical quantum-inspired algorithm with this access in 2019. For a rank-one matrix with row weights (1,2,3), squared row norms give chances 1/14,4/14,9/14. A classical sample can reproduce these without loading a quantum state if the norms are already available. Building the lookup structure and rank, precision and success dependence matter. Not every QML task can be dequantized.
+
+</Depth>
+
+<Depth level="engineer">
+
+For vector x, sample-and-query access permits entry queries, norm queries and samples i with probability |xᵢ|²/‖x‖². Matrix extensions provide row sampling via squared row norms and conditional column samples. With rank-one real A=uvᵀ, ‖Aᵢ,:‖²=uᵢ²‖v‖², so row probability uᵢ²/‖u‖² and joint entry probability $u_i^2v_j^2/(\|u\|^2\|v\|^2)$. A length-square sampling data structure may be built from explicit data at a cost proportional to data read; fast operations assume it exists. [Tang (2019)](https://arxiv.org/abs/1807.04271) dequantizes low-rank recommendation under comparable sampling access; Chia et al. generalize the framework with rank, condition and precision costs. No conclusion follows for arbitrary algorithms, and matching polylogarithmic size dependence is not necessarily matching constants or accuracy scaling. The lab computes the classical row and entry distributions for a toy rank-one matrix.
+
+</Depth>
+
+<Lab title="Sample a rank-one matrix" intro="Choose row weights and a column profile. Calculate length-square entry sampling probabilities." model="Math calculation" notShown="Building a data structure, sampling randomness or a full recommendation algorithm.">
+  <Guess {...guess} />
+  <MathLab id="dequantization" lab={mathLab} />
+</Lab>
