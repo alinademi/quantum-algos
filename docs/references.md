@@ -544,6 +544,12 @@ Rules:
 | zhong-2020-jiuzhang | Zhong et al. | 2020 | Quantum computational advantage using photons | Science | Paper | Research | 10.1126/science.abe8770 | arXiv:2012.01625 | https://arxiv.org/abs/2012.01625 | - |
 | zwiebach-2013-805 | Zwiebach | 2013 | 8.05 Quantum Physics II, Fall 2013: Lecture Notes | MIT OpenCourseWare | Lecture notes | University | - | - | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/pages/lecture-notes/ | - |
 | zwiebach-2016-804 | Zwiebach | 2016 | 8.04 Quantum Physics I, Spring 2016: Lecture Notes | MIT OpenCourseWare | Lecture notes | University | - | - | https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/pages/lecture-notes/ | - |
+| dasu-2026-logical | Dasu et al. | 2026 | Computing with many encoded logical qubits beyond break-even | arXiv | Preprint | Research | - | arXiv:2602.22211 | https://arxiv.org/abs/2602.22211 | - |
+| lavasani-2026-color | Lavasani et al. | 2026 | Quantum error correction well below the color code threshold | arXiv | Preprint | Research | - | arXiv:2610.24077 | https://arxiv.org/abs/2610.24077 | - |
+| paetznick-2024-logical | Paetznick et al. | 2024 | Demonstration of logical qubits and repeated error correction with better-than-physical error rates | arXiv | Paper | Research | - | arXiv:2404.02280 | https://arxiv.org/abs/2404.02280 | - |
+| reichardt-2024-neutral | Reichardt et al. | 2024 | Logical computation demonstrated with a neutral atom quantum processor | arXiv | Paper | Research | - | arXiv:2411.11822 | https://arxiv.org/abs/2411.11822 | - |
+| microsoft-2024-ions | Microsoft and Quantinuum | 2024 | How Microsoft and Quantinuum achieved reliable quantum computing | Microsoft Azure Quantum Blog | Report | Intro | - | - | https://azure.microsoft.com/en-us/blog/quantum/2024/04/03/how-microsoft-and-quantinuum-achieved-reliable-quantum-computing/ | Primary experiment announcement |
+| quantinuum-2026-skinny | Quantinuum | 2026 | Skinny Logic: Quantum Codes Go on a Diet | Quantinuum | Report | Intro | - | - | https://www.quantinuum.com/blog/skinny-logic-quantum-codes-go-on-a-diet | March 4 announcement |
 
 ## Learn more
 
@@ -1718,7 +1724,7 @@ Rules:
 | correlated-errors | google-2024-threshold | Section IV, Probing the ultra-low error regime | https://arxiv.org/abs/2408.13687 |
 | logical-qubits | google-2024-threshold | Section II, A surface code memory below threshold | https://arxiv.org/abs/2408.13687 |
 | logical-qubits | bluvstein-2023-logical | Full paper: 48 logical qubits on atoms | https://arxiv.org/abs/2312.03982 |
-| logical-qubits | ibm-course-toolsadvantage | Error correction II: 5.4 Other platforms | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-correction-ii#54-other-platforms |
+| logical-qubits | lavasani-2026-color | Abstract: below-threshold color code results, October 2026 preprint | https://arxiv.org/abs/2610.24077 |
 | resource-estimation | gidney-2021-rsa | Full paper: RSA-2048 with 20 million qubits | https://quantum-journal.org/papers/q-2021-04-15-433/pdf/ |
 | resource-estimation | gidney-2025-million | Full paper: under a million qubits | https://arxiv.org/abs/2505.15917 |
 | resource-estimation | beverland-2022-estimation | Full paper: requirements for practical advantage | https://arxiv.org/abs/2211.07629 |

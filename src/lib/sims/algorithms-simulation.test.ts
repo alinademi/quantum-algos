@@ -96,3 +96,5 @@ test('qubitization return amplitude and FeMoco throughput benchmark',()=>{
  for(const x of [-1,-.5,0,.5,1])for(const d of [1,2,3,4,5])close(last('qubitization',{x:String(x),d:String(d)}).state![0].re,Math.cos(d*Math.acos(x)));
  for(const g of [5.3e9,3.2e10,1e14])for(const rate of [1e3,1e4,1e6])close(value(last('femoco',{g:String(g),rate:String(rate)}),'Seconds'),g/rate,.01);
 });
+
+test('FeMoco guess matches the independent throughput bound',async()=>{const {guess}=await import('./femoco.ts');assert.equal(guess.choices[guess.answer],String(1e14/1000));});

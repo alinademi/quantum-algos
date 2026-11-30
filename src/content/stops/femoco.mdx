@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/femoco.ts';
 import ResourceThroughput from '../../components/tools/ResourceThroughput.astro';
 
 <Depth level="kid">
@@ -19,7 +21,7 @@ Imagine planning to build an enormous machine out of special parts. Even if the 
 
 FeMoco is the iron-molybdenum cofactor in nitrogenase. Quantum resource studies of its electronic Hamiltonian estimate the cost of obtaining useful energies in selected active-space models. They are calculations of required resources, not demonstrations of a complete simulation.
 
-Reiher et al. (2017) estimated about 10¹⁴ T gates for one model. Lee et al. (2021) estimated roughly 5 billion Toffoli gates, about 2,100 logical qubits and, for that Hamiltonian under their hardware assumptions, around 4 million physical qubits and under 4 days. Comparing numbers requires checking precision, active space, gate type and fault-tolerant assumptions. A count of T gates is not automatically a count of Toffoli gates. In the lab, choose a published gate count and divide it by a hypothetical supply rate to see a throughput lower bound. [Logical qubits](/map/#logical-qubits) and physical overhead are separate, and [electronic structure](/learn/electronic-structure/) algorithms still require suitable trial states.
+Reiher et al. (2017) estimated about 10¹⁴ T gates for one model. Lee et al. (2021) estimated roughly 5 billion Toffoli gates, about 2,100 logical qubits and, for that Hamiltonian under their hardware assumptions, around 4 million physical qubits and under 4 days. Comparing numbers requires checking precision, active space, gate type and fault-tolerant assumptions. A count of T gates is not automatically a count of Toffoli gates. In the lab, choose a published gate count and divide it by a hypothetical supply rate to see a throughput lower bound. [Logical qubits](/learn/logical-qubits/) and physical overhead are separate, and [electronic structure](/learn/electronic-structure/) algorithms still require suitable trial states.
 
 </Depth>
 
@@ -32,5 +34,6 @@ Published FeMoco estimates depend on active-space model, energy precision, algor
 </Depth>
 
 <Lab title="Estimate a supply-limited runtime" intro="Choose a published gate budget and hypothetical gate supply rate; calculate seconds and days." model="Resource model" notShown="A hardware execution, factory throughput or independent classical baseline. The published gate budgets depend on active space, precision and error-correction assumptions.">
+  <Guess {...guess} />
   <ResourceThroughput />
 </Lab>
