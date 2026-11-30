@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { c, X, Y, Z, I, H, RX, matMul, dagger, kron, type Matrix } from '../quantum.ts';
+import { c, X, Y, Z, I, H, RX, RZ, matMul, dagger, kron, type Matrix } from '../quantum.ts';
 import { mathLab, guess, twirling, twirl, coherent, power, ptm, unitary, pauliChances, processFidelity, averageInfidelity, axes, angleOptions, layerOptions, type Channel } from './twirling.ts';
 import { defaults, runMathLab, InputError } from './math-lab.ts';
 
@@ -107,6 +107,19 @@ test('Clifford gate: twirling with partner Paulis H P H gives the twirled noise 
   let acc = sc(I, 0);
   for (const P of paulis) { const Q = matMul(matMul(H, P), H); acc = plus(acc, sc(sand(Q, noise(sand(H, sand(P, mixed)))), 0.25)); }
   sameMatrix(acc, twirl(noise)(sand(H, mixed)));
+});
+
+test('identical coherent noise on separately added Paulis does not guarantee a Pauli channel', () => {
+  const rotate = RZ(Math.PI / 4);
+  // For a perfect idle, the actual pair of noisy Paulis has matrix (rotate P)(rotate P).
+  const noisyPair: Channel = rho => paulis.reduce((acc, P) => {
+    const noisyP = matMul(rotate, P);
+    return plus(acc, sc(sand(matMul(noisyP, noisyP), rho), 0.25));
+  }, sc(I, 0));
+  // Independent Bloch calculation: the Pauli average of RZ(theta) has diagonal
+  // (cos(theta), cos(theta), 1). The extra outer rotation leaves R_xy = -1/2.
+  near(ptm(noisyPair)[0][1], -0.5, 1e-12);
+  near(ptm(twirl(coherent(rotate)))[0][1], 0, 1e-12);
 });
 
 test('after L gates: closed forms for both axes', () => {
