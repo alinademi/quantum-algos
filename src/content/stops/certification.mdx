@@ -25,11 +25,11 @@ A certificate is a claim with a test and a stated level of trust. For a target B
 
 <Depth level="engineer">
 
-For a pure n-qubit target ψ, squared fidelity $F=\langle\psi|\rho|\psi\rangle=2^{-n}\sum_P\operatorname{tr}(P\psi)\operatorname{tr}(P\rho)$ for Pauli strings P and ψ here denoting the target projector. [Flammia and Liu (2011)](https://arxiv.org/abs/1104.4695) sample P with weight $\operatorname{tr}(P\psi)^2/2^n$ and estimate the ratio of expectations for nonzero weights. Shot and sampling errors must be bounded for a confidence claim. For |Φ+⟩=(|00⟩+|11⟩)/√2 the projector is (II+XX−YY+ZZ)/4. The witness I/2−|Φ+⟩⟨Φ+| has nonnegative expectation on separable states, since their overlap with this target is at most 1/2. A negative witness proves entanglement, not exact fidelity one. The lab calculates these ideal expectations for $\rho=p\psi+(1-p)I/4$. Certification and benchmarking differ in assumptions and claims; see [Eisert et al. (2020)](https://arxiv.org/abs/1910.06343v2).
+For a pure n-qubit target ket |ψ⟩, let Π=|ψ⟩⟨ψ|. Squared fidelity $F=\langle\psi|\rho|\psi\rangle=2^{-n}\sum_P\operatorname{tr}(P\Pi)\operatorname{tr}(P\rho)$ for Pauli strings P. [Flammia and Liu (2011)](https://arxiv.org/abs/1104.4695) sample P with weight $\operatorname{tr}(P\Pi)^2/2^n$ and estimate the ratio of expectations for nonzero weights. Shot and sampling errors must be bounded for a confidence claim. For |Φ+⟩=(|00⟩+|11⟩)/√2 the projector is (II+XX−YY+ZZ)/4. The witness I/2−|Φ+⟩⟨Φ+| has nonnegative expectation on separable states, since their overlap with this target is at most 1/2. A negative witness proves entanglement, not exact fidelity one. The lab calculates these ideal expectations for $\rho=p\Pi+(1-p)I/4$. Certification and benchmarking differ in assumptions and claims; see [Eisert et al. (2020)](https://arxiv.org/abs/1910.06343v2).
 
 </Depth>
 
-<Lab title="Direct Fidelity Estimation from Few Pauli Measurements" intro="Change the Bell fraction and compare fidelity, Pauli expectations and the entanglement witness." model="Math calculation" notShown="No measurements, finite-shot confidence, unknown-device characterization or benchmark run. Trusted exact state model.">
+<Lab title="Check a Bell-state claim" intro="Change the Bell fraction and compare fidelity, Pauli expectations and the entanglement witness." model="Math calculation" notShown="No measurements, finite-shot confidence, unknown-device characterization or benchmark run. Trusted exact state model.">
   <Guess {...guess} />
   <MathLab id="certification" lab={mathLab} />
 </Lab>
