@@ -2,7 +2,7 @@
 description: "Distinguish classical, quantum and measurement-dependent correlations, including discord without entanglement."
 answer: "Quantum discord measures the gap between total correlations and the classical correlations obtainable by an optimized local measurement. It is directional and can be nonzero in separable states."
 myth:
-  claim: "All separable states have only classical correlations in every measurement direction."
+  claim: "No entanglement means only classical correlations."
   truth: "A classical label can select nonorthogonal quantum states. Reading those states can lose correlations even when the joint state is separable."
 ---
 import Depth from '../../components/stop/Depth.astro';
@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/discord.ts';
 
 <Depth level="kid">
 
-Alice keeps a normal label and gives Bob a quantum coin that depends on the label. The coins need not be entangled, but the two possible quantum states may not have a single reader that tells them apart perfectly. Some of their shared information is lost when Bob reads his coin. How he reads matters.
+Alice keeps a normal label and gives Bob a quantum coin that depends on the label. The coins need not be entangled, but the two possible quantum states may overlap. Unlike a normal label, no reader can tell two overlapping quantum states apart perfectly. Some of their shared information is lost when Bob reads his coin. How he reads matters.
 
 </Depth>
 
@@ -25,7 +25,7 @@ Take an equal mixture of |0⟩_A|0⟩_B and |1⟩_A|+⟩_B. It is separable beca
 
 <Depth level="engineer">
 
-For a measurement $\{M_b\}$ on B let $J_M(A:B)=S(A)-\sum_b p_b S(\rho_{A|b})$. One-sided discord is $\delta_B=I(A:B)-\max_M J_M(A:B)$ (specify the allowed measurements, here POVMs; see [Ollivier and Zurek (2001)](https://arxiv.org/abs/quant-ph/0105072v3) and [Modi et al. (2012)](https://www.tomasz.paterek.info/physics/34_discord_review.pdf#page=3), Sec. II). Zero discord on B means the state is classical on B, diagonal in an orthonormal basis of B with conditional states on A. For equal classical labels on A with B states |0⟩ and $\cos\theta|0\rangle+\sin\theta|1\rangle$, the joint entropy is 1 and $I(A:B)=S(B)=h_2((1+|\cos\theta|)/2)$. The conditional pure-state projectors cannot be jointly diagonalized when $0<\theta<\pi/2$, so δ_B>0 despite separability, whereas δ_A=0. A fixed projective measurement gives a measurement-specific gap I−J_M, an upper bound on optimized discord. The lab calculates that gap rather than claiming to optimize over all POVMs.
+For a measurement $\{M_b\}$ on B let $J_M(A:B)=S(A)-\sum_b p_b S(\rho_{A|b})$. One-sided discord is $\delta_B=I(A:B)-\max_M J_M(A:B)$ (specify the allowed measurements, here POVMs). The maximum is the classical correlation of [Henderson and Vedral (2001)](https://arxiv.org/abs/quant-ph/0105028), and the gap is the discord of [Ollivier and Zurek (2001)](https://arxiv.org/abs/quant-ph/0105072v3); see also [Modi et al. (2012)](https://www.tomasz.paterek.info/physics/34_discord_review.pdf#page=3), Sec. II. Zero discord on B means the state is classical on B, diagonal in an orthonormal basis of B with conditional states on A. For equal classical labels on A with B states |0⟩ and $\cos\theta|0\rangle+\sin\theta|1\rangle$, the joint entropy is 1 and $I(A:B)=S(B)=h_2((1+|\cos\theta|)/2)$. The conditional pure-state projectors cannot be jointly diagonalized when $0<\theta<\pi/2$, so δ_B>0 despite separability, whereas δ_A=0. A fixed projective measurement gives a measurement-specific gap I−J_M, an upper bound on optimized discord. The lab calculates that gap rather than claiming to optimize over all POVMs.
 
 </Depth>
 
