@@ -1,0 +1,35 @@
+---
+description: "Explore non-stabilizer states as a resource for Clifford-based universal quantum computation."
+answer: "Magic quantifies non-stabilizerness relative to free stabilizer states and stabilizer operations. Clifford circuits with stabilizer preparations and Pauli measurements are efficiently classically simulable; suitable magic states enable universal quantum computing via injection."
+myth:
+  claim: "Any state with superposition is a magic state."
+  truth: "The stabilizer |+⟩ is a superposition but free. Magic requires a resource beyond the stabilizer convex hull."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/magic.ts';
+
+<Depth level="kid">
+
+A toolbox of simple quantum turns can do quite a lot, yet a normal computer can track certain circuits made only from these tools. A special extra state acts like fuel for a new turn. A mixture of ordinary special directions is still free, so not every wave is magic. Too much noise can make the fuel ordinary again.
+
+</Depth>
+
+<Depth level="student">
+
+The stabilizer toolbox uses Clifford gates, stabilizer ancillas, Pauli measurements, classical feedback and discard. Mixtures of stabilizer states are free. Adding a suitable |T⟩=(|0⟩+e^(iπ/4)|1⟩)/√2 state and injection supplies the non-Clifford T gate, so Clifford plus T is universal. For one qubit, the convex hull of the six Pauli eigenstates obeys |x|+|y|+|z|≤1. A noisy |T⟩ with Bloch length r has sum √2r; at r=1/2 it is inside the free hull, at r=1 it is outside. A magic state alone is not a proof that a particular computation is classically hard.
+
+</Depth>
+
+<Depth level="engineer">
+
+The free states of this resource theory are the convex hull of pure stabilizer states; free operations are stabilizer operations: Clifford unitaries, stabilizer-state preparation, Pauli measurement, classical feed-forward, discard and randomization ([Veitch et al. 2014](https://arxiv.org/abs/1307.7171v1)). The Gottesman–Knill theorem applies to circuits of these operations with stabilizer input (efficiently specified mixtures). [de Wolf §20.4](https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=188) explains T gates via magic state injection. |T⟩ has Bloch vector (1/√2,1/√2,0); with white noise $\rho=r|T\rangle\langle T|+(1-r)I/2$, the stabilizer-octahedron inequality is $|x|+|y|+|z|\le1$. Thus ρ is outside iff r>1/√2. The lab detects membership in this one-qubit hull, not a general magic monotone, fault-tolerant distillation threshold or proof of hardness. A pure T state plus Clifford injection enables universal computation; arbitrary mixed nonstabilizer states do not automatically give a usable magic-state distillation protocol.
+
+</Depth>
+
+<Lab title="Is the noisy state outside the stabilizer hull?" intro="Change the T-state fraction and compare its Bloch vector with the free-state octahedron." model="Math calculation" notShown="Exact one-qubit stabilizer-polytope membership, not distillation, gate injection or a generic simulation cost.">
+  <Guess {...guess} />
+  <MathLab id="magic" lab={mathLab} />
+</Lab>
