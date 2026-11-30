@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/boson-sampling.ts';
 import PhotonInterference from '../../components/tools/PhotonInterference.astro';
 
 <Depth level="kid">
@@ -29,10 +31,11 @@ For a real two-mode beam splitter with transmission $\cos^2\theta$, one photon i
 
 For n photons in m optical modes with single-photon inputs, collision-free amplitudes are permanents of n×n submatrices; exact generic permanent evaluation is #P-hard. [Aaronson–Arkhipov (2011)](https://arxiv.org/abs/1011.3245) show that an efficient exact classical sampler would collapse the polynomial hierarchy; approximate hardness in their sufficiently dilute random-interferometer regime (m polynomially larger than n²) additionally assumes average-case Gaussian permanent hardness and permanent anticoncentration. The collision-free regime begins around m=Ω(n²), not by itself a sufficient hardness condition. [Clifford–Clifford (2018)](https://arxiv.org/abs/1706.01260) give exact classical sampling in O(n·2ⁿ + poly(m,n)) time for distinct single-photon inputs. Loss and noise matter.
 
-Prerequisites used by this method: [Photonic qubits](/map/#photonic), [Quantum advantage](/map/#advantage).
+Prerequisites used by this method: [Photonic qubits](/learn/photonic/), [Quantum advantage](/learn/advantage/).
 
 </Depth>
 
 <Lab title="Hong-Ou-Mandel interference" intro="Change splitter angle and distinguishability assumption. Compare photon-number outcomes." model={["Sampled from ideal model", "Classical demo"]} notShown="Large permanent sampling, loss or hardware; the two-photon calculation is not a hardness test or a runtime comparison with classical sampling.">
+  <Guess {...guess} />
   <PhotonInterference />
 </Lab>
