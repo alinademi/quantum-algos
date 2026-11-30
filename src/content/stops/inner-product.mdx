@@ -1,0 +1,70 @@
+---
+description: "Compute complex inner products, vector lengths and orthogonality, build orthonormal bases, and use the Cauchy-Schwarz inequality."
+answer: "The complex inner product conjugates the first vector, then multiplies matching entries and adds them. It gives vector lengths, tells when vectors are orthogonal, and is bounded in size by the product of their lengths."
+myth:
+  claim: "The inner product of complex vectors is just the ordinary dot product with complex entries."
+  truth: "Without conjugation, the self-product of (1, i)ᵀ would be 0 even though it is not the zero vector. Its true squared length is 2."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/inner-product.ts';
+
+<Depth level="kid">
+
+Imagine a flat map with one arrow pointing east and one pointing north. They are at right angles. There is no overlap along either arrow's direction. An inner product is a calculation that finds this sort of overlap. It gives zero for arrows at right angles. Use an arrow twice and the result is the square of its length.
+
+You can make a set of unit arrows, each at right angles to the others, to use as measuring directions. To build such a set, keep the first nonzero arrow, scale it to length one, remove its part from the next arrow, and scale what remains to length one. For later arrows, remove the parts along every earlier unit arrow, then scale what remains to length one. Skip any zero remainder. These arrows form a basis for all the arrows you could make from the originals.
+
+The size of an inner product can never be more than the product of the two lengths. This is the limit even for quantum vectors. The map picture works for real arrows, but complex entries can also have phases. In complex math the calculation must flip the sign of the imaginary part of the first arrow's entries before multiplying. An inner product can itself be complex, so it is not an ordinary angle or distance.
+
+</Depth>
+
+<Depth level="student">
+
+The usual complex inner product takes two columns of the same finite length, flips the sign of the imaginary part of each entry of the first column (conjugates it), multiplies matching entries and adds them. Written as a bra times a ket, it is $\langle u|v\rangle$.
+
+Take $u=(1,i)^\mathsf T$ and $v=(i,1)^\mathsf T$, with $i^2=-1$. Conjugate $u$, then multiply and add: $\langle u|v\rangle=i-i=0$. The vectors are orthogonal, meaning their inner product is zero. The length of $u$ is $\sqrt{\langle u|u\rangle}=\sqrt{2}$, and so is the length of $v$. Divide each vector by $\sqrt{2}$ to get an orthonormal basis of the space $\mathbb C^2$: the two vectors have length one, are orthogonal, and span it.
+
+For a pair that is not already orthogonal, normalize the first nonzero vector, subtract its part from the next one, and normalize the remainder. If the remainder is zero, there is no new direction. The zero vector cannot be normalized. This method is called Gram-Schmidt.
+
+Cauchy-Schwarz says that the size of the inner product is at most the product of the two lengths. Equal size occurs exactly when the vectors are linearly dependent, including if either is zero. If both vectors have length one, the inner product's size is at most one. Its square is used in the quantum measurement rule.
+
+</Depth>
+
+<Depth level="engineer">
+
+Use the standard Hermitian inner product on $\mathbb C^d$, with positive integer $d$, conjugate-linear in its first argument and linear in its second:
+
+$$
+\langle u|v\rangle=\sum_{j=1}^d\overline{u_j}v_j,
+\qquad
+\langle v|u\rangle=\overline{\langle u|v\rangle}.
+$$
+
+It is positive definite: $\langle u|u\rangle=\sum_j|u_j|^2\geq 0$, with equality only for $u=0$. The induced norm is $\|u\|=\sqrt{\langle u|u\rangle}$. Orthogonality is $\langle u|v\rangle=0$; the zero vector is orthogonal to every vector but cannot be normalized. A list is orthonormal if $\langle e_j|e_k\rangle$ equals one when $j=k$ and zero otherwise. Such a list is independent: taking inner products with its members extracts the weights in any linear combination.
+
+For a linearly independent ordered list in $\mathbb C^d$, Gram-Schmidt builds an orthonormal basis of its span. For each input $v_k$ subtract its components in the previously constructed orthonormal columns $e_1,\ldots,e_{k-1}$, then normalize:
+
+$$
+r_k=v_k-\sum_{j<k}e_j\langle e_j|v_k\rangle,
+\qquad e_k=\frac{r_k}{\|r_k\|}.
+$$
+
+Independence ensures every $r_k\ne 0$. A dependent list can be processed by skipping zero remainders; for example $u=(1,i)^\mathsf T$ and $2u$ give no second basis vector. The lab computes the second remainder scaled by the positive factor $\|u\|^2$, namely $w=\|u\|^2v-u\langle u|v\rangle$, to keep exact integer arithmetic.
+
+The Cauchy-Schwarz inequality for the standard inner product holds for **all** $u,v\in\mathbb C^d$:
+
+$$
+|\langle u|v\rangle|\leq\|u\|\|v\|.
+$$
+
+For $u\ne 0$, expand the nonnegative squared length of $v-u\langle u|v\rangle/\|u\|^2$ to obtain $\|v\|^2-|\langle u|v\rangle|^2/\|u\|^2\geq 0$. Equality means that remainder is zero. If $u=0$, both sides are zero. Hence equality in all cases means linear dependence. Positivity matters: for the indefinite form $B(a,b)=\overline{a_1}b_1-\overline{a_2}b_2$, the columns $(1,1)^\mathsf T$ and $(1,-1)^\mathsf T$ have self-products zero but cross-product $2$, violating the corresponding inequality. See Zwiebach, Linear Algebra notes §4, and de Wolf, Appendix A.3.
+
+</Depth>
+
+Used in [measurement](/learn/measurement/) and [measurement bases](/learn/bases/): the squared size of an inner product of unit kets gives an ideal basis measurement probability.
+
+<Lab title="Calculate the overlap" intro="Enter a pair of complex vectors. Find their inner product, lengths, orthogonality, the Cauchy-Schwarz bound and an orthonormal basis of their span." model="Math calculation">
+  <MathLab id="inner-product" lab={mathLab} />
+</Lab>
