@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/statistics.ts';
+import { mathLab, guess } from '../../lib/sims/statistics.ts';
 
 <Depth level="kid">
 
@@ -77,5 +78,6 @@ The lab uses exact integer arithmetic for binomial tail probabilities at rationa
 Used in [shots](/learn/shots/) and when reading [benchmark scores](/learn/xeb/): distinguish the observed score's sampling uncertainty from model bias.
 
 <Lab title="What do these shot counts tell us?" intro="Enter the fixed number of independent shots, the count of ones, a claimed probability, and a confidence level. Calculate the observed proportion, uncertainty and an exact binomial test." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="statistics" lab={mathLab} />
 </Lab>

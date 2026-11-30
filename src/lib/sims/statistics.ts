@@ -1,6 +1,7 @@
+import { makeGuess } from '../guess.ts';
 // Exact binomial tails and conservative integer-grid confidence limits.
 // All tail comparisons, including the decision threshold, use BigInt.
-import { InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { formatFraction, type Rational } from './probability.ts';
 import { gcd, parseInteger } from './modular-arithmetic.ts';
 
@@ -128,3 +129,12 @@ export const mathLab:MathLab={
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Equal-tailed two-sided p-value")?.value;
+const guessChoices = ["1/512 (exact)", "1/1024 (exact)", "0"] as const;
+export const guess = makeGuess({
+  question: "Under a fair independent coin model, what is the equal-tailed two-sided p-value for 10 ones in 10 fixed shots?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "At the starting n = k = 10 and p₀ = 1/2, both all-zero and all-one outcomes have probability 1/1024, so the two-sided value doubles that.",
+});

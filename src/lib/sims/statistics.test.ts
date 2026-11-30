@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {GRID,binomialTails,confidenceInterval,equalTailPValue,estimate,samplingVariance,rejectNull,parseProbability,mathLab} from './statistics.ts';
+import {guess, GRID,binomialTails,confidenceInterval,equalTailPValue,estimate,samplingVariance,rejectNull,parseProbability,mathLab} from './statistics.ts';
 import type {Rational} from './probability.ts';
 import {defaults,runMathLab} from './math-lab.ts';
 
@@ -43,9 +43,11 @@ test('worked ten-one example, zero and one chance cases, correlated copy counter
   assert.deepEqual(equalTailPValue(10,9,R(1n)),R(0n));
   assert.deepEqual(equalTailPValue(10,10,R(1n)),R(1n));
   // Correlated count is either 0 or 10 with equal probability.
-  const phats=[0,1],mean=(phats[0]+phats[1])/2;
+  const phats=[estimate(10,0),estimate(10,10)].map(p=>Number(p.num)/Number(p.den));
+  const mean=(phats[0]+phats[1])/2, variance=(phats[0]**2+phats[1]**2)/2-mean**2;
   assert.equal(mean,1/2);
-  assert.equal(Math.sqrt(phats.reduce((s,x)=>s+(x-mean)**2,0)/2),1/2);
+  assert.equal(variance,1/4);
+  assert.ok(variance>Number(samplingVariance(10,R(1n,2n)).num)/Number(samplingVariance(10,R(1n,2n)).den));
   assert.ok(confidenceInterval(10,0,alpha).upper<GRID/2n);
   assert.ok(confidenceInterval(10,10,alpha).lower>GRID/2n);
 });
@@ -138,4 +140,8 @@ test('calculator precision, valid and invalid inputs',()=>{
   for(const p0 of ['','1/0','2','1.1','-0.3','1e-2','0.123456789'])assert.throws(()=>runMathLab(mathLab,{...d,p0}));
   for(const n of ['0','501','1.2','-2'])assert.throws(()=>runMathLab(mathLab,{...d,n}));
   for(const k of ['-1','11','2.5'])assert.throws(()=>runMathLab(mathLab,{...d,k}));
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "1/512 (exact)");
 });
