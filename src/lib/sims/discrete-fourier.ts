@@ -1,6 +1,7 @@
+import { makeGuess } from '../guess.ts';
 // Normalized positive-exponent DFT and independent radix-two FFT.
 // Count only sum operations before normalization, with twiddle factors supplied.
-import { InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { c, add, sub, mul, scale, expi, norm2, abs, type C } from '../quantum.ts';
 import { parseComplex, lengthSquared } from './vectors.ts';
 
@@ -68,7 +69,7 @@ export const mathLab: MathLab = {
     const rows = [
       { label: 'Transform length N', value: String(input.length) },
       { label: 'Direct DFT coefficients (positive exponent)', value: list(dft.values) },
-      { label: 'Inverse DFT (negative exponent)', value: list(back.values) },
+      { label: 'Inverse DFT of the coefficients (recovers input)', value: list(back.values) },
       { label: 'Input squared length (exact)', value: String(lengthSquared(exact)) },
       { label: 'DFT squared length', value: '≈ ' + fmt(norm2(dft.values)) },
       { label: 'Largest inverse reconstruction error', value: '≈ ' + fmt(maxDifference(input, back.values)) },
@@ -93,3 +94,12 @@ export const mathLab: MathLab = {
     return rows;
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "DFT squared length")?.value;
+const guessChoices = ["≈ 16", "≈ 1", "≈ 4"] as const;
+export const guess = makeGuess({
+  question: "What is the sum of squared magnitudes of the unitary DFT of (1, −1, 1, −1)?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "With the starting alternating input, the unitary DFT preserves squared length 1 + 1 + 1 + 1.",
+});

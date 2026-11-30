@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { c, abs, sub, inner, norm2, rng, matVec, type C } from '../quantum.ts';
-import { directDFT, radixTwoFFT, isPowerOfTwo, mathLab } from './discrete-fourier.ts';
+import { guess, directDFT, radixTwoFFT, isPowerOfTwo, mathLab } from './discrete-fourier.ts';
 import { runMathLab, defaults } from './math-lab.ts';
 import { zadd, zmul, type ZComplex } from './vectors.ts';
 import { qftOps } from './algorithm-fourier.ts';
@@ -103,4 +103,8 @@ test('Lab exact and approximate output and operation counts; nonpower lengths; i
   assert.throws(() => directDFT([c(Infinity)]), RangeError);
   for (const x of ['', '1,,2', '1/2', '100+101i', '1e3', Array(17).fill('0').join(',')])
     assert.throws(() => runMathLab(mathLab, { x }));
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "≈ 4");
 });

@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/discrete-fourier.ts';
+import { mathLab, guess } from '../../lib/sims/discrete-fourier.ts';
 
 <Depth level="kid">
 
@@ -54,7 +55,7 @@ The fast Fourier transform computes the same coefficients. For a power-of-two le
 
 <Depth level="engineer">
 
-For $N\in\mathbb Z_{>0}$, define $\omega=e^{2\pi i/N}$. Set $(F_N)_{kj}=\omega^{kj}/\sqrt N$ for indices $0\le j,k<N$. Conjugation replaces $\omega$ by $\omega^{-1}$. The roots-of-unity sum gives
+For $N\in\mathbb Z_{>0}$, define $\omega=e^{2\pi i/N}$. Set $(F_N)_{kj}=\omega^{kj}/\sqrt N$ for indices $0\le j,k<N$. Conjugation replaces $\omega$ by $\omega^{-1}$. The [roots-of-unity sum](/learn/roots-of-unity/) gives
 
 $$
 (F_N^\dagger F_N)_{j\ell}
@@ -62,7 +63,7 @@ $$
 =\begin{cases}1&j=\ell,\\0&j\ne\ell.\end{cases}
 $$
 
-The indices are in the stated range, so $N$ divides $\ell-j$ exactly when $j=\ell$. Thus $F_N^\dagger F_N=I$, and the square matrix is unitary. This implies $\|F_Nx\|^2=\|x\|^2$ and $F_N^{-1}=F_N^\dagger$. Its inverse basis columns are the waves $b_k$, with $(b_k)_j=\omega^{-jk}/\sqrt N$; the coefficient is $y_k=\langle b_k|x\rangle$ and $x=\sum_k y_k b_k$.
+The indices are in the stated range, so $N$ divides $\ell-j$ exactly when $j=\ell$. Thus $F_N^\dagger F_N=I$, and the square matrix is [unitary](/learn/unitary-matrices/). This implies $\|F_Nx\|^2=\|x\|^2$ and $F_N^{-1}=F_N^\dagger$. Its inverse basis columns are the waves $b_k$, with $(b_k)_j=\omega^{-jk}/\sqrt N$; the coefficient is $y_k=\langle b_k|x\rangle$ and $x=\sum_k y_k b_k$.
 
 The factor $1/\sqrt N$ matters. For $N=4$, the input $(1,0,0,0)^T$ has squared length one and maps to $(1/2,1/2,1/2,1/2)^T$. Without that factor it would map to $(1,1,1,1)^T$, of squared length four, so the unnormalized transform is not unitary.
 
@@ -86,5 +87,6 @@ See de Wolf's Quantum Computing lecture notes, sections 4.1 and 4.2, and Aaronso
 Used in the [quantum Fourier transform](/learn/qft/): for $N=2^n$ the same $F_N$ acts on the amplitudes of $n$ qubits, but measurement does not return a classical list of all the coefficients.
 
 <Lab title="Direct DFT and fast FFT" intro="Enter a real or complex integer list and compare the direct DFT and its inverse. For a power-of-two length, also compute its FFT and compare arithmetic counts and the two outputs." model="Math calculation" notShown="The operation counts assume supplied root factors and unit-cost complex arithmetic; they do not count bit precision, computing root factors, or wall-clock time.">
+  <Guess {...guess} />
   <MathLab id="discrete-fourier" lab={mathLab} />
 </Lab>
