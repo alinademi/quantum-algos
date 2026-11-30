@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { g, multiply, adjoint, type GMatrix } from './conjugate-transpose.ts';
-import { projectOnLine, projectorCheck, mathLab } from './projectors.ts';
+import { guess, projectOnLine, projectorCheck, mathLab } from './projectors.ts';
 import { runMathLab, defaults } from './math-lab.ts';
 import { rng } from '../quantum.ts';
 
@@ -59,9 +59,14 @@ test('Controls validate domain and include zero input and perpendicular input ca
   const rows = runMathLab(mathLab, defaults(mathLab));
   assert.equal(rows.length, 10);
   assert.equal(rows[1].value, 'Yes'); assert.equal(rows[2].value, 'Yes');
+  assert.equal(runMathLab(mathLab,{v:'1;1',x:'4;1'}).find(r=>r.label==='Squared length kept')?.value,'25/2');
   for (const x of ['0; 0', '1; -1'])
     assert.equal(runMathLab(mathLab, { v: '1; 1', x })[7].value, '0');
   assert.equal(runMathLab(mathLab, { v: '1; 0,1', x: '3; 0,1' })[6].value, '0');
   for (const v of ['', '0;0', '1 2', '1;2;3', 'a'])
     assert.throws(() => runMathLab(mathLab, { v, x: '3;1' }));
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "[2] ; [2]");
 });

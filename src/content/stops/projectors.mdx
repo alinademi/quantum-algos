@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/projectors.ts';
+import { mathLab, guess } from '../../lib/sims/projectors.ts';
 
 <Depth level="kid">
 
@@ -70,5 +71,6 @@ See Zwiebach's Linear Algebra notes, section 5, and Watrous's Quantum Circuits, 
 Used in [measurement](/learn/measurement/) and [observables](/learn/observables/) to select the part of a state for a possible outcome before normalization.
 
 <Lab title="Keep one line of a vector" intro="Enter a nonzero direction and an input vector. Build the projector, apply it twice, and check the removed part is orthogonal." model="Math calculation" notShown="Projection onto higher-dimensional subspaces; random measurement outcomes and normalization.">
+  <Guess {...guess} />
   <MathLab id="projectors" lab={mathLab} />
 </Lab>

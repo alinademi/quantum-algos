@@ -1,6 +1,7 @@
+import { makeGuess } from '../guess.ts';
 // Exact orthogonal projection on the complex line through a nonzero integer vector.
-import { InputError, type MathLab } from './math-lab.ts';
-import { type G, type GMatrix, g, adjoint, multiply, formatG, parseGaussianMatrix } from './conjugate-transpose.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
+import { type G, type GMatrix, g, adjoint, multiply, formatG, formatGOver, parseGaussianMatrix } from './conjugate-transpose.ts';
 
 const equal = (a: GMatrix, b: GMatrix) => a.length === b.length && a.every((row, i) =>
   row.length === b[i].length && row.every((z, j) => z.re === b[i][j].re && z.im === b[i][j].im));
@@ -31,18 +32,17 @@ export function projectOnLine(v: GMatrix, x: GMatrix) {
   };
 }
 
-const complexOver = (z: G, d: bigint) => z.re % d === 0n && z.im % d === 0n
-  ? formatG(g(z.re / d, z.im / d)) : '(' + formatG(z) + ') / ' + d;
+const complexOver = formatGOver;
 
 const matrixOver = (a: GMatrix, d: bigint) => a.map(row => '[' + row.map(z => complexOver(z, d)).join(', ') + ']').join(' ; ');
 
 export const mathLab: MathLab = {
   controls: [
-    { key: 'v', label: 'Direction v (column)', initial: '1; 1', hint: 'A nonzero column with up to three entries. Semicolon between entries. Use real,imaginary for complex entries.' },
+    { key: 'v', label: 'Direction v (column)', initial: '1; 1', hint: 'A nonzero column with up to three entries. Semicolon between entries. Use complex integers such as i or 2-i.' },
     { key: 'x', label: 'Input x (column)', initial: '3; 1', hint: 'Same number of entries as v.' },
   ],
   run: ({ v, x }) => {
-    const s = projectOnLine(parseGaussianMatrix(v), parseGaussianMatrix(x));
+    const s = projectOnLine(parseGaussianMatrix(v, "Direction v"), parseGaussianMatrix(x, "Input x"));
     return [
       { label: 'Projector P = |v⟩⟨v| / ⟨v|v⟩', value: matrixOver(s.numerator, s.d) },
       { label: 'P† = P?', value: s.check.hermitian ? 'Yes' : 'No' },
@@ -57,3 +57,12 @@ export const mathLab: MathLab = {
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Kept part Px")?.value;
+const guessChoices = ["[3] ; [1]", "[4] ; [4]", "[2] ; [2]"] as const;
+export const guess = makeGuess({
+  question: "Project the starting x = (3, 1)ᵀ onto the line through v = (1, 1)ᵀ. What is kept?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "For the starting v, the projection keeps the average of the two input coordinates in both entries.",
+});
