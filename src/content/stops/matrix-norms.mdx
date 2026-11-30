@@ -1,0 +1,60 @@
+---
+description: "Compare how strongly a matrix stretches vectors with the sum of its singular values, and use both to measure errors."
+answer: "The operator norm of a matrix is its largest singular value, the greatest output length for a unit input. The trace norm is the sum of its singular values."
+myth:
+  claim: "The trace norm is just the absolute value of the trace."
+  truth: "The diagonal matrix with entries 3 and -4 has trace -1 but trace norm 7; its singular values are 3 and 4."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/matrix-norms.ts';
+
+<Depth level="kid">
+
+Imagine a machine that stretches or shrinks arrows. Begin with an arrow of length one, and search for the direction whose output is longest. That largest length is called the operator norm. A second size score, called the trace norm, adds the nonnegative stretch numbers of all the special perpendicular directions.
+
+If the machine stretches a horizontal arrow by 3 and sends a vertical arrow the other way with 4 times the length, its stretch numbers are 3 and 4. The first score is 4, and the second is 7. Adding the signed numbers on the table's diagonal would instead give -1. Those are different ways to read the table.
+
+We can apply these scores to the difference of two rules: the first score tells the largest change in a unit input's output, and the second helps tell two quantum state grids apart. The arrow picture breaks when a rule takes different numbers of inputs and outputs, or uses numbers with imaginary parts. The scores still work, even when there is no single flat picture of the arrows.
+
+</Depth>
+
+<Depth level="student">
+
+For a finite real or complex matrix, its singular values are the nonnegative stretch factors in its singular value decomposition. The operator norm is the largest such number, the maximum length of the output when the input vector has length one. The trace norm adds all its singular values.
+
+For the matrix with diagonal entries 3 and -4 and zero off the diagonal, the norms are 4 and 7, respectively, though its trace is -1. Zero has both norms zero. The scores also work for a rectangular matrix: a row with entries (3, 4) has one singular value 5, so both norms are 5, and its ordinary trace is undefined.
+
+For an ideal gate and another gate intended to approximate it, the operator norm of their difference gives the largest length of the difference between their output vectors on the same unit input. For density matrices $\rho$ and $\sigma$ of the same system, half the trace norm of $\rho-\sigma$ is their trace distance. The norms measure different things and are not generally equal.
+
+</Depth>
+
+<Depth level="engineer">
+
+For finite $A\in\mathbb C^{m\times n}$ with $m,n\ge1$, let $s_j$ be the singular values in descending order, including zeros up to $\min(m,n)$. The induced Euclidean operator norm (also called the spectral norm or Schatten infinity norm) and the trace norm (Schatten one norm) are
+
+$$
+\|A\|_\infty=\max_{\|v\|_2=1}\|Av\|_2=s_1,qquad
+\|A\|_1=\operatorname{tr}\sqrt{A^\dagger A}=\sum_j s_j .
+$$
+
+In the maximum, $v\in\mathbb C^n$. The trace is of the square positive semidefinite root of $A^\dagger A$, even when $A$ itself is rectangular. Here $\|A\|_1$ denotes the trace norm, not the induced matrix norm from the vector 1-norm. The unitary factors in the SVD preserve lengths, so the maximum stretch is achieved by a right singular vector for $s_1$.
+
+For each of these norms $\|\cdot\|$, on matrices $A,B$ of matching shape and complex scalar $c$, we have $\|A\|\ge0$ with equality only for $A=0$, $\|cA\|=|c|\,\|A\|$, and $\|A+B\|\le\|A\|+\|B\|$ (Watrous, Section 1.1.3). Because the singular values are nonnegative,
+
+$$
+\|A\|_\infty\le\|A\|_1\le\operatorname{rank}(A)\,\|A\|_\infty .
+$$
+
+For Hermitian $A$, the trace norm is the sum of the absolute values of its real eigenvalues. This is not true for arbitrary square matrices: $N=\begin{pmatrix}0&2\\0&0\end{pmatrix}$ has both eigenvalues zero but trace norm 2.
+
+For equally sized ideal and implemented gate matrices $U,V$, and unit input $v$, $\|(U-V)v\|_2\le\|U-V\|_\infty$. This compares actual vectors, including global phase: $I$ and $-I$ differ by operator norm 2 but implement the same quantum channel when applied unconditionally. For density matrices on the same finite-dimensional system, the trace distance is $T=\frac12\|\rho-\sigma\|_1$. The difference of the two orthogonal basis-state density matrices has diagonal entries 1 and -1, so their trace distance is 1.
+
+</Depth>
+
+Used in [Universal gates](/learn/universal/) for gate approximation and [Distance measures](/learn/distance-measures/) for state comparisons.
+
+<Lab title="Measure the size of a matrix" intro="Enter a matrix to see its singular values, operator norm, trace norm and ordinary trace when defined." model="Math calculation" notShown="The lab accepts dimensions from one to three, with at most two in the smaller dimension; a maximizing input is shown for 2 by 2 matrices.">
+  <MathLab id="matrix-norms" lab={mathLab} />
+</Lab>
