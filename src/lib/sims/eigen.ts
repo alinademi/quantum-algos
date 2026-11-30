@@ -1,4 +1,4 @@
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { parseGaussianMatrix } from './conjugate-transpose.ts';
 
 export type IntMatrix2 = [[bigint,bigint],[bigint,bigint]];
@@ -53,7 +53,7 @@ export function eigenpairs(A: IntMatrix2): { trace: bigint; determinant: bigint;
 }
 export function parseReal2(text: string): IntMatrix2 {
   const parsed=parseGaussianMatrix(text);
-  if(parsed.length!==2||parsed[0].length!==2||parsed.some(row=>row.some(z=>z.im!==0n))) throw new Error('Enter a two-row, two-column matrix of real whole numbers.');
+  if(parsed.length!==2||parsed[0].length!==2||parsed.some(row=>row.some(z=>z.im!==0n))) throw new InputError('Enter a two-row, two-column matrix of real whole numbers.');
   return [[parsed[0][0].re,parsed[0][1].re],[parsed[1][0].re,parsed[1][1].re]];
 }
 export const formatVector=(v:Radical[]):string=>'('+v.map(formatRadical).join(', ')+')ᵀ';

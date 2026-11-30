@@ -1,5 +1,9 @@
 // Shared contract for math calculation tools. Each lesson owns its calculation,
 // parsing, domain checks and any stated numerical tolerance.
+export class InputError extends RangeError {
+  constructor(message: string) { super(message); this.name = 'InputError'; }
+}
+
 export type MathValues = Record<string, string>;
 export type MathRow = { label: string; value: string };
 export type MathControl = {
@@ -35,12 +39,12 @@ export function defaults(lab: MathLab): MathValues {
 export function runMathLab(lab: MathLab, values: MathValues): MathRow[] {
   const keys = Object.keys(defaults(lab));
   if (Object.keys(values).some(key => !keys.includes(key)))
-    throw new Error('Unknown setting.');
+    throw new InputError('Unknown setting.');
   for (const control of lab.controls) {
     if (!Object.hasOwn(values, control.key) || typeof values[control.key] !== 'string')
-      throw new Error('Enter a value for ' + control.label + '.');
+      throw new InputError('Enter a value for ' + control.label + '.');
     if (control.options && !control.options.some(option => option.value === values[control.key]))
-      throw new Error('Choose a listed value for ' + control.label + '.');
+      throw new InputError('Choose a listed value for ' + control.label + '.');
   }
   const rows = lab.run(values);
   if (!Array.isArray(rows) || rows.length === 0 || rows.some(row =>
@@ -51,7 +55,7 @@ export function runMathLab(lab: MathLab, values: MathValues): MathRow[] {
 
 /** Only input errors whose message is intended for readers are shown. */
 export function calculationError(error: unknown): string {
-  return error instanceof Error && error.message
+  return error instanceof InputError && error.message
     ? error.message
     : 'Could not finish the calculation. Check your inputs and try again.';
 }

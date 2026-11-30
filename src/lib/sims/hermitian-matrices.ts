@@ -1,4 +1,4 @@
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { g, gmul, gconj, adjoint, parseGaussianMatrix, formatMatrix, formatG } from './conjugate-transpose.ts';
 import type { G, GMatrix } from './conjugate-transpose.ts';
 import { roots, integer, subtractInt, formatRadical } from './eigen.ts';
@@ -12,7 +12,7 @@ export function isHermitian(A: GMatrix): boolean {
 export type HermitianVector = { first: G; second: Radical };
 export type HermitianPair = { lambda: Radical; vector: HermitianVector };
 export function hermitianPairs(A:GMatrix):{pairs:[HermitianPair,HermitianPair];repeated:boolean}{
-  if(A.length!==2||!isHermitian(A))throw new Error('Enter a two-by-two Hermitian matrix.');
+  if(A.length!==2||!isHermitian(A))throw new InputError('Enter a two-by-two Hermitian matrix.');
   const [[a,b],[,d]]=A;
   const magnitude=b.re*b.re+b.im*b.im;
   const delta=(a.re-d.re)**2n+4n*magnitude;
@@ -44,7 +44,7 @@ export const mathLab:MathLab={
   controls:[{key:'a',label:'Complex matrix H',initial:'2 0,1; 0,-1 2',hint:'Enter a b; c d. Use whole numbers or real,imaginary pairs; each part from -1000 to 1000.'}],
   run:({a})=>{
     const A=parseGaussianMatrix(a);
-    if(A.length!==2||A[0].length!==2)throw new Error('Enter a matrix with two rows and two columns.');
+    if(A.length!==2||A[0].length!==2)throw new InputError('Enter a matrix with two rows and two columns.');
     const rows=[{label:'H†',value:formatMatrix(adjoint(A))},{label:'Hermitian?',value:isHermitian(A)?'Yes':'No'}];
     if(!isHermitian(A))return [...rows,{label:'Eigenvalue guarantee',value:'Only Hermitian matrices are solved in this lab.'}];
     const {pairs,repeated}=hermitianPairs(A);

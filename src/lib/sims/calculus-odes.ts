@@ -1,4 +1,4 @@
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { parseInteger } from './vectors.ts';
 import { c, norm2 } from '../quantum.ts';
 import type { State } from '../quantum.ts';
@@ -7,7 +7,7 @@ export const DISPLAY_TOLERANCE=1e-8;
 export function scalarSolution(t:bigint){return {value:t*t+1n,rate:2n*t};}
 /** For H=X, ħ=1 and initial ket |0>, exact formula evaluated in floating point. */
 export function qubitSolution(t:number):{state:State;rate:State;normSquared:number}{
-  if(!Number.isFinite(t)||Math.abs(t)>100)throw new Error('Enter a finite time between -100 and 100.');
+  if(!Number.isFinite(t)||Math.abs(t)>100)throw new InputError('Enter a finite time between -100 and 100.');
   const s=Math.sin(t),a=Math.cos(t);
   const state=[c(a),c(0,-s)];
   return {state,rate:[c(-s),c(0,-a)],normSquared:norm2(state)};
@@ -15,7 +15,7 @@ export function qubitSolution(t:number):{state:State;rate:State;normSquared:numb
 export function parseTime(text:string):number{
   const t=text.trim(),value=Number(t);
   if(t.length>30||!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(t)||!Number.isFinite(value)||Math.abs(value)>100)
-    throw new Error('Enter a decimal time between -100 and 100.');
+    throw new InputError('Enter a decimal time between -100 and 100.');
   return value;
 }
 function rounded(n:number):string{return (Math.abs(n)<5e-9?0:n).toFixed(8);}

@@ -1,18 +1,18 @@
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 export type Bit=0|1;
 const MAX_DIM=12;
 const zeroes=(n:number):Bit[]=>Array<Bit>(n).fill(0);
 const bitText=(v:Bit[]):string=>v.join('');
 function xor(a:Bit,b:Bit):Bit{return a===b?0:1;}
 function bitString(text:string):Bit[]{
-  if(!/^[01]+$/.test(text))throw new Error('Each row and the right side must contain only bits 0 and 1.');
+  if(!/^[01]+$/.test(text))throw new InputError('Each row and the right side must contain only bits 0 and 1.');
   return [...text].map(c=>c==='1'?1:0);
 }
 export function parseSystem(rows:string,right:string):{a:Bit[][];b:Bit[]}{
   const a=rows.split(';').map(s=>bitString(s.trim())), b=bitString(right.trim());
-  if(a.length>MAX_DIM||a[0].length>MAX_DIM)throw new Error('Use at most 12 rows and 12 columns.');
-  if(a.some(row=>row.length!==a[0].length))throw new Error('Every row needs the same number of bits.');
-  if(b.length!==a.length)throw new Error('The right side needs one bit for each equation.');
+  if(a.length>MAX_DIM||a[0].length>MAX_DIM)throw new InputError('Use at most 12 rows and 12 columns.');
+  if(a.some(row=>row.length!==a[0].length))throw new InputError('Every row needs the same number of bits.');
+  if(b.length!==a.length)throw new InputError('The right side needs one bit for each equation.');
   return {a,b};
 }
 
@@ -29,7 +29,7 @@ export type Solution = {
 export function solveGF2(A:Bit[][],b:Bit[]):Solution{
   const m=A.length,n=A[0]?.length??0;
   if(!m||!n||b.length!==m||A.some(row=>row.length!==n || row.some(x=>x!==0&&x!==1))||b.some(x=>x!==0&&x!==1))
-    throw new Error('Enter equal-length bit rows and one right-side bit for each row.');
+    throw new InputError('Enter equal-length bit rows and one right-side bit for each row.');
   const reduced=A.map((row,j)=>[...row,b[j]]);
   const pivots:number[]=[];
   for(let col=0;col<n&&pivots.length<m;col++){

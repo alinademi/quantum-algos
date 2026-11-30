@@ -1,12 +1,12 @@
 // Roots on the unit circle and the geometric-sum identity.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { c, add, expi } from '../quantum.ts';
 
 export function rootStudy(n: number, m: number) {
   if (!Number.isInteger(n) || n < 1 || n > 32)
-    throw new RangeError('N must be a whole number from 1 to 32.');
+    throw new InputError('N must be a whole number from 1 to 32.');
   if (!Number.isInteger(m) || Math.abs(m) > 1000000)
-    throw new RangeError('m must be a signed whole number between −1000000 and 1000000.');
+    throw new InputError('m must be a signed whole number between −1000000 and 1000000.');
   const mod = (k: number) => ((k % n) + n) % n;
   const roots = Array.from({ length: n }, (_, k) => expi(2 * Math.PI * k / n));
   // Reduce the exponent as an exact integer before evaluating the angle.
@@ -19,7 +19,7 @@ export function rootStudy(n: number, m: number) {
 const fmt = (x: number) => Number(x.toFixed(10)).toString();
 const ztext = (z: { re: number; im: number }) => fmt(z.re) + (z.im < 0 && fmt(z.im) !== '0' ? ' − ' : ' + ') + fmt(Math.abs(z.im)) + 'i';
 const integer = (s: string, name: string) => {
-  if (!/^[+-]?\d{1,7}$/.test(s.trim())) throw new RangeError(name + ' must be a signed whole number with at most seven digits.');
+  if (!/^[+-]?\d{1,7}$/.test(s.trim())) throw new InputError(name + ' must be a signed whole number with at most seven digits.');
   return Number(s);
 };
 

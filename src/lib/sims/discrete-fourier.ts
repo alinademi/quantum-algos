@@ -1,15 +1,15 @@
 // Normalized positive-exponent DFT and independent radix-two FFT.
 // Count only sum operations before normalization, with twiddle factors supplied.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { c, add, sub, mul, scale, expi, norm2, abs, type C } from '../quantum.ts';
 import { parseComplex, lengthSquared } from './vectors.ts';
 
 export const isPowerOfTwo = (n: number) => Number.isInteger(n) && n > 0 && Number.isInteger(Math.log2(n));
 
 function validate(x: C[]) {
-  if (x.length < 1 || x.length > 16) throw new RangeError('The list must have from 1 to 16 entries.');
+  if (x.length < 1 || x.length > 16) throw new InputError('The list must have from 1 to 16 entries.');
   if (x.some(z => !Number.isFinite(z.re) || !Number.isFinite(z.im)))
-    throw new RangeError('All parts must be finite numbers.');
+    throw new InputError('All parts must be finite numbers.');
 }
 
 export function directDFT(x: C[], inverse = false) {
@@ -29,7 +29,7 @@ export function directDFT(x: C[], inverse = false) {
 
 export function radixTwoFFT(x: C[], inverse = false) {
   validate(x);
-  if (!isPowerOfTwo(x.length)) throw new RangeError('The radix-two FFT needs a power-of-two length.');
+  if (!isPowerOfTwo(x.length)) throw new InputError('The radix-two FFT needs a power-of-two length.');
   let multiplies = 0, adds = 0;
   const sign = inverse ? -1 : 1;
   function recurse(v: C[]): C[] {
@@ -60,9 +60,9 @@ export const mathLab: MathLab = {
   ],
   run: ({ x }) => {
     const parts = x.split(',');
-    if (parts.length > 16) throw new RangeError('Enter at most 16 entries separated by commas.');
+    if (parts.length > 16) throw new InputError('Enter at most 16 entries separated by commas.');
     const exact = parts.map((value, j) => parseComplex(value, 'Entry ' + (j + 1)));
-    if (exact.flat().some(x => x < -100n || x > 100n)) throw new RangeError('All real and imaginary parts must be between −100 and 100.');
+    if (exact.flat().some(x => x < -100n || x > 100n)) throw new InputError('All real and imaginary parts must be between −100 and 100.');
     const input = exact.map(([re, im]) => c(Number(re), Number(im)));
     const dft = directDFT(input), back = directDFT(dft.values, true);
     const rows = [

@@ -1,22 +1,22 @@
 // Exact binomial tails and conservative integer-grid confidence limits.
 // All tail comparisons, including the decision threshold, use BigInt.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { formatFraction, type Rational } from './probability.ts';
 import { gcd, parseInteger } from './modular-arithmetic.ts';
 
 export const GRID = 1_000_000n;
 const MAX_SHOTS = 500;
 function fraction(num:bigint,den:bigint): Rational {
-  if(den<=0n)throw new Error('The denominator must be positive.');
+  if(den<=0n)throw new InputError('The denominator must be positive.');
   const d=gcd(num,den);
   return {num:num/d,den:den/d};
 }
 function checkCounts(n:number,k:number) {
-  if(!Number.isInteger(n)||n<1||n>MAX_SHOTS)throw new Error('Choose 1 to '+MAX_SHOTS+' shots.');
-  if(!Number.isInteger(k)||k<0||k>n)throw new Error('The count of ones must be a whole number from 0 to the shot count.');
+  if(!Number.isInteger(n)||n<1||n>MAX_SHOTS)throw new InputError('Choose 1 to '+MAX_SHOTS+' shots.');
+  if(!Number.isInteger(k)||k<0||k>n)throw new InputError('The count of ones must be a whole number from 0 to the shot count.');
 }
 function checkProbability(p:Rational) {
-  if(p.den<=0n||p.num<0n||p.num>p.den)throw new Error('The probability must be between 0 and 1.');
+  if(p.den<=0n||p.num<0n||p.num>p.den)throw new InputError('The probability must be between 0 and 1.');
 }
 export function parseProbability(text:string):Rational {
   const s=text.trim();
@@ -26,7 +26,7 @@ export function parseProbability(text:string):Rational {
   else if(d&&s!==''){
     const decimals=d[2]??'',den=10n**BigInt(decimals.length);
     p=fraction(BigInt(d[1]||'0')*den+BigInt(decimals||'0'),den);
-  }else throw new Error('Enter a probability as a fraction, such as 1/2, or a decimal with up to 8 places.');
+  }else throw new InputError('Enter a probability as a fraction, such as 1/2, or a decimal with up to 8 places.');
   checkProbability(p);return p;
 }
 
@@ -63,7 +63,7 @@ export function equalTailPValue(n:number,k:number,p0:Rational):Rational {
 
 export function confidenceInterval(n:number,k:number,alpha:Rational):{lower:bigint;upper:bigint;den:bigint} {
   checkCounts(n,k);checkProbability(alpha);
-  if(alpha.num===0n||alpha.num===alpha.den)throw new Error('The significance level must be strictly between 0 and 1.');
+  if(alpha.num===0n||alpha.num===alpha.den)throw new InputError('The significance level must be strictly between 0 and 1.');
   let lower=0n,upper=GRID;
   // For k>0 the upper tail increases strictly in p; bracket its root at alpha/2.
   if(k>0){

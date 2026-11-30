@@ -1,5 +1,5 @@
 // Polar coordinates and Euler's formula, compared to exact complex multiplication.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { type Gaussian, parseGaussian, mulGaussian, exactModulus, formatGaussian } from './complex-numbers.ts';
 
 export type Cartesian = { re: number; im: number };
@@ -17,7 +17,7 @@ export function toPolar(z: Gaussian): Polar {
 
 export function polarProduct(z: Gaussian, w: Gaussian) {
   if ([z.re, z.im, w.re, w.im].some(x => x < -100n || x > 100n))
-    throw new RangeError('Each real or imaginary part must be between −100 and 100.');
+    throw new InputError('Each real or imaginary part must be between −100 and 100.');
   const a = toPolar(z), b = toPolar(w);
   const product = mulGaussian(z, w);
   const p = toPolar(product);

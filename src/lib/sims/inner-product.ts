@@ -1,22 +1,22 @@
 // Exact standard inner products and symbolic normalization on integer complex vectors.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { columnText, lengthSquared, parseVector, sqrtExact, vectorAdd, vectorScale, zabs2, zadd, zconj, zmul, ztext, type ZComplex, type ZVector } from './vectors.ts';
 
 export function innerProduct(u: ZVector, v: ZVector): ZComplex {
-  if (!u.length || u.length !== v.length) throw new Error('Both vectors must have the same positive number of entries.');
+  if (!u.length || u.length !== v.length) throw new InputError('Both vectors must have the same positive number of entries.');
   return u.reduce<ZComplex>((z,a,j)=>zadd(z,zmul(zconj(a),v[j])),[0n,0n]);
 }
 
 /** For nonzero u, this is ||u||² times the component of v orthogonal to u. */
 export function orthogonalRemainder(u: ZVector, v: ZVector): ZComplex[] {
   const h=innerProduct(u,v), m=lengthSquared(u);
-  if (!m) throw new Error('The first vector must not be zero to take its orthogonal remainder.');
+  if (!m) throw new InputError('The first vector must not be zero to take its orthogonal remainder.');
   return vectorAdd(vectorScale([m,0n],v),vectorScale([-h[0],-h[1]],u));
 }
 
 /** Return nonzero, mutually orthogonal columns whose normalizations span u and v. */
 export function orthogonalColumns(u: ZVector, v: ZVector): ZVector[] {
-  if (!u.length || u.length !== v.length) throw new Error('Both vectors must have the same positive number of entries.');
+  if (!u.length || u.length !== v.length) throw new InputError('Both vectors must have the same positive number of entries.');
   if (!lengthSquared(u)) return lengthSquared(v)?[v]:[];
   const w=orthogonalRemainder(u,v);
   return lengthSquared(w)?[u,w]:[u];
@@ -24,7 +24,7 @@ export function orthogonalColumns(u: ZVector, v: ZVector): ZVector[] {
 
 export const normalizedColumnText=(v:ZVector):string=>{
   const n=lengthSquared(v);
-  if (!n) throw new Error('The zero vector cannot be normalized.');
+  if (!n) throw new InputError('The zero vector cannot be normalized.');
   return n===1n?columnText(v):columnText(v)+' / '+sqrtExact(n);
 };
 

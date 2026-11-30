@@ -1,13 +1,13 @@
 // Spherical coordinates in the Bloch convention: theta polar, phi azimuth.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 
 export type Point3 = [number, number, number];
 
 export function toCartesian(r: number, theta: number, phi: number): Point3 {
-  if (!Number.isFinite(r) || r < 0) throw new RangeError('Radius must be a finite nonnegative number.');
+  if (!Number.isFinite(r) || r < 0) throw new InputError('Radius must be a finite nonnegative number.');
   if (!Number.isFinite(theta) || theta < 0 || theta > Math.PI)
-    throw new RangeError('The polar angle must be from zero to pi radians.');
-  if (!Number.isFinite(phi)) throw new RangeError('Azimuth must be a finite angle.');
+    throw new InputError('The polar angle must be from zero to pi radians.');
+  if (!Number.isFinite(phi)) throw new InputError('Azimuth must be a finite angle.');
   if (r === 0) return [0, 0, 0];
   // Exact pole cases prevent trig rounding from producing a spurious azimuth.
   if (theta === 0) return [0, 0, r];
@@ -17,9 +17,9 @@ export function toCartesian(r: number, theta: number, phi: number): Point3 {
 }
 
 export function toSpherical([x, y, z]: Point3) {
-  if (![x, y, z].every(Number.isFinite)) throw new RangeError('Cartesian coordinates must be finite.');
+  if (![x, y, z].every(Number.isFinite)) throw new InputError('Cartesian coordinates must be finite.');
   const h = Math.hypot(x, y), r = Math.hypot(h, z);
-  if (!Number.isFinite(r)) throw new RangeError('The radius is too large to represent.');
+  if (!Number.isFinite(r)) throw new InputError('The radius is too large to represent.');
   if (r === 0) return { r, theta: null, phi: null };
   const a = h === 0 ? null : Math.atan2(y, x);
   const wrapped = a === null ? null : a < 0 ? a + 2 * Math.PI : a;
@@ -39,9 +39,9 @@ const angle = (a: number | null, azimuth = false) => {
 
 function decimal(s: string, label: string, low: number, high: number) {
   if (!/^[+-]?(?:\d{1,4}(?:\.\d{0,6})?|\.\d{1,6})$/.test(s.trim()))
-    throw new RangeError(label + ' must be a decimal number with at most six decimal places.');
+    throw new InputError(label + ' must be a decimal number with at most six decimal places.');
   const n = Number(s);
-  if (!Number.isFinite(n) || n < low || n > high) throw new RangeError(label + ' must be between ' + low + ' and ' + high + '.');
+  if (!Number.isFinite(n) || n < low || n > high) throw new InputError(label + ' must be between ' + low + ' and ' + high + '.');
   return n;
 }
 

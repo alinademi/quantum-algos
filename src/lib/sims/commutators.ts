@@ -1,5 +1,5 @@
 // Exact calculations with complex integer matrix entries.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { type G, type GMatrix, g, gadd, gmul, adjoint, multiply, parseGaussianMatrix, formatMatrix } from './conjugate-transpose.ts';
 
 const eq = (a: G, b: G): boolean => a.re === b.re && a.im === b.im;
@@ -11,7 +11,7 @@ export const equalMatrices = (a: GMatrix, b: GMatrix): boolean =>
 
 export function commutators(a: GMatrix, b: GMatrix) {
   if (!square(a) || !square(b) || a.length !== b.length)
-    throw new Error('A and B must be square matrices of the same size.');
+    throw new InputError('A and B must be square matrices of the same size.');
   const ab = multiply(a,b), ba = multiply(b,a);
   const commutator = ab.map((r,i) => r.map((z,j) => sub(z,ba[i][j])));
   const anticommutator = ab.map((r,i) => r.map((z,j) => gadd(z,ba[i][j])));
@@ -25,9 +25,9 @@ export function commutators(a: GMatrix, b: GMatrix) {
  * Check this by cross multiplication, so no approximate division is needed. */
 export function isEigenvector(a: GMatrix, v: GMatrix): boolean {
   if (!square(a) || v.length !== a.length || v.some(r => r.length !== 1))
-    throw new Error('Enter a column vector with as many entries as the matrix has rows.');
+    throw new InputError('Enter a column vector with as many entries as the matrix has rows.');
   const pivot = v.findIndex(r => !eq(r[0],g(0n)));
-  if (pivot < 0) throw new Error('The zero vector is not an eigenvector.');
+  if (pivot < 0) throw new InputError('The zero vector is not an eigenvector.');
   const av = multiply(a,v);
   return av.every((row,i) => eq(gmul(row[0],v[pivot][0]),gmul(v[i][0],av[pivot][0])));
 }

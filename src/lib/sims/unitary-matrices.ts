@@ -1,13 +1,13 @@
 // Check a rational complex matrix exactly using a Gaussian integer numerator A.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { type G, type GMatrix, adjoint, multiply, g, formatG, formatMatrix, parseGaussianMatrix } from './conjugate-transpose.ts';
 
 export function unitaryStudy(a: GMatrix, d: bigint, x: GMatrix, y: GMatrix) {
-  if (d <= 0n) throw new RangeError('The common denominator must be a positive whole number.');
+  if (d <= 0n) throw new InputError('The common denominator must be a positive whole number.');
   const n = a.length;
-  if (!n || a.some(row => row.length !== n)) throw new RangeError('Matrix U must be square.');
+  if (!n || a.some(row => row.length !== n)) throw new InputError('Matrix U must be square.');
   if (x.length !== n || y.length !== n || [...x, ...y].some(row => row.length !== 1))
-    throw new RangeError('Enter each vector as a column with the same number of rows as U.');
+    throw new InputError('Enter each vector as a column with the same number of rows as U.');
   const dagger = adjoint(a), gram = multiply(dagger, a), d2 = d * d;
   const unitary = gram.every((row, i) => row.every((z, j) => z.re === (i === j ? d2 : 0n) && z.im === 0n));
   const ax = multiply(a, x), ay = multiply(a, y), restored = multiply(dagger, ax);
@@ -32,7 +32,7 @@ export const mathLab: MathLab = {
   ],
   run: ({ a, d, x, y }) => {
     if (!/^\d{1,4}$/.test(d.trim()) || BigInt(d) < 1n || BigInt(d) > 1000n)
-      throw new RangeError('Enter a whole denominator from 1 to 1000.');
+      throw new InputError('Enter a whole denominator from 1 to 1000.');
     const A = parseGaussianMatrix(a), X = parseGaussianMatrix(x), Y = parseGaussianMatrix(y), D = BigInt(d);
     const s = unitaryStudy(A, D, X, Y);
     return [

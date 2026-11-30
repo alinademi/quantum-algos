@@ -1,5 +1,5 @@
 // Basis changes on real 2D vectors and linear maps with exact rational readouts.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { type IntMatrix, type Fraction, fraction, parseMatrix2, inverse2, matrixVector } from './matrices.ts';
 import { parseInteger } from './vectors.ts';
 
@@ -13,16 +13,16 @@ const mul = (a:Fraction,b:Fraction)=>fraction(a.numerator*b.numerator,a.denomina
 export function rationalProduct(a:RationalMatrix,b:RationalMatrix):RationalMatrix {
   const n=a[0]?.length??0,m=b[0]?.length??0;
   if(!n || !m || a.some(row=>row.length!==n) || b.some(row=>row.length!==m) || n!==b.length)
-    throw new Error('Matrix rows must have equal lengths, and the first matrix columns must match the second matrix rows.');
+    throw new InputError('Matrix rows must have equal lengths, and the first matrix columns must match the second matrix rows.');
   return a.map(row=>Array.from({length:m},(_,j)=>row.reduce((sum,x,k)=>add(sum,mul(x,b[k][j])),zero)));
 }
 
 export function basisChange(a:IntMatrix,p:IntMatrix,q:IntMatrix,x:bigint[]) {
   if(a.length!==2 || a.some(row=>row.length!==2) || x.length!==2)
-    throw new Error('Use a 2 by 2 map and a vector of two entries.');
+    throw new InputError('Use a 2 by 2 map and a vector of two entries.');
   const pinv=inverse2(p),qinv=inverse2(q);
-  if(!pinv) throw new Error('The new input basis P is singular. Its two columns must be linearly independent.');
-  if(!qinv) throw new Error('The new output basis Q is singular. Its two columns must be linearly independent.');
+  if(!pinv) throw new InputError('The new input basis P is singular. Its two columns must be linearly independent.');
+  if(!qinv) throw new InputError('The new output basis Q is singular. Its two columns must be linearly independent.');
   const A=asRational(a),P=asRational(p),Q=asRational(q);
   const xNew=rationalProduct(pinv,column(x));
   const yOld=column(matrixVector(a,x));
@@ -52,7 +52,7 @@ export const mathLab:MathLab={
   run:({a,p,q,x})=>{
     const A=parseMatrix2(a,'Map A'),P=parseMatrix2(p,'Basis P'),Q=parseMatrix2(q,'Basis Q');
     const entries=x.split(',');
-    if(entries.length!==2) throw new Error('Enter two whole-number vector entries separated by a comma.');
+    if(entries.length!==2) throw new InputError('Enter two whole-number vector entries separated by a comma.');
     const v=entries.map((s,i)=>parseInteger(s,'Vector entry '+(i+1)));
     const r=basisChange(A,P,Q,v);
     return [

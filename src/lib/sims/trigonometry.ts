@@ -1,14 +1,14 @@
 // A signed angle and its point on the real unit circle.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 
 export function angleDetails(value: string, unit: string) {
   const limit = unit === 'degrees' ? 720 : unit === 'radians' ? 4 * Math.PI : 0;
-  if (!limit) throw new RangeError('Choose degrees or radians.');
+  if (!limit) throw new InputError('Choose degrees or radians.');
   if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value.trim()))
-    throw new RangeError('Enter a real number for the angle.');
+    throw new InputError('Enter a real number for the angle.');
   const input = Number(value);
   if (!Number.isFinite(input) || Math.abs(input) > limit)
-    throw new RangeError('Use an angle no larger than two full turns in either direction.');
+    throw new InputError('Use an angle no larger than two full turns in either direction.');
   const theta = unit === 'degrees' ? input * Math.PI / 180 : input;
   const degrees = unit === 'degrees' ? input : input * 180 / Math.PI;
   const cos = Math.cos(theta), sin = Math.sin(theta);

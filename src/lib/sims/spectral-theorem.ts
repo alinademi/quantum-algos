@@ -1,15 +1,15 @@
 // Two-by-two normal matrices with Gaussian integer entries. Normality is exact;
 // eigenvalues, projectors and normalized eigenvectors use bounded floating arithmetic.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { adjoint, multiply, parseGaussianMatrix, formatMatrix, type GMatrix } from './conjugate-transpose.ts';
 import { c, add, sub, mul, scale, conj, abs, matMul, dagger, I, type C, type Matrix } from '../quantum.ts';
 
 export const spectralTolerance=1e-8;
 
 function checkShape(a:GMatrix):void {
-  if(a.length!==2 || a.some(r=>r.length!==2)) throw new Error('Enter a 2 by 2 matrix.');
+  if(a.length!==2 || a.some(r=>r.length!==2)) throw new InputError('Enter a 2 by 2 matrix.');
   if(a.flat().some(z=>z.re < -100n || z.re > 100n || z.im < -100n || z.im > 100n))
-    throw new Error('Keep each real and imaginary part between -100 and 100.');
+    throw new InputError('Keep each real and imaginary part between -100 and 100.');
 }
 export function parseSpectralMatrix(text:string):GMatrix {
   const a=parseGaussianMatrix(text);

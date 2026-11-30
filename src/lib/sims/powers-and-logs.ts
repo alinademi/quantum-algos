@@ -1,6 +1,6 @@
 // Exact integer powers and capacity. The displayed real log is a numerical
 // approximation; it is never used to decide the minimum number of bits.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 
 export const MAX_BITS = 256;
 export const LOG_TOL = 1e-6;
@@ -8,22 +8,22 @@ export const MAX_PATTERNS = 1n << BigInt(MAX_BITS);
 
 function parseCount(s: string, max: bigint, label: string, allowZero: boolean): bigint {
   if (!/^\d+$/.test(s) || s.length > String(max).length)
-    throw new Error('Enter a whole number for ' + label + '.');
+    throw new InputError('Enter a whole number for ' + label + '.');
   const value = BigInt(s);
   if (value > max || (!allowZero && value === 0n))
-    throw new Error(label + ' must be from ' + (allowZero ? '0' : '1') + ' to ' + String(max) + '.');
+    throw new InputError(label + ' must be from ' + (allowZero ? '0' : '1') + ' to ' + String(max) + '.');
   return value;
 }
 
 export function patternCount(n: number): bigint {
   if (!Number.isInteger(n) || n < 0 || n > MAX_BITS)
-    throw new Error('Number of bits must be a whole number from 0 to 256.');
+    throw new InputError('Number of bits must be a whole number from 0 to 256.');
   return 1n << BigInt(n);
 }
 
 export function logBounds(m: bigint): { floor: number; ceil: number; exact: boolean } {
   if (typeof m !== 'bigint' || m < 1n || m > MAX_PATTERNS)
-    throw new Error('Choose a positive whole number of patterns, at most 2^256.');
+    throw new InputError('Choose a positive whole number of patterns, at most 2^256.');
   let floor = 0, capacity = 1n;
   while (capacity * 2n <= m) {
     capacity *= 2n;

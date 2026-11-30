@@ -1,4 +1,4 @@
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 
 // Gaussian integers (complex numbers with integer real and imaginary parts).
 export type G = { re: bigint; im: bigint };
@@ -10,21 +10,21 @@ export const gconj = (a: G): G => g(a.re, -a.im);
 
 function shape(matrix: GMatrix): [number, number] {
   if (!matrix.length || !matrix[0].length || matrix.some(row => row.length !== matrix[0].length))
-    throw new Error('A matrix must have at least one row and column, with every row the same length.');
+    throw new InputError('A matrix must have at least one row and column, with every row the same length.');
   return [matrix.length, matrix[0].length];
 }
 
 export function parseGaussianMatrix(text: string): GMatrix {
-  if (text.length > 200) throw new Error('Use at most three rows and three columns.');
+  if (text.length > 200) throw new InputError('Use at most three rows and three columns.');
   const rows = text.trim().split(';').map(row => row.trim().split(/\s+/).map(entry => {
-    if (!/^[+-]?\d+(?:,[+-]?\d+)?$/.test(entry)) throw new Error('Enter whole numbers, or real,imaginary pairs like 2,-1.');
+    if (!/^[+-]?\d+(?:,[+-]?\d+)?$/.test(entry)) throw new InputError('Enter whole numbers, or real,imaginary pairs like 2,-1.');
     const [r, im = 0n] = entry.split(',').map(BigInt);
     if (r < -1000n || r > 1000n || im < -1000n || im > 1000n)
-      throw new Error('Keep each real and imaginary part between -1000 and 1000.');
+      throw new InputError('Keep each real and imaginary part between -1000 and 1000.');
     return g(r, im);
   }));
   const [m, n] = shape(rows);
-  if (m > 3 || n > 3) throw new Error('Use at most three rows and three columns.');
+  if (m > 3 || n > 3) throw new InputError('Use at most three rows and three columns.');
   return rows;
 }
 
@@ -34,7 +34,7 @@ export function adjoint(matrix: GMatrix): GMatrix {
 }
 export function multiply(a: GMatrix, b: GMatrix): GMatrix {
   const [, n] = shape(a), [p, q] = shape(b);
-  if (n !== p) throw new Error('A must have as many columns as B has rows for their product.');
+  if (n !== p) throw new InputError('A must have as many columns as B has rows for their product.');
   return a.map(row => Array.from({ length: q }, (_, j) => row.reduce((sum, z, k) => gadd(sum, gmul(z, b[k][j])), g(0n))));
 }
 

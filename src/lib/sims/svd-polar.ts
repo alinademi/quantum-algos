@@ -1,6 +1,6 @@
 // Bounded Gaussian integer inputs. The Gram matrix and its determinant are exact,
 // while singular values and vectors use floating arithmetic with stated tolerance.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { g, adjoint, multiply, parseGaussianMatrix, type GMatrix } from './conjugate-transpose.ts';
 import { c, conj, scale, mul, inner, matMul, matVec, dagger, abs, I, type C, type Matrix } from '../quantum.ts';
 import { toNumeric, formatApprox, formatApproxMatrix } from './spectral-theorem.ts';
@@ -9,9 +9,9 @@ export const svdTolerance=1e-8;
 function checkShape(a:GMatrix):[number,number]{
   const m=a.length,n=a[0]?.length??0;
   if(m<1||n<1||m>3||n>3||a.some(row=>row.length!==n)||Math.min(m,n)>2)
-    throw new Error('Use one to three rows and columns, with at most two in the smaller dimension.');
+    throw new InputError('Use one to three rows and columns, with at most two in the smaller dimension.');
   if(a.flat().some(z=>z.re < -100n||z.re > 100n||z.im < -100n||z.im > 100n))
-    throw new Error('Keep each real and imaginary part between -100 and 100.');
+    throw new InputError('Keep each real and imaginary part between -100 and 100.');
   return [m,n];
 }
 export function parseSvdMatrix(text:string):GMatrix{
@@ -64,7 +64,7 @@ function principalVector(gram:GMatrix,s1:number):C[]{
 
 export function svd2(a:GMatrix){
   const [m,n]=checkShape(a);
-  if(m!==2||n!==2)throw new Error('This decomposition calculator needs a 2 by 2 matrix.');
+  if(m!==2||n!==2)throw new InputError('This decomposition calculator needs a 2 by 2 matrix.');
   const gram=multiply(adjoint(a),a),[first,second]=gramValues(gram), sigma=diagonal(first,second);
   const rank=Number(first>0)+Number(second>0), v1=principalVector(gram,first);
   const v2=perpendicular(v1),v=columns(v1,v2);

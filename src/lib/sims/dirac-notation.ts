@@ -1,5 +1,5 @@
 // Exact bra/ket conversion for complex integer coordinates; normalization is symbolic.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { parseComplex, zconj, ztext, columnText, lengthSquared, sqrtExact, type ZVector, type ZComplex } from './vectors.ts';
 
 export const bra = (v: ZVector): ZComplex[] => v.map(zconj);
@@ -7,7 +7,7 @@ export const rowText = (v: ZVector): string => '[' + v.map(ztext).join(', ') + '
 const divide = (text:string,denominator:string):string => denominator==='1'?text:text+' / '+denominator;
 
 export function diracReadout(v: ZVector) {
-  if(v.length!==2) throw new Error('This lab uses two entries for a single qubit.');
+  if(v.length!==2) throw new InputError('This lab uses two entries for a single qubit.');
   const b=bra(v), norm2=lengthSquared(v);
   const denominator=sqrtExact(norm2);
   return {

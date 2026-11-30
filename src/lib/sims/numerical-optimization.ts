@@ -1,4 +1,4 @@
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { fraction } from './matrices.ts';
 import type { Fraction } from './matrices.ts';
 import { fractionText } from './derivatives.ts';
@@ -6,9 +6,9 @@ import { fractionText } from './derivatives.ts';
 export type Objective='quadratic'|'unequal-wells';
 export function parseRational(text:string,label:string):Fraction{
   const parts=text.trim().match(/^([+-]?\d{1,4})(?:\/(\d{1,4}))?$/);
-  if(!parts)throw new Error(label+': enter a whole number or fraction like 1/4.');
+  if(!parts)throw new InputError(label+': enter a whole number or fraction like 1/4.');
   const n=BigInt(parts[1]),d=BigInt(parts[2]??'1');
-  if(n<-1000n||n>1000n||d<1n||d>1000n)throw new Error(label+': use a numerator from -1000 to 1000 and a positive denominator up to 1000.');
+  if(n<-1000n||n>1000n||d<1n||d>1000n)throw new InputError(label+': use a numerator from -1000 to 1000 and a positive denominator up to 1000.');
   return fraction(n,d);
 }
 const add=(a:Fraction,b:Fraction):Fraction=>fraction(a.numerator*b.denominator+b.numerator*a.denominator,a.denominator*b.denominator);
@@ -19,15 +19,15 @@ const compare=(a:Fraction,b:Fraction):bigint=>a.numerator*b.denominator-b.numera
 export function cost(kind:Objective,{numerator:p,denominator:q}:Fraction):Fraction{
   if(kind==='quadratic')return fraction(p*p,q*q);
   if(kind==='unequal-wells')return fraction(3n*p**4n-16n*p**3n*q+18n*p*p*q*q,q**4n);
-  throw new Error('Choose a listed cost.');
+  throw new InputError('Choose a listed cost.');
 }
 export function slope(kind:Objective,{numerator:p,denominator:q}:Fraction):Fraction{
   if(kind==='quadratic')return fraction(2n*p,q);
   if(kind==='unequal-wells')return fraction(12n*p*(p-q)*(p-3n*q),q**3n);
-  throw new Error('Choose a listed cost.');
+  throw new InputError('Choose a listed cost.');
 }
 export function gradientStep(kind:Objective,x:Fraction,eta:Fraction,error:Fraction){
-  if(eta.numerator<=0n)throw new Error('Choose a positive step size.');
+  if(eta.numerator<=0n)throw new InputError('Choose a positive step size.');
   const trueSlope=slope(kind,x),estimatedSlope=add(trueSlope,error);
   const next=subtract(x,scale(eta,estimatedSlope)),before=cost(kind,x),after=cost(kind,next);
   const change=compare(after,before);

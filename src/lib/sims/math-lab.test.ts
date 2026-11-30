@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { defaults, runMathLab, calculationError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, calculationError, InputError, type MathLab } from './math-lab.ts';
 
 const lab: MathLab = {
   controls: [
@@ -11,7 +11,7 @@ const lab: MathLab = {
     ] },
   ],
   run: values => {
-    if (!/^\d+$/.test(values.n)) throw new RangeError('Enter a whole number for Count.');
+    if (!/^\d+$/.test(values.n)) throw new InputError('Enter a whole number for Count.');
     return [{ label: 'Answer', value: String(BigInt(values.n) * (values.operation === 'double' ? 2n : 3n)) }];
   },
 };
@@ -36,6 +36,9 @@ test('a lab must define distinct controls, valid defaults and meaningful rows', 
   assert.throws(() => defaults({ ...lab, controls: [{ ...lab.controls[1], initial: 'square' }] }), /starting value/);
   assert.throws(() => runMathLab({ ...lab, run: () => [] }, defaults(lab)), /did not return results/);
   assert.throws(() => runMathLab({ ...lab, run: () => [{ label: ' ', value: '1' }] }, defaults(lab)), /did not return results/);
-  assert.equal(calculationError(new RangeError('Use a real number.')), 'Use a real number.');
+  assert.match(calculationError(new TypeError('Internal bug details')), /^Could not finish/);
+  assert.match(calculationError(new Error('Internal bug details')), /^Could not finish/);
+  assert.equal(calculationError(new InputError('Use a real number.')), 'Use a real number.');
+  assert.match(calculationError(new RangeError('Internal range error')), /^Could not finish/);
   assert.match(calculationError(undefined), /Check your inputs/);
 });

@@ -1,18 +1,18 @@
 // Exact simple continued fractions of rational numbers and nearest bounded fractions.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { absInteger, mod, parseInteger } from './modular-arithmetic.ts';
 import { fraction, type Fraction } from './matrices.ts';
 
 export const MAX_DENOMINATOR = 10_000n;
 
 export function floorDiv(a: bigint, b: bigint): bigint {
-  if (b <= 0n) throw new Error('The divisor must be positive.');
+  if (b <= 0n) throw new InputError('The divisor must be positive.');
   return (a - mod(a, b)) / b;
 }
 
 /** The canonical finite expansion, using floor even for negative inputs. */
 export function continuedFraction(num: bigint, den: bigint): bigint[] {
-  if (den <= 0n) throw new Error('The denominator must be positive.');
+  if (den <= 0n) throw new InputError('The denominator must be positive.');
   const coefficients: bigint[] = [];
   while (den !== 0n) {
     const a = floorDiv(num, den);
@@ -25,7 +25,7 @@ export function continuedFraction(num: bigint, den: bigint): bigint[] {
 
 export function convergents(coefficients: readonly bigint[]): Fraction[] {
   if (!coefficients.length || coefficients.slice(1).some(a => a <= 0n))
-    throw new Error('Give a first integer and then only positive integers.');
+    throw new InputError('Give a first integer and then only positive integers.');
   let pn2 = 0n, pn1 = 1n, qn2 = 1n, qn1 = 0n;
   return coefficients.map(a => {
     const p = a * pn1 + pn2, q = a * qn1 + qn2;
@@ -39,9 +39,9 @@ export function convergents(coefficients: readonly bigint[]): Fraction[] {
  * Compare absolute errors by cross-products and resolve ties deterministically.
  */
 export function closestFraction(num: bigint, den: bigint, limit: bigint): Fraction {
-  if (den <= 0n) throw new Error('The denominator must be positive.');
+  if (den <= 0n) throw new InputError('The denominator must be positive.');
   if (limit < 1n || limit > MAX_DENOMINATOR)
-    throw new Error('The largest allowed denominator must be from 1 to 10000.');
+    throw new InputError('The largest allowed denominator must be from 1 to 10000.');
   let best = fraction(floorDiv(num, den), 1n);
   const error = (f: Fraction) => absInteger(num * f.denominator - f.numerator * den);
   for (let q = 1n; q <= limit; q++) {

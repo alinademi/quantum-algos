@@ -1,23 +1,23 @@
 // Axis-angle SU(2) matrices and the corresponding 3D rotations.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { c, mul, sub, expi, abs, matMul, dagger, matVec, fromBloch, bloch, type Matrix, type C } from '../quantum.ts';
 import type { Point3 } from './spherical-coordinates.ts';
 
 export function normalizeAxis(axis: Point3): Point3 {
-  if (!axis.every(Number.isFinite)) throw new RangeError('Axis coordinates must be finite numbers.');
+  if (!axis.every(Number.isFinite)) throw new InputError('Axis coordinates must be finite numbers.');
   const length = Math.hypot(...axis);
-  if (length <= 0 || !Number.isFinite(length)) throw new RangeError('The rotation axis needs a finite, nonzero length.');
+  if (length <= 0 || !Number.isFinite(length)) throw new InputError('The rotation axis needs a finite, nonzero length.');
   return axis.map(x => x / length) as Point3;
 }
 
 export function su2Matrix(axis: Point3, alpha: number): Matrix {
-  if (!Number.isFinite(alpha)) throw new RangeError('The rotation angle must be finite.');
+  if (!Number.isFinite(alpha)) throw new InputError('The rotation angle must be finite.');
   const [x, y, z] = normalizeAxis(axis), p = Math.cos(alpha / 2), s = Math.sin(alpha / 2);
   return [[c(p, -s*z), c(-s*y, -s*x)], [c(s*y, -s*x), c(p, s*z)]];
 }
 
 export function rotateVector(axis: Point3, alpha: number, r: Point3): Point3 {
-  if (!Number.isFinite(alpha) || !r.every(Number.isFinite)) throw new RangeError('Angle and vector coordinates must be finite.');
+  if (!Number.isFinite(alpha) || !r.every(Number.isFinite)) throw new InputError('Angle and vector coordinates must be finite.');
   const n = normalizeAxis(axis), [x, y, z] = n, [a, b, d] = r;
   const dot = x*a + y*b + z*d;
   const cross: Point3 = [y*d-z*b, z*a-x*d, x*b-y*a];
@@ -30,7 +30,7 @@ export const withPhase = (u: Matrix, gamma: number): Matrix => u.map(row => row.
 
 export function rotationStudy(axis: Point3, alpha: number, theta: number, phi: number, gamma: number) {
   if (!Number.isFinite(theta) || theta < 0 || theta > Math.PI || !Number.isFinite(phi) || !Number.isFinite(gamma))
-    throw new RangeError('The initial polar angle must be from 0 to pi; azimuth and phase must be finite.');
+    throw new InputError('The initial polar angle must be from 0 to pi; azimuth and phase must be finite.');
   const n = normalizeAxis(axis), v = su2Matrix(axis, alpha), u = withPhase(v, gamma);
   const start = fromBloch(theta, phi), r = bloch(start), transformedV = matVec(v, start), transformedU = matVec(u, start);
   const rV = bloch(transformedV), rU = bloch(transformedU), rRot = rotateVector(axis, alpha, r);
@@ -49,9 +49,9 @@ const radians = (d:number) => d/180*Math.PI;
 
 function number(text:string, label:string, low:number, high:number) {
   if (!/^[+-]?(?:\d{1,4}(?:\.\d{0,6})?|\.\d{1,6})$/.test(text.trim()))
-    throw new RangeError(label+' must be a decimal number with at most six decimal places.');
+    throw new InputError(label+' must be a decimal number with at most six decimal places.');
   const n=Number(text);
-  if (!Number.isFinite(n)||n<low||n>high) throw new RangeError(label+' must be between '+low+' and '+high+'.');
+  if (!Number.isFinite(n)||n<low||n>high) throw new InputError(label+' must be between '+low+' and '+high+'.');
   return n;
 }
 
@@ -65,7 +65,7 @@ export const mathLab:MathLab={
   ],
   run: values=>{
     const coords=values.axis.split(',');
-    if (coords.length!==3) throw new RangeError('Enter exactly three axis coordinates separated by commas.');
+    if (coords.length!==3) throw new InputError('Enter exactly three axis coordinates separated by commas.');
     const axis=coords.map((x,j)=>number(x,'Axis coordinate '+(j+1),-100,100)) as Point3;
     const a=radians(number(values.alpha,'Rotation angle',-720,720)), t=radians(number(values.theta,'Polar angle',0,180)),
       p=radians(number(values.phi,'Azimuth',-720,720)), g=radians(number(values.gamma,'Global phase',-720,720));

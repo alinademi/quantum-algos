@@ -1,5 +1,5 @@
 // Spectral matrix functions for the two-dimensional examples in this lesson.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { multiply, formatMatrix, type GMatrix } from './conjugate-transpose.ts';
 import { c, expi, mul, I, X, type C, type Matrix } from '../quantum.ts';
 import { parseSpectralMatrix, spectralDecomposition, isHermitian, matrixSum, scaleMatrix, formatApproxMatrix, type Spectrum } from './spectral-theorem.ts';
@@ -11,28 +11,28 @@ export function applySpectralFunction(s:Spectrum,f:(z:C)=>C):Matrix {
 
 export function matrixFunction(a:GMatrix,f:(z:C)=>C):Matrix {
   const s=spectralDecomposition(a);
-  if(!s)throw new Error('This spectral calculation requires a normal matrix (AA† = A†A).');
+  if(!s)throw new InputError('This spectral calculation requires a normal matrix (AA† = A†A).');
   return applySpectralFunction(s,f);
 }
 
 export function timeEvolution(h:GMatrix,t:number):Matrix {
-  if(!isHermitian(h))throw new Error('For this time evolution, H must equal its conjugate transpose.');
-  if(!Number.isFinite(t)||Math.abs(t)>10)throw new Error('Enter a time between -10 and 10.');
+  if(!isHermitian(h))throw new InputError('For this time evolution, H must equal its conjugate transpose.');
+  if(!Number.isFinite(t)||Math.abs(t)>10)throw new InputError('Enter a time between -10 and 10.');
   // Hermitian eigenvalues are real. Their computed imaginary parts are roundoff.
   return matrixFunction(h,z=>expi(-t*z.re));
 }
 
 export function pauliXExponential(theta:number):Matrix {
-  if(!Number.isFinite(theta))throw new Error('The angle must be finite.');
+  if(!Number.isFinite(theta))throw new InputError('The angle must be finite.');
   return matrixSum(scaleMatrix(c(Math.cos(theta)),I),scaleMatrix(c(0,Math.sin(theta)),X));
 }
 
 function timeInput(s:string):number {
   const text=s.trim();
   if(text.length>24||!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(text))
-    throw new Error('Enter a decimal number for time.');
+    throw new InputError('Enter a decimal number for time.');
   const t=Number(text);
-  if(!Number.isFinite(t)||Math.abs(t)>10)throw new Error('Enter a time between -10 and 10.');
+  if(!Number.isFinite(t)||Math.abs(t)>10)throw new InputError('Enter a time between -10 and 10.');
   return t;
 }
 

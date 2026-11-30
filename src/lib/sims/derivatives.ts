@@ -1,4 +1,4 @@
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { fraction } from './matrices.ts';
 import type { Fraction } from './matrices.ts';
 import { parseInteger } from './vectors.ts';
@@ -7,8 +7,8 @@ export const fractionText=({numerator:n,denominator:d}:Fraction):string=>d===1n?
 const magnitude=(n:bigint)=>n<0n?-n:n;
 export type Curve='square'|'absolute';
 export function differenceRates(curve:Curve,x:bigint,k:bigint){
-  if(k<=0n)throw new Error('The step denominator must be positive.');
-  if(curve!=='square'&&curve!=='absolute')throw new Error('Choose a listed curve.');
+  if(k<=0n)throw new InputError('The step denominator must be positive.');
+  if(curve!=='square'&&curve!=='absolute')throw new InputError('Choose a listed curve.');
   // Evaluate at x and x ± 1/k with common denominator k² (or k for |x|).
   const base=x*k, at=(n:bigint)=>curve==='square'?n*n:magnitude(n), denom=curve==='square'?k:1n;
   const left=fraction(at(base)-at(base-1n),denom);

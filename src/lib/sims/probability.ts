@@ -1,6 +1,6 @@
 // A finite distribution of pairs of bits, using exact integer ticket weights.
 // Every displayed probability and moment is a rational number.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 
 export type Rational = { num: bigint; den: bigint };
 export type Weights = readonly [bigint, bigint, bigint, bigint];
@@ -13,16 +13,16 @@ function fraction(num: bigint, den: bigint): Rational {
 
 function parseWeight(value: string, label: string): bigint {
   if (!/^\d{1,7}$/.test(value) || BigInt(value) > MAX_WEIGHT)
-    throw new Error('Enter a whole number from 0 to 1000000 for ' + label + '.');
+    throw new InputError('Enter a whole number from 0 to 1000000 for ' + label + '.');
   return BigInt(value);
 }
 
 export function pairDistribution(weights: Weights) {
   if (weights.length !== 4 || weights.some(w => typeof w !== 'bigint' || w < 0n || w > MAX_WEIGHT))
-    throw new Error('Use four whole ticket counts from 0 to 1000000.');
+    throw new InputError('Use four whole ticket counts from 0 to 1000000.');
   const [w00, w01, w10, w11] = weights;
   const total = w00 + w01 + w10 + w11;
-  if (total === 0n) throw new Error('Add at least one ticket so there is something to draw.');
+  if (total === 0n) throw new InputError('Add at least one ticket so there is something to draw.');
   const a = w10 + w11, b = w01 + w11;
   const firstMoment = w01 + w10 + 2n * w11;
   const secondMoment = w01 + w10 + 4n * w11;

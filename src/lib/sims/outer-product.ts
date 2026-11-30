@@ -1,15 +1,15 @@
 // Exact rectangular outer products and sums of rank-one matrices.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { columnText, parseVector, vectorScale, zadd, zconj, zmul, ztext, type ZComplex, type ZVector } from './vectors.ts';
 import { innerProduct } from './inner-product.ts';
 
 export function outerProduct(a: ZVector, b: ZVector): ZComplex[][] {
-  if (!a.length || !b.length) throw new Error('Each vector needs at least one entry.');
+  if (!a.length || !b.length) throw new InputError('Each vector needs at least one entry.');
   return a.map(x=>b.map(y=>zmul(x,zconj(y))));
 }
 
 export function outerAction(a: ZVector, b:ZVector, x:ZVector): ZComplex[] {
-  if (!a.length) throw new Error('Vector a needs at least one entry.');
+  if (!a.length) throw new InputError('Vector a needs at least one entry.');
   return vectorScale(innerProduct(b,x),a);
 }
 
@@ -23,7 +23,7 @@ export const basisCases = {
 type BasisCase = keyof typeof basisCases;
 /** Each column stands for the listed numerator divided by sqrt(divisor). */
 export function basisSum(key:string): {columns: ZVector[]; sum: ZComplex[][]; divisor: bigint; identity:boolean} {
-  if (!Object.hasOwn(basisCases,key)) throw new Error('Choose one of the listed bases.');
+  if (!Object.hasOwn(basisCases,key)) throw new InputError('Choose one of the listed bases.');
   const {columns,divisor}=basisCases[key as BasisCase];
   const matrices=columns.map(v=>outerProduct(v,v));
   const sum=matrices[0].map((row,j)=>row.map((z,k)=>zadd(z,matrices[1][j][k])));

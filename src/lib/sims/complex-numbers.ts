@@ -1,11 +1,11 @@
 // Integer-coordinate complex numbers, with exact arithmetic for the calculator.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 
 export type Gaussian = { re: bigint; im: bigint };
 
 export function parseGaussian(text: string, label: string): Gaussian {
   const match = /^\s*([+-]?\d{1,12})\s*,\s*([+-]?\d{1,12})\s*$/.exec(text);
-  if (!match) throw new RangeError('Enter ' + label + ' as real, imaginary, using two integers of up to 12 digits.');
+  if (!match) throw new InputError('Enter ' + label + ' as real, imaginary, using two integers of up to 12 digits.');
   return { re: BigInt(match[1]), im: BigInt(match[2]) };
 }
 

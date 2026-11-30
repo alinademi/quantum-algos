@@ -1,10 +1,10 @@
 // Kronecker products of matrices and column vectors with exact complex integers.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { type GMatrix, gmul, multiply, parseGaussianMatrix, formatMatrix, formatG } from './conjugate-transpose.ts';
 
 function shape(a: GMatrix): [number,number] {
   if(!a.length || !a[0].length || a.some(row=>row.length!==a[0].length))
-    throw new Error('Each matrix needs at least one row and column, with equal row lengths.');
+    throw new InputError('Each matrix needs at least one row and column, with equal row lengths.');
   return [a.length,a[0].length];
 }
 
@@ -17,7 +17,7 @@ export function kronecker(a:GMatrix,b:GMatrix):GMatrix {
 
 export function vectorTensor(a:GMatrix,b:GMatrix):GMatrix {
   const [,m]=shape(a),[,n]=shape(b);
-  if(m!==1 || n!==1) throw new Error('Both vectors must be columns (one entry per row).');
+  if(m!==1 || n!==1) throw new InputError('Both vectors must be columns (one entry per row).');
   return kronecker(a,b);
 }
 const columnText=(a:GMatrix)=>'['+a.map(row=>formatG(row[0])).join(', ')+']ᵀ';

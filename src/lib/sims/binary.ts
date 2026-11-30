@@ -1,11 +1,11 @@
 // Exact binary arithmetic for strings of bits. The leftmost bit carries
 // the largest place value, in the same order as the simulator's basis labels.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 
 const MAX_BITS = 128;
 function bits(value: string): string {
   if (!/^[01]+$/.test(value) || value.length > MAX_BITS)
-    throw new Error('Enter a bit string of 1 to 128 digits, using only 0 and 1.');
+    throw new InputError('Enter a bit string of 1 to 128 digits, using only 0 and 1.');
   return value;
 }
 
@@ -19,7 +19,7 @@ export function nextBinary(value: string): string {
 
 export function compareBits(left: string, right: string): { xor: string; products: string; dot: number } {
   const a = bits(left), b = bits(right);
-  if (a.length !== b.length) throw new Error('Enter two bit strings of the same length.');
+  if (a.length !== b.length) throw new InputError('Enter two bit strings of the same length.');
   const xor = [...a].map((x, j) => x === b[j] ? '0' : '1').join('');
   const products = [...a].map((x, j) => x === '1' && b[j] === '1' ? '1' : '0').join('');
   const dot = [...products].reduce((acc, x) => acc ^ Number(x), 0);

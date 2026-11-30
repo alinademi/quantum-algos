@@ -1,12 +1,12 @@
 // Exact arithmetic on integer complex coordinates. A vector is a nonempty list in column order.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 
 export type ZComplex = readonly [bigint, bigint];
 export type ZVector = readonly ZComplex[];
 
 export function parseInteger(text: string, label: string): bigint {
   const s = text.trim();
-  if (!/^[+-]?\d{1,9}$/.test(s)) throw new Error(label + ': enter a signed whole number with at most nine digits.');
+  if (!/^[+-]?\d{1,9}$/.test(s)) throw new InputError(label + ': enter a signed whole number with at most nine digits.');
   return BigInt(s);
 }
 
@@ -17,12 +17,12 @@ export function parseComplex(text: string, label: string): ZComplex {
   if (both) return [BigInt(both[1]), BigInt(both[2] + (both[3] || '1'))];
   const imag = s.match(/^([+-]?)(\d{0,9})i$/);
   if (imag) return [0n, BigInt(imag[1] + (imag[2] || '1'))];
-  throw new Error(label + ': enter whole-number coordinates such as 3, i or 3-2i (at most nine digits per part).');
+  throw new InputError(label + ': enter whole-number coordinates such as 3, i or 3-2i (at most nine digits per part).');
 }
 
 export function parseVector(text: string, label: string): ZComplex[] {
   const entries = text.split(',');
-  if (entries.length > 6) throw new Error(label + ': enter at most six coordinates separated by commas.');
+  if (entries.length > 6) throw new InputError(label + ': enter at most six coordinates separated by commas.');
   return entries.map((s, j) => parseComplex(s, label + ', entry ' + (j + 1)));
 }
 
@@ -32,14 +32,14 @@ export const zconj = ([a,b]: ZComplex): ZComplex => [a,-b];
 export const zabs2 = ([a,b]: ZComplex): bigint => a*a+b*b;
 
 export function vectorAdd(a: ZVector, b: ZVector): ZComplex[] {
-  if (a.length !== b.length) throw new Error('The two vectors must have the same number of entries.');
+  if (a.length !== b.length) throw new InputError('The two vectors must have the same number of entries.');
   return a.map((x, i) => zadd(x, b[i]));
 }
 export const vectorScale = (s: ZComplex, v: ZVector): ZComplex[] => v.map(x => zmul(s, x));
 export const lengthSquared = (v: ZVector): bigint => v.reduce((sum, x) => sum + zabs2(x), 0n);
 
 export function sqrtExact(n: bigint): string {
-  if (n < 0n) throw new RangeError('The square root needs a nonnegative value.');
+  if (n < 0n) throw new InputError('The square root needs a nonnegative value.');
   if (n < 2n) return String(n);
   let x = n, y = (x + 1n) / 2n;
   while (y < x) { x = y; y = (x + n / x) / 2n; }

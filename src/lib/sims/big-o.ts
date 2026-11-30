@@ -1,16 +1,16 @@
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 
 export const MAX_SIZE=128n;
 
 export function parseSize(text:string):bigint{
   const value=text.trim();
-  if(!/^\d{1,3}$/.test(value))throw new Error('Enter a whole number of bits from 1 to 128.');
+  if(!/^\d{1,3}$/.test(value))throw new InputError('Enter a whole number of bits from 1 to 128.');
   const n=BigInt(value);
-  if(n<1n||n>MAX_SIZE)throw new Error('Enter a whole number of bits from 1 to 128.');
+  if(n<1n||n>MAX_SIZE)throw new InputError('Enter a whole number of bits from 1 to 128.');
   return n;
 }
 export function counts(n:bigint){
-  if(n<1n||n>2n*MAX_SIZE)throw new Error('Input size must be from 1 to 256 bits.');
+  if(n<1n||n>2n*MAX_SIZE)throw new InputError('Input size must be from 1 to 256 bits.');
   return {linear:n,quadratic:n*n,exponential:2n**n,linearWithFactor:100n*n};
 }
 export const mathLab:MathLab={

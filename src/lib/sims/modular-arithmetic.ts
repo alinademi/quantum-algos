@@ -1,17 +1,17 @@
 // Integer arithmetic, with no conversion to floating point.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 
 export const absInteger = (a: bigint): bigint => a < 0n ? -a : a;
 
 export function parseInteger(value: string, label: string, maxDigits = 40): bigint {
   const s = value.trim();
   if (!new RegExp('^[+-]?\\d{1,' + maxDigits + '}$').test(s))
-    throw new Error(label + ' must be an integer of at most ' + maxDigits + ' digits.');
+    throw new InputError(label + ' must be an integer of at most ' + maxDigits + ' digits.');
   return BigInt(s);
 }
 
 export function mod(a: bigint, N: bigint): bigint {
-  if (N <= 0n) throw new Error('The modulus N must be positive.');
+  if (N <= 0n) throw new InputError('The modulus N must be positive.');
   const r = a % N;
   return r < 0n ? r + N : r;
 }
@@ -36,7 +36,7 @@ export function gcd(a: bigint, b: bigint): bigint {
 // Includes the starting identity and the first return to it.
 export function orderOrbit(a: bigint, N: bigint): bigint[] {
   const e = mod(1n,N);
-  if (gcd(a,N) !== 1n) throw new Error('Multiplicative order needs gcd(a,N) = 1.');
+  if (gcd(a,N) !== 1n) throw new InputError('Multiplicative order needs gcd(a,N) = 1.');
   const base = mod(a,N), orbit = [e];
   let x = e;
   do {
@@ -54,7 +54,7 @@ export const mathLab: MathLab = {
   ],
   run: values => {
     const a = parseInteger(values.a,'a'), b = parseInteger(values.b,'b'), N = parseInteger(values.N,'N');
-    if (N < 1n || N > 256n) throw new Error('Choose a modulus from 1 to 256.');
+    if (N < 1n || N > 256n) throw new InputError('Choose a modulus from 1 to 256.');
     const {gcd:d, steps} = euclid(a,b);
     const unit = gcd(a,N) === 1n;
     const orbit = unit ? orderOrbit(a,N) : null;

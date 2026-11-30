@@ -1,5 +1,5 @@
 // Exact span calculations for two vectors in C², using whole-number complex entries.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { columnText, parseComplex, parseVector, vectorAdd, vectorScale, zmul, ztext, type ZComplex, type ZVector } from './vectors.ts';
 
 const isZero = ([r, i]: ZComplex) => r === 0n && i === 0n;
@@ -11,7 +11,7 @@ export function combination(u: ZVector, v: ZVector, a: ZComplex, b: ZComplex): Z
 }
 
 export function spanData(u: ZVector, v: ZVector): {det: ZComplex; dimension: 0|1|2; relation: [ZComplex,ZComplex] | null} {
-  if (u.length !== 2 || v.length !== 2) throw new Error('Each vector must have exactly two entries.');
+  if (u.length !== 2 || v.length !== 2) throw new InputError('Each vector must have exactly two entries.');
   const det = sub(zmul(u[0],v[1]),zmul(u[1],v[0]));
   if (!isZero(det)) return {det, dimension: 2, relation: null};
   const zeroU = u.every(isZero), zeroV = v.every(isZero);

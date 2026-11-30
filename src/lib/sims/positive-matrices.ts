@@ -1,10 +1,10 @@
 // Exact positive-semidefinite test and quadratic forms for 2 by 2 Gaussian integer matrices.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { g, adjoint, multiply, parseGaussianMatrix, formatMatrix, formatG, type G, type GMatrix } from './conjugate-transpose.ts';
 import { parseSpectralMatrix, spectralDecomposition, formatApprox } from './spectral-theorem.ts';
 
 function shape2(a:GMatrix):void {
-  if(a.length!==2||a.some(r=>r.length!==2))throw new Error('Enter a 2 by 2 matrix.');
+  if(a.length!==2||a.some(r=>r.length!==2))throw new InputError('Enter a 2 by 2 matrix.');
 }
 export function positiveStatus(a:GMatrix){
   shape2(a);
@@ -20,7 +20,7 @@ export function positiveStatus(a:GMatrix){
 }
 export function quadraticForm(a:GMatrix,v:G[]):G{
   shape2(a);
-  if(v.length!==2)throw new Error('Enter a vector with two entries.');
+  if(v.length!==2)throw new InputError('Enter a vector with two entries.');
   const column=v.map(z=>[z]);
   return multiply(adjoint(column),multiply(a,column))[0][0];
 }
@@ -37,7 +37,7 @@ export const mathLab:MathLab={
   ],
   run:({a:text,v:vec})=>{
     const a=parseSpectralMatrix(text), row=parseGaussianMatrix(vec);
-    if(row.length!==1||row[0].length!==2)throw new Error('Enter two entries for the test vector, separated by a space.');
+    if(row.length!==1||row[0].length!==2)throw new InputError('Enter two entries for the test vector, separated by a space.');
     const result=positiveStatus(a), form=quadraticForm(a,row[0]);
     const rows=[
       {label:'Hermitian?',value:result.hermitian?'Yes':'No: not positive semidefinite.'},

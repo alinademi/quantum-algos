@@ -1,5 +1,5 @@
 // Finite groups of integer residues and one-qubit Pauli matrices with phases.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { mod, gcd, orderOrbit, parseInteger } from './modular-arithmetic.ts';
 
 type Operation = 'add'|'multiply';
@@ -10,7 +10,7 @@ type FiniteGroup<T> = {
 };
 
 export function generatedSubgroup<T>(group:FiniteGroup<T>, a:T): T[] {
-  if (!group.elements.includes(a)) throw new Error('Choose an element of the group.');
+  if (!group.elements.includes(a)) throw new InputError('Choose an element of the group.');
   const subgroup=[group.identity];
   let x=group.combine(group.identity,a);
   while(x!==group.identity){
@@ -22,21 +22,21 @@ export function generatedSubgroup<T>(group:FiniteGroup<T>, a:T): T[] {
 }
 
 export function inverse<T>(group:FiniteGroup<T>,a:T): T {
-  if(!group.elements.includes(a)) throw new Error('Choose an element of the group.');
+  if(!group.elements.includes(a)) throw new InputError('Choose an element of the group.');
   const x=group.elements.find(b=>group.combine(a,b)===group.identity && group.combine(b,a)===group.identity);
   if(x===undefined)throw new Error('No inverse exists in the group.');
   return x;
 }
 
 export function residueGroup(N:bigint,operation:Operation): FiniteGroup<bigint> {
-  if(N<1n||N>64n)throw new Error('Choose a modulus from 1 to 64.');
+  if(N<1n||N>64n)throw new InputError('Choose a modulus from 1 to 64.');
   const residues=Array.from({length:Number(N)},(_,j)=>BigInt(j));
   const elements=operation==='add'?residues:residues.filter(a=>gcd(a,N)===1n);
   const identity=operation==='add'?0n:mod(1n,N);
   return {
     elements,identity,
     combine:(a,b)=>{
-      if(!elements.includes(a)||!elements.includes(b))throw new Error('Both residues must belong to the group.');
+      if(!elements.includes(a)||!elements.includes(b))throw new InputError('Both residues must belong to the group.');
       return mod(operation==='add'?a+b:a*b,N);
     },
   };
@@ -47,7 +47,7 @@ const paulis:Pauli[]=['I','X','Y','Z'];
 const phases=['','i','−','−i'];
 // An element is encoded as 4*k + j, meaning i^k times paulis[j].
 export function pauliText(a:number): string {
-  if(!Number.isInteger(a)||a<0||a>15)throw new Error('Choose a Pauli group element.');
+  if(!Number.isInteger(a)||a<0||a>15)throw new InputError('Choose a Pauli group element.');
   return phases[Math.floor(a/4)]+paulis[a%4];
 }
 export function pauliMultiply(a:number,b:number): number {
@@ -82,7 +82,7 @@ export const mathLab:MathLab={
     const N=parseInteger(values.N,'N'),operation=values.operation as Operation;
     const G=residueGroup(N,operation),a=mod(parseInteger(values.a,'a'),N),b=mod(parseInteger(values.b,'b'),N);
     if(!G.elements.includes(a)||!G.elements.includes(b))
-      throw new Error('For multiplication choose a and b coprime to N. Otherwise select addition.');
+      throw new InputError('For multiplication choose a and b coprime to N. Otherwise select addition.');
     const H=operation==='multiply'?orderOrbit(a,N).slice(0,-1):generatedSubgroup(G,a);
     const cyclic=G.elements.some(g=>generatedSubgroup(G,g).length===G.elements.length);
     const A=Number(values.A),B=Number(values.B),AB=pauliMultiply(A,B),BA=pauliMultiply(B,A);

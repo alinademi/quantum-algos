@@ -1,5 +1,5 @@
 // Exact orthogonal projection on the complex line through a nonzero integer vector.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { type G, type GMatrix, g, adjoint, multiply, formatG, parseGaussianMatrix } from './conjugate-transpose.ts';
 
 const equal = (a: GMatrix, b: GMatrix) => a.length === b.length && a.every((row, i) =>
@@ -9,17 +9,17 @@ const normSquared = (x: GMatrix): bigint => multiply(adjoint(x), x)[0][0].re;
 
 export function projectorCheck(numerator: GMatrix, divisor: bigint) {
   if (!numerator.length || numerator.some(row => row.length !== numerator.length))
-    throw new RangeError('A projector is a square matrix.');
-  if (divisor <= 0n) throw new RangeError('Use a positive denominator.');
+    throw new InputError('A projector is a square matrix.');
+  if (divisor <= 0n) throw new InputError('Use a positive denominator.');
   const dagger = adjoint(numerator), squareNum = multiply(numerator, numerator);
   return { dagger, squareNum, hermitian: equal(dagger, numerator), idempotent: equal(squareNum, scale(numerator, divisor)) };
 }
 
 export function projectOnLine(v: GMatrix, x: GMatrix) {
   if (!v.length || v.length !== x.length || [...v, ...x].some(row => row.length !== 1))
-    throw new RangeError('Enter two columns of the same length.');
+    throw new InputError('Enter two columns of the same length.');
   const d = normSquared(v);
-  if (d === 0n) throw new RangeError('Use a nonzero direction vector to define a line.');
+  if (d === 0n) throw new InputError('Use a nonzero direction vector to define a line.');
   const numerator = multiply(v, adjoint(v)), projected = multiply(numerator, x);
   const check = projectorCheck(numerator, d);
   const residual = scale(x, d).map((row, i) => [g(row[0].re - projected[i][0].re, row[0].im - projected[i][0].im)]);

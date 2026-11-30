@@ -1,18 +1,18 @@
 // Trace and a reversible change of coordinates with exact complex integers.
-import type { MathLab } from './math-lab.ts';
+import { InputError, type MathLab } from './math-lab.ts';
 import { type G, type GMatrix, g, gadd, multiply, parseGaussianMatrix, formatG, formatMatrix } from './conjugate-transpose.ts';
 import { parseInteger } from './vectors.ts';
 
 export function trace(a: GMatrix): G {
   if (!a.length || a.some(r=>r.length!==a.length))
-    throw new Error('Trace needs a square matrix with at least one row.');
+    throw new InputError('Trace needs a square matrix with at least one row.');
   return a.reduce((sum,row,k)=>gadd(sum,row[k]),g(0n));
 }
 
 /** Given new basis columns S=[[1,t],[0,1]], represent the same map as S^-1 A S. */
 export function shearBasis(a: GMatrix, t: bigint) {
   if(a.length!==2 || a.some(r=>r.length!==2))
-    throw new Error('The basis change in this lab needs a 2 by 2 matrix.');
+    throw new InputError('The basis change in this lab needs a 2 by 2 matrix.');
   const s=[[g(1n),g(t)],[g(0n),g(1n)]];
   const sinv=[[g(1n),g(-t)],[g(0n),g(1n)]];
   return {s,sinv,transformed:multiply(sinv,multiply(a,s))};
@@ -27,7 +27,7 @@ export const mathLab: MathLab = {
   run: ({a,b,t}) => {
     const A=parseGaussianMatrix(a),B=parseGaussianMatrix(b);
     if(A.length!==2 || B.length!==2 || [...A,...B].some(r=>r.length!==2))
-      throw new Error('This lab needs two 2 by 2 matrices.');
+      throw new InputError('This lab needs two 2 by 2 matrices.');
     const ab=multiply(A,B),ba=multiply(B,A);
     const basis=shearBasis(A,parseInteger(t,'Basis tilt t'));
     return [
