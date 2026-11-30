@@ -57,7 +57,7 @@ test('all settings agree with independent spin flip and partial-transpose eigenv
       assert.ok(Math.abs(Number(read(label)?.split(' ')[1])-expected)<=5e-7);
     for(const label of ['Distillable entanglement','Squashed entanglement'])
       if(pure||separable)assert.ok(Math.abs(Number(read(label)?.split(' ')[1])-(pure?local:0))<=5e-7);
-      else assert.match(read(label)!,/^Not computed/);
+      else assert.equal(read(label),'Positive, exact value not computed');
   }
 });
 test('product, Bell, partial entanglement and PPT boundary; bounds are not claimed as unknown values',()=>{

@@ -21,7 +21,7 @@ export function measureStudy(family:Family,p:number) {
 }
 const weights=[{value:'0',label:'0'},{value:'0.25',label:'1/4'},{value:'third',label:'1/3'},{value:'0.5',label:'1/2'},{value:'0.75',label:'3/4'},{value:'1',label:'1'}];
 const fmt=(x:number)=>'≈ '+x.toFixed(6);
-const ebits=(x:number|null)=>x===null?'Not computed for this mixed state.':fmt(x)+' ebits';
+const ebits=(x:number|null)=>x===null?'Positive, exact value not computed':fmt(x)+' ebits';
 export const mathLab:MathLab={
   controls:[
     {key:'family',label:'Two-qubit state family',initial:'white',options:[
