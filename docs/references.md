@@ -17,6 +17,7 @@ Rules:
 
 | key | Authors | Year | Title | Venue | Type | Level | DOI | arXiv | URL | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
+| chia-2018-linear | Chia, Lin and Wang | 2018 | Quantum-inspired sublinear classical algorithms for solving low-rank linear systems | arXiv | Paper | Research | - | arXiv:1811.04852 | https://arxiv.org/abs/1811.04852 | Rank, condition number, Frobenius norm and precision dependence |
 | ambainis-2000-private | Ambainis, Mosca, Tapp and de Wolf | 2000 | Private Quantum Channels | FOCS | Paper | Research | 10.1109/SFCS.2000.892142 | - | https://homepages.cwi.nl/~rdewolf/publ/qc/AMTW00.pdf#page=1 | 2n bits necessary and sufficient |
 | barak-2021-spoof | Barak, Chou and Gao | 2020 | Spoofing Linear Cross-Entropy Benchmarking in Shallow Quantum Circuits | arXiv | Paper | Research | - | arXiv:2005.02421 | https://arxiv.org/abs/2005.02421 | ITCS 2021 |
 | marriott-2005-amplify | Marriott and Watrous | 2005 | Quantum Arthur-Merlin Games | arXiv | Paper | Research | - | arXiv:cs/0506068 | https://arxiv.org/abs/cs/0506068 | QMA amplification |

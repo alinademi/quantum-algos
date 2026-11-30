@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/dequantization.ts';
 
 <Depth level="kid">
 
-Imagine a shop with a list of books sorted by weight. A new machine can pick a book with chance proportional to its weight. An ordinary shop might do the same if it builds a clever lookup table. The comparison must count the cost of building the table. The picture breaks because quantum amplitudes are not ordinary weights.
+Imagine a shop with a list of books sorted by weight. A new machine can pick a book with chance proportional to the square of its weight. An ordinary shop might do the same if it builds a clever lookup table. The comparison must count the cost of building the table. The picture breaks because quantum amplitudes are not ordinary weights.
 
 </Depth>
 
@@ -25,7 +25,7 @@ In some quantum machine-learning algorithms, efficient amplitude preparation or 
 
 <Depth level="engineer">
 
-For vector x, sample-and-query access permits entry queries, norm queries and samples i with probability |xᵢ|²/‖x‖². Matrix extensions provide row sampling via squared row norms and conditional column samples. With rank-one real A=uvᵀ, ‖Aᵢ,:‖²=uᵢ²‖v‖², so row probability uᵢ²/‖u‖² and joint entry probability $u_i^2v_j^2/(\|u\|^2\|v\|^2)$. A length-square sampling data structure may be built from explicit data at a cost proportional to data read; fast operations assume it exists. [Tang (2019)](https://arxiv.org/abs/1807.04271) dequantizes low-rank recommendation under comparable sampling access; Chia et al. generalize the framework with rank, condition and precision costs. No conclusion follows for arbitrary algorithms, and matching polylogarithmic size dependence is not necessarily matching constants or accuracy scaling. The lab computes the classical row and entry distributions for a toy rank-one matrix.
+For vector x, sample-and-query access permits entry queries, norm queries and samples i with probability |xᵢ|²/‖x‖². Matrix extensions provide row sampling via squared row norms and conditional column samples. With rank-one real A=uvᵀ, ‖Aᵢ,:‖²=uᵢ²‖v‖², so row probability uᵢ²/‖u‖² and joint entry probability $u_i^2v_j^2/(\|u\|^2\|v\|^2)$. A length-square sampling data structure may be built from explicit data at a cost proportional to data read; fast operations assume it exists. [Tang (2019)](https://arxiv.org/abs/1807.04271) dequantizes low-rank recommendation under comparable sampling access; [Chia et al. (2022)](https://arxiv.org/abs/1910.06151) generalize the low-rank framework. For example, [Chia–Lin–Wang (2018)](https://arxiv.org/abs/1811.04852) give low-rank linear-system sampling and entry estimation with sample-and-query access, costing $\operatorname{poly}(r,\kappa,\|A\|_F,1/\epsilon)\operatorname{polylog}(m,n)$ for rank r, condition number κ and precision ε, with Frobenius norm dependence. By contrast [Harrow–Hassidim–Lloyd (2009), §III and Appendix A](https://arxiv.org/abs/0811.3171) show BQP-completeness of estimating a suitable observable of the normalized solution of sparse, efficiently accessible systems with condition number polynomial in log dimension and bounded estimation error. This is not a claim about outputting every entry of the solution. No conclusion follows for arbitrary algorithms, and matching polylogarithmic size dependence is not necessarily matching constants or accuracy scaling. The lab computes the classical row and entry distributions for a toy rank-one matrix.
 
 
 Prerequisites: [Simulating circuits classically](/learn/classical-simulation/).
