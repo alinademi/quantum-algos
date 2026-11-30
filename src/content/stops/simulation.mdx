@@ -27,7 +27,7 @@ The lab uses H = aX + bZ. Each [Pauli operator](/learn/pauli/) creates rotation 
 
 For $H=aX+bZ$, $H^2=(a^2+b^2)I$. Thus $e^{-itH}=\cos(rt)I-i\sin(rt)H/r$ with $r=\sqrt{a^2+b^2}$, using the identity at r=0. From |0⟩, the transition probability is $(a/r)^2\sin^2(rt)$. This is an exact toy model; generic many-body simulation requires approximations such as product formulas or qubitization.
 
-[Lloyd (1996)](https://doi.org/10.1126/science.273.5278.1073) established Feynman's local simulation idea. For H a sum of polynomially many bounded local terms, product-formula simulation is polynomial in qubit count, time and inverse error when each term evolution is efficient. A general n-qubit classical state vector has 2^n entries; special Hamiltonians and limited observables can be much easier. BQP-complete simulation instances do not prove an unconditional exponential runtime separation.
+[Lloyd (1996)](https://fab.cba.mit.edu/classes/862.22/notes/computation/Lloyd-1996.pdf#page=1) established Feynman's local simulation idea. For H a sum of polynomially many bounded local terms, product-formula simulation is polynomial in qubit count, time and inverse error when each term evolution is efficient. A general n-qubit classical state vector has 2^n entries; special Hamiltonians and limited observables can be much easier. BQP-complete simulation instances do not prove an unconditional exponential runtime separation.
 
 Prerequisites used by this method: [Rotation gates](/learn/rotations/), [Reading a circuit](/learn/circuits/), [Time evolution and Hamiltonians](/learn/time-evolution/).
 

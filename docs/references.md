@@ -77,6 +77,7 @@ Rules:
 | berry-2017-ode | Berry et al. | 2017 | Quantum algorithm for linear differential equations with exponentially improved dependence on precision | Communications in Mathematical Physics | Paper | Research | 10.1007/s00220-017-3002-y | arXiv:1701.03684 | https://arxiv.org/abs/1701.03684 | - |
 | beverland-2022-estimation | Beverland et al. | 2022 | Assessing requirements to scale to practical quantum advantage | arXiv | Paper | Research | - | arXiv:2211.07629 | - | - |
 | bharti-2022-nisq | Bharti et al. | 2022 | Noisy intermediate-scale quantum algorithms | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.94.015004 | arXiv:2101.08448 | https://arxiv.org/abs/2101.08448 | - |
+| biasse-2016-classgroups | Biasse and Song | 2015 | Efficient quantum algorithms for computing class groups and solving the principal ideal problem in arbitrary degree number fields | Proceedings of the Twenty-Seventh Annual ACM-SIAM Symposium on Discrete Algorithms | Paper | Research | 10.1137/1.9781611974331.ch64 | - | https://fangsong.info/files/pubs/BS_SODA16.pdf#page=1 | Crossref issued 2015; SODA conference 2016. |
 | blais-2021-cqed | Blais et al. | 2021 | Circuit quantum electrodynamics | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.93.025005 | arXiv:2005.12667 | - | - |
 | blekos-2024-qaoa | Blekos et al. | 2024 | A review on Quantum Approximate Optimization Algorithm and its variants | Physics Reports | Review | Graduate | 10.1016/j.physrep.2024.03.002 | arXiv:2306.09198 | https://arxiv.org/abs/2306.09198 | - |
 | bluvstein-2022-transport | Bluvstein et al. | 2022 | A quantum processor based on coherent transport of entangled atom arrays | Nature | Paper | Research | 10.1038/s41586-022-04592-6 | arXiv:2112.03923 | - | - |
@@ -122,6 +123,7 @@ Rules:
 | cerezo-2021-local-cost | Cerezo et al. | 2021 | Cost function dependent barren plateaus in shallow parametrized quantum circuits | Nature Communications | Paper | Research | 10.1038/s41467-021-21728-w | arXiv:2001.00550 | https://arxiv.org/abs/2001.00550 | - |
 | cerezo-2021-vqa | Cerezo et al. | 2021 | Variational quantum algorithms | Nature Reviews Physics | Review | Graduate | 10.1038/s42254-021-00348-9 | arXiv:2012.09265 | https://arxiv.org/abs/2012.09265 | - |
 | cerezo-2022-qml | Cerezo et al. | 2022 | Challenges and opportunities in quantum machine learning | Nature Computational Science | Review | Graduate | 10.1038/s43588-022-00311-3 | arXiv:2303.09491 | - | - |
+| cerezo-2025-simulability | Cerezo et al. | 2025 | Does provable absence of barren plateaus imply classical simulability? | Nature Communications | Paper | Research | 10.1038/s41467-025-63099-6 | arXiv:2312.09121 | https://arxiv.org/abs/2312.09121 | Perspective article. |
 | chailloux-2009-coin | Chailloux and Kerenidis | 2009 | Optimal Quantum Strong Coin Flipping | 2009 50th Annual IEEE Symposium on Foundations of Computer Science | Paper | Research | 10.1109/FOCS.2009.71 | arXiv:0904.1511 | - | - |
 | chakrabarti-2021-threshold | Chakrabarti et al. | 2021 | A Threshold for Quantum Advantage in Derivative Pricing | Quantum | Paper | Research | 10.22331/q-2021-06-01-463 | arXiv:2012.03819 | https://quantum-journal.org/papers/q-2021-06-01-463/ | - |
 | chao-2018-flag | Chao and Reichardt | 2018 | Quantum Error Correction with Only Two Extra Qubits | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.121.050502 | arXiv:1705.02329 | - | - |
@@ -214,6 +216,7 @@ Rules:
 | gisin-2007-communication | Gisin and Thew | 2007 | Quantum communication | Nature Photonics | Review | University | 10.1038/nphoton.2007.22 | arXiv:quant-ph/0703255 | - | - |
 | glaser-2015-control | Glaser et al. | 2015 | Training Schrödinger’s cat: quantum optimal control | The European Physical Journal D | Review | Graduate | 10.1140/epjd/e2015-60464-1 | arXiv:1508.00442 | - | - |
 | google-2024-threshold | Google Quantum AI and Collaborators et al. | 2024 | Quantum error correction below the surface code threshold | Nature | Paper | Research | 10.1038/s41586-024-08449-y | arXiv:2408.13687 | - | - |
+| google-2024-willow-spec | Google Quantum AI | 2024 | Willow Spec Sheet | Google Quantum AI | Report | University | - | - | https://quantumai.google/static/site-assets/downloads/willow-spec-sheet.pdf#page=1 | Hardware metrics, December 9, 2024. |
 | goold-2016-thermo | Goold et al. | 2016 | The role of quantum information in thermodynamics: a topical review | Journal of Physics A: Mathematical and Theoretical | Review | Graduate | 10.1088/1751-8113/49/14/143001 | arXiv:1505.07835 | - | - |
 | gottesman-1999-gate | Gottesman and Chuang | 1999 | Demonstrating the viability of universal quantum computation using teleportation and single-qubit operations | Nature | Paper | Research | 10.1038/46503 | arXiv:quant-ph/9908010 | - | arXiv title: "Quantum Teleportation is a Universal Computational Primitive" |
 | gottesman-2001-gkp | Gottesman, Kitaev and Preskill | 2001 | Encoding a qubit in an oscillator | Physical Review A | Paper | Research | 10.1103/PhysRevA.64.012310 | arXiv:quant-ph/0008040 | - | - |
@@ -240,6 +243,7 @@ Rules:
 | hensen-2015-loophole | Hensen et al. | 2015 | Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres | Nature | Paper | Research | 10.1038/nature15759 | arXiv:1508.05949 | - | arXiv title: "Experimental loophole-free violation of a Bell inequality using entangled electron spins separated by 1.3 km" |
 | herman-2022-survey | Herman et al. | 2022 | A Survey of Quantum Computing for Finance | arXiv | Review | Graduate | - | arXiv:2201.02773 | - | - |
 | herrero-2017-qrng | Herrero-Collantes and Garcia-Escartin | 2017 | Quantum random number generators | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.89.015004 | arXiv:1604.03304 | - | - |
+| herrman-2022-multi-angle | Herrman et al. | 2022 | Multi-angle quantum approximate optimization algorithm | Scientific Reports | Paper | Research | 10.1038/s41598-022-10555-8 | arXiv:2109.11455 | https://arxiv.org/abs/2109.11455 | - |
 | heshami-2016-memories | Heshami et al. | 2016 | Quantum memories: emerging applications and recent advances | Journal of Modern Optics | Review | Graduate | 10.1080/09500340.2016.1148212 | arXiv:1511.04018 | - | - |
 | higgott-2019-excited | Higgott, Wang and Brierley | 2019 | Variational Quantum Computation of Excited States | Quantum | Paper | Research | 10.22331/q-2019-07-01-156 | arXiv:1805.08138 | https://quantum-journal.org/papers/q-2019-07-01-156/ | - |
 | higgott-2022-pymatching | Higgott | 2022 | PyMatching: A Python Package for Decoding Quantum Codes with Minimum-Weight Perfect Matching | ACM Transactions on Quantum Computing | Paper | Research | 10.1145/3505637 | arXiv:2105.13082 | - | - |
@@ -333,8 +337,9 @@ Rules:
 | liu-2021-nonlinear | Liu et al. | 2021 | Efficient quantum algorithm for dissipative nonlinear differential equations | Proceedings of the National Academy of Sciences | Paper | Research | 10.1073/pnas.2026805118 | arXiv:2011.03185 | https://arxiv.org/abs/2011.03185 | - |
 | liu-2023-twinfield | Liu et al. | 2023 | Experimental Twin-Field Quantum Key Distribution over 1000 km Fiber Distance | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.130.210801 | arXiv:2303.15795 | - | - |
 | liu-2025-certified | Liu et al. | 2025 | Certified randomness using a trapped-ion quantum processor | Nature | Paper | Research | 10.1038/s41586-025-08737-1 | arXiv:2503.20498 | - | - |
-| liu-2026-jiuzhang | Liu et al. | 2026 | Gaussian boson sampling with 1,024 squeezed states in 8,176 modes | Nature | Paper | Research | 10.1038/s41586-026-10523-6 | - | https://www.nature.com/articles/s41586-026-10523-6 | - |
+| liu-2026-jiuzhang | Liu et al. | 2026 | Gaussian boson sampling with 1,024 squeezed states in 8,176 modes | Nature | Paper | Research | 10.1038/s41586-026-10523-6 | arXiv:2508.09092 | https://arxiv.org/abs/2508.09092 | arXiv title: "Robust quantum computational advantage with programmable 3050-photon Gaussian boson sampling" |
 | liu-2026-otoc-classical | Liu et al. | 2026 | An efficient classical algorithm for OTOCs in chaotic quantum dynamics | arXiv | Paper | Research | - | arXiv:2611.12773 | https://arxiv.org/abs/2611.12773 | Preprint, 9 November 2026, not peer-reviewed |
+| lloyd-1996-simulation | Lloyd | 1996 | Universal Quantum Simulators | Science | Paper | Research | 10.1126/science.273.5278.1073 | - | https://fab.cba.mit.edu/classes/862.22/notes/computation/Lloyd-1996.pdf#page=1 | - |
 | lloyd-1999-cv | Lloyd and Braunstein | 1999 | Quantum Computation over Continuous Variables | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.82.1784 | arXiv:quant-ph/9810082 | - | - |
 | lloyd-2008-illumination | Lloyd | 2008 | Enhanced Sensitivity of Photodetection via Quantum Illumination | Science | Paper | Research | 10.1126/science.1160627 | arXiv:0803.2022 | - | - |
 | lloyd-2014-qpca | Lloyd, Mohseni and Rebentrost | 2014 | Quantum principal component analysis | Nature Physics | Paper | Research | 10.1038/nphys3029 | arXiv:1307.0401 | https://arxiv.org/abs/1307.0401 | - |
@@ -353,6 +358,7 @@ Rules:
 | lvovsky-2009-memory | Lvovsky, Sanders and Tittel | 2009 | Optical quantum memory | Nature Photonics | Review | Graduate | 10.1038/nphoton.2009.231 | arXiv:1002.4659 | - | - |
 | ma-2016-qrng | Ma et al. | 2016 | Quantum random number generation | npj Quantum Information | Review | University | 10.1038/npjqi.2016.21 | arXiv:1510.08957 | - | - |
 | mackay-2003-itila | MacKay | 2003 | Information Theory, Inference, and Learning Algorithms | Cambridge University Press | Textbook (free) | University | - | - | http://www.inference.org.uk/mackay/itila/ | - |
+| madsen-2022-borealis | Madsen et al. | 2022 | Quantum computational advantage with a programmable photonic processor | Nature | Paper | Research | 10.1038/s41586-022-04725-x | - | https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=933674#page=1 | - |
 | magesan-2011-rb | Magesan, Gambetta and Emerson | 2011 | Scalable and Robust Randomized Benchmarking of Quantum Processes | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.106.180504 | arXiv:1009.3639 | - | - |
 | magniez-2007-triangle | Magniez, Santha and Szegedy | 2007 | Quantum Algorithms for the Triangle Problem | SIAM Journal on Computing | Paper | Research | 10.1137/050643684 | arXiv:quant-ph/0310134 | https://arxiv.org/abs/quant-ph/0310134 | - |
 | magniez-2011-search | Magniez et al. | 2011 | Search via Quantum Walk | SIAM Journal on Computing | Paper | Research | 10.1137/090745854 | arXiv:quant-ph/0608026 | https://arxiv.org/abs/quant-ph/0608026 | - |
@@ -401,8 +407,9 @@ Rules:
 | nist-2024-fips205 | National Institute of Standards and Technology (US) | 2024 | Stateless hash-based digital signature standard | National Institute of Standards and Technology (U.S.) | Standard | Graduate | 10.6028/NIST.FIPS.205 | - | https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf | - |
 | obrien-2007-optical | O'Brien | 2007 | Optical Quantum Computing | Science | Review | University | 10.1126/science.1142892 | arXiv:0803.1554 | - | - |
 | ocw-2008-entropy | Penfield and Lloyd | 2008 | Information and Entropy (6.050J), course notes | MIT OpenCourseWare | Course | Intro | - | - | https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/ | - |
-| oh-2024-gbs | Oh et al. | 2024 | Classical algorithm for simulating experimental Gaussian boson sampling | Nature Physics | Paper | Research | 10.1038/s41567-024-02535-8 | arXiv:2306.03709 | https://www.nature.com/articles/s41567-024-02535-8 | - |
+| oh-2024-gbs | Oh et al. | 2024 | Classical algorithm for simulating experimental Gaussian boson sampling | Nature Physics | Paper | Research | 10.1038/s41567-024-02535-8 | arXiv:2306.03709 | https://arxiv.org/abs/2306.03709 | - |
 | ollivier-2001-discord | Ollivier and Zurek | 2001 | Quantum Discord: A Measure of the Quantumness of Correlations | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.88.017901 | arXiv:quant-ph/0105072 | - | arXiv title: "Introducing Quantum Discord" |
+| openqasm-3-spec | OpenQASM contributors | 2022 | OpenQASM 3.0 Specification: Gates | OpenQASM | Standard | University | - | - | https://openqasm.com/versions/3.0/language/gates.html | - |
 | pan-2022-sycamore | Pan, Chen and Zhang | 2022 | Solving the Sampling Problem of the Sycamore Quantum Circuits | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.129.090502 | arXiv:2111.03011 | - | - |
 | pant-2019-routing | Pant et al. | 2019 | Routing entanglement in the quantum internet | npj Quantum Information | Paper | Research | 10.1038/s41534-019-0139-x | arXiv:1708.07142 | - | - |
 | pati-2000-deleting | Kumar Pati and Braunstein | 2000 | Impossibility of deleting an unknown quantum state | Nature | Paper | Research | 10.1038/35004532 | arXiv:quant-ph/9911090 | - | - |
@@ -513,6 +520,7 @@ Rules:
 | wocjan-2008-sampling | Wocjan and Abeyesinghe | 2008 | Speedup via quantum sampling | Physical Review A | Paper | Research | 10.1103/PhysRevA.78.042336 | arXiv:0804.4259 | https://arxiv.org/abs/0804.4259 | - |
 | wu-2022-erasure | Wu et al. | 2022 | Erasure conversion for fault-tolerant quantum computing in alkaline earth Rydberg atom arrays | Nature Communications | Paper | Research | 10.1038/s41467-022-32094-6 | arXiv:2201.03540 | - | - |
 | xu-2020-realistic | Xu et al. | 2020 | Secure quantum key distribution with realistic devices | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.92.025002 | arXiv:1903.09051 | - | - |
+| yao-1993-circuit | Yao | 1993 | Quantum circuit complexity | Proceedings of 1993 IEEE 34th Annual Foundations of Computer Science | Paper | Research | 10.1109/SFCS.1993.366852 | - | https://www.cs.miami.edu/home/burt/learning/csc595.251/focs-93-34th-yao-Quantum_circuit_complexity.pdf#page=1 | - |
 | yin-2017-satellite | Yin et al. | 2017 | Satellite-based entanglement distribution over 1200 kilometers | Science | Paper | Research | 10.1126/science.aan3211 | arXiv:1707.01339 | - | - |
 | zhandry-2019-lightning | Zhandry | 2019 | Quantum Lightning Never Strikes the Same State Twice | Lecture Notes in Computer Science | Paper | Research | 10.1007/978-3-030-17659-4_14 | arXiv:1711.02276 | - | - |
 | zhang-2021-distributed | Zhang and Zhuang | 2021 | Distributed quantum sensing | Quantum Science and Technology | Review | Graduate | 10.1088/2058-9565/abd4c3 | arXiv:2010.14744 | - | - |
@@ -520,6 +528,7 @@ Rules:
 | zhong-2020-jiuzhang | Zhong et al. | 2020 | Quantum computational advantage using photons | Science | Paper | Research | 10.1126/science.abe8770 | arXiv:2012.01625 | https://arxiv.org/abs/2012.01625 | - |
 | zwiebach-2013-805 | Zwiebach | 2013 | 8.05 Quantum Physics II, Fall 2013: Lecture Notes | MIT OpenCourseWare | Lecture notes | University | - | - | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/pages/lecture-notes/ | - |
 | zwiebach-2016-804 | Zwiebach | 2016 | 8.04 Quantum Physics I, Spring 2016: Lecture Notes | MIT OpenCourseWare | Lecture notes | University | - | - | https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/pages/lecture-notes/ | - |
+
 ## Learn more
 
 | stop | key | Part | Link |
@@ -1948,7 +1957,6 @@ These are open access, so the arXiv copy is not allowed, but the host blocked me
 | tda | Berry et al. 2024, prospects for advantage in TDA (PRX Quantum) | https://link.aps.org/doi/10.1103/PRXQuantum.5.010319 | APS blocks scripts |
 | boson-sampling | Aaronson and Arkhipov 2013 (Theory of Computing) | https://theoryofcomputing.org/articles/v009a004 | host refused by proxy |
 | boson-sampling | Brod et al. 2019, boson sampling review (Advanced Photonics, CC BY) | https://www.spiedigitallibrary.org/journals/advanced-photonics/volume-1/issue-03/034001/Photonic-implementation-of-boson-sampling-a-review/10.1117/1.AP.1.3.034001.full | host refused by proxy |
-| gbs | Madsen et al. 2022, Borealis (Nature, CC BY) | https://www.nature.com/articles/s41586-022-04725-x | nature.com refused by proxy |
 | regev-factoring | Pilatte 2026 (Forum of Mathematics, Pi, CC BY) | https://www.cambridge.org/core/product/identifier/S2050508625100231/type/journal_article | cambridge.org blocks scripts |
 | speedup-needs-structure | Aaronson and Ambainis 2014, The need for structure (Theory of Computing) | https://theoryofcomputing.org/articles/v010a006 | host refused by proxy |
 | oracle-separations, forrelation | Raz and Tal, Oracle separation of BQP and PH (free copy on ECCC) | - | eccc.weizmann.ac.il refused by proxy; report URL not verified |
