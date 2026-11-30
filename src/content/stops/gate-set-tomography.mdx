@@ -1,0 +1,35 @@
+---
+description: "Understand self-consistent gate-set reconstruction and its gauge freedom."
+answer: "Gate set tomography (GST) fits state preparation, gates and measurements jointly from many sequence probabilities without assuming preparation or readout is known. Equivalent gauge representations can give identical probabilities but different individual descriptions."
+myth:
+  claim: "Gate set tomography uniquely finds the exact physical matrix of each gate without assumptions."
+  truth: "Probabilities are invariant under simultaneous similarity transformations; GST also requires a model of the device and sufficiently informative sequences."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/gate-set-tomography.ts';
+
+<Depth level="kid">
+
+Suppose a coin maker, a box and a reader may all be wrong. Testing the box alone can blame it for a faulty maker or reader. Run different sequences of boxes and fit all three parts together. Two different ways of describing the internal coin can still predict every observed result, so you must say how you chose the description.
+
+</Depth>
+
+<Depth level="student">
+
+Process tomography assumes known preparation and measurement. GST estimates them together with the gates by fitting outcome probabilities of many sequences. For a simple Z signal, suppose preparation visibility is 0.8, readout visibility 0.6, and each gate retains 0.9 of the signal. After two gates the probability of outcome 0 is (1+0.8×0.6×0.9²)/2=0.6944. Change the description to preparation 0.6 and readout 0.8: every sequence still gives the same probability. This is a small example of gauge freedom; a real GST fit uses more probes, long sequences and statistical uncertainty.
+
+</Depth>
+
+<Depth level="engineer">
+
+In a Liouville representation of dimension d², a sequence probability is $\langle\!\langle E|G_m\cdots G_1|\rho\rangle\!\rangle$. For any invertible gauge matrix B, simultaneous transformations ρ→Bρ, E→EB⁻¹ and Gᵢ→BGᵢB⁻¹ leave every probability invariant (provided the resulting representation is interpreted consistently). Not every gauge transform preserves positivity of every state or map. Individual gate distances or fidelities to a fixed target matrix can depend on the chosen gauge; gauge-invariant sequence probabilities do not. GST jointly estimates a gate set from informationally complete circuits, often using long repetitions to amplify small errors and a likelihood or least-squares fit under a time-stationary Markovian model. See [Nielsen et al. (2021)](https://quantum-journal.org/papers/q-2021-10-05-557/pdf/) and [Greenbaum §3.3](https://arxiv.org/pdf/1509.02921v1#page=19). In the lab's two-coordinate subspace (1,z), preparation (1,s), readout row (1,m)/2 and G=diag(1,g), B=diag(1,k) rescales s and m inversely. The chosen gauges correspond to valid preparations and effects in this submodel. This illustrates identifiability, not a full fit.
+
+</Depth>
+
+<Lab title="Same sequence, different gauge" intro="Change sequence length and gauge scale; compare both descriptions and probabilities." model="Math calculation" notShown="Two-coordinate Z-signal submodel with no fit, finite-shot statistics or general GST reconstruction.">
+  <Guess {...guess} />
+  <MathLab id="gate-set-tomography" lab={mathLab} />
+</Lab>
