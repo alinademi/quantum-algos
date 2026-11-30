@@ -1,0 +1,35 @@
+---
+description: "Delegate quantum computation without revealing the input, program or output."
+answer: "Universal blind quantum computation hides a client computation from a server, apart from allowed leakage such as size, through random states and masked adaptive instructions."
+myth:
+  claim: "Encrypting instructions alone makes a remote computation blind and verified."
+  truth: "Blindness requires hiding the joint quantum and classical transcript; verification is a separate property."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/blind-qc.ts';
+
+<Depth level="kid">
+
+A cook follows recipe cards whose letters have been scrambled. A secret rule makes the kitchen produce the right dish without knowing the recipe. A customer can hide both ingredients and result, though the cook may see how large the order is. The picture breaks because the real instructions are measurements on quantum states, not ordinary cooking.
+
+</Depth>
+
+<Depth level="student">
+
+In universal blind computing, a client sends randomly rotated single qubits. The server entangles them in a fixed graph and follows masked measurement angles. The client adapts those angles using previous corrected bits. For an intended angle 90°, a random rotation 45° and a hidden bit 1 give instruction angle 315°. The client removes the bit mask. The server sees a uniform angle and receives no revealing state even conditioned on it. This extends the [quantum one-time pad](/learn/quantum-one-time-pad/) idea. The protocol can leak graph size; blindness alone does not guarantee honest execution.
+
+</Depth>
+
+<Depth level="engineer">
+
+Broadbent–Fitzsimons–Kashefi (2009) UBQC uses client states |+_θ⟩=(|0⟩+e^{iθ}|1⟩)/√2 with θ uniform in {jπ/4:j=0,…,7}. The server prepares a fixed entangled graph. For corrected desired measurement angle φ′, the client sends δ=φ′+θ+πr modulo 2π with r uniform in {0,1}, and corrects the returned bit s to s⊕r for feedforward. For fixed δ and φ′ there are two equally likely opposite preparation states, averaging to I/2; δ itself is uniform. The full protocol proves blindness for the joint transcript (with permitted size leakage), not just this local mask. Quantum inputs/outputs can be encrypted as specified by the protocol; an honest server yields correct computation, while verification requires extra checks. [BFK](https://arxiv.org/abs/0807.4154v3), protocol and blindness proof. Lab computes a single mask and conditional-state Bloch average, not the graph or security proof.
+
+</Depth>
+
+<Lab title="Mask a measurement angle" intro="Choose intended angle, random rotation and bit. Compute the instruction and conditional average state." model="Math calculation" notShown="A graph-state computation, adaptive corrections or verification.">
+  <Guess {...guess} />
+  <MathLab id="blind-qc" lab={mathLab} />
+</Lab>
