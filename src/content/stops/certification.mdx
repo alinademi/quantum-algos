@@ -1,0 +1,35 @@
+---
+description: "Learn how a target state or device claim is checked using fidelity estimates, witnesses and benchmarks."
+answer: "Certification checks a specified quantum-device claim with measurements. Direct fidelity estimation targets fidelity rather than a full reconstruction; a witness detects a property such as entanglement, while benchmarks test a specified task."
+myth:
+  claim: "A good score on one benchmark proves every gate and state is correct."
+  truth: "A benchmark checks its own task and assumptions. A Bell-state witness, for example, says nothing about every other gate."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/certification.ts';
+
+<Depth level="kid">
+
+A toy maker says two quantum coins form a perfect pair. Instead of looking at every possible detail, you test a few patterns. A score can tell how close the pair is to the target. A witness is a test with a line that ordinary unlinked pairs cannot cross. A race with a fixed set of moves tests a machine too, but winning that race does not prove it can do every job.
+
+</Depth>
+
+<Depth level="student">
+
+A certificate is a claim with a test and a stated level of trust. For a target Bell pair |Φ+⟩, ideal correlations XX=1, YY=−1 and ZZ=1 give fidelity 1. For a mixture with white noise of Bell fraction 1/2, they become 1/2, −1/2 and 1/2, giving fidelity 5/8. More than 1/2 certifies entanglement, assuming the measurements are trusted. Direct fidelity estimation (DFE) estimates fidelity using selected Pauli expectations rather than [full state tomography](/learn/tomography/). A benchmark tests a task, not the entire device. Real estimates need finite-shot uncertainty and a model of preparation and readout.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a pure n-qubit target ψ, squared fidelity $F=\langle\psi|\rho|\psi\rangle=2^{-n}\sum_P\operatorname{tr}(P\psi)\operatorname{tr}(P\rho)$ for Pauli strings P and ψ here denoting the target projector. [Flammia and Liu (2011)](https://arxiv.org/abs/1104.4695) sample P with weight $\operatorname{tr}(P\psi)^2/2^n$ and estimate the ratio of expectations for nonzero weights. Shot and sampling errors must be bounded for a confidence claim. For |Φ+⟩=(|00⟩+|11⟩)/√2 the projector is (II+XX−YY+ZZ)/4. The witness I/2−|Φ+⟩⟨Φ+| has nonnegative expectation on separable states, since their overlap with this target is at most 1/2. A negative witness proves entanglement, not exact fidelity one. The lab calculates these ideal expectations for $\rho=p\psi+(1-p)I/4$. Certification and benchmarking differ in assumptions and claims; see [Eisert et al. (2020)](https://arxiv.org/abs/1910.06343v2).
+
+</Depth>
+
+<Lab title="Direct Fidelity Estimation from Few Pauli Measurements" intro="Change the Bell fraction and compare fidelity, Pauli expectations and the entanglement witness." model="Math calculation" notShown="No measurements, finite-shot confidence, unknown-device characterization or benchmark run. Trusted exact state model.">
+  <Guess {...guess} />
+  <MathLab id="certification" lab={mathLab} />
+</Lab>

@@ -17,6 +17,7 @@ Rules:
 
 | key | Authors | Year | Title | Venue | Type | Level | DOI | arXiv | URL | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
+| flammia-2011-dfe | Flammia and Liu | 2011 | Direct Fidelity Estimation from Few Pauli Measurements | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.106.230501 | arXiv:1104.4695 | https://arxiv.org/abs/1104.4695 | - |
 | nagaj-2010-railroad-switch | Nagaj | 2010 | Fast universal quantum computation with railroad-switch local Hamiltonians | Journal of Mathematical Physics | Paper | Research | 10.1063/1.3384661 | arXiv:0908.4219 | https://arxiv.org/abs/0908.4219 | Sections I–II, Feynman’s Hamiltonian computer and local construction |
 | feynman-1985-computers | Feynman | 1985 | Quantum Mechanical Computers | Optics News | Paper | Research | 10.1364/ON.11.2.000011 | - | - | Reprinted in Foundations of Physics 16, 507–531 (1986) |
 | spalek-2006-adversary | Špalek and Szegedy | 2006 | All Quantum Adversary Methods are Equivalent | Theory of Computing | Paper | Research | - | arXiv:quant-ph/0409116 | https://arxiv.org/abs/quant-ph/0409116 | Certificate barrier for total functions |
