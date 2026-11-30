@@ -74,6 +74,8 @@ Files: `src/content/stops/<id>.mdx`, `src/lib/sims/<id>.ts`, a tool in `src/comp
 | XOR | `a ⊕ b = (a+b) mod 2` on bits; apply it bit by bit on equal-length strings. Use `⊕` for a direct sum only if the objects and meaning are explicit. |
 | Equality | `=` is exact; `≈` or the words “about”/“near” denote an approximation. State precision or tolerance for numerical results. |
 | Angles | Formulas and math functions use radians unless explicitly marked with ° or degrees. Convert degrees before calling the math engine. A phase `φ` in `e^(2πiφ)` is measured in turns, modulo 1. |
+| Fidelity | Fidelity is squared: F = \|⟨ψ\|φ⟩\|², and F(ρ,σ) = (tr√(√ρ σ √ρ))². Label it with its formula. |
+| Units and rotations | ħ = 1 unless stated. R_P(θ) = e^(−iθP/2). |
 
 Existing lesson notation follow-ups (inventory of 193 built stops; do not change them in the math round):
 
@@ -85,8 +87,6 @@ Existing lesson notation follow-ups (inventory of 193 built stops; do not change
 - `discrete-log.mdx:23`, `regev-factoring.mdx:22,28`, `bell-test.mdx:46`: write congruences with ≡ rather than = (the existing wording is modulo the stated modulus, not ordinary equality).
 - `shor.mdx:28`: add the modulus to the congruence (x−1)(x+1) ≡ 0.
 
-- Fidelity is squared: F = |⟨ψ|φ⟩|², and F(ρ,σ) = (tr√(√ρ σ √ρ))². Label it with its formula.
-- ħ = 1 unless stated. R_P(θ) = e^(−iθP/2).
 
 ## Labs
 
