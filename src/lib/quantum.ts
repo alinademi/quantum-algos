@@ -47,6 +47,7 @@ export const inner = (a: State, b: State): C => {
   return a.reduce((t, x, i) => add(t, mul(conj(x), b[i])), c(0));
 };
 export const tensor = (a: State, b: State): State => a.flatMap((x) => b.map((y) => mul(x, y)));
+/** Born probabilities for a normalized state. For an unnormalized vector these are raw squared weights. */
 export const probs = (s: State): number[] => s.map(a => { const p = abs2(a); return p > 1 && p <= 1 + 1e-12 ? 1 : p; });
 
 // ---- Gates (2x2 unless named otherwise)
@@ -109,7 +110,7 @@ export function controlled(s: State, u: Matrix, controls: number[], t: number, n
 export const cnot = (s: State, control: number, target: number, n?: number) => controlled(s, X, [control], target, n);
 
 // ---- Measurement
-/** Probability that qubit q reads 1. */
+/** Born weight on q=1; a probability only when s is normalized. measureQubit uses relative weights. */
 export const probOne = (s: State, q: number, n = Math.log2(s.length)) => {
   if (!Number.isInteger(n) || n < 1 || n > 30 || s.length !== 2 ** n || !validWire(q,n)) throw new RangeError('invalid state dimension or wire');
   return s.reduce((t, a, i) => t + (bit(i, q, n) ? abs2(a) : 0), 0);

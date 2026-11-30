@@ -1,6 +1,6 @@
 // Shared controls and state-vector readouts for the circuit-region labs.
 // Each stop supplies its own experiment. All operations use qubit 0 as the leftmost bit.
-import { c, abs, abs2, add, mul, scale, conj, sub, expi, basis, fromBloch, tensor, matVec, matMul, dagger, probs, label, X, Y, Z, I, H, S, T, P, RX, RY, RZ, type C, type State, type Matrix } from '../quantum.ts';
+import { c, abs, abs2, add, mul, scale, conj, sub, expi, basis, fromBloch, tensor, matVec, matMul, dagger, probs, inner, label, X, Y, Z, I, H, S, T, P, RX, RY, RZ, type C, type State, type Matrix } from '../quantum.ts';
 
 export type Values = Record<string, string>;
 export type Control = { key: string; label: string; options: { value: string; label: string }[]; active?: (v: Values) => boolean };
@@ -115,8 +115,8 @@ const endpointProbability = (p:number) => p < 0 && p >= -1e-12 ? 0 : p > 1 && p 
 export const distribution = (title: string, note: string, labels: string[], p: number[], rows?: Row[], measuredWires?: number[]): Step => ({ title, note, distribution: { labels, p: p.map(endpointProbability) }, rows, ...(measuredWires ? {measuredWires} : {}) });
 export const densityRows = (s: State): Row[] => matrixRows(s.map(a => s.map(b => mul(a, conj(b)))));
 export const phaseRotation = (p: Matrix, theta: number): Matrix => p.map((r, i) => r.map((x, j) => add(c(i === j ? Math.cos(theta) : 0), mul(c(0, -Math.sin(theta)), x))));
-/** Squared pure-state fidelity F = |⟨ψ|φ⟩|². */
-export const fidelity = (a: State, b: State): number => abs2(a.reduce((t, x, i) => add(t, mul(conj(x), b[i])), c(0)));
+/** Squared pure-state fidelity F = |⟨ψ|φ⟩|², for normalized states of equal dimension. */
+export const fidelity = (a: State, b: State): number => abs2(inner(a,b));
 export const matrixGap = (a: Matrix, b: Matrix): number => Math.max(...a.flatMap((r, i) => r.map((v, j) => abs(sub(v, b[i][j])))));
 export const fullMatrix = (n: number, ops: Op[]): Matrix => eye(2 ** n).map((_, j) => runOps(basis(n, j), ops)).reduce((m: Matrix, col, j) => {
   col.forEach((x, i) => { m[i][j] = x; }); return m;

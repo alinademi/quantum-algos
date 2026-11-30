@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { basis, c, sample } from '../quantum.ts';
-import { sequence,product,ket,gate,describeState,stateDistribution,choice,defaults,measurementDistribution,stepDistribution,readoutLabel,distribution,alternateReadout,stepAmplitude,stepEstimate } from './gate-lab.ts';
+import { sequence,product,ket,gate,describeState,stateDistribution,choice,defaults,measurementDistribution,stepDistribution,readoutLabel,distribution,alternateReadout,stepAmplitude,stepEstimate,fidelity } from './gate-lab.ts';
 test('every circuit step retains the selected explicit start and carries its gate index',()=>{
  const steps=sequence(product('+','0'),[gate('X'),gate('X')]);
  assert.equal(steps[0].start,'|+⟩ |0⟩');
@@ -59,4 +59,11 @@ test('measurement readout rejects incorrect dimensions and wire lists',()=>{
  const s=sequence(basis(2,2),[],undefined,undefined,[0,0])[0];
  assert.throws(()=>stepDistribution(s),RangeError);
  assert.throws(()=>stepDistribution(sequence(basis(2,2),[],undefined,undefined,[])[0]),RangeError);
+});
+
+test('pure fidelity uses equal dimensions and rejects mismatched vectors',()=>{
+ assert.equal(fidelity(basis(1,0),basis(1,0)),1);
+ assert.equal(fidelity(basis(1,0),basis(1,1)),0);
+ assert.throws(()=>fidelity(basis(1,0),basis(2,0)),RangeError);
+ assert.throws(()=>fidelity(basis(2,0),basis(1,0)),RangeError);
 });
