@@ -3,7 +3,7 @@ import { defaults, runMathLab, type MathLab } from './math-lab.ts';
 
 const row=(label:string,value:string|number)=>({label,value:String(value)});
 export const mathLab:MathLab={
-  controls:[{key:"a",label:"Input angle in degrees",initial:"45",options:[{"value": "0", "label": "0"}, {"value": "30", "label": "30"}, {"value": "45", "label": "45"}, {"value": "90", "label": "90"}]},
+  controls:[{key:"a",label:"Input cos θ|0⟩ + sin θ|1⟩ (θ in degrees)",initial:"45",options:[{"value": "0", "label": "0"}, {"value": "30", "label": "30"}, {"value": "45", "label": "45"}, {"value": "90", "label": "90"}]},
     {key:"m",label:"X measurement outcome",initial:"1",options:[{"value": "0", "label": "0"}, {"value": "1", "label": "1"}]}],
   run:v=>{
 const t=+v.a*Math.PI/180,a=Math.cos(t),b=Math.sin(t),m=+v.m;

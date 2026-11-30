@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/dqc1.ts';
 
 <Depth level="kid">
 
-Imagine a room of random-colored balls and one clear pointer. Each ball makes the pointer turn by a different amount. Reading the average turn tells something about the room, without sorting the balls. The picture breaks because the clean pointer is a qubit and its turns interfere.
+Imagine a room of random-colored balls and one clear pointer. Each ball makes the pointer turn by a different amount. Reading the average turn tells something about the room, without sorting the balls. For some quantum operations this average looks hard to calculate on an ordinary computer. The picture breaks because the clean pointer is a qubit and its turns interfere.
 
 </Depth>
 
@@ -25,7 +25,7 @@ The [mixed state](/learn/mixed-states/) I/d on n qubits is uniform over d=2ⁿ b
 
 <Depth level="engineer">
 
-Starting from |+⟩⟨+|⊗I/d, controlled-U yields reduced control state $\rho_c=\tfrac12\left[\begin{array}{cc}1&\tau^*\\\tau&1\end{array}\right]$, τ=Tr(U)/d. Therefore ⟨X⟩=Re τ and ⟨Y⟩=Im τ; P(+)= (1+expectation)/2 in the respective basis. Repeating O(ε⁻² ln(1/δ)) times gives additive ε accuracy with failure probability δ by bounded-variable concentration. Normalized trace estimation for polynomial circuits with inverse-polynomial additive precision is DQC1-complete in its standard estimation formulation (Knill–Laflamme 1998; [Shor–Jordan 2008](https://arxiv.org/abs/0707.2831)). This is not a proof of classical hardness or full BQP universality. The lab uses diagonal U with one phase on the last basis state; diagonal input is easy to evaluate classically.
+The bounded-error decision class DQC1 uses uniform polynomial-size circuits initialized to |0⟩⟨0|⊗I/2ⁿ, with a final measurement of the clean qubit and polynomially many independent runs ([Knill–Laflamme 1998](https://arxiv.org/abs/quant-ph/9802037)). Allowing O(log n) clean qubits gives the same class ([Shor–Jordan 2008](https://arxiv.org/abs/0707.2831)). In the trace circuit, starting from |+⟩⟨+|⊗I/d, controlled-U yields reduced control state $\rho_c=\tfrac12\left[\begin{array}{cc}1&\tau^*\\\tau&1\end{array}\right]$, τ=Tr(U)/d. Therefore ⟨X⟩=Re τ and ⟨Y⟩=Im τ; P(+)= (1+expectation)/2 in the respective basis. Repeating O(ε⁻² ln(1/δ)) times gives additive ε accuracy with failure probability δ by bounded-variable concentration. Normalized trace estimation for polynomial circuits with inverse-polynomial additive precision is DQC1-complete in its standard estimation formulation (Knill–Laflamme 1998; [Shor–Jordan 2008](https://arxiv.org/abs/0707.2831)). This is not a proof of classical hardness or full BQP universality. The lab uses diagonal U with one phase on the last basis state; diagonal input is easy to evaluate classically.
 
 
 Prerequisites: [BQP-complete problems](/learn/bqp-complete/).
