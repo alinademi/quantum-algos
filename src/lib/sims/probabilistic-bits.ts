@@ -64,3 +64,6 @@ export const slot = (k: number, cols: number, pitch: number): [number, number] =
 
 /** Height that count dots fill in a pile with this grid, so a line there marks the expected count. */
 export const fillHeight = (count: number, cols: number, pitch: number): number => (count / cols) * pitch;
+
+import { makeGuess } from "../guess.ts";
+export const guess = makeGuess({question: "If the chance of 1 is 25%, what is the expected count of 1s in 100 independent flips?", choices: ["25", "50", "75"], answer: Math.round(expected(fromPercent(25),100)[1])===25 ? 0 : 1, why: "The expected count is 100 times 0.25, not a guarantee."});

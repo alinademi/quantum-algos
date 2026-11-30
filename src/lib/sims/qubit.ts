@@ -86,3 +86,6 @@ export function describe(steps: Step[], bit1: number, qubit1: number, shots: num
     : 'Same odds, so they look the same. Try one more half flip.';
   return `${head} ${counts} ${note}`;
 }
+
+import { makeGuess } from "../guess.ts";
+export const guess = makeGuess({question: "On the ideal qubit, what do two half flips from 0 give, with no measurement between?", choices: ["Always 0", "Always 1", "50/50"], answer: qubitOdds(["half","half"])[1]>0.99 ? 1 : 2, why: "The square of the half flip is NOT."});

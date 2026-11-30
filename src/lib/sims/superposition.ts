@@ -45,10 +45,10 @@ export function amp(x: number): string {
   return x < 0 && s !== '0.00' ? `−${s}` : s;
 }
 
-/** The Ket view, e.g. "|ψ⟩ = 0.71|0⟩ + 0.71|1⟩". Real amplitudes only. */
+/** The Ket view, e.g. "|ψ⟩ ≈ 0.71|0⟩ + 0.71|1⟩". Real amplitudes only. */
 export function ket(s: State): string {
   const [a, b] = s.map((x) => x.re), bs = amp(b);
-  return `|ψ⟩ = ${amp(a)}|0⟩ ${bs.startsWith('−') ? '−' : '+'} ${bs.replace('−', '')}|1⟩`;
+  return `|ψ⟩ ≈ ${amp(a)}|0⟩ ${bs.startsWith('−') ? '−' : '+'} ${bs.replace('−', '')}|1⟩`;
 }
 
 /**
@@ -82,3 +82,6 @@ export function verdict(guess: number, zeros: number): string {
   if (zeros === half) return `Right. You got exactly ${half} zeros and ${ones} ones this time. Each shot is random, so most runs land a little off. ${why}.`;
   return `Right. You got ${zeros} zeros and ${ones} ones, not exactly ${half} each, because each shot is random. ${why}.`;
 }
+
+import { makeGuess } from "../guess.ts";
+export const guess = makeGuess({question: "After a 90° rotation from 0, what is the chance of 0?", choices: ["0%", "50%", "100%"], answer: Math.round(probZero(rotated(90))*100)===50 ? 1 : 0, why: "Equal squared amplitudes give half each."});

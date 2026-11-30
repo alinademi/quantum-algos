@@ -6,6 +6,8 @@ myth:
   truth: "Not quite: it holds two amplitudes, one for 0 and one for 1, that set the odds and can cancel out. It is not two bits at once, and not the same as a plain mix of 0 and 1; measure it and you get one answer."
 ---
 import Depth from '../../components/stop/Depth.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/superposition.ts';
 import Lab from '../../components/stop/Lab.astro';
 import FourWays from '../../components/tools/FourWays.astro';
 import GuessRun from '../../components/tools/GuessRun.astro';
@@ -16,17 +18,17 @@ Picture a coin spinning on a table. It is not heads or tails yet. When it stops,
 
 A qubit is a bit like that coin, but you can tilt the odds before it lands. It keeps two numbers called amplitudes, one for 0 and one for 1, and they set the odds. Start a qubit as 0 and send it through a Hadamard gate. Measure many copies, and about half give 0 and half give 1. Each measurement gives just one answer.
 
-Here the coin picture breaks. An amplitude can be negative, so amplitudes can cancel out, and odds never do. Send the qubit through a second Hadamard gate and the two parts that lead to 1 cancel: it gives 0 every time. If all it had after the first gate was a secret 0 or 1, it would still give half and half.
+Here the coin picture breaks. An amplitude can be negative, so amplitudes can cancel out, and odds never do. Send the qubit through a second Hadamard gate and the two parts that lead to 1 cancel: it gives 0 every time. If its state after the first gate was an ordinary equal mixture of 0 and 1, it would still give half and half.
 
 </Depth>
 
 <Depth level="student">
 
-An ideal qubit's state has two amplitudes, one for 0 and one for 1. We write it as $a|0\rangle + b|1\rangle$. Measure it as 0 or 1, and square an amplitude's size to get the chance of that result. The two chances always add up to 100%.
+A pure qubit state has two amplitudes, one for 0 and one for 1. We write it as $a|0\rangle + b|1\rangle$. Measure it as 0 or 1, and square an amplitude's size to get the chance of that result. The two chances always add up to 100%.
 
 Start as 0 and apply a Hadamard gate. Both amplitudes become $1/\sqrt{2} \approx 0.71$, and $0.71^2 \approx 0.5$, so you get 0 half the time and 1 half the time. Each measurement gives just one answer.
 
-Amplitudes can be negative, or even complex, so they can cancel. Apply a second Hadamard gate and you get 0 every time: the two contributions to the amplitude for 1 are $+\tfrac{1}{2}$ and $-\tfrac{1}{2}$, and they cancel. A qubit that was secretly 0 or secretly 1, with 50/50 odds, would still give 50/50. So a superposition is not a plain mix of 0 and 1. You meet this cancelling again at [Interference](/learn/interference/).
+Amplitudes can be negative, or even complex, so they can cancel. Apply a second Hadamard gate and you get 0 every time: the two contributions to the amplitude for 1 are $+\tfrac{1}{2}$ and $-\tfrac{1}{2}$, and they cancel. An ordinary equal mixture of the two basis states, would still give 50/50. So a superposition is not a plain mix of 0 and 1. You meet this cancelling again at [Interference](/learn/interference/).
 
 </Depth>
 
@@ -49,6 +51,7 @@ Global phase cannot be seen: $e^{i\gamma}|\psi\rangle$ gives the same statistics
 </Depth>
 
 <Lab title="See one state, four ways" intro="Move the slider to rotate a qubit that starts as 0, and see that all four views show the same state." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <FourWays />
 </Lab>
 

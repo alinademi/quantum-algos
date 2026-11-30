@@ -183,3 +183,6 @@ test('a qubit set to |0> or |1> by a fair coin flip gives 0 half the time after 
   // After one Hadamard each case alone gives 50/50, so the coin-picked qubit does too.
   for (const s of [q.ket0(), q.ket1()]) close(q.probs(q.matVec(q.H, s))[0], 0.5);
 });
+
+import { guess as auditGuess } from "./probabilistic-bits.ts";
+test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "25"));

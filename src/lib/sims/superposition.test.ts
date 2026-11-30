@@ -74,11 +74,11 @@ test('Words: odds add to 100% at every angle, mirror at 180 - d, and never claim
 });
 
 test('Ket and vector text: two decimals, true minus sign, never -0.00', () => {
-  assert.equal(s.ket(s.rotated(90)), '|ψ⟩ = 0.71|0⟩ + 0.71|1⟩');
-  assert.equal(s.ket(s.rotated(0)), '|ψ⟩ = 1.00|0⟩ + 0.00|1⟩');
-  assert.equal(s.ket(s.rotated(180)), '|ψ⟩ = 0.00|0⟩ + 1.00|1⟩');
-  assert.equal(s.ket(s.rotated(60)), '|ψ⟩ = 0.87|0⟩ + 0.50|1⟩');
-  assert.equal(s.ket(q.minus()), '|ψ⟩ = 0.71|0⟩ − 0.71|1⟩');
+  assert.equal(s.ket(s.rotated(90)), '|ψ⟩ ≈ 0.71|0⟩ + 0.71|1⟩');
+  assert.equal(s.ket(s.rotated(0)), '|ψ⟩ ≈ 1.00|0⟩ + 0.00|1⟩');
+  assert.equal(s.ket(s.rotated(180)), '|ψ⟩ ≈ 0.00|0⟩ + 1.00|1⟩');
+  assert.equal(s.ket(s.rotated(60)), '|ψ⟩ ≈ 0.87|0⟩ + 0.50|1⟩');
+  assert.equal(s.ket(q.minus()), '|ψ⟩ ≈ 0.71|0⟩ − 0.71|1⟩');
   assert.equal(s.amp(-0.001), '0.00');
   assert.equal(s.amp(-0.5), '−0.50');
   assert.equal(s.amp(Math.SQRT1_2), '0.71');
@@ -202,3 +202,6 @@ test('Text: a global phase changes no odds, even after a Hadamard gate', () => {
     q.probs(q.matVec(q.H, st)).forEach((p, i) => close(p, q.probs(q.matVec(q.H, ph))[i]));
   }
 });
+
+import { guess as auditGuess } from "./superposition.ts";
+test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "50%"));

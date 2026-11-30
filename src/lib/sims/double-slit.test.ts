@@ -115,7 +115,7 @@ test('closer slits make wider stripes: the gap shrinks as d grows', () => {
   for (let i = 1; i < spacings.length; i++) assert.ok(stripeGap(spacings[i]) < stripeGap(spacings[i - 1]));
 });
 
-test('dark stripes: halfway between bright ones the amplitudes cancel and the chance is zero', () => {
+test('dark nominal fringe positions: interference factor vanishes (numerical tolerance)', () => {
   for (const d of spacings) for (let m = -3; m < 3; m++) {
     const y = (m + 0.5) * stripeGap(d), [a, b] = paths(y, d);
     assert.ok(intensity(y, d, 1) < 1e-20, `d=${d} m=${m}`);
@@ -123,7 +123,7 @@ test('dark stripes: halfway between bright ones the amplitudes cancel and the ch
   }
 });
 
-test('more ways, lower chance: with amplitudes 1/2 and -1/2 the spot gets 0, one path alone gives 1/4 (Aaronson, eq. 2.3)', () => {
+test('discrete detector pixel: amplitudes 1/2 and -1/2 give 0, one path alone gives 1/4 (Aaronson, eq. 2.3)', () => {
   close(q.abs2(q.add(q.c(0.5), q.c(-0.5))), 0);
   close(q.abs2(q.c(0.5)), 0.25);
   close(q.abs2(q.c(0.5)) + q.abs2(q.c(-0.5)), 0.5);
@@ -227,7 +227,7 @@ test('sampleY keeps a point with chance P(y) / max: an exact dark spot is never 
   close(sampleY(0.1, 0, script([u(2.5), 0.9])), 2.5, 1e-9);
 });
 
-test('shots follow the Born rule: a seeded run of 20,000 matches binProbs (chi-square, p > 0.001)', () => {
+test('seeded run of 20,000 agrees with binProbs (approximate chi-square cutoff)', () => {
   for (const g of [0, 1]) {
     const rand = q.rng(7 + g), bins = 21, n = 20000, counts = new Array(bins).fill(0);
     for (let k = 0; k < n; k++) {
@@ -283,3 +283,6 @@ test('readout: no mark names the stripe gap from stripeGap; a mark says the stri
   assert.ok(describe(0.1, false, 5000).startsWith('5,000 simulated detections in window. '));
   assert.ok(describe(0.1, true, 1).startsWith('1 simulated detection in window. '));
 });
+
+import { guess as auditGuess } from "./double-slit.ts";
+test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "5 mm"));

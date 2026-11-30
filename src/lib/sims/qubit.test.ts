@@ -91,20 +91,21 @@ test('the coin toss is the only bit step with 50/50 odds from both 0 and 1, and 
   assert.deepEqual(s.stochMul(s.FLIP_BIT, s.FLIP_BIT), [[1, 0], [0, 1]]);
 });
 
-test('no stochastic M on one bit has M^2 = NOT', () => {
+test('stochastic square formula and grid regression against exact 1/2 lower bound', () => {
   const M = (a: number, b: number): s.Stochastic => [[a, b], [1 - a, 1 - b]];
   // Formula used on the page: (M^2)_00 = a^2 + b(1 - a), which is 0 only at a = b = 0.
   const r = q.rng(7);
   for (let i = 0; i < 1000; i++) { const a = r(), b = r(); close(s.stochMul(M(a, b), M(a, b))[0][0], a * a + b * (1 - a)); }
   assert.deepEqual(s.stochMul(M(0, 0), M(0, 0)), [[0, 0], [1, 1]]);
-  // Scan the whole square: M^2 never gets close to NOT.
+  // Sample a finite grid, not a proof. For c=1-b and u=max(a,c), max entry error
+  // equals u^2+(1-a)(1-c) >= u^2+(1-u)^2 >= 1/2, attained at a=c=1/2.
   let best = Infinity;
   for (let i = 0; i <= 200; i++) for (let j = 0; j <= 200; j++) {
     const m2 = s.stochMul(M(i / 200, j / 200), M(i / 200, j / 200));
     const d = Math.max(...m2.flat().map((x, k) => Math.abs(x - [0, 1, 1, 0][k])));
     best = Math.min(best, d);
   }
-  assert.ok(best > 0.3, `closest M^2 to NOT is ${best} away`);
+  close(best, 0.5);
 });
 
 test('any bit step with 50/50 from 0, done twice from 0, gives 1 at most 75% of the time', () => {
@@ -169,3 +170,6 @@ test('readout words match the odds', () => {
   assert.match(s.describe(['half'], 51, 49, 100), /Same odds/);
   assert.match(s.describe(['half', 'flip'], 51, 49, 100), /Steps: half flip, flip\./);
 });
+
+import { guess as auditGuess } from "./qubit.ts";
+test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "Always 1"));

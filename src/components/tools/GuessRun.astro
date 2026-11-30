@@ -24,7 +24,7 @@ const n = (x: number) => x.toLocaleString('en');
   import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
 
   // Dot slots per column. A 50/50 run puts about 500 shots in each; more than 600 almost never happens.
-  const CAP = 600;
+  const CAP = SHOTS;
 
   class GuessRun extends HTMLElement {
     connectedCallback() {
@@ -35,7 +35,7 @@ const n = (x: number) => x.toLocaleString('en');
 
       // Dots fill a column from the bottom, row by row, so its height counts the shots.
       const column = (o: (typeof cols)[number], count: number, color: string, mark: number | null) => {
-        const { ctx, w, h } = o, pal = palette(), C = w < 240 ? 20 : 30, R = CAP / C;
+        const { ctx, w, h } = o, pal = palette(), C = w < 240 ? 20 : 40, R = CAP / C;
         const px = w / C, py = (h - 6) / R, r = Math.min(px, py) * 0.34;
         const at = (k: number) => [(k % C + 0.5) * px, h - 3 - (Math.floor(k / C) + 0.5) * py] as const;
         ctx.clearRect(0, 0, w, h);
