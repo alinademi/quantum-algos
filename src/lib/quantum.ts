@@ -38,11 +38,14 @@ export const fromBloch = (theta: number, phi: number): State => [c(Math.cos(thet
 export const norm2 = (s: State): number => s.reduce((t, a) => t + abs2(a), 0);
 export const normalize = (s: State): State => {
   const k = Math.sqrt(norm2(s));
-  if (k === 0) throw new Error('zero vector');
+  if (!(k > 0) || !Number.isFinite(k)) throw new RangeError('invalid or zero vector');
   return s.map((a) => scale(a, 1 / k));
 };
 /** <a|b> */
-export const inner = (a: State, b: State): C => a.reduce((t, x, i) => add(t, mul(conj(x), b[i])), c(0));
+export const inner = (a: State, b: State): C => {
+  if (a.length !== b.length) throw new RangeError('inner: incompatible dimensions');
+  return a.reduce((t, x, i) => add(t, mul(conj(x), b[i])), c(0));
+};
 export const tensor = (a: State, b: State): State => a.flatMap((x) => b.map((y) => mul(x, y)));
 export const probs = (s: State): number[] => s.map(a => { const p = abs2(a); return p > 1 && p <= 1 + 1e-12 ? 1 : p; });
 
@@ -59,8 +62,14 @@ export const RX = (t: number): Matrix => [[c(Math.cos(t / 2)), c(0, -Math.sin(t 
 export const RY = (t: number): Matrix => [[c(Math.cos(t / 2)), c(-Math.sin(t / 2))], [c(Math.sin(t / 2)), c(Math.cos(t / 2))]];
 export const RZ = (t: number): Matrix => [[expi(-t / 2), c(0)], [c(0), expi(t / 2)]];
 
-export const matVec = (m: Matrix, s: State): State => m.map((row) => row.reduce((t, x, j) => add(t, mul(x, s[j])), c(0)));
-export const matMul = (a: Matrix, b: Matrix): Matrix => a.map((row) => b[0].map((_, j) => row.reduce((t, x, k) => add(t, mul(x, b[k][j])), c(0))));
+export const matVec = (m: Matrix, s: State): State => {
+  if (m.some(row => row.length !== s.length)) throw new RangeError('matVec: incompatible dimensions');
+  return m.map((row) => row.reduce((t, x, j) => add(t, mul(x, s[j])), c(0)));
+};
+export const matMul = (a: Matrix, b: Matrix): Matrix => {
+  if (!b.length || a.some(row => row.length !== b.length) || b.some(row => row.length !== b[0].length)) throw new RangeError('matMul: incompatible dimensions');
+  return a.map((row) => b[0].map((_, j) => row.reduce((t, x, k) => add(t, mul(x, b[k][j])), c(0))));
+};
 export const dagger = (m: Matrix): Matrix => m[0].map((_, j) => m.map((row) => conj(row[j])));
 export const kron = (a: Matrix, b: Matrix): Matrix =>
   a.flatMap((ra) => b.map((rb) => ra.flatMap((x) => rb.map((y) => mul(x, y)))));
@@ -106,12 +115,13 @@ export const probOne = (s: State, q: number, n = Math.log2(s.length)) => {
   return s.reduce((t, a, i) => t + (bit(i, q, n) ? abs2(a) : 0), 0);
 };
 
-/** Measure qubit q: returns the result and the state after it (collapsed and renormalized). */
+/** Measure qubit q: samples relative Born weights of a finite, nonzero vector, then renormalizes the selected branch. */
 export function measureQubit(s: State, q: number, rand: () => number, n = Math.log2(s.length)): { result: 0 | 1; state: State } {
   // Sum each branch on its own: a branch with no amplitude has chance exactly 0 and is never picked.
   const p1 = probOne(s, q, n), p0 = s.reduce((t, a, i) => t + (bit(i, q, n) ? 0 : abs2(a)), 0);
-  if (!(p0 + p1 > 0)) throw new Error('measureQubit: zero state');
+  if (!(p0 + p1 > 0) || !Number.isFinite(p0 + p1)) throw new RangeError('measureQubit: invalid or zero state');
   const u = rand();
+  if (!Number.isFinite(u) || u < 0 || u >= 1) throw new RangeError('measureQubit: random value must be in [0,1)');
   const result = p1 === 0 ? 0 : p0 === 0 ? 1 : u * (p0 + p1) < p1 ? 1 : 0;
   return { result, state: normalize(s.map((a, i) => (bit(i, q, n) === result ? a : c(0)))) };
 }
@@ -133,6 +143,7 @@ export function draw(p: number[], rand: () => number): number {
 
 /** Counts of each basis index over many shots. */
 export const sample = (p: number[], shots: number, rand: () => number): number[] => {
+  if (!Number.isSafeInteger(shots) || shots < 0) throw new RangeError('sample: shot count must be a nonnegative safe integer');
   const counts = p.map(() => 0);
   for (let k = 0; k < shots; k++) counts[draw(p, rand)]++;
   return counts;

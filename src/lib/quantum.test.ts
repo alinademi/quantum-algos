@@ -143,3 +143,35 @@ test('probOne and measureQubit reject invalid wires and dimensions', () => {
   assert.throws(() => q.probOne(s,0,3), RangeError);
   assert.throws(() => q.measureQubit(s,0,()=>0.5,3), RangeError);
 });
+
+test('linear algebra rejects mismatched dimensions but permits rectangular maps', () => {
+  assert.throws(() => q.inner([q.c(1)], [q.c(1),q.c(7)]), RangeError);
+  assert.throws(() => q.inner([q.c(1),q.c(7)], [q.c(1)]), RangeError);
+  assert.throws(() => q.matVec(q.I,[q.c(1),q.c(0),q.c(7)]), RangeError);
+  assert.throws(() => q.matVec([[q.c(1),q.c(2)], [q.c(3)]], [q.c(1),q.c(1)]), RangeError);
+  assert.throws(() => q.matMul([[q.c(1)]],q.I), RangeError);
+  assert.throws(() => q.matMul(q.I,[[q.c(1),q.c(2)],[q.c(3)]]), RangeError);
+  assert.deepEqual(q.matVec([[q.c(1),q.c(2)]],[q.c(3),q.c(4)]),[q.c(11)]);
+  assert.deepEqual(q.matMul([[q.c(3),q.c(4)]],[[q.c(1)],[q.c(2)]]),[[q.c(11)]]);
+});
+
+test('measurement rejects invalid draws and nonfinite vectors; finite unnormalized vectors sample relative weights', () => {
+  for (const u of [-0.1,1,NaN,Infinity]) {
+    assert.throws(() => q.measureQubit(q.plus(),0,()=>u), RangeError);
+    assert.throws(() => q.measureQubit(q.ket0(),0,()=>u), RangeError);
+  }
+  for (const s of [[q.c(Infinity),q.c(0)],[q.c(NaN),q.c(0)]]) {
+    assert.throws(() => q.measureQubit(s,0,()=>0.5), RangeError);
+    assert.throws(() => q.normalize(s), RangeError);
+  }
+  const s=[q.c(1),q.c(2)];
+  assert.equal(q.measureQubit(s,0,()=>0.79).result,1);
+  assert.equal(q.measureQubit(s,0,()=>0.81).result,0);
+  close(q.norm2(q.measureQubit(s,0,()=>0.79).state),1);
+});
+
+test('sample requires a nonnegative integer number of shots', () => {
+  for (const n of [-1,1.5,NaN,Number.MAX_SAFE_INTEGER+1]) assert.throws(()=>q.sample([1],n,()=>0),RangeError);
+  assert.deepEqual(q.sample([0,1],0,()=>{throw Error('no draw');}),[0,0]);
+  assert.deepEqual(q.sample([0,1],2,()=>0.5),[0,2]);
+});
