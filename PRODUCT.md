@@ -23,9 +23,9 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 ## Operating Context
 
 - Curriculum (`docs/curriculum.md`): 12 regions, 62 lines, 530 planned stops.
-- Built: 206 stops. Foundations (51), Gates and circuits (52), Algorithms (90), Math toolkit (13). The other 324 show as planned on the map.
-- Next: Math toolkit (27 remaining): Linear algebra for qubits (part 1).
-- Needs met: 169/206 built stops have every immediate prerequisite built.
+- Built: 207 stops. Foundations (51), Gates and circuits (52), Algorithms (90), Math toolkit (14). The other 323 show as planned on the map.
+- Next: Math toolkit (26 remaining): Linear algebra for qubits (part 1).
+- Needs met: 170/207 built stops have every immediate prerequisite built.
 - Existing stops now with all Needs met thanks to math: `bell-test`, `classical-gates`, `entanglement-entropy`, `expectation-values`, `measurement`, `probabilistic-bits`, `qudits`, `shots`, `state-discrimination`, `swap-test`.
 - First stop: probabilistic-bits.
 - A blog sits beside the courses.

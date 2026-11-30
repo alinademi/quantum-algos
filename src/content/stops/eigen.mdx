@@ -1,0 +1,57 @@
+---
+description: "Find the special vectors a matrix only scales, with exact eigenvalues for two-by-two examples."
+answer: "For a square matrix A over the complex numbers, an eigenvector is a nonzero vector v with Av = λv. Its eigenvalue λ is the scale factor."
+myth:
+  claim: "Every square matrix has a basis of eigenvectors."
+  truth: "The matrix with rows (1,1) and (0,1) has just one eigenvalue, 1, and every eigenvector is a multiple of (1,0). It has no basis of eigenvectors."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/eigen.ts';
+
+<Depth level="kid">
+
+Picture a table that changes arrows drawn on a sheet. It may turn or stretch most arrows. Some special arrows are only multiplied by a number and stay on their own line. They are eigenvectors. That number is their eigenvalue.
+
+Try the table with rows (2, 1) and (1, 2). The arrow (1, 1) grows to (3, 3), three times itself. The arrow (1, -1) stays as it is. Their special scale factors are 3 and 1.
+
+An arrow may reverse or even shrink to the zero arrow. The starting arrow cannot be zero, because any number times zero gives zero. The sheet picture only shows real arrows; with complex numbers, some matrices have special lines that the picture cannot show. Not every table has enough special arrows to describe the whole space.
+
+</Depth>
+
+<Depth level="student">
+
+An eigenvector is a nonzero vector that, when multiplied by a square matrix A, becomes a scalar multiple of itself: $Av=\lambda v$. The scalar λ is its eigenvalue. We work with complex numbers, so both the vector and λ may be complex, even when A has real entries.
+
+For example, let $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$. Multiplication gives $A(1,1)^T=(3,3)^T$ and $A(1,-1)^T=(1,-1)^T$. These are eigenvectors for the eigenvalues 3 and 1. But $A(1,0)^T=(2,1)^T$ is not a multiple of $(1,0)^T$.
+
+To find eigenvalues, solve $\det(A-\lambda I)=0$. This works because we need $(A-\lambda I)v=0$ for some nonzero v. For our example, the equation is $(2-\lambda)^2-1=0$, giving 3 and 1. Then solve for a nonzero vector in each case.
+
+A zero eigenvalue is allowed, but a zero eigenvector is not. A repeated eigenvalue need not give enough independent eigenvectors for a basis, as the myth example shows.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $A\in\mathbb C^{n\times n}$ with $n\geq1$, a pair $(\lambda,v)$ consists of an eigenvalue $\lambda\in\mathbb C$ and eigenvector $v\in\mathbb C^n\setminus\{0\}$ exactly when $Av=\lambda v$. The eigenspace of λ is $\ker(A-\lambda I)$; it includes zero, although zero is never an eigenvector. Such a nonzero solution exists if and only if $\det(A-\lambda I)=0$.
+
+For $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, the characteristic polynomial is
+
+$$
+\det(A-\lambda I)=\lambda^2-(a+d)\lambda+ad-bc=(a-\lambda)(d-\lambda)-bc.
+$$
+
+With real entries let $t=a+d$, $\Delta=t^2-4(ad-bc)$. Then $\lambda=(t\pm\sqrt\Delta)/2$, using the nonnegative real root if $\Delta\ge0$, and $i\sqrt{-\Delta}$ if $\Delta<0$. For $b\ne0$, $(b,\lambda-a)^T$ is a nonzero eigenvector; for $b=0,c\ne0$, use $(\lambda-d,c)^T$. A diagonal matrix admits the coordinate vectors as eigenvectors. In particular a scalar matrix $A=aI$ makes every nonzero vector an eigenvector for a.
+
+The example above gives $t=4$, $\Delta=4$ and $\lambda=3,1$. A repeated root need not give two independent eigenvectors: $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ has only the eigenvalue 1 and a one-dimensional eigenspace. For $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, the roots are $\pm i$, so restricting to real eigenvectors would miss them. A singular square matrix has eigenvalue 0.
+
+See Zwiebach, *Linear algebra: vector spaces and operators*, §3.
+
+</Depth>
+
+Eigenvalues encode phase in [phase estimation](/learn/phase-estimation/) and possible outcomes in [observables](/learn/observables/).
+
+<Lab title="Find special vectors" intro="Enter a real matrix of whole numbers. Read its exact eigenvalues and one vector for each, including complex roots." model="Math calculation">
+  <MathLab id="eigen" lab={mathLab} />
+</Lab>
