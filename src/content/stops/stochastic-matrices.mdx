@@ -1,0 +1,66 @@
+---
+description: "Use probability vectors and stochastic matrices to calculate classical random steps."
+answer: "A probability vector has nonnegative real entries summing to 1. With column vectors, a stochastic matrix has nonnegative entries and every column sums to 1. Each column gives the output probabilities for one fixed input; matrix multiplication combines successive random steps."
+myth:
+  claim: "Every row must add up to 1 for a matrix that updates column probability vectors."
+  truth: "It is the columns that must sum to 1. A valid rule can have row sums of 5/4 and 3/4."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/stochastic-matrices.ts';
+
+<Depth level="kid">
+
+Imagine a coin showing 0 on one side and 1 on the other. Before each step, if it shows 0, flip it to 1 with chance one quarter. If it shows 1, flip it to 0 with chance one half. Otherwise leave it as it is.
+
+Write the chances of the coin showing 0 and 1 as two numbers, one above the other. They add up to one. Start with the coin showing 0 for sure. After one step, the chances are three quarters for 0 and one quarter for 1. After a second step, there are two ways to get 0: stay at 0, or return from 1. Their chances add up to 11/16.
+
+A grid of numbers can describe the entire random rule, not just what happens on one step. The first column describes what to do from 0, the second from 1. Each column lists all the possible outputs, so it adds up to one. The rows need not add up to one. This picture tracks chances, not a record of actual coin tosses. A pure quantum state uses a different kind of number, called an amplitude. An amplitude need not itself be a chance; its squared size gives a chance of the corresponding measurement outcome.
+
+</Depth>
+
+<Depth level="student">
+
+For a bit, a [probability](/learn/probability/) vector is a real column vector $p=(p_0,p_1)^T$ with $p_0,p_1\ge0$ and $p_0+p_1=1$. A fair coin has vector $(1/2,1/2)^T$.
+
+A random operation uses a [matrix](/learn/matrices/) M where $M_{ij}$ is the chance of output i given input j. We multiply a column vector on the left by M to get the new column vector. For the coin rule above,
+
+$$
+M=\begin{pmatrix}3/4&1/2\\1/4&1/2\end{pmatrix},
+\qquad
+Mp=\begin{pmatrix}3/4\\1/4\end{pmatrix}
+\quad\text{if }p=\begin{pmatrix}1\\0\end{pmatrix}.
+$$
+
+Both columns sum to 1, but the rows sum to 5/4 and 3/4. The second step with the same conditional rule gives $M^2p=(11/16,5/16)^T$. A fair toss regardless of input is a different rule: all four entries are 1/2, so the output is always $(1/2,1/2)^T$.
+
+If N is the deterministic flip (exchange 0 and 1), then M followed by N gives $NMp=(1/4,3/4)^T$. N followed by M instead gives $MNp=(1/2,1/2)^T$. In a product of matrices acting on column vectors, the rightmost matrix acts first. A pure quantum state vector instead may contain negative or complex amplitudes: the sum of their squared magnitudes, rather than the sum of the entries, must be 1.
+
+</Depth>
+
+<Depth level="engineer">
+
+Let a finite classical system have n possible inputs and m possible outputs, with $m,n\ge1$. A probability vector in $\mathbb R^n$ satisfies $p_j\ge0$ for each j and $\sum_j p_j=1$. The column-stochastic matrix of a random operation $M\in\mathbb R^{m\times n}$ has $M_{ij}\ge0$ and $\sum_i M_{ij}=1$ for each column j. These are conditional transition probabilities from input j to output i. Then
+
+$$
+p'_i=(Mp)_i=\sum_j M_{ij}p_j\ge0,
+\qquad
+\sum_i p'_i=\sum_j p_j\sum_i M_{ij}=1.
+$$
+
+Conversely, if a real matrix sends every probability vector to a probability vector, each column must be one: choose the input basis vector supported entirely on that column. Thus these conditions are necessary and sufficient (Watrous, Single systems, Probabilistic operations and stochastic matrices; Aaronson §2.1).
+
+Both conditions matter. The matrix $\begin{pmatrix}2&0\\-1&1\end{pmatrix}$ has column sums of 1 but maps $(1,0)^T$ to $(2,-1)^T$, an invalid probability vector. A row-stochastic matrix has nonnegative entries with row sums 1, but this convention needs row vectors instead: $\begin{pmatrix}1&0\\1/2&1/2\end{pmatrix}$ acting on a column $(1,0)^T$ has output sum 3/2, not 1. Its transpose is column-stochastic.
+
+For compatible dimensions, the composition of two stochastic maps is stochastic: applying first M, then N gives $N(Mp)=(NM)p$. Their action preserves nonnegativity and total probability, so the product satisfies the column conditions by the converse above. For repeated steps in a fixed-size system, $M^k$ describes k steps if the same conditional map gives each step's output distribution from its current state, independent of earlier history. If that assumption fails, the state may need to include more information for this formula to apply.
+
+These are classical probability entries, not complex amplitudes. In pure-state quantum evolution, a [unitary matrix](/learn/unitary-matrices/) preserves squared norm, whereas column-stochastic maps preserve the sum of a probability vector.
+
+</Depth>
+
+Used in [probabilistic bits](/learn/probabilistic-bits/) and [Szegedy walks](/learn/szegedy-walk/), where a classical random walk is built from transitions.
+
+<Lab title="Run two random steps" intro="Enter two 2-by-2 transition matrices with rational entries and a two-entry probability vector. See their exact rational outputs, including the two orders of composition." model="Math calculation">
+  <MathLab id="stochastic-matrices" lab={mathLab} />
+</Lab>
