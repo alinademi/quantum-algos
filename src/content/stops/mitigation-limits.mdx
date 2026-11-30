@@ -1,0 +1,69 @@
+---
+description: "Learn why the number of runs that error mitigation needs grows exponentially with circuit size and noise, and what the proven bounds do and do not say."
+answer: "Error mitigation estimates expectation values from many noisy runs. Probabilistic error cancellation needs about γ^(2nD) times more shots for n qubits and D layers, where γ is the cost factor per qubit per layer (γ = 1.0015 at noise 0.001). Proven lower bounds (Takagi et al. 2022, Quek et al. 2024) show that for local depolarizing noise every strategy in a broad class pays a cost that grows exponentially with depth, in the worst case. So mitigation extends what noisy devices can do. It does not replace error correction."
+myth:
+  claim: "Error mitigation is a cheap substitute for error correction, at any circuit size."
+  truth: "With exact noise knowledge it can give the right answer in principle, but the shots needed grow exponentially with circuit size. In the lab, 100 qubits and 50 layers with depolarizing strength 0.001 per qubit per layer need about 3.3 million times more shots for probabilistic error cancellation. At 100 layers the factor is about 10^13."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/mitigation-limits.ts';
+
+<Depth level="kid">
+
+Think of a photocopier that fades every page a little. You copy a page, then copy the copy, again and again. After many copies you can still guess the page, if you look at a huge pile of them and know exactly how much each copy faded. Each extra copy in the chain makes the pile you need much bigger, and a longer chain makes it bigger much faster.
+
+Error mitigation works like that pile. It does not fix the quantum computer. It runs the same job many times and uses arithmetic to guess what a perfect machine would have said. A short job with little noise needs only a few extra runs. A long job on many qubits can need more runs than anyone could ever do.
+
+The picture breaks in one place. A photocopy fades the same way every time, so a clever eye can sometimes guess a page from a few copies. The proven limits on mitigation are for the worst jobs. They do not say every job is hopeless. Some short or special jobs are cheap.
+
+So mitigation is a bridge, not the end goal. It helps while the machines are small. Fixing the errors while the job runs is what lets long jobs work.
+
+</Depth>
+
+<Depth level="student">
+
+**Error mitigation** runs noisy circuits many times and processes the results to estimate an average (an expectation value) of the ideal circuit. It does not give corrected qubits. [Error correction](/learn/fault-tolerance/) encodes the information and fixes errors while the computer runs. Mitigation can only make an estimate.
+
+The price is the number of runs. Take the method in [probabilistic error cancellation](/learn/pec/). Each noisy layer has a cost factor γ slightly above 1, and the shots grow like γ squared for every layer and every qubit that is hit by noise.
+
+Small example. Each qubit, in each layer, gets depolarizing noise of strength 0.001: with chance 0.001 the qubit is replaced by a fully random one. One qubit layer then costs γ = 1.0015. For 10 qubits and 10 layers that is 100 qubit layers, and the overhead is 1.0015 to the power 200, about 1.35. That is cheap. For 100 qubits and 50 layers it is 5000 qubit layers, and the overhead is 1.0015 to the power 10 000, about 3.3 million. At 100 layers it is about 10^13. In the lab the deepest circuit with an overhead of at most one million is 46 layers at 100 qubits, and 460 layers at 10 qubits.
+
+This growth is not a flaw of one method. Proven bounds say that, for this noise, every method in a broad class pays a cost that grows exponentially with depth in the worst case. Lowering the noise helps a lot: with strength 0.0005 the 100 qubit, 50 layer overhead is about 1800. But for fixed noise, the cost still grows exponentially with size. That is why mitigation is a bridge for small and shallow circuits, not the end goal.
+
+The limit has conditions. The bounds are worst case over circuits and observables. They apply to the classes of methods named in the theorems. They do not say that a particular circuit and observable cannot be estimated cheaply.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Setting.** An $n$-qubit circuit has $D$ layers. After each layer every qubit passes through local depolarizing noise $\mathcal D_\epsilon(\rho)=(1-\epsilon)\rho+\epsilon\,\mathrm{tr}(\rho)\,I/2$, which has Pauli fidelity $f=1-\epsilon$ on $X,Y,Z$. Mitigation outputs an estimate of $\mathrm{tr}(O\rho_{\rm ideal})$ using only measurements of the noisy output. See [Cai et al. (2023), Sec. II.D](https://arxiv.org/abs/2210.00921) for the review of why the sampling overhead is exponential.
+
+**Upper bound, probabilistic error cancellation.** The one-qubit channel is a Pauli mixture with weights $p_I=(1+3f)/4$ and $p_X=p_Y=p_Z=(1-f)/4$. Its inverse has Pauli eigenvalues $1/f$, so weights $q_I=(1+3/f)/4$ and $q_P=(1-1/f)/4$, which sum to 1. The cost is the sum of the absolute weights,
+
+$$
+\gamma=q_I+3|q_P|=\frac{3-f}{2f}=\frac{2+\epsilon}{2(1-\epsilon)}\approx e^{3\epsilon/2}.
+$$
+
+The costs multiply over qubits and layers when each noisy layer is inverted separately, so $\gamma_{\rm tot}=\gamma^{nD}$ and the shot overhead is $\gamma^{2nD}\approx e^{3nD\epsilon}$. For accuracy $\pm0.01$ at 95% confidence, the Hoeffding bound is $2\gamma_{\rm tot}^2\ln(40)/0.01^2$ shots when $\|O\|\le1$ ([Temme, Bravyi and Gambetta 2017](https://arxiv.org/abs/1612.02058); [Cai et al. 2023, Sec. III.B](https://arxiv.org/abs/2210.00921)). The lab gives $3.28\times10^6$ for 100 qubits, 50 layers and $\epsilon=0.001$ (about $2.4\times10^{11}$ shots), and $1.08\times10^{13}$ at 100 layers. If the layers could be merged into one channel, the cost would be $(3-f^D)/(2f^D)$ per qubit, which is lower. The product form is the cost for layers that cannot be merged. It is an upper bound on what mitigation needs, so a lower bound must come from a separate argument.
+
+**Lower bound, any strategy of a class.** [Takagi, Endo, Minagawa and Gu (2022), Theorem 3](https://arxiv.org/abs/2109.04457) consider any $(Q,K)$-protocol. It runs $K$ experiments with noise strengths $\epsilon_k$, uses $Q$ copies of the noisy state each time, and has maximum bias $b_{\max}$. For $n$-qubit circuits with $L$ layers under local depolarizing noise, the maximum spread of its estimator obeys
+
+$$
+\Delta e_{\max}\ \ge\ \frac{1-2b_{\max}}{\sqrt{2\ln 2\,nQK}}\Big(\frac{1}{\sqrt{1-\epsilon_{\min}}}\Big)^{L}.
+$$
+
+The spread sets a range-based (worst-case) sample count of order its square (Hoeffding). That count is sufficient, not necessary: the paper notes that a low-variance estimator can need fewer samples. So the theorem shows that the estimator range must grow like $(1-\epsilon_{\min})^{-L/2}$, so the range-based sample count grows like $(1-\epsilon_{\min})^{-L}$, exponentially in depth; this is not by itself a proven sample count. The lab shows only this depth factor, with the constants dropped. For $\epsilon=0.001$ and $D=100$ it is 1.105: Takagi's bound alone is far below the cost of probabilistic error cancellation at fixed $n$. The paper also shows that probabilistic error cancellation is optimal among unbiased $(1,1)$-protocols for local dephasing noise.
+
+**Tighter bounds.** [Quek, Stilck França, Khatri, Meyer and Eisert (2024)](https://arxiv.org/abs/2210.11505) model weak error mitigation as statistical inference. The algorithm gets a classical description of the noiseless circuit and an observable set, plus copies of the noisy output, and may measure collectively. For an $n$-qubit, $D$-layer circuit with local depolarizing noise that keeps the state with weight $p$, their Theorem 1 says that for some $s>0$ and depths $D\ge\Omega(\log^2(n/s))$ the algorithm needs at least $s^{-1}p^{-\Omega(nD/s)}$ copies. With $s=O(1)$ this is exponential in $n$ at poly-logarithmic depth. With $s=\Omega(n/\log^2 n)$ a superpolynomial number of samples is needed already at depth $\mathrm{poly}\log\log n$. The reason is that noise drives the output of some circuits close to the maximally mixed state at those depths, so the signal that remains is exponentially small. These worst-case circuits need all-to-all connections. For geometrically local circuits on a $d$-dimensional lattice the effects start at depth about $\tilde O(n^{1/d})$ (their supplement, Sec. II.E.1, geometrically local circuits). They cover virtual distillation, Clifford data regression, zero-noise extrapolation and probabilistic error cancellation in their framework.
+
+**What is and is not shown.** Both results are worst case over circuits and observables, for specific noise models (local depolarizing) and classes of strategies. They are not a proof that every useful circuit is out of reach. Zero-noise extrapolation is inside the framework of Quek et al. and also has its own problem: it is biased, and the lab of [ZNE](/learn/zne/) shows the bias. The bounds do not apply to error correction, which uses encoding and syndrome feedback and has overhead that grows only polylogarithmically below threshold ([threshold](/learn/threshold/)). Small examples here are not scaling results beyond the formulas above.
+
+</Depth>
+
+<Lab title="Cost of mitigation by size" intro="Choose the number of qubits, the number of layers and the noise strength. See what probabilistic error cancellation costs, and how far a circuit can go before the cost passes one million." model={["Resource model", "Math calculation"]} notShown="Real device noise, noise that differs from qubit to qubit, merging layers, shot noise and cheaper methods for special circuits. Every number is closed form for local depolarizing noise with every layer inverted separately. The depth growth row shows only the factor from Takagi et al. Theorem 3 and drops its constants, so it is a lower-bound trend and not a cost.">
+  <Guess {...guess} />
+  <MathLab id="mitigation-limits" lab={mathLab} />
+</Lab>
