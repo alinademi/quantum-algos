@@ -2,13 +2,14 @@
 description: "Identify normal matrices, find their orthogonal eigenspaces and rebuild them from eigenvalues using a unitary basis change."
 answer: "A finite square complex matrix A is normal (AA† = A†A) exactly when it has an orthonormal eigenbasis. It is the sum of its distinct eigenvalues times the orthogonal projectors onto their eigenspaces."
 myth:
-  claim: "Every square matrix can be diagonalized."
-  truth: "The matrix with rows (0, 1) and (0, 0) has only one independent eigenvector, not enough for a basis."
+  claim: "Any diagonalizable matrix has an orthonormal eigenbasis."
+  truth: "The matrix with rows (1, 1) and (0, 2) has independent eigenvectors (1, 0) and (1, 1) for different eigenvalues. They are not orthogonal, so no orthonormal eigenbasis exists."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/spectral-theorem.ts';
+import { mathLab, guess } from '../../lib/sims/spectral-theorem.ts';
 
 <Depth level="kid">
 
@@ -50,5 +51,6 @@ Why normality matters: $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$ has two independ
 Used in [Phase estimation](/learn/phase-estimation/): the unitary's eigenbasis separates phases that the algorithm estimates.
 
 <Lab title="Rebuild a normal matrix" intro="Enter a 2 by 2 matrix. Check normality and see its eigenvalues, projectors and unitary diagonalization when they exist." model="Math calculation" notShown="The calculation handles 2 by 2 complex integer matrices, not general-size eigensolvers.">
+  <Guess {...guess} />
   <MathLab id="spectral-theorem" lab={mathLab} />
 </Lab>

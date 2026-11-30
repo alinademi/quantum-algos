@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { c, matMul, matVec, dagger, I, X, H, type Matrix } from '../quantum.ts';
 import { g, multiply, adjoint, type GMatrix } from './conjugate-transpose.ts';
-import { isNormal, spectralDecomposition, parseSpectralMatrix, fromSpectrum, toNumeric, matrixSum, matrixGap, scaleMatrix, spectralTolerance, mathLab } from './spectral-theorem.ts';
+import { guess, isNormal, spectralDecomposition, parseSpectralMatrix, fromSpectrum, toNumeric, matrixSum, matrixGap, scaleMatrix, spectralTolerance, mathLab } from './spectral-theorem.ts';
 
 const close=(a:Matrix,b:Matrix)=>assert.ok(matrixGap(a,b)<=spectralTolerance,JSON.stringify({a,b}));
 const get=(s:string)=>parseSpectralMatrix(s);
@@ -84,4 +84,18 @@ test('normalization near bounds, invalid shape and entries',()=>{
   assert.equal(isNormal(get('100 1;0 100')),false);
   for(const s of ['', '1 2 3', '101 0;0 1', '1.5 0;0 1'])assert.throws(()=>parseSpectralMatrix(s));
   assert.ok(mathLab.run({a:'0 1;1 0'}).some(r=>r.label==='Normal?'&&r.value.startsWith('Yes')));
+});
+
+test('lab reports both computed numerical reconstruction checks',()=>{
+  const rows=mathLab.run({a:'2 i; -i 3'});
+  for (const label of ['max |rebuilt − A|','max |U†AU − D|']) {
+    const r=rows.find(r=>r.label===label);
+    assert.ok(r);
+    assert.match(r.value,/Yes\)$/);
+    assert.ok(Number(r.value.split(' ')[1])<=spectralTolerance);
+  }
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "[1, 0] [0, -1]");
 });

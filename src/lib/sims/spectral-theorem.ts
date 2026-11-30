@@ -1,19 +1,21 @@
+import { makeGuess } from '../guess.ts';
 // Two-by-two normal matrices with Gaussian integer entries. Normality is exact;
 // eigenvalues, projectors and normalized eigenvectors use bounded floating arithmetic.
-import { InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { adjoint, multiply, parseGaussianMatrix, formatMatrix, type GMatrix } from './conjugate-transpose.ts';
 import { c, add, sub, mul, scale, conj, abs, matMul, dagger, I, type C, type Matrix } from '../quantum.ts';
 
 export const spectralTolerance=1e-8;
+export const checkErrorText=(error:number)=>'≈ '+error.toExponential(3)+' (≤ 10⁻⁸: '+(error<=spectralTolerance?'Yes':'No')+')';
 
-function checkShape(a:GMatrix):void {
-  if(a.length!==2 || a.some(r=>r.length!==2)) throw new InputError('Enter a 2 by 2 matrix.');
+function checkShape(a:GMatrix,label="Matrix A"):void {
+  if(a.length!==2 || a.some(r=>r.length!==2)) throw new InputError(label+': enter a 2 by 2 matrix.');
   if(a.flat().some(z=>z.re < -100n || z.re > 100n || z.im < -100n || z.im > 100n))
-    throw new InputError('Keep each real and imaginary part between -100 and 100.');
+    throw new InputError(label+': keep each real and imaginary part between -100 and 100.');
 }
-export function parseSpectralMatrix(text:string):GMatrix {
-  const a=parseGaussianMatrix(text);
-  checkShape(a);
+export function parseSpectralMatrix(text:string,label="Matrix A"):GMatrix {
+  const a=parseGaussianMatrix(text,label);
+  checkShape(a,label);
   return a;
 }
 const same=(a:GMatrix,b:GMatrix):boolean=>a.every((row,i)=>row.every((z,j)=>z.re===b[i][j].re&&z.im===b[i][j].im));
@@ -81,7 +83,7 @@ export const formatApproxMatrix=(a:Matrix):string=>a.map(row=>'['+row.map(format
 
 export const mathLab:MathLab={
   controls:[
-    {key:'a',label:'Matrix A',initial:'0 1; 1 0',hint:'Spaces between entries, semicolon between rows. Enter integers or real,imaginary pairs (2,-1). Each part must be between -100 and 100.'},
+    {key:'a',label:'Matrix A',initial:'0 1; 1 0',hint:'Spaces between entries, semicolon between rows. Enter integers or complex integers (2-i). Each part must be between -100 and 100.'},
   ],
   run:({a:text})=>{
     const a=parseSpectralMatrix(text), ah=adjoint(a), s=spectralDecomposition(a);
@@ -95,12 +97,24 @@ export const mathLab:MathLab={
       rows.push({label:'Eigenvalue '+(j+1)+' (approx.)',value:formatApprox(p.value)},
         {label:'Projector '+(j+1)+' (approx.)',value:formatApproxMatrix(p.projector)});
     });
+    const rebuilt=fromSpectrum(s), diagonal=matMul(dagger(s.u),matMul(toNumeric(a),s.u));
     return [...rows,
       {label:'U (columns are eigenvectors, approx.)',value:formatApproxMatrix(s.u)},
       {label:'D (diagonal, approx.)',value:formatApproxMatrix(s.d)},
-      {label:'Rebuilt A from weighted projectors (approx.)',value:formatApproxMatrix(fromSpectrum(s))},
-      {label:'U†AU (approx.)',value:formatApproxMatrix(matMul(dagger(s.u),matMul(toNumeric(a),s.u)))},
+      {label:'Rebuilt A from weighted projectors (approx.)',value:formatApproxMatrix(rebuilt)},
+      {label:'U†AU (approx.)',value:formatApproxMatrix(diagonal)},
+      {label:'max |rebuilt − A|',value:checkErrorText(matrixGap(rebuilt,toNumeric(a)))},
+      {label:'max |U†AU − D|',value:checkErrorText(matrixGap(diagonal,s.d))},
       {label:'Precision',value:'Normality is exact; numerical checks use absolute tolerance 10⁻⁸ per complex entry.'},
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "D (diagonal, approx.)")?.value;
+const guessChoices = ["[0, 0] [0, 0]", "[1, 0] [0, -1]", "[1, 0] [0, 1]"] as const;
+export const guess = makeGuess({
+  question: "What is the diagonal matrix D in the displayed spectral decomposition of the starting X matrix?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "Starting with X, its symmetric and antisymmetric eigenvectors have eigenvalues +1 and −1 respectively.",
+});
