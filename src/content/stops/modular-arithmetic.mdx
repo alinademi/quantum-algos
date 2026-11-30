@@ -1,0 +1,69 @@
+---
+description: "Learn integer remainders, Euclid's algorithm for the greatest common divisor, and multiplicative order modulo N."
+answer: "Arithmetic modulo a positive integer N keeps residues from 0 to N−1. Euclid's algorithm finds gcd(a,b), and a has a multiplicative order modulo N exactly when gcd(a,N)=1: the order is the least positive exponent whose power is congruent to 1."
+myth:
+  claim: "Every number has a multiplicative order just because remainders repeat."
+  truth: "Modulo 4, the powers of 2 starting at exponent zero give 1, 2, 0, 0, and then always 0. They repeat without returning to 1, so 2 has no multiplicative order modulo 4."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/modular-arithmetic.ts';
+
+<Depth level="kid">
+
+Imagine a clock with five spots, marked 0 through 4. Start at zero. Counting forward seven steps lands on 2. Counting backward two steps lands on 3. We keep the spot, not how many trips around the clock we made. This is arithmetic with remainders.
+
+Now cut two ribbons of lengths 48 and 18 into equal whole-number pieces, with no waste. What is the longest piece that works for both? Cut twice 18 from 48 and you have 12 left. Cut 12 from 18 and you have 6 left. We can divide 12 exactly into two pieces of 6. The longest piece is 6. Each time, keep the shorter length and what remains of the longer one. The last nonzero length gives the answer because a length that divides both ribbons also divides any leftover.
+
+Instead of stepping forward, try doubling a clock number again and again, keeping only its remainder. With 21 spots, start at 1. You will visit 2, 4, 8, 16, 11 and finally 1: six doublings. The first return to 1 gives the length of this cycle. This is not like taking ordinary steps around a clock. On a four-spot clock, doubling 1 gives 2, then 0, then 0 forever. There is a repeat, but no return to 1.
+
+</Depth>
+
+<Depth level="student">
+
+For an integer $a$ and a positive integer $N$, $a\bmod N$ is its single residue from 0 through $N-1$. For example, $-2\bmod 5=3$. Two integers are congruent modulo $N$, written $a\equiv b\pmod N$, if their difference is a multiple of $N$. They have the same residue. Reducing numbers before adding or multiplying them gives the same final residue as reducing afterward.
+
+The greatest common divisor, $\gcd(a,b)$, is the largest positive integer dividing both integers, unless both are zero (we use $\gcd(0,0)=0$ by convention). Use absolute values, then repeat the division until the remainder is zero. Euclid's algorithm for 48 and 18 is:
+
+$$
+48=2\cdot18+12,\qquad
+18=1\cdot12+6,\qquad
+12=2\cdot6+0.
+$$
+
+The last nonzero divisor, 6, is the gcd. If one integer is zero, the gcd is the absolute value of the other. Two integers whose gcd is 1 are called coprime.
+
+When $\gcd(a,N)=1$, $a$ has a multiplicative order modulo $N$: the least positive integer $r$ with $a^r\equiv1\pmod N$. For $a=2$ and $N=21$ the residues of powers from exponent 0 are $1,2,4,8,16,11,1$. The order is exactly 6 because 1 did not return any earlier. Coprime bases have this return; other bases do not. For example, $2^2\bmod 4=0$, and all later powers of 2 modulo 4 are zero.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $a,b\in\mathbb Z$ and $N\in\mathbb Z_{>0}$, the division algorithm gives unique integers $q$ and $s$ with $a=qN+s$ and $0\le s<N$. Define $a\bmod N=s$. Thus $a\equiv b\pmod N$ if and only if $N$ divides $a-b$. Writing $a=qN+s$ and $b=tN+u$ shows that $a+b\equiv s+u$ and $ab\equiv su\pmod N$. This justifies reducing after every operation without changing the final residue.
+
+For integers $a,b$ not both zero, $\gcd(a,b)$ is their greatest positive common divisor. We extend the definition with $\gcd(0,0)=0$. Set $x=|a|$, $y=|b|$. For $y>0$, Euclid uses
+
+$$
+\gcd(x,y)=\gcd(y,x\bmod y).
+$$
+
+Indeed the common divisors of $x,y$ are precisely those of $y,x-qy$. The nonnegative remainder is strictly less than $y$, so repeated division terminates at a pair $(d,0)$ with $d=\gcd(a,b)$, including the case $(0,0)$. In the 48 and 18 example the successive pairs are $(18,12),(12,6),(6,0)$. The positive divisor hypothesis matters for the remainder operation: division modulo zero is undefined (Lehman, Leighton and Meyer, *Mathematics for Computer Science*, Sections 8.2 and 8.6).
+
+For an integer $a$ and positive modulus $N$, the multiplicative order is
+
+$$
+\operatorname{ord}_N(a)=\min\{r\in\mathbb Z_{>0}:a^r\equiv1\pmod N\}.
+$$
+
+It exists exactly when $\gcd(a,N)=1$ (Watrous, Shor's algorithm, Some basic number theory). If $a^r\equiv1\pmod N$, any common divisor of $a$ and $N$ divides 1, proving necessity. Conversely, Bézout's identity gives integers $s,t$ with $sa+tN=1$ when $\gcd(a,N)=1$, so $s$ is an inverse of $a$ modulo $N$. The infinitely many nonnegative powers of $a$ have only $N$ possible residues. Two powers agree, $a^u\equiv a^v\pmod N$ with $0\le u<v$, and multiplication by $s^u$ gives $a^{v-u}\equiv1\pmod N$. Hence the order exists and is at most $N$. For $N=1$ the sole residue 0 is also the residue of 1, so its order is 1. We start every modular power sequence with the identity residue $1\bmod N$ at exponent zero.
+
+If $N=21,a=2$, the first return occurs at $r=6$. This is the least period of $a^x\bmod N$ for nonnegative integers $x$: $a^{x+r}\equiv a^xa^r\equiv a^x\pmod N$, and any period must return to the initial residue at $x=0$. For $a=2,N=4$, the sequence instead eventually stays at zero, showing why periodicity after a transient does not give multiplicative order.
+
+</Depth>
+
+Used in [order finding](/learn/order-finding/) and [Shor's algorithm](/learn/shor/), where the order of a modular power is the hidden number to recover.
+
+<Lab title="Wrap, divide and find an order" intro="Choose two integers and a positive modulus. See exact residues, Euclid's divisions, and the modular power cycle if it exists." model="Math calculation">
+  <MathLab id="modular-arithmetic" lab={mathLab} />
+</Lab>
