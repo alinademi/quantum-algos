@@ -1,0 +1,35 @@
+---
+description: "Understand how uncorrected noise can erase useful quantum information."
+answer: "Under specific noise and circuit assumptions, deep noisy computations can become efficiently classically simulable or lose useful optimization signal. Fault tolerance changes these assumptions."
+myth:
+  claim: "Any nonzero noise immediately makes every quantum circuit easy to simulate."
+  truth: "Several theorems cover particular noisy circuit models and asymptotic regimes, not all finite experiments or fault-tolerant machines."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/noise-limits.ts';
+
+<Depth level="kid">
+
+Imagine copying a pattern through many dirty windows. Each window blurs the pattern a little until almost nothing recognizable remains. Error correction might protect it. Some very blurred patterns are simple to imitate, but not every dirty window makes copying easy. The picture breaks because errors affect quantum wave relationships as well as visible results.
+
+</Depth>
+
+<Depth level="student">
+
+[Fault tolerance](/learn/threshold/) can protect long calculations, but uncorrected NISQ circuits accumulate noise. Model each layer as replacing the state with a uniform mixed state with chance p. At p=0.1, ten layers retain about 0.349 of the ideal distribution's difference from uniform. At depth 50 only about 0.005 remains. For specific random circuits with local gate noise, classical sampling algorithms become efficient in certain asymptotic regimes; earlier work also bounds noisy optimization and studies the NISQ complexity class. This toy global-noise model is simpler and does not prove those results or rule out finite noisy advantages.
+
+</Depth>
+
+<Depth level="engineer">
+
+For dimension D, global depolarizing channel D_p(ρ)=(1−p)ρ+pI/D commutes with unitary evolution. After L such layers the measured distribution is q=(1−p)^L p_ideal+[1−(1−p)^L]u, with uniform u. Consequently TV(q,u)=(1−p)^L TV(p_ideal,u). This controlled toy assumes no correction and global noise, not general local circuit noise. Aharonov et al. (2023) give polynomial-time classical sampling to inverse-polynomial total variation in the anticoncentrated noisy random-circuit regime at constant per-gate noise, not a practical finite-size spoofing method. Stilck França–García-Patrón (2021) bound noisy optimization using entropy contraction; Chen et al. (2022) study NISQ computational power under specified noise and access assumptions. See [optimization limits](https://arxiv.org/abs/2009.05532). These are model-specific, and fault-tolerant computation changes the effective noise.
+
+</Depth>
+
+<Lab title="See global depolarization wash out a signal" intro="Choose depth and global replacement probability for a four-outcome ideal point mass." model="Ideal probabilities" notShown="Local gate noise, fault tolerance or a classical simulation theorem.">
+  <Guess {...guess} />
+  <MathLab id="noise-limits" lab={mathLab} />
+</Lab>
