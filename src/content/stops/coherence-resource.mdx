@@ -1,0 +1,35 @@
+---
+description: "Measure basis-dependent coherence as a resource and see how dephasing consumes it."
+answer: "In a coherence resource theory a fixed reference basis defines free diagonal states and incoherent operations. Off-diagonal coherence can be quantified by the l1-norm or relative entropy of coherence."
+myth:
+  claim: "Coherence is a basis-independent amount of quantumness."
+  truth: "A pure |+⟩ state is coherent in the Z basis and diagonal in the X basis. The free basis is part of the resource theory."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/coherence-resource.ts';
+
+<Depth level="kid">
+
+A quantum wave can join two paths in a way that changes how they meet. A random phase spoils that connection. If you choose a different pair of paths, the same state may look ordinary. The resource is always measured relative to a chosen set of paths and to machines that cannot create the connection from an ordinary mixture.
+
+</Depth>
+
+<Depth level="student">
+
+Fix the computational basis. Diagonal density matrices are free; incoherent operations cannot create coherence in a diagonal state even in a selected Kraus branch. For |+⟩, the off-diagonal entries are both 1/2, giving l1 coherence 1 and relative entropy coherence 1 bit. For I/2 both are zero. If a dephasing channel halves these entries, l1 coherence is 1/2 and relative entropy coherence is 1−h₂(3/4)≈0.189 bits. Coherence can fuel interference and other quantum tasks, but the value depends on the chosen basis.
+
+</Depth>
+
+<Depth level="engineer">
+
+Following [Baumgratz, Cramer and Plenio (2014)](https://arxiv.org/abs/1311.0275v3), the free states are diagonal in a specified basis and incoherent operations (IO) admit Kraus operators Kⱼ such that every nonzero normalized KⱼδKⱼ† is diagonal for diagonal δ. Let Δ erase off-diagonal entries. Two coherence monotones are $C_{l_1}(\rho)=\sum_{i\ne j}|\rho_{ij}|$ and $C_r(\rho)=S(\Delta\rho)-S(\rho)$, measured relative to the same basis (C_r in bits). See [Streltsov et al. §II](https://arxiv.org/pdf/1609.02439v3#page=3). For $\rho=(I+rX)/2$, 0≤r≤1, the squared matrix has eigenbasis X with eigenvalues (1±r)/2 for ρ. A phase-flip channel with probability e≤1/2 maps r→(1−2e)r. Hence C_l1=r and C_r=1−h₂((1+r)/2) before the channel, with the same formulas at the new r. The lab displays the two monotones, not a generic task success rate.
+
+</Depth>
+
+<Lab title="Dephase a coherent qubit" intro="Change initial x component and phase-flip chance; compare coherence before and after." model="Math calculation" notShown="Fixed Z reference basis and one incoherent channel, not a general coherence resource conversion.">
+  <Guess {...guess} />
+  <MathLab id="coherence-resource" lab={mathLab} />
+</Lab>
