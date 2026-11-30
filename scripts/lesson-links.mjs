@@ -8,6 +8,22 @@ import remarkGfm from 'remark-gfm';
 
 const parser = createProcessor({ remarkPlugins: [remarkMath, remarkGfm] });
 
+// Math nodes are parsed by the same remark-math plugin as the site. Do not
+// match ordinary prose or code. These are TeX commands, not variable names.
+export function bareMathCommands(text) {
+  const tree = parser.parse(text.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, s => s.replace(/[^\n]/g, '')));
+  const issues = [];
+  function visit(node) {
+    if (node.type === 'math' || node.type === 'inlineMath') {
+      for (const m of node.value.matchAll(/(?<![\\A-Za-z])(?:qquad|quad|frac|dfrac|tfrac|sqrt|mathbb|mathsf|mathbf|mathrm|mathcal|langle|rangle|cdot|otimes|oplus|infty|ldots|cdots)(?![A-Za-z])/g))
+        issues.push({ line: node.position.start.line, command: m[0] });
+    }
+    for (const child of node.children ?? []) visit(child);
+  }
+  visit(tree);
+  return issues;
+}
+
 export function lessonLinks(text) {
   // Remove YAML while preserving line numbers.
   text = text.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, s => s.replace(/[^\n]/g, ''));

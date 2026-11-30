@@ -105,6 +105,23 @@ def external_link_problem(link):
         return 'link must be https with a host and no credentials'
     if host in ('doi.org', 'dx.doi.org') or host == 'arxiv.org' and url.path.startswith(('/pdf/', '/html/')):
         return f'use the arXiv abstract page or the exact page, not {link}'
+    # Block publisher sites that commonly require a subscription. A known
+    # open-access journal is allowed; other links need a verified free copy.
+    # This guard is not a proof that an arbitrary URL is free to read.
+    if host == 'nature.com' or host.endswith('.nature.com'):
+        if not re.match(r'^/articles/(?:s41467-|s41598-)', url.path):
+            return 'use a free copy rather than a potential paywall'
+    elif host == 'science.org' or host.endswith('.science.org'):
+        if not re.match(r'^/doi/(?:full/|abs/|pdf/)?10\.1126/sciadv\.', url.path):
+            return 'use a free copy rather than a potential paywall'
+    elif host == 'journals.aps.org' or host.endswith('.journals.aps.org'):
+        if not re.match(r'^/(?:prx|prxquantum|prresearch|prper)/', url.path):
+            return 'use a free copy rather than a potential paywall'
+    elif any(host == publisher or host.endswith('.' + publisher) for publisher in (
+        'springer.com', 'sciencedirect.com', 'wiley.com', 'ieeexplore.ieee.org',
+        'dl.acm.org', 'tandfonline.com', 'academic.oup.com', 'cambridge.org'
+    )):
+        return 'use a free copy rather than a potential paywall'
     if url.path in ('', '/') and not url.fragment:
         return 'a home page is not the topic'
     if url.fragment.startswith('page=') and not re.fullmatch(r'page=[1-9]\d*', url.fragment):

@@ -56,6 +56,24 @@ class LessonLinks(unittest.TestCase):
             errors = refs.check_lesson_links(root, rows)
             self.assertEqual([int(e.split(':')[0]) for e in errors], list(range(4, len(rows))))
 
+    def test_paywalled_publishers(self):
+        for url in [
+            'https://www.science.org/doi/10.1126/science.123',
+            'https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.1.1',
+            'https://www.nature.com/articles/s41586-026-12345-1',
+            'https://link.springer.com/article/10.1007/example',
+            'https://www.sciencedirect.com/science/article/pii/example',
+        ]:
+            self.assertIn('paywall', refs.external_link_problem(url))
+        for url in [
+            'https://www.nature.com/articles/s41467-026-12345-1',
+            'https://www.nature.com/articles/s41598-026-12345-1',
+            'https://journals.aps.org/prxquantum/abstract/10.1103/PRXQuantum.1.1',
+            'https://www.science.org/doi/10.1126/sciadv.example',
+            'https://arxiv.org/abs/1234.5678',
+        ]:
+            self.assertIsNone(refs.external_link_problem(url))
+
     def test_live_fragment(self):
         rows = [{'where': 'example.mdx:1', 'link': 'https://example.org/topic#present', 'part': ''},
                 {'where': 'example.mdx:2', 'link': 'https://example.org/topic#absent', 'part': ''},
