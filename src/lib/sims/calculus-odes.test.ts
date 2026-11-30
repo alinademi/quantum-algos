@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
-import { scalarSolution, qubitSolution, parseTime, mathLab, DISPLAY_TOLERANCE } from './calculus-odes.ts';
+import { guess, scalarSolution, qubitSolution, parseTime, mathLab, DISPLAY_TOLERANCE } from './calculus-odes.ts';
 import { defaults,runMathLab } from './math-lab.ts';
 
 function close(a:number,b:number,epsilon=DISPLAY_TOLERANCE){assert.ok(Math.abs(a-b)<=epsilon, `${a} differs from ${b}`);}
@@ -37,15 +37,17 @@ test('qubit evolution matches independent gate construction, generator, norms, a
   }
 });
 test('counterexamples for dropping Hermiticity or time-independence',()=>{
-  const t=1;
+  const t=2;
   const y0=q.ket0(), growing=y0.map(z=>q.scale(z,Math.exp(t)));
   const H=q.I.map(r=>r.map(z=>q.mul(q.c(0,1),z)));
   const growthDerivative=q.matVec(H,growing).map(z=>q.mul(q.c(0,-1),z));
   closeState(growthDerivative,growing);
   close(q.norm2(growing),Math.exp(2*t));assert.ok(q.norm2(growing)>1);
   const correct=qubitSolution(t*t/2),wrong=qubitSolution(t*t);
-  closeState(correct.rate.map(z=>q.scale(z,t)),generator(correct.state).map(z=>q.scale(z,t)));
-  const wrongDerivative=wrong.rate.map(z=>q.scale(z,2*t)),wanted=generator(wrong.state).map(z=>q.scale(z,t));
+  const dt=1e-5;
+  const diff=(f:(time:number)=>q.State)=>f(t+dt).map((z,j)=>q.scale(q.sub(z,f(t-dt)[j]),1/(2*dt)));
+  closeState(diff(u=>qubitSolution(u*u/2).state),generator(correct.state).map(z=>q.scale(z,t)));
+  const wrongDerivative=diff(u=>qubitSolution(u*u).state),wanted=generator(wrong.state).map(z=>q.scale(z,t));
   assert.ok(q.norm2(wrongDerivative.map((z,i)=>q.sub(z,wanted[i])))>0.5);
 });
 test('input validation and numerical display',()=>{
@@ -56,4 +58,31 @@ test('input validation and numerical display',()=>{
   for(const t of ['-100','100','0','.5','-1.2'])assert.ok(Number.isFinite(parseTime(t)));
   assert.throws(()=>qubitSolution(NaN));
   assert.throws(()=>runMathLab(mathLab,{t:'1/2',qt:'0'}));
+});
+
+test('exponential scalar solution and the fixed-energy eigenstate rule',()=>{
+  // Independently integrate the constant-rate rule with the convergent
+  // exponential series. The scalar formula in the text applies also to k=0.
+  for (const k of [-2,0,1.5]) for(const t of [-1,0,0.7,2]){
+    const sum=(x:number)=>{
+      let term=1,total=1;
+      for(let j=1;j<=70;j++){term*=x/j;total+=term;}
+      return total;
+    };
+    const y0=3, exact=y0*Math.exp(k*t);
+    close(y0*sum(k*t),exact);
+    const h=1e-5;
+    close((y0*sum(k*(t+h))-y0*sum(k*(t-h)))/(2*h),k*exact,1e-6);
+    const {state,rate}=qubitSolution(t);
+    // Columns of exp(-itX) are exchanged; add them for the +1 eigenstate.
+    const phase=q.add(state[0],state[1]), phaseRate=q.add(rate[0],rate[1]);
+    close(phase.re, Math.cos(t));close(phase.im,-Math.sin(t));
+    const independent=q.expi(-t);
+    closeState([phase],[independent]);
+    closeState([phaseRate],[q.mul(q.c(0,-1),independent)]);
+  }
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "5");
 });

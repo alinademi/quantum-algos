@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/calculus-odes.ts';
+import { mathLab, guess } from '../../lib/sims/calculus-odes.ts';
 
 <Depth level="kid">
 
@@ -16,7 +17,9 @@ Imagine a toy car moving on a track. Instead of telling you its position at ever
 
 Let t be the time and y the position. Suppose the rule says its rate of motion along the track is 2t, and it starts at position 1 when t is zero. The position is $y=t^2+1$. At time 2 it is at position 5 and has rate of motion 4. A rule involving the rate of change is called a differential equation.
 
-In a quantum system a rule called the Hamiltonian says how the state changes. When this rule stays fixed and its numbers satisfy the Hermitian mirror rule, the Schrödinger equation gives a smooth change: apply the matrix rule $e^{-iHt}$ to the starting state (with ħ set to 1). The car picture shows a rate of change, but a quantum state is a list of complex numbers, not a car moving in space.
+If the rate is instead k times the current number, $y'=ky$, and the starting value is $y_0$, the only path is $y=y_0e^{kt}$, for a fixed number k. Its rate is k times itself at every time.
+
+A quantum state obeys a similar rule with a fixed energy table H instead of a single number. For a lone system this table matches itself when rows and columns are swapped and imaginary signs reversed. We can choose a full set of perpendicular special directions. On a special direction that H scales by E, the starting state number gets multiplied by $e^{-iEt}$, a turn of its complex phase. For a general state, apply this to each special direction and add them back together; this is what $e^{-iHt}$ means for such a table. The car picture shows a rate of change, but a quantum state is a list of complex numbers, not a car moving in space.
 
 </Depth>
 
@@ -24,15 +27,17 @@ In a quantum system a rule called the Hamiltonian says how the state changes. Wh
 
 An ordinary differential equation (ODE) connects a function of one variable, such as time t, to its rates of change. A solution is a function that satisfies the equation, not just a single number. In an initial-value problem we also specify a value at the starting time.
 
-For real-valued y on the real time line, $y'=2t$ has solutions $y=t^2+C$ for arbitrary real constants C. With $y(0)=1$, the solution is $y=t^2+1$. At t = 2 it gives y = 5 and $y'=4$.
+For real-valued y on the real time line, $y'=2t$ has solutions $y=t^2+C$ for arbitrary real constants C. With $y(0)=1$, the solution is $y=t^2+1$. At t = 2 it gives y = 5 and $y'=4$. The rule $y'=ky$ with a fixed real k and $y(0)=y_0$ has the unique solution $y(t)=y_0e^{kt}$; differentiating gives k times that solution.
 
-An isolated quantum system with a Hermitian energy matrix H obeys $i\,d|\psi\rangle/dt=H|\psi\rangle$ in units with ħ = 1. If H stays fixed, the solution is $|\psi(t)\rangle=e^{-iHt}|\psi(0)\rangle$. For the bit-flip matrix X and starting state $|0\rangle$, this is $\cos t|0\rangle-i\sin t|1\rangle$. At $t=\pi/2$ it becomes $-i|1\rangle$. The squared length stays 1 because H is Hermitian. If H changes in time, this fixed-matrix expression does not generally apply.
+An isolated quantum system with a Hermitian energy matrix H obeys $i\,d|\psi\rangle/dt=H|\psi\rangle$ in units with ħ = 1. If H stays fixed, the solution is $|\psi(t)\rangle=e^{-iHt}|\psi(0)\rangle$. If $H|\psi(0)\rangle=E|\psi(0)\rangle$, the equation becomes the scalar rate rule with factor $-iE$, giving $|\psi(t)\rangle=e^{-iEt}|\psi(0)\rangle$. The orthonormal eigenbasis of H lets us apply this rule to each part and add the results; this is the matrix exponential on the starting state. For the bit-flip matrix X and starting state $|0\rangle$, this is $\cos t|0\rangle-i\sin t|1\rangle$. At $t=\pi/2$ it becomes $-i|1\rangle$. The squared length stays 1 because H is Hermitian. If H changes in time, this fixed-matrix expression does not generally apply.
 
 </Depth>
 
 <Depth level="engineer">
 
 An ODE is an equation for an unknown function of one real variable involving one or more of its derivatives. For finite complex vectors, write the isolated-system Schrödinger equation with $\hbar=1$ as $\psi'(t)=-iH\psi(t)$, where $H\in\mathbb C^{n\times n}$ is Hermitian, $t\in\mathbb R$, $n\ge1$, and $\psi(0)=\psi_0\in\mathbb C^n$ has norm 1.
+
+For constant $k,y_0\in\mathbb R$ (or $\mathbb C$), the scalar equation $y'=ky$ with $y(0)=y_0$ has unique solution $y(t)=y_0e^{kt}$: differentiating $e^{-kt}y(t)$ gives zero. If the fixed matrix H satisfies $H\psi_0=E\psi_0$, the same argument gives $\psi(t)=e^{-iEt}\psi_0$. A Hermitian H has an orthonormal eigenbasis, so the rule extends by linearity to any starting state.
 
 If H is independent of time, the solution is
 
@@ -52,5 +57,6 @@ See Strang and Herman, *Calculus*, volume 2 §4.1, and Zwiebach, *Quantum dynami
 This is the rule behind [time evolution and Hamiltonians](/learn/time-evolution/) and [simulating physics](/learn/simulation/).
 
 <Lab title="Solve a rule of change" intro="Change the time in a scalar equation and in a qubit with a fixed Hamiltonian. Inspect both solutions and their rates." model={["Math calculation", "Exact simulation"]} notShown="General time-dependent or open-system evolution; the qubit calculation uses a constant X Hamiltonian and finite numerical precision.">
+  <Guess {...guess} />
   <MathLab id="calculus-odes" lab={mathLab} />
 </Lab>

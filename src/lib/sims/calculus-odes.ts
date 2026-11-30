@@ -1,4 +1,5 @@
-import { InputError, type MathLab } from './math-lab.ts';
+import { makeGuess } from '../guess.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { parseInteger } from './vectors.ts';
 import { c, norm2 } from '../quantum.ts';
 import type { State } from '../quantum.ts';
@@ -38,3 +39,12 @@ export const mathLab:MathLab={
     ];
   }
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Scalar y(t) for y'=2t, y(0)=1")?.value;
+const guessChoices = ["4", "9", "5"] as const;
+export const guess = makeGuess({
+  question: "With y′ = 2t and y(0) = 1, what is y(2)?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "At the starting t = 2, integrating gives y(t) = 1 + t², hence 5.",
+});
