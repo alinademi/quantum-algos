@@ -1,6 +1,6 @@
 ---
 description: "See how a maximal CHSH score can pin down the state and measurements inside untrusted devices, up to local isometries, and what that proof assumes."
-answer: "Self-testing means observed statistics fix the state and measurements inside untrusted devices, up to local isometries. A CHSH score of exactly 2√2 certifies one maximally entangled qubit pair, with each side's two measurements anticommuting and Bob's along the axes halfway between Alice's, plus any parts that change no statistics. It assumes a quantum description, separate devices that cannot signal, inputs chosen freely and independently, and rounds that are i.i.d. It is robust: a score near 2√2 certifies a state near the ideal one."
+answer: "Self-testing means certain quantum correlations fix the state and the action of measurements on that state inside untrusted devices, up to local isometries. An exact CHSH score of 2√2 certifies a maximally entangled qubit pair, with each side's two measurements anticommuting on the state and Bob's along the axes halfway between Alice's in the ideal realization, plus any unused parts. The theorem assumes a quantum description and separate devices that cannot signal, with free inputs. Independent, identically distributed rounds (i.i.d.) are a common assumption for estimating one fixed distribution from data, not a hypothesis of the exact theorem. It is robust: a true score near 2√2 certifies a state near the ideal one."
 myth:
   claim: "A CHSH score of 2√2 proves the devices hold exactly the state (|00⟩ + |11⟩)/√2."
   truth: "Not exactly. A device using the singlet (|01⟩ − |10⟩)/√2 with swapped answer labels gives the same 16 probabilities, and so does one with extra qubits that no measurement touches. The proof can only give the state up to local isometries."
@@ -15,11 +15,11 @@ import { guess, mathLab } from '../../lib/sims/self-testing.ts';
 
 You are given two sealed boxes. Each has a button, 0 or 1, and shows an answer, 0 or 1. You cannot open them. From the buttons and answers alone, can you tell what is inside?
 
-Usually not. But the [CHSH game](/learn/bell-test/) has one special score: the best that quantum boxes can ever reach, which is about 85 wins in 100 rounds. If two boxes reach exactly that score, what is inside is forced. They must share a perfectly entangled pair of qubits, and each box must use two measurements that clash as much as possible. It is like a jigsaw puzzle with only one piece that fits.
+Usually not. But the [CHSH game](/learn/bell-test/) has one special score: the best that quantum boxes can ever reach, which is about 85 wins in 100 rounds. If the boxes have exactly the quantum maximum chance of winning, what is inside is forced. They must share a perfectly entangled pair of qubits, and each box must use two measurements that clash as much as possible. It is like a jigsaw puzzle with only one piece that fits.
 
 Where the picture breaks: "forced" means forced up to renaming. A box may call its answers 0 and 1 the other way round, each box may turn its qubit and its measurements together, or a box may carry extra parts that do nothing. You cannot see those differences, so the result does not claim them.
 
-It also needs rules: the boxes are in separate places and cannot talk, and you choose the buttons at random. And real boxes never hit the top score exactly, so the useful statement is: score near the top means inside near the ideal.
+It also needs rules: the boxes are in separate places and cannot talk, and you choose the buttons at random. A finite run gives only an estimate of that chance. If the boxes work the same way in each round and the rounds are independent, counts from many runs can estimate it. The useful statement is: a true score near the top means the inside is near the ideal.
 
 </Depth>
 
@@ -29,9 +29,9 @@ Two untrusted devices get questions x and y, each 0 or 1, and give answers a and
 
 **The claim.** If S = 2√2, then, up to local isometries (below), the devices share the pair (|00⟩ + |11⟩)/√2. Alice's two measurements are Z and X, which anticommute, and Bob's are (Z + X)/√2 and (Z − X)/√2.
 
-**Example with numbers.** In that ideal device each correlation is E = 1/√2 ≈ 0.7071, except E₁₁ = −0.7071. So S = 4 × 0.7071 = 2.828. For questions (0,0), the answers agree with chance 0.4268 + 0.4268 = 0.854 and differ with chance 0.0732 + 0.0732. Now take a second device that uses the singlet (|01⟩ − |10⟩)/√2, a different state, with Bob swapping his answer labels. Its 16 probabilities are exactly the same. A third device adds an extra qubit to each side that nothing measures: again the same 16 probabilities. Nobody can tell these three apart from the outside. So the claim cannot be "the state is exactly Φ⁺". It is "a local isometry exists": a way to re-encode each side's system, losing nothing, so that the ideal pair appears, with the unused rest set aside.
+**Example with numbers.** In that ideal device each correlation is E = 1/√2 ≈ 0.7071, except E₁₁ = −0.7071. So S = 2√2 ≈ 2.828. For questions (0,0), the answers agree with chance 0.4268 + 0.4268 = 0.854 and differ with chance 0.0732 + 0.0732. Now take a second device that uses the singlet (|01⟩ − |10⟩)/√2, a different state, with Bob swapping his answer labels. Its 16 probabilities are exactly the same. A third device adds an extra qubit to each side that nothing measures: again the same 16 probabilities. Nobody can tell these three apart from the outside. So the claim cannot be "the state is exactly Φ⁺". It is "a local isometry exists": a way to re-encode each side's system, losing nothing, so that the ideal pair appears, with the unused rest set aside.
 
-**One limit.** Perfect scores do not happen. Proofs therefore also bound how close to ideal the devices must be when S is a little below 2√2. The best proof in the sources used here (Kaniewski 2016) gives a better-than-trivial match to the ideal pair only when S is above about 2.11. For S ≤ 2, nothing about entanglement follows, because a local plan can reach it.
+**One limit.** The theorem concerns the true probabilities, not a finite trial count. Independent, identically distributed (i.i.d.) rounds let the reader estimate one fixed distribution. Scores from finite data fluctuate, and rounds that depend on earlier ones need a different statistical analysis. Proofs also bound how close to ideal the devices must be when the true S is a little below 2√2. The best proof in the sources used here (Kaniewski 2016) gives a better-than-trivial match to the ideal pair only when S is above about 2.11. For |S| ≤ 2, the score alone cannot certify entanglement, because a local plan can reach it.
 
 </Depth>
 
@@ -43,11 +43,11 @@ $$
 (\Phi_A\otimes\Phi_B\otimes 1_P)\,|\psi\rangle_{ABP} = |\psi'\rangle_{A'B'}\otimes|\xi\rangle_{\bar A\bar B P},
 $$
 
-where |ξ⟩ is "junk". Measurements are self-tested when the same isometry maps A_x, B_y onto the ideal ones. The isometry is a mathematical tool; no one has to build it.
+where |ξ⟩ is "junk". Measurements are self-tested when, on the shared state, the same isometry maps the action of A_x and B_y to the action of the ideal observables on the extracted pair. Nothing is certified about their action on unused subspaces. The isometry is a mathematical tool; no one has to build it.
 
-**Assumptions** (Šupić and Bowles §3.2): (1) the devices have a quantum description, with a state and measurement operators giving the observed probabilities by the Born rule; (2) Alice's and Bob's devices are in separate places and do not communicate, which gives [A_x, B_y] = 0 and no signaling; (3) the inputs are chosen freely and independently of the devices; (4) the rounds are i.i.d., so p(ab|xy) is defined and estimated from data. Without (4), a proof for many CHSH games played in a row, with no assumption that every round uses the same state, is in Reichardt, Unger and Vazirani (2013).
+**Assumptions** (Šupić and Bowles §3.2): (1) a quantum realization of the exact conditional probabilities by a state and measurement operators; (2) Alice and Bob act on separate tensor factors and do not communicate, so [A_x, B_y] = 0; (3) free inputs, independent of the devices. The exact theorem below is about a single quantum probability distribution and assumes no repetition. For statistical inference in an experiment, i.i.d. rounds give one fixed p(ab|xy) whose entries can be estimated from counts. Without this assumption a sequential analysis is needed; see [Reichardt, Unger and Vazirani (2013)](https://arxiv.org/abs/1209.0449), Appendix B, for a rigidity theorem for sequential CHSH games.
 
-**Theorem, the CHSH case.** Let A_x, B_y be ±1 observables with A_x² = B_y² = I and [A_x, B_y] = 0, and let 𝓑 = A₀(B₀ + B₁) + A₁(B₀ − B₁) as in the [Tsirelson lesson](/learn/tsirelson/). Suppose ⟨ψ|𝓑|ψ⟩ = 2√2. The identity
+**Theorem, the CHSH case.** Let A_x, B_y be ±1 observables on the separate local tensor factors, with A_x² = B_y² = I and [A_x, B_y] = 0, and let 𝓑 = A₀(B₀ + B₁) + A₁(B₀ − B₁) as in the [Tsirelson lesson](/learn/tsirelson/). Suppose ⟨ψ|𝓑|ψ⟩ = 2√2. The identity
 
 $$
 2\sqrt2\,I-\mathcal B=\tfrac1{\sqrt2}\bigl(P_0^2+P_1^2\bigr),\quad P_0=A_0-\tfrac{B_0+B_1}{\sqrt2},\ P_1=A_1-\tfrac{B_0-B_1}{\sqrt2}
@@ -65,7 +65,7 @@ The result for the maximally entangled pair was known earlier (Šupić and Bowle
 
 **Robustness.** With the CHSH score within ε of 2√2, McKague, Yang and Scarani's bound puts the extracted state within O(ε^(1/4)) of the ideal one in vector norm (Šupić and Bowles, Table 2). Kaniewski (2016) gives a fidelity bound that is linear in the score. The fidelity is the best match over local channels (Šupić and Bowles, eq. 54): $F=\max_{\Lambda_A,\Lambda_B}\langle\Phi^+|(\Lambda_A\otimes\Lambda_B)(\rho_{AB})|\Phi^+\rangle$. The bound beats the trivial value 1/2 (the best a product state does) as soon as S > (16 + 14√2)/17 ≈ 2.11. The exact optimal tradeoff is not claimed here.
 
-**Beyond CHSH.** A score below 2√2 does not self-test the maximally entangled pair; the lab's partially entangled device scores √7 ≈ 2.646 with its best dials, but other states and measurements might give the same statistics. Every pure bipartite entangled state can be self-tested from suitable correlations, built from tilted-CHSH blocks (Coladangelo, Goh and Scarani 2017); that paper leaves open whether one Bell inequality can do it. What cannot be certified: junk, the choice among locally equivalent states, and anything about inputs never used.
+**Beyond CHSH.** A CHSH score with |S| below 2√2 does not by itself self-test a maximally entangled pair exactly; the lab's partially entangled device scores √7 ≈ 2.646 with its best dials, but other states and measurements might give the same statistics. Every finite-dimensional pure bipartite entangled state can be self-tested from suitable correlations, built from tilted-CHSH blocks (Coladangelo, Goh and Scarani 2017); that paper leaves open whether one Bell inequality can do it. What cannot be certified: junk, the choice among locally equivalent states, and anything about inputs never used.
 
 </Depth>
 
