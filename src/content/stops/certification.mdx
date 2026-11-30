@@ -3,7 +3,7 @@ description: "Learn how a target state or device claim is checked using fidelity
 answer: "Certification checks a specified quantum-device claim with measurements. Direct fidelity estimation targets fidelity rather than a full reconstruction; a witness detects a property such as entanglement, while benchmarks test a specified task."
 myth:
   claim: "A good score on one benchmark proves every gate and state is correct."
-  truth: "A benchmark checks its own task and assumptions. A Bell-state witness, for example, says nothing about every other gate."
+  truth: "A benchmark checks its own task and assumptions. For example, standard randomized benchmarking gives an average gate error. It does not give the error of any one gate."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/certification.ts';
 
 <Depth level="kid">
 
-A toy maker says two quantum coins form a perfect pair. Instead of looking at every possible detail, you test a few patterns. A score can tell how close the pair is to the target. A witness is a test with a line that ordinary unlinked pairs cannot cross. A race with a fixed set of moves tests a machine too, but winning that race does not prove it can do every job.
+A toy maker says two quantum coins form a perfect pair. You cannot see the whole pair in one look; each test gives one random result, so you test a few patterns. A score can tell how close the pair is to the target. A witness is a test with a line that ordinary unlinked pairs cannot cross. A race with a fixed set of moves tests a machine too, but winning that race does not prove it can do every job. Unlike ordinary coins, the pair has no hidden faces you could read off without testing.
 
 </Depth>
 
@@ -25,7 +25,7 @@ A certificate is a claim with a test and a stated level of trust. For a target B
 
 <Depth level="engineer">
 
-For a pure n-qubit target ket |ψ⟩, let Π=|ψ⟩⟨ψ|. Squared fidelity $F=\langle\psi|\rho|\psi\rangle=2^{-n}\sum_P\operatorname{tr}(P\Pi)\operatorname{tr}(P\rho)$ for Pauli strings P. [Flammia and Liu (2011)](https://arxiv.org/abs/1104.4695) sample P with weight $\operatorname{tr}(P\Pi)^2/2^n$ and estimate the ratio of expectations for nonzero weights. Shot and sampling errors must be bounded for a confidence claim. For |Φ+⟩=(|00⟩+|11⟩)/√2 the projector is (II+XX−YY+ZZ)/4. The witness I/2−|Φ+⟩⟨Φ+| has nonnegative expectation on separable states, since their overlap with this target is at most 1/2. A negative witness proves entanglement, not exact fidelity one. The lab calculates these ideal expectations for $\rho=p\Pi+(1-p)I/4$. Certification and benchmarking differ in assumptions and claims; see [Eisert et al. (2020)](https://arxiv.org/abs/1910.06343v2).
+For a pure n-qubit target ket |ψ⟩, let Π=|ψ⟩⟨ψ|. Squared fidelity $F=\langle\psi|\rho|\psi\rangle=2^{-n}\sum_P\operatorname{tr}(P\Pi)\operatorname{tr}(P\rho)$ for Pauli strings P. [Flammia and Liu (2011)](https://arxiv.org/abs/1104.4695) sample P with weight $\operatorname{tr}(P\Pi)^2/2^n$ and estimate the ratio of expectations for nonzero weights. Shot and sampling errors must be bounded for a confidence claim. For |Φ+⟩=(|00⟩+|11⟩)/√2 the projector is (II+XX−YY+ZZ)/4. The witness I/2−|Φ+⟩⟨Φ+| has nonnegative expectation on separable states, since their overlap with this target is at most 1/2. A negative witness proves entanglement, not exact fidelity one. The lab calculates these ideal expectations for $\rho=p\Pi+(1-p)I/4$. Flammia and Liu assume a pure target and Pauli measurements. They use ℓ=⌈1/(ε²δ)⌉ Pauli settings, and the fidelity lies within ±2ε with probability at least 1−2δ. With d=2ⁿ, the expected number of copies is at most $1+1/(\epsilon^2\delta)+(2d/\epsilon^2)\ln(2/\delta)$, so $O(1/(\epsilon^2\delta)+d\ln(1/\delta)/\epsilon^2)$. If every nonzero $|\operatorname{tr}(P\Pi)|$ is at least α (well-conditioned), it is $O(\ln(1/\delta)/(\alpha^2\epsilon^2))$; stabilizer states have α=1. A benchmark is a fixed, reproducible task with a stated figure of merit. Randomized benchmarking estimates one average error per gate of a gate set, robust to preparation and readout errors, under assumptions such as the same noise on every gate. It is not a certificate of a state or of each gate. Certification and benchmarking differ in assumptions and claims; see [Eisert et al. (2020)](https://arxiv.org/abs/1910.06343v2).
 
 </Depth>
 
