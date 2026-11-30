@@ -213,3 +213,6 @@ test('words: results and settings', () => {
   assert.equal(e.settingWords('Z'), 'Z (upright)'); assert.equal(e.settingWords('X'), 'X (on its side)');
   assert.equal(e.flip(0), 1); assert.equal(e.flip(1), 0);
 });
+
+import { guess as auditGuess } from "./epr.ts";
+test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "Never"));

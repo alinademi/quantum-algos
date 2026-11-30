@@ -219,7 +219,7 @@ export function sourceText(src: Source, p: number): string {
   if (Math.abs(s[0].re - s[3].re) < DUST) return `${start} This is the Bell pair: equal amplitudes for 00 and 11, so a 0/1 measurement gives either with equal chance.`;
   if (s[3].re < DUST) return `${start} Amplitude 1 for 00, so the 0/1 test always gives 00.`;
   if (s[0].re < DUST) return `${start} Amplitude 1 for 11, so the 0/1 test always gives 11.`;
-  return `${start} Amplitude ${amp(s[0].re)} for 00 and ${amp(s[3].re)} for 11, so a 0/1 measurement gives 00 with chance ${percent(1 - clamp01(p))} and 11 with chance ${percent(clamp01(p))}.`;
+  return `${start} Rounded amplitudes ${amp(s[0].re)} for 00 and ${amp(s[3].re)} for 11, so a 0/1 measurement gives 00 with chance ${percent(1 - clamp01(p))} and 11 with chance ${percent(clamp01(p))}.`;
 }
 
 /** The split test worked out, and its verdict. */
@@ -250,8 +250,11 @@ export function readout(src: Source, p: number, t01: Tally, tpm: Tally): string 
   if (t01.pairs && tpm.pairs) {
     const m = t01.agreed / t01.pairs + tpm.agreed / tpm.pairs;
     txt += ` Measured score: ${measured(t01)} + ${measured(tpm)} = ${Math.round(m * 100)}%. ${born}. ${verdict}`;
-    if (e <= UNENTANGLED_MAX + DUST && m > UNENTANGLED_MAX + DUST) txt += ' Going over 150% here is luck in a small batch; more pairs bring the score closer to the Born rule value.';
+    if (e <= UNENTANGLED_MAX + DUST && m > UNENTANGLED_MAX + DUST) txt += ' Going over 150% here is luck in a small batch; with independent repetitions the sample score tends toward the Born rule value.';
   } else txt += ` ${born}.`;
   if (t01.pairs >= CAP && tpm.pairs >= CAP) txt += ' Both panels are full. Press Clear to start again.';
   return txt;
 }
+
+import { makeGuess } from "../guess.ts";
+export const guess = makeGuess({question: "For a fair coin choosing |00⟩ or |11⟩, what is the chance of agreement in the +/− test?", choices: ["0%", "50%", "100%"], answer: Math.round(100*agreeChance("coin",0.5,"pm"))===50 ? 1 : 2, why: "Conditioned on either prepared product state, two independent X outcomes are fair."});

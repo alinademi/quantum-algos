@@ -113,3 +113,6 @@ export const pair = (src: Source, a: Setting, b: Setting, rand: () => number): P
 
 export const resultName = (r: Result): string => (r === 0 ? 'up' : 'down');
 export const settingWords = (s: Setting): string => (s === 'Z' ? 'Z (upright)' : 'X (on its side)');
+
+import { makeGuess } from "../guess.ts";
+export const guess = makeGuess({question: "For a singlet, if both measure Z, how often do their results agree?", choices: ["Never", "Half the time", "Always"], answer: quantumJoint("Z","Z")[0]+quantumJoint("Z","Z")[3]===0 ? 0 : 1, why: "Only opposite outcomes have nonzero amplitude."});

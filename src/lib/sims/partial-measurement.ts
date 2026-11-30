@@ -173,7 +173,7 @@ export function tally(copies: readonly Copy[], n = QUBITS): Tally {
 
 /**
  * Dots one plot column should have room for: the mean count plus 5 standard deviations (binomial), plus 2.
- * A column goes past this with a chance far below one in a million; the tool makes room if it ever does.
+ * This is a layout heuristic, not a universal tail-probability bound; the tool makes room if a column grows past it.
  */
 export const roomFor = (p: number, copies = MAX_COPIES): number =>
   Math.min(copies, Math.ceil(copies * p + 5 * Math.sqrt(copies * p * (1 - p))) + 2);
@@ -277,3 +277,6 @@ export function report(s: State, k: number, copies: readonly Copy[], start = ket
     + `Full strings: ${cols.map((x) => `${bits(x, n)} in ${t.strings[x]}`).join(', ')}; predicted about ${cols.map((x) => about(t.copies * abs2(s[x]))).join(', ')}. `
     + `Last copy: ${step}`;
 }
+
+import { makeGuess } from "../guess.ts";
+export const guess = makeGuess({question: "In the uneven signed preset, what is the chance q0 reads 0?", choices: ["36%", "50%", "64%"], answer: Math.round(100*odds(preset("signed").state,0)[0])===36 ? 0 : 2, why: "Square and add 0.36 and 0.48, the amplitudes whose first bit is zero."});

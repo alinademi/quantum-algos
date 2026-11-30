@@ -108,8 +108,8 @@ const p0 = percent(winChance('quantum', BEST)), s0 = +chsh('quantum', BEST).toFi
           const tw = ctx.measureText(text).width;
           ctx.textAlign = 'left'; ctx.fillText(text, Math.max(2, Math.min(x - tw, w - 2 - tw)), ty);
         };
-        tag('classical max 75% (S = 2)', X(CLASSICAL_MAX), y + 18);
-        tag('quantum max 85.4% (S = 2.83)', X(TSIRELSON), y + 33);
+        tag('local mean max 75% (S = 2)', X(CLASSICAL_MAX), y + 18);
+        tag('quantum mean max 85.4% (S = 2.83)', X(TSIRELSON), y + 33);
         // The prediction as a ring, the share won so far as a dot.
         const p = winChance(model, d);
         ctx.strokeStyle = col.signal; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(X(p), y, 7, 0, Math.PI * 2); ctx.stroke();
@@ -186,7 +186,7 @@ const p0 = percent(winChance('quantum', BEST)), s0 = +chsh('quantum', BEST).toFi
         const pairs = `Won by question pair${even ? `, each predicted ${percent(each[0])}` : ''}: ` + PAIRS.map(([x, y], i) =>
           `${x},${y}: ${num(tally.pairs[i].won)} of ${num(tally.pairs[i].n)}${even ? '' : ` (predicted ${percent(each[i])})`}`).join('; ') + '.';
         const alone = model === 'quantum'
-          ? ` Alone, each side's answers look like fair coin flips (Alice said 0 in ${percent(tally.aZero / n)} of rounds, Bob in ${percent(tally.bZero / n)}), so the pair carries no message.`
+          ? ` The model predicts a fair local marginal for every remote setting, so it cannot signal. Observed pooled zero shares: Alice ${percent(tally.aZero / n)}, Bob ${percent(tally.bZero / n)}; these shares alone do not prove no-signaling.`
           : '';
         readout.textContent = `${who} ${dials} ${won} ${pred} ${limit} ${pairs}${alone}`;
       }

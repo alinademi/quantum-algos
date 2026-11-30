@@ -24,9 +24,9 @@ const marked = (t: string) => [...t].map((ch, i) => (i === K ? { ch, m: true } :
   </div>
 
   <div class="state">
-    <p><code data-ket>|ψ⟩ = {ketText(START.state)}</code></p>
+    <p><code data-ket>|ψ⟩ ≈ {ketText(START.state)}</code></p>
     <p class="hint" data-about>{START.about}</p>
-    <p class="hint">Strings are written q0 q1 q2, left to right. Each string's chance is |amplitude|².</p>
+    <p class="hint">Strings are written q0 q1 q2, left to right. Each string’s chance is |amplitude|². Amplitudes, chances and normalization factors displayed here are rounded.</p>
   </div>
 
   <div class="branches">
@@ -41,7 +41,7 @@ const marked = (t: string) => [...t].map((ch, i) => (i === K ? { ch, m: true } :
             ))}
           </tbody>
         </table>
-        <p data-sum>Chance: {b.sum}</p>
+        <p data-sum>Chance (rounded): {b.sum}</p>
         <p data-keep>Keep these strings and divide each amplitude by {b.root}.</p>
         <p data-left>Left behind: <span data-rest>{restNames(K, QUBITS)}</span> in <code>{b.left}</code></p>
       </section>
@@ -189,7 +189,7 @@ const marked = (t: string) => [...t].map((ch, i) => (i === K ? { ch, m: true } :
           card.querySelector('table')!.hidden = !b.possible;
           card.querySelector<HTMLElement>('[data-keep]')!.hidden = !b.possible;
           card.querySelector<HTMLElement>('[data-left]')!.hidden = !b.possible;
-          card.querySelector('[data-sum]')!.textContent = b.possible ? `Chance: ${b.sum}` : `Chance: 0%. No string has q${k} = ${b.r}, so this never happens.`;
+          card.querySelector('[data-sum]')!.textContent = b.possible ? `Chance (rounded): ${b.sum}` : `Chance: 0%. No string has q${k} = ${b.r}, so this never happens.`;
           card.querySelector('[data-keep]')!.textContent = `Keep these strings and divide each amplitude by ${b.root}.`;
           card.querySelector('[data-rest]')!.textContent = rest;
           card.querySelector('[data-left] code')!.textContent = b.left;
@@ -240,7 +240,7 @@ const marked = (t: string) => [...t].map((ch, i) => (i === K ? { ch, m: true } :
       /** A new state or a new qubit: clear the plot, refill the cards and labels, and say the odds. */
       function setup() {
         const p = preset(id);
-        $('[data-ket]').textContent = `|ψ⟩ = ${ketText(p.state)}`;
+        $('[data-ket]').textContent = `|ψ⟩ ≈ ${ketText(p.state)}`;
         $('[data-about]').textContent = p.about;
         for (const r of [0, 1]) {
           $(`[data-g${r}]`).textContent = `q${k} gave ${r}`;

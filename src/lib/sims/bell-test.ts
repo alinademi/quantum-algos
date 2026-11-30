@@ -40,7 +40,7 @@ export const SAME: Dials = { a: [0, 0], b: [0, 0] };
 /** Best win chance of any classical strategy: 3/4. */
 export const CLASSICAL_MAX = 3 / 4;
 /** The tool's classical limit, as words. It names the local scope: a small batch of rounds can pass 75% by luck. */
-export const LIMIT_NOTE = 'No local plan fixed in advance can beat 75% on average (S = 2); a small batch of rounds can go over by luck.';
+export const LIMIT_NOTE = 'With uniform independent questions unrelated to the shared plan, local answers win at most 75% on average (S = 2); finite samples can exceed this.';
 /** Best win chance of any quantum strategy (Tsirelson): cos^2(22.5) = (2 + sqrt2)/4, about 0.854. */
 export const TSIRELSON = (2 + Math.SQRT2) / 4;
 /** The CHSH value S matching each limit: 2 and 2 sqrt2. */
@@ -53,7 +53,7 @@ export const sFromWin = (p: number): number => 8 * (p - 0.5);
 
 /** The angle between two dial axes, folded into 0 to 90 degrees (a dial repeats every 180). */
 export function between(a: number, b: number): number {
-  const x = (((b - a) % 180) + 180) % 180;
+  const x = Math.abs((b - a) % 180);
   return Math.min(x, 180 - x);
 }
 
@@ -79,12 +79,16 @@ export const turn = (t: number): Matrix => RY(-2 * t * RAD);
 
 /** Born rule chances of the answer pairs 00, 01, 10, 11 (Alice's bit first), Alice's dial at alpha, Bob's at beta.
  *  Computed on the state vector: each qubit turned by its own dial, then |amplitude|^2. */
-export const joint = (alpha: number, beta: number): number[] =>
-  probs(apply1(apply1(bellPair(), turn(alpha), 0), turn(beta), 1));
+export const joint = (alpha: number, beta: number): number[] => {
+  const d = between(alpha, beta);
+  if (d === 0 || d === 90) return jointExact(alpha, beta);
+  return probs(apply1(apply1(bellPair(), turn(alpha), 0), turn(beta), 1));
+};
 
 /** The same chances in closed form: [cos^2 d, sin^2 d, sin^2 d, cos^2 d] / 2 with d = alpha - beta. */
 export function jointExact(alpha: number, beta: number): number[] {
-  const c2 = Math.cos((alpha - beta) * RAD) ** 2, s2 = 1 - c2;
+  const d = between(alpha, beta);
+  const c2 = d === 90 ? 0 : Math.cos(d * RAD) ** 2, s2 = Math.sin(d * RAD) ** 2;
   return [c2 / 2, s2 / 2, s2 / 2, c2 / 2];
 }
 
@@ -118,10 +122,11 @@ export function hiddenMix(d: Dials): { weight: number; plan: Plan }[] {
 /** Chance that the two answers are the same. Quantum: cos^2 of the angle between the dials.
  *  Hidden plan: 1 - (angle between the dials)/90, since the arrow splits them on a share 2*angle/180 of the half circle. */
 export const agree = (m: Model, alpha: number, beta: number): number =>
-  m === 'quantum' ? Math.cos((alpha - beta) * RAD) ** 2 : 1 - between(alpha, beta) / 90;
+  m === 'quantum' ? 2 * jointExact(alpha, beta)[0] : 1 - between(alpha, beta) / 90;
 
 /** Chance to win when the questions are (x, y). */
 export function pairWin(m: Model, d: Dials, x: Bit, y: Bit): number {
+  if (m === "quantum") return 2 * jointExact(d.a[x], d.b[y])[x & y ? 1 : 0];
   const p = agree(m, d.a[x], d.b[y]);
   return x & y ? 1 - p : p;
 }

@@ -350,3 +350,6 @@ test('text never uses an em dash', () => {
   ].join(' ');
   assert.ok(!all.includes('\u2014'));
 });
+
+import { guess as auditGuess } from "./entanglement.ts";
+test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "50%"));

@@ -384,3 +384,6 @@ test('readout: odds and both leftovers before any copy; counts, predictions and 
     + 'Full strings: 000 in 1, 011 in 1, 101 in 1, 110 in 1; predicted about 0.5, 0.9, 0.9, 1.6. '
     + 'Last copy: q0 gave 0 (chance 36%), which left q1 q2 in 0.60|00⟩ + 0.80|11⟩; then q1 q2 gave 11 (chance 64%).');
 });
+
+import { guess as auditGuess } from "./partial-measurement.ts";
+test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "36%"));

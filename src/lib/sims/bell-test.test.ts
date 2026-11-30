@@ -46,9 +46,9 @@ test('a shared random choice of plans averages them, so it never beats 3/4', () 
 });
 
 test('the classical limit note names the local scope, 75%, and luck in small batches', () => {
-  assert.match(bt.LIMIT_NOTE, /local plan/);
+  assert.match(bt.LIMIT_NOTE, /local answers/);
   assert.match(bt.LIMIT_NOTE, /75%/);
-  assert.match(bt.LIMIT_NOTE, /luck/);
+  assert.match(bt.LIMIT_NOTE, /finite samples/);
   assert.equal(bt.CLASSICAL_MAX, 0.75);
 });
 

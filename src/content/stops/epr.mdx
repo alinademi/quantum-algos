@@ -6,6 +6,8 @@ myth:
   truth: "They did not dispute its predictions; their argument is built on them. They argued it is incomplete: by their test some values are real, yet no quantum state includes them."
 ---
 import Depth from '../../components/stop/Depth.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/epr.ts';
 import Lab from '../../components/stop/Lab.astro';
 import EprPairs from '../../components/tools/EprPairs.astro';
 
@@ -29,7 +31,7 @@ A source sends pairs in the singlet, an [entangled](/learn/entanglement/) state:
 
 So Alice can measure Z and predict Bob's Z result for sure, or measure X and predict his X result. EPR's criterion: a value you can predict for sure, without disturbing the system, is an "element of reality". They also assumed Alice's choice cannot change what is real at Bob. So, by EPR's argument, his Z and X values are both real at once.
 
-No qubit state gives sure results for both. So, EPR concluded, quantum theory is incomplete. Values it leaves out are now called hidden variables.
+No qubit state gives sure results for both. So, EPR concluded, quantum theory is incomplete. One proposed completion would add hidden variables; EPR did not construct such a model.
 
 </Depth>
 
@@ -53,10 +55,11 @@ $$
 
 It keeps this form, up to a global phase, with up and down along any axis replacing 0 and 1. For axes $\theta$ apart, both are up, or both down, with probability $\tfrac12\sin^2\tfrac{\theta}{2}$ each, so along one axis results are always opposite. Yet every qubit state has $\langle\sigma_z\rangle^2 + \langle\sigma_x\rangle^2 \le 1$: none is sure of both.
 
-EPR end with "We believe, however, that such a theory is possible", but propose none. Adding missing values is the hidden-variable route. For $Z$ and $X$ alone, four equally likely answer cards reproduce every joint probability. In 1964 Bell showed no local hidden-variable theory matches the singlet at all angles: see the [Bell test](/learn/bell-test/).
+EPR end with "We believe, however, that such a theory is possible", but propose none. Adding missing values is the hidden-variable route. For $Z$ and $X$ alone, four equally likely answer cards reproduce every joint probability. In 1964 Bell showed no local hidden-variable theory with settings independent of the hidden variables matches the singlet at all angles: see the [Bell test](/learn/bell-test/).
 
 </Depth>
 
 <Lab title="Predict the far particle" intro="Pick what Alice and Bob each measure and send pairs: when does Alice's result tell her Bob's for sure? Then switch to hidden answers and compare the counts." model="Sampled from ideal model">
+  <Guess {...guess} />
   <EprPairs />
 </Lab>
