@@ -1,0 +1,55 @@
+---
+description: "Identify positive semidefinite matrices by their eigenvalues and learn why quantum states and measurement effects need them."
+answer: "A finite square complex matrix is positive semidefinite when it is Hermitian and every eigenvalue is nonnegative. Equivalently, every complex vector gives a real nonnegative quadratic form with it."
+myth:
+  claim: "A positive semidefinite matrix must have nonnegative entries."
+  truth: "The matrix with rows (1, -1) and (-1, 1) has eigenvalues 2 and 0. Despite negative entries it is positive semidefinite."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/positive-matrices.ts';
+
+<Depth level="kid">
+
+Picture a rule written as a number grid. It belongs to a special group if swapping rows with columns and reversing every imaginary part leaves the grid unchanged. Such a rule has perpendicular special directions along which it just scales the input. If none of those scale numbers is below zero, the rule is called positive semidefinite. A direction may be squashed to zero.
+
+In the grid with rows (1, -1) and (-1, 1), an arrow along the rising diagonal vanishes, and one along the falling diagonal doubles. Both scale numbers are nonnegative, despite the minus signs in the table. But the grid with rows (1, 2) and (2, 1) reverses the falling diagonal: positive entries alone are not enough.
+
+This matters because chances cannot be negative. A quantum state's grid must pass the test and have diagonal entries adding to one. A grid for one possible measurement result must pass the test too, and must leave a valid grid for the other results when subtracted from the rule that changes nothing. The arrow picture breaks for complex numbers: use their special way of comparing directions, not just the angle you see on a floor.
+
+</Depth>
+
+<Depth level="student">
+
+A positive semidefinite (PSD) matrix is a finite square complex Hermitian matrix with only nonnegative eigenvalues. It may have eigenvalues equal to zero; a positive definite matrix has strictly positive eigenvalues instead.
+
+The Hermitian matrix with rows (1, -1) and (-1, 1) has eigenvalues 2 and 0, so it is PSD but not positive definite. The matrix with rows (1, 2) and (2, 1) has eigenvalues 3 and -1, so it is not PSD even though all its entries are positive.
+
+A useful test is that $v^\dagger Av$ must be a nonnegative real number for every complex column $v$ of matching size. The second matrix gives $v^\dagger Av=-2$ on $v=(1,-1)^T$, so it fails. A PSD matrix of trace one is a density matrix. Every quantum measurement effect $E$ must be PSD and fit within the identity: $I-E$ must also be PSD so the remaining effects can supply the other probabilities.
+
+</Depth>
+
+<Depth level="engineer">
+
+For finite $A\in\mathbb C^{n\times n}$, $n\ge1$, positive semidefiniteness ($A\succeq0$) means $A=A^\dagger$ with all eigenvalues in $[0,\infty)$. Equivalently, $v^\dagger Av\in[0,\infty)$ for every $v\in\mathbb C^n$, or $A=B^\dagger B$ for some $B\in\mathbb C^{n\times n}$ (Watrous, Section 1.1.2). For the quadratic-form criterion without a Hermiticity assumption, set $K=(A-A^\dagger)/(2i)$, which is Hermitian. If every quadratic form of $A$ is real, then $v^\dagger Kv=0$ for every $v$; applying this to eigenvectors of $K$ gives $K=0$, hence $A=A^\dagger$. In a Hermitian eigenbasis the quadratic form is the sum of the eigenvalues weighted by the squared magnitudes of the components. Taking $v$ along each eigenvector tests each eigenvalue. Taking the nonnegative square roots in the spectral decomposition gives a factor $B$ with $B^\dagger B=A$; conversely, $B^\dagger B$ is Hermitian and $v^\dagger B^\dagger Bv=\|Bv\|^2\ge0$. Positive definiteness requires all eigenvalues strictly positive. The zero matrix is PSD, not positive definite.
+
+In particular, for a Hermitian $2\times2$ matrix $A$,
+
+$$
+A=\begin{pmatrix}a&z\\\overline z&b\end{pmatrix},\quad a,b\in\mathbb R,\ z\in\mathbb C,
+\qquad
+A\succeq0\quad\Longleftrightarrow\quad a,b\ge0,\ ab-|z|^2\ge0.
+$$
+
+Necessity comes from the coordinate vectors and the determinant (the product of both eigenvalues). For sufficiency, the eigenvalues are real, their sum $a+b$ is nonnegative, and their product $ab-|z|^2$ is nonnegative. Thus neither can be negative. Hermiticity is essential: $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ has only eigenvalue zero but is not Hermitian, and gives $v^\dagger Nv=i$ on $v=(1,i)^T$.
+
+A density matrix $\rho$ satisfies $\rho\succeq0$ and $\operatorname{tr}(\rho)=1$. A nonzero PSD matrix can be divided by its positive trace to satisfy both. In a POVM (positive operator-valued measure), each effect $E_j\succeq0$ and their sum is $I$, so $E_j\preceq I$. Positivity alone is not enough: $2I$ is PSD but would give $\operatorname{tr}(\rho\,2I)=2$, outside the allowed probability range.
+
+</Depth>
+
+Used in [Density matrices](/learn/density-matrix/) and [POVMs](/learn/povm/): positivity keeps quantum probabilities nonnegative.
+
+<Lab title="Test matrix positivity" intro="Enter a matrix and a test vector. Check its eigenvalues, exact quadratic form, positivity and suitability for states and measurement effects." model="Math calculation" notShown="The calculator handles 2 by 2 complex integer matrices and shows eigenvalues only for Hermitian inputs.">
+  <MathLab id="positive-matrices" lab={mathLab} />
+</Lab>
