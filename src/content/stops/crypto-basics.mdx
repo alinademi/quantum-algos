@@ -1,0 +1,62 @@
+---
+description: "Understand shared secret keys, the one-time pad, and how public keys help two people establish a secret."
+answer: "Cryptographic keys control encryption and decryption. A one-time pad gives perfect secrecy for fixed-length messages if the shared pad is uniform, secret, independent of the message and never reused. Public-key methods establish shared keys without already sharing that secret, under computational assumptions."
+myth:
+  claim: "A one-time pad is safe to reuse because each encrypted message still looks random."
+  truth: "Reuse leaks the XOR of the original messages: if one is known, the other is revealed."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/crypto-basics.ts';
+
+<Depth level="kid">
+
+Imagine two friends sending notes with a secret slip of instructions. The slip tells them which letters to change. Both friends have the same slip, which is their key. If the instructions are chosen at random without looking at the note, are as long as the note and are used only once, a person who sees the changed note cannot tell which original note it was. Even someone with unlimited time cannot learn the note's words from that alone. This is the idea of the one-time pad. If the same slip changes two notes, a spy can compare the two changed notes and learn something about the originals. A new slip is needed every time. How do the friends get those secret slips to each other in the first place?
+
+Think of a different kind of lock. Someone gives everyone an open lock but keeps the only key that opens it. A friend can use that lock to send a fresh secret key for further notes, without ever sending the private opening key. A spy could put their own lock in its place, so the friend must first check who it belongs to. Public keys work like that lock. The picture breaks because real keys are numbers, not metal. The public lock is hard to undo because of a maths problem we believe is hard, not because it is impossible. A one-time pad only hides what a note says, not its length or whether someone changed it.
+
+</Depth>
+
+<Depth level="student">
+
+A message is a list of bits. A secret key is a list of bits shared by the sender and receiver. The one-time pad combines the message and key using [XOR](/learn/binary/), which gives 1 when two bits differ and 0 when they agree. Write the message as M, the pad as K, and the encrypted message (ciphertext) as C.
+
+$$
+C=M\oplus K,\qquad M=C\oplus K.
+$$
+
+For example, message 1011 and pad 1100 produce 0111. Apply the same pad again to recover 1011. Every possible four-bit message can produce the same ciphertext using exactly one four-bit key. When each key is equally likely, secret and independent of the message, all messages of that length have the same chance of producing any particular ciphertext. The ciphertext reveals nothing about which message was sent. It still reveals its length and can be altered, so secrecy alone is not authentication (checking who sent a message and whether it was changed).
+
+Do not reuse the pad. For a second message 0101 with the same pad, the ciphertext is 1001. An outsider can compute 0111 XOR 1001 = 1110, which is also 1011 XOR 0101. Knowing either original would reveal the other. Keeping enough fresh secret bits for every message is the cost of this perfect secrecy.
+
+Public-key encryption uses a public and a private key. For example, a sender uses an authenticated public key to encrypt a freshly chosen secret; only the receiver with the matching private key can efficiently decrypt it under the scheme's hardness assumptions. The shared secret can then be used with a symmetric cipher such as AES. That removes the need to meet first to exchange that secret, but the public key must be checked to prevent substitution. The security is computational, not perfect. RSA and Diffie-Hellman based on factoring and discrete logarithms face [Shor's algorithm](/learn/shor/); there are also post-quantum key establishment schemes.
+
+</Depth>
+
+<Depth level="engineer">
+
+For fixed length $n$, let $M\in\{0,1\}^n$ be the plaintext and $K$ a uniform secret key on $\{0,1\}^n$ independent of M. Define $C=M\oplus K$. XOR is its own inverse, so decryption is $C\oplus K=M$. For any $m,c\in\{0,1\}^n$, exactly one key $k=m\oplus c$ maps m to c. For every m with positive prior probability,
+
+$$
+\Pr(C=c\mid M=m)=2^{-n}=\Pr(C=c),\qquad
+\Pr(M=m\mid C=c)=\Pr(M=m).
+$$
+
+The posterior equals the prior by Bayes' rule; plaintexts with zero prior probability also have zero posterior probability. This is information-theoretic perfect secrecy, independent of the adversary's computation, assuming a secret, uniformly random pad as long as the message and no other leakage. See Aaronson, §8.2 and de Wolf, §18.2. It does not hide length or supply integrity: replacing C by $C\oplus e$ flips the corresponding plaintext bits. If two messages reuse K,
+
+$$
+ C_1\oplus C_2=(M_1\oplus K)\oplus(M_2\oplus K)=M_1\oplus M_2.
+$$
+
+The example $C_1=0111$ and $C_2=1001$ therefore leaks the relation $M_1\oplus M_2=1110$, regardless of which pad was used. Fresh key delivery is the limiting resource of the one-time pad.
+
+A public-key encryption scheme has key generation $(pk,sk)$, randomized encryption $\operatorname{Enc}_{pk}(m)$, and decryption $\operatorname{Dec}_{sk}(c)$ with correctness on valid keys and ciphertexts (except the scheme's specified small failure probability). A secure instantiation can transport a random secret over a public channel using the recipient's authenticated pk. A key encapsulation mechanism instead produces a ciphertext and shared secret together; decapsulation with the private key recovers the secret. Either approach can establish a key for efficient symmetric encryption, with security conditional on the underlying computational assumptions, protocol, and key authenticity. RSA and discrete-log-based key establishment are vulnerable to large fault-tolerant quantum computers running Shor. [NIST IR 8547 (October 2026), §§2.1.2–2.1.3](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=11) distinguishes key establishment from symmetric cryptography and identifies post-quantum alternatives.
+
+</Depth>
+
+<Lab title="Try a one-time pad" intro="Use made-up bit strings of the same length. Encrypt and recover the first message, try another possible pad, and see what an outsider learns if the original pad is reused." model="Classical demo" notShown="Key generation, secure delivery, message authentication and public-key encryption. These are sample inputs, not secure keys.">
+  <Guess {...guess} />
+  <MathLab id="crypto-basics" lab={mathLab} />
+</Lab>
