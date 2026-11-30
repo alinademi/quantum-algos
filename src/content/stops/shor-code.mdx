@@ -1,0 +1,75 @@
+---
+description: "Combine bit and phase checks across nine qubits, and see how different physical faults can share a useful syndrome."
+answer: "The Shor code, introduced in 1995, was the first quantum error-correcting code. It encodes one logical qubit into nine physical qubits and can correct an arbitrary error on any one of them, with ideal checks and recovery."
+myth:
+  claim: "A quantum code must identify the exact location of every fault to be able to correct it."
+  truth: "A Z error on any of the three qubits in the same Shor code block has the same effect on the code space. Any one representative Z correction in that block repairs it."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/shor-code.ts';
+
+<Depth level="kid">
+
+In 1995 Peter Shor made the first recipe for fixing both kinds of damage to a single quantum bit. Think of a message hidden across nine puzzle pieces in three groups of three. A piece can be flipped or the sign of its wave can change, or both.
+
+Compare pieces inside each group to spot flips. Then compare the wave signs of neighboring groups to spot sign damage. If a sign changes on any one of the three pieces in a group, you get the same clue. Fix that group's sign, even if you do not know exactly which piece was damaged.
+
+The pieces are not nine copies of the secret. They form one shared quantum state. And the recipe only promises to fix damage to one piece at a time, assuming the checks and the repair themselves work perfectly.
+
+</Depth>
+
+<Depth level="student">
+
+Peter Shor published the first quantum error-correcting code in 1995. The [repetition codes](/learn/repetition-code/) by themselves fix either X or Z faults, not both. Shor combines them. Use three groups of three physical qubits, all together encoding one logical qubit. Within a group, write the two normalized states as
+
+$$
+|g_+\rangle=\frac{|000\rangle+|111\rangle}{\sqrt{2}},\qquad
+|g_-\rangle=\frac{|000\rangle-|111\rangle}{\sqrt{2}}.
+$$
+
+The two codewords are three copies of the block state $|g_+\rangle$ or three of $|g_-\rangle$, not copies of an unknown logical qubit. To encode $\alpha|0\rangle+\beta|1\rangle$, superpose those two codewords with amplitudes $\alpha,\beta$. Each block state has squared norm one, and the two block states are orthogonal.
+
+Two neighboring bit checks per block identify a single bit flip. For example, X on q4, the middle wire in the second block, flips both its bit checks. To check phase errors, compare the wave signs of the first two blocks and then the last two blocks. Z on q1 of the first block swaps its sign, so the first phase check flips, but the second does not. Z on q0 or q2 gives exactly the same clue and has the same effect on the encoded state. Applying Z on q0 repairs any one of those three errors. A Y fault flips both the appropriate bit and phase checks.
+
+There are eight checks. They give only clues about damage, not the value of the logical qubit. Each of the single X, Y and Z faults can be repaired. By [error discretization](/learn/error-discretization/), that also covers any error on one physical qubit, even a continuous unwanted rotation or a general noise channel on that qubit. Some errors on two or more qubits can fool the decoder, and the claim assumes ideal checks and repair.
+
+</Depth>
+
+<Depth level="engineer">
+
+Shor's 1995 code is an encoding of the two-dimensional logical space into $(\mathbb C^2)^{\otimes9}$. It is the first quantum error-correcting code (Shor, 1995, p. R2493). Define the orthonormal block states $|g_\pm\rangle=(|000\rangle\pm|111\rangle)/\sqrt{2}$ and the orthonormal codewords
+
+$$
+|0_L\rangle=|g_+\rangle^{\otimes 3},\qquad
+|1_L\rangle=|g_-\rangle^{\otimes 3}.
+$$
+
+A unit logical ket $\alpha|0\rangle+\beta|1\rangle$ maps to $\alpha|0_L\rangle+\beta|1_L\rangle$. The encoding first repeats the logical basis value across q0, q3 and q6, using CNOT gates from q0 into the other two wires, then applies Hadamard to these three wires and uses two CNOTs from each into the rest of its block. Each block starts in a state of definite sign for $X\otimes X\otimes X$. Both codewords have eigenvalue +1 under these eight Pauli checks, with omitted wires carrying identity operators:
+
+$$
+\begin{aligned}
+&Z_0Z_1,\;Z_1Z_2,\;Z_3Z_4,\;Z_4Z_5,\;Z_6Z_7,\;Z_7Z_8,\\
+&X_0X_1X_2X_3X_4X_5,\\
+&X_3X_4X_5X_6X_7X_8.
+\end{aligned}
+$$
+
+The Z checks commute with each other, the X checks commute with each other, and every X check overlaps each Z check on either zero or two wires (so they commute). They are independent: no nonempty product equals identity. The X checks have independent block supports, so an identity product must exclude them, and within each block the two Z checks are independent. The joint +1 space has dimension $2^{9-8}=2$ (see [stabilizers](/learn/stabilizers/)).
+
+Write the syndrome as eight bits in the listed order, 0 for eigenvalue +1 and 1 for −1. A single X toggles the adjacent Z checks at its wire, and a single Z toggles the X checks containing its block. For instance X on q4 gives 00110000, Z on q1 gives 00000010, and Y on q4 gives 00110011. In general Y, up to its phase, combines the X and Z check flips.
+
+The set of I and the 27 single-wire Pauli faults has 22 distinct syndromes: the no-fault syndrome, nine X syndromes, three Z syndromes and nine Y syndromes. In particular, $Z_0$ and $Z_1$ have the same syndrome. Since $Z_0Z_1$ fixes the code, they act identically on it. A syndrome decoder can choose one representative Pauli per syndrome and apply its inverse. This is a **degenerate code**: some different correctable faults need not be distinguished.
+
+For any pair of allowed faults $E_a,E_b$, with $P$ the code projector, $P E_a^\dagger E_b P$ is zero if their syndromes differ, because their images of the code are in orthogonal joint eigenspaces. If the syndromes agree, their product acts as a scalar on the code (identity or a product of Z checks for the displayed fault set). This proves the Knill-Laflamme condition $P E_a^\dagger E_b P=c_{ab}P$ with constants $c_{ab}$ independent of the logical state. Linearity in the correctable error operators then extends correction to arbitrary errors on one wire. The code distance is three: correction of every single-qubit Pauli fault implies distance at least three, and $Z_0Z_3Z_6$ has weight three and exchanges the two codewords, so acts as logical X.
+
+These are statements about the ideal code and recovery, not the error rate of a real implementation. Higher-weight faults are not generally correctable. See Watrous, The 9-qubit Shor code.
+
+</Depth>
+
+<Lab title="Repair a fault in nine qubits" intro="Choose one logical input and one allowed Pauli fault. Read the ideal eight-bit syndrome, the faults that share it, the selected correction, and the squared overlap fidelity after decoding." model="Exact simulation" notShown="Ancilla circuits, noisy encoding, measurement and repair. This simulation uses definite ideal check outcomes of single Pauli faults, not actual shots or a continuous noise channel.">
+  <Guess {...guess} />
+  <MathLab id="shor-code" lab={mathLab} />
+</Lab>
