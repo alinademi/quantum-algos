@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { angleDetails, mathLab } from './trigonometry.ts';
+import { guess, angleDetails, mathLab } from './trigonometry.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 import { rng } from '../quantum.ts';
 
@@ -53,6 +53,15 @@ test('All controls, boundaries, output labels and bad inputs', () => {
   assert.ok(rows.slice(0, -1).every(row => row.value.startsWith('≈')));
   for (const bad of ['', 'abc', 'Infinity', 'NaN', '720.01', '-721', '0x10'])
     assert.throws(() => angleDetails(bad, 'degrees'), RangeError);
+  close(angleDetails('π/2','radians').sin,1);
+  close(angleDetails('-3*pi/2','radians').sin,1);
+  close(angleDetails('4π','radians').theta,4*Math.PI);
+  for(const bad of ['π/0','5π','π+1','*π']) assert.throws(()=>angleDetails(bad,'radians'),RangeError);
+  assert.throws(()=>angleDetails('π','degrees'),RangeError);
   assert.throws(() => angleDetails('13', 'radians'), RangeError);
   assert.throws(() => angleDetails('1', 'turns'), RangeError);
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "≈ 0.5");
 });

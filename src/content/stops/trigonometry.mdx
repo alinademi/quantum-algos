@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/trigonometry.ts';
+import { mathLab, guess } from '../../lib/sims/trigonometry.ts';
 
 <Depth level="kid">
 
@@ -39,7 +40,7 @@ At a quarter turn, both squares are $1/2$. To find the signed coordinates, choos
 
 <Depth level="engineer">
 
-For a real angle $\theta$, measured in radians, use signed arc length on the circle $x^2+y^2=1$ centered at the origin, with initial point $(1,0)$ and positive direction counterclockwise. A degree measure $d$ gives $\theta=d\pi/180$. Define $\cos\theta=x$ and $\sin\theta=y$, with $\cos^2\theta+\sin^2\theta=1$ for all $\theta\in\mathbb{R}$.
+For a real angle $\theta$, measured in radians, use signed arc length on the circle $x^2+y^2=1$ centered at the origin, with initial point $(1,0)$ and positive direction counterclockwise. A degree measure $d$ gives $\theta=d\pi/180$. Let $(x,y)$ be the point reached after signed arc length $\theta$. Define $\cos\theta=x$ and $\sin\theta=y$, with $\cos^2\theta+\sin^2\theta=1$ for all $\theta\in\mathbb{R}$.
 
 Using $\cos(2t)=\cos^2 t-\sin^2 t$ at $t=\theta/2$ with the unit-circle identity gives
 
@@ -57,5 +58,6 @@ See OpenStax Precalculus 2e, sections 5.1, 5.2 and 7.3, for the angle, circle an
 Used in [rotation gates](/learn/rotations/) and the [Bloch sphere](/learn/bloch/), where qubit amplitudes contain half angles.
 
 <Lab title="Read the unit circle" intro="Enter a signed angle and choose degrees or radians. Compare its coordinates with those at the half angle." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="trigonometry" lab={mathLab} />
 </Lab>
