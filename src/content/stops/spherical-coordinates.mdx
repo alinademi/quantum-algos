@@ -1,0 +1,84 @@
+---
+description: "Use two angles to place a point on a sphere, then convert between these angles and Cartesian coordinates."
+answer: "On the unit sphere, θ measures the angle down from the positive z axis and φ measures the angle around from the positive x axis toward positive y. The point is (sin θ cos φ, sin θ sin φ, cos θ). At either pole the angle φ is not defined by the point. These are the angles used for a pure qubit's Bloch vector."
+myth:
+  claim: "Two different azimuth angles must give two different points on a sphere."
+  truth: "At the north pole θ = 0, the point is (0, 0, 1) for both φ = 0 and φ = π/2, and indeed for every azimuth."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/spherical-coordinates.ts';
+
+<Depth level="kid">
+
+Imagine a ball of radius one centered at the origin of a space grid. The positive z axis points up, the positive x axis points along the equator at the starting mark, and the positive y axis points a quarter of a turn around the equator from there.
+
+The first angle, theta ($\theta$), tells us how far down from the top a spot is. The second angle, phi ($\phi$), tells us how far around the equator its direction points. With both angles at $90^\circ$, we are on the equator at $(0,1,0)$, the end of the positive y axis.
+
+At the top or bottom, turning around the equator does not change the spot. So the second angle cannot be read from a pole. We use the same map to draw a qubit on the Bloch sphere, but the point on that map is not the location of a real qubit in space.
+
+</Depth>
+
+<Depth level="student">
+
+Spherical coordinates describe a point $(x,y,z)$ in three-dimensional real space using its distance $R\ge0$ from the origin and two angles. Use radians for the formulas. On a sphere of radius $R>0$ centered at the origin, use
+
+- Polar angle $\theta\in[0,\pi]$, measured from the positive z axis.
+- Azimuth $\phi\in[0,2\pi)$, measured in the xy plane from positive x toward positive y.
+
+Azimuth repeats modulo a full turn. The projection of the point onto the xy plane is a distance $R\sin\theta$ from the origin, while its height is $R\cos\theta$. Splitting that flat projection by its azimuth gives
+
+$$
+(x,y,z)=(R\sin\theta\cos\phi,\ R\sin\theta\sin\phi,\ R\cos\theta).
+$$
+
+For the unit sphere $R=1$. When $\theta=\pi/2$ and $\phi=\pi/2$, this gives $(0,1,0)$. When $\theta=\pi/3$ and $\phi=\pi/4$, it gives $(\sqrt6/4,\sqrt6/4,1/2)$. Both points are at distance one from the origin.
+
+At the north pole $\theta=0$ or the south pole $\theta=\pi$, any azimuth gives the same point. If $R=0$, the point is the origin and neither angle has a defined direction. The Bloch sphere uses $R=1$ for pure qubits.
+
+</Depth>
+
+<Depth level="engineer">
+
+For any real Cartesian vector $(x,y,z)$ set $R=\sqrt{x^2+y^2+z^2}$ and $h=\sqrt{x^2+y^2}$. For $R>0$ the polar angle is determined by the right triangle with sides $h$ and $z$:
+
+$$
+\theta=\operatorname{atan2}(h,z)\in[0,\pi].
+$$
+
+For $h>0$ the azimuth is $\phi=\operatorname{atan2}(y,x)$ taken modulo $2\pi$ in $[0,2\pi)$. The two-argument arctangent selects the correct quadrant. For $h=0$ and $R>0$, $\phi$ is undefined and $\theta$ is $0$ or $\pi$. At $R=0$, both angles are undefined. These restrictions matter: replacing the two-argument arctangent by $\arctan(y/x)$ loses quadrant information, and the ratio itself is undefined when $x=0$.
+
+The forward map is
+
+$$
+\begin{pmatrix}x\\y\\z\end{pmatrix}
+=R\begin{pmatrix}\sin\theta\cos\phi\\\sin\theta\sin\phi\\\cos\theta\end{pmatrix}.
+$$
+
+It always has length $R$, since
+
+$$
+\begin{aligned}
+x^2+y^2+z^2 &=R^2[\sin^2\theta(\cos^2\phi+\sin^2\phi)+\cos^2\theta]\\
+&=R^2.
+\end{aligned}
+$$
+
+For a normalized pure qubit, remove its global phase to write it as
+
+$$
+|\psi\rangle=\cos(\theta/2)|0\rangle+e^{i\phi}\sin(\theta/2)|1\rangle.
+$$
+
+With amplitudes $a,b$, the Bloch vector has entries $2\operatorname{Re}(\bar a b)$, $2\operatorname{Im}(\bar a b)$ and $|a|^2-|b|^2$. The double-angle formulas turn these into $\sin\theta\cos\phi$, $\sin\theta\sin\phi$ and $\cos\theta$. Thus the Bloch map uses the same unit sphere, with half angles in the ket. At $\theta=0$ the azimuth vanishes from the ket, and at $\theta=\pi$ it contributes only a global phase.
+
+See OpenStax Calculus Volume 3, section 2.7 (the names of the two angle symbols there are swapped relative to our convention), and Watrous's General Formulation of Quantum Information, the section on qubit states as points on a sphere.
+
+</Depth>
+
+Used in the [Bloch sphere](/learn/bloch/) to locate pure qubit states and in [rotation gates](/learn/rotations/) to describe how their coordinates change.
+
+<Lab title="Place a point and recover its angles" intro="Enter a radius and two angles in degrees. Convert them to Cartesian coordinates, then recover the angles from that point. Try the poles and zero radius." model="Math calculation">
+  <MathLab id="spherical-coordinates" lab={mathLab} />
+</Lab>
