@@ -1,0 +1,54 @@
+---
+description: "Compare the three-qubit bit-flip code and its phase-flip twin, and see what each can and cannot fix."
+answer: "The three-qubit repetition codes encode one qubit into three. The bit-flip code corrects a single X error, and the phase-flip code corrects a single Z error; neither alone corrects arbitrary single-qubit errors."
+myth:
+  claim: "Three-qubit repetition protects against every single-qubit error."
+  truth: "A Z error on the bit-flip code changes the logical phase but leaves the checks unchanged. The phase-flip code has the opposite blind spot."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/repetition-code.ts';
+
+<Depth level="kid">
+
+Imagine three lamps that should all agree. If one changes from on to off, you can find it by asking which neighboring lamps disagree. A quantum version checks these links without reading the value you wanted to protect.
+
+But waves can also change sign, even if their on-or-off chances stay the same. The first code cannot notice that sign change. To build its twin, turn all three lamps into wave signs with a special turn. Now a sign change looks like an ordinary flip when you turn them back for checking. The twin fixes one sign change, but not the original kind of flip.
+
+Real qubits are not lamps. You protect one shared state, not three copies of an unknown state. Neither code promises to fix two faults or every kind of single fault. For example, a sign change may be invisible to the first code even when it destroys the relation between the two parts of the shared wave.
+
+</Depth>
+
+<Depth level="student">
+
+The bit-flip code from [error correction](/learn/error-correction/) uses two CNOTs to encode an unknown qubit into $\alpha|000\rangle+\beta|111\rangle$. The three data qubits are not copies of the original qubit. Check q0 with q1, and q1 with q2. If just q1 has an X error, both check bits are 1, independent of the unknown amplitudes. Apply X to q1 again to repair it.
+
+A Z error instead changes the sign of the $|111\rangle$ term but leaves both check bits zero. To correct sign changes rather than bit flips, apply [Hadamard](/learn/hadamard/) to each of the three encoded qubits. The new codeword is $\alpha|+++\rangle+\beta|---\rangle$. Z swaps the states $|+\rangle$ and $|-\rangle$. For example, Z on the middle qubit makes the two terms $\alpha|+-+\rangle+\beta|-+-\rangle$. Turning all three qubits back with Hadamard lets us use the same checks, which read 11. Turn back into the phase basis and apply Z to the middle qubit, or apply X before turning back. Both repair the same fault.
+
+The phase-flip code now misses X errors. Either code can be fooled by two flips of the type it corrects, and neither alone protects against arbitrary single-qubit noise. The example assumes ideal encoding, checks and repair.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a normalized logical ket $|\psi\rangle=\alpha|0\rangle+\beta|1\rangle$, let $V$ be the encoding isometry of the bit-flip code:
+$$
+V|\psi\rangle=\alpha|000\rangle+\beta|111\rangle.
+$$
+
+Its check operators are $Z_0Z_1,Z_1Z_2$. They commute and act as the identity on the code space. Their eigenvalues $+1,-1$ are recorded as check bits 0,1 respectively. The check-controlled inverse corrects the error set $I,X_0,X_1,X_2$, whose four syndrome outcomes are 00, 10, 11, 01 respectively. A single Z is an undetectable logical Z. A Y error also leaves a logical Z up to global phase after bit-flip repair.
+
+The phase-flip code uses $V'=H^{\otimes 3}V$ with $H^2=I$, $HXH=Z$, and $HZH=X$. Its codewords are $\alpha|+++\rangle+\beta|---\rangle$ and its check operators are $X_0X_1,X_1X_2$. It corrects $I,Z_0,Z_1,Z_2$ with the same syndrome table. For Z on q1, the outcome is 11, so apply $Z_1$. After decoding, squared fidelity $F=|\langle\psi|\psi_{\rm out}\rangle|^2$ is one. The phase-flip code instead misses a single X (a logical Z in the displayed logical basis), and a Y fault can leave a logical phase error after a Z correction.
+
+In either code a pair of faults of the protected type has the syndrome of a single fault on the remaining qubit. The single-fault decoder then leaves a logical X. Some specific input states may survive an uncorrectable fault; the guarantee must hold for all input states. These two codes are not full single-qubit-error-correcting codes. Their checks and correction are ideal here, not assumed reliable on real hardware. See Watrous, Repetition codes: Bit-flip errors and Modified repetition code for phase-flip errors.
+
+</Depth>
+
+Next: [code distance](/learn/code-distance/) and [syndrome measurement](/learn/syndrome/).
+
+<Lab title="Switch between bit and phase protection" intro="Choose a code, logical input and physical Pauli error. Read the encoded and damaged states in the code's check basis, the ideal syndrome, the selected correction and the decoded fidelity." model="Exact simulation" notShown="Ancilla-extraction circuits and noisy operations. The lab computes the ideal syndrome for each chosen Pauli error, not sampled shots.">
+  <Guess {...guess} />
+  <MathLab id="repetition-code" lab={mathLab} />
+</Lab>
