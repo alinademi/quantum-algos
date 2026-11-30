@@ -128,6 +128,7 @@ Rules:
 | cerezo-2025-simulability | Cerezo et al. | 2025 | Does provable absence of barren plateaus imply classical simulability? | Nature Communications | Paper | Research | 10.1038/s41467-025-63099-6 | arXiv:2312.09121 | https://arxiv.org/abs/2312.09121 | Perspective article. |
 | chailloux-2009-coin | Chailloux and Kerenidis | 2009 | Optimal Quantum Strong Coin Flipping | 2009 50th Annual IEEE Symposium on Foundations of Computer Science | Paper | Research | 10.1109/FOCS.2009.71 | arXiv:0904.1511 | - | - |
 | chakrabarti-2021-threshold | Chakrabarti et al. | 2021 | A Threshold for Quantum Advantage in Derivative Pricing | Quantum | Paper | Research | 10.22331/q-2021-06-01-463 | arXiv:2012.03819 | https://quantum-journal.org/papers/q-2021-06-01-463/ | - |
+| chamberland-2020-heavy | Chamberland et al. | 2020 | Topological and Subsystem Codes on Low-Degree Graphs with Flag Qubits | Physical Review X | Paper | Research | 10.1103/PhysRevX.10.011022 | arXiv:1907.09528 | - | - |
 | chao-2018-flag | Chao and Reichardt | 2018 | Quantum Error Correction with Only Two Extra Qubits | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.121.050502 | arXiv:1705.02329 | - | - |
 | chen-2016-ir8105 | Chen et al. | 2016 | Report on Post-Quantum Cryptography | National Institute of Standards and Technology | Standard | Graduate | 10.6028/NIST.IR.8105 | - | https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf | - |
 | chen-2023-gibbs | Chen, Kastoryano and Gilyén | 2023 | An efficient and exact noncommutative quantum Gibbs sampler | arXiv | Paper | Research | - | arXiv:2311.09207 | https://arxiv.org/abs/2311.09207 | - |
@@ -232,12 +233,14 @@ Rules:
 | guo-2019-distributed | Guo et al. | 2019 | Distributed quantum sensing in a continuous-variable entangled network | Nature Physics | Paper | Research | 10.1038/s41567-019-0743-x | arXiv:1905.09408 | - | - |
 | hagar-2024-quantcomp | Hagar and Cuffaro | 2024 | Quantum Computing | Stanford Encyclopedia of Philosophy | Encyclopedia | University | - | - | https://plato.stanford.edu/entries/qt-quantcomp/ | - |
 | hamilton-2017-gbs | Hamilton et al. | 2017 | Gaussian Boson Sampling | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.119.170501 | arXiv:1612.01199 | https://arxiv.org/abs/1612.01199 | - |
+| hamming-1950-codes | Hamming | 1950 | Error Detecting and Error Correcting Codes | Bell System Technical Journal | Paper | University | 10.1002/j.1538-7305.1950.tb00463.x | - | https://zoo.cs.yale.edu/classes/cs323/doc/Hamming.pdf#page=4 | - |
 | haner-2026-ecdlog | Häner et al. | 2026 | Computing 256-bit elliptic curve discrete logarithms in 26 days on a fault-tolerant trapped-ion quantum computer with 20,000 qubits | arXiv | Paper | Research | - | arXiv:2609.05625 | https://arxiv.org/abs/2609.05625 | Preprint, not peer-reviewed |
 | hangleiter-2023-sampling | Hangleiter and Eisert | 2023 | Computational advantage of quantum random sampling | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.95.035001 | arXiv:2206.04079 | https://arxiv.org/abs/2206.04079 | - |
 | harrigan-2024-qualtran | Harrigan et al. | 2024 | Expressing and Analyzing Quantum Algorithms with Qualtran | arXiv | Paper | Research | - | arXiv:2409.04643 | - | - |
 | harrow-2017-supremacy | Harrow and Montanaro | 2017 | Quantum computational supremacy | Nature | Review | University | 10.1038/nature23458 | arXiv:1809.07442 | https://arxiv.org/abs/1809.07442 | - |
 | harvey-2022-spin | Harvey | 2022 | Quantum Dots/Spin Qubits | Oxford Research Encyclopedia of Physics | Encyclopedia | University | 10.1093/acrefore/9780190871994.013.83 | arXiv:2204.04261 | - | - |
 | hastings-2021-floquet | Hastings and Haah | 2021 | Dynamically Generated Logical Qubits | Quantum | Paper | Research | 10.22331/q-2021-10-19-564 | arXiv:2107.02194 | - | - |
+| hauke-2020-annealing | Hauke et al. | 2020 | Perspectives of quantum annealing: methods and implementations | Reports on Progress in Physics | Review | Graduate | 10.1088/1361-6633/ab85b8 | arXiv:1903.06559 | - | - |
 | havlicek-2019-feature | Havlíček et al. | 2019 | Supervised learning with quantum-enhanced feature spaces | Nature | Paper | Research | 10.1038/s41586-019-0980-2 | arXiv:1804.11326 | https://arxiv.org/abs/1804.11326 | - |
 | held-2022-kochenspecker | Held | 2022 | The Kochen-Specker Theorem | Stanford Encyclopedia of Philosophy | Encyclopedia | University | - | - | https://plato.stanford.edu/entries/kochen-specker/ | - |
 | helsen-2022-rb | Helsen et al. | 2022 | General Framework for Randomized Benchmarking | PRX Quantum | Paper | Graduate | 10.1103/PRXQuantum.3.020357 | arXiv:2010.07974 | - | - |
@@ -389,7 +392,7 @@ Rules:
 | monroe-2014-modular | Monroe et al. | 2014 | Large-scale modular quantum-computer architecture with atomic memory and photonic interconnects | Physical Review A | Paper | Research | 10.1103/PhysRevA.89.022317 | arXiv:1208.0391 | - | - |
 | montanaro-2015-montecarlo | Montanaro | 2015 | Quantum speedup of Monte Carlo methods | Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences | Paper | Research | 10.1098/rspa.2015.0301 | arXiv:1504.06987 | https://arxiv.org/abs/1504.06987 | - |
 | montanaro-2020-branch-bound | Montanaro | 2020 | Quantum speedup of branch-and-bound algorithms | Physical Review Research | Paper | Research | 10.1103/PhysRevResearch.2.013056 | arXiv:1906.10375 | https://arxiv.org/abs/1906.10375 | - |
-| moody-2026-ir8547 | Regenscheid | 2026 | Transition to Post-Quantum Cryptography Standards | National Institute of Standards and Technology | Standard | University | 10.6028/NIST.IR.8547 | - | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf | - |
+| moody-2026-ir8547 | Moody et al. | 2026 | Transition to Post-Quantum Cryptography Standards | National Institute of Standards and Technology | Standard | University | 10.6028/NIST.IR.8547 | - | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf | - |
 | moore-2005-multiregister | Moore and Russell | 2005 | Tight Results on Multiregister Fourier Sampling: Quantum Measurements for Graph Isomorphism Require Entanglement | arXiv | Paper | Research | - | arXiv:quant-ph/0511149 | https://arxiv.org/abs/quant-ph/0511149 | - |
 | moore-2005-strong-fourier | Moore, Russell and Schulman | 2005 | The Symmetric Group Defies Strong Fourier Sampling: Part I | arXiv | Paper | Research | - | arXiv:quant-ph/0501056 | https://arxiv.org/abs/quant-ph/0501056 | - |
 | morvan-2024-rcs | Morvan et al. | 2024 | Phase transitions in random circuit sampling | Nature | Paper | Research | 10.1038/s41586-024-07998-6 | arXiv:2304.11119 | - | - |
@@ -1143,7 +1146,7 @@ Rules:
 | query-model | childs-notes | Section 21.1, Quantum query complexity | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=105 |
 | bqp | aaronson-2018-qclec | Lecture 24.3, Quantum Complexity Theory | https://www.scottaaronson.com/qclec.pdf#page=204 |
 | bqp | watrous-2006-qcnotes | Lecture 22: BQP | https://cs.uwaterloo.ca/~watrous/QC-notes/QC-notes.22.pdf#page=4 |
-| bqp | complexity-zoo | BQP: Bounded-Error Quantum Polynomial-Time | https://complexityzoo.net/Complexity_Zoo:B#bqp |
+| bqp | dewolf-notes | Section 13.2, Classical and quantum complexity classes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=122 |
 | bqp-vs-np | aaronson-2018-qclec | Lecture 25.1, Quantum Algorithms for NP-complete Problems | https://www.scottaaronson.com/qclec.pdf#page=207 |
 | bqp-vs-np | aaronson-2005-npcomplete | Section 4, Quantum Computing | https://arxiv.org/abs/quant-ph/0502072 |
 | bqp-vs-np | bennett-1997-strengths | Full paper: BBBV, strengths and weaknesses of quantum computing | https://arxiv.org/abs/quant-ph/9701001 |
@@ -1282,7 +1285,7 @@ Rules:
 | certification | kliesch-2021-certification | Full paper: theory of quantum system certification (tutorial) | https://arxiv.org/abs/2010.05925v3 |
 | certification | eisert-2020-certification | Full paper: quantum certification and benchmarking | https://arxiv.org/abs/1910.06343v2 |
 | crypto-basics | aaronson-2018-qclec | Section 8.2, Quantum Key Distribution (the one-time pad) | https://www.scottaaronson.com/qclec.pdf#page=62 |
-| crypto-basics | gisin-2002-qkd | Section II.B, Classical cryptography | https://arxiv.org/abs/quant-ph/0101098v2 |
+| crypto-basics | moody-2026-ir8547 | Sections 2.1.2 and 2.1.3, key establishment and symmetric cryptography | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=11 |
 | crypto-basics | dewolf-notes | Section 18.2, Quantum key distribution (one-time pad versus RSA) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=167 |
 | teleportation | watrous-2025-understanding | Quantum teleportation, Protocol | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation#protocol |
 | teleportation | dewolf-notes | Section 1.5, Example: quantum teleportation | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=22 |
@@ -1381,7 +1384,7 @@ Rules:
 | q-day | gidney-2025-million | Full paper: RSA-2048 with less than a million noisy qubits | https://arxiv.org/abs/2505.15917v1 |
 | hndl | moody-2026-ir8547 | Section 3, Migration Considerations (Mosca's theorem, harvest now decrypt later) | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=15 |
 | hndl | pirandola-2020-advances | Section I, Introduction (Mosca's x + y > z) | https://arxiv.org/abs/1906.01645v1 |
-| grover-symmetric | chen-2016-ir8105 | Section 1, Introduction (Grover and larger key sizes) | https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf#page=6 |
+| grover-symmetric | dewolf-notes | Sections 7.1 and 7.2, black-box search | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=65 |
 | grover-symmetric | moody-2026-ir8547 | Section 4.1.3, Symmetric Cryptography | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25 |
 | grover-symmetric | jaques-2020-grover | Full paper: Grover on AES | https://arxiv.org/abs/1910.01700v1 |
 | post-quantum | chen-2016-ir8105 | Section 2, An Overview of Quantum-Resistant Cryptography | https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf#page=8 |
@@ -1538,8 +1541,8 @@ Rules:
 | readout | bruzewicz-2019-ions | Section III.C, State detection | https://arxiv.org/abs/1904.04178 |
 | readout | blais-2021-cqed | Section V.C, Dispersive qubit readout | https://arxiv.org/abs/2005.12667 |
 | connectivity | linke-2017-architectures | Full paper: ions vs superconducting links | https://arxiv.org/abs/1702.01852 |
-| connectivity | ibm-course-practice | Running quantum circuits: Hardware, IBM quantum processors | https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/running-quantum-circuits#hardware--ibm-quantum-processors |
 | connectivity | bluvstein-2022-transport | Full paper: moving entangled atoms | https://arxiv.org/abs/2112.03923 |
+| connectivity | chamberland-2020-heavy | Full paper, heavy hexagon lattice | https://arxiv.org/abs/1907.09528 |
 | calibration | kelly-2018-optimus | Full paper: calibration as a graph | https://arxiv.org/abs/1803.03226 |
 | calibration | krantz-2019-guide | Section IV.D.3, The DRAG scheme | https://arxiv.org/abs/1904.06560 |
 | superconducting | ibm-course-practice | Running quantum circuits: Hardware, IBM quantum processors | https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/running-quantum-circuits#hardware--ibm-quantum-processors |
@@ -1591,9 +1594,9 @@ Rules:
 | cat-qubits | mirrahimi-2014-cat | Full paper: cat qubits | https://arxiv.org/abs/1312.2017 |
 | cat-qubits | kjaergaard-2020-superconducting | Section 2.4, Bosonic encoded qubits | https://arxiv.org/abs/1905.13641 |
 | cat-qubits | blais-2021-cqed | Section VII.C, Encoding a qubit in an oscillator | https://arxiv.org/abs/2005.12667 |
-| annealing | hagar-2024-quantcomp | Section 3.2, Adiabatic algorithms | https://plato.stanford.edu/entries/qt-quantcomp/#AdiaAlgo |
 | annealing | aaronson-2018-notes | Lecture 26, The adiabatic algorithm (D-Wave) | https://www.scottaaronson.com/qclec.pdf#page=223 |
 | annealing | preskill-nisq | Section 6.3, Quantum annealing | https://quantum-journal.org/papers/q-2018-08-06-79/pdf/#page=8 |
+| annealing | hauke-2020-annealing | Full review: transverse-field annealing and implementations | https://arxiv.org/abs/1903.06559 |
 | nmr | vandersypen-2001-shor | Full paper: factoring 15 with NMR | https://arxiv.org/abs/quant-ph/0112176 |
 | nmr | vandersypen-2005-nmr | Section V.D, Evaluating scalability | https://arxiv.org/abs/quant-ph/0404064 |
 | modality-compare | preskill-2021-forty | Section 4.3, Quantum hardware | https://arxiv.org/abs/2106.10522 |
@@ -1614,11 +1617,11 @@ Rules:
 | error-mitigation | ibm-course-useqc | Quantum computing context: Error correction versus error mitigation | https://quantum.cloud.ibm.com/learning/en/courses/use-a-qc-today/quantum-computing-context#error-correction-versus-error-mitigation |
 | error-mitigation | ibm-course-toolsadvantage | Error mitigation: Overview of error mitigation techniques | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-mitigation#overview-of-error-mitigation-techniques |
 | error-mitigation | cai-2023-mitigation | Section II.A, Concepts and terminology | https://arxiv.org/abs/2210.00921 |
-| classical-codes | mackay-2003-itila | Section 1.2, Error-correcting codes for the binary symmetric channel | https://www.inference.org.uk/itprnn/book.pdf#page=17 |
+| classical-codes | hamming-1950-codes | Sections 3 and 5, single-error correction and distance | https://zoo.cs.yale.edu/classes/cs323/doc/Hamming.pdf#page=4 |
 | classical-codes | dewolf-notes | Section 21.2, Classical error-correction | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=195 |
 | classical-codes | aaronson-2018-notes | Section 27.1, Classical error correction | https://www.scottaaronson.com/qclec.pdf#page=235 |
 | error-correction | aaronson-2018-notes | Section 27.2, Quantum error correction | https://www.scottaaronson.com/qclec.pdf#page=238 |
-| error-correction | dewolf-notes | Section 21.1, Introduction | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=195 |
+| error-correction | dewolf-notes | Section 21.4, Quantum error-correcting codes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=197 |
 | error-correction | gottesman-2009-intro | Section 1, The need for error correction | https://arxiv.org/abs/0904.2557 |
 | physical-vs-logical | dewolf-notes | Section 21.4, Quantum error-correcting codes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=197 |
 | physical-vs-logical | ibm-course-business | Quantum technology: Error correction | https://quantum.cloud.ibm.com/learning/en/courses/quantum-business-foundations/quantum-technology#error-correction |
