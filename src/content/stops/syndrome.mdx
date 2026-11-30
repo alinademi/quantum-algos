@@ -1,0 +1,58 @@
+---
+description: "Use helper qubits to compute parity checks and learn why their measurement reveals an error rather than the logical state."
+answer: "A syndrome is the collection of error-check results. In a three-qubit bit-flip code, two helper qubits record adjacent parities, so their measurement can identify a single bit-flip error without revealing the encoded logical state."
+myth:
+  claim: "To correct a quantum error, we have to measure the data qubits directly."
+  truth: "Parity checks can be copied onto helpers using CNOTs. Measuring only those helpers reveals which pairs disagree while leaving both terms of the encoded data coherent for a single bit-flip error."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/syndrome.ts';
+
+<Depth level="kid">
+
+Imagine three lamps that should agree, and two extra lamps that are your helpers. Start each helper off. Let each of two neighboring data lamps toggle its helper if it is on. Two toggles cancel. A helper lit up means the two neighbors disagree, and an unlit one means they agree. If just the middle data lamp flips, both helpers light up. If just an end lamp flips, only the helper next to it lights up.
+
+With quantum lamps, the shared wave may include both all-off and all-on possibilities. A single middle-lamp change gives the same two lit helpers in either possibility. Read the helpers, not the data. You know which lamp to fix without learning the secret the data holds. Looking at the data lamps themselves could choose one possibility and break the shared wave.
+
+The lamps are a picture, not real qubits. The check results can come from more than one fault, and a change in the sign of the wave may light no helper at all. The trick finds the location only when you know no more than one on-or-off flip happened and the helpers work correctly.
+
+</Depth>
+
+<Depth level="student">
+
+The [bit-flip repetition code](/learn/repetition-code/) encodes $\alpha|0\rangle+\beta|1\rangle$ as $\alpha|000\rangle+\beta|111\rangle$. Prepare two extra qubits called ancillas (helpers), q3 and q4, in $|00\rangle$. Use CNOT from q0 to q3, then q1 to q3; use CNOT from q1 to q4, then q2 to q4. A CNOT flips the target when its control is 1. Thus q3 holds q0 XOR q1, and q4 holds q1 XOR q2. Read just these helpers in the 0/1 basis; the resulting two-bit string is the syndrome.
+
+For example, if an X error flips q1 of the encoded state, the data becomes $\alpha|010\rangle+\beta|101\rangle$. Both pairs disagree in both terms. The four CNOTs give the joint state $(\alpha|010\rangle+\beta|101\rangle)|11\rangle$. The helper result 11 is certain, independently of the unknown $\alpha,\beta$. As the helpers have the same value for both terms, their measurement does not destroy the relation between those terms. Apply X to q1 to repair the data. Directly [measuring](/learn/measurement/) the three data qubits instead would choose a particular term and normally lose that relation.
+
+The check gives a location for at most one X fault with ideal operations. Two X faults on different qubits can give the same result as one X fault on the remaining qubit. A Z fault may give 00 while damaging the logical phase. These checks are not a promise to fix arbitrary errors.
+
+</Depth>
+
+<Depth level="engineer">
+
+Let $|\phi\rangle=\alpha|000\rangle+\beta|111\rangle$ be the encoded unit state, with data q0, q1 and q2. Initialize ancillas q3 and q4 to $|00\rangle$. The four CNOTs with control-target pairs (0,3), (1,3), (1,4), (2,4) implement the basis map
+
+$$
+|a b c\rangle|00\rangle\mapsto |a b c\rangle|a\oplus b,\ b\oplus c\rangle.
+$$
+
+The check observables $S_1=Z_0Z_1$ and $S_2=Z_1Z_2$ commute. The two ancilla bits correspond to their eigenvalues $(-1)^{s_1}$ and $(-1)^{s_2}$, with $s_1,s_2$ the indicated parities. For ideal extraction and at most one bit flip, the error set $I,X_0,X_1,X_2$ has respective syndromes 00, 10, 11, 01. Both $X_1|000\rangle$ and $X_1|111\rangle$ share syndrome 11, so the data factors from the helper state; no information about the logical amplitudes enters the helper result. Error correction then inverts the selected X.
+
+For arbitrary data ket $|\chi\rangle$ of norm one, this circuit before measurement is the coherent map $|\chi\rangle|00\rangle\mapsto\sum_s P_s|\chi\rangle|s\rangle$, with orthogonal projectors
+$$
+P_s=\frac{I+(-1)^{s_1}S_1}{2}\frac{I+(-1)^{s_2}S_2}{2}.
+$$
+
+The ideal probability of outcome s is $p_s=\|P_s|\chi\rangle\|^2$. If $p_s>0$, the conditional data state is $P_s|\chi\rangle/\sqrt{p_s}$. For example, a coherent $R_X(\pi/2)=(I-iX)/\sqrt{2}$ fault on q1 yields two helper branches, 00 and 11, each with probability $1/2$. Each branch still carries the original unknown logical amplitudes, up to the indicated single Pauli error and a global phase. This is not a shot sample.
+
+The procedure assumes ideal CNOTs and ancilla measurements. If $X_0X_1$ occurs instead, the syndrome is 01, which is the same as $X_2$; applying that repair would leave a logical X. If $Z_1$ occurs, the syndrome is 00, although it acts as logical Z. A syndrome is an error class, not a complete error description. See Watrous, Repetition code revisited: Syndromes, and Gottesman, §2.1, for the role of auxiliary qubits and check outcomes.
+
+</Depth>
+
+<Lab title="Extract two parity checks" intro="Choose a logical input and an error. See the encoded data, the joint state after four CNOTs, the ideal helper probabilities and the corresponding conditional data states." model="Exact simulation" notShown="Actual random measurement shots, recovery gates and noisy or repeated checks. Only the two bit-flip checks are simulated.">
+  <Guess {...guess} />
+  <MathLab id="syndrome" lab={mathLab} />
+</Lab>
