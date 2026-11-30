@@ -4,7 +4,7 @@ import { entropy, binaryEntropy } from './entanglement-entropy.ts';
 const row=(label:string,value:string|number)=>({label,value:String(value)});
 const fmt=(x:number)=>String(Number(x.toFixed(9)));
 export const mathLab:MathLab={
-  controls:[{key:"p",label:"Probability of eigenvalue-1 symbol",initial:"0.25",options:[{"value": "0", "label": "0"}, {"value": "0.25", "label": "0.25"}, {"value": "0.5", "label": "0.5"}, {"value": "0.75", "label": "0.75"}, {"value": "1", "label": "1"}]},
+  controls:[{key:"p",label:"Probability of symbol 1",initial:"0.25",options:[{"value": "0", "label": "0"}, {"value": "0.25", "label": "0.25"}, {"value": "0.5", "label": "0.5"}, {"value": "0.75", "label": "0.75"}, {"value": "1", "label": "1"}]},
     {key:"n",label:"Block length",initial:"8",options:[{"value": "4", "label": "4"}, {"value": "8", "label": "8"}, {"value": "12", "label": "12"}]}],
   run:v=>{
 const p=+v.p,n=+v.n;let dim=0,mass=0,choose=1;const ks:number[]=[];

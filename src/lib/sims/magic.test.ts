@@ -15,7 +15,7 @@ test('density matrix Pauli expectations and facet inequalities for all noisy sta
   const r=+v.r,re=r*Math.cos(Math.PI/4)/2,im=-r*Math.sin(Math.PI/4)/2,vec=[2*re,-2*im,0],o=out(v);
   o['Bloch vector'].split(', ').map(Number).forEach((x,i)=>close(x,vec[i]));
   const normals=[-1,1].flatMap(x=>[-1,1].flatMap(y=>[-1,1].map(z=>[x,y,z]))),facet=Math.max(...normals.map(n=>n.reduce((a,x,i)=>a+x*vec[i],0)));
-  close(+o['Octahedron sum'],facet);assert.equal(o['Free stabilizer mixture?'],facet<=1?'Yes':'No');assert.equal(o['Outside free hull?'],facet>1?'Yes':'No');
+  close(+o['Octahedron sum'],facet);close(+o['Boundary T fraction'],1/Math.hypot(1,1));assert.equal(o['Free stabilizer mixture?'],facet<=1?'Yes':'No');assert.equal(o['Outside free hull?'],facet>1?'Yes':'No');
  }
  assert.equal(guess.choices[guess.answer],'No');
 });
