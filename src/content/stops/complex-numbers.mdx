@@ -1,0 +1,66 @@
+---
+description: "Add and multiply complex numbers, reflect them by conjugation, and find their size using their real and imaginary parts."
+answer: "A complex number is x + iy, with real x and y and i squared equal to −1. Add by adding the two parts, multiply using i squared equal to −1, conjugate by changing the sign of y, and find its modulus as the nonnegative square root of x squared plus y squared."
+myth:
+  claim: "To multiply two complex numbers, multiply their horizontal parts and their vertical parts separately."
+  truth: "The product of i and i is −1, not i. The cross terms and the rule i² = −1 determine the result."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/complex-numbers.ts';
+
+<Depth level="kid">
+
+Picture numbers as arrows from the center of a grid. A complex number has a real part, its signed move across the grid, and another real number for its signed move up the grid. Write $x+iy$: $i$ tells us the second part is in the up direction, and multiplying $i$ by itself gives $-1$.
+
+To add two complex numbers, join their moves. The mirror image of an arrow across the horizontal line is the number's conjugate: keep the across part and flip the up part's sign. Its size is the straight-line distance from the center, not the total distance across and up. The number $3+4i$ has size $5$.
+
+Multiplying is different from adding these moves. Multiplication spreads over addition, using $i^2=-1$. Multiplying an arrow by $i$ turns it a quarter turn to the left. More generally, multiplication turns and scales arrows, rather than multiplying the two parts separately. A zero-size arrow has no direction.
+
+</Depth>
+
+<Depth level="student">
+
+A complex number $z=x+iy$ has real numbers $x,y$ as its real and imaginary parts, with $i^2=-1$. Plot it at $(x,y)$ in the complex plane.
+
+Take $z=3+4i$ and $w=1+i$. Adding combines the two parts: $z+w=4+5i$. Multiplication follows the usual distributive law, except that $i$ times $i$ becomes $-1$:
+
+$$
+zw=(3+4i)(1+i)=-1+7i.
+$$
+
+The conjugate (written $\bar z$) is the mirror image, $3-4i$. The modulus is the distance from the origin:
+
+$$
+|z|=\sqrt{3^2+4^2}=5.
+$$
+
+The square root here is the nonnegative real root. The modulus is zero only for the zero complex number, which has no direction.
+
+</Depth>
+
+<Depth level="engineer">
+
+The field $\mathbb{C}$ is the set of $x+iy$ for $x,y\in\mathbb{R}$, with the equality of two numbers defined by equality of both parts, and $i^2=-1$. For $z=x+iy$ and $w=u+iv$ with real $x,y,u,v$,
+
+$$
+\begin{aligned}
+z+w&=(x+u)+i(y+v),\\
+zw&=(xu-yv)+i(xv+yu),\\
+\bar z&=x-iy,\\
+|z|&=\sqrt{x^2+y^2}.
+\end{aligned}
+$$
+
+Thus $z\bar z=|z|^2$, so $|zw|=|z|\,|w|$ (by conjugation of a product and the nonnegative real square root). The modulus is nonnegative and vanishes exactly for $z=0$. No phase or angle is defined at zero. In particular, $i^2=-1$ is a product in $\mathbb{C}$; the same equation has no solution for a real number in place of $i$.
+
+See OpenStax Precalculus 2e, sections 3.1 (arithmetic and conjugation) and 8.5 (modulus).
+
+</Depth>
+
+Used in [qubits](/learn/qubit/), whose amplitudes are complex, and [interference](/learn/interference/), where amplitudes add before taking their squared modulus.
+
+<Lab title="Calculate with complex numbers" intro="Enter the real and imaginary parts of both numbers. The calculator uses integer parts and gives exact sums, products, conjugates and sizes." model="Math calculation">
+  <MathLab id="complex-numbers" lab={mathLab} />
+</Lab>

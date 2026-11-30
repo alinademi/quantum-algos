@@ -1,0 +1,46 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { addGaussian, conjGaussian, exactModulus, modulusSquared, mulGaussian, parseGaussian, mathLab } from './complex-numbers.ts';
+import { defaults, runMathLab } from './math-lab.ts';
+import { rng } from '../quantum.ts';
+
+const z = (re: bigint, im: bigint) => ({ re, im });
+
+test('Worked numbers and myths in the text, using exact integer arithmetic', () => {
+  const a = z(3n, 4n), b = z(1n, 1n), i = z(0n, 1n);
+  assert.deepEqual(addGaussian(a, b), z(4n, 5n));
+  assert.deepEqual(mulGaussian(a, b), z(-1n, 7n));
+  assert.deepEqual(conjGaussian(a), z(3n, -4n));
+  assert.equal(exactModulus(a), '5');
+  assert.equal(exactModulus(b), '√(2)');
+  assert.deepEqual(mulGaussian(i, i), z(-1n, 0n));
+  assert.deepEqual(mulGaussian(a, i), z(-4n, 3n));
+  assert.equal(exactModulus(z(0n, 0n)), '0');
+  assert.deepEqual(mulGaussian(a, z(0n, 0n)), z(0n, 0n));
+});
+
+test('Exact conjugation, distributive law and modulus product invariants', () => {
+  const random = rng(993);
+  const sample = () => z(BigInt(Math.floor(random() * 41) - 20), BigInt(Math.floor(random() * 41) - 20));
+  for (let k = 0; k < 200; k++) {
+    const a = sample(), b = sample(), c = sample();
+    assert.deepEqual(conjGaussian(conjGaussian(a)), a);
+    assert.deepEqual(mulGaussian(a, conjGaussian(a)), z(modulusSquared(a), 0n));
+    assert.equal(modulusSquared(mulGaussian(a, b)), modulusSquared(a) * modulusSquared(b));
+    assert.deepEqual(mulGaussian(a, addGaussian(b, c)), addGaussian(mulGaussian(a, b), mulGaussian(a, c)));
+    assert.deepEqual(conjGaussian(mulGaussian(a, b)), mulGaussian(conjGaussian(a), conjGaussian(b)));
+  }
+});
+
+test('Exact large inputs, perfect and imperfect square roots, and invalid controls', () => {
+  const large = parseGaussian('999999999999, -999999999999', 'z');
+  assert.deepEqual(mulGaussian(large, conjGaussian(large)), z(1999999999996000000000002n, 0n));
+  assert.equal(exactModulus(z(999999999999n, 0n)), '999999999999');
+  assert.equal(exactModulus(z(1n, 2n)), '√(5)');
+  assert.deepEqual(parseGaussian(' +0, -0 ', 'w'), z(0n, 0n));
+  const rows = runMathLab(mathLab, defaults(mathLab));
+  assert.deepEqual(rows.slice(0, 6).map(row => row.value), ['4 + 5i', '-1 + 7i', '3 − 4i', '1 − 1i', '5', '√(2)']);
+  assert.equal(runMathLab(mathLab, { z: '0,0', w: '-1,2' }).length, 7);
+  for (const invalid of ['', '1', '1,2,3', '1.5,2', 'x,2', '1e2,0', '1234567890123,0'])
+    assert.throws(() => parseGaussian(invalid, 'z'), RangeError);
+});
