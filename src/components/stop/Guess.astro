@@ -1,0 +1,54 @@
+---
+// Guess then run: the reader commits to a prediction, then checks it. Put it first inside <Lab>.
+// Use it as <Guess {...guess} /> with `guess` exported from the lesson's sim, so the answer comes from the sim.
+// The answer and reason stay in the HTML (in <details>), so the page reads fine without JavaScript.
+import { makeGuess, type Guess } from '../../lib/guess.ts';
+type Props = Guess;
+const g = makeGuess(Astro.props);
+const name = 'guess-' + g.question.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
+---
+<qce-guess class="guess" data-answer={g.answer}>
+  <form>
+    <fieldset>
+      <legend><span class="label">Guess first</span>{g.question}</legend>
+      {g.choices.map((c, i) => <label><input type="radio" name={name} value={i} required /> <span>{c}</span></label>)}
+    </fieldset>
+    <button type="submit" class="btn btn-sm">Check my guess</button>
+  </form>
+  <p class="verdict" aria-live="polite"></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p><strong>Answer:</strong> {g.choices[g.answer]}</p>
+    <p>{g.why}</p>
+  </details>
+</qce-guess>
+
+<script>
+  class QceGuess extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form')!, verdict = this.querySelector('.verdict')!, details = this.querySelector('details')!;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const picked = form.querySelector<HTMLInputElement>('input:checked');
+        if (!picked) return;
+        verdict.textContent = picked.value === this.dataset.answer ? 'Right. Now run the lab and see it.' : 'Not quite. Run the lab and see why.';
+        details.open = true;
+      });
+    }
+  }
+  if (!customElements.get('qce-guess')) customElements.define('qce-guess', QceGuess);
+</script>
+
+<style>
+  .guess { display: grid; gap: var(--s3); padding: var(--s4); background: var(--paper); border: 1.5px dashed var(--rule); border-radius: var(--r); min-width: 0 }
+  form { display: grid; gap: var(--s3); justify-items: start }
+  fieldset { display: grid; gap: var(--s1); margin: 0; padding: 0; border: 0; min-width: 0 }
+  legend { padding: 0; margin-bottom: var(--s2); font-weight: 600; max-width: 52ch }
+  .label { display: block; margin-bottom: var(--s1) }
+  label { display: flex; align-items: center; gap: .6em; min-height: 2.75rem; cursor: pointer }
+  input[type="radio"] { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--signal) }
+  .verdict { font-weight: 600 }
+  .verdict:empty { display: none }
+  summary { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; cursor: pointer }
+  details p { margin-top: var(--s2); color: var(--ink-2); max-width: 52ch }
+</style>

@@ -99,6 +99,7 @@ Existing lesson notation follow-ups (inventory of 193 built stops; do not change
   - **Resource model:** calculated cost estimates.
   - **Real data:** sourced measurements (needs `source`).
 - Add `notShown` when the lab skips a step the Scope needs, or when the page compares speed (name the cost model).
+- **Guess then run:** every new lesson puts `<Guess {...guess} />` first inside its `<Lab>`. Export `guess` from the sim with `makeGuess` (`src/lib/guess.ts`). Compute `answer` from the sim, never by hand, and test it against an independent value. One question on the lab's key idea, 2 to 4 choices, wrong choices that people really believe, and a `why` of one or two sentences that names the lab setting that shows it. Add one to older lessons when you touch them.
 - "Measured", "observed" and "sampled" only for drawn shots. Ideal numbers say "ideal".
 - Readouts name the start state. Every number shown comes from the sim.
 - The lab intro promises only what the lab does. Settings are big enough to show the claimed effect.
