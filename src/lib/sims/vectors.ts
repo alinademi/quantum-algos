@@ -1,5 +1,7 @@
+import { makeGuess } from '../guess.ts';
 // Exact arithmetic on integer complex coordinates. A vector is a nonempty list in column order.
-import { InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, parseComplexParts, type MathLab } from './math-lab.ts';
+import { gcd } from './modular-arithmetic.ts';
 
 export type ZComplex = readonly [bigint, bigint];
 export type ZVector = readonly ZComplex[];
@@ -11,13 +13,7 @@ export function parseInteger(text: string, label: string): bigint {
 }
 
 export function parseComplex(text: string, label: string): ZComplex {
-  const s = text.trim();
-  if (/^[+-]?\d{1,9}$/.test(s)) return [BigInt(s), 0n];
-  const both = s.match(/^([+-]?\d{1,9})\s*([+-])\s*(\d{0,9})i$/);
-  if (both) return [BigInt(both[1]), BigInt(both[2] + (both[3] || '1'))];
-  const imag = s.match(/^([+-]?)(\d{0,9})i$/);
-  if (imag) return [0n, BigInt(imag[1] + (imag[2] || '1'))];
-  throw new InputError(label + ': enter whole-number coordinates such as 3, i or 3-2i (at most nine digits per part).');
+  return parseComplexParts(text, label, 9);
 }
 
 export function parseVector(text: string, label: string): ZComplex[] {
@@ -37,6 +33,12 @@ export function vectorAdd(a: ZVector, b: ZVector): ZComplex[] {
 }
 export const vectorScale = (s: ZComplex, v: ZVector): ZComplex[] => v.map(x => zmul(s, x));
 export const lengthSquared = (v: ZVector): bigint => v.reduce((sum, x) => sum + zabs2(x), 0n);
+
+export function primitiveColumn(v: ZVector): ZVector {
+
+  const divisor = v.reduce((d, [re, im]) => gcd(gcd(d, re), im), 0n);
+  return divisor > 1n ? v.map(([re, im]) => [re / divisor, im / divisor] as const) : v;
+}
 
 export function sqrtExact(n: bigint): string {
   if (n < 0n) throw new InputError('The square root needs a nonnegative value.');
@@ -73,3 +75,12 @@ export const mathLab: MathLab = {
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Length of s v (exact)")?.value;
+const guessChoices = ["14", "10", "20"] as const;
+export const guess = makeGuess({
+  question: "The starting vector is (3, 4)ᵀ. What is its length after scaling by 2?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "At s = 2, the length doubles from √(9 + 16) = 5 to 10.",
+});

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { c, add, mul, norm2 } from '../quantum.ts';
-import { parseInteger, parseVector, parseComplex, vectorAdd, vectorScale, lengthSquared, sqrtExact, columnText, mathLab, type ZComplex } from './vectors.ts';
+import { guess, parseInteger, parseVector, parseComplex, vectorAdd, vectorScale, lengthSquared, sqrtExact, columnText, mathLab, type ZComplex } from './vectors.ts';
 
 test('text example: add, scale, length and negative myth counterexample', () => {
   const v = parseVector('3,4', 'v'), w = parseVector('1,2', 'w');
@@ -52,4 +52,8 @@ test('exact roots, parsing and lab bounds',()=>{
   assert.throws(()=>parseVector('1,2,3,4,5,6,7','v'));
   assert.throws(()=>mathLab.run({v:'1,2',w:'3',s:'0'}),/same number/);
   assert.equal(mathLab.run({v:'i,0',w:'0,1',s:'-i'}).find(x=>x.label==='s v (column)')?.value,'[1, 0]ᵀ');
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "10");
 });
