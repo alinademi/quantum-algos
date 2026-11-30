@@ -521,7 +521,7 @@ Source of truth for The Map. Regions say what a stop is. Lines say the order to 
 | twirling | Pauli twirling and randomized compiling | pauli, noise-channels | - | Advanced | - | Randomize gates so messy coherent errors turn into simple Pauli noise. | Wallman and Emerson, PRA 94, 052325 (2016) |
 | mitigation-zoo | More mitigation methods | error-mitigation | - | Advanced | - | Symmetry checks, post-selection, virtual distillation and Clifford data regression. | Cai et al. (2023); Huggins et al., PRX 11, 041036 (2021); Czarnik et al., Quantum 5, 592 (2021) |
 | mitigation-limits | Limits of mitigation | pec, zne | - | Advanced | - | Cost grows exponentially with size and noise, so mitigation is a bridge, not the end goal. | Takagi et al., npj Quantum Inf. 8, 114 (2022); Quek et al., Nat. Phys. (2024); Cai et al. (2023) |
-| ft-algorithm-demos | Fault-tolerant algorithm demos | logical-qubits, qaoa | hhl | Advanced | Concept | Case studies of small algorithms run on error-corrected qubits: what was shown, what was not, and why it is not yet useful advantage. | Source to verify: Physical Review X (Nov 2026), cited by an external review |
+| ft-algorithm-demos | Fault-tolerant algorithm demos | logical-qubits, qaoa | hhl | Advanced | Concept | Case studies of small algorithms run on error-corrected qubits: what was shown, what was not, and why it is not yet useful advantage. | Perlin et al., Phys. Rev. X 16, 041048 (Nov 2026) |
 
 ## Software and tools (`software`)
 
