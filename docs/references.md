@@ -92,6 +92,7 @@ Rules:
 | boykin-2003-encryption | Boykin and Roychowdhury | 2003 | Optimal encryption of quantum bits | Physical Review A | Paper | Research | 10.1103/PhysRevA.67.042317 | arXiv:quant-ph/0003059 | - | - |
 | brakerski-2021-quantumness | Brakerski et al. | 2021 | A Cryptographic Test of Quantumness and Certifiable Randomness from a Single Quantum Device | Journal of the ACM | Paper | Research | 10.1145/3441309 | arXiv:1804.00640 | https://arxiv.org/abs/1804.00640 | - |
 | brandao-2015-reversible | Brandão and Gour | 2015 | Reversible Framework for Quantum Resource Theories | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.115.070503 | arXiv:1502.03149 | - | arXiv title: "The general structure of quantum resource theories" |
+| branson-2003-quantum | Branson | 2003 | Quantum Physics (UCSD Physics 130) | University of California San Diego | Lecture notes | University | - | - | https://quantummechanics.ucsd.edu/ph130a/130_notes/130_notes.html | Notes dated April 2, 2003; chapter page updated 2013-04-22. |
 | brassard-1997-collision | Brassard, Hoyer and Tapp | 1997 | Quantum Algorithm for the Collision Problem | arXiv | Paper | Research | - | arXiv:quant-ph/9705002 | https://arxiv.org/abs/quant-ph/9705002 | - |
 | brassard-1998-counting | Brassard, Hoyer and Tapp | 1998 | Quantum Counting | arXiv | Paper | Research | - | arXiv:quant-ph/9805082 | https://arxiv.org/abs/quant-ph/9805082 | - |
 | brassard-2002-amplification | Brassard et al. | 2002 | Quantum amplitude amplification and estimation | Contemporary Mathematics | Paper | Research | 10.1090/conm/305/05215 | arXiv:quant-ph/0005055 | https://arxiv.org/abs/quant-ph/0005055 | - |
@@ -110,6 +111,7 @@ Rules:
 | broadbent-2009-blind | Broadbent, Fitzsimons and Kashefi | 2009 | Universal Blind Quantum Computation | 2009 50th Annual IEEE Symposium on Foundations of Computer Science | Paper | Research | 10.1109/FOCS.2009.36 | arXiv:0807.4154 | - | - |
 | broadbent-2015-beyond | Broadbent and Schaffner | 2015 | Quantum cryptography beyond quantum key distribution | Designs, Codes and Cryptography | Review | Graduate | 10.1007/s10623-015-0157-4 | arXiv:1510.06120 | - | - |
 | broadbent-2019-uncloneable | Broadbent and Lord | 2019 | Uncloneable Quantum Encryption via Oracles | arXiv | Paper | Research | - | arXiv:1903.00130 | - | - |
+| brown-2001-binomial | Brown, Cai and DasGupta | 2001 | Interval Estimation for a Binomial Proportion | Statistical Science | Paper | Graduate | 10.1214/ss/1009213286 | - | https://www.math.kth.se/matstat/gru/sf1901/S/binomial_estimation.pdf | - |
 | brunner-2014-bell | Brunner et al. | 2014 | Bell nonlocality | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.86.419 | arXiv:1303.2849 | - | - |
 | bruss-1998-sixstate | Bruß | 1998 | Optimal Eavesdropping in Quantum Cryptography with Six States | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.81.3018 | arXiv:quant-ph/9805019 | - | - |
 | bruzewicz-2019-ions | Bruzewicz et al. | 2019 | Trapped-ion quantum computing: Progress and challenges | Applied Physics Reviews | Review | Graduate | 10.1063/1.5088164 | arXiv:1904.04178 | - | - |
@@ -611,7 +613,7 @@ Rules:
 | spherical-coordinates | watrous-2025-understanding | Density matrices: Qubit states as points on a sphere | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/bloch-sphere#qubit-states-as-points-on-a-sphere |
 | su2 | wilde-qit | Section 3.3.5, Rotation Operators | https://arxiv.org/abs/1106.1445 |
 | su2 | aaronson-2018-qclec | Section 7.1.1, Quantum Gates in the Bloch Sphere Representation | https://www.scottaaronson.com/qclec.pdf#page=54 |
-| su2 | zwiebach-2013-805 | Two State Systems notes, Section 2, Spin precession in a magnetic field | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/7c376a3b5b27e5ea586a7e37b85a05d3_MIT8_05F13_Chap_07.pdf#page=2 |
+| su2 | branson-2003-quantum | Derive Spin 1/2 Rotation Matrices | https://quantummechanics.ucsd.edu/ph130a/130_notes/node279.html |
 | modular-arithmetic | lehman-2015-mcs | Section 8.6, Modular Arithmetic | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf#page=272 |
 | modular-arithmetic | lehman-2015-mcs | Section 8.2, The Greatest Common Divisor (Euclid's algorithm) | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf#page=257 |
 | modular-arithmetic | watrous-2025-understanding | Shor's algorithm: Some basic number theory (order mod N) | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/shor-algorithm#some-basic-number-theory |
@@ -637,7 +639,7 @@ Rules:
 | numerical-optimization | dewolf-notes | Section 19.4.1, Variational quantum algorithms | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=181 |
 | statistics | illowsky-2023-stats | Section 7.1, The Central Limit Theorem for Sample Means | https://openstax.org/books/introductory-statistics-2e/pages/7-1-the-central-limit-theorem-for-sample-means-averages |
 | statistics | illowsky-2023-stats | Section 8.3, A Population Proportion | https://openstax.org/books/introductory-statistics-2e/pages/8-3-a-population-proportion |
-| statistics | illowsky-2023-stats | Section 9.6, Hypothesis Testing of a Single Mean and Single Proportion | https://openstax.org/books/introductory-statistics-2e/pages/9-6-hypothesis-testing-of-a-single-mean-and-single-proportion |
+| statistics | brown-2001-binomial | Section 4.2.1, The Clopper-Pearson interval | https://www.math.kth.se/matstat/gru/sf1901/S/binomial_estimation.pdf#page=13 |
 | probabilistic-bits | watrous-2025-understanding | Single systems: Classical states and probability vectors | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/classical-information#classical-states-and-probability-vectors |
 | probabilistic-bits | aaronson-2018-qclec | Section 2.1, Linear Algebra Approach to Probability Theory | https://www.scottaaronson.com/qclec.pdf#page=15 |
 | double-slit | ling-2016-up3 | Section 6.6, Wave-Particle Duality | https://openstax.org/books/university-physics-volume-3/pages/6-6-wave-particle-duality |
@@ -1874,9 +1876,8 @@ No stop is left empty. Weak spots:
 - `multi-controlled`, `pauli-rotations`: only one section of a research paper. No free source at Intermediate level found.
 - `topological-model`: only Nayak et al. (research review).
 - `single-qubit-unitary`: only the OpenQASM 2 paper (U(θ,φ,λ) = Rz(φ)Ry(θ)Rz(λ)).
-- `su2`: no free pick shows the minus sign after a 360 degree turn.
 - `decomposition`: no free pick shows the split into two-level gates.
-- One pick only: `groups`, `mach-zehnder`, `quantum-zeno`, `ghz-paradox`, `no-signaling`, `fredkin`, `zx-calculus`.
+- One pick only: `mach-zehnder`, `quantum-zeno`, `ghz-paradox`, `no-signaling`, `fredkin`, `zx-calculus`.
 
 ### Algorithms, theory
 
