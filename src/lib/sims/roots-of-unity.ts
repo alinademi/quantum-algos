@@ -18,7 +18,7 @@ export function rootStudy(n: number, m: number) {
 }
 
 const fmt = (x: number) => Number(x.toFixed(10)).toString();
-const ztext = (z: { re: number; im: number }) => fmt(z.re) + (z.im < 0 && fmt(z.im) !== '0' ? ' − ' : ' + ') + fmt(Math.abs(z.im)) + 'i';
+const ztext = (z: { re: number; im: number }) => fmt(z.re) + (z.im < 0 && fmt(z.im) !== '0' ? ' - ' : ' + ') + fmt(Math.abs(z.im)) + 'i';
 const integer = (s: string, name: string) => {
   if (!/^[+-]?\d{1,7}$/.test(s.trim())) throw new InputError(name + ' must be a signed whole number with at most seven digits.');
   return Number(s);

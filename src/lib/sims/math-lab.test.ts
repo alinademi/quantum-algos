@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { defaults, runMathLab, calculationError, InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, calculationError, InputError, parseComplexParts, type MathLab } from './math-lab.ts';
 
 const lab: MathLab = {
   controls: [
@@ -16,6 +16,11 @@ const lab: MathLab = {
   },
 };
 
+test('complex integers accept the displayed minus sign', () => {
+  assert.deepEqual(parseComplexParts('−1', 'Input', 3),[-1n,0n]);
+  assert.deepEqual(parseComplexParts('3−2i', 'Input', 3),[3n,-2n]);
+  assert.deepEqual(parseComplexParts('−1,−2', 'Input', 3, true),[-1n,-2n]);
+});
 test('math lab runs initial and custom inputs without changing the starting values', () => {
   assert.deepEqual(defaults(lab), { n: '3', operation: 'double' });
   assert.deepEqual(runMathLab(lab, defaults(lab)), [{ label: 'Answer', value: '6' }]);

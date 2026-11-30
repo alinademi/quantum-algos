@@ -71,6 +71,7 @@ test('zero and dependent cases do not divide by zero',()=>{
 test('calculator initial, independent/dependent/zero examples and invalid input',()=>{
   const d=defaults(mathLab),start=runMathLab(mathLab,d);
   assert.equal(start[1].value,'0');
+  assert.equal(runMathLab(mathLab,{u:'2,2',v:'0,0'})[3].value,'2√2 and 0');
   assert.equal(start[5].value,'0 ≤ 4 (strict)');
   assert.equal(start[6].value,'[1, i]ᵀ / √2; [i, 1]ᵀ / √2');
   assert.equal(runMathLab(mathLab,{...d,v:'2,2i'})[6].value,'[1, i]ᵀ / √2');

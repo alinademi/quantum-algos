@@ -40,12 +40,25 @@ export function primitiveColumn(v: ZVector): ZVector {
   return divisor > 1n ? v.map(([re, im]) => [re / divisor, im / divisor] as const) : v;
 }
 
-export function sqrtExact(n: bigint): string {
+export function integerSqrt(n: bigint): bigint {
   if (n < 0n) throw new InputError('The square root needs a nonnegative value.');
-  if (n < 2n) return String(n);
+  if (n < 2n) return n;
   let x = n, y = (x + 1n) / 2n;
   while (y < x) { x = y; y = (x + n / x) / 2n; }
-  return x * x === n ? String(x) : '√' + n;
+  return x;
+}
+
+export function sqrtExact(n: bigint): string {
+  const root = integerSqrt(n);
+  if (root * root === n) return String(root);
+  // Pull out small square factors without unbounded factoring of large inputs.
+  let rest = n, outside = 1n;
+  for (let p = 2n; p * p <= rest && p <= 3500n; p++) {
+    while (rest % (p * p) === 0n) { rest /= p * p; outside *= p; }
+  }
+  const r = integerSqrt(rest);
+  if (r * r === rest) return String(outside * r);
+  return (outside === 1n ? '' : String(outside)) + '√' + rest;
 }
 
 export function ztext([re,im]: ZComplex): string {

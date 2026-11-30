@@ -42,7 +42,7 @@ export function rotationStudy(axis: Point3, alpha: number, theta: number, phi: n
 }
 
 const fmt = (x:number) => Number(x.toFixed(10)).toString();
-const ztext = (z:C) => fmt(z.re) + (z.im<0&&fmt(z.im)!=='0'?' − ':' + ') + fmt(Math.abs(z.im))+'i';
+const ztext = (z:C) => fmt(z.re) + (z.im<0&&fmt(z.im)!=='0'?' - ':' + ') + fmt(Math.abs(z.im))+'i';
 const matrixText = (u:Matrix) => '≈ '+u.map(row=>'['+row.map(ztext).join(', ')+']').join(' ; ');
 const ketText = (s:C[]) => '≈ ['+s.map(ztext).join(', ')+']ᵀ';
 const pointText = (r:Point3) => '≈ ('+r.map(fmt).join(', ')+')';

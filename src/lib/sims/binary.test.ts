@@ -48,6 +48,8 @@ test('reject invalid symbols, mismatched lengths, empty and over-limit input; la
   for (const bad of ['', '102', ' 101', '-1', 'a', '1'.repeat(129)])
     assert.throws(() => readBinary(bad), /bit string/);
   assert.throws(() => compareBits('10', '1'), /same length/);
+  assert.throws(() => runMathLab(mathLab,{a:'2',b:'1'}), /bit string A/);
+  assert.throws(() => runMathLab(mathLab,{a:'1',b:'2'}), /bit string B/);
   assert.deepEqual(runMathLab(mathLab, defaults(mathLab)).map(r => r.value), ['5', '6', '110', '011', '100', '1']);
   assert.throws(() => runMathLab(mathLab, { a: '1', b: '01' }));
 });

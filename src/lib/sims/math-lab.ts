@@ -7,7 +7,7 @@ export class InputError extends RangeError {
 /** Shared Gaussian-integer syntax. Legacy coordinate pairs remain accepted
  * where a comma is not the separator between vector entries. */
 export function parseComplexParts(text: string, label: string, digits: number, allowPair = false, bound?: bigint): [bigint, bigint] {
-  const s = text.trim(), integer = '[+-]?\\d{1,' + digits + '}';
+  const s = text.trim().replaceAll('−', '-'), integer = '[+-]?\\d{1,' + digits + '}';
   const both = s.match(new RegExp('^(' + integer + ')\\s*([+-])\\s*(\\d{0,' + digits + '})i$'));
   const imag = s.match(new RegExp('^([+-]?)(\\d{0,' + digits + '})i$'));
   const pair = allowPair ? s.match(new RegExp('^(' + integer + ')\\s*,\\s*(' + integer + ')$')) : null;

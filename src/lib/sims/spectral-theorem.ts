@@ -6,7 +6,12 @@ import { adjoint, multiply, parseGaussianMatrix, formatMatrix, type GMatrix } fr
 import { c, add, sub, mul, scale, conj, abs, matMul, dagger, I, type C, type Matrix } from '../quantum.ts';
 
 export const spectralTolerance=1e-8;
-export const checkErrorText=(error:number)=>'≈ '+error.toExponential(3)+' (≤ 10⁻⁸: '+(error<=spectralTolerance?'Yes':'No')+')';
+export const checkErrorText=(error:number)=>{
+  const [mantissa, exponent] = error.toExponential(1).split('e');
+  const superscript = String(Number(exponent)).replace(/[-0-9]/g, x => x === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(x)]);
+  const value = error === 0 ? '0' : Number(mantissa) + ' × 10' + superscript;
+  return value+' (≤ 10⁻⁸: '+(error<=spectralTolerance?'Yes':'No')+')';
+};
 
 function checkShape(a:GMatrix,label="Matrix A"):void {
   if(a.length!==2 || a.some(r=>r.length!==2)) throw new InputError(label+': enter a 2 by 2 matrix.');

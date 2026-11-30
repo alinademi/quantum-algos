@@ -98,6 +98,10 @@ test('union of overlapping events subtracts the shared outcome exactly', () => {
   assert.equal(runMathLab(mathLab,{w00:'1',w01:'0',w10:'0',w11:'1'}).at(-1)?.value,'1');
 });
 
+test('standard deviation displays exact rational square roots', () => {
+  assert.equal(runMathLab(mathLab,{w00:'1',w01:'1',w10:'0',w11:'0'}).at(-1)?.value,'1/2');
+  assert.equal(runMathLab(mathLab,{w00:'9',w01:'0',w10:'0',w11:'16'}).at(-1)?.value,'24/25');
+});
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "1/4");
 });

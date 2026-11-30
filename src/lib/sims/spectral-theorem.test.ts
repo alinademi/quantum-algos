@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { c, matMul, matVec, dagger, I, X, H, type Matrix } from '../quantum.ts';
 import { g, multiply, adjoint, type GMatrix } from './conjugate-transpose.ts';
-import { guess, isNormal, spectralDecomposition, parseSpectralMatrix, fromSpectrum, toNumeric, matrixSum, matrixGap, scaleMatrix, spectralTolerance, mathLab } from './spectral-theorem.ts';
+import { guess, isNormal, spectralDecomposition, parseSpectralMatrix, fromSpectrum, toNumeric, matrixSum, matrixGap, scaleMatrix, spectralTolerance, checkErrorText, mathLab } from './spectral-theorem.ts';
 
 const close=(a:Matrix,b:Matrix)=>assert.ok(matrixGap(a,b)<=spectralTolerance,JSON.stringify({a,b}));
 const get=(s:string)=>parseSpectralMatrix(s);
@@ -92,10 +92,15 @@ test('lab reports both computed numerical reconstruction checks',()=>{
     const r=rows.find(r=>r.label===label);
     assert.ok(r);
     assert.match(r.value,/Yes\)$/);
-    assert.ok(Number(r.value.split(' ')[1])<=spectralTolerance);
+    assert.match(r.value,/^(?:0|[0-9.]+ × 10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+) \(≤ 10⁻⁸: Yes\)$/);
   }
 });
 
+test('numerical check reads zero exactly and uses compact scientific notation', () => {
+  assert.equal(checkErrorText(0),'0 (≤ 10⁻⁸: Yes)');
+  assert.equal(checkErrorText(4.441e-16),'4.4 × 10⁻¹⁶ (≤ 10⁻⁸: Yes)');
+  assert.match(checkErrorText(1e-7),/No\)$/);
+});
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "[1, 0] [0, -1]");
 });

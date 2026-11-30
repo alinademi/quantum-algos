@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
-import { guess, scalarSolution, qubitSolution, parseTime, mathLab, DISPLAY_TOLERANCE } from './calculus-odes.ts';
+import { guess, scalarSolution, exponentialSolution, qubitSolution, parseTime, mathLab, DISPLAY_TOLERANCE } from './calculus-odes.ts';
 import { defaults,runMathLab } from './math-lab.ts';
 
 function close(a:number,b:number,epsilon=DISPLAY_TOLERANCE){assert.ok(Math.abs(a-b)<=epsilon, `${a} differs from ${b}`);}
@@ -57,7 +57,8 @@ test('input validation and numerical display',()=>{
   for(const t of ['','NaN','Infinity','101','-101','1e2','abc'])assert.throws(()=>parseTime(t));
   for(const t of ['-100','100','0','.5','-1.2'])assert.ok(Number.isFinite(parseTime(t)));
   assert.throws(()=>qubitSolution(NaN));
-  assert.throws(()=>runMathLab(mathLab,{t:'1/2',qt:'0'}));
+  assert.throws(()=>runMathLab(mathLab,{t:'1/2',qt:'0'}),/Scalar time/);
+  assert.throws(()=>runMathLab(mathLab,{t:'0',qt:'bad'}),/Qubit time/);
 });
 
 test('exponential scalar solution and the fixed-energy eigenstate rule',()=>{
@@ -69,14 +70,17 @@ test('exponential scalar solution and the fixed-energy eigenstate rule',()=>{
       for(let j=1;j<=70;j++){term*=x/j;total+=term;}
       return total;
     };
-    const y0=3, exact=y0*Math.exp(k*t);
-    close(y0*sum(k*t),exact);
+    const y0=3, exact=y0*sum(k*t);
+    const solved=exponentialSolution(q.c(y0),q.c(k),t);
+    closeState([solved.value],[q.c(exact)]);
+    closeState([solved.rate],[q.c(k*exact)]);
     const h=1e-5;
     close((y0*sum(k*(t+h))-y0*sum(k*(t-h)))/(2*h),k*exact,1e-6);
     const {state,rate}=qubitSolution(t);
     // Columns of exp(-itX) are exchanged; add them for the +1 eigenstate.
     const phase=q.add(state[0],state[1]), phaseRate=q.add(rate[0],rate[1]);
-    close(phase.re, Math.cos(t));close(phase.im,-Math.sin(t));
+    const exponential=exponentialSolution(q.c(1),q.c(0,-1),t);
+    closeState([exponential.value],[phase]);closeState([exponential.rate],[phaseRate]);
     const independent=q.expi(-t);
     closeState([phase],[independent]);
     closeState([phaseRate],[q.mul(q.c(0,-1),independent)]);

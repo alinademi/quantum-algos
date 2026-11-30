@@ -4,9 +4,9 @@ import { makeGuess } from '../guess.ts';
 import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 
 const MAX_BITS = 128;
-function bits(value: string): string {
+function bits(value: string, label = 'bit string'): string {
   if (!/^[01]+$/.test(value) || value.length > MAX_BITS)
-    throw new InputError('Enter a bit string of 1 to 128 digits, using only 0 and 1.');
+    throw new InputError('Enter a '+label+' of 1 to 128 digits, using only 0 and 1.');
   return value;
 }
 
@@ -19,8 +19,8 @@ export function nextBinary(value: string): string {
 }
 
 export function compareBits(left: string, right: string): { xor: string; products: string; dot: number } {
-  const a = bits(left), b = bits(right);
-  if (a.length !== b.length) throw new InputError('Enter two bit strings of the same length.');
+  const a = bits(left, 'bit string A'), b = bits(right, 'bit string B');
+  if (a.length !== b.length) throw new InputError('Bit strings A and B must have the same length.');
   const xor = [...a].map((x, j) => x === b[j] ? '0' : '1').join('');
   const products = [...a].map((x, j) => x === '1' && b[j] === '1' ? '1' : '0').join('');
   const dot = [...products].reduce((acc, x) => acc ^ Number(x), 0);

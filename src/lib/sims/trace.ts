@@ -45,7 +45,7 @@ export const mathLab: MathLab = {
 };
 
 const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Trace of S⁻¹AS")?.value;
-const guessChoices = ["9", "5", "-5"] as const;
+const guessChoices = ["8", "5"] as const;
 export const guess = makeGuess({
   question: "For the starting matrix A, what is its trace after the change of basis S?",
   choices: guessChoices,

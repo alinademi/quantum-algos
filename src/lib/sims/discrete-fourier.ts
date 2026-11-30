@@ -51,7 +51,7 @@ export function radixTwoFFT(x: C[], inverse = false) {
 }
 
 const fmt = (x: number) => Number(x.toFixed(10)).toString();
-const ztext = (z: C) => fmt(z.re) + (z.im < 0 && fmt(z.im) !== '0' ? ' − ' : ' + ') + fmt(Math.abs(z.im)) + 'i';
+const ztext = (z: C) => fmt(z.re) + (z.im < 0 && fmt(z.im) !== '0' ? ' - ' : ' + ') + fmt(Math.abs(z.im)) + 'i';
 const list = (x: C[]) => '≈ [' + x.map(ztext).join(', ') + ']';
 export const maxDifference = (a: C[], b: C[]) => Math.max(...a.map((z, j) => abs(sub(z, b[j]))));
 

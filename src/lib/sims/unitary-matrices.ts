@@ -3,6 +3,8 @@ import { makeGuess } from '../guess.ts';
 import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { type G, type GMatrix, adjoint, multiply, g, formatG, formatGOver, formatMatrix, parseGaussianMatrix } from './conjugate-transpose.ts';
 
+import { gcd } from './modular-arithmetic.ts';
+
 export function unitaryStudy(a: GMatrix, d: bigint, x: GMatrix, y: GMatrix) {
   if (d <= 0n) throw new InputError('The common denominator must be a positive whole number.');
   const n = a.length;
@@ -20,7 +22,12 @@ export function unitaryStudy(a: GMatrix, d: bigint, x: GMatrix, y: GMatrix) {
   };
 }
 
-const matrixOver = (m: GMatrix, d: bigint) => d === 1n ? formatMatrix(m) : '(' + formatMatrix(m) + ') / ' + d;
+const matrixOver = (m: GMatrix, d: bigint) => {
+  const divisor = m.flat().reduce((a, z) => gcd(gcd(a, z.re), z.im), d);
+  const reduced = m.map(row => row.map(z => g(z.re / divisor, z.im / divisor)));
+  const den = d / divisor;
+  return den === 1n ? formatMatrix(reduced) : '(' + formatMatrix(reduced) + ') / ' + den;
+};
 const complexOver = formatGOver;
 
 export const mathLab: MathLab = {

@@ -3,6 +3,8 @@ import { makeGuess } from '../guess.ts';
 // Every displayed probability and moment is a rational number.
 import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 
+import { integerSqrt } from './vectors.ts';
+
 export type Rational = { num: bigint; den: bigint };
 export type Weights = readonly [bigint, bigint, bigint, bigint];
 export const MAX_WEIGHT = 1_000_000n;
@@ -55,6 +57,9 @@ export const mathLab: MathLab = {
     const weights: Weights = [parseWeight(values.w00, '00'), parseWeight(values.w01, '01'), parseWeight(values.w10, '10'), parseWeight(values.w11, '11')];
     const r = pairDistribution(weights);
     const variance = formatFraction(r.variance);
+    const num = integerSqrt(r.variance.num), den = integerSqrt(r.variance.den);
+    const std = num*num === r.variance.num && den*den === r.variance.den
+      ? formatFraction({num, den}) : '√(' + variance + ')';
     return [
       { label: 'Tickets in bag', value: String(r.total) },
       ...r.outcomes.map((f, i) => ({ label: 'Chance of ' + i.toString(2).padStart(2, '0'), value: formatFraction(f) })),
@@ -65,13 +70,13 @@ export const mathLab: MathLab = {
       { label: 'Are A and B independent?', value: r.independent ? 'Yes' : 'No' },
       { label: 'Average number of ones', value: formatFraction(r.mean) },
       { label: 'Variance of number of ones', value: variance },
-      { label: 'Standard deviation (exact)', value: r.variance.num === 0n || r.variance.num === r.variance.den ? formatFraction(r.variance) : '√(' + variance + ')' },
+      { label: 'Standard deviation (exact)', value: std },
     ];
   },
 };
 
 const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Chance of both A and B")?.value;
-const guessChoices = ["1", "1/4", "1/2"] as const;
+const guessChoices = ["3/4", "1/4", "1/2"] as const;
 export const guess = makeGuess({
   question: "With one ticket for each of 00, 01, 10 and 11, what is the chance that both bits are 1?",
   choices: guessChoices,

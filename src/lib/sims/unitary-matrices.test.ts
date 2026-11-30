@@ -68,6 +68,11 @@ test('Controls accept varied sizes and zero vectors, reject bad denominators and
   assert.throws(() => runMathLab(mathLab, { ...defaults(mathLab), x: '1 2' }), RangeError);
 });
 
+test('unitary lab reduces common integer factors in matrices and vectors', () => {
+  const rows = runMathLab(mathLab, defaults(mathLab));
+  assert.equal(rows.find(r => r.label==='U†U')?.value,'[1, 0] [0, 1]');
+  assert.equal(rows.find(r => r.label==='U†Ux')?.value,'[3] [4]');
+});
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "25");
 });

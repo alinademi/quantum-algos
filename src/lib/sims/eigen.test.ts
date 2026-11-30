@@ -64,6 +64,8 @@ test('lab allows bounded whole-number matrices and reports exact output',()=>{
   assert.ok(r.some(row=>row.value==='1; (1, -1)ᵀ'));
   assert.deepEqual(parseReal2('-1000 1000; 0 -5'),[[-1000n,1000n],[0n,-5n]]);
   for(const a of ['1 2','1 2; 3','1,1 2; 3 4','1.5 2; 3 4','1001 2; 3 4',''])assert.throws(()=>runMathLab(mathLab,{a}));
+  assert.throws(()=>runMathLab(mathLab,{a:'i 0; 0 0'}),/real whole numbers/);
+  assert.throws(()=>runMathLab(mathLab,{a:'bad 0; 0 0'}),/real whole numbers/);
   assert.ok(runMathLab(mathLab,{a:'0 0; 0 0'}).some(row=>row.value==='Every nonzero vector'));
 });
 

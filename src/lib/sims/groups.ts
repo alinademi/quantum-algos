@@ -114,5 +114,5 @@ export const guess = makeGuess({
   question: "In the starting multiplication group mod 8, what is the inverse of 3?",
   choices: guessChoices,
   answer: guessChoices.findIndex(choice => choice === guessValue),
-  why: "With a = 3 and N = 8, 3 × 3 = 9 ≡ 1 mod 8.",
+  why: "With a = 3 and N = 8, 3 × 3 = 9 ≡ 1 (mod 8).",
 });

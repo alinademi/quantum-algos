@@ -59,8 +59,13 @@ export function eigenpairs(A: IntMatrix2): { trace: bigint; determinant: bigint;
   return {trace,determinant,delta,pairs,scalar};
 }
 export function parseReal2(text: string): IntMatrix2 {
-  const parsed=parseGaussianMatrix(text, "Real matrix A");
-  if(parsed.length!==2||parsed[0].length!==2||parsed.some(row=>row.some(z=>z.im!==0n))) throw new InputError('Enter a two-row, two-column matrix of real whole numbers.');
+  let parsed;
+  try { parsed=parseGaussianMatrix(text, "Real matrix A"); }
+  catch (error) {
+    if (!(error instanceof InputError)) throw error;
+    throw new InputError('Real matrix A: enter four real whole numbers from -1000 to 1000: a b; c d.');
+  }
+  if(parsed.length!==2||parsed[0].length!==2||parsed.some(row=>row.some(z=>z.im!==0n))) throw new InputError('Real matrix A: enter a two-row, two-column matrix of real whole numbers.');
   return [[parsed[0][0].re,parsed[0][1].re],[parsed[1][0].re,parsed[1][1].re]];
 }
 export const formatVector=(v:Radical[]):string=>'('+v.map(formatRadical).join(', ')+')ᵀ';

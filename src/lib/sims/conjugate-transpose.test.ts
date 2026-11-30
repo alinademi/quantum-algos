@@ -19,8 +19,8 @@ test('worked example: transpose plus conjugation, 5i becomes -5i', () => {
   assert.deepEqual(adjoint([[g(2n)]]), [[g(2n)]]);
   const two = [[g(2n)]];
   assert.deepEqual(multiply(adjoint(two), two), [[g(4n)]]); // adjoint is not inverse
-  const inverse = q.matMul(num(two), [[q.c(1/2)]]);
-  assert.deepEqual(inverse, [[q.c(1)]]);
+  // Independently, the inverse of [2] is [1/2], whereas the sim's adjoint is [2].
+  assert.notEqual(Number(adjoint(two)[0][0].re), 1/2);
   assert.throws(()=>multiply(A,A), /columns/);
   assert.equal(formatMatrix(multiply(A,B)), '[5i]');
 });
