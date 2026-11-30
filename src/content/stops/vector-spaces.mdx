@@ -1,0 +1,56 @@
+---
+description: "Learn complex vector spaces, how vectors span a space, and how independence gives a basis and its dimension."
+answer: "A basis is a linearly independent set of vectors that spans a vector space. Every vector has unique coordinates in that basis, and every basis of a finite-dimensional space has the same size, its dimension."
+myth:
+  claim: "Two different nonzero vectors always form a basis of a space of dimension two."
+  truth: "In the space of columns with two complex entries, (1, i)ᵀ and (2, 2i)ᵀ are different, but the second is twice the first. Their span has dimension one, not two."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/vector-spaces.ts';
+
+<Depth level="kid">
+
+Imagine drawing arrows on a flat map. You can make a new arrow by stretching, shrinking or reversing the old arrows, then adding them. A space of arrows is a collection that stays closed under these moves and contains the zero arrow.
+
+The arrows you can build from a given list form its span. Two arrows that point along the same line only let you build along that line. If one points right and another up, you can reach every point on the flat map in exactly one way, using a signed weight for each arrow. Neither of those two is extra: there is no way to get zero except by setting both weights to zero. Such a spanning list with no extra arrows is a basis. The number of arrows in a basis is the dimension.
+
+The arrow picture is for real numbers in a flat map. In quantum math, the weights and entries can be complex numbers too. A complex weight can change a number's phase, not just stretch an ordinary arrow. The space of all columns with two complex entries has a basis of two columns, even though those entries need more than a flat map to draw.
+
+</Depth>
+
+<Depth level="student">
+
+In this lesson all spaces and weights are over the complex numbers. A vector space is a collection of vectors with a zero vector, in which addition and scaling follow the usual vector rules and stay in the collection. The set of all columns with two complex entries is a vector space called $\mathbb C^2$.
+
+A linear combination is a weighted sum such as $au+bv$, where $a,b\in\mathbb C$. For example take $u=(1,i)^\mathsf T$, $v=(0,1)^\mathsf T$. Then $iu+2v=(i,1)^\mathsf T$. Here $i^2=-1$, and T means transpose, turning the listed row into a column. The span is the set of **all** such combinations.
+
+The pair is independent if the only way to have $au+bv=0$ is $a=b=0$. A basis is an independent list whose span is the whole space: its weights for every vector in that space are unique. Every basis in a given finite-dimensional space has the same number of vectors, its dimension. The pair in the example is a basis of $\mathbb C^2$; the first entry fixes $a$ and then the second fixes $b$. But replacing the second vector with twice the first gives a dependent pair. It spans just one dimension. Two zero vectors span only the zero vector, a space with dimension zero.
+
+</Depth>
+
+<Depth level="engineer">
+
+A finite-dimensional vector space over $\mathbb C$ is a complex vector space with a finite spanning list. In a complex vector space the vectors form an abelian group under addition and complex scalar multiplication obeys the identity, associativity and both distributive laws. For a subspace $W\subseteq\mathbb C^d$, the zero vector belongs to $W$ and $au+bv\in W$ for every $u,v\in W$ and $a,b\in\mathbb C$.
+
+For $v_1,\ldots,v_m\in W$, define
+
+$$
+\operatorname{span}(v_1,\ldots,v_m)
+=\left\{\sum_{j=1}^m a_jv_j:a_j\in\mathbb C\right\}.
+$$
+
+They are linearly independent exactly when $\sum_j a_jv_j=0$ implies all $a_j=0$. A basis is a list that is both independent and spanning. Every finite-dimensional vector space has a basis and all its bases have the same number of vectors, $\dim W$ (de Wolf, Appendix A.1). In any ordered basis the coefficients for a vector exist by spanning and are unique by independence: subtract two putative representations and use the zero-combination criterion. The empty list is the basis of the zero space.
+
+For the example $u=(1,i)^\mathsf T$ and $v=(0,1)^\mathsf T$, every $(x,y)^\mathsf T$ is uniquely $xu+(y-ix)v$. The pair $u,2u$ fails independence since $2u-1(2u)=0$ with nonzero weights, so its span has dimension one. Independence is relative to the field: $(1,0)^\mathsf T$ and $(i,0)^\mathsf T$ are dependent over $\mathbb C$, even though real weights alone cannot make a nontrivial zero sum.
+
+For two columns in $\mathbb C^2$ the calculator checks whether their determinant $u_1v_2-u_2v_1$ is zero. If it is nonzero, the matrix with those columns is invertible, so the pair is a basis. If it is zero, the span has dimension one unless both columns are zero, in which case it has dimension zero. In the example the determinant is $1$.
+
+</Depth>
+
+Used in [measuring in other bases](/learn/bases/) and [superposition](/learn/superposition/), where a qubit is expressed as a combination of basis states.
+
+<Lab title="Build a span" intro="Enter two complex columns and weights. Calculate their weighted sum and see whether the columns span the full space." model="Math calculation">
+  <MathLab id="vector-spaces" lab={mathLab} />
+</Lab>
