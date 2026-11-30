@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/hermitian-matrices.ts';
+import { mathLab, guess } from '../../lib/sims/hermitian-matrices.ts';
 
 <Depth level="kid">
 
@@ -70,5 +71,6 @@ See Zwiebach, *Linear algebra: vector spaces and operators*, §7, Theorems 1 and
 Hermitian matrices describe [observables](/learn/observables/) and [time evolution and Hamiltonians](/learn/time-evolution/).
 
 <Lab title="Check Hermiticity" intro="Enter a complex matrix of whole-number parts. Compare it with its adjoint. For Hermitian matrices, inspect the exact eigenvalues and eigenvectors." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="hermitian-matrices" lab={mathLab} />
 </Lab>

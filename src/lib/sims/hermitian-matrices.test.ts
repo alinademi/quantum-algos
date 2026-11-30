@@ -4,7 +4,7 @@ import * as q from '../quantum.ts';
 import { g, adjoint } from './conjugate-transpose.ts';
 import type { GMatrix } from './conjugate-transpose.ts';
 import { formatRadical } from './eigen.ts';
-import { isHermitian, hermitianPairs, pairInner, mathLab } from './hermitian-matrices.ts';
+import { guess, isHermitian, hermitianPairs, pairInner, mathLab } from './hermitian-matrices.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 
 test('text examples: real and complex Hermitian matrices, repeated roots and non-Hermitian counterexample',()=>{
@@ -74,4 +74,8 @@ test('lab handles input and reports the exact Hermiticity and eigenvector data',
   assert.equal(isHermitian([]),false);
   assert.equal(isHermitian([[g(1n),g(2n)]]),false);
   assert.throws(()=>hermitianPairs([[g(0n,1n),g(1n)],[g(0n),g(0n)]]));
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "0");
 });
