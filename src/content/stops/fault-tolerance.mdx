@@ -1,0 +1,61 @@
+---
+description: "See how a single fault in a checking circuit can spread into an error the code cannot fix, and how flag qubits and careful design stop it."
+answer: "A gadget is fault tolerant if s faults, for s up to the number t of errors the code corrects, leave at most s errors on the data. So one fault never spreads into an error the code cannot correct. Checks can carry an ancilla fault into several data qubits. Transversal gates, cat-state ancillas and flag qubits limit that spread. With the threshold theorem's noise assumptions below threshold, these rules allow reliable computation of any length. For a code that detects an arbitrary error on any single qubit, transversal gates alone cannot be universal."
+myth:
+  claim: "A code that corrects any single error makes a circuit safe against any single fault."
+  truth: "The checking circuit can spread one fault into two data errors. In the lab, a distance-3 code fails after 2 of 15 single Pauli faults on the ancilla in the plain measurement circuit. With a flag qubit, 0 of 42 single Pauli faults on the ancilla or flag cause a logical error."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/fault-tolerance.ts';
+
+<Depth level="kid">
+
+A team of seven cooks guards a recipe. If one cook makes a mistake, the others notice and fix it. If two make mistakes at once, the team may fix the wrong cook and ruin the recipe.
+
+Now add a helper who walks along the line and tastes each dish to check it. If the helper gets a germ on the spoon early in the walk, the germ goes into every dish the helper tastes afterwards. One slip by the helper becomes two or three bad dishes. The team can no longer repair the damage.
+
+Fault tolerance is the art of planning the checks so this cannot happen. Give each cook their own taster, so one slip reaches one dish. (Quantum computers do this with a team of helper qubits in a special linked state, called a cat state.) Put a smoke alarm, called a flag, next to the risky step. If the alarm rings, the team knows a spread may have happened and where to look.
+
+The picture breaks in two places. The quantum helper does not just carry a germ forward. Errors can travel in either direction along the checking wires. And the checks are never free: the flag and extra helpers are more qubits that can also slip. The plan works only if faults are rare enough.
+
+</Depth>
+
+<Depth level="student">
+
+An error-correcting code can fix a small number of errors, but only if at most that many errors arise between rounds of checks. The circuits that measure the checks are made of gates that can fail too. A CNOT can also copy an error from one qubit to another: an X on the control spreads to the target, and a Z on the target spreads to the control. So a fault in the checking circuit can turn into several errors in the data.
+
+Take the Steane code, a $[[7,1,3]]$ code on qubits q1 to q7 with distance 3, so it corrects any one error. Its six checks are X on q4 q5 q6 q7, X on q2 q3 q6 q7, X on q1 q3 q5 q7, and the same three with Z. Measure the check Z on q4 q5 q6 q7 with one ancilla qubit a that starts in |0⟩ and receives a CNOT from each of q4, q5, q6 and q7 in turn. Suppose a Z error hits a after the second CNOT. It runs back along the last two CNOTs and lands on q6 and q7, two data errors from one fault. The later round of checks reads the pattern 001. That is also the pattern of a single Z error on q1, so the decoder fixes q1. Now the data carries Z on q1, q6 and q7, which is a logical Z. The stored qubit is wrong after a single fault.
+
+The lab shows this: in the plain circuit, 2 of the 15 single Pauli faults on the ancilla (Z or Y after gate 2) cause a logical error. The lab does not try faults on data qubits, inside the CNOTs, or in preparation and measurement.
+
+The fix used by Chao and Reichardt (2018) is a second helper, the flag qubit f. It starts in |+⟩, sends a CNOT onto a right after the first data CNOT and another right before the last one, and is read in the X basis. A harmful Z fault on a between those two CNOTs reaches f and flips its reading. The flag rings. The decoder then knows the error may be one of a short list of spread patterns and picks the matching one. In the lab, none of the 42 single Pauli faults on a and f in the flag circuit leaves a logical error. A fault just before the first flag CNOT spreads Z to q5, q6, q7. That has no flag, but it differs from a single error on q4 only by the stabilizer Z on q4 q5 q6 q7, so it is harmless.
+
+**Shor's cat state.** An older fix gives each data qubit its own ancilla. Take four ancilla qubits in the cat state $(|0000\rangle+|1111\rangle)/\sqrt2$. Each of q4, q5, q6 and q7 does a CNOT with its own ancilla qubit, and the four ancilla qubits are then measured together to give the parity. A fault in one ancilla qubit can reach only one data qubit. The cat state must be built with care. If a fault hits halfway through the build, the state can become $|0011\rangle+|1100\rangle$, which has two bit flips and would pass both to the data. So the cat state is checked: compare two of its qubits and start again if they differ. A single phase error in the cat state flips the syndrome bit, so the whole measurement is repeated.
+
+Limits. This keeps one such fault from doing damage. Two faults can still beat a distance-3 code. The flag costs one more qubit and a second round of checks when it rings. For this to give reliable computing, faults must also be rarer than the [threshold](/learn/threshold/). And a full computer needs more than correct checks: gates must also be done without spreading errors, as in [transversal gates](/learn/transversal-gates/).
+
+</Depth>
+
+<Depth level="engineer">
+
+**Definition.** Gottesman ([Sec. 4.2, Definition 5](https://arxiv.org/abs/0904.2557)) calls an error-correction gadget fault tolerant if, for a code that corrects $t$ errors, (A) after a gadget with $s\le t$ faulty locations the output state is within $s$ errors of a codeword, whatever the input, and (B) if the $r$ errors in the input plus the $s$ faults in the gadget satisfy $r+s\le t$, the logical state is unchanged. Here $t=1$. Preparation, measurement and gate gadgets have analogous definitions (Definitions 2 to 4).
+
+**Propagation.** For Pauli faults and a CNOT with control $c$ and target $t$: $X_c\to X_cX_t$, $Z_t\to Z_cZ_t$, and $X_t$ and $Z_c$ are unchanged. A weight-$w$ check measured with a single ancilla can therefore spread a single ancilla fault to up to $w$ data qubits: a $Z$ fault before the first gate reaches all $w$ (that is the check itself, which is harmless), and a later one reaches at most $w-1$. Such a "hook" error is one fault but weight above $t$, unless it is equal to a lower-weight error modulo stabilizers.
+
+**Lab model.** Steane code with generators $X_{4567},X_{2367},X_{1357}$ and $Z_{4567},Z_{2367},Z_{1357}$ (subscripts name the qubits acted on). It is a CSS code from the $[7,4,3]$ Hamming code, whose dual $[7,3,4]$ sits inside it, and $\bar X=X^{\otimes7}$, $\bar Z=Z^{\otimes7}$. The measured check is $Z_{4567}$. Plain circuit: CNOT from $q_4,q_5,q_6,q_7$ onto $a$. Flag circuit: $q_4\to a$, $f\to a$, $q_5\to a$, $q_6\to a$, $f\to a$, $q_7\to a$ with $f$ in $|+\rangle$ measured in the $X$ basis. The flag circuit is the one in Fig. 3(b) of [Chao and Reichardt (2018)](https://arxiv.org/abs/1705.02329). A single Pauli fault is inserted before the first gate and after each gate, on $a$ (and $f$), and propagated exactly. After the gadget, ideal recovery uses the data syndrome and, when the flag is raised, a table of the data errors that a single ancilla fault can leave with the flag raised ($Z_{567}$, $Z_{67}$, $Z_7$ and the empty error for a false alarm). The lab enumerates every single Pauli fault on the ancilla or flag: 15 in the plain circuit, with the Z and Y faults after gate 2 leaving the weight-two error $Z_6Z_7$. Its syndrome 001 equals that of $Z_1$, so the standard table applies $Z_1$ and leaves $Z_1Z_6Z_7$, a weight-three logical $\bar Z$ (the code has distance 3). In the flag circuit all 42 single Pauli faults, on $a$ and $f$, end in a stabilizer after recovery. Faults on data qubits, in the two-qubit gates, in preparation and in measurement are not tried. Without the flag information the same syndrome would be misdecoded.
+
+The tests check the check algebra (commuting, independent generators, logical operators that anticommute, distance 3 by brute force) and cross-check every one of the 57 faults against a nine-qubit state-vector simulation with the actual gates. This is a one-check, one-fault, ideal-recovery model. A full gadget measures all six checks, and a flag that rings triggers an extra round that is itself designed fault tolerantly. Chao and Reichardt give fault-tolerant error correction with two extra qubits (one ancilla and one flag) for various distance-three codes, including the $[[5,1,3]]$, $[[7,1,3]]$ and $[[15,7,3]]$ codes. The two-extra-qubit scheme for the Steane code was first given by [Yoder and Kim (2016)](https://arxiv.org/abs/1612.04795), as their Table I credits. For larger distance, [Chamberland and Beverland (2018)](https://arxiv.org/abs/1708.02246) give flag constructions for arbitrary-distance codes with more flags.
+
+**Other tools.** Shor's original method ([1996](https://arxiv.org/abs/quant-ph/9605011); Gottesman, Sec. 4.4) measures a weight-$w$ check with a $w$-qubit cat state $(|0\cdots0\rangle+|1\cdots1\rangle)/\sqrt2$, so each data qubit touches a different ancilla qubit and one ancilla fault reaches at most one data qubit. The cat state must be verified because the obvious preparation is not fault tolerant: one fault halfway through can leave several bit flips, such as $|0011\rangle+|1100\rangle$, and these would spread to the data. A single phase error in the cat state gives a wrong syndrome bit, which verification cannot remove, so the measurement is repeated (Gottesman, Sec. 4.4). Transversal gates, applied qubit by qubit between two blocks, cannot spread an error within a block (Gottesman, Sec. 4.3). The [Eastin-Knill theorem](https://arxiv.org/abs/0811.4262) says transversal gates cannot form a universal set for any code that detects an arbitrary error on any single qubit. The missing gates, such as $T$, come from [magic states](/learn/magic-states/) ([Bravyi and Kitaev 2005](https://arxiv.org/abs/quant-ph/0403025)) or from switching between codes. [Postler et al. (2022)](https://arxiv.org/abs/2111.12654) demonstrated fault-tolerant universal gate operations on two logical qubits of a seven-qubit color code on a trapped-ion computer, with flag fault tolerance, and found the fault-tolerant version to outperform a non-fault-tolerant one.
+
+**Why it matters.** The threshold theorem needs exactly this: with a local stochastic noise bound below a threshold, circuits built from good extended rectangles (at most $t$ faults) give any desired accuracy with polylogarithmic overhead ([Gottesman, Sec. 5, Theorem 10](https://arxiv.org/abs/0904.2557); see [threshold](/learn/threshold/) for its assumptions). A fault-tolerant design is a worst-case rule for one or few faults. It is not an estimate of the logical error rate of a device.
+
+</Depth>
+
+<Lab title="One fault in a syndrome measurement" intro="Choose a measurement circuit, a single Pauli fault and where it happens. Follow how the fault spreads to the data qubits, what the flag shows and whether recovery keeps the stored qubit." model="Exact simulation" notShown="Probabilities of faults, two or more faults, faults on data qubits, in two-qubit gates, in preparation and in measurement, the other five checks, a full round with repeated measurement, the cat-state method and non-Clifford gates. Faults are Pauli errors placed by hand and propagated exactly; recovery is ideal.">
+  <Guess {...guess} />
+  <MathLab id="fault-tolerance" lab={mathLab} />
+</Lab>
