@@ -1,0 +1,81 @@
+---
+description: "Why quantum players score at most 2√2 in the CHSH test while a no-signaling PR box would score 4, and which parts of that gap are still open."
+answer: "In the CHSH test, local plans score at most S = 2, quantum strategies at most S = 2√2 ≈ 2.83 (Cirel'son 1980), and a PR box, which sends no signals yet is not quantum, would score S = 4 (Popescu and Rohrlich 1994). The quantum limit comes from the CHSH operator: its square is 4I minus a product of two commutators, and that is at most 8I. Why nature stops at 2√2 and not at 4 is still studied; principles such as information causality explain part of it."
+myth:
+  claim: "Quantum correlations stop at 2√2 only because nothing may travel faster than light."
+  truth: "Not so. A PR box obeys no-signaling: each side's answer is a fair coin whatever the other side is asked. Yet it wins the CHSH game every round, S = 4. No-signaling alone allows more than quantum theory does."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { guess, mathLab } from '../../lib/sims/tsirelson.ts';
+
+<Depth level="kid">
+
+The [Bell test](/learn/bell-test/) game has two far-apart players who answer questions with no talking. A plan made in advance wins at most 3 rounds in 4. Players who share an entangled pair of qubits can win about 85 rounds in 100. They cannot do better, however they turn their dials.
+
+Why is there a ceiling? Alice has two ways to measure her qubit. If the two ways are the same, or exact opposites, the entangled pair gives her no gain over a plan. The gain is biggest when her two ways clash as much as two measurements can. Even then, clashing helps only so much.
+
+Now imagine a magic pair of boxes that wins every round. Each box alone gives random-looking answers, so nothing can be sent from one room to the other. This is a PR box. Nobody has built one, and quantum theory says no quantum system can make one.
+
+Where the picture breaks: a PR box is a thought tool for asking what else nature could have allowed. It is not a gadget. And no one has a final reason why nature does not allow it.
+
+</Depth>
+
+<Depth level="student">
+
+Ask Alice a question x and Bob a question y, each 0 or 1. Let E_xy be how often their answers agree minus how often they differ, so E_xy is between −1 and 1. The CHSH score is S = E₀₀ + E₀₁ + E₁₀ − E₁₁, and with random questions the win chance is 1/2 + S/8.
+
+- A plan made in advance: S is at most 2, a win chance of at most 3/4.
+- Entangled qubits: S is at most 2√2 ≈ 2.83, a win chance of at most about 85.4%.
+- A PR box: S = 4, a win chance of 1.
+
+**The PR box.** Its answers a, b follow a ⊕ b = x AND y. For questions 1 and 1, the answers are (0,1) or (1,0), each with chance 1/2. For the other three question pairs they are (0,0) or (1,1), each with chance 1/2. Alone, Alice's answer is a fair coin whatever Bob is asked, and the same for Bob. So no message can pass: this is no-signaling. Yet E₀₀ = E₀₁ = E₁₀ = 1 and E₁₁ = −1, so S = 4.
+
+**Why qubits stop at 2√2.** Each measurement gives +1 or −1 and is written as a matrix A with A² = I (an [observable](/learn/observables/)). Alice has A₀ and A₁, Bob has B₀ and B₁. Let
+
+𝓑 = A₀⊗(B₀ + B₁) + A₁⊗(B₀ − B₁).
+
+The score S is the average of 𝓑 in the shared state. Squaring 𝓑 gives
+
+𝓑² = 4I − [A₀, A₁]⊗[B₀, B₁], where [X, Y] = XY − YX.
+
+If Alice's two measurements commute, as when her dials are 0° apart or 90° apart, the commutator is 0, 𝓑² = 4I and S is at most 2. For two ±1 qubit measurements the commutator has size at most 2: for Z and X, ZX − XZ = 2iY, and Y has size 1, so the size is 2. So 𝓑² is at most 4 + 2 × 2 = 8 and S is at most √8 = 2√2. The maximum needs both sides to clash as much as possible, which is Alice at dials 0° and 45° with Bob at 22.5° and −22.5°. The lab shows each of these numbers.
+
+This argument is about quantum theory: it says what the theory allows, not why the theory is built this way.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Three sets.** Let p(ab|xy) be the chance of answers a, b given questions x, y, and E_xy = Σ_ab (−1)^(a⊕b) p(ab|xy). Let L be the correlations of local plans, Q those of quantum theory (separate systems, any state, any measurements), and NS those that obey no-signaling: Σ_b p(ab|xy) does not depend on y, and Σ_a p(ab|xy) does not depend on x. Then L ⊂ Q ⊂ NS, and both inclusions are strict ([Brunner et al. 2014, §II.A.3](https://arxiv.org/abs/1303.2849), Fig. 2). For S = E₀₀ + E₀₁ + E₁₀ − E₁₁:
+
+$$
+|S|\le 2 \text{ on } L,\qquad |S|\le 2\sqrt2 \text{ on } Q,\qquad |S|\le 4 \text{ on } NS.
+$$
+
+The NS bound is just |E_xy| ≤ 1.
+
+**The PR box** (Popescu and Rohrlich 1994; the same box is in Khalfin and Tsirelson 1985 and Rastall 1985, as Brunner et al. note) is p(ab|xy) = 1/2 if a ⊕ b = x ∧ y, else 0. Its marginals are 1/2, so it is in NS, and S = 4 > 2√2, so it is not in Q.
+
+**Theorem (Cirel'son 1980).** Let A_x and B_y be Hermitian with A_x² = B_y² = I and [A_x, B_y] = 0, and let ρ be any state. Put 𝓑 = A₀(B₀ + B₁) + A₁(B₀ − B₁) (a product of commuting operators), so S = tr(ρ𝓑). Expanding the square, and using A_x² = B_y² = I:
+
+$$
+\mathcal B^2 = 4I - [A_0,A_1]\,[B_0,B_1].
+$$
+
+Since ‖[A₀, A₁]‖ ≤ 2‖A₀‖‖A₁‖ = 2, and the same for Bob, ‖𝓑²‖ ≤ 4 + 4 = 8. So |S| ≤ ‖𝓑‖ ≤ 2√2, in any dimension. Only commutation was used, so the bound holds for tensor-product models and for commuting-operator models alike. Equality needs both commutators to have size 2, which means A₀ and A₁ anticommute on the state, and so do B₀ and B₁; the [self-testing](/learn/self-testing/) lesson builds on this.
+
+For qubit observables with unit Bloch vectors at angle φ (Alice) and ψ (Bob), ‖[A₀, A₁]‖ = 2 sin φ and ‖[B₀, B₁]‖ = 2 sin ψ, so the largest eigenvalue of the CHSH operator is 2√(1 + sin φ sin ψ). A dial at angle t is the Bloch axis at 2t, so Alice's dials 0° and 45° give φ = 90°. With white noise, ρ = v|Φ⁺⟩⟨Φ⁺| + (1 − v)I/4, the same dials give S = 2√2 v. For two-qubit states no choice of settings does better (Horodecki, Horodecki and Horodecki 1995), so CHSH is violated exactly when v > 1/√2 ≈ 0.7071, while the state is entangled exactly when v > 1/3 ([separability](/learn/separability/)).
+
+**Why not more? Status.** Settled: Q is strictly smaller than NS, so the PR box is not quantum, and no-signaling alone does not give 2√2. Proposed, not proved to be nature's reason: information causality (Pawłowski et al. 2009) says that m bits sent from Alice give Bob at most m bits about her data. With one PR box, Alice can send one bit and Bob can learn either of her two bits, which breaks the principle; quantum theory obeys it, and any theory that goes beyond Tsirelson's bound breaks it ([Brunner et al. 2014, §V.C.1](https://arxiv.org/abs/1303.2849)). But the principle recovers only part of the boundary of Q. Macroscopic locality (Navascués and Wunderlich 2009, [§V.C.2](https://arxiv.org/abs/1303.2849)) gives the first NPA level, a set strictly larger than Q, and some of its correlations break information causality (Cavalcanti, Salles and Scarani 2010). A September 2026 preprint (Gachechiladze and Miklin, [arXiv:2609.10508](https://arxiv.org/abs/2609.10508), not yet peer reviewed) reports that a generalized information causality gives exactly the quantum correlations for two binary measurements per side, and recovers the Tsirelson–Landau–Masanes criterion for the quantum correlators; the general case stays open. The NPA series of semidefinite programs (Navascués, Pironio and Acín 2008) approaches the set from outside and converges to the commuting-operator set; for two binary measurements per side this equals Q.
+
+The bound is a statement about ideal quantum models. A real test can only gather statistics, so it shows S above 2 with some confidence; the [Bell test](/learn/bell-test/) lesson covers the loopholes.
+
+</Depth>
+
+<Lab title="Turn the dial that clashes" intro="Turn Alice's second dial, then add noise. Read the CHSH value, the commutator sizes and the most the CHSH operator allows. The PR box rows come from its table, not from a device." model={["Math calculation", "Ideal probabilities"]} notShown="Qubits with two measurements per side and white noise only; the bound for every dimension is the proof above, not this lab. No shots are drawn. Win chances are ideal values, not a speed claim.">
+  <Guess {...guess} />
+  <MathLab id="tsirelson" lab={mathLab} />
+</Lab>
