@@ -5,7 +5,7 @@ import {range} from './algorithm-fourier.ts';
 import {searchSteps,groverChance,estimateOdds} from './algorithm-search.ts';
 import {graph,evolve,vertex} from './algorithm-walks.ts';
 import {edgeWalk} from './szegedy-walk.ts';
-import {norm2,probs,inner,abs2} from '../quantum.ts';
+import {norm2,probs,inner,abs2,c} from '../quantum.ts';
 const {last}=await checkLabs(['grover','amplitude-amplification','quantum-counting','amplitude-estimation','minimum-finding','collision-finding','backtracking','quantum-walks','ctqw','spatial-search','glued-trees','szegedy-walk','element-distinctness','triangle-finding','nand-tree','graph-queries']);
 test('Grover reflection dynamics agree with the independent rotation formula for all marked counts',()=>{
  for(const n of [4,8,16])for(let m=0;m<=n;m++)for(let j=0;j<=5;j++){
@@ -106,4 +106,19 @@ test('full randomly welded binary trees agree with reduced column evolution away
    actual.forEach((p,i)=>close(p,expected[i],1e-7));
   }
  }
+});
+
+test('two-vertex Szegedy walk combines coincident cycle neighbors and remains unitary',()=>{
+ for(const p of [0,.25,.5,.75,1]){
+  const {a,b,step}=edgeWalk(p,2);
+  close(abs2(a[0][0]),p);close(abs2(a[0][1]),1-p);
+  close(abs2(a[1][2]),1-p);close(abs2(a[1][3]),p);
+  for(const v of [...a,...b])close(norm2(v),1);
+  const columns=range(4).map(i=>step(range(4).map(j=>c(+(i===j)))));
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+   const z=inner(columns[i],columns[j]);close(z.re,+(i===j));close(z.im,0);
+  }
+ }
+ for(const p of [-.1,1.1,NaN,Infinity])assert.throws(()=>edgeWalk(p),RangeError);
+ for(const n of [0,1,2.5,NaN,Infinity])assert.throws(()=>edgeWalk(.25,n),RangeError);
 });

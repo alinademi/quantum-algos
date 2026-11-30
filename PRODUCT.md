@@ -22,6 +22,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Science audit P2-09: validates walk parameters and preserves unitarity when both cycle edges reach the same vertex.
 - Science audit P2-09: linear-algebra dimensions, finite measurement mass, RNG range and integer shot counts are checked.
 - Science audit P2-08: full and partial readouts follow the listed wire order, hide mismatched amplitudes and estimates, and reject invalid shapes.
 - Science audit P2-07: injection consumption and published classical simulation bounds carry their architecture and task assumptions.
