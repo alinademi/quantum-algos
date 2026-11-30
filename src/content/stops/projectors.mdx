@@ -1,0 +1,74 @@
+---
+description: "Use an orthogonal projector to keep a vector's part in a chosen subspace and remove its perpendicular part."
+answer: "An orthogonal projector P is a square complex matrix with P² = P = P†. It keeps the component of a vector in its range and removes the component orthogonal to that range."
+myth:
+  claim: "If applying a matrix twice is the same as applying it once, then it must be an orthogonal projector."
+  truth: "It must also equal its conjugate transpose. The matrix with rows (1,1) and (0,0) equals its square but sends (0,1) to (1,0), not to zero as orthogonal projection onto the horizontal axis would."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/projectors.ts';
+
+<Depth level="kid">
+
+Drop a shadow of an arrow onto a line, with the light rays at right angles to the line. Part of the arrow lies along the line and part sticks away from it. The shadow keeps the first part and drops the second. Project the shadow again and nothing changes.
+
+An orthogonal projector is a square grid of complex numbers that does this kind of job for lists of numbers. Its grid has two tests. Multiplying it by itself gives the same grid. Swapping rows and columns and flipping every imaginary part also gives the same grid.
+
+Both tests matter. A shadow cast at an odd angle onto the line need not be the closest point on that line, even if casting a shadow of the shadow leaves it alone.
+
+The picture breaks because a complex vector may have many coordinates, not just the directions on a sheet of paper. The perpendicular part means the part with zero complex inner product against everything we keep.
+
+</Depth>
+
+<Depth level="student">
+
+An orthogonal projector is a square complex matrix $P$ with $P^2=P$ and $P^\dagger=P$. That means projecting twice is the same as once, and swapping rows and columns and conjugating gives the same matrix.
+
+For a line through the origin along $(1,1)^T$, take
+
+$$
+P=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+$$
+
+With the input $(3,1)^T$, it keeps $(2,2)^T$ and removes $(1,-1)^T$. The kept part is along the line and the removed part is at right angles to it. Apply $P$ again to $(2,2)^T$ and it stays the same.
+
+We can project onto more than a line: any subspace (a set containing zero and closed under addition and complex scaling) works. Projection onto the zero subspace gives zero, and projection onto the whole space leaves everything unchanged. An orthogonal projector can lose information.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $P\in\mathbb C^{n\times n}$, $n\ge 1$, in orthonormal coordinates of $\mathbb C^n$, an orthogonal projector is defined by $P^2=P=P^\dagger$. With $S=\operatorname{range}P$, any $x\in\mathbb C^n$ splits as
+
+$$
+x=Px+(I-P)x.
+$$
+
+The first part lies in $S$, and the other lies in $S^\perp$: for every $a\in\mathbb C^n$,
+
+$$
+\langle Pa|(I-P)x\rangle=a^\dagger P^\dagger(I-P)x=0.
+$$
+
+Hence $Px$ is the orthogonal component in $S$, and the kernel of $P$ is $S^\perp$. Conversely any subspace of a finite-dimensional inner-product space has this orthogonal splitting, giving a unique orthogonal projector. If $v$ is a nonzero vector, projection onto its complex span is
+
+$$
+P=\frac{|v\rangle\langle v|}{\langle v|v\rangle},\qquad
+Px=\frac{v\langle v|x\rangle}{\langle v|v\rangle}.
+$$
+
+For a unit $v$, the denominator is $1$. A zero direction cannot define a line by this formula. The projector onto the zero subspace exists and is the zero matrix; onto the full space it is $I$.
+
+Each hypothesis matters. The matrix $\begin{pmatrix}1&1\\0&0\end{pmatrix}$ is idempotent ($P^2=P$) but not Hermitian, so its projection is not orthogonal. The matrix $2I$ is Hermitian but not idempotent ($4I\ne 2I$).
+
+See Zwiebach's Linear Algebra notes, section 5, and Watrous's Quantum Circuits, Projection Matrices.
+
+</Depth>
+
+Used in [measurement](/learn/measurement/) and [observables](/learn/observables/) to select the part of a state for a possible outcome before normalization.
+
+<Lab title="Keep one line of a vector" intro="Enter a nonzero direction and an input vector. Build the projector, apply it twice, and check the removed part is orthogonal." model="Math calculation" notShown="Projection onto higher-dimensional subspaces; random measurement outcomes and normalization.">
+  <MathLab id="projectors" lab={mathLab} />
+</Lab>
