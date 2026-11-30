@@ -23,9 +23,9 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 ## Operating Context
 
 - Curriculum (`docs/curriculum.md`): 12 regions, 62 lines, 530 planned stops.
-- Built: 232 stops. Foundations (51), Gates and circuits (52), Algorithms (90), Math toolkit (39). The other 298 show as planned on the map.
-- Next: Math toolkit (1 remaining): Further math (part 2).
-- Needs met: 218/232 built stops have every immediate prerequisite built.
+- Built: 233 stops. Foundations (51), Gates and circuits (52), Algorithms (90), Math toolkit (40). The other 297 show as planned on the map.
+- Math toolkit complete (40 stops). Next region to be set by the owner.
+- Needs met: 219/233 built stops have every immediate prerequisite built.
 - Existing stops now with all Needs met thanks to math: `abelian-hsp`, `bell-test`, `circuit-cost`, `classical-gates`, `classical-simulation`, `density-matrix`, `distance-measures`, `entanglement-entropy`, `expectation-values`, `gottesman-knill`, `measurement`, `observables`, `order-finding`, `partial-trace`, `pauli-rotations`, `pauli-strings`, `postulates`, `povm`, `probabilistic-bits`, `qft`, `qtm`, `qudits`, `schmidt`, `shots`, `simon`, `single-qubit-unitary`, `solovay-kitaev`, `state-discrimination`, `swap-test`, `szegedy-walk`, `time-evolution`, `topological-model`, `uncertainty`.
 - First stop: probabilistic-bits.
 - A blog sits beside the courses.

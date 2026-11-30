@@ -1,0 +1,81 @@
+---
+description: "Read experimental shot counts using sampling error, confidence intervals and hypothesis tests under an independent shot model."
+answer: "For n independent binary trials with one fixed chance p of a 1, the observed fraction estimates p and its standard error is √(p(1−p)/n). Confidence intervals give repeated-sample coverage; hypothesis tests assess how surprising observed counts are under a specific claim."
+myth:
+  claim: "Seeing ten ones in ten shots proves that the probability of a one is 1."
+  truth: "Even a fair coin can give ten ones in ten independent tosses, with probability 1/1024. The observed fraction is an estimate, not proof of the true chance."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/statistics.ts';
+
+<Depth level="kid">
+
+Toss a coin ten times and count the heads. The fraction of heads is your guess of how often heads appears. Another set of tosses can give a different guess, even with the same coin. More tosses reduce the usual wobble if each is a fresh toss with the same chance and neither outcome is certain.
+
+What if all ten are heads? You can calculate a range of possible chances with a careful rule. A 95% rule makes ranges that include the true chance at least 95% of the time in repeated sets of tosses. It does not say this particular range is guaranteed to be right. Ten heads is not proof that the coin must always give heads.
+
+You can also check a claim that the coin is fair. Ten heads or ten tails is rare if the claim is true, so ten heads gives evidence against fairness. But it is still possible. Quantum experiments use repeated measurements instead of coin tosses. If we copy one toss ten times instead of tossing afresh, the guesses do not get steadier and the rules for fresh tosses no longer apply.
+
+</Depth>
+
+<Depth level="student">
+
+In a binary experiment, record each independent shot as 1 for success or 0 for failure. Assume each shot has the same fixed chance $p$ of success. With $n$ shots and $k$ successes, the sample mean or observed proportion is $\hat p=k/n$. Sampling error is its difference from the true chance, which is usually unknown. Across repeated independent batches, the estimate has mean $p$ and standard error $\sqrt{p(1-p)/n}$. This is the standard deviation of the sample mean, not a guaranteed error bound. Using $\hat p$ instead of $p$ gives an estimate of the standard error, not the true standard error.
+
+Suppose we see ten ones out of ten shots. The observed proportion is 1, and the plug-in estimate of the standard error is zero. That does not establish that the true chance is 1. If the true chance were one half, ten ones would have probability $(1/2)^{10}=1/1024$.
+
+A confidence interval uses the observed count to give a range for the unknown chance. Here we use the exact Clopper-Pearson method, which obtains its endpoints from binomial probabilities rather than a normal approximation. A 95% confidence level means the method covers the fixed true chance at least 95% of the time in independent repetitions with the same shot count and chance. For ten ones, the lower endpoint is about 0.6915 (rounded to four decimal places) and the upper endpoint is 1. Repeated all-one results do not justify a zero-width interval.
+
+To test the claim $p=1/2$ against $p\ne1/2$, calculate how unusual the count is under that claim. We use the two-sided equal-tailed p-value: double the smaller of the probabilities of getting at least the observed count or at most the observed count, capping the result at 1. With ten ones the result is $2/1024=1/512$, below 5%, so we reject the claim at the 5% significance level. This is not the probability that the claim is true. A large p-value means insufficient evidence against it, not proof for it. These formulas depend on independent shots with a shared probability. If every shot copies the first shot, making ten records does not give ten independent observations.
+
+</Depth>
+
+<Depth level="engineer">
+
+For $n\ge1$ fixed and independent, identically distributed real observations $X_1,\ldots,X_n$ with finite mean $\mu$ and variance $\sigma^2$, the sample mean $\overline X=(1/n)\sum_jX_j$ satisfies $\mathbb E[\overline X]=\mu$ and $\operatorname{Var}(\overline X)=\sigma^2/n$, since independence eliminates the cross-covariance terms. Its standard error is $\sigma/\sqrt n$ (OpenStax, *Introductory Statistics*, Section 7.1). No normal approximation is needed for these identities.
+
+For binary shots, let $X_j\in\{0,1\}$ have $P(X_j=1)=p\in[0,1]$, $K=\sum_jX_j$, and $\widehat P=K/n$. Then $\mu=p$, $\sigma^2=p(1-p)$, and
+
+$$
+P_p(K=j)=\binom nj p^j(1-p)^{n-j},\qquad 0\le j\le n.
+$$
+
+Here $j$ is an integer and the distribution at $p=0$ or 1 is a point mass at 0 or $n$, respectively. Thus $\mathbb E[\widehat P]=p$ and $\operatorname{SE}(\widehat P)=\sqrt{p(1-p)/n}$. Its observed value is $\hat p=k/n$; the signed sampling error $\hat p-p$ is unknown without $p$. The plug-in estimate $\sqrt{\hat p(1-\hat p)/n}$ need not equal the true standard error, and is not in general unbiased for it: with one shot the plug-in estimate is always zero, even when the true chance is one half. Section 8.3 of OpenStax describes proportions and a normal approximation; that approximation is not used for the interval below.
+
+For significance $\alpha\in(0,1)$, the Clopper-Pearson confidence interval $[L(k),U(k)]$ is defined by the binomial tail equations (Brown, Cai and DasGupta, Section 4.2.1):
+
+$$
+P_{L(k)}(K\ge k)=\alpha/2\quad(k>0),
+\qquad
+P_{U(k)}(K\le k)=\alpha/2\quad(k<n).
+$$
+
+Set $L(0)=0$ and $U(n)=1$. The respective tails are strictly increasing and decreasing functions of $p$ on $(0,1)$ in the stated cases, so each equation has a unique solution there. Under any fixed true $p\in[0,1]$, the chance of the event $p<L(K)$ is at most $\alpha/2$: that event requires a sufficiently large count with inclusive upper tail less than $\alpha/2$. The analogous small-count event $p>U(K)$ also has probability at most $\alpha/2$. Therefore
+
+$$
+P_p\{L(K)\le p\le U(K)\}\ge1-\alpha .
+$$
+
+The coverage is generally conservative, not identically $1-\alpha$, because counts are discrete. This is a repeated-sample property of the interval procedure, not a posterior probability assigned to the fixed parameter after seeing data.
+
+For the two-sided test $H_0:p=p_0$ against $H_1:p\ne p_0$, with fixed $p_0\in[0,1]$, use the equal-tailed p-value
+
+$$
+v(k;p_0)=\min\{1,2\min[P_{p_0}(K\le k),P_{p_0}(K\ge k)]\}.
+$$
+
+We reject if $v<\alpha$ (a strict threshold, so the accepted parameter values form the closed exact interval above). Each inclusive tail alone is below $\alpha/2$ with probability at most $\alpha/2$ under $H_0$, hence the rejection probability under $H_0$ is at most $\alpha$. Other two-sided binomial test conventions can yield different p-values. Our definition includes degenerate nulls: if $p_0=0$ but we observe even one success, $v=0$; if $p_0=0$ and $k=0$, $v=1$.
+
+For $n=k=10$, $\hat p=1$, the plug-in SE is 0, and the true SE at hypothetical $p_0=1/2$ is $1/\sqrt{40}$. With $\alpha=1/20$ the lower interval equation becomes $L^{10}=1/40$, so the interval is exactly $[(1/40)^{1/10},1]$. The p-value under $p_0=1/2$ is $1/512$. If instead $X_1=\cdots=X_{10}$ is one fair bit copied ten times, the mean remains unbiased but its standard error is $1/2$, not $1/\sqrt{40}$. The binomial interval then misses the true chance $1/2$ on both possible outcomes. Model assumptions matter: drift or correlated shots can invalidate these uncertainty calculations, and even independent sampling does not cure systematic bias relative to a desired ideal circuit.
+
+The lab uses exact integer arithmetic for binomial tail probabilities at rational inputs, then bisects a grid of spacing $10^{-6}$ to round a confidence lower endpoint downward and upper endpoint upward, each by less than $10^{-6}$. The widened interval preserves the coverage guarantee. Displayed p-values are exact fractions when short, otherwise rounded to six decimal places or shown as a positive upper bound; the test decision uses the exact fraction.
+
+</Depth>
+
+Used in [shots](/learn/shots/) and when reading [benchmark scores](/learn/xeb/): distinguish the observed score's sampling uncertainty from model bias.
+
+<Lab title="What do these shot counts tell us?" intro="Enter the fixed number of independent shots, the count of ones, a claimed probability, and a confidence level. Calculate the observed proportion, uncertainty and an exact binomial test." model="Math calculation">
+  <MathLab id="statistics" lab={mathLab} />
+</Lab>
