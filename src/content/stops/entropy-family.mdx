@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/entropy-family.ts';
 
 <Depth level="kid">
 
-Three questions about a message are different. How different are two possible messages? How much is still missing if a friend has part of it? How much do the two parts share? Quantum objects can be linked so strongly that having the friend’s part gives a negative answer to the second question. In a state-sharing task this can mean gaining linked pairs instead of using them.
+Three questions about a message are different. How different are two possible messages? How much is still missing if a friend has part of it? How much do the two parts share? Quantum objects can be linked so strongly that having the friend’s part gives a negative answer to the second question. Ordinary messages never give a negative answer. In a state-sharing task this can mean gaining linked pairs instead of using them.
 
 </Depth>
 
@@ -25,13 +25,13 @@ For two systems A and B, conditional entropy is S(AB)−S(B); mutual information
 
 <Depth level="engineer">
 
-Using logs base 2, $D(\rho\|\sigma)=\operatorname{tr}[\rho(\log_2\rho-\log_2\sigma)]$ if supp ρ ⊆ supp σ (support is the span of eigenvectors with nonzero eigenvalues), and +∞ otherwise. D≥0 with equality only for identical density operators. Write $S(A|B)=S(AB)-S(B)$ and 
+Using logs base 2, $D(\rho\|\sigma)=\operatorname{tr}[\rho(\log_2\rho-\log_2\sigma)]$ if supp ρ ⊆ supp σ (support is the span of eigenvectors with nonzero eigenvalues), and +∞ otherwise. D≥0 with equality only for identical density operators. Write $S(A|B)=S(AB)-S(B)$. Mutual information is
 
 $$
-I(A:B)=S(A)+S(B)-S(AB)=D(\rho_{AB}\|\rho_A\otimes\rho_B)
+I(A:B)=S(A)+S(B)-S(AB)=D(\rho_{AB}\|\rho_A\otimes\rho_B).
 $$
 
-. [Watrous, §5.2.1](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=273) defines these functions. By [Horodecki, Oppenheim and Winter (2005)](https://arxiv.org/abs/quant-ph/0505062v1), S(A|B) is the net entanglement cost per copy of asymptotic i.i.d. state merging using LOCC; a negative value yields ebits. The lab uses $\rho=p|\Phi^+\rangle\langle\Phi^+|+(1-p)I/4$, whose eigenvalues are (1+3p)/4 and (1−p)/4 three times. Marginals are I/2. Relative entropy to I/4 is 2−S(AB), conditional entropy S(AB)−1, mutual information 2−S(AB). The reverse relative entropy diverges at p=1.
+[Watrous, §5.2.1](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=273) defines these functions. By [Horodecki, Oppenheim and Winter (2005)](https://arxiv.org/abs/quant-ph/0505062v1), S(A|B) is the net entanglement cost per copy of asymptotic i.i.d. state merging using LOCC; a negative value yields ebits. Separable states have S(A|B) ≥ 0 ([Horodecki and Horodecki 1996](https://arxiv.org/abs/quant-ph/9607007), Theorem 1), so negative S(A|B) implies entanglement. The converse fails: the lab state at p=1/2 is entangled (its partial transpose is not positive) but has S(A|B)≈0.549. The lab uses $\rho=p|\Phi^+\rangle\langle\Phi^+|+(1-p)I/4$, whose eigenvalues are (1+3p)/4 and (1−p)/4 three times. Marginals are I/2. Relative entropy to I/4 is 2−S(AB), conditional entropy S(AB)−1, mutual information 2−S(AB). The reverse relative entropy diverges at p=1.
 
 </Depth>
 
