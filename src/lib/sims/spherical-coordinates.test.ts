@@ -78,6 +78,13 @@ test('Lab validation, approximate outputs, signed azimuth wrapping and degenerat
   }
 });
 
+test('subnormal inverse coordinates retain their angular direction',()=>{
+  const m=Number.MIN_VALUE;
+  const s=toSpherical([m,m,m]);
+  close(s.theta!,Math.atan(Math.SQRT2));close(s.phi!,Math.PI/4);
+  close(toSpherical([m,m,1]).phi!,Math.PI/4);
+  close(toSpherical([m,m,Number.MAX_VALUE]).phi!,Math.PI/4);
+});
 test('guess agrees with the independently calculated starting example', () => {
   assert.equal(guess.choices[guess.answer], "≈ (0, 1, 0)");
 });

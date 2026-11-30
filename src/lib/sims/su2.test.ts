@@ -123,6 +123,14 @@ test('Lab display and input validation at both full turn endpoints and phase-equ
     assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),[key]:value}),RangeError);
 });
 
+test('normalization retains direction for finite extreme axes',()=>{
+  for(const m of [Number.MIN_VALUE,Number.MAX_VALUE]){
+    const axis:Point3=[m,m,0], n=normalizeAxis(axis);
+    close(n[0],Math.SQRT1_2);close(n[1],Math.SQRT1_2);close(n[2],0);
+    const d=det2(su2Matrix(axis,Math.PI));
+    close(d.re,1);close(d.im,0);
+  }
+});
 test('Unicode minus parses the same axis and angles as ASCII minus',()=>{
   const a={...defaults(mathLab),axis:'−1, 2, −3',alpha:'−90',phi:'−45',gamma:'−180'};
   const b=Object.fromEntries(Object.entries(a).map(([k,v])=>[k,v.replaceAll('−','-')]));

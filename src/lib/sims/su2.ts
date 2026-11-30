@@ -5,10 +5,12 @@ import { c, mul, sub, expi, abs, matMul, dagger, matVec, fromBloch, bloch, type 
 import type { Point3 } from './spherical-coordinates.ts';
 
 export function normalizeAxis(axis: Point3): Point3 {
-  if (!axis.every(Number.isFinite)) throw new InputError('Axis coordinates must be finite numbers.');
-  const length = Math.hypot(...axis);
-  if (length <= 0 || !Number.isFinite(length)) throw new InputError('The rotation axis needs a finite, nonzero length.');
-  return axis.map(x => x / length) as Point3;
+  if (axis.length !== 3 || !axis.every(Number.isFinite)) throw new InputError('Enter three finite axis coordinates.');
+  const largest = Math.max(...axis.map(Math.abs));
+  if (largest === 0) throw new InputError('The rotation axis needs a nonzero length.');
+  const scaled = axis.map(x => x / largest);
+  const length = Math.hypot(...scaled);
+  return scaled.map(x => x / length) as Point3;
 }
 
 export function su2Matrix(axis: Point3, alpha: number): Matrix {
@@ -79,7 +81,7 @@ export const mathLab:MathLab={
       {label:'Bloch vector from 3D rotation formula',value:pointText(s.rRot)},
       {label:'3D rotation error (vector distance)',value:'≈ '+fmt(s.rotationError)},
       {label:'Unitarity error (largest entry of U†U − I)',value:'≈ '+fmt(s.unitaryError)},
-      {label:'Numerical precision',value:'Rounded to 10 decimal places; absolute tolerance 0.000000001.'},
+      {label:'Numerical precision',value:'Rounded to 10 decimal places; tested absolute tolerance 0.000000001 (runtime-dependent).'},
     ];
   },
 };

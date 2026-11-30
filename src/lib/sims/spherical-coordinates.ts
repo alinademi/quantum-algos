@@ -19,14 +19,18 @@ export function toCartesian(r: number, theta: number, phi: number): Point3 {
 
 export function toSpherical([x, y, z]: Point3) {
   if (![x, y, z].every(Number.isFinite)) throw new InputError('Cartesian coordinates must be finite.');
-  const h = Math.hypot(x, y), r = Math.hypot(h, z);
+  const largest = Math.max(Math.abs(x), Math.abs(y), Math.abs(z));
+  if (largest === 0) return { r: 0, theta: null, phi: null };
+  // Scale before calculating angles so that a subnormal horizontal norm
+  // cannot round away the directional information.
+  const h = Math.hypot(x / largest, y / largest), height = z / largest;
+  const r = largest * Math.hypot(h, height);
   if (!Number.isFinite(r)) throw new InputError('The radius is too large to represent.');
-  if (r === 0) return { r, theta: null, phi: null };
-  const a = h === 0 ? null : Math.atan2(y, x);
+  const a = x === 0 && y === 0 ? null : Math.atan2(y, x);
   const wrapped = a === null ? null : a < 0 ? a + 2 * Math.PI : a;
   // A very small negative angle can round up to 2π after wrapping.
   const phi = wrapped === null ? null : wrapped >= 2 * Math.PI || wrapped === 0 ? 0 : wrapped;
-  return { r, theta: Math.atan2(h, z), phi };
+  return { r, theta: Math.atan2(h, height), phi };
 }
 
 const degreesToRadians = (d: number) => d / 180 * Math.PI;
@@ -55,7 +59,7 @@ export const mathLab: MathLab = {
       { label: 'Recovered polar angle θ', value: angle(recovered.theta) },
       { label: 'Recovered azimuth φ (modulo 360°)', value: angle(recovered.phi, true) },
       { label: 'Squared distance from origin', value: '≈ ' + fmt(point.reduce((s, x) => s + x * x, 0)) },
-      { label: 'Numerical precision', value: 'Rounded to 10 decimal places; absolute tolerance 0.00000001 for coordinates, radius, squared distance and angles in degrees.' },
+      { label: 'Numerical precision', value: 'Rounded to 10 decimal places; tested absolute tolerance 0.00000001 for coordinates, radius, squared distance and angles in degrees (azimuth modulo 360°; runtime-dependent).' },
     ];
   },
 };
