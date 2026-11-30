@@ -1,0 +1,55 @@
+---
+description: "Read the [[n,k,d]] label of a quantum code and use distance to find its guaranteed error detection and correction limits."
+answer: "In [[n,k,d]], n is the number of physical qubits, k the number of encoded logical qubits, and d the smallest weight of a Pauli error that fails the code's detection condition. For stabilizer codes this is an undetectable logical error. Ideal detection is guaranteed for errors on up to d−1 qubits, and ideal correction for errors on up to floor((d−1)/2) qubits."
+myth:
+  claim: "If a code uses three qubits and fixes any one bit flip, its quantum distance is three."
+  truth: "The bit-flip repetition code has quantum distance one: a single Z can change the logical state without tripping a check. A distance-three guarantee holds for X-only faults, not all fault types."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/code-distance.ts';
+
+<Depth level="kid">
+
+Imagine a lock that uses many switches to keep one secret. A wrong switch may sound an alarm. If it is possible to change the secret while every alarm stays quiet, count the fewest switches you have to change to do this. That is the code's distance.
+
+A code's three numbers tell you how many physical switches carry the secret, how many bits of quantum information they hold, and that smallest number of changes. For example, [[5,1,3]] means five little quantum bits hold one protected quantum bit, with distance three. Up to two bad switches cannot then change the secret and stay unnoticed. But you can only promise to repair one bad switch. With two bad switches, the alarm can match the alarm of a different single bad switch.
+
+Quantum switches have more than one kind of fault. Three switches might spot one kind of fault in either one or two places, while a single fault of another kind silently changes the secret. Then the overall distance is only one. The lock picture breaks down because checking the quantum secret directly can ruin it. The promises also assume the alarms and repairs work correctly.
+
+</Depth>
+
+<Depth level="student">
+
+A quantum code has the label [[n,k,d]]. Here n is its physical qubit count, k is the number of logical qubits it stores, and d is the smallest number of physical qubits a Pauli error must touch to fail the code's error-detection condition. In the codes shown here, it is the smallest fault that can change the logical information without setting off a check. A Pauli string uses I (no action), X (bit flip), Z (phase flip) and Y (both, with a phase). Its weight counts the non-I positions. Some strings are harmless on the code, even though they act on many physical qubits.
+
+With ideal checks, any Pauli error affecting at most d−1 qubits is flagged or harmless in these codes. For a general error on up to d−1 qubits, a no-error result cannot leave a logical change. With an appropriate ideal decoder, a code can correct any error affecting at most $\lfloor(d-1)/2\rfloor$ qubits, where the floor means round down. For instance, a [[5,1,3]] code uses five physical qubits for one logical qubit, spots harmful errors of weight at most two, and guarantees correction of one arbitrary-qubit error. It cannot promise correction of every two-qubit error because their syndromes may collide with the syndromes of other errors.
+
+The [three-qubit repetition codes](/learn/repetition-code/) make an important distinction. The bit-flip code has a distance-three guarantee for X-only errors, but a single Z error can change a logical phase and pass all its checks. Its unrestricted quantum label is therefore [[3,1,1]], not [[3,1,3]]. The phase-flip twin has the opposite restricted protection. Neither code promises correction of an arbitrary single-qubit error.
+
+</Depth>
+
+<Depth level="engineer">
+
+An [[n,k,d]] quantum code is a $2^k$-dimensional subspace of the $2^n$-dimensional physical state space. Let P be its orthogonal projector and E be an n-qubit Pauli string, ignoring its overall phase. Its weight $\operatorname{wt}(E)$ is the number of nonidentity tensor factors. The code detects an error E in the quantum error-detection sense if $PEP=c_E P$ for some scalar $c_E$. The code-space projection either flags an error or leaves the original encoded state on the no-error branch. If $c_E=0$, the error maps the code into an orthogonal space and is certainly flagged; a Pauli proportional to the identity on the code is harmless. If k is positive, its distance is
+
+$$
+d=\min_{E:PEP\,\not\propto\,P}\operatorname{wt}(E).
+$$
+
+For a stabilizer code, the code space is the joint +1 space of independent commuting Pauli check generators. Their group S has no −I and fixes the space pointwise. A Pauli that anticommutes with any check gives a nonzero syndrome; one proportional to an element of S is harmless. The remaining commuting Paulis act nontrivially on the code. The lab enumerates all Pauli strings, finds the smallest weight of that last class, and obtains k from n minus the count of independent generators. This gives distance exactly for these small codes, not a decoder for large codes.
+
+Why half the distance for correction? To recover from a family of errors, check each product $E_a^\dagger E_b$: the quantum error-correction condition is $PE_a^\dagger E_bP=c_{ab}P$ for all pairs. If both errors have weight at most t, the product has weight at most $2t$. Thus $2t<d$ guarantees the condition and hence correction of any error acting on at most t qubits. Detection alone guarantees weight at most $d-1$. In a larger fault family errors can produce the same checks but act differently on logical information, so detecting does not imply correcting.
+
+For example, the [[5,1,3]] code has generators XZZXI, IXZZX, XIXZZ, ZXIXZ. It corrects one arbitrary-qubit error and detects or is unaffected by any error on at most two qubits. For the bit-flip repetition code the checks are ZZI and IZZ: ZII commutes with both and acts as logical Z, so d=1. If the error family instead includes only strings of X and I, the lightest harmful undetected string is XXX, of weight 3. Products of two such restricted errors remain in that family. It then guarantees detection up to weight two and correction up to weight one for that family, with ideal checks and a decoder chosen for X faults. The phase-flip twin interchanges X and Z. Restricted distances are not the unrestricted quantum d. See Gottesman, §2.2, Theorem 3 and Eq. (34), and Watrous, Stabilizer codes: Distance of a stabilizer code and Correcting errors.
+
+</Depth>
+
+Use [syndrome measurement](/learn/syndrome/) to read check results without reading the encoded state.
+
+<Lab title="Find the smallest error that slips through" intro="Select a code and a family of Pauli errors. Enumerate the strings, compare the overall quantum distance with the selected family's minimum harmful undetected weight, and read the ideal detection and correction bounds." model="Math calculation" notShown="The encoding circuit, syndrome extraction and a decoder running on an error. Only the code-space Paulis and mathematical guarantees are calculated.">
+  <Guess {...guess} />
+  <MathLab id="code-distance" lab={mathLab} />
+</Lab>
