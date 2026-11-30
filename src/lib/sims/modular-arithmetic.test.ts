@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mod, gcd, euclid, orderOrbit, parseInteger, mathLab} from './modular-arithmetic.ts';
+import {guess, mod, gcd, euclid, orderOrbit, parseInteger, mathLab} from './modular-arithmetic.ts';
 import {defaults, runMathLab} from './math-lab.ts';
 
 test('worked examples and all boundary conventions',()=>{
@@ -70,4 +70,8 @@ test('integer values beyond Number safe range stay exact, and invalid inputs are
   assert.equal(runMathLab(mathLab,{a:'2',b:'0',N:'4'})[7].value,'Undefined: a and N are not coprime.');
   assert.throws(()=>runMathLab(mathLab,{...d,N:'0'}),/1 to 256/);
   assert.throws(()=>runMathLab(mathLab,{...d,N:'257'}),/1 to 256/);
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "6");
 });

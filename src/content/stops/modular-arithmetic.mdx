@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/modular-arithmetic.ts';
+import { mathLab, guess } from '../../lib/sims/modular-arithmetic.ts';
 
 <Depth level="kid">
 
@@ -65,5 +66,6 @@ If $N=21,a=2$, the first return occurs at $r=6$. This is the least period of $a^
 Used in [order finding](/learn/order-finding/) and [Shor's algorithm](/learn/shor/), where the order of a modular power is the hidden number to recover.
 
 <Lab title="Wrap, divide and find an order" intro="Choose two integers and a positive modulus. See exact residues, Euclid's divisions, and the modular power cycle if it exists." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="modular-arithmetic" lab={mathLab} />
 </Lab>

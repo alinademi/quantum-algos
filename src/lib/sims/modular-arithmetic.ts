@@ -1,5 +1,6 @@
+import { makeGuess } from '../guess.ts';
 // Integer arithmetic, with no conversion to floating point.
-import { InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 
 export const absInteger = (a: bigint): bigint => a < 0n ? -a : a;
 
@@ -68,7 +69,16 @@ export const mathLab: MathLab = {
       {label:'gcd(a,N)',value:String(gcd(a,N))},
       {label:'Multiplicative order of a',value:orbit ? String(orbit.length-1) : 'Undefined: a and N are not coprime.'},
       {label:'Powers from exponent 0 to first return',value:orbit ? orbit.join(' → ') : 'No return to the multiplicative identity.'},
-      {label:'Arithmetic',value:'Exact integers. The modulus 1 has the single residue 0, also its multiplicative identity.'},
+      {label:'Arithmetic',value:N===1n?'Exact integers. Modulus 1 has only residue 0, also its multiplicative identity.':'Exact integers.'},
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Multiplicative order of a")?.value;
+const guessChoices = ["6", "3", "21"] as const;
+export const guess = makeGuess({
+  question: "At a = 2 and N = 21, what is the multiplicative order?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "At the starting a and N, the residues of powers 1 through 6 are 2, 4, 8, 16, 11, 1; the first return to 1 is at 6.",
+});
