@@ -7,7 +7,7 @@ export const mathLab:MathLab={
   controls:[{key:"e",label:"Erasure probability e",initial:"0.25",options:[{"value": "0", "label": "0"}, {"value": "0.25", "label": "0.25"}, {"value": "0.5", "label": "0.5"}, {"value": "0.75", "label": "0.75"}, {"value": "1", "label": "1"}]}],
   run:v=>{
 const e=+v.e;
-    return [row('Channel','Qubit erasure; flag is distinct from |0⟩ and |1⟩'),row('Survival probability',fmt(1-e)),row('Input entropy (bits)',1),row('Conditional message entropy (bits)',fmt(e)),row('Mutual information (bits/use)',fmt(1-e)),row('Classical capacity (bits/use)',fmt(1-e)),row('Precision','Rounded to nine decimal places.')];
+    return [row('Channel','Qubit erasure; flag is distinct from |0⟩ and |1⟩'),row('Input ensemble','Orthogonal |0⟩ and |1⟩, equal odds'),row('Survival probability',fmt(1-e)),row('Input entropy (bits)',1),row('Conditional message entropy (bits)',fmt(e)),row('Mutual information (bits/use)',fmt(1-e)),row('Classical capacity (bits/use)',fmt(1-e)),row('Precision','Rounded to nine decimal places.')];
   },
 };
 const choices=["3/4 bit/use", "1/4 bit/use", "1 bit/use"] as const;
