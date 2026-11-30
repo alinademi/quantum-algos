@@ -1,0 +1,109 @@
+---
+description: "Connect one-qubit unitary matrices to rotations of the Bloch sphere and explain the spinor sign after a full turn."
+answer: "Every two-by-two unitary matrix is a global phase times a matrix in SU(2), the unitary matrices of determinant one. Acting on a qubit's Bloch vector, it is a three-dimensional rotation. Two SU(2) matrices, V and −V, give each rotation. A fixed-axis SU(2) rotation through 360° is −I, and through 720° it is I."
+myth:
+  claim: "One full turn must give the identity matrix for a qubit rotation."
+  truth: "A fixed-axis SU(2) rotation through 360° is −I, not I. A 720° turn gives I. A further global phase can change the matrix sign without changing its Bloch rotation."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab } from '../../lib/sims/su2.ts';
+
+<Depth level="kid">
+
+Imagine an arrow from the center of a ball to a point on its surface. A pure qubit state has such a point on the surface; a mixed state is represented by an arrow ending inside the ball. Every unitary gate acting on one qubit turns this whole ball around some axis. For example, a quarter turn about the positive z axis takes the arrow pointing toward positive x to positive y.
+
+The numbers that describe the qubit are not quite like the arrow. In the special family of rotation rules called SU(2), keep turning around the same axis. After a full turn of $360^\circ$ both amplitudes have the opposite sign. Turn a second full turn, $720^\circ$ in total, and both amplitudes are back to their starting values.
+
+Both signs give the same arrow, because changing the overall sign of a state does not change its measurement odds. Other unitary matrices for the same turn can also add a common phase. We are turning a map of a quantum state, not spinning a little solid ball inside the qubit.
+
+</Depth>
+
+<Depth level="student">
+
+The group $U(2)$ consists of the complex $2\times2$ unitary matrices, with multiplication. The subgroup $SU(2)$ consists of those whose determinant is one. The determinant of any $U\in U(2)$ has magnitude one, so we can write it as $e^{2i\gamma}$ for some real $\gamma$. Then $V=e^{-i\gamma}U$ has determinant one, and $U=e^{i\gamma}V$. This extra phase has no effect on the Bloch vector.
+
+For a real unit axis $\hat n=(n_x,n_y,n_z)$, let $A=n_xX+n_yY+n_zZ$, using the three Pauli matrices. A right-handed rotation about this axis by a real angle $\alpha$ in radians uses the SU(2) matrix
+
+$$
+V(\hat n,\alpha)=e^{-i\alpha A/2}
+=\cos(\alpha/2)I-i\sin(\alpha/2)A.
+$$
+
+For example, turning about positive z uses $A=Z$. At $\alpha=\pi/2$, the state $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$ becomes
+
+$$
+V(\hat z,\pi/2)|+\rangle
+=e^{-i\pi/4}\frac{|0\rangle+i|1\rangle}{\sqrt2}.
+$$
+
+Its Bloch vector goes from $(1,0,0)$ to $(0,1,0)$. The sign and half angle matter: at $\alpha=2\pi$, the matrix is $-I$, and at $\alpha=4\pi$ it is $I$. Both give the same Bloch rotation (no change to the vector), but are different matrices. Any global phase times this matrix gives the same Bloch action; for example, $e^{i\alpha/2}V(\hat z,\alpha)=\operatorname{diag}(1,e^{i\alpha})$, which returns to $I$ already at $2\pi$.
+
+</Depth>
+
+<Depth level="engineer">
+
+Define
+
+$$
+U(2)=\{U\in\mathbb C^{2\times2}:U^\dagger U=I\},\qquad
+SU(2)=\{V\in U(2):\det V=1\}.
+$$
+
+Both are groups under matrix multiplication. Since $|\det U|=1$ for unitary $U$, choosing either complex square root $e^{i\gamma}$ of $\det U$ gives $U=e^{i\gamma}V$ with $V\in SU(2)$. The choice changes $V$ by a sign.
+
+The Pauli matrices are
+$X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$,
+$Y=\begin{pmatrix}0&-i\\i&0\end{pmatrix}$,
+$Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$.
+For real vectors $a,b\in\mathbb R^3$, write $a\cdot\sigma=a_xX+a_yY+a_zZ$. Multiplying the matrices gives
+
+$$
+(a\cdot\sigma)(b\cdot\sigma)
+=(a\cdot b)I+i(a\times b)\cdot\sigma.
+$$
+
+Here the cross product follows the right-handed xyz axes. In particular, $(\hat n\cdot\sigma)^2=I$ for any unit vector $\hat n$. The exponential series splits into even and odd powers, giving
+
+$$
+V(\hat n,\alpha)=e^{-i\alpha\hat n\cdot\sigma/2}
+=\cos(\alpha/2)I-i\sin(\alpha/2)\hat n\cdot\sigma .
+$$
+
+The Hermitian matrix $\hat n\cdot\sigma$ has squared matrix $I$ and trace zero, so its eigenvalues are $1,-1$. The two eigenvalues of $V$ are therefore $e^{-i\alpha/2},e^{i\alpha/2}$, giving unitarity and determinant one. The unit-axis assumption is essential for this cosine-sine form: replacing $\hat n$ with $(2,0,0)$ at $\alpha=\pi$ would produce $-2iX$, whose adjoint times itself is $4I$, not $I$.
+
+Conversely, a determinant-one two-by-two unitary has the form
+
+$$
+V=\begin{pmatrix}a&b\\-\bar b&\bar a\end{pmatrix},
+\qquad |a|^2+|b|^2=1.
+$$
+
+This follows from orthonormal columns and the determinant condition. Set $p=\operatorname{Re}(a)$ and $q=(-\operatorname{Im}(b),-\operatorname{Re}(b),-\operatorname{Im}(a))$. Then $V=pI-iq\cdot\sigma$ and $p^2+\|q\|^2=1$. Choose $\alpha\in[0,2\pi]$ with $\cos(\alpha/2)=p$. If $q\ne0$, set $\hat n=q/\|q\|$; then $q=\hat n\sin(\alpha/2)$. If $q=0$ the axis can be any unit vector. This shows that the axis-angle form covers all of $SU(2)$.
+
+For a qubit density matrix $\rho=(I+r\cdot\sigma)/2$ with real $r$ and $\|r\|\le1$, conjugation by $U=e^{i\gamma}V$ gives $U\rho U^\dagger=V\rho V^\dagger$, so the global phase cancels. Expanding this conjugation using the Pauli product identity gives
+
+$$
+V(r\cdot\sigma)V^\dagger=r'\cdot\sigma,\quad
+r'=r\cos\alpha+(\hat n\times r)\sin\alpha
++\hat n(\hat n\cdot r)(1-\cos\alpha).
+$$
+
+This is the right-handed axis-angle rotation formula (Rodrigues' formula). It leaves the component along $\hat n$ fixed and rotates the perpendicular plane by $\alpha$. It preserves lengths and orientation.
+
+The group $SO(3)=\{R\in\mathbb R^{3\times3}:R^TR=I,\det R=1\}$ consists of all proper rotations of real three-dimensional space. Every such matrix fixes some unit axis (it has eigenvalue one, by its odd dimension, orthogonality and determinant one), and acts as a rotation in that axis's perpendicular plane. Thus every member of $SO(3)$ is obtained by the formula above. The map from $SU(2)$ to $SO(3)$ respects multiplication because conjugating by two matrices in sequence equals conjugating by their product in that order.
+
+If $V,W\in SU(2)$ give the same rotation on every real vector, then $W^\dagger V$ commutes with $X,Y,Z$. Commuting with $Z$ forces it to be diagonal; commuting with $X$ makes its diagonal entries equal. It is a scalar matrix of determinant one, so $W^\dagger V=\pm I$. Conversely, $V$ and $-V$ give identical conjugations. The map is exactly two-to-one, called the double cover of $SO(3)$ by $SU(2)$.
+
+For a continuous fixed-axis rotation starting at $I$ with no added global phase, $V(\hat n,2\pi)=-I$ and $V(\hat n,4\pi)=I$, whereas both angles give the identity rotation in $SO(3)$. The sign is a global phase for an unconditional single-qubit operation; it is not by itself a change of the Bloch point.
+
+See Aaronson's Introduction to Quantum Information Science lecture notes, section 7.1.1, Wilde's Quantum Information Theory, section 3.3.5, and Branson's UCSD Quantum Physics lecture on deriving spin-1/2 rotation matrices. Wilde and Branson use the opposite sign in the exponential for their rotation convention; the $-I$ and $I$ results at a full and double turn are unchanged.
+
+</Depth>
+
+Used in [rotation gates](/learn/rotations/) and [single-qubit unitaries](/learn/single-qubit-unitary/) to turn the Bloch vector around an axis; the global phase does not shift the Bloch point.
+
+<Lab title="Compare spinor and 3D rotation" intro="Enter an axis and a rotation angle, choose the initial Bloch point and an extra global phase. Compare the SU(2) matrix and its action on the ket with the ordinary 3D rotation. Try 360° and 720°." model="Math calculation">
+  <MathLab id="su2" lab={mathLab} />
+</Lab>
