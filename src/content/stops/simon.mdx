@@ -20,7 +20,7 @@ Imagine a lock box with many numbered doors. Every door has exactly one partner,
 
 The promise is that a function has exactly two inputs per output, paired by XOR with a fixed nonzero string s. For s = 101, input 011 is paired with 110. XOR flips just the positions selected by s.
 
-Use [Hadamard](/learn/hadamard/) gates to create uniform inputs, query f into a helper, then ignore the helper. Measuring it would leave a uniform pair of inputs with the same label. A second Hadamard layer lets their contributions interfere. The surviving input strings y have an even parity of shared 1 bits with s. Each measurement is one equation in [binary arithmetic](/map/#gf2). Collect about n independent samples on average, then solve the equations to recover s. A zero clue gives no information. The exponential classical query lower bound applies under this promise. See [Bernstein-Vazirani](/learn/bernstein-vazirani/) for a simpler hidden string. This Fourier-sample-then-solve pattern inspired [Shor](/learn/shor/).
+Use [Hadamard](/learn/hadamard/) gates to create uniform inputs, query f into a helper, then ignore the helper. Measuring it would leave a uniform pair of inputs with the same label. A second Hadamard layer lets their contributions interfere. The surviving input strings y have an even parity of shared 1 bits with s. Each measurement is one equation in [binary arithmetic](/learn/gf2/). Collect about n independent samples on average, then solve the equations to recover s. A zero clue gives no information. The exponential classical query lower bound applies under this promise. See [Bernstein-Vazirani](/learn/bernstein-vazirani/) for a simpler hidden string. This Fourier-sample-then-solve pattern inspired [Shor](/learn/shor/).
 
 </Depth>
 

@@ -18,7 +18,7 @@ Listen to a short piece of music. At each moment there is a loudness and a wave 
 
 <Depth level="student">
 
-The [Fourier transform](/map/#discrete-fourier) changes a sequence into its frequency components. Its quantum form, QFT, applies the same normalized linear transformation to the amplitudes of an n-qubit register with N = 2ⁿ possible values.
+The [Fourier transform](/learn/discrete-fourier/) changes a sequence into its frequency components. Its quantum form, QFT, applies the same normalized linear transformation to the amplitudes of an n-qubit register with N = 2ⁿ possible values.
 
 A single basis input transforms into an equal-magnitude state whose phases depend on the input. It does not produce a single frequency with certainty. In contrast, if an input has a regular periodic pattern of amplitudes, contributions can add at particular frequencies. Use the lab to compare these cases. The circuit uses [Hadamard](/learn/hadamard/) gates and controlled [phase gates](/learn/phase-gates/), examples of [controlled gates](/learn/controlled-gates/), then swaps (three [CNOTs](/learn/cnot/) each). Peaks arise from [interference](/learn/interference/). It takes quadratic gate count in n for the standard exact circuit with those rotations. The inverse QFT is essential to [phase estimation](/learn/phase-estimation/). Measuring the register returns just one frequency label.
 
