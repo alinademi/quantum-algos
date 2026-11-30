@@ -20,6 +20,9 @@ test('average density determinant and trace-distance discrimination independentl
  }
  assert.equal(guess.choices[guess.answer],'No');
 });
+test('non-commuting pairs: Helstrom information stays strictly below chi',()=>{
+  for(const a of ['30','45','60']){const r=out({angle:a});assert.ok(+r['Helstrom mutual information']<+r['Holevo χ']-1e-3);}
+});
 test('rejects settings outside the listed options',()=>{
   for(const c of mathLab.controls)assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),[c.key]:'invalid'}),InputError);
 });
