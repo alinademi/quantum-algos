@@ -17,6 +17,8 @@ Rules:
 
 | key | Authors | Year | Title | Venue | Type | Level | DOI | arXiv | URL | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
+| kadowaki-1998-annealing | Kadowaki and Nishimori | 1998 | Quantum annealing in the transverse Ising model | Physical Review E | Paper | Research | 10.1103/PhysRevE.58.5355 | arXiv:cond-mat/9804280 | https://arxiv.org/abs/cond-mat/9804280 | - |
+| munoz-bauza-2025-annealing | Munoz-Bauza and Lidar | 2025 | Scaling Advantage in Approximate Optimization with Quantum Annealing | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.134.160601 | arXiv:2401.07184 | https://arxiv.org/abs/2401.07184 | - |
 | reichardt-2010-reflections | Reichardt | 2010 | Reflections for quantum query algorithms | arXiv | Paper | Research | - | arXiv:1005.1601 | https://arxiv.org/abs/1005.1601 | - |
 | hoyer-2006-weights | Hoyer, Lee and Spalek | 2006 | Negative weights make adversaries stronger | arXiv | Paper | Research | - | arXiv:quant-ph/0611054 | https://arxiv.org/abs/quant-ph/0611054 | - |
 | childs-2008-universalwalk | Childs | 2008 | Universal computation by quantum walk | arXiv | Paper | Research | - | arXiv:0806.1972 | https://arxiv.org/abs/0806.1972 | - |
