@@ -1,0 +1,35 @@
+---
+description: "Understand how a client checks an untrusted quantum computation."
+answer: "Interactive verification uses challenges, cryptography or hidden tests to bound incorrect accepted results under a stated model; blindness and proof of quantumness alone do not verify a computation."
+myth:
+  claim: "A blind quantum server must give the correct output."
+  truth: "A blind server can still cheat or fail, so a verifier needs separate soundness checks."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/verification.ts';
+
+<Depth level="kid">
+
+Hide a few test questions among real homework questions. A worker who changes random answers risks getting caught. A judge can also use special secret locks to check a worker who has a powerful machine. The picture breaks because real verification needs mathematical guarantees even against smart attacks, not just random mistakes.
+
+</Depth>
+
+<Depth level="student">
+
+[Blind computation](/learn/blind-qc/) hides a task but cannot ensure a correct answer. Trap-based verification hides special checks: if a server corrupts two of eight positions and three hidden tests are chosen uniformly, the chance of hitting at least one is 1−(6 choose 3)/(8 choose 3)=9/14. This is a toy calculation. Mahadev's protocol allows a fully classical verifier to check quantum computation using cryptography based on Learning With Errors. Other protocols use a small quantum client or multiple provers. A [proof of quantumness](/learn/proofs-of-quantumness/) tests ability, not arbitrary output. The guarantees depend on the model and assumed adversary.
+
+</Depth>
+
+<Depth level="engineer">
+
+For a specified computation, verification requires high completeness for honest execution and a soundness bound on accepting an incorrect result against the allowed adversary. Mahadev (2018) constructs a classical-polynomial-time interactive verification protocol with quantum prover under quantum-hard LWE assumptions ([paper](https://arxiv.org/abs/1804.01082)). Fitzsimons–Kashefi (2017) use blind computation with hidden traps and rigorous soundness analysis in their client model. These are distinct from QMA witness checking and proof of quantumness. In the toy model, t traps are a uniformly random t-subset of N positions, unknown to a server committing to k corrupted positions independently of traps. If any hit detects cheating then $P_{detect}=1-\binom{N-k}{t}/\binom Nt$. This is not the soundness proof of either protocol, and fails if the adversary can identify traps or cause undetectable errors.
+
+</Depth>
+
+<Lab title="Hide trap positions" intro="Set the number of secret tests and corrupted positions in eight slots. Calculate the ideal detection chance." model="Ideal probabilities" notShown="A cryptographic protocol, adaptive attacks or a general soundness proof.">
+  <Guess {...guess} />
+  <MathLab id="verification" lab={mathLab} />
+</Lab>
