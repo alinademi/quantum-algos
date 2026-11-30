@@ -7,8 +7,10 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/simon-attacks.ts';
+import { guess } from '../../lib/sims/simon-attacks.ts';
 
 <Depth level="kid">
 
@@ -30,10 +32,11 @@ For a nonzero three-bit mask, the lab computes $f$ on a fixed permutation, forms
 
 Under coherent chosen-input access to the relevant reversible construction, an exact Simon promise gives O(n) quantum queries and polynomial binary algebra, versus exponential classical query cost for the hidden-mask oracle. The function $f(x)=P(x\oplus k)\oplus P(x)\oplus k_2$ has period k. In the exact case, samples span the hyperplane orthogonal to k with high probability after sufficiently many queries; a chosen plaintext then supplies $k_2=E(x)\oplus P(x\oplus k)$. [Kaplan et al. (2016)](https://arxiv.org/abs/1602.05973) analyze approximate promises and attacks on structured MAC modes including CBC-MAC and PMAC with coherent chosen-message access. Classical-only access is a different setting: [Bonnetain et al. (2020)](https://arxiv.org/abs/2002.12439) give an offline Simon variant for n-bit Even–Mansour taking O(2^(n/3)) classical queries and Õ(2^(n/3)) quantum time with O(n²) qubits, not polynomial cost.
 
-Prerequisites used by this method: [Grover and symmetric crypto](/map/#grover-symmetric).
+Prerequisites used by this method: [Grover and symmetric crypto](/learn/grover-symmetric/).
 
 </Depth>
 
 <Lab title="Hidden-mask Fourier samples" intro="Change Secret mask, inspect the function-fiber sizes, then press Next for the input Fourier marginal." model={["Exact simulation", "Sampled from ideal model"]} notShown="Reversible cipher implementation or a practical attack. The separation counts coherent superposition oracle calls, versus classical collision search; a classical API is not that access model.">
+  <Guess {...guess} />
   <GateLab id="simon-attacks" lab={lab} />
 </Lab>
