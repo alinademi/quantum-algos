@@ -1,0 +1,81 @@
+---
+description: "See how EPR steering sits between entanglement and Bell nonlocality, using noisy singlet pairs, and what each threshold assumes about the measurements."
+answer: "Steering means one side, by measuring, can prepare ensembles of the other side's qubit that no local hidden state model explains, while the other side trusts only his own equipment. With projective measurements it sits strictly between entanglement and Bell nonlocality (Wiseman, Jones and Doherty 2007). For a singlet mixed with white noise at weight p, with projective measurements: entangled when p > 1/3, steerable when p > 1/2, Bell local up to about 0.6875, Bell violation known above about 0.6961. The exact Bell threshold is not known."
+myth:
+  claim: "Every entangled state violates a Bell inequality."
+  truth: "Not so. A singlet with probability 0.6 and white noise otherwise is entangled, yet a local hidden variable model reproduces every projective-measurement Bell test on it. Pure entangled states do violate one; mixed states can be entangled and still pass every such test."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { guess, mathLab } from '../../lib/sims/steering.ts';
+
+<Depth level="kid">
+
+Alice and Bob each hold one qubit of an entangled pair, far apart. Bob trusts his own lab and can look at his qubit as he likes. He does not trust Alice's equipment: it is a sealed box.
+
+Alice says: "I choose how I measure; my result tells me which of two states yours is in." Each round she names her way of measuring and her result. Over many rounds Bob checks, with his own equipment, that his qubit really is in the state she names.
+
+A cheat is possible. Suppose Bob's qubit was already in some definite state, picked from a list, and Alice knew which one. She could name states that fit. If Alice's claims beat every such list, she really steers Bob.
+
+Entanglement, steering and a Bell test are three checks, each harder to pass. Noise spoils the hardest one first, then steering, then entanglement itself.
+
+Where the picture breaks: the "list" is a way to ask the question, not a claim that Bob's qubit holds hidden states. Steering also depends on who is trusted. Bob trusts his side here. Swap the roles and the answer can change.
+
+</Depth>
+
+<Depth level="student">
+
+Take a [mixed](/learn/mixed-states/) pair: the singlet |ψ⁻⟩ = (|01⟩ − |10⟩)/√2 with probability p, and white noise I/4 otherwise. This is the Werner state ρ(p) = p|ψ⁻⟩⟨ψ⁻| + (1 − p) I/4. (The [separability](/learn/separability/) lesson used the Bell pair Φ⁺ with weight x. A rotation of Bob's qubit turns one into the other, so the thresholds are the same.)
+
+**The steering game.** Alice measures her qubit along an axis m, a direction in space, and gets +1 or −1. For the pure singlet, Bob's qubit is then left pointing along −m or +m. With noise it points the same way but is shorter, by the factor p. Alice uses three axes x, y, z, and Bob checks each claim with his own measurement. For the pure singlet, Bob's three checks agree with Alice's answers every time, a score of 3. With weight p, the score is 3p.
+
+If Bob's qubit really held a hidden state, a point in the Bloch ball, and Alice only knew which, then the score is at most √3 ≈ 1.732, whatever Alice's answer rule. (Her answers are a_x, a_y, a_z, each +1 or −1. For a point r = (r_x, r_y, r_z) with length at most 1, the sum a_x r_x + a_y r_y + a_z r_z is at most √3 times the length of r, so at most √3.) So if 3p > √3, no hidden state list works and Alice steers Bob. This needs p above 1/√3 ≈ 0.577.
+
+Example, p = 0.6: 3 × 0.6 = 1.8, which beats 1.732. So the pair is steerable, even though it is far from pure. Is it entangled? Yes: the partial transpose has smallest eigenvalue (1 − 3p)/4 = −0.2 < 0, entangled when p > 1/3. Does it violate CHSH? The best CHSH value is 2√2 p ≈ 1.70, below 2. So it passes this Bell test.
+
+**The ladder.** For this family, with projective measurements: entangled for p > 1/3, steerable for p > 1/2, CHSH violated for p > 1/√2 ≈ 0.707. Each step needs a cleaner pair.
+
+**One limit.** The 1/√3 comes from three axes. Fewer axes need cleaner pairs (two axes need p > 0.707); more axes get closer to 1/2, the true limit for all projective measurements. And everything here is for one round of projective measurements.
+
+</Depth>
+
+<Depth level="engineer">
+
+**Definition.** Alice measures with POVM elements $M_{a|x}$ on a shared state ρ_AB. Bob's side is trusted, so he can estimate his conditional states $\sigma_{a|x}=\operatorname{tr}_A[(M_{a|x}\otimes I)\rho_{AB}]$ (unnormalized, so the trace is the chance of a). They obey $\sum_a\sigma_{a|x}=\rho_B$ for every x. The assemblage $\{\sigma_{a|x}\}$ has a local hidden state (LHS) model if
+
+$$
+\sigma_{a|x}=\sum_\lambda p(\lambda)\,p(a|x,\lambda)\,\rho_\lambda
+$$
+
+for some states ρ_λ on Bob's side. If not, ρ_AB is steerable from Alice to Bob (Wiseman, Jones and Doherty 2007). Steering is asymmetric: one-way steerable states exist ([Uola et al. 2020](https://arxiv.org/abs/1903.06663)). Wiseman et al. place it between two other tests: Bell locality asks for response functions on both sides, separability asks for a local quantum state on both sides, and the LHS model above has a quantum state on Bob's side and a response function on Alice's. With projective measurements, Bell nonlocal ⇒ steerable ⇒ entangled, and neither arrow reverses (Wiseman et al. 2007). For general measurements, strictness was shown later (Quintino et al. 2015).
+
+**A linear test.** For n axes m_k (unit vectors) and answers a_k = ±1, an LHS model with Bloch vector r (|r| ≤ 1) gives Σ_k a_k (m_k·r) ≤ |Σ_k a_k m_k|, so
+
+$$
+\sum_k \langle a_k\otimes(\mathbf m_k\cdot\boldsymbol\sigma)\rangle \le L_n=\max_{s\in\{\pm1\}^n}\Bigl|\sum_k s_k\mathbf m_k\Bigr|
+$$
+
+(the linear test of Cavalcanti et al. 2009; Saunders et al. 2010 used the axes below, the Platonic-solid axes, on Werner states; the form here is Eq. 10 of [Uola et al. 2020](https://arxiv.org/abs/1903.06663)). For ρ(p), Alice measures m_k·σ and Bob uses the opposite sign (the singlet is anticorrelated), giving the quantum value np. So the test shows steering exactly when p > L_n/n. For x, z: L = √2, threshold 1/√2. For x, y, z: L = √3, threshold 1/√3 ≈ 0.577. For the 6 axes of an icosahedron: L = 1 + √5, threshold ≈ 0.539. For the 10 axes of a dodecahedron: L = 3 + √5, threshold ≈ 0.524. For evenly spread axes the threshold tends to 1/2. This test is sufficient, not necessary.
+
+**Thresholds for ρ(p), qubits, single-round projective measurements.**
+
+| Property | Condition on p | Source |
+|---|---|---|
+| Entangled | p > 1/3 (smallest eigenvalue of ρ^Γ is (1 − 3p)/4) | Peres and Horodecki criteria; Werner 1989 |
+| Steerable by all projective measurements | p > 1/2 (an LHS model exists for p ≤ 1/2) | Wiseman et al. 2007; Werner 1989 |
+| CHSH violated | p > 1/√2 ≈ 0.7071 | Horodecki et al. 1995 |
+| Bell local model for all projective measurements | known for p up to about 0.6875 | Designolle et al. 2023, Table I (earlier: 0.6829 Hirsch et al. 2017) |
+| Bell violation | known for p above about 0.6961 | Designolle et al. 2023, Table I (earlier: 0.6964 Diviánszky et al. 2017) |
+
+The exact Bell threshold equals 1/K_G(3), where K_G(3) is the Grothendieck constant of order 3 (Acín, Gisin and Toner 2006). Its value is not known: 1.4367 ≤ K_G(3) ≤ 1.4546 (Designolle et al. 2023), so the threshold lies between about 0.6875 and 0.6961. That is an open problem. The lab uses these two numbers as published values.
+
+**Assumptions behind the table.** Alice's measurements are projective, one round on one copy, and Bob can do tomography of his qubit. With POVMs the picture is less complete: Bell local models are known only up to p ≈ 0.4583 (Designolle et al. 2023; Barrett 2002 gave 5/12), and numerical evidence suggests that two-qubit states unsteerable for projective measurements stay unsteerable for POVMs ([Uola et al. 2020, §III.A](https://arxiv.org/abs/1903.06663)). Sequences of measurements can show more ("hidden" nonlocality, Popescu 1995, see [Brunner et al. 2014, §III.A](https://arxiv.org/abs/1303.2849); for steering, Quintino et al. 2015). None of this is shown in the lab.
+
+</Depth>
+
+<Lab title="Where does a noisy pair sit?" intro="Pick the singlet weight p and how many axes Alice measures. Read entanglement, a steering test and CHSH side by side, next to the published steering line at p = 1/2." model="Math calculation" notShown="Projective measurements only: no POVMs, no sequences of measurements, no shots. The p above 1/2 rule for all projective measurements and the two Bell numbers are published results, not calculated here. The steering test is one sufficient test.">
+  <Guess {...guess} />
+  <MathLab id="steering" lab={mathLab} />
+</Lab>
