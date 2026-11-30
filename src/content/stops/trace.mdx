@@ -2,13 +2,14 @@
 description: "Sum a square matrix's diagonal, compare traces of products and check the trace in a different basis."
 answer: "The trace is the sum of the diagonal entries of a square matrix. For compatible products, tr(AB) = tr(BA), and changing the basis of a linear map preserves its trace."
 myth:
-  claim: "If the traces of two products are equal, the products themselves are equal."
-  truth: "AB and BA can be different matrices yet have the same trace."
+  claim: "tr(AB) = tr(A)tr(B)."
+  truth: "Let A = B = I₂. Then tr(AB) = 2 but tr(A)tr(B) = 4."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
-import { mathLab } from '../../lib/sims/trace.ts';
+import { mathLab, guess } from '../../lib/sims/trace.ts';
 
 <Depth level="kid">
 
@@ -55,5 +56,6 @@ For any invertible $S\in\mathbb C^{n\times n}$, a change of coordinates sends A 
 Used in [density matrices](/learn/density-matrix/), whose trace is one, and [expectation values](/learn/expectation-values/), where the trace helps express a measurement average without depending on a chosen basis.
 
 <Lab title="Follow the diagonal" intro="Enter two matrices and change the second basis vector's tilt. Compare traces of both product orders and of the same matrix rule in the new coordinates." model="Math calculation">
+  <Guess {...guess} />
   <MathLab id="trace" lab={mathLab} />
 </Lab>

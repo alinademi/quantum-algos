@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
 import { type GMatrix, g, multiply, parseGaussianMatrix as M, adjoint } from './conjugate-transpose.ts';
-import { trace, shearBasis, mathLab } from './trace.ts';
+import { guess, trace, shearBasis, mathLab } from './trace.ts';
 import { defaults, runMathLab } from './math-lab.ts';
 
 const A=M('1 2;3 4'),B=M('0 1;0 0'), I=M('1 0;0 1');
@@ -11,6 +11,8 @@ const independentTrace=(m:q.Matrix)=>g(BigInt(m.reduce((s,row,j)=>s+row[j].re,0)
 
 test('worked examples: trace, product orders and changed basis',()=>{
   assert.deepEqual(trace(A),g(5n));
+  assert.deepEqual(trace(multiply(I,I)),g(2n));
+  assert.equal(trace(I).re*trace(I).re,4n);
   assert.deepEqual(multiply(A,B),M('0 1;0 3'));
   assert.deepEqual(multiply(B,A),M('3 4;0 0'));
   assert.deepEqual(trace(multiply(A,B)),g(3n));
@@ -78,4 +80,8 @@ test('lab defaults, malformed and rectangular input, large exact shear',()=>{
   assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),b:'1'}),/2 by 2/);
   assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),t:'1.2'}));
   assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),a:'2.1'}));
+});
+
+test('guess agrees with the independently calculated starting example', () => {
+  assert.equal(guess.choices[guess.answer], "5");
 });

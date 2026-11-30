@@ -1,5 +1,6 @@
+import { makeGuess } from '../guess.ts';
 // Trace and a reversible change of coordinates with exact complex integers.
-import { InputError, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
 import { type G, type GMatrix, g, gadd, multiply, parseGaussianMatrix, formatG, formatMatrix } from './conjugate-transpose.ts';
 import { parseInteger } from './vectors.ts';
 
@@ -20,12 +21,12 @@ export function shearBasis(a: GMatrix, t: bigint) {
 
 export const mathLab: MathLab = {
   controls: [
-    {key:'a',label:'Matrix A',initial:'1 2; 3 4',hint:'Use 2 by 2 entries; whole numbers or real,imaginary pairs. Space between entries, semicolon between rows.'},
+    {key:'a',label:'Matrix A',initial:'1 2; 3 4',hint:'Use 2 by 2 entries; whole numbers or complex integers like 2-i. Space between entries, semicolon between rows.'},
     {key:'b',label:'Matrix B',initial:'0 1; 0 0',hint:'Another 2 by 2 matrix. Each part from -1000 to 1000.'},
     {key:'t',label:'Basis tilt t',initial:'1',hint:'A signed whole number (up to nine digits). The new second basis vector is (t,1).'},
   ],
   run: ({a,b,t}) => {
-    const A=parseGaussianMatrix(a),B=parseGaussianMatrix(b);
+    const A=parseGaussianMatrix(a, "Matrix A"),B=parseGaussianMatrix(b, "Matrix B");
     if(A.length!==2 || B.length!==2 || [...A,...B].some(r=>r.length!==2))
       throw new InputError('This lab needs two 2 by 2 matrices.');
     const ab=multiply(A,B),ba=multiply(B,A);
@@ -42,3 +43,12 @@ export const mathLab: MathLab = {
     ];
   },
 };
+
+const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Trace of S⁻¹AS")?.value;
+const guessChoices = ["9", "5", "-5"] as const;
+export const guess = makeGuess({
+  question: "For the starting matrix A, what is its trace after the change of basis S?",
+  choices: guessChoices,
+  answer: guessChoices.findIndex(choice => choice === guessValue),
+  why: "At the starting A, the trace is 1 + 4; S⁻¹AS is similar to A, so the trace stays 5.",
+});
