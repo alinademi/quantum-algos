@@ -1,5 +1,5 @@
 ---
-description: "Do logical gates on surface codes by joining two patches into one and cutting them apart again, which measures a joint logical Pauli operator using only nearby checks."
+description: "Learn how joining and splitting surface-code patches measures a joint logical Pauli operator with only nearby checks, and builds logical gates."
 answer: "Lattice surgery merges two surface-code patches along an edge to measure a joint logical Pauli operator (X̄X̄ or Z̄Z̄), then splits them again. A merge or split takes about d rounds of checks for code distance d. A CNOT is built from two such joint measurements, a Z̄ measurement of an ancilla patch, and Pauli corrections. Horsman, Fowler, Devitt and Van Meter (2012) introduced it so that planar patches can interact without transversal gates and without braiding defects."
 myth:
   claim: "Merging two patches is a two-qubit gate that keeps both logical qubits."

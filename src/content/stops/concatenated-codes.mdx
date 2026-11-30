@@ -1,5 +1,5 @@
 ---
-description: "Put a code inside a code, again and again, and see why this makes errors fall very fast when faults are rare enough, and how it gave the first proofs of the threshold theorem."
+description: "Learn how putting a code inside a code makes errors fall very fast when faults are rare enough, and how this gave the first threshold theorem proofs."
 answer: "A concatenated code encodes each qubit of a code in another code, and repeats. With the Steane code, level k uses 7^k qubits and has distance 3^k. If faults are independent and rarer than a threshold, the failure chance falls roughly like p_th (p/p_th)^(2^k), so a few levels reach any target accuracy with only polylogarithmic overhead. Aharonov and Ben-Or, Kitaev, and Knill, Laflamme and Zurek built the first threshold proofs on this idea (1996 to 1998). Aliferis, Gottesman and Preskill proved a rigorous distance-3 bound in 2006."
 myth:
   claim: "More levels of concatenation always lower the logical error."
