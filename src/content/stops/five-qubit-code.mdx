@@ -1,0 +1,73 @@
+---
+description: "Check how four Pauli checks on five qubits give a different syndrome to no error and to each of the 15 single-qubit errors, and why five is the smallest size."
+answer: "The five-qubit code, written [[5,1,3]], stores one logical qubit in five physical qubits using four Pauli checks. With ideal checks and repair it corrects an arbitrary error on any one qubit, and no code on fewer than five qubits can do this for one logical qubit. Its 16 syndromes match no error and the 15 single-qubit Pauli errors exactly once each."
+myth:
+  claim: "To fix both bit flips and phase flips you must glue a bit-flip code to a phase-flip code, so a one-error code needs at least seven or nine qubits."
+  truth: "Five qubits are enough. Every check of the five-qubit code mixes X and Z, so it is not two codes glued together. Knill and Laflamme proved that four qubits cannot do it."
+---
+import Depth from '../../components/stop/Depth.astro';
+import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import MathLab from '../../components/tools/MathLab.astro';
+import { mathLab, guess } from '../../lib/sims/five-qubit-code.ts';
+
+<Depth level="kid">
+
+Picture five boxes that together hide one secret. You may ask four yes-or-no questions. Each question looks at all the boxes in a fixed pattern. Four questions can give 16 different lists of answers.
+
+One box may be damaged. A flip, a sign change of the wave, and both together are three basic kinds. Any damage to one box is a mix of these three; the questions force one. That gives 5 × 3 = 15 stories. Add the story "nothing went wrong" and there are 16 stories. Each list of answers matches exactly one story. So you learn which box is hurt and how, and you never look at the secret itself. Then you fix that box.
+
+Five is the fewest boxes that can do this. A count of the room needed for the secret shows why four boxes are too few, and a longer proof covers every possible way of hiding it.
+
+The picture has limits. The boxes are not five copies of the secret. If two boxes are damaged, the answers still match some one-box story. You then make the wrong fix and spoil the secret, and nothing tells you the fix was wrong. The recipe covers one damaged box at a time, and it assumes the questions and the fix work perfectly.
+
+</Depth>
+
+<Depth level="student">
+
+The label [[5,1,3]] means five physical qubits, one logical qubit and distance three. A five-qubit code of this kind was found in 1996 by Laflamme, Miquel, Paz and Zurek, and independently by Bennett, DiVincenzo, Smolin and Wootters. Rains later showed that every five-qubit code with one logical qubit and distance three, stabilizer or not, is this one after a one-qubit change of basis on each qubit ([Rains 1999, Corollary 10](https://arxiv.org/pdf/quant-ph/9704043#page=9)). It can be written as a [stabilizer code](/learn/stabilizers/) with four checks. Here is the form in Gottesman's notes, with q0 first, on the left:
+
+XZZXI, IXZZX, XIXZZ, ZXIXZ
+
+Each is a string of Pauli operators, one letter per qubit. A check gives +1 (write 0, it passes) or −1 (write 1, it fails). Five qubits have 32 amplitudes. Each independent check halves the space, so 32 / 2⁴ = 2. That is room for one logical qubit.
+
+A Pauli error flips a check when the two have an odd number of places where both letters are not I and the letters differ. The four results together are the syndrome. Take Z on q1. Check XZZXI has Z there: same letter, no flip. Check IXZZX has X there: flip. Check XIXZZ has I there: no flip. Check ZXIXZ has X there: flip. The syndrome is 0101. No other single-qubit error gives 0101, so the fix is Z on q1.
+
+Count the cases. There are 15 single-qubit errors (X, Y or Z on one of five qubits) plus the case of no error. That is 16, and four checks have 2⁴ = 16 outcomes. Each outcome is used exactly once, with none left over. This is why the code is called perfect. Any one-qubit error is a sum of I, X, Y and Z, so fixing these 15 fixes all of them ([error discretization](/learn/error-discretization/)).
+
+Count the room. The two logical states, hit by each of the 16 cases, need 2 × 16 = 32 separate directions, and five qubits have exactly 32. Four qubits would need 2 × 13 = 26 but have only 16. This counting works when every case needs its own room. Knill and Laflamme proved that four qubits fail for every code, with no such assumption.
+
+The limit is two errors. Take X on q0 and Z on q2 together (XIZII). X on q0 gives 0001 and Z on q2 gives 0010. Syndromes add bit by bit, so the result is 0011. That is the syndrome of X on q4, so the decoder applies X on q4. What is left is XIZIX, which changes the logical qubit, and no check sees it. The lab shows this. The code fixes any one error, not two.
+
+The five-qubit code is also not a CSS code. Its checks mix X and Z, so there is no split into bit-flip checks and phase-flip checks. See [CSS codes](/learn/css-codes/) and the [Steane code](/learn/steane-code/) for the split kind.
+
+</Depth>
+
+<Depth level="engineer">
+
+Let $g_1=XZZXI$, $g_2=IXZZX$, $g_3=XIXZZ$, $g_4=ZXIXZ$ (q0 leftmost). They are cyclic shifts of one string. The fifth shift $ZZXIX$ is the product of the other four, so $S=\langle g_1,\dots,g_4\rangle$ has $2^4=16$ elements ([Gottesman 2009, Table 4](https://arxiv.org/pdf/0904.2557v1#page=12)). The generators commute and are independent, so the code $\mathcal C=\{|\psi\rangle: g|\psi\rangle=|\psi\rangle\ \forall g\in S\}$ has dimension $2^{5-4}=2$. Logical operators are $X_L=X^{\otimes5}$ and $Z_L=Z^{\otimes5}$. Both commute with $S$, and they anticommute because five is odd. Every non-identity element of $S$ has weight 4, and none is purely X-type or purely Z-type. For example, $IYYIX$ is $X_L g_1$ up to sign. It commutes with $S$ and is not in $S$, so it is a logical operator of weight 3. No Pauli of weight 1 or 2 commutes with all of $S$ unless it is the identity, so the distance is exactly 3 and the code is non-degenerate.
+
+Write the syndrome as $(s_1,\dots,s_4)$ with $s_j=0$ if the error commutes with $g_j$. The syndrome of a product of errors is the bitwise sum of the syndromes. The 15 single-qubit errors give:
+
+| qubit | X | Y | Z |
+|---|---|---|---|
+| q0 | 0001 | 1011 | 1010 |
+| q1 | 1000 | 1101 | 0101 |
+| q2 | 1100 | 1110 | 0010 |
+| q3 | 0110 | 1111 | 1001 |
+| q4 | 0011 | 0111 | 0100 |
+
+All 15 are different and nonzero. With the identity, all $2^4=16$ syndromes are used. For a non-degenerate code the quantum Hamming bound reads $2^k\sum_{j\le t}3^j\binom{n}{j}\le 2^n$. Here $2(1+3\cdot5)=32=2^5$, so it holds with equality. Equality is what perfect means. Any one-qubit error is a sum of $I$, $X$, $Y$, $Z$ on that qubit, so fixing these 15 fixes all of them ([error discretization](/learn/error-discretization/)).
+
+Minimality is a separate and stronger statement. Laflamme et al. (1996) counted $2(3n+1)\le 2^n$ and exhibited $n=5$ ([page 2](https://arxiv.org/pdf/quant-ph/9602019v1#page=2)). Bennett et al. (1996) found a five-qubit code by computer search and reported that no solutions for $n=3,4$ turned up ([Sec. 6.3](https://arxiv.org/pdf/quant-ph/9604024v2#page=61)). Knill and Laflamme (1997, [Sec. 5.2](https://arxiv.org/pdf/quant-ph/9604034v1#page=24)) proved that every code that encodes one qubit and corrects arbitrary single-qubit errors has $n\ge5$, degenerate or not.
+
+The five-qubit code is not CSS. The group above has no pure-X or pure-Z element, so it is not CSS as written. More strongly, no CSS code at all has parameters $[[5,1,3]]$ ([Gottesman 2009, Sec. 3.2](https://arxiv.org/pdf/0904.2557v1#page=13)). A search over every pair of X-type and Z-type stabilizer spaces on five qubits confirms this: the best CSS code with one logical qubit has distance 2. Gottesman notes that over GF(4) this code is a Hamming code (same section). The price of being small is that bit flips and phase flips are not handled by two separate classical decoders.
+
+Error correction here assumes ideal syndrome measurement and recovery. In practice, large machines plan to use other code families, such as the [surface code](/learn/surface-code/). The five-qubit code is mainly a small exact example: it shows the smallest size for the task, and what a perfect code looks like.
+
+</Depth>
+
+<Lab title="Repair one or two errors on five qubits" intro="Choose a logical input and type a Pauli error, one letter per qubit. See the four check bits, the single-qubit error that has that syndrome, the repair, and what is left behind. Start with the two-error example, then try one error such as IIIXI." model="Exact simulation" notShown="Check circuits with helper qubits, faulty checks, repeated rounds and measurement shots. Errors are exact Pauli operators and the checks are read as ideal eigenvalues.">
+  <Guess {...guess} />
+  <MathLab id="five-qubit-code" lab={mathLab} />
+</Lab>
