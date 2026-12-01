@@ -176,3 +176,5 @@ Batch 11 proof follow-up VI: establish a gap-free sample-and-query spectral filt
 Batch 11 follow-up VII: distinguish projected matrix entry counts from distinct measurements and clarify sample-based subspace accuracy and nested-space monotonicity.
 
 Batch 11 browser follow-up: move qPCA's long partial-SWAP identity to an accessible display-math block to prevent 320px engineer-level overflow.
+
+Batch 11 audit follow-up: make the local-design, SDP/LP access and precision assumptions explicit, qualify the TDA modeled count and recommendation recovery conditions.
