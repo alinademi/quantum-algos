@@ -3,16 +3,16 @@
   <div class="tool-controls"><button class="btn" type="button" data-run>Run 400 fresh shots in each experiment</button></div>
   <p data-exact></p>
   <p class="tool-readout" aria-live="polite"></p>
-  <p class="note">One dot is one result of measuring the two data wires. The scratch is not measured. Ideal probabilities are exact; shot counts are random.</p>
+  <p class="note">One dot is one result of measuring the two data wires. The scratch is not measured. Ideal probabilities are rounded for display; shot counts are random.</p>
 </qce-junk-interference>
 <script>
- import { interference } from '../../lib/sims/uncomputation.ts';
+ import { interference,idealPercent } from '../../lib/sims/uncomputation.ts';
  import { sample } from '../../lib/quantum.ts';
- import { fit,palette,dot,onResize,onTheme,onSeen,pct } from '../../lib/draw.ts';
+ import { fit,palette,dot,onResize,onTheme,onSeen } from '../../lib/draw.ts';
  class JunkInterference extends HTMLElement{
   connectedCallback(){
    const canvas=this.querySelector('canvas')!,read=this.querySelector('.tool-readout')!,p=[interference(true),interference(false)];let seen=true,counts=p.map(x=>sample(x,400,Math.random));
-   this.querySelector('[data-exact]')!.textContent='Started as |+⟩ |+⟩ |0⟩ |−⟩. Exact P(00): with cleanup '+pct(p[0][0])+', without cleanup '+pct(p[1][0])+'.';
+   this.querySelector('[data-exact]')!.textContent='Started as |+⟩ |+⟩ |0⟩ |−⟩. Ideal P(00) (rounded): with cleanup '+idealPercent(p[0][0])+', without cleanup '+idealPercent(p[1][0])+'.';
    const draw=()=>{if(!seen)return;const {ctx,w,h}=fit(canvas);if(w<40)return;const pal=palette(),half=w/2;ctx.clearRect(0,0,w,h);
     counts.forEach((c,i)=>{const width=half-12,rh=(h-24)/2,pitch=Math.min(6,Math.sqrt(width*(rh-26)/400)*.85),cols=Math.max(1,Math.floor(width/pitch));
      ctx.font='12px monospace';ctx.fillStyle=pal.ink;ctx.textAlign='center';ctx.fillText(i?'Junk kept':'Cleared',half*(i+.5),15);

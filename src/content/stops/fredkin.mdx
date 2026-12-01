@@ -8,19 +8,20 @@ myth:
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/fredkin.ts';
+import { lab, guess } from '../../lib/sims/fredkin.ts';
+import Guess from '../../components/stop/Guess.astro';
 
 <Depth level="kid">
 
 Imagine two labeled boxes and a lever. When the lever is off, leave the boxes exactly where they are. When it is on, exchange them. If one box carries a red ball and the other a blue ball, they trade places, but no ball is added or lost. Use the same lever and exchange again to undo it.
 
-In a quantum experiment the lever has a wave-like description of its possible results. The two boxes may become linked to it through the exchange. The picture breaks because the boxes and lever do not have definite hidden values for every measurement; the exchange changes a joint quantum state.
+In the ideal quantum model the lever has a wave-like description of its possible results. The two boxes may become linked to it through the exchange. The picture breaks because the boxes and lever do not have definite hidden values for every measurement; the exchange changes a joint quantum state.
 
 </Depth>
 
 <Depth level="student">
 
-Fredkin is controlled SWAP. On input (c,a,b), control 0 leaves both targets alone; control 1 exchanges a and b. It never changes how many 1s there are: 101 becomes 110, for example. The gate is reversible.
+Fredkin is controlled SWAP. On input (c,a,b), control 0 leaves both targets alone; control 1 exchanges a and b. It preserves the number of 1s in each basis string: 101 becomes 110, for example. In a superposition it preserves the probability distribution of that total, not necessarily a definite count. The gate is reversible.
 
 One construction uses CNOT from a to b, [Toffoli](/learn/toffoli/) from c and b to a, then CNOT from a to b again. A superposed control |+⟩ with target bits 01 produces equal amplitudes for 001 and 110, an entangled state. The direct and decomposed versions have the same amplitudes for all inputs. Try a target pair with unequal bits to see the change.
 
@@ -28,10 +29,11 @@ One construction uses CNOT from a to b, [Toffoli](/learn/toffoli/) from c and b 
 
 <Depth level="engineer">
 
-The controlled-SWAP matrix is $|0\rangle\langle0|\otimes I_4+|1\rangle\langle1|\otimes\mathrm{SWAP}$, so its square is identity. It also preserves the Hamming weight of every basis string, since it only permutes targets. Label control c and targets a,b. CNOT a→b, Toffoli (c,b)→a, CNOT a→b implements Fredkin; checking basis inputs proves the linear maps coincide.
+The controlled-SWAP matrix is $|0\rangle\langle0|\otimes I_4+|1\rangle\langle1|\otimes\mathrm{SWAP}$, so its square is identity. It also preserves the Hamming weight of every basis string, since it only permutes targets. Label control c and targets a,b. CNOT a→b, Toffoli (c,b)→a, CNOT a→b implements Fredkin; checking basis inputs proves the linear maps coincide. The original [Fredkin and Toffoli (1982)](https://gwern.net/doc/cs/hardware/1982-fredkin.pdf#page=9), Eq. (2), used control-on-zero; the modern control-on-one convention used here is obtained by applying X to the control before and after that gate.
 
 </Depth>
 
 <Lab title="Control a swap" intro="Try the direct operation and its three-operation decomposition, including a superposed control." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <GateLab id="fredkin" lab={lab} />
 </Lab>

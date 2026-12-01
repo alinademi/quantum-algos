@@ -1,6 +1,6 @@
 ---
 description: "Explore how a controlled operation can change the relative phase of its control without changing its target."
-answer: "A controlled unitary can transfer its target eigenvalue into the relative phase of the control, while leaving the target in its eigenstate."
+answer: "A controlled unitary can turn its target eigenstate’s eigenvalue into a relative phase of the control, while leaving the target in its eigenstate."
 myth:
   claim: "A controlled gate never changes its control qubit."
   truth: "With an eigenstate target, the eigenvalue becomes a relative phase on a superposed control."
@@ -8,11 +8,12 @@ myth:
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/phase-kickback.ts';
+import { lab, guess } from '../../lib/sims/phase-kickback.ts';
+import Guess from '../../components/stop/Guess.astro';
 
 <Depth level="kid">
 
-Imagine a device that splits a wave along two routes. One route leaves a second wave alone, while the other swaps the second wave’s two halves. Most shapes change, but if the halves are exact opposites, the swapped shape is just the original flipped upside down. That sign matters when the two routes join: their contributions can reinforce or cancel each other. The switch's wave has changed even though the second wave has kept its shape. This is the useful trick. Real quantum controls are not switches with definite positions, and the waves in the picture stand for numbers, not water.
+Imagine a device that splits a wave along two routes. One route leaves a second wave alone, while the other swaps the second wave’s two halves. Most shapes change, but if the halves are exact opposites, the swapped shape is just the original flipped upside down. That sign matters when the two routes join: their contributions can reinforce or cancel each other. The switch's wave has changed even though the second wave has kept its shape. This is the useful trick. To find a property of a secret yes-or-no rule, arrange the wave routes so their contributions agree or cancel according to the rule's answers. Real quantum controls are not switches with definite positions, and the waves in the picture stand for numbers, not water.
 
 </Depth>
 
@@ -24,12 +25,13 @@ Start the control in |+⟩ and the target in |−⟩. The [CNOT](/learn/cnot/) a
 
 <Depth level="engineer">
 
-If $U|u\rangle=e^{i\phi}|u\rangle$, then $C(U)(a|0\rangle+b|1\rangle)|u\rangle=(a|0\rangle+be^{i\phi}|1\rangle)|u\rangle$. H on a control initially in |+⟩ gives $p(1)=\sin^2(\phi/2)$. If the target is not an eigenstate, the control may become entangled with it. Only the control’s 1 term receives the eigenvalue, so it is a relative phase, not a global phase of the joint state. For an arbitrary initial control $a|0\rangle+b|1\rangle$, its X expectation after the controlled gate is $2\operatorname{Re}(a^*b\langle u|U|u\rangle)$. For a control initially in $|+\rangle$, as in the lab, this reduces to $\operatorname{Re}\langle u|U|u\rangle$, even for a non-eigenstate target.
+Let U be unitary, and let the control and target kets be normalized. If $U|u\rangle=e^{i\phi}|u\rangle$, then $C(U)(a|0\rangle+b|1\rangle)|u\rangle=(a|0\rangle+be^{i\phi}|1\rangle)|u\rangle$. The angle $\phi$ is in radians, modulo $2\pi$. H on a control initially in |+⟩ gives $p(1)=\sin^2(\phi/2)$. If the target is not an eigenstate, the control may become entangled with it. Only the control’s 1 term receives the eigenvalue, so it is a relative phase, not a global phase of the joint state. For an arbitrary initial control $a|0\rangle+b|1\rangle$, its X expectation after the controlled gate is $2\operatorname{Re}(a^*b\langle u|U|u\rangle)$. For a control initially in $|+\rangle$, as in the lab, this reduces to $\operatorname{Re}\langle u|U|u\rangle$, even for a non-eigenstate target.
 
-For an oracle $U_f|x,y\rangle=|x,y\oplus f(x)\rangle$, taking the target as |−⟩ gives $U_f|x,-\rangle=(-1)^{f(x)}|x,-\rangle$. The target remains separate while the input amplitudes acquire signs determined by f. Subsequent interference reveals properties of f without reading its individual values, as in [Cleve et al.](https://arxiv.org/abs/quant-ph/9708016). In phase estimation, controlled powers of U similarly accumulate multiples of its eigenphase.
+The lab identifies an eigenstate when $\left|\left|\langle u|U|u\rangle\right|-1\right|<10^{-12}$; this numerical test is for the finite menu of inputs, not an exact criterion for arbitrary approximate states. For a Boolean function $f$ with output in $\{0,1\}$ and target bit $y$, an oracle $U_f|x,y\rangle=|x,y\oplus f(x)\rangle$, taking the target as |−⟩ gives $U_f|x,-\rangle=(-1)^{f(x)}|x,-\rangle$. The target remains separate while the input amplitudes acquire signs determined by f. Subsequent interference reveals properties of f without reading its individual values, as in [Cleve et al., Eq. (1.2) and §§2–5](https://arxiv.org/abs/quant-ph/9708016). In phase estimation, controlled powers of U similarly accumulate multiples of its eigenphase.
 
 </Depth>
 
 <Lab title="Kick a phase back" intro="Choose a controlled gate and target state. Look for relative phase on the control before and after H." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <GateLab id="phase-kickback" lab={lab} />
 </Lab>

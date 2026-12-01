@@ -175,3 +175,24 @@ test('sample requires a nonnegative integer number of shots', () => {
   assert.deepEqual(q.sample([0,1],0,()=>{throw Error('no draw');}),[0,0]);
   assert.deepEqual(q.sample([0,1],2,()=>0.5),[0,2]);
 });
+
+test('exact cardinal and diagonal phases retain structural zeros and equal magnitudes', () => {
+  const a = Math.SQRT1_2;
+  const expected = [[1,0],[a,a],[0,1],[-a,a],[-1,0],[-a,-a],[0,-1],[a,-a]];
+  for (let k=-16;k<=16;k++) {
+    const [re,im] = expected[((k%8)+8)%8];
+    assert.deepEqual(q.expi(k*(Math.PI/4)), q.c(re,im));
+  }
+  assert.deepEqual(q.expi(Math.PI),q.c(-1));
+  assert.deepEqual(q.fromBloch(Math.PI,Math.PI/2),[q.c(0),q.c(0,1)]);
+  assert.deepEqual(q.fromBloch(Math.PI/2,Math.PI/2),[q.c(a),q.c(0,a)]);
+  const near=q.expi(Math.PI+1e-12);
+  assert.notEqual(near.im,0);
+  assert.ok(Math.abs(near.im)<2e-12);
+  assert.equal(q.draw([1e-32,1],()=>0),0);
+  // Large floating angles no longer carry exact octant information.
+  for (const k of [1e15, Number.MAX_SAFE_INTEGER, -1e15]) {
+    const t=k*Math.PI/4;
+    assert.deepEqual(q.expi(t),q.c(Math.cos(t),Math.sin(t)));
+  }
+});

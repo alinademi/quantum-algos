@@ -8,13 +8,14 @@ myth:
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/controlled-gates.ts';
+import Guess from '../../components/stop/Guess.astro';
+import { lab, guess } from '../../lib/sims/controlled-gates.ts';
 
 <Depth level="kid">
 
 Imagine a switch that decides whether a machine changes a second object. You can arrange it so the machine runs when the switch is on, or when it is off. The change might flip a token, turn an arrow or change the timing of a wave. The switch chooses which rule is applied, but the machine never reads it aloud.
 
-In the quantum version a wave describes the switch, and the rule changes the wave for the matching setting without recording which setting it was. Even complicated controlled changes can be assembled from simpler connections and local turns. The picture breaks because the switch does not have a hidden classical value, and even the switch’s own wave can change how it lines up.
+In the quantum version a wave describes the switch, and the rule changes the wave for the matching setting without recording which setting it was. One rule flips a mark and turns its wave timing by a quarter turn (in opposite directions for the two marks). Another leaves the marks in place but reverses the sign of the wave for marks 11. A third changes the timing of the 11 wave by any chosen angle. Build the sign change by mixing the two wave contributions of the second mark, doing the conditional flip, and mixing again. Build the quarter-turn flip by turning the second mark’s 1 contribution backward a quarter turn, doing the conditional flip, then turning it forward a quarter turn. To adjust the timing of 11 alone, turn each mark’s 1 contribution by half the angle, flip the second mark conditionally, turn its 1 contribution back by half the angle, then repeat the flip. To run a rule when the switch is off, flip the switch, do the usual rule, then flip it back. The picture breaks because the rule acts on a shared wave, not on a known switch value.
 
 </Depth>
 
@@ -22,7 +23,7 @@ In the quantum version a wave describes the switch, and the rule changes the wav
 
 A controlled gate applies a chosen operation to its target when the control is 1, and does nothing on the other branch. CZ negates the |11⟩ amplitude. CY applies Y, which exchanges target amplitudes and adds factors of i or −i. Controlled phase CP(φ) multiplies |11⟩ by a phase e^(iφ).
 
-Build CZ by H on the target, CNOT and H. Build CY by S†, CNOT and S on the target. For CP use half-angle phase gates and two CNOTs. To activate on 0, surround the ordinary controlled gate with X on its control. The lab compares complete matrices. Try |+⟩ on both wires: CX followed by H on the control gives 0, but C(−X) followed by H gives 1 when you measure the control.
+Build CZ by H on the target, CNOT and H. Build CY by S†, CNOT and S on the target. For CP, apply the phase gate P(φ/2) to both wires, CNOT, P(−φ/2) on the target, then CNOT again. For φ = 90°, the 11 amplitude gains a factor of i while the other three stay the same. To activate on 0, surround the ordinary controlled gate with X on its control. The lab compares complete matrices. Try |+⟩ on both wires: CX followed by H on the control gives 0, but C(−X) followed by H gives 1 when you measure the control.
 
 </Depth>
 
@@ -38,10 +39,11 @@ $B=R_Y(-\theta/2)R_Z(- (\phi+\lambda)/2)$,
 
 $C=R_Z((\lambda-\phi)/2)$.
 
-Then $ABC=I$, $AXBXC=V$. Apply C, [CNOT](/learn/cnot/), B, CNOT, A to the target, and the [phase gate](/learn/phase-gates/) $P(\gamma)$ on the control. This gives I when the control is 0 and U when it is 1.
+Then $ABC=I$, $AXBXC=V$ ([Barenco et al., Lemma 4.3](https://arxiv.org/abs/quant-ph/9503016)). Apply C, [CNOT](/learn/cnot/), B, CNOT, A to the target, and the [phase gate](/learn/phase-gates/) $P(\gamma)$ on the control. This gives I when the control is 0 and U when it is 1. Angles in the equations are in radians; the tool accepts degrees. Numerical matrix tests use a 10⁻⁹ tolerance per entry.
 
 </Depth>
 
 <Lab title="Decompose controlled gates" intro="Choose a named gate or general U angles, the control condition and inputs. Compare the CNOT decomposition to the direct matrix." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <GateLab id="controlled-gates" lab={lab} />
 </Lab>

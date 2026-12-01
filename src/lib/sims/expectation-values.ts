@@ -8,7 +8,7 @@
 //   (Wilde, Quantum Information Theory, 3.4.1; Nielsen and Chuang 2.2.5). Its spread is ΔA = sqrt(<A²> - <A>²).
 // - N shots on fresh copies are independent, so their average has mean <A> and standard deviation ΔA/√N.
 import { makeGuess } from '../guess.ts';
-import { X, Z, RY, abs2, draw, inner, ket0, ket1, matMul, matVec, minus, plus, type C, type Matrix, type State } from '../quantum.ts';
+import { X, Z, RY, abs2, draw, inner, ket0, ket1, matVec, minus, plus, type C, type Matrix, type State } from '../quantum.ts';
 
 export type Obs = 'Z' | 'X';
 /** One shot's result: an eigenvalue of the observable. */
@@ -77,8 +77,9 @@ export const expectation = (s: State, o: Obs): number => clean(sandwich(s, MATRI
 
 /** The spread of one shot: ΔA = sqrt(<A²> - <A>²). For Z and X, A² = I, so ΔA = sqrt(1 - <A>²). */
 export function spread(s: State, o: Obs): number {
-  const A = MATRIX[o], e = expectation(s, o);
-  return clean(Math.sqrt(Math.max(0, sandwich(s, matMul(A, A)).re - e * e)));
+  const e = expectation(s, o);
+  // A² = I; the state is normalized in the model, so use 1 rather than its rounded norm.
+  return clean(Math.sqrt(Math.max(0, 1 - e * e)));
 }
 
 /** The typical error of an average of n independent shots, its standard deviation ΔA/√n. It halves when n grows four times. */

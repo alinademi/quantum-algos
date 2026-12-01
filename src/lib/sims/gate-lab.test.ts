@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { basis, c, sample } from '../quantum.ts';
-import { sequence,product,ket,gate,describeState,stateDistribution,choice,defaults,measurementDistribution,stepDistribution,readoutLabel,distribution,alternateReadout,stepAmplitude,stepEstimate,fidelity } from './gate-lab.ts';
+import { sequence,product,ket,gate,describeState,stateDistribution,choice,defaults,measurementDistribution,stepDistribution,readoutLabel,distribution,alternateReadout,stepAmplitude,stepEstimate,fidelity,branch } from './gate-lab.ts';
 test('every circuit step retains the selected explicit start and carries its gate index',()=>{
  const steps=sequence(product('+','0'),[gate('X'),gate('X')]);
  assert.equal(steps[0].start,'|+⟩ |0⟩');
@@ -66,4 +66,12 @@ test('pure fidelity uses equal dimensions and rejects mismatched vectors',()=>{
  assert.equal(fidelity(basis(1,0),basis(1,1)),0);
  assert.throws(()=>fidelity(basis(1,0),basis(2,0)),RangeError);
  assert.throws(()=>fidelity(basis(2,0),basis(1,0)),RangeError);
+});
+
+test('conditional branch keeps a genuinely tiny positive probability', () => {
+  const b = branch([{re:1,im:0},{re:1e-14,im:0}],0,1)!;
+  assert.ok(b.p>0 && b.p<1e-24);
+  assert.equal(b.state[0].re,0);
+  assert.ok(Math.abs(b.state[1].re-1)<1e-12);
+  assert.equal(branch([{re:1,im:0},{re:0,im:0}],0,1),null);
 });

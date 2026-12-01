@@ -132,6 +132,14 @@ Rules:
 | bacciagaluppi-2025-decoherence | Bacciagaluppi | 2025 | The Role of Decoherence in Quantum Mechanics | Stanford Encyclopedia of Philosophy | Encyclopedia | University | - | - | https://plato.stanford.edu/entries/qm-decoherence/ | - |
 | backes-2021-axions | Backes et al. | 2021 | A quantum enhanced search for dark matter axions | Nature | Paper | Research | 10.1038/s41586-021-03226-7 | arXiv:2008.01853 | - | - |
 | bacon-2006-subsystem | Bacon | 2006 | Operator quantum error-correcting subsystems for self-correcting quantum memories | Physical Review A | Paper | Research | 10.1103/PhysRevA.73.012340 | arXiv:quant-ph/0506023 | - | - |
+| fredkin-1982-conservative | Fredkin and Toffoli | 1982 | Conservative Logic | International Journal of Theoretical Physics | Paper | Research | - | - | https://gwern.net/doc/cs/hardware/1982-fredkin.pdf#page=9 | Original active-low convention |
+| bennett-1973-reversibility | Bennett | 1973 | Logical Reversibility of Computation | IBM Journal of Research and Development | Paper | Research | 10.1147/rd.176.0525 | - | https://worrydream.com/refs/Bennett_1973_-_Logical_Reversibility_of_Computation.pdf#page=2 | - |
+| shi-2003-universality | Shi | 2003 | Both Toffoli and controlled-NOT need little help to do universal quantum computation | Quantum Information and Computation | Paper | Research | - | arXiv:quant-ph/0205115 | https://arxiv.org/abs/quant-ph/0205115 | 2002 preprint; journal 2003 |
+| claudon-2024-mcx | Claudon et al. | 2024 | Polylogarithmic-depth controlled-NOT gates without ancilla qubits | Nature Communications | Paper | Research | 10.1038/s41467-024-50065-x | arXiv:2312.13206 | https://arxiv.org/abs/2312.13206 | - |
+| kirchmair-2009-ion-entanglement | Kirchmair et al. | 2009 | Deterministic entanglement of ions in thermal states of motion | New Journal of Physics | Paper | Research | 10.1088/1367-2630/11/2/023002 | arXiv:0810.0670 | https://arxiv.org/abs/0810.0670 | Sections 2–4 |
+| sheldon-2016-cr | Sheldon et al. | 2016 | Procedure for systematically tuning up cross-talk in the cross-resonance gate | Physical Review A | Paper | Research | 10.1103/PhysRevA.93.060302 | arXiv:1603.04821 | https://arxiv.org/abs/1603.04821 | Fig. 1 |
+| ibm-ecr-convention | IBM | - | ECRGate | Qiskit API reference | Documentation | University | - | - | https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.ECRGate | Matrix convention only |
+| bipm-si-constants | BIPM | - | SI defining constants | BIPM | Standard | University | - | - | https://www.bipm.org/en/measurement-units/si-defining-constants | Exact Boltzmann constant |
 | barenco-1995-elementary | Barenco et al. | 1995 | Elementary gates for quantum computation | Physical Review A | Paper | Research | 10.1103/PhysRevA.52.3457 | arXiv:quant-ph/9503016 | - | - |
 | barker-2025-cswp39 | Barker et al. | 2025 | Considerations for Achieving Crypto Agility: Strategies and Practices | National Institute of Standards and Technology | Standard | University | 10.6028/NIST.CSWP.39 | - | https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39.pdf | - |
 | barry-2020-nv | Barry et al. | 2020 | Sensitivity optimization for NV-diamond magnetometry | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.92.015004 | arXiv:1903.08176 | - | - |
@@ -189,7 +197,7 @@ Rules:
 | bruzewicz-2019-ions | Bruzewicz et al. | 2019 | Trapped-ion quantum computing: Progress and challenges | Applied Physics Reviews | Review | Graduate | 10.1063/1.5088164 | arXiv:1904.04178 | - | - |
 | brownnutt-2015-heating | Brownnutt et al. | 2015 | Ion-trap measurements of electric-field noise near surfaces | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.87.1419 | arXiv:1409.6572 | https://arxiv.org/abs/1409.6572 | Cited in noise-sources, Section II.C.1, equations 11 and 12 |
 | budker-2007-magnetometry | Budker and Romalis | 2007 | Optical magnetometry | Nature Physics | Review | Graduate | 10.1038/nphys566 | arXiv:physics/0611246 | - | - |
-| buhrman-2001-fingerprinting | Buhrman et al. | 2001 | Quantum Fingerprinting | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.87.167902 | arXiv:quant-ph/0102001 | - | - |
+| buhrman-2001-fingerprinting | Buhrman et al. | 2001 | Quantum Fingerprinting | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.87.167902 | arXiv:quant-ph/0102001 | https://arxiv.org/abs/quant-ph/0102001 | - |
 | buhrman-2014-position | Buhrman et al. | 2014 | Position-Based Quantum Cryptography: Impossibility and Constructions | SIAM Journal on Computing | Paper | Research | 10.1137/130913687 | arXiv:1009.2490 | - | - |
 | burkard-2023-spin | Burkard et al. | 2023 | Semiconductor spin qubits | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.95.025003 | arXiv:2112.08863 | - | - |
 | cai-2023-mitigation | Cai et al. | 2023 | Quantum error mitigation | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.95.045005 | arXiv:2210.00921 | - | - |
@@ -1115,46 +1123,51 @@ Rules:
 | bell-states | zwiebach-2013-805 | Tensor product notes, Section 3, Bell basis states | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/ffe665c0cba2eae19a83e88dec42925c_MIT8_05F13_Chap_08.pdf#page=9 |
 | controlled-gates | watrous-2025-understanding | Multiple systems: Controlled-unitary operations | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information#controlled-unitary-operations |
 | controlled-gates | wilde-qit | Section 3.5.3, Controlled Gates | https://arxiv.org/abs/1106.1445 |
+| controlled-gates | barenco-1995-elementary | Lemmas 4.3 and 5.1–5.2, controlled gates | https://arxiv.org/abs/quant-ph/9503016 |
 | toffoli | watrous-2025-understanding | Classical computations on quantum computers: Toffoli gates | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/simulating-classical-computations#toffoli-gates |
 | toffoli | watrous-2025-understanding | Multiple systems: The swap operation | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information#the-swap-operation |
-| toffoli | dewolf-notes | Section 2.1.2, Quantum circuits | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=26 |
-| fredkin | aaronson-2018-qclec | Section 16.2.1, Classical Universality (Fredkin gate) | https://www.scottaaronson.com/qclec.pdf#page=126 |
+| toffoli | shi-2003-universality | Section 3, Theorem 1; universality | https://arxiv.org/abs/quant-ph/0205115 |
+| fredkin | aaronson-2018-qclec | Section 16.2.1, modern active-high Fredkin gate | https://www.scottaaronson.com/qclec.pdf#page=128 |
+| fredkin | fredkin-1982-conservative | Section 2.4, Eq. (2), Fig. 2; original active-low convention | https://gwern.net/doc/cs/hardware/1982-fredkin.pdf#page=9 |
 | multi-controlled | barenco-1995-elementary | Section 7, n-Bit Networks | https://arxiv.org/abs/quant-ph/9503016 |
+| multi-controlled | claudon-2024-mcx | Results, Propositions 1–3; distinct cost models | https://arxiv.org/abs/2312.13206 |
 | two-qubit-gates | krantz-2019-guide | Sections IV.E and IV.G, iSWAP and cross-resonance interactions | https://arxiv.org/abs/1904.06560 |
 | two-qubit-gates | sorensen-1999-ions | Full paper, trapped-ion entangling gate | https://arxiv.org/abs/quant-ph/9810039 |
 | two-qubit-gates | foxen-2020-fsim | Full paper, fSim gate family | https://arxiv.org/abs/2001.08343 |
-| circuit-identities | dewolf-notes | Section 20.2, Clifford circuits | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=186 |
-| circuit-identities | wilde-qit | Section 3.3.4, Hadamard Gate | https://arxiv.org/abs/1106.1445 |
+| circuit-identities | dewolf-notes | Section 20.2, Clifford circuits | https://arxiv.org/pdf/1907.09415v6#page=186 |
+| circuit-identities | wilde-qit | Section 3.3.4, Hadamard Gate | https://markwilde.com/qit-notes.pdf#page=80 |
 | phase-kickback | watrous-2025-understanding | Deutsch's algorithm: Further remarks on the phase kickback | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-algorithm#further-remarks-on-the-phase-kickback |
 | phase-kickback | watrous-2025-understanding | Phase estimation procedure: Using the phase kickback | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-procedure#using-the-phase-kickback |
+| phase-kickback | cleve-1997-revisited | Section 1 Eq. (1.2), sections 2–5 | https://arxiv.org/abs/quant-ph/9708016 |
 | mid-circuit | watrous-2025-understanding | Measuring computational cost: The principle of deferred measurement | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/measuring-computational-cost#the-principle-of-deferred-measurement |
-| mid-circuit | corcoles-2021-dynamic | Full paper | https://arxiv.org/abs/2102.01682 |
+| mid-circuit | corcoles-2021-dynamic | Figs. 1–4, dynamic circuits on superconducting qubits | https://arxiv.org/abs/2102.01682 |
 | deferred-measurement | watrous-2025-understanding | Measuring computational cost: The principle of deferred measurement | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/measuring-computational-cost#the-principle-of-deferred-measurement |
 | deferred-measurement | vazirani-2009-cs294 | Lecture 2, Section 2, The Principle of Safe Storage | https://people.eecs.berkeley.edu/~vazirani/s09quantum/notes/lecture2.pdf#page=2 |
 | parity-measurement | watrous-2025-understanding | Repetition code revisited: Pauli observables for the repetition code | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/repetition-code-revisited#pauli-observables-for-the-repetition-code |
 | parity-measurement | watrous-2025-understanding | Repetition codes: Bit-flip errors | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes#bit-flip-errors |
 | hadamard-test | childs-notes | Section 16.1, The Hadamard test | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=75 |
-| hadamard-test | watrous-2025-understanding | Pauli observables: Nondestructive implementation through phase estimation | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/pauli-operations-and-observables#nondestructive-implementation-through-phase-estimation |
+| hadamard-test | cleve-1997-revisited | Section 1, Eq. (1.2) and Fig. 2 | https://arxiv.org/abs/quant-ph/9708016 |
 | swap-test | dewolf-notes | Section 16.6, Example 4: Quantum fingerprinting (SWAP-test) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=151 |
 | swap-test | childs-notes | Section 15.3, The swap test | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=73 |
-| swap-test | buhrman-2001-fingerprinting | Full paper | https://arxiv.org/abs/quant-ph/0102001 |
+| swap-test | buhrman-2001-fingerprinting | Section 3, pp. 3–4, Fig. 1 | https://arxiv.org/abs/quant-ph/0102001 |
 | reversible | watrous-2025-understanding | Classical computations on quantum computers | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/simulating-classical-computations |
-| reversible | vazirani-2004-cs294 | Lecture 5, Section 1, Reversible Computation | https://people.eecs.berkeley.edu/~vazirani/f04quantum/notes/lec5/lec5.pdf#page=1 |
-| reversible | aaronson-2018-qclec | Section 16.2.1, Classical Universality (reversible gates) | https://www.scottaaronson.com/qclec.pdf#page=126 |
+| reversible | landauer-1961-heat | Section 4, reset heat bound | https://www.cpt.univ-mrs.fr/~verga/pdfs/Landauer-1961uq.pdf#page=5 |
+| reversible | bennett-1973-reversibility | Forward, copy, reverse computation, p. 526 | https://worrydream.com/refs/Bennett_1973_-_Logical_Reversibility_of_Computation.pdf#page=2 |
 | oracles | watrous-2025-understanding | The query model of computation: Query gates | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/query-model-of-computation#query-gates |
 | oracles | watrous-2025-understanding | Description of Grover's algorithm: Phase query gates | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/grover-algorithm/grover-algorithm-description#phase-query-gates |
-| oracles | cuffaro-2024-quantcomp | Section 3.1.1, Oracles | https://plato.stanford.edu/entries/qt-quantcomp/#Orac |
-| quantum-parallelism | dewolf-notes | Section 2.3, Quantum parallelism | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=28 |
-| quantum-parallelism | cuffaro-2024-quantcomp | Section 5.1.1, The Debate over Parallelism and Many Worlds | https://plato.stanford.edu/entries/qt-quantcomp/#DebaOverParaManyWorl |
+| oracles | cleve-1997-revisited | Section 3, Eq. (3.4), phase kickback | https://arxiv.org/abs/quant-ph/9708016 |
+| quantum-parallelism | dewolf-notes | Section 2.3, Quantum parallelism | https://arxiv.org/pdf/1907.09415v6#page=28 |
+| quantum-parallelism | holevo-1973-bound | Section 3, information bound | https://m.mathnet.ru/php/getFT.phtml?jrnid=ppi&option_lang=eng&paperid=903&what=fullt#page=7 |
+| quantum-parallelism | cleve-1997-revisited | Section 2, exact Deutsch circuit | https://arxiv.org/abs/quant-ph/9708016 |
 | ancillas | childs-notes | Section 1.3, Universal gate sets (ancilla qubits) | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=10 |
 | ancillas | aaronson-2018-qclec | Section 4.2, Quantum Circuit Notation (ancilla qubits) | https://www.scottaaronson.com/qclec.pdf#page=29 |
 | ancillas | watrous-2025-understanding | Classical computations on quantum computers: Cleaning up the garbage | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/simulating-classical-computations#cleaning-up-the-garbage |
 | uncomputation | watrous-2025-understanding | Classical computations on quantum computers: Cleaning up the garbage | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/simulating-classical-computations#cleaning-up-the-garbage |
 | uncomputation | aaronson-2018-qclec | Section 17.2, Quantum Garbage Collection | https://www.scottaaronson.com/qclec.pdf#page=135 |
-| uncomputation | childs-notes | Section 1.4, Reversible computation | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=10 |
-| quantum-arithmetic | vedral-1996-arithmetic | Full paper | https://arxiv.org/abs/quant-ph/9511018 |
-| quantum-arithmetic | cuccaro-2004-adder | Full paper | https://arxiv.org/abs/quant-ph/0410184 |
-| quantum-arithmetic | draper-2000-adder | Fourier-based addition | https://arxiv.org/abs/quant-ph/0008033 |
+| uncomputation | bennett-1973-reversibility | Forward, copy, reverse computation, p. 526 | https://worrydream.com/refs/Bennett_1973_-_Logical_Reversibility_of_Computation.pdf#page=2 |
+| quantum-arithmetic | vedral-1996-arithmetic | Section II.A, carry workspace | https://arxiv.org/abs/quant-ph/9511018 |
+| quantum-arithmetic | cuccaro-2004-adder | Section 2, Figs. 1–4 | https://arxiv.org/abs/quant-ph/0410184 |
+| quantum-arithmetic | draper-2000-adder | Sections 3 and 5, Fourier-based addition | https://arxiv.org/abs/quant-ph/0008033 |
 | universal | dewolf-notes | Section 2.2, Universality of various sets of elementary gates | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=28 |
 | universal | aaronson-2018-qclec | Section 16.2.2, Quantum Universality | https://www.scottaaronson.com/qclec.pdf#page=128 |
 | universal | childs-notes | Section 1.3, Universal gate sets | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=10 |

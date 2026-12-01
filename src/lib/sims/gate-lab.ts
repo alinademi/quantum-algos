@@ -90,7 +90,7 @@ export const rotation = (axis: string, degrees: string | number, wire = 0) => {
 };
 export function apply(state: State, o: Op): State {
   const n = Math.log2(state.length), k = o.wires.length, d = 2 ** k;
-  if (!Number.isInteger(n) || new Set(o.wires).size !== k || o.wires.some(w => !Number.isInteger(w) || w < 0 || w >= n) || o.matrix.length !== d || o.matrix.some(r => r.length !== d)) throw Error('invalid gate wires or matrix');
+  if (!Number.isInteger(n) || n < 1 || n > 30 || new Set(o.wires).size !== k || o.wires.some(w => !Number.isInteger(w) || w < 0 || w >= n) || o.matrix.length !== d || o.matrix.some(r => r.length !== d)) throw Error('invalid gate wires or matrix');
   const masks = o.wires.map(w => 2 ** (n - w - 1));
   const mask = masks.reduce((a, b) => a | b, 0);
   const offset = (i: number) => masks.reduce((v, m, j) => v | (i & (1 << (k - j - 1)) ? m : 0), 0);
@@ -121,8 +121,8 @@ export function branch(s: State, wire: number, outcome: number): { p: number; st
   const mask = 1 << (Math.log2(s.length) - wire - 1);
   const kept = s.map((a, i) => +!!(i & mask) === outcome ? a : c(0));
   const p = kept.reduce((v, a) => v + abs2(a), 0);
-  // Treat roundoff-only branches in these finite-angle demonstrations as zero.
-  return p < 1e-24 ? null : { p, state: kept.map(a => scale(a, 1 / Math.sqrt(p))) };
+  // A genuinely small positive branch is still possible.
+  return p === 0 ? null : { p, state: kept.map(a => scale(a, 1 / Math.sqrt(p))) };
 }
 export function mixture(branches: { p: number; state: State }[]): number[] {
   const out = branches[0].state.map(() => 0);
@@ -133,7 +133,7 @@ export function mixture(branches: { p: number; state: State }[]): number[] {
 const endpointProbability = (p:number) => p < 0 && p >= -1e-12 ? 0 : p > 1 && p <= 1+1e-12 ? 1 : p;
 export const distribution = (title: string, note: string, labels: string[], p: number[], rows?: Row[], measuredWires?: number[]): Step => ({ title, note, distribution: { labels, p: p.map(endpointProbability) }, rows, ...(measuredWires ? {measuredWires} : {}) });
 export const densityRows = (s: State): Row[] => matrixRows(s.map(a => s.map(b => mul(a, conj(b)))));
-export const phaseRotation = (p: Matrix, theta: number): Matrix => p.map((r, i) => r.map((x, j) => add(c(i === j ? Math.cos(theta) : 0), mul(c(0, -Math.sin(theta)), x))));
+export const phaseRotation = (p: Matrix, theta: number): Matrix => { const h = expi(theta); return p.map((r, i) => r.map((x, j) => add(c(i === j ? h.re : 0), mul(c(0, -h.im), x)))); };
 /** Squared pure-state fidelity F = |⟨ψ|φ⟩|², for normalized states of equal dimension. */
 export const fidelity = (a: State, b: State): number => abs2(inner(a,b));
 export const matrixGap = (a: Matrix, b: Matrix): number => Math.max(...a.flatMap((r, i) => r.map((v, j) => abs(sub(v, b[i][j])))));

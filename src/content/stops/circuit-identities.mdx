@@ -3,16 +3,17 @@ description: "Try equivalent gate sequences and a counterexample that agrees on 
 answer: "Circuit identities are replacements of gate sequences that implement the same operation, sometimes up to a stated global phase."
 myth:
   claim: "Two circuits that agree on one input are equivalent."
-  truth: "They must agree as linear maps on a complete basis, with global phase handled consistently."
+  truth: "They must agree on a complete basis with one common global phase, not separate phases for different inputs. Even that phase matters if the operation is applied under quantum control."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/circuit-identities.ts';
+import { lab, guess } from '../../lib/sims/circuit-identities.ts';
+import Guess from '../../components/stop/Guess.astro';
 
 <Depth level="kid">
 
-Imagine two instruction cards for moving a toy. One says turn left twice and then right twice. The other says do nothing. The two cards always have the same effect if those turns undo each other. You can replace one card with the other and save work.
+Imagine two instruction cards for moving a toy. One says turn left twice and then right twice. The other says do nothing. The two cards always have the same effect if those turns undo each other. You can replace one card with the other and save work. In a quantum circuit, two equal controlled flips cancel. A wave sign change that acts when both labels are one works the same if you swap the labels. A mixing step on both wires before and after a controlled flip reverses its control arrow. Putting that mixing step before and after a plain flip makes a sign change instead. Two mixing steps also cancel.
 
 But two different cards might happen to give the same answer for one toy position and not for another. Check every input, and for quantum instructions check the amplitudes and their phases too. The picture breaks because a real quantum circuit acts on a joint wave of possibilities, not just on a list of positions. Equal measured odds alone do not establish that two instructions are equivalent.
 
@@ -20,7 +21,7 @@ But two different cards might happen to give the same answer for one toy positio
 
 <Depth level="student">
 
-Circuit identities let us replace a sequence by another with the same operation. H X H equals Z. Two CNOTs on the same wires cancel. CZ is symmetric between its two wires. H on both wires before and after a CNOT reverses the direction of the control.
+Circuit identities let us replace a sequence by another with the same operation. H X H equals Z. Two H gates cancel. Two CNOTs on the same wires cancel. CZ is symmetric between its two wires. H on both wires before and after a CNOT reverses the direction of the control.
 
 To prove a replacement, compare the complete matrices, not one selected input. For example Z and I agree exactly on |0⟩, but Z turns |+⟩ into |−⟩. Z and I give the same 0/1 odds on every input, yet are not the same gate. On |1⟩ they differ only by an invisible global sign. The lab compares both gate counts, amplitude differences, and the full matrices. Apply H then measure to distinguish the outputs on |+⟩.
 
@@ -35,5 +36,6 @@ For [controlled gates](/learn/controlled-gates/), CZ is diagonal with entries $(
 </Depth>
 
 <Lab title="Test a circuit rewrite" intro="Compare gate counts and full matrices. For Z vs I, change q0 to 0, 1 and + to distinguish exact agreement from agreement up to phase." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <GateLab id="circuit-identities" lab={lab} />
 </Lab>

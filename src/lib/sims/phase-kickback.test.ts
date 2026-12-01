@@ -35,3 +35,27 @@ test('general control X expectation includes its initial off-diagonal coherence'
  const controlZero=q.tensor(q.ket0(),q.ket0());
  close(q.inner(controlZero,q.matVec(q.kron(q.X,q.I),controlZero)).re,0);
 });
+
+import { guess } from './phase-kickback.ts';
+test('independent scalar amplitude and eigenphase checks for every menu setting',()=>{
+ const r=Math.SQRT1_2;
+ const named:Record<string,[number,number]>={'0':[1,0],'1':[0,1],'+':[r,r],'−':[r,-r]};
+ for(const mode of ['X','P'])for(const [eigen,[u,v]] of Object.entries(named))for(const angle of ['0','45','90','180']){
+  const phi=+angle*Math.PI/180;
+  const [w0,w1]=mode==='X'?[v,u]:[u,v*Math.cos(phi)];
+  const z=mode==='X'?0:v*Math.sin(phi);
+  const steps=run('phase-kickback',{mode,eigen,angle});
+  state(steps[1].state!,[q.c(r*u),q.c(r*v),q.c(r*w0),q.c(r*w1,r*z)]);
+  state(steps[2].state!,[q.c((u+w0)/2),q.c((v+w1)/2,z/2),q.c((u-w0)/2),q.c((v-w1)/2,-z/2)]);
+  const isEigen=mode==='X'?(eigen==='+'||eigen==='−'):(angle==='0'||eigen==='0'||eigen==='1');
+  assert.equal(steps[1].rows!.find(row=>row.label==='Target eigenstate?')!.value,isEigen?'Yes':'No');
+  const expected=((u-w0)**2+(v-w1)**2+z*z)/4;
+  close(probability(steps[2].state!,0),expected);
+  if(isEigen){
+   const phase=mode==='X'?(eigen==='−'?180:0):eigen==='1'?+angle:0;
+   assert.match(steps[1].rows!.find(row=>row.label==='Control before H')!.value,new RegExp('φ = '+phase+'°$'));
+   close(value(steps[2],'p(control = 1) = sin²(φ/2)'),expected,1e-6);
+  }else close(value(steps[2],'p(control = 1) = (1 − Re⟨u|U|u⟩)/2'),expected,1e-6);
+ }
+ assert.equal(guess.choices[guess.answer],'100%');
+});

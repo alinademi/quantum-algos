@@ -8,11 +8,12 @@ myth:
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/parity-measurement.ts';
+import { lab, guess } from '../../lib/sims/parity-measurement.ts';
+import Guess from '../../components/stop/Guess.astro';
 
 <Depth level="kid">
 
-Imagine two cards inside a special box. A helper reports only whether the cards match, without showing either card. If the answer is yes, you cannot tell whether both cards show zero or both show one. In a quantum experiment that distinction is more than missing knowledge: the two possibilities can still contribute together to a wave. They can still cancel or reinforce in a later experiment. Reading both cards would give too much information and ruin that ability. The picture breaks because ordinary hidden cards already have definite faces; the quantum description uses amplitudes for the possible paired results.
+Imagine two cards inside a special box. A helper reports only whether the cards match, without showing either card. If the answer is yes, that answer alone does not tell you whether both cards show zero or both show one. If you already know one card, though, you can work out the other. In a quantum experiment that distinction is more than missing knowledge: the two possibilities can still contribute together to a wave. They can still cancel or reinforce in a later experiment. Reading both cards would give too much information and ruin that ability. The picture breaks because ordinary hidden cards already have definite faces; the quantum description uses amplitudes for the possible paired results.
 
 </Depth>
 
@@ -24,10 +25,11 @@ Prepare a helper in |0⟩. Apply [CNOT](/learn/cnot/) from each data wire into t
 
 <Depth level="engineer">
 
-The observable is $Z\otimes Z$, with projectors $P_+=(I+ZZ)/2$ and $P_-=(I-ZZ)/2$. The two CNOTs map $|a,b,0\rangle$ to $|a,b,a\oplus b\rangle$. Helper outcome 0 has eigenvalue +1; 1 has eigenvalue −1. The post-measurement state preserves superpositions within the corresponding subspace. Measuring both data qubits separately is a finer measurement. For $|++\rangle$, each outcome of the parity-only measurement yields a Bell state with XX expectation +1. Recording both Z values instead makes each parity-conditioned data state diagonal in Z, with XX expectation 0. The same parity check reads the bit-flip code syndrome without measuring the encoded data values (N&C 10.1.1).
+The observable is $Z\otimes Z$, with projectors $P_+=(I+ZZ)/2$ and $P_-=(I-ZZ)/2$. The two CNOTs map $|a,b,0\rangle$ to $|a,b,a\oplus b\rangle$. Helper outcome 0 has eigenvalue +1; 1 has eigenvalue −1. For a normalized input density matrix $\rho$, the ideal branch has probability $p_\pm=\operatorname{tr}(P_\pm\rho)$ and state $P_\pm\rho P_\pm/p_\pm$ when this probability is nonzero. This particular helper circuit preserves superpositions within the corresponding subspace. The result does not record individual bit labels, but prior knowledge of either bit can reveal the other. Measuring both data qubits separately is a finer measurement. For $|++\rangle$, each outcome of the parity-only measurement yields a Bell state with XX expectation +1. Recording both Z values instead makes each parity-conditioned data state diagonal in Z, with XX expectation 0. The same parity check reads the bit-flip code syndrome without measuring the encoded data values ([Watrous, Pauli observables for the repetition code](https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/repetition-code-revisited#pauli-observables-for-the-repetition-code)).
 
 </Depth>
 
 <Lab title="Measure only parity" intro="Follow the two CNOTs, measure the helper, then switch conditional readout to X to sample the surviving XX correlation. Compare with recording both Z values separately." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <GateLab id="parity-measurement" lab={lab} />
 </Lab>

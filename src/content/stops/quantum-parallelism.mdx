@@ -1,18 +1,19 @@
 ---
 description: "Explore how one quantum query acts once on a superposition of inputs, yet a standard-basis measurement returns just one input-output pair."
-answer: "One coherent oracle call can evaluate a function on a superposition of inputs, but a measurement does not reveal every value."
+answer: "One coherent oracle call can evaluate a function on a superposition of inputs, but computational-basis measurement returns only one pair, not a general truth table."
 myth:
   claim: "Quantum parallelism means reading all function outputs in a single shot."
-  truth: "A basis measurement reveals one input-output pair; an algorithm must use interference to extract useful global information."
+  truth: "A basis measurement reveals one input-output pair. Simply reading the queried register is like classical random sampling; quantum query advantages use coherent effects such as interference."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/quantum-parallelism.ts';
+import Guess from '../../components/stop/Guess.astro';
+import { lab, guess } from '../../lib/sims/quantum-parallelism.ts';
 
 <Depth level="kid">
 
-Imagine asking a secret box many questions, each with its own amplitude, in one wave. The box changes the wave so that each question is linked to its answer. You cannot pull out a list containing all the answers. Reading the wave once gives you only one question and its answer. Ask again with a freshly prepared wave and you may get a different pair.
+Imagine asking a secret box many questions, each with its own amplitude, in one wave. The box changes the wave so that each question is linked to its answer. In general you cannot pull out a list containing all the answers from one query. Reading the wave once gives you only one question and its answer. Ask again with a freshly prepared wave and you may get a different pair.
 
 What makes this useful is that waves can be brought together afterward so their contributions reinforce or cancel. The picture breaks here: a quantum box does not answer many separate classical callers. It acts on one shared quantum state.
 
@@ -22,18 +23,19 @@ What makes this useful is that waves can be brought together afterward so their 
 
 Prepare two input qubits with equal amplitudes for the four bit strings and a target in |0⟩. A single [oracle](/learn/oracles/) call links each input to the function value, preserving the four amplitudes. A standard-basis measurement gives one input-output pair selected at random, each with chance 1/4. A fresh preparation is needed for each shot.
 
-The truth table in this tool is supplied by the simulator for comparison, not read out of the quantum state. Changing the initial [multi-qubit state](/learn/multi-qubit/) changes the odds. An algorithm needs additional gates that make the contributions interfere in a useful way; merely querying a superposition is not a speedup.
+The truth table in this tool is supplied by the simulator for comparison, not read out of the quantum state. Changing the initial [multi-qubit state](/learn/multi-qubit/) changes the odds. Simply measuring these pairs gives the same distribution as sampling a classical input and evaluating the function. A quantum query advantage can come from using coherent interference before measurement; just querying a superposition does not establish one.
 
 </Depth>
 
 <Depth level="engineer">
 
-For a uniform input on n qubits, $U_f 2^{-n/2}\sum_x|x,0\rangle=2^{-n/2}\sum_x|x,f(x)\rangle$. Measuring in the computational basis yields each pair with probability $2^{-n}$. The [Holevo bound](/learn/holevo-bound/) limits the accessible classical information encoded in an ensemble of n-qubit states to at most n bits without a shared entanglement resource, not one bit per basis amplitude.
+For a uniform input on n qubits, $U_f 2^{-n/2}\sum_x|x,0\rangle=2^{-n/2}\sum_x|x,f(x)\rangle$. Measuring in the computational basis yields each pair with probability $2^{-n}$. The [Holevo bound](/learn/holevo-bound/) limits the accessible classical information encoded in an ensemble of n-qubit states to at most n bits without a shared entanglement resource, not one bit per basis amplitude. Count all qubits in the encoding: the joint oracle register above contains n input qubits plus the output qubit.
 
-In [Deutsch's algorithm](/learn/deutsch/), use a one-bit input in |+⟩ and a target in |−⟩. [Phase kickback](/learn/phase-kickback/) makes the input proportional to $(-1)^{f(0)}|0\rangle+(-1)^{f(1)}|1\rangle$. H followed by measurement returns $f(0)\oplus f(1)$ exactly from one ideal query. The result is a property of the function, not a list of outputs. This is how interference leverages quantum parallelism.
+In the exact modern form of [Deutsch's algorithm](/learn/deutsch/), use a one-bit input in |+⟩ and a target in |−⟩. [Phase kickback](/learn/phase-kickback/) makes the input proportional to $(-1)^{f(0)}|0\rangle+(-1)^{f(1)}|1\rangle$. H followed by measurement returns $f(0)\oplus f(1)$ exactly from one ideal query. The result is a property of the function, not a list of outputs. This is how interference leverages quantum parallelism. Deutsch's 1985 original had an inconclusive outcome; [Cleve et al., section 2](https://arxiv.org/abs/quant-ph/9708016) gave the exact refinement (1997 preprint, 1998 publication). Under classical black-box access, exact parity requires two queries: one leaves the other bit undetermined. This comparison counts queries, not runtime.
 
 </Depth>
 
 <Lab title="Query on a superposition" intro="Prepare each input in 0, 1 or +, and run shots on the resulting register." model={["Exact simulation", "Sampled from ideal model"]} notShown="A speedup-producing interference step or synthesis of the coherent oracle. A single oracle call is not one elementary gate, and measuring does not return the classical function table.">
+  <Guess {...guess} />
   <GateLab id="quantum-parallelism" lab={lab} />
 </Lab>

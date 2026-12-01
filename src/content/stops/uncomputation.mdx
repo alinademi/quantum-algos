@@ -3,36 +3,39 @@ description: "Compare interference with and without reversing a temporary comput
 answer: "Uncomputation reverses a temporary coherent computation to return its workspace to the required initial state while retaining the desired result."
 myth:
   claim: "Resetting scratch is the same as uncomputing it."
-  truth: "Resetting an entangled helper leaves the data mixed. In this experiment P(00) stays 5/8, rather than returning to 1."
+  truth: "Resetting an entangled helper alone, without feedback, leaves the data mixed. In this ideal circuit P(00) stays 5/8, rather than returning to 1."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import JunkInterference from '../../components/tools/JunkInterference.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/uncomputation.ts';
+import Guess from '../../components/stop/Guess.astro';
+import { lab, guess, circuitGuess } from '../../lib/sims/uncomputation.ts';
 
 <Depth level="kid">
 
-Imagine a puzzle with a temporary note that identifies which route a wave contribution came from. You can use the note to do something useful, but if the routes later join, leaving that distinguishing record behind can spoil their cancellation. Instead undo the instructions that wrote the note, after using the needed information. The workspace returns to its original state while the desired change remains. Now the contributions can combine correctly. In the lab, clearing the note makes the desired result certain, whereas leaving it reduces that chance. The picture breaks because the record is a quantum helper; simply throwing away a real note is not the same as reversing its creation.
+Imagine a puzzle with a temporary note that identifies which route a wave contribution came from. You can use the note to do something useful, but if the routes later join, leaving that distinguishing record behind can spoil their cancellation. Instead undo the instructions that wrote the note, after using the needed information. For example, if two switches are both on, write a 1 in a spare note, copy it to a blank answer note, then reverse the writing instructions on the spare note. You keep the original switches and the answer. The workspace returns to its original state while the desired change remains. Now the contributions can combine correctly. In the lab, clearing the note makes the desired result certain, whereas leaving it reduces that chance. The picture breaks because the record is a quantum helper; simply throwing away a real note is not the same as reversing its creation.
 
 </Depth>
 
 <Depth level="student">
 
-Compute a Boolean AND of two |+⟩ inputs into a clean [ancilla](/learn/ancillas/) q2 using Toffoli. CNOT into q3, prepared in |−⟩, changes the sign of the 11 contribution by kickback. Apply Toffoli again to clear q2, then CZ and H on both inputs. With q2 restored, the two signs cancel and both input wires end in 0 with certainty. Without the inverse, q2 remains entangled with the inputs, spoiling [interference](/learn/interference/): the chance of 00 is only 5/8. This is the quantum version of [reversible computing](/learn/reversible/): compute, use or copy the result, then undo the temporary work.
+Compute a Boolean AND of two |+⟩ inputs into a clean [ancilla](/learn/ancillas/) q2 using Toffoli. CNOT into q3, prepared in |−⟩, changes the sign of the 11 contribution by kickback. Apply Toffoli again to clear q2, then CZ and H on both inputs. With q2 restored, the two signs cancel and both input wires end in 0 with certainty. Without the inverse, q2 remains entangled with the inputs, spoiling [interference](/learn/interference/): the chance of 00 is only 5/8. This is the quantum version of [reversible computing](/learn/reversible/): compute, use or copy the result, then undo the temporary work. For definite input 11, compute AND into scratch started at 0, copy the resulting 1 into a separate blank output bit with CNOT, then apply Toffoli again to restore scratch to 0 while the copied 1 remains.
 
 </Depth>
 
 <Depth level="engineer">
 
-Bennett's compute-copy-uncompute construction maps $|x,0,0\rangle$ to $|x,0,f(x)\rangle$ by compute $U_f$, XOR the output label, and apply $U_f^\dagger$. XOR copies orthogonal labels, not arbitrary unknown states. Here q3 starts in |−⟩ instead, so the copy step kicks back $(-1)^{ab}$. After uncomputation CZ cancels that phase and H on each data wire yields 00. Without cleanup the scratch retains the AND record, leaving the reduced input state mixed. After CZ and H, the probability of 00 is $(3/4)^2+(1/4)^2=5/8$, from the two orthogonal scratch records. Discarding the scratch cannot recover interference.
+[Bennett's compute-copy-uncompute construction](https://worrydream.com/refs/Bennett_1973_-_Logical_Reversibility_of_Computation.pdf#page=2) preserves classical basis labels. Let $W|x,0\rangle=|x,g(x),f(x)\rangle$, where the blank workspace contains room for junk and result. Copy the result by XOR into separate blank wires outside W, then apply $W^\dagger$ to the original wires. This gives $|x,0,f(x)\rangle$ with the workspace cleared. XOR copies orthogonal labels, not arbitrary unknown states. Here q3 starts in |−⟩ instead, so the copy step kicks back $(-1)^{ab}$. After uncomputation CZ cancels that phase and H on each data wire yields 00. Without cleanup the scratch retains the AND record, leaving the reduced input state mixed. After CZ and H, the probability of 00 is $(3/4)^2+(1/4)^2=5/8$, from the two orthogonal scratch records. A local, unconditional reset or discard of scratch leaves the reduced data state unchanged and cannot recover this interference.
 
 </Depth>
 
 <Lab title="Clear the workspace" intro="Compare the same interference experiment with and without uncomputation." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <JunkInterference />
 </Lab>
 
 <Lab title="Follow the compute and undo circuit" intro="Step through the preparation and temporary gates, then inspect the marginal data probabilities." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...circuitGuess} />
   <GateLab id="uncomputation" lab={lab} />
 </Lab>

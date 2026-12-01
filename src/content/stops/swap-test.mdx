@@ -8,11 +8,12 @@ myth:
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/swap-test.ts';
+import { lab, guess } from '../../lib/sims/swap-test.ts';
+import Guess from '../../components/stop/Guess.astro';
 
 <Depth level="kid">
 
-Imagine two wave shapes entering a device that compares leaving them in place with exchanging them. If they have exactly the same shape, exchanging them makes no difference. Their contributions then reinforce perfectly at one exit. If they are completely different in the special sense used by this test, the two exits are equally likely. Other pairs fall between those cases. A single result does not tell you how similar the shapes are: even completely different ones can exit the first way. You need fresh copies of both for each trial. The picture breaks because this test compares complex quantum amplitudes rather than visible wave shapes.
+Imagine two wave shapes entering a device. An extra helper switch controls whether to leave them in place or exchange them, without reading either shape. The two possible paths interfere. If they have exactly the same shape, exchanging them makes no difference. Their contributions then reinforce perfectly at one exit. If they are completely different in the special sense used by this test, the two exits are equally likely. Other pairs fall between those cases. A single result does not tell you how similar the shapes are: even completely different ones can exit the first way. Read only the helper: twice the fraction of first-exit results, minus one, estimates the squared match. You need fresh copies of both for each trial. The picture breaks because this test compares complex quantum amplitudes rather than visible wave shapes.
 
 </Depth>
 
@@ -24,12 +25,13 @@ Prepare a helper in |0⟩, apply [H](/learn/hadamard/), perform a controlled [SW
 
 <Depth level="engineer">
 
-For input $|\psi\rangle|\phi\rangle$, the symmetric and antisymmetric components have weights $p(0)=(1+|\langle\psi|\phi\rangle|^2)/2$ and $p(1)=(1-|\langle\psi|\phi\rangle|^2)/2$. The helper Z expectation is the squared overlap. For pure qubits with unit Bloch vectors r and s it is $(1+r\cdot s)/2$. The unbiased finite-shot estimate $2f_0-1$ has standard error $\sqrt{1-|\langle\psi|\phi\rangle|^4}/\sqrt N$ and can be negative. For independent mixed states the same test estimates $\operatorname{Tr}(\rho\sigma)$, not generally their Uhlmann fidelity.
+For independent normalized pure states of the same dimension $|\psi\rangle|\phi\rangle$, the symmetric and antisymmetric components have weights $p(0)=(1+|\langle\psi|\phi\rangle|^2)/2$ and $p(1)=(1-|\langle\psi|\phi\rangle|^2)/2$. The helper Z expectation is the squared overlap. For pure qubits with unit Bloch vectors r and s it is $(1+r\cdot s)/2$. The unbiased finite-shot estimate $2f_0-1$ has standard error $\sqrt{1-|\langle\psi|\phi\rangle|^4}/\sqrt N$ and can be negative. For independent mixed states the same test estimates $\operatorname{Tr}(\rho\sigma)$, not generally their Uhlmann fidelity.
 
-The controlled [SWAP](/learn/fredkin/) is what correlates the symmetric and antisymmetric components with the helper. Only the helper needs to be [measured](/learn/measurement/); repeated runs consume fresh input pairs.
+The controlled [SWAP](/learn/fredkin/) is what correlates the symmetric and antisymmetric components with the helper. For wider registers, a controlled swap of entire registers is not necessarily one elementary operation. Only the helper needs to be [measured](/learn/measurement/); repeated runs consume fresh input pairs.
 
 </Depth>
 
 <Lab title="Compare two states" intro="Choose the first state and the Bloch angles of the second, then run fresh shots at the final measurement to estimate the overlap." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <GateLab id="swap-test" lab={lab} />
 </Lab>

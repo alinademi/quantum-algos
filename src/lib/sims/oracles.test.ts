@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
 import * as g from './gate-lab.ts';
-import { bitOracle, phaseOracle, funcs, f, oracleOps } from './oracles.ts';
+import { bitOracle, phaseOracle, funcs, f, oracleOps, guess } from './oracles.ts';
 
 import { checkLabs, close, state, matrix } from './gate-lab-checks.ts';
 const {run,last}=await checkLabs(['oracles', 'quantum-parallelism']);
@@ -31,4 +31,32 @@ test('AND lab builds Toffoli and CZ and reports phase kickback only relatively o
  assert.equal(phase.diagram!.ops[0].name,'CZ');
  state(phase.state!,[q.c(.5),q.c(.5),q.c(.5),q.c(-.5)]);
  assert.match(last('oracles',{f:'AND',input:'11',type:'Phase flip'}).note,/global phase/);
+});
+
+test('all 90 selected outputs match independent truth table amplitudes, not only probabilities',()=>{
+ for(const [name,table] of Object.entries(tables))for(const input of ['++','00','01','10','11'])for(const type of ['Bit flip (target 0)','Bit flip (target −)','Phase flip']){
+  const phase=type==='Phase flip',kickback=type.includes('−'),expected=Array.from({length:phase?4:8},()=>q.c(0));
+  for(let x=0;x<4;x++){
+   const a=input==='++'?.5:x===parseInt(input,2)?1:0,f=table[x];
+   if(phase)expected[x]=q.c(a*(f?-1:1));
+   else if(kickback){expected[2*x]=q.c(a*(f?-1:1)/Math.sqrt(2));expected[2*x+1]=q.c(-expected[2*x].re);}
+   else expected[2*x+f]=q.c(a);
+  }
+  state(last('oracles',{f:name,input,type}).state!,expected);
+ }
+});
+test('oracle examples explicitly reject unsupported dimensions and unknown functions',()=>{
+ for(const n of [0,1,3,4,2.5,NaN]){assert.throws(()=>bitOracle('XOR',n),RangeError);assert.throws(()=>phaseOracle('AND',n),RangeError);}
+ for(const x of [-1,4,8,1.5,NaN])assert.throws(()=>f('XOR',x),RangeError);
+ assert.throws(()=>f('unknown',0),RangeError);
+ assert.throws(()=>bitOracle('unknown'),RangeError);
+ assert.throws(()=>phaseOracle('unknown'),RangeError);
+ assert.throws(()=>oracleOps('unknown',true),RangeError);
+ assert.throws(()=>oracleOps('unknown',false),RangeError);
+});
+test('computed Guess is independently verified for the AND phase oracle',()=>{
+ assert.equal(guess.choices[guess.answer],'11');
+ const r=last('oracles',{f:'AND',input:'++',type:'Phase flip'});
+ state(r.state!,[q.c(.5),q.c(.5),q.c(.5),q.c(-.5)]);
+ assert.equal(r.rows!.find(r=>r.label==='Logical gate instances')?.value,'1');
 });

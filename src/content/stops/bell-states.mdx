@@ -8,13 +8,14 @@ myth:
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/bell-states.ts';
+import Guess from '../../components/stop/Guess.astro';
+import { lab, guess } from '../../lib/sims/bell-states.ts';
 
 <Depth level="kid">
 
 Picture two special dice made together. Each die by itself has unpredictable answers, but the pair can have a reliable pattern. In one case the two answers always agree. In another they always disagree. There are two quantum versions of each pattern, distinguished by the way their waves will add or cancel if you run the preparation backwards before reading them.
 
-This gives four different ways to link two ideal qubits. The dice picture breaks because ordinary dice could carry hidden instructions for every possible question. In reality the pair is described as one wave pattern, not two separate ones. Reading each part separately in just one way cannot tell all four patterns apart.
+To make the four patterns, start with two definite marks. Split the first into two equal wave contributions with the appropriate sign, then flip the second mark in the part of the wave where the first is 1. To read the original labels, reverse this: do the conditional flip, then the wave-splitting instruction again. The dice picture breaks because the pair is described as one wave, not two separate ones. Reading either part by itself gives two equally likely answers, whichever pair of opposite reading directions you choose, and separate readings in one fixed way cannot identify all four patterns.
 
 </Depth>
 
@@ -35,5 +36,6 @@ The maximal mixing of each reduced state is a signature of maximal pure-state [e
 </Depth>
 
 <Lab title="Prepare and decode the Bell basis" intro="Choose a Bell label, decode it or compare its correlations when measuring both wires in Z and X." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <GateLab id="bell-states" lab={lab} />
 </Lab>

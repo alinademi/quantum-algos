@@ -8,7 +8,8 @@ myth:
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/ancillas.ts';
+import Guess from '../../components/stop/Guess.astro';
+import { lab, guess } from '../../lib/sims/ancillas.ts';
 
 <Depth level="kid">
 
@@ -18,16 +19,17 @@ Imagine borrowing a friend's notebook to help calculate an answer. If they give 
 
 <Depth level="student">
 
-An ancilla is an extra qubit in a [circuit](/learn/circuits/). A clean helper has a known starting state, commonly |0⟩; a dirty helper may be in an unknown state or entangled with another system. In the lab, four Toffoli gates implement a flip on target t controlled by three data bits a,b,c, using borrowed helper d. First XOR ab into d, XOR dc into t, restore d, then XOR dc into t again. The two target flips combine to abc, regardless of d's previous value. The whole transformation restores the helper and its correlations. With a clean |0⟩ helper, the first three Toffolis already give CCCX: compute, use, uncompute. The fourth is needed when the helper is unknown. Try an entangled helper and omit the last operation: the borrowed register can lose its original correlations, even when a basis-value check would look fine.
+An ancilla is an extra qubit in a [circuit](/learn/circuits/). A clean helper has a known starting state, commonly |0⟩; a dirty helper may be in an unknown state or entangled with another system. In the lab, four Toffoli gates implement a flip on target t controlled by three data bits a,b,c, using borrowed helper d. First XOR ab into d, XOR dc into t, restore d, then XOR dc into t again. The two target flips combine to abc, regardless of d's previous value. The whole transformation restores the helper and its correlations. With a clean |0⟩ helper, the first three Toffolis already give CCCX: compute, use, uncompute. In this sequence the fourth is needed when the helper is unknown. Try an entangled helper and omit the last operation: the borrowed register can lose its original correlations, even when a basis-value check would look fine.
 
 </Depth>
 
 <Depth level="engineer">
 
-For data operation V a clean helper may satisfy $U|\psi\rangle|0\rangle=V|\psi\rangle|0\rangle$. A borrowed helper requires the operator identity $U=V\otimes I_d$, including arbitrary correlations with a reference. The example uses Toffolis in order $(a,b\to d),(d,c\to t),(a,b\to d),(d,c\to t)$. In Boolean algebra the target changes by $(d\oplus ab)c\oplus dc=abc$, while d returns unchanged. For d=0 the first three gates alone already give CCCX and restore d; the fourth is essential to guarantee the same operation for an arbitrary borrowed helper. Checking every basis column proves the exact operator identity, hence it also holds for superpositions and entangled inputs. The lab optionally entangles q3 with an untouched reference q5. It reports the overlap of their reduced state with the original Bell pair, as well as squared fidelity $|\langle\psi|\phi\rangle|^2$ of the entire output to the ideal operation. Both equal 1 after the complete protocol; testing only the borrowed bit’s 0/1 odds would not suffice.
+For data operation V a clean helper may satisfy $U|\psi\rangle|0\rangle=V|\psi\rangle|0\rangle$. For arbitrary data states, an exact borrowed-helper operation satisfies $U=V\otimes I_d$, with factors named by subsystem, regardless of physical wire order (an overall phase is irrelevant to the channel). This preserves arbitrary correlations with a reference. The example uses Toffolis in order: $(a,b\to d)$, $(d,c\to t)$, $(a,b\to d)$, then $(d,c\to t)$. In Boolean algebra the target changes by $(d\oplus ab)c\oplus dc=abc$, while d returns unchanged. For d=0 the first three gates alone already give CCCX and restore d; the fourth of this sequence is essential to guarantee the same operation for an arbitrary borrowed helper. Checking every basis column proves the exact operator identity, hence it also holds for superpositions and entangled inputs. The lab optionally entangles q3 with an untouched reference q5. It reports the overlap of their reduced state with the original Bell pair, as well as squared fidelity $|\langle\psi|\phi\rangle|^2$ of the entire output to the ideal operation. Both equal 1 after the complete protocol; testing only the borrowed bit’s 0/1 odds would not suffice.
 
 </Depth>
 
 <Lab title="Try clean and dirty scratch" intro="Choose all three controls and a possible borrowed-helper state. Compare the overlaps with and without the last gate. The chosen states represent examples of an unknown helper." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <GateLab id="ancillas" lab={lab} />
 </Lab>

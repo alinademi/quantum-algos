@@ -1,8 +1,9 @@
 import test from 'node:test';
+import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
 import * as g from './gate-lab.ts';
 import { unitaryError } from './gates.ts';
-import { family } from './two-qubit-gates.ts';
+import { family,guess } from './two-qubit-gates.ts';
 
 import { checkLabs,close,state,matrix,value } from './gate-lab-checks.ts';
 const {run,last}=await checkLabs(['two-qubit-gates']);
@@ -25,3 +26,29 @@ test('lab distinguishes product and entangled outputs of the same interaction',(
 test('ECR matches the independent XI−YX expression; phase-only fSim can entangle',()=>{const a=q.kron(q.X,q.I),b=q.kron(q.Y,q.X);matrix(family('ECR',0,0),a.map((r,i)=>r.map((z,j)=>q.scale(q.sub(z,b[i][j]),Math.SQRT1_2))));const s=run('two-qubit-gates',{name:'fSim',start:'++',theta:'0',phi:'180'})[1];close(value(s,'Concurrence (0 product, 1 maximal)'),1);q.probs(s.state!).forEach(p=>close(p,.25));});
 
 test('ECR leaves 00 product but entangles +0',()=>{for(const [start,k] of [['00',0],['+0',1]] as const)close(value(run('two-qubit-gates',{name:'ECR',start})[1],'Concurrence (0 product, 1 maximal)'),k);});
+
+test('literal positive-i root branch; general fSim and RZZ phases; analytic MS columns',()=>{
+ const root=family('√SWAP',0,0);state(q.matVec(root,q.basis(2,1)),[q.c(0),q.c(.5,.5),q.c(.5,-.5),q.c(0)]);
+ const t=.37,p=.63;
+ state(q.matVec(family('fSim',t,p),q.basis(2,1)),[q.c(0),q.c(Math.cos(t)),q.c(0,-Math.sin(t)),q.c(0)]);
+ state(q.matVec(family('fSim',t,p),q.basis(2,2)),[q.c(0),q.c(0,-Math.sin(t)),q.c(Math.cos(t)),q.c(0)]);
+ state(q.matVec(family('fSim',t,p),q.basis(2,3)),[q.c(0),q.c(0),q.c(0),q.c(Math.cos(p),-Math.sin(p))]);
+ for(let j=0;j<4;j++){
+  const phase=(j===0||j===3)?-t/2:t/2;
+  state(q.matVec(family('RZZ',t,p),q.basis(2,j)),q.basis(2,j).map(z=>q.c(z.re*Math.cos(phase),z.re*Math.sin(phase))));
+  state(q.matVec(family('MS (XX convention)',t,p),q.basis(2,j)),q.basis(2,j).map((_z,i)=>q.c(i===j?Math.cos(t/2):0,i===(j^3)?-Math.sin(t/2):0)));
+ }
+});
+test('cardinal rotations and fSim preserve mathematically exact support; Guess verified independently',()=>{
+ for(const name of ['RXX','MS (XX convention)']){
+  const s=run('two-qubit-gates',{name,start:'00',theta:'180'})[1].state!,p=q.probs(s);
+  assert.deepEqual(p,[0,0,0,1]);assert.equal(q.draw(p,()=>0),3);
+  state(s,[q.c(0),q.c(0),q.c(0),q.c(0,-1)]);
+ }
+ const s=run('two-qubit-gates',{name:'fSim',start:'01',theta:'90',phi:'180'})[1].state!,p=q.probs(s);
+ assert.deepEqual(p,[0,0,1,0]);assert.equal(q.draw(p,()=>0),2);
+ state(s,[q.c(0),q.c(0),q.c(0,-1),q.c(0)]);
+ const step=run('two-qubit-gates',{name:'RZZ',start:'++',theta:'90'})[1];
+ q.probs(step.state!).forEach(v=>close(v,.25));close(value(step,'Concurrence (0 product, 1 maximal)'),1);
+ assert.equal(guess.choices[guess.answer],'Entangles; equal probabilities');
+});

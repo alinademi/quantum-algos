@@ -17,10 +17,17 @@ export const conj = (a: C): C => c(a.re, -a.im);
 export const abs2 = (a: C): number => a.re * a.re + a.im * a.im;
 export const abs = (a: C): number => Math.sqrt(abs2(a));
 export const arg = (a: C): number => Math.atan2(a.im, a.re);
-/** e^{i theta} */
-export const expi = (theta: number): C => c(Math.cos(theta), Math.sin(theta));
-
 const S2 = Math.SQRT1_2;
+/** e^{i theta}. Preserve exact cardinal and diagonal values for modest exact multiples of π/4;
+ * do not snap nearby angles or genuine small probabilities to zero. */
+export const expi = (theta: number): C => {
+  const octant = Math.round(theta / (Math.PI / 4));
+  if (Math.abs(octant) <= 32 && theta === octant * (Math.PI / 4)) {
+    const k = ((octant % 8) + 8) % 8;
+    return c([1,S2,0,-S2,-1,-S2,0,S2][k], [0,S2,1,S2,0,-S2,-1,-S2][k]);
+  }
+  return c(Math.cos(theta), Math.sin(theta));
+};
 
 // ---- States
 export const basis = (n: number, index: number): State => {
@@ -33,7 +40,7 @@ export const ket1 = (): State => [c(0), c(1)];
 export const plus = (): State => [c(S2), c(S2)];
 export const minus = (): State => [c(S2), c(-S2)];
 /** cos(theta/2)|0> + e^{i phi} sin(theta/2)|1>, the point (theta, phi) on the Bloch sphere. */
-export const fromBloch = (theta: number, phi: number): State => [c(Math.cos(theta / 2)), scale(expi(phi), Math.sin(theta / 2))];
+export const fromBloch = (theta: number, phi: number): State => { const h = expi(theta / 2); return [c(h.re), scale(expi(phi), h.im)]; };
 
 export const norm2 = (s: State): number => s.reduce((t, a) => t + abs2(a), 0);
 export const normalize = (s: State): State => {
@@ -59,8 +66,8 @@ export const H: Matrix = [[c(S2), c(S2)], [c(S2), c(-S2)]];
 export const S: Matrix = [[c(1), c(0)], [c(0), c(0, 1)]];
 export const T: Matrix = [[c(1), c(0)], [c(0), expi(Math.PI / 4)]];
 export const P = (phi: number): Matrix => [[c(1), c(0)], [c(0), expi(phi)]];
-export const RX = (t: number): Matrix => [[c(Math.cos(t / 2)), c(0, -Math.sin(t / 2))], [c(0, -Math.sin(t / 2)), c(Math.cos(t / 2))]];
-export const RY = (t: number): Matrix => [[c(Math.cos(t / 2)), c(-Math.sin(t / 2))], [c(Math.sin(t / 2)), c(Math.cos(t / 2))]];
+export const RX = (t: number): Matrix => { const h = expi(t / 2); return [[c(h.re), c(0, -h.im)], [c(0, -h.im), c(h.re)]]; };
+export const RY = (t: number): Matrix => { const h = expi(t / 2); return [[c(h.re), c(-h.im)], [c(h.im), c(h.re)]]; };
 export const RZ = (t: number): Matrix => [[expi(-t / 2), c(0)], [c(0), expi(t / 2)]];
 
 export const matVec = (m: Matrix, s: State): State => {

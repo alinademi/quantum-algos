@@ -8,26 +8,28 @@ myth:
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/oracles.ts';
+import { lab, guess } from '../../lib/sims/oracles.ts';
+import Guess from '../../components/stop/Guess.astro';
 
 <Depth level="kid">
 
-Imagine a sealed box which gives a yes-or-no answer to any question from a list. It must be possible to undo what the box does. Instead of replacing the question with the answer, let the box keep the question and flip a separate mark whenever the answer is yes. Run it again and the mark returns to its old value. There is another useful way to encode the answer: change the sign of the wave contribution belonging to a yes question. The signs can later change how contributions combine. The box is only a picture; building the real operation may take many instructions, such as a two-key flip for an answer that requires both keys, and the wave can have contributions for many questions.
+Imagine a sealed box which gives a yes-or-no answer to any question from a list. It must be possible to undo what the box does. Instead of replacing the question with the answer, let the box keep the question and flip a separate mark whenever the answer is yes. For example, if the box marks yes only when both keys are on, it flips a blank mark when both are on. Run it again and the mark returns to its old value. There is another useful way to encode the answer: change the sign of the wave contribution belonging to a yes question. The signs can later change how contributions combine. The box is only a picture; building the real operation may take many instructions, such as a two-key flip for an answer that requires both keys, and the wave can have contributions for many questions. One reading does not produce a list of every answer; the lab shows the answer table separately.
 
 </Depth>
 
 <Depth level="student">
 
-An oracle is a function supplied as a reversible [circuit](/learn/circuits/), often treated as a black box when counting queries. A bit oracle preserves input x and XORs the Boolean answer f(x) into a target y. If y starts in 0, its output is f(x); if y is arbitrary, repeating the oracle restores y. A phase oracle instead changes the sign of the amplitude for each x with f(x)=1. The bit oracle implements that phase action when the target starts in |−⟩, by [phase kickback](/learn/phase-kickback/). For AND, one Toffoli flips the target only on 11; the phase version is CZ. To compute XOR, use two CNOTs. If f is constantly 1 every contribution changes sign, an unobservable global phase on the input alone. Relative signs, not overall signs, matter.
+A quantum oracle encodes a function in a reversible operation, treated as a black box when counting queries even if its [circuit](/learn/circuits/) is unavailable. A bit oracle preserves input x and XORs the Boolean answer f(x) into a target y. If y starts in 0, its output is f(x); if y is arbitrary, repeating the oracle restores y. A phase oracle instead changes the sign of the amplitude for each x with f(x)=1. The bit oracle implements that phase action when the target starts in |−⟩, by [phase kickback](/learn/phase-kickback/). For AND, one Toffoli flips the target only on 11: input |110⟩ becomes |111⟩. The phase version is CZ, which multiplies |11⟩ by −1 and leaves all other basis states unchanged. On an equal superposition of four inputs its amplitudes are +1/2, +1/2, +1/2, −1/2 in basis order. To compute XOR, use two CNOTs. If f is constantly 1 every contribution changes sign, an unobservable global phase on the input alone. Relative signs, not overall signs, matter.
 
 </Depth>
 
 <Depth level="engineer">
 
-The bit oracle is $U_f|x,y\rangle=|x,y\oplus f(x)\rangle$, hence $U_f^2=I$. A phase oracle is $O_f|x\rangle=(-1)^{f(x)}|x\rangle$. Since X has eigenvalue −1 on |−⟩, $U_f(|x\rangle|{-}\rangle)=(O_f|x\rangle)|{-}\rangle$. Compute classical AND into a clean helper using [Toffoli](/learn/toffoli/), and XOR using CNOTs. Build a reversible circuit for the function, XOR its answer into y, then reverse the computation to [uncompute](/learn/uncomputation/) the helpers. Otherwise garbage entangled with the input can spoil later interference. For the two-bit AND example the phase oracle is CZ. Oracle query counts treat the oracle as a primitive; actual construction can be expensive.
+The bit oracle is $U_f|x,y\rangle=|x,y\oplus f(x)\rangle$, hence $U_f^2=I$. A phase oracle is $O_f|x\rangle=(-1)^{f(x)}|x\rangle$. Since X has eigenvalue −1 on |−⟩, $U_f(|x\rangle|{-}\rangle)=(O_f|x\rangle)|{-}\rangle$. Compute classical AND into a clean helper using [Toffoli](/learn/toffoli/), and XOR using CNOTs. Build a reversible circuit for the function, XOR its answer into y, then reverse the computation to [uncompute](/learn/uncomputation/) the helpers. Otherwise garbage entangled with the input can spoil later interference. For the two-bit AND example the phase oracle is CZ. Oracle query counts treat the oracle as a primitive; actual construction can be expensive. For a fixed finite set of bounded-size gates and polynomially many wires, there are some n-input Boolean functions requiring exponentially many gates: there are $2^{2^n}$ truth tables, but only $L=\operatorname{poly}(n)$ possible placements of gates. Circuits with at most s gates number no more than $L^{s+1}$ for $L\ge 2$, so covering all truth tables requires a worst-case count $s=\Omega(2^n/\log n)$. A phase oracle alone cannot distinguish a function from its complement, since their maps differ by an unobservable global phase. Access to a controlled phase oracle with its phase fixed would change that conclusion.
 
 </Depth>
 
-<Lab title="Try two oracle encodings" intro="Pick a function and input, then build the bit or phase oracle gate by gate and compare its full matrix to the truth table." model={["Exact simulation", "Sampled from ideal model"]} notShown="General oracle synthesis for arbitrary f (can need exponentially many gates) or data-loading cost; hand-built circuits for six 2-bit functions.">
+<Lab title="Try two oracle encodings" intro="Pick a function and input, then build the bit or phase oracle gate by gate and compare its full matrix to the truth table." model={["Exact simulation", "Sampled from ideal model"]} notShown="General oracle synthesis or data-loading cost. The six hand-built 2-bit examples count logical operations, not native hardware gates. With a fixed finite bounded-arity gate set and polynomial workspace, arbitrary f can need exponentially many gates.">
+  <Guess {...guess} />
   <GateLab id="oracles" lab={lab} />
 </Lab>

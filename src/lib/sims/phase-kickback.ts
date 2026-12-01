@@ -1,3 +1,4 @@
+import { makeGuess } from '../guess.ts';
 import { X,P,inner,matVec,abs } from '../quantum.ts';
 import { choice,product,ket,op,gate,control,deg,sequence,probability,row,type Lab } from './gate-lab.ts';
 export const lab:Lab={
@@ -11,3 +12,5 @@ export const lab:Lab={
   return steps;
  }
 };
+
+export const guess=makeGuess({question:'Control starts in |+⟩, target in |−⟩. After controlled X and H on the control, what is the ideal chance of control 1?',choices:['0%','50%','100%'],answer:Math.round(2*probability(lab.run({mode:'X',eigen:'−',angle:'90'})[2].state!,0)),why:'Select X and target −. X contributes a minus sign on the control-one branch, so H sends the control to |1⟩.'});

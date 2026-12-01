@@ -8,13 +8,14 @@ myth:
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/circuits.ts';
+import Guess from '../../components/stop/Guess.astro';
+import { lab, guess } from '../../lib/sims/circuits.ts';
 
 <Depth level="kid">
 
-Imagine a set of tracks with instructions printed from left to right. An object on a track passes each instruction in order. Some instructions act on a single track; others link two tracks. A meter at the end gives a recorded answer. If two instructions use the same track, changing their order can change the answer, just as folding a piece of paper and then cutting it is different from cutting and then folding.
+Imagine a set of tracks with instructions printed from left to right. An object on a track passes each instruction in order. Some instructions act on a single track; others link two tracks. A meter gives a recorded answer, either at the end or along the way. If two instructions use the same track, changing their order can change the answer, just as folding a piece of paper and then cutting it is different from cutting and then folding.
 
-Quantum circuits draw qubits as tracks. The picture breaks because no little object is physically travelling along the printed wire. The wire shows which part of a joint quantum state each instruction acts on.
+On two tracks, try an instruction that creates a balanced wave on the first track, then an instruction that flips the second according to the first. From 00 this makes a linked pair whose recorded answers agree. Reverse the order and the second track stays 0. Write each instruction as a table for both tracks, leaving an untouched track unchanged. Multiply those tables with the first instruction on the right to get the table for the whole circuit. Quantum circuits draw qubits as tracks. The picture breaks because no little object is physically travelling along the printed wire. The wire shows which part of a joint quantum state each instruction acts on.
 
 </Depth>
 
@@ -35,5 +36,6 @@ For example the whole-circuit matrix for [Hadamard](/learn/hadamard/) on q0 foll
 </Depth>
 
 <Lab title="Follow the circuit" intro="Change gate order and input bits, then inspect each step and the complete resulting unitary." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <GateLab id="circuits" lab={lab} />
 </Lab>

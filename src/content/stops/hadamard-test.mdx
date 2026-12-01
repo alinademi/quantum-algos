@@ -8,26 +8,28 @@ myth:
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/hadamard-test.ts';
+import { lab, guess } from '../../lib/sims/hadamard-test.ts';
+import Guess from '../../components/stop/Guess.astro';
 
 <Depth level="kid">
 
-Imagine comparing a wave with a changed copy of its shape. A special device combines the original and altered contributions, so matching parts reinforce and opposing parts cancel. A second setting shifts one contribution by a quarter turn before combining them, helping reveal a different part of the comparison. You get only a single yes-or-no result each time. Repeat the experiment with freshly prepared waves to estimate the comparison more accurately. Four times as many trials halves the typical statistical error. The picture breaks because the experiment does not simply copy an unknown quantum wave, and it needs a controlled version of the change.
+Imagine comparing a wave with a changed copy of its shape. An extra helper switch lets the two wave paths represent the unchanged and changed contributions. A special device combines the original and altered contributions, so matching parts reinforce and opposing parts cancel. A second setting shifts one contribution by a quarter turn before combining them, helping reveal a different part of the comparison. Read only the helper. Give its two results the scores +1 and −1, and average the scores to estimate how the waves match. Repeat the experiment with freshly prepared waves to estimate the comparison more accurately. If there is random error, four times as many independent trials halves its typical size. The picture breaks because the helper itself is a quantum wave, not an ordinary switch. The experiment does not simply copy an unknown quantum wave, and it needs a controlled version of the change.
 
 </Depth>
 
 <Depth level="student">
 
-Prepare a helper in |0⟩, apply H, apply U controlled by that helper, then H and measure the helper. Give outcome 0 the value +1 and 1 the value −1. Their average estimates the real part of the [expectation](/learn/expectation-values/) of U in the original data state. For the imaginary part, put S† just before the last H. This is [phase kickback](/learn/phase-kickback/) and interference made measurable. The [controlled operation](/learn/controlled-gates/) must be available. Each shot produces one binary value; to halve the typical error use four times as many fresh shots, or about 1/ε² shots for additive error ε at fixed confidence.
+Prepare a helper in |0⟩, apply H, apply U controlled by that helper, then H and measure the helper. Give outcome 0 the value +1 and 1 the value −1. Their average estimates the real part of the [expectation](/learn/expectation-values/) of U in the original data state. For the imaginary part, put S† just before the last H. This is [phase kickback](/learn/phase-kickback/) and interference made measurable. The [controlled operation](/learn/controlled-gates/) must be available. For example, with data |1⟩ and a 90° phase gate U=P(90°), the overlap is i: the real test gives 0 or 1 with equal probability, and the imaginary test always gives 0. An arbitrary unknown operation alone need not provide its controlled version. Each shot produces one binary value; to halve the typical error use four times as many fresh shots, or about 1/ε² shots for additive error ε at fixed confidence.
 
 </Depth>
 
 <Depth level="engineer">
 
-Let $z=\langle\psi|U|\psi\rangle$. After controlled U the state is $(|0\rangle|\psi\rangle+|1\rangle U|\psi\rangle)/\sqrt2$. The helper has X expectation $\operatorname{Re}z$ and Y expectation $\operatorname{Im}z$. Measurement after H or after S† then H reports these respectively, with $p(0)=(1+E)/2$. The sample mean of N independent ±1 outcomes has variance $(1-E^2)/N$. Thus additive precision ε at fixed confidence costs $O(1/\epsilon^2)$ fresh preparations, assuming controlled U is available.
+For a normalized pure state and an available coherent controlled unitary U with specified phase, let $z=\langle\psi|U|\psi\rangle$. After controlled U the state is $(|0\rangle|\psi\rangle+|1\rangle U|\psi\rangle)/\sqrt2$. The helper has X expectation $\operatorname{Re}z$ and Y expectation $\operatorname{Im}z$. Measurement after H or after S† then H reports these respectively, with $p(0)=(1+E)/2$. The sample mean of N independent ±1 outcomes has variance $(1-E^2)/N$. Thus additive precision ε at fixed confidence costs $O(1/\epsilon^2)$ fresh preparations, assuming controlled U is available. The standard error can be zero for deterministic outcomes; this is an independent-shot upper bound, not a lower bound for all quantum algorithms.
 
 </Depth>
 
 <Lab title="Estimate a complex overlap" intro="Select the data, unitary and component. At the final measurement, run shots to estimate the component and compare with the direct inner product." model={["Exact simulation", "Sampled from ideal model"]} notShown="Preparation and implementation of controlled U. Precision costs count fresh prepared copies and controlled-unitary calls, not elementary gates.">
+  <Guess {...guess} />
   <GateLab id="hadamard-test" lab={lab} />
 </Lab>

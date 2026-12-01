@@ -22,6 +22,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Batch 06 science audit follow-up: scoped circuit, gate, oracle and arithmetic mathematics; exact impossible-outcome handling for the audited finite settings; independent regression tests, prediction activities, original sources and small-screen layout. See docs/audits/batch-06.md for the pinned ledger and remediation.
+
 - Batch 05 science audit follow-up: finite-dimensional entanglement, PPT, LOCC and measurement theorems, channel and tomography assumptions, exact gate conventions, sampling error, free original references and independent regression tests. See docs/audits/batch-05.md for the pinned ledger and verification.
 
 - Batch 04 science audit follow-up: scoped entanglement classes and nonlocal games, exact finite-dimensional measurement and channel rules, interference and collapse-model limits, independent mathematical proofs, original free references, Guess activities, and independent regression tests. See docs/audits/batch-04.md for the pinned ledger and verification.

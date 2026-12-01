@@ -20,3 +20,33 @@ test('a clean zero helper needs only the first three Toffolis for any data and t
   assert.match(s.note,/clean.*three Toffolis already give CCCX/);
  }
 });
+
+test('all legal dirty helpers and data controls: exact state and independently derived overlap rows',async()=>{
+ const {guess}=await import('./ancillas.ts');
+ for(const scratch of ['0','1','+','+i','Bell pair with q5'])
+ for(const data of ['0','1','+'])for(const b of ['0','1','+'])for(const c of ['0','1','+'])
+ for(const target of ['0','1'])for(const mode of ['All four Toffolis','First three only (clean-helper circuit)']){
+  const bell=scratch==='Bell pair with q5', n=bell?6:5;
+  const controls=[data,b,c], complete=mode==='All four Toffolis';
+  const expected=Array.from({length:2**n},()=>q.c(0));
+  const amplitude=2**(-(controls.filter(v=>v==='+').length+(scratch==='0'||scratch==='1'?0:1))/2);
+  for(let i=0;i<8;i++){
+   const a=i>>2,b1=(i>>1)&1,c1=i&1;
+   if([a,b1,c1].some((v,j)=>controls[j]!=='+'&&+controls[j]!==v))continue;
+   for(const d of [0,1]){
+    if((scratch==='0'||scratch==='1')&&+scratch!==d)continue;
+    const t=+target^(a&b1&c1)^(complete?0:d&c1);
+    const index=4*i+2*d+t; // five-wire data bits, helper bit, target bit
+    const at=bell?2*index+d:index;
+    expected[at]=scratch==='+i'&&d===1?q.c(0,amplitude):q.c(amplitude);
+   }
+  }
+  const s=last('ancillas',{scratch,data,b,c,target,mode});
+  state(s.state!,expected);
+  const pc=c==='+'?.5:+c,pd=scratch==='0'?0:scratch==='1'?1:.5;
+  const reduced=complete?1:1-2*pc*pd*(1-pd), full=complete?1:(1-pc*pd)**2;
+  close(value(s,'Borrowed register overlap with original (squared fidelity ⟨h|ρ|h⟩)'),reduced);
+  close(value(s,'Whole-state fidelity to ideal CCCX |⟨ψ|φ⟩|²'),full);
+ }
+ assert.equal(guess.choices[guess.answer],'All (squared fidelity 1)');
+});

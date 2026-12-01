@@ -8,11 +8,12 @@ myth:
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/multi-controlled.ts';
+import { lab, guess } from '../../lib/sims/multi-controlled.ts';
+import Guess from '../../components/stop/Guess.astro';
 
 <Depth level="kid">
 
-Imagine a safe that needs four keys turned together. You could check two keys, record on a spare token whether both are turned, then use that token to check the next key. When the safe opens or stays shut, reverse the checks to clear the spare tokens. With fewer helpers you can reuse the original keys in a longer sequence of checks.
+Imagine a safe that needs four keys turned together. You could check two keys, record on a spare token whether both are turned, then use that token to check the next key. When the safe opens or stays shut, reverse the checks to clear the spare tokens. With fewer helpers you can reuse the original keys in a longer sequence of checks. With three keys, one clean helper needs three two-key flips. One no-helper circuit instead needs 34 one-key controlled flips, 15 wave phase turns and two mixing steps. This counts instructions, not the time a real machine takes.
 
 A quantum operation can do a similar all-keys check without reading the keys. Extra qubits can shorten the sequence if they are returned as promised. The picture breaks because quantum inputs have amplitudes; temporary records must be cleared by reversing the actual operations, not by throwing them away.
 
@@ -20,7 +21,7 @@ A quantum operation can do a similar all-keys check without reading the keys. Ex
 
 <Depth level="student">
 
-A multi-controlled X flips the target only if all k controls are 1. For three controls, use one clean helper: Toffoli computes the AND of the first two, another Toffoli uses the helper and last control to flip the target, and a third clears the helper. In general this ladder uses k−2 clean helpers and 2k−3 Toffolis.
+A multi-controlled X flips the target only if all k controls are 1. For three controls, use one clean helper: Toffoli computes the AND of the first two, another Toffoli uses the helper and last control to flip the target, and a third clears the helper. For integer k at least 2, this ladder uses k−2 clean helpers and 2k−3 Toffolis. With one control, use one CNOT; with no controls, use one X. Neither needs a helper.
 
 A no-helper construction uses phase gates on parities of subsets of the k+1 wires. It is exact but contains exponentially many terms. Other no-helper constructions take only quadratic gate count. Compare the two- to four-control examples. The phase ladder also needs two Hadamards; the clean ladder’s CNOT count excludes its local gates. One abstract symbol hides its implementation cost.
 
@@ -28,12 +29,13 @@ A no-helper construction uses phase gates on parities of subsets of the k+1 wire
 
 <Depth level="engineer">
 
-For $k$ controls, $C^kX$ maps target $t$ to $t\oplus\prod_j a_j$. The shown clean-ancilla [Toffoli](/learn/toffoli/) ladder uses $k-2$ helpers and $2k-3$ Toffolis: $6(2k-3)$ CNOTs with a standard six-CNOT exact Toffoli decomposition.
+For $k$ controls, $C^kX$ maps target $t$ to $t\oplus\prod_j a_j$. For integer $k\ge 2$, the shown clean-ancilla [Toffoli](/learn/toffoli/) ladder uses $k-2$ helpers and $2k-3$ Toffolis: $6(2k-3)$ CNOTs with a standard six-CNOT exact Toffoli decomposition. For k=0 or k=1, use X or CNOT respectively, with zero helpers.
 
-With $m=k+1$ wires, conjugate multi-controlled Z by H on the target. The identity $2^{m-1}\prod_j b_j=\sum_{S\ne\varnothing}(-1)^{|S|-1}\bigoplus_{j\in S}b_j$ expands the phase into subset parities. Compute each parity, apply a phase of $\pm\pi/2^{m-1}$ and undo it. This particular no-helper construction is exponential. [Barenco et al.](https://arxiv.org/abs/quant-ph/9503016), Cor. 7.6, give a no-extra-qubit construction for general multi-controlled U with quadratic elementary-gate cost. See [controlled gates](/learn/controlled-gates/) for the open-control construction.
+With $m=k+1$ wires, conjugate multi-controlled Z by H on the target. The identity $2^{m-1}\prod_j b_j=\sum_{S\ne\varnothing}(-1)^{|S|-1}\bigoplus_{j\in S}b_j$ expands the phase into subset parities. Compute each parity, apply a phase of $\pm\pi/2^{m-1}$ and undo it. This particular no-helper construction uses $2^m-1$ phase gates, $(m-2)2^m+2$ CNOTs and two H gates, since a parity of size s costs $2(s-1)$ CNOTs to compute and undo. Its size is exponential in k. The lab accumulates integer phase units before converting to numerical amplitudes, to preserve exact cancellation at these settings. [Barenco et al.](https://arxiv.org/abs/quant-ph/9503016), Cor. 7.6, give a no-extra-qubit construction for general multi-controlled U with an exact quadratic upper bound in arbitrary one-qubit gates and CNOTs, assuming unrestricted connectivity. This is not a claim of optimality or physical runtime. [Claudon et al. (2024)](https://arxiv.org/abs/2312.13206) describe more recent exact and approximate designs with different helper assumptions. See [controlled gates](/learn/controlled-gates/) for the open-control construction.
 
 </Depth>
 
 <Lab title="Add more controls" intro="Compare both ladder costs at the start, then step through the direct gate or either decomposition and inspect the scratch bits." model={["Exact simulation", "Sampled from ideal model"]} notShown="Hardware-native compilation and fault-tolerant cost. The comparison counts the specified logical decompositions with their stated helper assumptions.">
+  <Guess {...guess} />
   <GateLab id="multi-controlled" lab={lab} />
 </Lab>

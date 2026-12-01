@@ -1,3 +1,4 @@
+import { makeGuess } from '../guess.ts';
 import { c,add,abs2,conj,mul,type State,X } from '../quantum.ts';
 import { choice,product,ccx,cx,gate,apply,sequence,control,op,fidelity,row,ket,type Lab } from './gate-lab.ts';
 export const borrowedOps=[ccx(0,1,3),ccx(3,2,4),ccx(0,1,3),ccx(3,2,4)];
@@ -32,3 +33,7 @@ export const lab:Lab={
   return steps;
  }
 };
+
+const bellComplete=lab.run({scratch:'Bell pair with q5',data:'1',b:'1',c:'1',target:'0',mode:'All four Toffolis'}).at(-1)!;
+const overlap=Number(bellComplete.rows!.find(r=>r.label.startsWith('Borrowed register overlap'))!.value);
+export const guess=makeGuess({question:'How much of the original Bell-paired helper is restored by all four Toffolis?',choices:['All (squared fidelity 1)','Half (squared fidelity 1/2)','None (squared fidelity 0)'],answer:[1,.5,0].findIndex(p=>Math.abs(overlap-p)<1e-12),why:'The four gates implement the intended flip and the identity on the helper, including its reference.'});

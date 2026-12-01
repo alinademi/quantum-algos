@@ -8,21 +8,22 @@ myth:
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/two-qubit-gates.ts';
+import { lab, guess } from '../../lib/sims/two-qubit-gates.ts';
+import Guess from '../../components/stop/Guess.astro';
 
 <Depth level="kid">
 
 Imagine two musical instruments coupled by a string. You can exchange their notes, partially share their waves, or change how their waves line up without exchanging the notes. Different machines make different interactions easier: one can exchange states directly, another can make the timing of two states depend on their combination.
 
-Ideal quantum gates describe a family of these interactions. Some exchange the full states, some exchange their states only part way, and some change joint phases. The picture breaks because the two instruments have ordinary waves. Quantum amplitudes describe the joint measurements of two qubits, and the interactions can make states that cannot be described separately.
+Ideal quantum gates describe a family of these interactions. iSWAP exchanges the labels 01 and 10 and gives their waves a quarter-turn. Two half swaps (√SWAP) make a whole swap. XX can mix the all-zero and all-one labels, while ZZ changes wave timing without changing the chance of each label. A version of XX called MS is natural in trapped ions. fSim combines exchange with an extra phase change. ECR uses two opposite microwave pulses and a flip as an echo in some superconducting machines. The picture breaks because the two instruments have ordinary waves. Quantum amplitudes describe the joint measurements of two qubits, and the interactions can make states that cannot be described separately.
 
 </Depth>
 
 <Depth level="student">
 
-There are several two-qubit gate families. iSWAP exchanges 01 and 10 and attaches i. √SWAP is a partial exchange that squares to SWAP. RXX and RZZ are Ising (XX and ZZ) interaction rotations; RZZ changes phases and can entangle a |++⟩ input. fSim can put 01 into a superposition of 01 and 10, and adds a phase to 11. Here MS(θ), the Mølmer-Sørensen gate of trapped ions, uses the RXX(θ) convention, with the usual maximally entangling MS at 90°. ECR is an echoed cross-resonance entangler: on 00 it gives a product state, but on |+⟩|0⟩ it creates entanglement.
+There are several two-qubit gate families. iSWAP exchanges 01 and 10 and attaches i. √SWAP is a partial exchange that squares to SWAP. RXX and RZZ are Ising (XX and ZZ) interaction rotations; RZZ changes phases and can entangle a |++⟩ input. fSim can put 01 into a superposition of 01 and 10, and adds a phase to 11. Here MS(θ), the Mølmer-Sørensen gate of trapped ions, uses the RXX(θ) convention, with a maximally entangling operation at 90° for a suitable input, such as 00. It does not entangle every input. ECR is an echoed cross-resonance entangler: on 00 it gives a product state, but on |+⟩|0⟩ it creates entanglement.
 
-Different hardware makes different interactions natural: trapped ions use MS-like gates, cross-resonance superconducting devices use ECR, and tunable couplers support exchange and fSim-like operations. The lab models ideal matrices, not actual pulse errors.
+Different hardware makes different interactions natural: trapped ions use MS-like gates, some cross-resonance superconducting devices use ECR, and tunable couplers support exchange and fSim-like operations. The lab models ideal matrices, not actual pulse errors.
 
 </Depth>
 
@@ -30,12 +31,13 @@ Different hardware makes different interactions natural: trapped ions use MS-lik
 
 In basis order 00, 01, 10, 11, iSWAP sends 01 to $i|10\rangle$ and 10 to $i|01\rangle$. For √SWAP the symmetric subspace has eigenvalue 1 and antisymmetric eigenvalue i; squaring gives SWAP. $R_{PP}(\theta)=e^{-i\theta P\otimes P/2}$, with $P=X,Z$ (the Ising XX and ZZ interactions). Here MS(θ)=RXX(θ); physical phase conventions vary.
 
-The fSim odd-parity block has rows $(\cos\theta,-i\sin\theta)$ and $(-i\sin\theta,\cos\theta)$, with diagonal factors 1 on 00 and $e^{-i\phi}$ on 11. ECR is $(XI-YX)/\sqrt2$ in this q0-left convention. It uses IBM’s [matrix convention](https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.ECRGate), reordered to q0-first. See [Krantz et al.](https://arxiv.org/abs/1904.06560), section IV, for exchange and cross-resonance interactions. For ion-trap entanglers see [Sørensen and Mølmer (1999)](https://arxiv.org/abs/quant-ph/9810039); for fSim see [Foxen et al. (2020)](https://arxiv.org/abs/2001.08343). Exact native implementations depend on hardware. Not every input is entangled by each gate: RZZ on 00 adds only a global phase, whereas on |++⟩ at 90° its concurrence is 1.
+The fSim odd-parity block has rows $(\cos\theta,-i\sin\theta)$ and $(-i\sin\theta,\cos\theta)$, with diagonal factors 1 on 00 and $e^{-i\phi}$ on 11. ECR is $(XI-YX)/\sqrt2$ in this q0-left convention. It uses IBM’s [matrix convention](https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.ECRGate), reordered to q0-first. See [Krantz et al.](https://arxiv.org/abs/1904.06560), section IV, for exchange and cross-resonance interactions. For ion-trap entanglers see the [Sørensen and Mølmer (1999) proposal](https://arxiv.org/abs/quant-ph/9810039) and the [Kirchmair et al. (2009) experiment](https://arxiv.org/abs/0810.0670), sections 2–4. For echoed microwave gates see [Sheldon et al. (2016)](https://arxiv.org/abs/1603.04821), Fig. 1. For the fSim convention and experiment see [Foxen et al. (2020)](https://arxiv.org/abs/2001.08343), Eq. (1) and Figs. 3–4. Exact native implementations depend on hardware. Not every input is entangled by each gate: RZZ on 00 adds only a global phase, whereas on |++⟩ at 90° its concurrence is 1. For any normalized pure two-qubit state with amplitudes a,b,c,d in basis order, its concurrence is $C=2|ad-bc|$. It vanishes for product states and equals 1 for maximal entanglement.
 
 A [controlled gate](/learn/controlled-gates/) is block-diagonal by control value; exchange gates couple only 01 and 10. Their relation to [SWAP](/learn/toffoli/) is visible on the basis inputs 01 and 10.
 
 </Depth>
 
 <Lab title="Compare two-qubit families" intro="Choose the family and angles. Inspect the matrix, output amplitudes, then choose whether to undo or repeat the gate." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <GateLab id="two-qubit-gates" lab={lab} />
 </Lab>
