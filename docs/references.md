@@ -383,6 +383,9 @@ Rules:
 | gubinelli-2021-phi4 | Gubinelli and Hofmanová | 2021 | A PDE construction of the Euclidean $\Phi^4_3$ quantum field theory | Communications in Mathematical Physics | Paper | Research | 10.1007/s00220-021-04022-0 | arXiv:1810.01700 | https://arxiv.org/abs/1810.01700 | Theorem 1.1; constructive Euclidean subsequential limits. |
 | jordan-2014-qft-scattering | Jordan, Lee and Preskill | 2014 | Quantum Computation of Scattering in Scalar Quantum Field Theories | Quantum Information and Computation | Paper | Research | - | arXiv:1112.4833 | https://arxiv.org/abs/1112.4833v2 | Expanded version; Sections 4–5 and revised estimates. |
 | go-2025-dme | Go, Kwon, Park, Patel and Wilde | 2025 | Sample-based Hamiltonian and Lindbladian simulation: Non-asymptotic analysis of sample complexity | arXiv | Preprint | Research | - | arXiv:2412.02134 | https://arxiv.org/abs/2412.02134v3 | v3, Theorem 2 and Corollary 3 |
+| kramer-2026-folded-dqi | Kramer, Gil-Fuster, Jones, Eisert and Schreiber | 2026 | A provable quantum advantage for approximate optimization via decoded quantum interferometry | arXiv | Preprint | Research | - | arXiv:2610.02145 | https://arxiv.org/abs/2610.02145 | v2, 2 October 2026; oracle model. |
+| sun-2026-worst-opi | Sun and Wootters | 2026 | On Worst-Case Optimal Polynomial Intersection | arXiv | Preprint | Research | - | arXiv:2604.09533 | https://arxiv.org/abs/2604.09533 | v2, 27 November 2026; existential results. |
+| liu-2021-kernel | Liu, Arunachalam and Temme | 2021 | A rigorous and robust quantum speed-up in supervised machine learning | Nature Physics | Paper | Research | 10.1038/s41567-021-01287-z | arXiv:2010.02174 | https://arxiv.org/abs/2010.02174 | Conditional discrete-logarithm hardness. |
 | jordan-2025-dqi | Jordan, Shutty, Wootters, Zalcman, Schmidhuber, King, Isakov, Khattar and Babbush | 2025 | Optimization by decoded quantum interferometry | Nature | Paper | Research | 10.1038/s41586-025-09527-5 | arXiv:2408.08292 | https://arxiv.org/abs/2408.08292 | - |
 | jozsa-2000-clock | Jozsa et al. | 2000 | Quantum Clock Synchronization Based on Shared Prior Entanglement | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.85.2010 | arXiv:quant-ph/0004105 | - | - |
 | kaplan-2016-symmetric | Kaplan et al. | 2016 | Breaking Symmetric Cryptosystems Using Quantum Period Finding | Lecture Notes in Computer Science | Paper | Research | 10.1007/978-3-662-53008-5_8 | arXiv:1602.05973 | https://arxiv.org/abs/1602.05973 | - |
@@ -1444,6 +1447,8 @@ Rules:
 | qaoa-variants | blekos-2024-qaoa | Section 3.1, Ansatz Variants | https://arxiv.org/abs/2306.09198 |
 | qaoa-variants | egger-2021-warmstart | Full paper: warm-starting quantum optimization | https://arxiv.org/abs/2009.10095 |
 | dqi | jordan-2025-dqi | Full paper: optimization through Fourier transformation and decoding | https://arxiv.org/abs/2408.08292 |
+| dqi | kramer-2026-folded-dqi | Theorem 1, folded oracle query separation | https://arxiv.org/abs/2610.02145 |
+| dqi | sun-2026-worst-opi | Corollary 1.6, limits of original semicircle guarantee | https://arxiv.org/abs/2604.09533 |
 | sdp-solvers | dalzell-2023-survey | Section 5.2, Conic programming: Solving LPs, SOCPs, and SDPs | https://arxiv.org/abs/2310.03011 |
 | sdp-solvers | vanapeldoorn-2020-sdp | Full paper: quantum SDP solvers | https://quantum-journal.org/papers/q-2020-02-14-230/pdf/ |
 | sdp-solvers | algorithm-zoo | Semidefinite Programming | https://quantumalgorithmzoo.org/#semidefinite |
@@ -1471,6 +1476,7 @@ Rules:
 | barren-plateaus | cerezo-2021-vqa | Section IV.A.1, Barren plateaus | https://arxiv.org/abs/2012.09265 |
 | data-encoding | ibm-qml-course | Data encoding: Methods of encoding | https://quantum.cloud.ibm.com/learning/en/courses/quantum-machine-learning/data-encoding#methods-of-encoding |
 | data-encoding | dalzell-2023-survey | Section 17.2, Preparing quantum states from classical data | https://arxiv.org/abs/2310.03011 |
+| quantum-kernels | liu-2021-kernel | Theorems 1–2, conditional learning separation | https://arxiv.org/abs/2010.02174 |
 | quantum-kernels | ibm-qml-course | Quantum kernels: Introduction to quantum kernels | https://quantum.cloud.ibm.com/learning/en/courses/quantum-machine-learning/quantum-kernel-methods#introduction-to-quantum-kernels |
 | quantum-kernels | havlicek-2019-feature | Full paper: quantum enhanced feature spaces | https://arxiv.org/abs/1804.11326 |
 | quantum-kernels | schuld-2019-feature | Full paper: kernels in feature Hilbert spaces | https://arxiv.org/abs/1803.07128 |

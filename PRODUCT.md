@@ -166,3 +166,5 @@ Lesson and post content in `src/content/`. No testimonials, customers, user coun
 WCAG 2.2 AA on every page. Keyboard and screen reader support for every widget.
 
 Batch 11 proof follow-up: specify the SDP dual output and the TDA modeled gate count, relative precision, and enumeration baseline; retain incomplete certification until remaining checks are closed.
+
+Batch 11 proof follow-up IV: date folded DQI oracle separation and nonoptimal semicircle guarantee, and state the conditional discrete-logarithm kernel example. Distinguish source-verified specialized theorems from independently derived reductions.
