@@ -6,7 +6,7 @@ import {lab} from '../../lib/sims/nand-tree.ts';
  <AlgorithmControls lab={lab}/>
  <svg class="algorithm-picture" role="img" aria-label="NAND formula tree with each computed gate value" viewBox="0 0 340 290"></svg>
  <p class="algorithm-status tool-readout" aria-live="polite"></p>
- <p class="note">Filled nodes mean 1; outlined nodes mean 0. Compute from leaves up to the root. A scattering model attaches one extra vertex at each input-1 leaf and the root to a line. Near zero energy the line transmits for root 1 and reflects for root 0. The usable energy window narrows on the scale 1/√N as trees grow. These are ideal stationary scattering probabilities, not a timed quantum algorithm. √N is an asymptotic query scale for balanced trees with N leaves, not an observed query count.</p>
+ <p class="note">Filled nodes mean 1; outlined nodes mean 0. Compute from leaves up to the root. A scattering model attaches one extra vertex at each input-1 leaf and the root to a line. Near zero energy the line transmits for root 1 and reflects for root 0. A guaranteed low-energy window has width proportional to 1/√N. These are ideal stationary scattering probabilities, not a timed quantum algorithm. √N is an asymptotic query scale for complete balanced trees with N leaves, not an observed query count.</p>
  <dl class="algorithm-data"></dl>
 </qce-nand-tree>
 <script>

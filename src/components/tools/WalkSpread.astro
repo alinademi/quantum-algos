@@ -17,8 +17,7 @@ import {lab} from '../../lib/sims/quantum-walks.ts';
  class WalkSpread extends HTMLElement{connectedCallback(){
   const s=select<SVGSVGElement>(this,'svg');connect(this,lab,v=>{
    const end=lab.run(v).at(-1)!,q=end.distribution!.p,labels=end.distribution!.labels.map(Number),t=+v.steps;
-   let classical=Array.from({length:16},(_,i)=>+(i===8));
-   for(let j=0;j<t;j++)classical=classical.map((_,i)=>(classical[(i+1)%16]+classical[(i+15)%16])/2);
+   const classical=end.rows!.find(r=>r.label==='Classical probabilities')!.value.split(', ').map(Number);
    const points=(p:number[])=>p.map((y,i)=>({x:labels[i],y}));
    linePlot(s,[{points:points(q)},{points:points(classical),dash:true}],{x0:-8,x1:7,y0:0,y1:1},'Position','Probability');
    select(this,'.algorithm-status').textContent='Start: centered position 0. After '+t+' steps with initial coin '+v.coin+': '+end.rows!.filter(r=>r.label.includes('variance')).map(r=>r.label+': '+r.value).join('; ')+'.';

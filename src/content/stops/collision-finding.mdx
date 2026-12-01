@@ -1,37 +1,40 @@
 ---
 description: "Compare a stored sample with a quantum search for a matching output."
-answer: "Brassard-Høyer-Tapp collision finding uses about N^(1/3) queries under a two-to-one promise, by storing a sample of the function and searching for a distinct matching input; this query scaling is optimal."
+answer: "Brassard-Høyer-Tapp collision finding uses about N^(1/3) queries for black-box functions with an even domain and an output alphabet at least as large, under a two-to-one promise, by storing a sample of the function and searching for a distinct matching input; this query scaling is optimal."
 myth:
   claim: "The N^(1/3) bound applies to any input list with one duplicate."
   truth: "The collision problem has a many-collisions promise; arbitrary element distinctness instead needs order N^(2/3) quantum queries in the worst case."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/collision-finding.ts';
+import { guess } from '../../lib/sims/collision-finding.ts';
 
 <Depth level="kid">
 
-A big wall of drawers has hidden labels. Your task is to find two different drawers with the same label. Suppose the labels were assigned in pairs, but you do not know the pairing. One plan is to open a small group of drawers and keep their labels on a list. If there is already a match, you are done. Otherwise look for any other drawer with one of those labels. Building a longer list costs more but makes the second search easier. The Brassard–Høyer–Tapp method balances those costs with quantum search. For a million paired drawers, the number of label checks grows on the scale of a hundred, the cube root of a million. No quantum method improves that growth in the worst case. Try changing the list size in the lab.
+Find two drawers with the same hidden label. Labels are paired, but you do not know the pairing. One plan is to open a small group of drawers and keep their labels on a list. If there is already a match, you are done. Otherwise look for any other drawer with one of those labels. Building a longer list costs more but makes the second search easier. The Brassard–Høyer–Tapp method balances those costs with quantum search. For a million paired drawers, the number of label checks grows on the scale of a hundred, the cube root of a million. No quantum method improves that growth in the worst case when labels are only available by queries and you need a fixed high chance of success. A special pairing rule can make the task easier; the lab already knows its pairing. Try changing the list size in the lab.
 
 </Depth>
 
 <Depth level="student">
 
-Assume a black-box function on N inputs is promised to be two-to-one. Query k distinct inputs and store their output labels with the input indices. If there is a duplicate in this table, a collision has already been found.
+Assume a black-box function on even N inputs, with at least N possible output labels, is promised to be two-to-one. Query k distinct inputs and store their output labels with the input indices. If there is a duplicate in this table, a collision has already been found.
 
-Otherwise each stored label has exactly one other input with that label. Mark those k partners outside the table and use [Grover search](/learn/grover/). The query scale is k plus √(N/k). A small table is cheap to build but hard to match; a large table reverses that tradeoff. The Brassard–Høyer–Tapp (BHT) method balances these terms at k of order N^(1/3), giving optimal bounded-error query scaling: a matching lower bound rules out better growth. The lab uses a deliberately paired function so the tradeoff is visible. Compare [element distinctness](/learn/element-distinctness/), which has a different promise.
+Otherwise each stored label has exactly one other input with that label. Mark those k partners outside the table and use [Grover search](/learn/grover/). The query scale is k plus √(N/k). The Brassard–Høyer–Tapp (BHT) method balances these terms at k of order N^(1/3), giving optimal bounded-error query scaling: a matching lower bound rules out better growth for arbitrary paired black-box functions. For example, with 16 indices and 2 distinct stored labels, exactly 2 of the 16 search indices are marked. The lab uses a deliberately paired function so the tradeoff is visible. Compare [element distinctness](/learn/element-distinctness/), which has a different promise.
 
 </Depth>
 
 <Depth level="engineer">
 
-To find distinct inputs x and y with f(x)=f(y), first query a table of k inputs to test for a collision. With a collision-free table, the marked fraction among all N indices is k/N when table indices are excluded from the predicate. The cost model $k+O(\sqrt{N/k})$ is minimized at k of order $N^{1/3}$. The BHT query bound matches the $\Omega(N^{1/3})$ lower bound for bounded-error collision finding in the two-to-one oracle model (Aaronson and Shi, 2004). This also gives the scale for the one-to-one versus two-to-one decision problem. The lab uses a toy paired function and explicit search, not a general collision oracle implementation.
+To find distinct inputs x and y with f(x)=f(y), first query a table of k inputs to test for a collision. With a collision-free table, the marked fraction among all N indices is k/N when table indices are excluded from the predicate. Balancing the table cost k with the search scale $\sqrt{N/k}$ gives k of order $N^{1/3}$. For even N and sufficiently large output alphabet (at least N for the decision problem), the BHT query bound matches the $\Omega(N^{1/3})$ lower bound for bounded-error collision finding in the two-to-one oracle model (Aaronson and Shi, 2004; [Shi’s preprint](https://arxiv.org/abs/quant-ph/0112086), large output alphabet; [Kutin, 2005](https://theoryofcomputing.org/articles/v001a002/v001a002.pdf#page=4) for range size at least N). For the promise of either one-to-one or two-to-one, verify the returned pair to decide, with the same asymptotic upper bound; the corresponding lower bound holds in the same oracle model. The lab uses a toy paired function and explicit search, not a general collision oracle implementation.
 
-Classically the birthday strategy needs Θ(√N) oracle calls at bounded error for the two-to-one promise. The quantum table method needs storage and coherent lookup of its k values, so its optimal query exponent is not a direct runtime or memory comparison.
+The predicate can be implemented with two f-oracle calls (compute then uncompute) plus reversible lookup; verify the measured candidate with another query. Classically the birthday strategy needs Θ(√N) oracle calls at bounded error for the two-to-one promise. The quantum table method needs storage and coherent lookup of its k values, so its optimal query exponent is not a direct runtime or memory comparison.
 
 </Depth>
 
 <Lab title="Find a matching partner" intro="Choose 1, 2, 4 or 8 stored labels and 0–4 ideal Grover rounds on 16 inputs. Sample the search outcomes; too many rounds can undo amplification." model={["Exact simulation", "Sampled from ideal model"]} notShown="General coherent table lookup or table-building implementation; two-to-one oracle queries versus classical birthday queries, not gate time.">
+  <Guess {...guess} />
   <GateLab id="collision-finding" lab={lab} />
 </Lab>

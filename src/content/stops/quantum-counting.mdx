@@ -6,6 +6,8 @@ myth:
   truth: "It outputs a finite-resolution phase sample; converting it to an estimated count introduces uncertainty."
 ---
 import Depth from '../../components/stop/Depth.astro';
+import { guess } from '../../lib/sims/quantum-counting.ts';
+import Guess from '../../components/stop/Guess.astro';
 import Lab from '../../components/stop/Lab.astro';
 import PhaseGrid from '../../components/tools/PhaseGrid.astro';
 
@@ -19,18 +21,19 @@ Imagine a field of boxes, some marked with stars. You do not know how many stars
 
 With [Grover's algorithm](/learn/grover/), the starting uniform state points into a two-dimensional plane of good and bad amplitudes. Its angle θ obeys sin²θ = M/N, where M is the number of marked inputs. A Grover round rotates by 2θ.
 
-Think of that rotation as a clock whose speed is unknown. Apply [phase estimation](/learn/phase-estimation/) to the Grover iterate: its two relevant eigenphases are opposite angles, θ/π and −θ/π, measured in turns. Both give the same answer after applying the sine-squared formula. On a grid with B phase bins, a measured integer y yields the estimate N sin²(πy/B). Increase counting bits to improve resolution at a cost in controlled Grover calls. Try the cases of no marks and all marks; the rotation model has simple limiting values.
+Think of that rotation as a clock whose speed is unknown. Apply [phase estimation](/learn/phase-estimation/) to the Grover iterate: its two relevant eigenphases are opposite angles, θ/π and −θ/π, measured in turns. Both give the same answer after applying the sine-squared formula. On a grid with B phase bins, a measured integer y yields the estimate N sin²(πy/B). For example, when all 16 items are marked and B=8, the only outcome is y=4, which decodes to 16. Increase counting bits to improve resolution at a cost in controlled Grover calls. Try the cases of no marks and all marks; the rotation model has simple limiting values.
 
 </Depth>
 
 <Depth level="engineer">
 
-For N items and M marked, define $\theta=\arcsin\sqrt{M/N}$. For $0<M<N$, a uniform input has equal squared overlap with the two Grover eigenvectors. The counting-register distribution is the equal mixture of standard QPE at $\theta/\pi$ and $1-\theta/\pi$. The cases M=0,N reduce to a single phase (0 or 1/2). The lab uses the exact mixture at finite t and displays the count estimate for every measured y; it is not guaranteed to be an integer.
+For N items and M marked, define $\theta=\arcsin\sqrt{M/N}$. For $0<M<N$, a uniform input has equal squared overlap with the two Grover eigenvectors. The counting-register distribution is the equal mixture of standard QPE at $\theta/\pi$ and $1-\theta/\pi$. The cases M=0,N reduce to a single phase (0 or 1/2). The lab uses the exact mixture at finite t and displays the rounded count estimate for every possible y; it is not guaranteed to be an integer.
 
-With N inputs and M marked and t phase bits (K=2^t bins), K−1 controlled Grover calls give a count error bounded by 2π√(M(N−M))/K+π²N/K² with probability at least 8/π² (Brassard, Høyer, Mosca and Tapp, 2000). Dividing by N gives an additive fraction error O(1/K), hence O(1/ε) controlled Grover calls for worst-case fraction error ε at fixed confidence, assuming coherent oracle and uniform-state reflection access. Classical independent uniform checks need Θ(1/ε²) samples for worst-case additive fraction error ε at fixed confidence, before finite-population exhaustion. Exact count and rare-mark regimes have different costs.
+With N inputs and M marked and t phase bits (K=2^t bins), K−1 controlled Grover calls give a count error bounded by 2π√(M(N−M))/K+π²N/K² with probability at least 8/π² ([Brassard, Høyer, Mosca and Tapp, 2002, Theorem 13](https://arxiv.org/abs/quant-ph/0005055)). Dividing by N gives an additive fraction error O(1/K), hence O(1/ε) controlled Grover calls for worst-case fraction error ε at fixed confidence, assuming coherent controlled marking and uniform-state reflection access, in addition to initial state preparation. Classical independent uniform checks need Θ(1/ε²) samples for worst-case additive fraction error ε at fixed confidence, in the independent sampling model; reading all N entries gives an exact count. Exact count and rare-mark regimes have different costs.
 
 </Depth>
 
 <Lab title="Count by measuring a phase" intro="Choose marked count M out of 16 and 3 to 5 phase bits. Inspect ideal bin probabilities and the count decoded from each bin, then draw one simulated measurement." model={["Ideal probabilities", "Sampled from ideal model"]} notShown="Controlled Grover circuit and oracle synthesis. Query costs assume coherent marking access versus classical sampling/counting, not elapsed runtime.">
+  <Guess {...guess} />
   <PhaseGrid mode="quantum-counting" />
 </Lab>

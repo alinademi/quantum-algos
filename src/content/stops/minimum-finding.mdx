@@ -6,9 +6,11 @@ myth:
   truth: "The algorithm marks values below a current candidate, searches, then updates that threshold."
 ---
 import Depth from '../../components/stop/Depth.astro';
+import Guess from '../../components/stop/Guess.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/minimum-finding.ts';
+import { guess } from '../../lib/sims/minimum-finding.ts';
 
 <Depth level="kid">
 
@@ -18,20 +20,21 @@ Imagine a long row of sealed envelopes, each containing a number. Pick one envel
 
 <Depth level="student">
 
-The goal is to find an index of the minimum value in an unsorted list using a value oracle. Start from a random candidate y. Define a new phase test that marks every i whose value is strictly smaller than the value at y. Use [Grover search](/learn/grover/) to look for one of them, then measure and check it. If it is better, replace y and search again.
+Find a minimum index using a value oracle. Start from random candidate y and mark indices with strictly smaller values. Use [Grover search](/learn/grover/) to look for one of them, then measure and check it. If it is better, replace y and search again.
 
-For an example with tied minima, once either minimum is selected no index is marked. Before that happens, the number of marks changes with the threshold, so the search cannot assume it knows the best round count. A randomized search schedule is needed, as in [amplitude amplification](/learn/amplitude-amplification/). Durr and Hoyer's procedure has bounded error and expected query cost of order √N. The lab shows one threshold search, not its complete adaptive scheduling.
+In the lab, index 5 has value 3: indices 3 and 6 both have value 1, so both are marked. Once either minimum is selected no index is marked. Before that happens, the number of marks changes with the threshold, so the search cannot assume it knows the best round count. A randomized search schedule is needed, as in [amplitude amplification](/learn/amplitude-amplification/). Dürr and Høyer's capped procedure has bounded error and query budget of order √N; it does not assume a failed trial proves no better value exists. The lab shows a single threshold search.
 
 </Depth>
 
 <Depth level="engineer">
 
-It uses an oracle for the predicate $f(i)<f(y)$ for current candidate y, and compares measured candidates classically. Conditional on a successful search with a symmetric initial state, each lower-valued index has equal chance. For m marks, j Grover rounds have success $\sin^2((2j+1)\arcsin\sqrt{m/N})$. With unknown m>0, expected search cost is O(√(N/m)). Dürr and Høyer (1996) cap the adaptive procedure at O(√N) cost for success at least 1/2; repeating c independent runs and keeping the best yields success at least $1-2^{-c}$. Fixed rounds at every threshold are not that algorithm.
+It uses an oracle for the predicate $f(i)<f(y)$ for current candidate y, and compares measured candidates classically. Conditional on a successful search with a symmetric initial state, each lower-valued index has equal chance. For m marks, j Grover rounds have success $\sin^2((2j+1)\arcsin\sqrt{m/N})$. With unknown m>0, expected verified search cost is O(√(N/m)). [Dürr and Høyer (1996)](https://arxiv.org/abs/quant-ph/9607014) cap the adaptive procedure at O(√N) cost for success at least 1/2; repeating c independent runs and keeping the best yields success at least $1-2^{-c}$. The uncapped process reaches a minimum in expected O(√N) queries, but then has no improving mark; the cap is essential. Fixed rounds at every threshold are not that algorithm.
 
-Classical exact minimum in an unstructured list needs N−1 comparisons; bounded-error oracle minimum needs Ω(N) classical queries in the worst case. The quantum O(√N) bound assumes reversible random access and a comparator; it does not include building data access or numerical precision costs.
+Classical exact minimum in an unstructured list needs N−1 comparisons in the comparison model (or N reads in the worst case of a value oracle); bounded-error oracle minimum needs Ω(N) classical queries in the worst case. The quantum O(√N) bound assumes reversible random access and a comparator; it does not include building data access or numerical precision costs.
 
 </Depth>
 
 <Lab title="Lower a threshold" intro="Pick one of eight candidate indices and zero to four Grover rounds; see better indices and ideal probabilities for this single threshold." model={["Exact simulation", "Sampled from ideal model"]} notShown="The adaptive threshold loop and oracle construction; query bound assumes coherent comparison access versus classical linear search.">
+  <Guess {...guess} />
   <GateLab id="minimum-finding" lab={lab} />
 </Lab>

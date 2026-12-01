@@ -7,30 +7,33 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/element-distinctness.ts';
 import SubsetMarks from '../../components/tools/SubsetMarks.astro';
 
 <Depth level="kid">
 
-A large row of numbered cards has hidden values. You want to know whether two cards have the same value, even if there is only one matching pair. Here is a useful way to search. Keep a small handful of cards open. At each move, swap one card from your handful with a new card from the row. You do not need to read every card in your handful again. A handful containing a match is a winning state. Quantum interference can help the walk find a winning handful. Try different handful sizes in the lab. Bigger handfuls catch more matching pairs, but they cost more to prepare. The network of handfuls linked by one swap is called a Johnson graph. Ambainis's walk balances the costs. With a million cards the number of value checks grows like ten thousand, the square of the cube root, even with just one pair.
+Find matching hidden values among numbered cards, even with only one pair. Keep a small handful of cards open. At each move, swap one card from your handful with a new card from the row. You do not need to read every card in your handful again. A handful containing a match is a winning state. Quantum interference can help the walk find a winning handful. Bigger handfuls catch more matching pairs, but they cost more to prepare. The network of handfuls linked by one swap is called a Johnson graph. Ambainis's walk balances the costs. With a million cards the number of value checks grows like ten thousand, the square of the cube root, even with just one pair, up to constant factors. An ordinary list search can need all the cards; the lab only counts handfuls.
 
 </Depth>
 
 <Depth level="student">
 
-Element distinctness asks whether any two of N input values are equal, without the special promise of the [collision problem](/learn/collision-finding/). The quantum walk uses vertices consisting of r-element subsets of input indices. Two vertices in this Johnson graph are neighbors when they differ by one exchanged index. Cache the r queried values with each subset.
+Element distinctness asks whether any two of N input values are equal, without the special promise of the [collision problem](/learn/collision-finding/). Walk on r-element subsets of input indices, swapping one index at a time (the Johnson graph). Cache the r values with each subset.
 
-If there is exactly one duplicate pair, a random subset is marked precisely when it contains both indices. Its marked fraction is r(r−1)/(N(N−1)). The lab enumerates this fraction and the Johnson graph gap, shows one cached update, and compares the setup-plus-update query scale. As r grows, the fraction improves but initial setup costs more queries. A [Szegedy-style walk search](/learn/szegedy-walk/) balances setup, update, and checking costs, giving order N^(2/3) queries in the standard model. The tiny subset enumeration is not itself that walk algorithm.
+If there is exactly one duplicate pair, a random subset is marked precisely when it contains both indices. Its marked fraction is r(r−1)/(N(N−1)). With N=8 and r=2 this is 1/28. The lab enumerates this fraction and the Johnson graph gap, shows one cached update, and compares the setup-plus-update query scale. As r grows, the fraction improves but initial setup costs more queries. A [Szegedy-style walk search](/learn/szegedy-walk/) balances setup, update, and checking costs, giving order N^(2/3) queries in the standard model. This enumeration is not that walk; an ordinary algorithm can read all N items, and the quantum bound does not count storage or processing time.
 
 </Depth>
 
 <Depth level="engineer">
 
-Ambainis's algorithm can be analyzed with the uniform nonlazy Johnson walk, whose spectral gap is $1-\lambda_2=N/[r(N-r)]$ (using the ordinary second-largest eigenvalue; lazy versions avoid negative-eigenvalue issues). For a one-pair instance, the marked fraction is $\epsilon=r(r-1)/(N(N-1))$. With setup S=r queries, update U=O(1) queries and checking C=0 queries using cached values, the MNRS walk-search cost $O(S+\epsilon^{-1/2}(\delta^{-1/2}U+C))$ is $O(r+N/\sqrt r)$ for $r\leq N/2$, where $\delta$ is the gap (a lazy walk changes only constants). Choosing $r=\Theta(N^{2/3})$ yields the optimal scaling. The lab enumerates small subsets and exact marked fractions, demonstrates one cached index swap requiring one new query, and compares the MNRS cost scale using the nonlazy gap (negative-eigenvalue issues change the constant with laziness). It is not the full walk-search algorithm.
+[Ambainis (2007, Section 3)](https://arxiv.org/abs/quant-ph/0311001v9) gives the walk algorithm, which can be analyzed with the uniform nonlazy Johnson walk, whose spectral gap is $1-\lambda_2=N/[r(N-r)]$ (using the ordinary second-largest eigenvalue; lazy versions avoid negative-eigenvalue issues). For $2\le r<N$, and a one-pair instance, the marked fraction is $\epsilon=r(r-1)/(N(N-1))$. Any positive instance contains at least one pair, so this is a lower bound on its marked fraction. With setup S=r queries, update U=O(1) queries (one new value plus coherent uncomputation of the removed value as needed) and checking C=0 queries using cached values, the MNRS walk-search cost $O(S+\epsilon^{-1/2}(\delta^{-1/2}U+C))$ is $O(r+N/\sqrt r)$ for $r\leq N/2$, where $\delta$ is the gap (a lazy walk changes only constants). Choosing $r=\Theta(N^{2/3})$ for large N yields the upper bound. For bounded error and arbitrary values, [Shi (2002)](https://arxiv.org/abs/quant-ph/0112086) gives the matching worst-case lower bound for sufficiently large value range. The lab enumerates small subsets and exact marked fractions, demonstrates one cached index swap requiring one new query, and compares the MNRS cost scale using the nonlazy gap (negative-eigenvalue issues change the constant with laziness). It is not the full walk-search algorithm.
 
 For arbitrary values in a query-access list, O(N^(2/3)) quantum queries are optimal up to constants for bounded-error element distinctness; classical randomized worst-case queries are Θ(N). Storing and coherently updating a subset incurs additional time and memory.
 
 </Depth>
 
 <Lab title="Look for duplicates in subsets" intro="Choose subsets of size 2–6 from eight items. Classically count marked vertices for one pair, two pairs or no duplicates; inspect one example cached swap and the derived search scale; this is not a simulated quantum walk." model="Classical demo" notShown="The full quantum walk. Subsets and marks are enumerated classically; queries assume list-oracle access and cached updates versus classical list queries.">
+  <Guess {...guess} />
   <SubsetMarks />
 </Lab>

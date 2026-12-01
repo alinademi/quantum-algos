@@ -17,6 +17,34 @@ export function searchSteps(n:number,marked:number[],rounds:number):Step[]{
  }
  return steps;
 }
-export const groverChance=(p:number,j:number)=>Math.sin((2*j+1)*Math.asin(Math.sqrt(p)))**2;
-export function estimateOdds(p:number,m:number){const a=Math.asin(Math.sqrt(p))/Math.PI,b=phaseOdds(m,a),d=phaseOdds(m,1-a);return b.map((x,i)=>(x+d[i])/2);}
-export const decoded=(y:number,m:number)=>Math.sin(Math.PI*y/m)**2;
+export const groverChance=(p:number,j:number)=>{
+ if(!Number.isFinite(p)||p<0||p>1||!Number.isSafeInteger(j)||j<0)throw Error('invalid Grover parameters');
+ // These rational cases have exact cardinal/cyclotomic probabilities.
+ if(p===0||p===.5||p===1)return p;
+ if(p===.25)return j%3===1?1:.25;
+ if(p===.75)return j%3===1?0:.75;
+ return Math.sin((2*j+1)*Math.asin(Math.sqrt(p)))**2;
+};
+export function estimateOdds(p:number,m:number){
+ if(!Number.isFinite(p)||p<0||p>1||!Number.isSafeInteger(m)||m<1||!Number.isInteger(Math.log2(m)))throw Error('invalid amplitude-estimation parameters');
+ if(m===1)return [1];
+ let b:number[];
+ // Evaluate near half from its exact grid offset, not by subtracting nearly equal angles.
+ // θ−π/4 = asin(2p−1)/2. This preserves genuine near-half residuals.
+ if(m>=4&&p>=.25&&p<=.75){
+  const a=phaseOdds(m,Math.asin(2*p-1)/(2*Math.PI));
+  b=a.map((_,i)=>a[(i+3*m/4)%m]);
+ }else if(p>.75){
+  // θ(p)=π/2−θ(1−p); near-one phases retain their small residual.
+  const a=phaseOdds(m,-Math.asin(Math.sqrt(1-p))/Math.PI);
+  b=a.map((_,i)=>a[(i+m/2)%m]);
+ }else b=phaseOdds(m,p===.5?.25:Math.asin(Math.sqrt(p))/Math.PI);
+ // The opposite phase is the exact mirrored distribution, including any zero bins.
+ return b.map((x,i)=>(x+b[(m-i)%m])/2);
+}
+export const decoded=(y:number,m:number)=>{
+ if(!Number.isSafeInteger(y)||!Number.isSafeInteger(m)||m<1)throw Error('invalid phase bin');
+ const r=((y%m)+m)%m,k=Math.min(r,m-r);
+ if(k===0)return 0;if(2*k===m)return 1;if(4*k===m)return .5;
+ return Math.sin(Math.PI*k/m)**2;
+};

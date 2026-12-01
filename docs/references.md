@@ -863,6 +863,18 @@ Rules:
 
 | bartlett-2002-gaussian | Bartlett, Sanders, Braunstein and Nemoto | 2002 | Efficient Classical Simulation of Continuous Variable Quantum Information Processes | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.88.097904 | arXiv:quant-ph/0109047 | https://arxiv.org/abs/quant-ph/0109047v2 | Theorem 2, Gaussian-state simulation |
 
+| li-2026-spatial | Li | 2026 | Electrostatic Limits on Quantum Spatial Search | arXiv | Preprint | Research | - | arXiv:2610.23560 | https://arxiv.org/abs/2610.23560v1 | 16 October 2026; Theorem S3.2, two-dimensional torus |
+| aharonov-1993-walk | Aharonov, Davidovich and Zagury | 1993 | Quantum random walks | Physical Review A | Paper | Research | 10.1103/PhysRevA.48.1687 | - | https://ldavid.if.ufrj.br/wp-content/uploads/Aharonov.pdf#page=1 | Original scanned article |
+| szegedy-2004-walk | Szegedy | 2004 | Spectra of Quantized Walks and a $\sqrt{δε}$ rule | arXiv | Paper | Research | - | arXiv:quant-ph/0401053 | https://arxiv.org/abs/quant-ph/0401053 | Spectral theorem for two reflections |
+| shi-2001-collision | Shi | 2001 | Quantum lower bounds for the collision and the element distinctness problems | arXiv | Preprint | Research | - | arXiv:quant-ph/0112086 | https://arxiv.org/abs/quant-ph/0112086 | Section 4; conference 2002 |
+| kutin-2005-collision | Kutin | 2005 | Quantum Lower Bound for the Collision Problem with Small Range | Theory of Computing | Paper | Research | 10.4086/toc.2005.v001a002 | - | https://theoryofcomputing.org/articles/v001a002/v001a002.pdf#page=4 | Theorem 1.1 and Section 3 |
+| carette-2016-triangle | Carette, Laurière and Magniez | 2016 | Extended Learning Graphs for Triangle Finding | arXiv | Paper | Research | - | arXiv:1609.07786 | https://arxiv.org/abs/1609.07786 | Journal version 2020; dense bound O(n^(5/4)) |
+| kintali-2026-triangle | Kintali | 2026 | Quantum Triangle Finding via Triangle-Free Templates and Density-Sensitive Search | Author preprint | Preprint | Research | - | - | https://shivakintali.github.io/papers/Quantum-Triangle.pdf#page=2 | 20 September 2026; subpolynomial improvement, query model |
+| legall-2014-triangle | Le Gall | 2014 | Improved Quantum Algorithm for Triangle Finding via Combinatorial Arguments | FOCS | Paper | Research | - | arXiv:1407.0085 | https://arxiv.org/abs/1407.0085 | Theorem 1.1, combinatorial query bound |
+| berry-2015-taylor | Berry et al. | 2015 | Simulating Hamiltonian dynamics with a truncated Taylor series | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.114.090502 | arXiv:1412.4687 | https://arxiv.org/abs/1412.4687 | Equations 1–15, truncated Taylor series and robust amplitude amplification |
+| farhi-2008-nand | Farhi, Goldstone and Gutmann | 2007 | A Quantum Algorithm for the Hamiltonian NAND Tree | arXiv | Paper | Research | - | arXiv:quant-ph/0702144 | https://arxiv.org/abs/quant-ph/0702144 | Journal version 2008; balanced tree scattering |
+| feynman-1982-simulation | Feynman | 1982 | Simulating Physics with Computers | International Journal of Theoretical Physics | Paper | Research | 10.1007/BF02650179 | - | https://www.ccsl.carleton.ca/~saran/other-papers/Feynman_SimulatingPhysicsWithComputers.pdf#page=8 | Original local quantum simulation proposal |
+
 ## Learn more
 
 | stop | key | Part | Link |
@@ -1311,46 +1323,50 @@ Rules:
 | amplitude-estimation | brassard-2002-amplification | Full paper: amplitude amplification and estimation | https://arxiv.org/abs/quant-ph/0005055 |
 | minimum-finding | durr-1996-minimum | Full paper: Durr-Hoyer minimum finding | https://arxiv.org/abs/quant-ph/9607014 |
 | minimum-finding | dalzell-2023-survey | Section 4.1, Search algorithms a la Grover (minimum finding) | https://arxiv.org/abs/2310.03011 |
-| collision-finding | aaronson-2018-qclec | Lecture 24.1.1, The Collision Problem | https://www.scottaaronson.com/qclec.pdf#page=199 |
-| collision-finding | childs-notes | Chapter 22, The collision problem | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=111 |
-| collision-finding | brassard-1997-collision | Full paper: BHT collision algorithm | https://arxiv.org/abs/quant-ph/9705002 |
-| backtracking | dalzell-2023-survey | Section 4.1, Search algorithms a la Grover (backtracking, branch and bound) | https://arxiv.org/abs/2310.03011 |
-| backtracking | ambainis-2019-dp | Full paper: speedups for exponential-time dynamic programming | https://arxiv.org/abs/1807.05209 |
+| collision-finding | brassard-1997-collision | Section 2, collision algorithm | https://arxiv.org/abs/quant-ph/9705002 |
+| collision-finding | shi-2001-collision | Section 4, collision lower bound | https://arxiv.org/abs/quant-ph/0112086 |
+| collision-finding | kutin-2005-collision | Section 3, small range proof | https://theoryofcomputing.org/articles/v001a002/v001a002.pdf#page=4 |
+| backtracking | montanaro-2015-backtracking | Theorems 1–2, detection and finding | https://arxiv.org/abs/1509.02374 |
+| backtracking | montanaro-2020-branch-bound | Theorem 1, branch and bound | https://arxiv.org/abs/1906.10375 |
+| backtracking | ambainis-2019-dp | Section 3.1, hypercube path algorithm | https://arxiv.org/abs/1807.05209 |
 | quantum-walks | dewolf-notes | Section 8.2, Quantum walks | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=76 |
 | quantum-walks | kempe-2003-walks | Section III, The quantum random walk | https://arxiv.org/abs/quant-ph/0303081 |
-| quantum-walks | childs-notes | Section 18.1, Discrete-time quantum walk | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=89 |
+| quantum-walks | aharonov-1993-walk | Original quantum random walk article, pp. 1687–1690 | https://ldavid.if.ufrj.br/wp-content/uploads/Aharonov.pdf#page=1 |
 | ctqw | childs-notes | Section 17.1, Continuous-time quantum walk | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=81 |
 | ctqw | kempe-2003-walks | Section III.B, Continuous time quantum random walk | https://arxiv.org/abs/quant-ph/0303081 |
 | ctqw | farhi-1998-trees | Full paper: quantum walks on decision trees | https://arxiv.org/abs/quant-ph/9706062 |
-| spatial-search | childs-notes | Section 19.4, Search on graphs | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=97 |
+| spatial-search | tulsi-2008-spatial | Section III, two-dimensional control-qubit search | https://arxiv.org/abs/0801.0497 |
 | spatial-search | childs-2004-spatial | Full paper: spatial search by quantum walk | https://arxiv.org/abs/quant-ph/0306054 |
+| spatial-search | li-2026-spatial | Theorem S3.2 and Section S4, local-search lower bound | https://arxiv.org/abs/2610.23560v1 |
 | glued-trees | childs-notes | Section 17.4, Black-box traversal of the glued trees graph | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=83 |
 | glued-trees | childs-2003-exponential | Full paper: exponential speedup by quantum walk | https://arxiv.org/abs/quant-ph/0209131 |
 | szegedy-walk | childs-notes | Section 18.2, How to quantize a Markov chain | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=90 |
-| szegedy-walk | lin-2022-notes | Section 7.2, Application: Szegedy's quantum walk | https://arxiv.org/abs/2201.08309 |
+| szegedy-walk | szegedy-2004-walk | Spectral theorem for two reflections | https://arxiv.org/abs/quant-ph/0401053 |
 | szegedy-walk | magniez-2011-search | Full paper: search via quantum walk (MNRS) | https://arxiv.org/abs/quant-ph/0608026 |
 | element-distinctness | childs-notes | Section 20.1, Element distinctness | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=99 |
 | element-distinctness | dewolf-notes | Section 8.3.2, Finding collisions (element distinctness) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=79 |
 | element-distinctness | ambainis-2007-distinctness | Full paper: walk algorithm for element distinctness | https://arxiv.org/abs/quant-ph/0311001 |
-| triangle-finding | dewolf-notes | Section 8.3.3, Finding a triangle in a graph | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=80 |
-| triangle-finding | magniez-2007-triangle | Full paper: quantum algorithms for the triangle problem | https://arxiv.org/abs/quant-ph/0310134 |
-| triangle-finding | cornelissen-2026-triangle | Full preprint: quantum query lower bound | https://arxiv.org/abs/2611.06751v1 |
+| triangle-finding | legall-2014-triangle | Theorem 1.1, combinatorial approach | https://arxiv.org/abs/1407.0085 |
+| triangle-finding | carette-2016-triangle | Theorem 5.2, extended learning graphs | https://arxiv.org/abs/1609.07786 |
+| triangle-finding | cornelissen-2026-triangle | Theorem 1.1 and Section 5, query lower bound | https://arxiv.org/abs/2611.06751v1 |
+| nand-tree | farhi-2008-nand | Sections II–IV, Hamiltonian NAND tree | https://arxiv.org/abs/quant-ph/0702144 |
+| nand-tree | reichardt-2011-reflections | Formula evaluation via span programs | https://arxiv.org/abs/1005.1601 |
 | nand-tree | childs-notes | Section 24.4, Formulas and games | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=125 |
-| nand-tree | dewolf-notes | Section 12.5, Perfect composition and AND-OR trees | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=117 |
 | graph-queries | dalzell-2023-survey | Section 4.1, Search algorithms a la Grover (graph problems) | https://arxiv.org/abs/2310.03011 |
 | graph-queries | durr-2006-graph | Full paper: query complexity of graph problems | https://arxiv.org/abs/quant-ph/0401091 |
-| simulation | dewolf-notes | Chapter 9, Hamiltonian Simulation (9.1 Hamiltonians) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=83 |
-| simulation | childs-notes | Chapter 27, Simulating Hamiltonian dynamics | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=141 |
-| simulation | dalzell-2023-survey | Section 11, Hamiltonian simulation | https://arxiv.org/abs/2310.03011 |
+| simulation | feynman-1982-simulation | Section 5, quantum simulation | https://www.ccsl.carleton.ca/~saran/other-papers/Feynman_SimulatingPhysicsWithComputers.pdf#page=8 |
+| simulation | lloyd-1996-simulation | Local Hamiltonian simulation | https://fab.cba.mit.edu/classes/862.22/notes/computation/Lloyd-1996.pdf#page=1 |
+| simulation | childs-notes | Section 27, Simulating Hamiltonian dynamics | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=141 |
 | analog-simulation | georgescu-2014-simulation | Section IV.B, Analog quantum simulation | https://arxiv.org/abs/1308.6253 |
+| analog-simulation | bernien-2017-simulator | Figure 6b, quench of the 51-atom array | https://arxiv.org/abs/1707.04344 |
 | trotter | dewolf-notes | Section 9.2, Method 1: Lie-Suzuki-Trotter methods | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=84 |
 | trotter | lin-2022-notes | Section 5.1, Trotter splitting | https://arxiv.org/abs/2201.08309 |
 | trotter | childs-notes | Section 27.3, Product formulas | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=142 |
 | qdrift | dalzell-2023-survey | Section 11.2, qDRIFT | https://arxiv.org/abs/2310.03011 |
 | qdrift | campbell-2019-qdrift | Full paper: random compiler (qDRIFT) | https://arxiv.org/abs/1811.08017 |
-| lcu | dewolf-notes | Section 9.3, Method 2: Linear combination of unitaries | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=86 |
+| lcu | childs-2012-lcu | Linear combinations of unitaries | https://arxiv.org/abs/1202.5822 |
+| lcu | berry-2015-taylor | Equations 1–15, Taylor-series simulation | https://arxiv.org/abs/1412.4687 |
 | lcu | childs-notes | Section 28.3, Linear combinations of unitaries | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=148 |
-| lcu | childs-2012-lcu | Full paper: LCU method | https://arxiv.org/abs/1202.5822 |
 | block-encoding | dewolf-notes | Section 9.4, Method 3: Transforming block-encoded matrices | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=88 |
 | block-encoding | lin-2022-notes | Section 6.2, Block encoding | https://arxiv.org/abs/2201.08309 |
 | block-encoding | dalzell-2023-survey | Section 10.1, Block-encodings | https://arxiv.org/abs/2310.03011 |

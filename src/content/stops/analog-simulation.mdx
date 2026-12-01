@@ -13,23 +13,23 @@ import EvolutionCurve from '../../components/tools/EvolutionCurve.astro';
 
 <Depth level="kid">
 
-Imagine two tiny bowls connected by a narrow passage. A particle begins in bowl one, but quantum waves allow it to move between the two. If the bowls are the same depth, the particle can transfer completely. If one bowl has a different energy, that transfer can be weaker. Analog quantum simulation builds a real system whose natural motion follows the rule of interest, without programming its evolution as a list of gates. Then they adjust the coupling and energy difference and measure the results. In the lab, vary the hopping and detuning. Try turning hopping off entirely. The display is a mathematical model of such an experiment, not a reading from actual hardware.
+Imagine two tiny bowls connected by a narrow passage. A particle begins in bowl one, but quantum waves allow it to move between the two. If the bowls are the same depth, the particle can transfer completely. If one bowl has a different energy, that transfer can be weaker. Analog quantum simulation builds a real system whose natural motion follows the rule of interest, without programming its evolution as a list of gates. Then they adjust the coupling and energy difference and measure the results. In the lab, vary the hopping and detuning. Try turning hopping off entirely. Unlike a ball rolling through bowls, quantum amplitudes interfere and determine probabilities. The display is a mathematical model of such an experiment, not a reading from actual hardware.
 
 </Depth>
 
 <Depth level="student">
 
-An analog quantum simulator engineers physical interactions to reproduce a target Hamiltonian directly. For example, a two-site system with one particle can be modeled by H = −JX + ΔZ/2. Hopping J couples the sites, while Δ is their energy difference.
+An analog quantum simulator engineers physical interactions to reproduce a target Hamiltonian directly. For example, a two-site system with one particle can be modeled by H = −JX + ΔZ/2. Hopping J couples the sites, while Δ is the energy of site 0 minus that of site 1.
 
-Starting on site 0, exact resonant hopping (Δ = 0 and J nonzero) transfers all probability to site 1 at suitable times. At nonzero detuning, the maximum transfer is generally reduced. Set J to zero: there is no transfer at all. Try these settings in the lab. A digital [quantum simulation](/learn/simulation/) would instead compile an approximation to the evolution into gates, for example with [Trotter formulas](/learn/trotter/). Both approaches need calibration or validation. Neither analogy nor a small ideal calculation demonstrates a hardware advantage.
+Starting on site 0, exact resonant hopping (Δ = 0 and J nonzero) transfers all probability to site 1 at suitable times. At nonzero detuning, the maximum transfer is generally reduced. For example, J = 1 and Δ = 2 give a maximum transfer of 1/2, reached first at time π/(2√2) in units with ℏ = 1. Set J to zero: there is no transfer at all. A digital [quantum simulation](/learn/simulation/) would instead compile an approximation to the evolution into gates, for example with [Trotter formulas](/learn/trotter/). Both require validation. Neither analogy nor a small ideal calculation demonstrates a hardware advantage.
 
 </Depth>
 
 <Depth level="engineer">
 
-With $H=-JX+\Delta Z/2$, ℏ = 1 and start |0⟩, the probability at site 1 is $J^2\sin^2(t\sqrt{J^2+\Delta^2/4})/(J^2+\Delta^2/4)$. When both coefficients vanish, the Hamiltonian is zero and the transfer probability is zero. The ideal modeled odds illustrate resonant hopping and detuning suppression, not a calibrated experiment or an advantage claim.
+For real J and Δ, with $H=-JX+\Delta Z/2$, ℏ = 1 and start |0⟩, the probability at site 1 is $J^2\sin^2(t\sqrt{J^2+\Delta^2/4})/(J^2+\Delta^2/4)$. When both coefficients vanish, the Hamiltonian is zero and the transfer probability is zero. The ideal modeled odds illustrate resonant hopping and detuning suppression, not a calibrated experiment or an advantage claim.
 
-An analog device realizes the Hamiltonian directly instead of compiling its evolution into gates. It must build the couplings, prepare the state, evolve for physical time and repeat measurements to estimate observables (typically O(1/ε²) independent shots for additive error ε at fixed confidence with bounded outcomes). In [Bernien et al. (2017)](https://arxiv.org/abs/1707.04344), a programmable array of 51 atoms used controlled Rydberg interactions to study many-body dynamics. Accuracy requires calibration and error control; exact small or noninteracting classical models may be cheap. No general advantage follows just from continuous operation.
+An analog device realizes the Hamiltonian directly instead of compiling its evolution into gates. It must build the couplings, prepare the state, evolve for physical time and repeat measurements to estimate observables (O(1/ε²) independent shots suffice for a single bounded observable at fixed confidence when preparation and measurement are unbiased). In [Bernien et al. (2017)](https://arxiv.org/abs/1707.04344), a programmable array of 51 atoms used controlled Rydberg interactions to measure domain-wall dynamics after a quench (Fig. 6b); imperfect preparation, detection and coherence limited the experiment. Accuracy requires calibration and error control; exact small or noninteracting classical models may be cheap. No general advantage follows just from continuous operation.
 
 Prerequisites used by this method: [Neutral atoms](/learn/neutral-atoms/).
 

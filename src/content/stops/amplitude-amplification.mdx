@@ -1,17 +1,19 @@
 ---
 description: "Increase a prepared state's success probability with two reflections."
-answer: "Amplitude amplification generalizes Grover's rotations to an arbitrary state preparation A and a good-subspace test, boosting a nonzero success probability p in O(1/√p) uses of the preparation and its inverse."
+answer: "Amplitude amplification generalizes Grover's rotations to an arbitrary state preparation A and a good-subspace test, finding a verified success in expected O(1/√p) uses of the preparation, its inverse and the marking test for p>0."
 myth:
   claim: "It works even when the starting state has no good amplitude."
   truth: "Reflections alone cannot amplify a zero initial good component."
 ---
 import Depth from '../../components/stop/Depth.astro';
+import { guess } from '../../lib/sims/amplitude-amplification.ts';
+import Guess from '../../components/stop/Guess.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GroverRotation from '../../components/tools/GroverRotation.astro';
 
 <Depth level="kid">
 
-Suppose a machine produces a useful answer only about one time in ten. You could run it over and over until it succeeds. A quantum machine that can also run its steps backward has another option: amplitude amplification. Imagine two directions, one for good answers and one for bad ones. Its starting arrow leans a little toward the good direction. Two mirror-like operations turn that arrow a little farther toward good. Repeat, and it grows more likely that the final measurement will be useful. In the lab, change the starting chance and the number of turns. For a one-in-100 chance, it takes on the order of ten quantum turns rather than about 100 ordinary trials. Too many turns can spoil the gain. Zero starting chance cannot be amplified this way.
+Suppose a machine succeeds one time in ten. You could run it over and over until it succeeds. A quantum machine that can also run its steps backward has another option: amplitude amplification. Imagine two directions, one for good answers and one for bad ones. Its starting arrow leans a little toward the good direction. Two mirror-like operations turn that arrow a little farther toward good. Repeat, and it grows more likely that the final measurement will be useful. In the lab, change the starting chance and the number of turns. For a one-in-100 chance, it takes on the order of ten quantum turns rather than about 100 ordinary trials. Too many turns can spoil the gain. If the original chance is one half, ordinary mirror turns leave it at one half; repeated verified attempts can still make success likely. Zero starting chance cannot be amplified this way.
 
 </Depth>
 
@@ -19,7 +21,7 @@ Suppose a machine produces a useful answer only about one time in ten. You could
 
 Amplitude amplification generalizes [Grover](/learn/grover/): it works even when a reversible preparation A has a nonuniform output with initial success chance p. Split its output into a good part and a bad part. If p is 1/4, imagine an arrow making a 30-degree angle with the bad direction. The good probability is the square of its vertical component.
 
-Flip the sign of the good part, then reflect about the starting state by using A and its inverse. Together they rotate the arrow by twice its initial angle. In this example one round brings it to 90 degrees, giving certain success. Try smaller p in the lab; the needed round count grows roughly like 1/√p. This requires coherent operations, not ordinary random samples. [Amplitude estimation](/learn/amplitude-estimation/) measures this rotation.
+Flip the sign of the good part, then reflect about the starting state by using A and its inverse. Together they rotate the arrow by twice its initial angle. For p = 1/4, one round gives certain success. For p = 1/2, every ordinary round leaves probability 1/2. Try smaller p in the lab; the needed round count grows roughly like 1/√p. This requires coherent operations, not ordinary random samples. [Amplitude estimation](/learn/amplitude-estimation/) measures this rotation.
 
 </Depth>
 
@@ -27,10 +29,11 @@ Flip the sign of the good part, then reflect about the starting state by using A
 
 For $0<p<1$ and normalized good and bad components, $A|0\rangle=\cos\theta|B\rangle+\sin\theta|G\rangle$, where $\theta=\arcsin\sqrt p$. With good projector $\Pi_G$, the round is $Q=A(2|0\rangle\langle0|-I)A^\dagger(I-2\Pi_G)$. It gives angle $(2j+1)\theta$ after j iterations and success probability $\sin^2((2j+1)\theta)$. This requires coherent reversible preparation, its adjoint and a good-state reflection, not just access to ordinary independent samples. At p=0 success stays zero, while at p=1 success stays one.
 
-For small positive known p, select j near π/(4 arcsin √p)−1/2: O(1/√p) coherent rounds reach high success, versus Θ(1/p) independent classical trials. [Brassard et al. (2002)](https://arxiv.org/abs/quant-ph/0005055) give an expected O(1/√p) cost even for unknown p using randomized round counts and increasing search scales. Amplitude amplification is a query improvement, not free preparation or an arbitrary classical algorithm speedup.
+For known $0<p\le1/2$, select integer j nearest $\pi/(4\arcsin\sqrt p)-1/2$; success is at least 1−p. For p>1/2, j=0 already succeeds with probability above 1/2. Repeated verified attempts reach high overall success with expected O(1/√p) coherent calls versus Θ(1/p) ordinary independent trials. [Brassard et al. (2002)](https://arxiv.org/abs/quant-ph/0005055) give an expected O(1/√p) cost even for unknown p using randomized round counts and increasing search scales (p>0; with p=0 such a search never succeeds). Amplitude amplification is a query improvement, not free preparation or an arbitrary classical algorithm speedup.
 
 </Depth>
 
-<Lab title="Choose the initial chance" intro="Choose good-state weight and rounds; inspect the signed amplitudes and exact success probability." model="Exact simulation" notShown="Preparation or oracle synthesis. The comparison counts coherent preparation, inverse and marking queries versus repeated classical trials, not gate time.">
+<Lab title="Choose the initial chance" intro="Choose good-state weight and rounds; inspect the signed amplitudes and ideal success probability, with decimal readouts rounded." model="Exact simulation" notShown="Preparation or oracle synthesis. The comparison counts coherent preparation, inverse and marking queries versus repeated classical trials, not gate time.">
+  <Guess {...guess} />
   <GroverRotation mode="amplitude-amplification" />
 </Lab>

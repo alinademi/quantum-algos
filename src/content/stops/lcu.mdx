@@ -7,35 +7,38 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/lcu.ts';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/lcu.ts';
 
 <Depth level="kid">
 
-Imagine two little machines that act on a wave in different ways. You want a new operation that combines some of the first result with some of the second. You cannot simply tell a quantum gate to add two gates together; the new operation might change the length of the wave. Instead, add a helper switch, prepare it with the desired weights and let it pick the operation coherently. Then undo the helper preparation and look at the helper. One result gives the combination you wanted, after the wave has been normalized. In the lab, change the two weights and the input. Sometimes the successful part is very small, or even zero. The failed trials cost time. For simulation, adding a series of correction terms approximates time evolution. Special wave reflections boost successful outcomes without knowing the input wave.
+Imagine two little machines that act on a wave in different ways. You want a new operation that combines some of the first result with some of the second. You cannot simply tell a quantum gate to add two gates together; the new operation might change the length of the wave. Instead, add a helper switch, prepare it with the desired weights and let it control the operation coherently, rather than randomly choosing a classical machine. Then undo the helper preparation and look at the helper. One result gives the combination you wanted, after the wave has been normalized. In the lab, change the two weights and the input. Sometimes the successful part is very small, or even zero. The failed trials cost time. For simulation, adding a series of correction terms approximates time evolution. For near-unitary combinations, special wave reflections can boost successful outcomes without knowing the input wave.
 
 </Depth>
 
 <Depth level="student">
 
-Suppose A is the weighted sum aI + bX with nonnegative a and b, and λ = a + b is positive. A need not be unitary. PREPARE creates a helper qubit with probabilities a/λ and b/λ. SELECT applies I or X depending on its value, without measuring the helper.
+Let A = aI + bX, a,b nonnegative, λ = a + b positive. A need not be unitary. PREPARE creates a helper qubit with probabilities a/λ and b/λ. SELECT applies I or X depending on its value, without measuring the helper.
 
-Undo the helper preparation. The part of the final joint state with helper 0 is A|ψ⟩/λ. Measure the helper; if it is 0, the target is proportional to A|ψ⟩. The squared norm of that unnormalized part is the success probability. The lab shows the full joint state and, when possible, the conditional output. [Block encoding](/learn/block-encoding/) stores this kind of action in a unitary. For near-unitary sums, oblivious [amplitude amplification](/learn/amplitude-amplification/) uses helper reflections without knowing the input; combining it with a truncated Taylor series gives a Hamiltonian simulation method.
+Undo the helper preparation. The part of the final joint state with helper 0 is A|ψ⟩/λ. Measure the helper; if it is 0, the target is proportional to A|ψ⟩. The squared norm of that unnormalized part is the success probability. For a = b = 1 and target |0⟩, the accepted branch is (|0⟩+|1⟩)/2, so success has probability 1/2 and the conditional target is |+⟩. The lab shows joint and conditional states. [Block encoding](/learn/block-encoding/) stores this kind of action in a unitary. For near-unitary sums, oblivious [amplitude amplification](/learn/amplitude-amplification/) uses helper reflections without knowing the input; combining it with a truncated Taylor series gives a Hamiltonian simulation method.
 
 </Depth>
 
 <Depth level="engineer">
 
-For $A=\sum_j a_j U_j$ with positive coefficients (phases may be absorbed into U_j), the PREPARE–SELECT–PREPARE† top-left block is $A/\lambda$, where $\lambda=\sum_j a_j$. The success probability is $\|A\psi\|^2/\lambda^2$; only a nonzero branch has a normalized conditional state. Additional amplification can improve suitable implementations.
+For $A=\sum_j a_j U_j$ with nonnegative coefficients, not all zero (phases may be absorbed into U_j), the PREPARE–SELECT–PREPARE† top-left block is $A/\lambda$, where $\lambda=\sum_j a_j$. The success probability is $\|A\psi\|^2/\lambda^2$; only a nonzero branch has a normalized conditional state. Additional amplification can improve suitable implementations.
 
-One block application costs a coherent PREPARE, SELECT and inverse PREPARE. If the flag success probability is p>0, ordinary repetition takes O(1/p) trials, or coherent amplitude amplification O(1/√p) rounds when applicable. Efficient access and normalization are required; arbitrary dense classical inputs have no free quantum loading.
+One block application costs a coherent PREPARE, SELECT and inverse PREPARE. For a reproducibly prepared input with flag probability p > 0, independent repetitions take 1/p trials in expectation. Ordinary coherent amplitude amplification takes O(1/√p) rounds when reflections about the known preparation and acceptance subspace are available and the success schedule is chosen appropriately. Efficient access and normalization are required; arbitrary dense classical inputs have no free quantum loading.
 
-Oblivious amplitude amplification can boost a block-encoded unitary approximation without knowing the input state; Berry et al. (2015) use $e^{-iH\tau}\approx\sum_{k=0}^K(-iH\tau)^k/k!$. For $H=\sum_j a_jU_j$, $r=O(1+t\sum_j|a_j|)$ segments allow a constant normalization and $K=O(\log(r/\epsilon)/\log\log(r/\epsilon))$ for small total error ε. The cost is O(rK) controlled term selections up to implementation overhead.
+Oblivious amplitude amplification can boost a block-encoded unitary approximation without knowing the input state; [Berry et al. (2015)](https://arxiv.org/abs/1412.4687) use $e^{-iH\tau}\approx\sum_{k=0}^K(-iH\tau)^k/k!$. For finite-dimensional Hermitian $H=\sum_j a_jU_j$, real t and bounded term-access cost, $r=O(1+|t|\sum_j|a_j|)$ segments allow normalization 2 (pad with cancelling terms if necessary), and $K=O(\log(r/\epsilon)/\log\log(r/\epsilon))$ as r/ε grows. Robust oblivious amplification and fresh or reset helper registers give total trace-distance error O(ε) on arbitrary inputs, including references. The cost is O(rK) controlled term selections and coefficient-state preparation overhead; this is not a hardware gate count.
 
 Prerequisites used by this method: [Simulating physics](/learn/simulation/).
 
 </Depth>
 
 <Lab title="Combine I and X" intro="Choose X weight from 0 to 1 and a target input; inspect the ideal helper odds and accepted target only when its probability is nonzero." model={["Exact simulation", "Sampled from ideal model"]} notShown="General coefficient preparation and SELECT synthesis; target is conditional on accepted helper outcome.">
+  <Guess {...guess} />
   <GateLab id="lcu" lab={lab} />
 </Lab>

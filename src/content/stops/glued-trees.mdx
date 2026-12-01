@@ -7,11 +7,13 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/glued-trees.ts';
 import WeldedColumns from '../../components/tools/WeldedColumns.astro';
 
 <Depth level="kid">
 
-Picture two branching trees with their wide ends connected together. You enter through the root on the left and want to exit at the root on the right. If every room has a strange label and you can only ask which rooms are next door, an ordinary explorer may get lost in the huge middle. In a quantum walk, waves from one layer of the tree can form a single uniform pattern that flows to the neighboring layer. In the lab, see how probability spreads across these layers. The number of rooms in the middle grows quickly, but the number of layers grows slowly. The experiment shows why the geometry is special; it doesn't prove that every maze is easy with a quantum walker.
+Picture two branching trees with their wide ends linked by a randomly ordered loop that alternates between the two trees. You enter through the root on the left and want to exit at the root on the right. If every room has a strange label and you can only ask which rooms are next door, an ordinary explorer may get lost in the huge middle. In a quantum walk, waves from one layer of the tree can form a single uniform pattern that flows to the neighboring layer. In the lab, see how probability spreads across these layers. The middle grows exponentially, but the layers do not. In the hidden-label problem the wave can identify the exit with a number of questions growing like a power of the depth, while an ordinary explorer can need exponentially many. It does not output a route or make every maze easy.
 
 </Depth>
 
@@ -19,18 +21,19 @@ Picture two branching trees with their wide ends connected together. You enter t
 
 The welded-tree oracle problem hides the labels of a particular graph made from two binary trees joined by an alternating cycle through their leaves. The task is to find the exit label given access to the entrance and a neighbor oracle.
 
-With a [continuous-time walk](/learn/ctqw/) using adjacency as its Hamiltonian, the span of uniform column states is invariant: each column evolves only into neighboring columns. Ordinary tree couplings between these normalized columns are √2; the central weld gives coupling 2. Thus a graph with exponentially many vertices has a short effective chain for this special initial state. Change depth and time to see exit probability in the lab. Childs and colleagues prove a query separation for their hidden-label oracle distribution. This is not a general speedup for all [spatial search](/learn/spatial-search/) problems.
+With a [continuous-time walk](/learn/ctqw/) using adjacency as its Hamiltonian, the span of uniform column states is invariant: each column evolves only into neighboring columns. Ordinary tree couplings between these normalized columns are √2; the central weld gives coupling 2. Thus a graph with exponentially many vertices has a short effective chain for this special initial state. For depth 3 there are 30 vertices but only 8 uniform columns. Change depth and time to see exit probability in the lab. Childs and colleagues prove a query separation for their hidden-label oracle distribution. This is not a general speedup for all [spatial search](/learn/spatial-search/) problems.
 
 </Depth>
 
 <Depth level="engineer">
 
-For depth d there are $2d+2$ columns, with sizes $1,2,\ldots,2^d,2^d,\ldots,2,1$. Between ordinary neighboring columns the normalized uniform-column adjacency coupling is $\sqrt2$; the alternating welded cycle between the leaf layers gives coupling 2. The continuous-time adjacency walk preserves this subspace. The polynomial quantum versus exponential classical result is in the oracle model of Childs et al.
+For depth d there are $2d+2$ columns, with sizes $1,2,\ldots,2^d,2^d,\ldots,2,1$. Between ordinary neighboring columns the normalized uniform-column adjacency coupling is $\sqrt2$; the alternating welded cycle between the leaf layers gives coupling 2. The continuous-time adjacency walk preserves this subspace. The total number of vertices is $2(2^{d+1}-1)$. In the lab $H=A$ with ħ=1 and unit edge coupling, starting at the entrance.
 
-In the black-box graph with random hidden vertex labels, a quantum walk finds the exit in polynomial time in tree depth d, whereas classical randomized algorithms need exponential queries in d. The result relies on the oracle's limited graph access; revealing labels or the reduced column index removes the hard classical search.
+[Childs et al. (2003), Theorems 3 and 9](https://arxiv.org/abs/quant-ph/0209131v2) prove an oracle separation for a random alternating weld cycle and random distinct 2d-bit labels. Starting at the known entrance label, their quantum algorithm uses polynomially many coherent neighbor queries in depth d for bounded error. Their lower bound gives exponentially small average success for a sufficiently small exponential query budget. A classical full exploration takes O(2^d) queries. The quantum algorithm returns the exit label, not a path. The result relies on the oracle's limited graph access; revealing labels or the reduced column index removes the hard classical search.
 
 </Depth>
 
-<Lab title="Walk through columns" intro="Change tree depth and evolution time; inspect the ideal column probabilities, including the exit." model="Exact simulation" notShown="The hidden vertex-label oracle or exit-finding algorithm. The separation counts oracle access to randomly labeled welded trees, not graph data openly given to a classical solver.">
+<Lab title="Walk through columns" intro="Numerically evolve the ideal column Hamiltonian (no shots). Change tree depth and evolution time; inspect the ideal column probabilities, including the exit." model="Exact simulation" notShown="The hidden vertex-label oracle or exit-finding algorithm. The separation counts oracle access to randomly labeled welded trees, not graph data openly given to a classical solver.">
+  <Guess {...guess} />
   <WeldedColumns />
 </Lab>

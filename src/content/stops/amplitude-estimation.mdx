@@ -6,6 +6,8 @@ myth:
   truth: "The generic additive-error query improvement is quadratic, not exponential; coherent preparation, inversion, good-state tests and their implementation costs matter."
 ---
 import Depth from '../../components/stop/Depth.astro';
+import { guess } from '../../lib/sims/amplitude-estimation.ts';
+import Guess from '../../components/stop/Guess.astro';
 import Lab from '../../components/stop/Lab.astro';
 import PhaseGrid from '../../components/tools/PhaseGrid.astro';
 
@@ -19,16 +21,17 @@ Think of a factory where a machine makes a good part with some unknown chance. N
 
 Suppose a reversible preparation puts probability p on a good flag. Repeating and measuring preparations gives a Bernoulli sample each time. To estimate p to additive error ε in the worst case using ordinary independent samples, the cost scales as 1/ε² at fixed confidence.
 
-With coherent access, [amplitude amplification](/learn/amplitude-amplification/) provides a rotation whose angle is set by p. Apply [phase estimation](/learn/phase-estimation/) to it. If its positive phase is θ/π with sin²θ = p, decode a grid result y/M as sin²(πy/M). The other phase gives the same decoding. An ideal standard version achieves error of order 1/M with constant success probability using order M coherent queries. Change M in the lab and inspect the full distribution, not merely the best estimate. Preparation, inversion and controlled calls all matter.
+With coherent access, [amplitude amplification](/learn/amplitude-amplification/) provides a rotation whose angle is set by p. Apply [phase estimation](/learn/phase-estimation/) to it. If its positive phase is θ/π with sin²θ = p, decode a grid result y/M as sin²(πy/M). The other phase gives the same decoding. For example, p=1/2 and M=8 give bins 2 or 6, both decoding to 1/2 exactly. An ideal standard version achieves error of order 1/M with constant success probability using order M coherent queries. Change M in the lab and inspect the full distribution, not merely the best estimate. Preparation, inversion and controlled calls all matter.
 
 </Depth>
 
 <Depth level="engineer">
 
-In the phase-estimation formulation, the estimate from y is $\widehat p=\sin^2(\pi y/M)$. The amplitude-estimation error bound with probability at least $8/\pi^2$ is $2\pi\sqrt{p(1-p)}/M+\pi^2/M^2$ for the standard construction with M phase bins (degenerate cases exact). The lab calculates the full finite-register distribution, including the two conjugate phase peaks. With t phase bits and M = 2ᵗ bins, controlled powers use M−1 Grover applications, each requiring coherent preparation, inversion and a flag reflection. At fixed confidence the worst-case additive error ε costs O(1/ε) such queries versus Θ(1/ε²) independent Bernoulli samples.
+In the phase-estimation formulation, the estimate from y is $\widehat p=\sin^2(\pi y/M)$. The [amplitude-estimation error bound (BHMT, Theorem 12)](https://arxiv.org/abs/quant-ph/0005055) with probability at least $8/\pi^2$ is $2\pi\sqrt{p(1-p)}/M+\pi^2/M^2$ for the standard construction with M phase bins (p=0, and p=1 on an even grid, are exact). The lab calculates the full finite-register distribution, including the two conjugate phase peaks. With t phase bits and M = 2ᵗ bins, controlled powers use M−1 Grover applications, each requiring access to coherent controlled preparation, inversion and a flag reflection, plus the initial preparation. The simulator computes ideal probabilities numerically and rounds decoded labels. At fixed confidence the worst-case additive error ε costs O(1/ε) such queries versus Θ(1/ε²) independent Bernoulli samples.
 
 </Depth>
 
 <Lab title="Estimate a success chance" intro="Choose p and phase-register size; compute the chance of estimates within a given error." model={["Ideal probabilities", "Sampled from ideal model"]} notShown="Controlled amplification circuit or data preparation. Query bound assumes coherent preparation/inverse and marking, versus independent classical Bernoulli samples.">
+  <Guess {...guess} />
   <PhaseGrid mode="amplitude-estimation" />
 </Lab>

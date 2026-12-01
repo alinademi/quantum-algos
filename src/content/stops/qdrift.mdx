@@ -3,35 +3,38 @@ description: "Sample a sequence of Hamiltonian terms and compare it with the ave
 answer: "qDRIFT approximates Hamiltonian evolution by sampling individual terms with probabilities proportional to coefficient magnitudes and evolving for a common short time."
 myth:
   claim: "Its cost ignores term count, so qDRIFT always beats Trotter."
-  truth: "The sufficient step-count bound scales as λ²t²/ε, faster in t than higher-order Trotter. Campbell’s molecular estimates cross over near t≈10⁷–10⁸ (not a universal threshold)."
+  truth: "The sufficient step-count bound scales as λ²t²/ε, faster in t than higher-order Trotter. Campbell’s molecular estimates cross over near t≈10⁷–10⁸ in inverse-Hartree units (ℏ = 1), not a universal threshold."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/qdrift.ts';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/qdrift.ts';
 
 <Depth level="kid">
 
-Imagine a recipe with a long list of seasonings. Some are used in large amounts, some only in tiny amounts. Rather than add a little of every seasoning in each step, randomly pick one at each step, more often picking the ones with larger amounts. The result of any one batch may differ from the target, but the average over many batches can approach it. qDRIFT uses a similar trick with the parts of an equation for how a quantum system moves. In the lab, change the weights, split them across more terms, and change the number of random choices. Look at a seeded random sequence and its outcome, then compare with the ideal average across sequences. Each step picks just one term. To reach a chosen accuracy, the number of steps depends on the total weight, not directly on the length of the list.
+Imagine a recipe with a long list of seasonings. Some are used in large amounts, some only in tiny amounts. Rather than add a little of every seasoning in each step, randomly pick one at each step, more often picking the ones with larger amounts. Individual batches may differ; the quantum method approximates the target channel after averaging over independently sampled sequences. Unlike seasonings, quantum gates need not commute. qDRIFT uses a similar trick with the parts of an equation for how a quantum system moves. In the lab, change the weights, split them across more terms, and change the number of random choices. Look at a seeded random sequence and its outcome, then compare with the ideal average across sequences. Each step picks just one term. To reach a chosen accuracy, the number of steps depends on the total weight, not directly on the length of the list.
 
 </Depth>
 
 <Depth level="student">
 
-Write a Hamiltonian as a sum of weighted Pauli terms. In qDRIFT, form λ by adding the absolute weights. For each of N steps, sample a term with probability equal to its absolute weight divided by λ. Apply its signed evolution for time λt/N.
+For weighted Pauli terms, add absolute weights to get λ. Each of N independent steps samples a term with probability proportional to its weight magnitude and applies signed evolution for time λt/N. For X weight 1 and Z weight −1, λ = 2; at N = 4 and t = 1 each term is chosen with probability 1/2 and evolves for time 1/2, with its own sign.
 
-Unlike a [Trotter formula](/learn/trotter/), a step does not have to visit every Hamiltonian term. The timing makes the expected first-order change correspond to the full sum. Averaging over sequences gives a quantum [channel](/learn/channels/), which may output a mixed state. The lab evolves one sequence and computes the exact average density matrix. Split weights across 1, 2 or 4 Pauli terms using Z strings on |0⟩ spectators. This keeps λ and the target evolution fixed while term count changes. The standard error bound depends on λ²t²/N, not directly on the term count. Sampling implementation and larger term weights can still be costly.
+Unlike a [Trotter formula](/learn/trotter/), a step does not have to visit every Hamiltonian term. Averaging the first-order change recovers the full sum; the averaged sequence is a quantum [channel](/learn/channels/), which may output a mixed state. The lab evolves one sequence and computes the exact mean density matrix. Split weights using Z strings on |0⟩ spectators. This preserves λ and evolution in that sector, not for arbitrary spectator states. The standard error bound depends on λ²t²/N, not directly on the term count. Sampling costs.
 
 </Depth>
 
 <Depth level="engineer">
 
-For $H=\sum_j h_jP_j$, with Hermitian $\|P_j\|\leq 1$, let $\lambda=\sum_j|h_j|>0$. The one-step channel is $\mathcal E(\rho)=\sum_j |h_j|U_j\rho U_j^\dagger/\lambda$, with $U_j=\exp[-i\,\mathrm{sgn}(h_j)P_j\lambda t/N]$. Under the usual norm assumptions, the diamond-norm error scales as $O(\lambda^2t^2/N)$; term count is absent from that bound but λ and sampling implementation matter. The displayed density Frobenius difference is a state error for the selected input, not the diamond-norm channel error.
+For $H=\sum_j h_jP_j$, with real $h_j$ and Hermitian $P_j$ satisfying $\|P_j\|\leq 1$, let $\lambda=\sum_j|h_j|>0$. The one-step channel is $\mathcal E(\rho)=\sum_j |h_j|U_j\rho U_j^\dagger/\lambda$, with $U_j=\exp[-i\,\mathrm{sgn}(h_j)P_j\lambda t/N]$. For independent choices and N ≥ 1, the full diamond norm of the channel error is at most $4\lambda^2t^2/N$; term count is absent from that bound but λ and sampling implementation matter. The displayed density Frobenius difference is a state error for the selected input, not the diamond-norm channel error.
 
-To target diamond-norm error ε, N=O(λ²t²/ε) random term exponentials suffice in the averaged-channel model; each sampled term must be generated and implemented efficiently. Deterministic first-order formulas scale with term count and commutators; neither bound alone guarantees better wall-clock cost or classical advantage. The quadratic time dependence of qDRIFT is worse than that of higher-order Trotter formulas; Campbell’s model-specific resource comparison (Fig. 2) crosses over around t≈10⁷–10⁸; this is not a general crossover time. As a cost example, [Campbell (2019)](https://arxiv.org/abs/1811.08017) estimates 306× fewer gates than standard Trotter-Suzuki for CO₂ at simulation time 6000 and target precision 0.001; these are calculated resource counts, not a measured runtime.
+To target diamond-norm error ε, N = max(1, ⌈4λ²t²/ε⌉) random term exponentials suffice (if λ = 0 or t = 0, use the identity directly) in the averaged-channel model; each sampled term must be generated and implemented efficiently. Deterministic first-order formulas scale with term count and commutators; neither bound alone guarantees better wall-clock cost or classical advantage. The quadratic time dependence of qDRIFT is worse than that of higher-order Trotter formulas; Campbell’s model-specific resource comparison (Fig. 2) crosses over around t≈10⁷–10⁸ in inverse-Hartree units (ℏ = 1); this is not a general crossover time. As a cost example, [Campbell (2019)](https://arxiv.org/abs/1811.08017) estimates 306× fewer gates than standard Trotter-Suzuki for CO₂ at simulation time 6000 in inverse-Hartree units and target error 0.001 in half the diamond norm, using the 6-31g basis; these are calculated resource counts, not a measured runtime.
 
 </Depth>
 
 <Lab title="Sample Hamiltonian terms" intro="Choose signed X and Z weights, split each across distinct spectator Z strings, choose time (0.5 to 2), and use 1 to 64 random exponentials. Choose a seed to see an individual sequence and its outcome. Compare with the exact ensemble-average channel; shots at that step sample the average, not a fixed circuit." model={["Exact simulation", "Sampled from ideal model"]} notShown="Physical gate decomposition, sampling cost or a universal crossover; N counts random term exponentials with weighted access, compared with deterministic Trotter gate estimates under the stated model.">
+  <Guess {...guess} />
   <GateLab id="qdrift" lab={lab} />
 </Lab>

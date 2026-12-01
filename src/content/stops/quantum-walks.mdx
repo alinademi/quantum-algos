@@ -7,7 +7,10 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import WalkSpread from '../../components/tools/WalkSpread.astro';
+
+import { guess } from '../../lib/sims/quantum-walks.ts';
 
 <Depth level="kid">
 
@@ -17,9 +20,9 @@ Imagine a person on a long path who tosses a coin at each step, left or right. M
 
 <Depth level="student">
 
-A coined quantum walk uses a position register and an extra coin qubit. Apply [Hadamard](/learn/hadamard/) to the coin, then shift the position left or right depending on the coin value. Unlike a fair coin toss, no measurement is required; both moves remain parts of one state.
+A two-direction coined quantum walk uses a position register and an extra coin qubit. Apply [Hadamard](/learn/hadamard/) to the coin, then shift left or right conditioned on it, without measurement. Starting at position 0 with coin +, however, one Hadamard makes coin 0 and moves left with certainty.
 
-On a graph, coin directions match the outgoing edges; the shift along edges must be reversible. In the lab the walker starts at the middle of a 16-position cycle. Select zero to six steps; sum probabilities over the two coin values to see the ideal position distribution. The classical comparison instead uses independent fair steps. On an effectively infinite line, the classical standard deviation grows like √t, while suitable coherent walks have spread proportional to t. It is not just a faster random walk: interference creates a different distribution. See [continuous-time walks](/learn/ctqw/) for a model without a coin.
+On a graph, coin directions match the outgoing edges; the shift along edges must be reversible. In the lab the walker starts at the middle of a 16-position cycle. Select zero to six steps; sum over coin values for the position distribution. The classical comparison instead uses independent fair steps. On an effectively infinite line, the classical standard deviation grows like √t, while suitable coherent walks have spread proportional to t. It is not just a faster random walk: interference creates a different distribution. See [continuous-time walks](/learn/ctqw/) for a model without a coin.
 
 </Depth>
 
@@ -27,12 +30,13 @@ On a graph, coin directions match the outgoing edges; the shift along edges must
 
 The walk is $U=S(H\otimes I)$ with $S|0,x\rangle=|0,x-1\rangle$, $S|1,x\rangle=|1,x+1\rangle$ on a cycle. The lab uses a 16-position cycle and at most six steps, preventing wraparound from the centered start. Position probabilities sum $|a_{c,x}|^2$ over c. The classical distribution uses independent fair coin tosses, not measured quantum coin correlations.
 
-On the infinite line the coherent Hadamard walk has ballistic standard-deviation scaling Θ(t) for localized starts, rather than Θ(√t) for independent fair steps. For a regular graph use a direction register indexing its degree, a unitary coin on those directions, and a reversible shift on directed edges. A coined step costs one coin plus a conditional shift (whose gate cost depends on encoding and graph access; a graph with variable degree needs suitable local coins). Spreading faster is not itself a search-time theorem.
+On the infinite line the coherent Hadamard walk has ballistic standard-deviation scaling Θ(t) for a normalized coin at one starting vertex and unmeasured evolution, rather than Θ(√t) for independent fair steps. For a regular graph use a direction register indexing its degree, a unitary coin on those directions, and a reversible shift on directed edges. A coined step costs one coin plus a conditional shift (whose gate cost depends on encoding and graph access; a graph with variable degree needs suitable local coins). Spreading faster is not itself a search-time theorem.
 
 Prerequisites used by this method: [Interference](/learn/interference/), [Reading a circuit](/learn/circuits/).
 
 </Depth>
 
 <Lab title="Walk with an amplitude coin" intro="Choose 0 to 6 steps and initial coin (0, 1, +, or +i). Compare the exact quantum and classical position probabilities and variances." model={["Exact simulation", "Classical demo"]} notShown="A search or mixing algorithm; walk spread compares ideal coherent and independent classical steps, not computational speedup.">
+  <Guess {...guess} />
   <WalkSpread />
 </Lab>

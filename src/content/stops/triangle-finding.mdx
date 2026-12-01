@@ -7,19 +7,21 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/triangle-finding.ts';
 import GraphQueryTrail from '../../components/tools/GraphQueryTrail.astro';
 
 <Depth level="kid">
 
-Imagine a group of friends drawn as dots, with a line wherever two friends know each other. Your job is to find three dots that all connect to each other. You might try every group of three. If there are lots of dots, that is a big job. The basic quantum search, called Grover search, tests fewer groups. Quantum walks and learning graphs do even better: they reuse information about lines already checked instead of starting each triple from scratch. In the lab, select a graph and count the triples that really are triangles. See how saving previously checked edges reduces lookups. Change the size used in the query comparison and the simple search’s round count. A graph without triangles needs a way to report failure.
+Imagine a group of friends drawn as dots, with a line wherever two friends know each other. Your job is to find three dots that all connect to each other. You might try every group of three. If there are lots of dots, that is a big job. The basic quantum search, called Grover search, tests fewer groups. Quantum walks and learning graphs do even better: they reuse information about lines already checked instead of starting each triple from scratch. In the lab, select a graph and count the triples that really are triangles. See how saving previously checked edges reduces lookups. Change the size used in the query comparison and the simple search’s round count. The five-dot complete graph has ten triangles; a five-dot ring has none. This is a count of questions, not seconds. A graph without triangles needs a way to report failure.
 
 </Depth>
 
 <Depth level="student">
 
-In an undirected simple graph, a triple of distinct vertices i, j, k is a triangle if all three edge entries are 1. If edges are available through an adjacency oracle, one test of a triple uses three edge queries. There are on the order of n³ triples for n vertices.
+A triangle is three distinct vertices with all three edges present. An adjacency oracle tests a triple with three queries, or six to compute and uncompute a phase. There are order n³ triples.
 
-Naive [Grover search](/learn/grover/) gives an order n^(3/2) query bound for bounded-error detection. The lab enumerates triples in a small graph and computes the success probability of this basic search from the marked fraction. The lab also caches edge checks and compares query scales. Walks and learning graphs reuse edges, as in [element distinctness](/learn/element-distinctness/). MSS (2007) reach Õ(n^1.3), Lee–Magniez–Santha (2013) O(n^(9/7)), and Le Gall (2014) Õ(n^(5/4)). This counts oracle queries, not the cost of reading or building a full graph.
+Naive [Grover search](/learn/grover/) gives an order n^(3/2) query bound for bounded-error detection. The lab enumerates triples in a small graph and computes the success probability of this basic search from the marked fraction. The lab caches these checks too. Walks and learning graphs reuse edges, as in [element distinctness](/learn/element-distinctness/). MSS (2007) reach Õ(n^1.3), Lee–Magniez–Santha (2013) O(n^(9/7)), and Le Gall (2014) Õ(n^(5/4)). For five vertices, there are ten triples. All ten are marked in a complete graph, and none in a five-vertex cycle. This counts oracle queries, not the cost of reading or building a full graph. Later work removed logarithmic overhead and a 2026 preprint reports a further subpolynomial saving.
 
 </Depth>
 
@@ -27,10 +29,11 @@ Naive [Grover search](/learn/grover/) gives an order n^(3/2) query bound for bou
 
 The predicate for $i<j<k$ is $A_{ij}A_{jk}A_{ik}=1$. The lab enumerates all triples and applies the exact Grover success formula for the resulting marked fraction when nonzero; it also counts reused classical edge queries and shows asymptotic query scales without constants or logarithms; it does not implement a quantum walk or learning graph. Query complexity counts oracle calls, not the cost of loading an explicit dense adjacency matrix.
 
-Grover over all triples takes O(n^(3/2)) adjacency queries. [Magniez–Santha–Szegedy (2007)](https://arxiv.org/abs/quant-ph/0310134) reach Õ(n^(13/10)); [Lee–Magniez–Santha (2013)](https://arxiv.org/abs/1210.1014) reach O(n^(9/7)) using learning graphs, which reuse edge information. [Le Gall (2014)](https://arxiv.org/abs/1407.0085) went beyond nonadaptive learning graphs with a combinatorial algorithm using Õ(n^(5/4)) quantum queries. The previously known quantum lower bound was Ω(n); a [4 November 2026 preprint (v1) by Cornelissen–Gilani–Zhou](https://arxiv.org/abs/2611.06751v1) reports Ω(n^(13/12)). The best known upper bound remains Õ(n^(5/4)). Classical bounded-error worst-case adjacency-matrix queries are Θ(n²) (an edge between two leaves can close a triangle in a star). Gate time, memory and input representation are distinct from query counts.
+Grover over all triples takes O(n^(3/2)) adjacency queries. [Magniez–Santha–Szegedy (2007)](https://arxiv.org/abs/quant-ph/0310134) reach Õ(n^(13/10)); [Lee–Magniez–Santha (2013)](https://arxiv.org/abs/1210.1014) reach O(n^(9/7)) using learning graphs, which reuse edge information. [Le Gall (2014)](https://arxiv.org/abs/1407.0085) went beyond nonadaptive learning graphs with a combinatorial algorithm using Õ(n^(5/4)) quantum queries. For bounded error (at most 1/3), the previously known quantum lower bound was Ω(n); a [4 November 2026 preprint (v1) by Cornelissen–Gilani–Zhou](https://arxiv.org/abs/2611.06751v1) reports Ω(n^(13/12)). [Carette–Laurière–Magniez (2020)](https://arxiv.org/abs/1609.07786) remove the polylogarithmic factors, giving O(n^(5/4)); a [20 September 2026 preprint by Kintali](https://shivakintali.github.io/papers/Quantum-Triangle.pdf#page=2) reports O(n^(5/4) exp(−c log*₂ n)), c>0 (log*₂ counts repeated binary logarithms down to at most one). Neither preprint is a settled optimality result; the best upper exponent remains 5/4. Classical bounded-error worst-case adjacency-matrix queries are Θ(n²) (an edge between two leaves can close a triangle in a star). Gate time, memory and input representation are distinct from query counts.
 
 </Depth>
 
-<Lab title="Find closed triples" intro="Compare graphs with different triangle counts; inspect ideal Grover success, count repeated versus cached edge reads and compare published query exponents at a separate selected vertex count." model={["Classical demo", "Ideal probabilities"]} notShown="The published optimal-known walk construction; the toy uses classical edge reads and ideal Grover odds. Bounds count adjacency-matrix oracle queries versus classical matrix queries, not gate time.">
+<Lab title="Find closed triples" intro="Compare graphs with different triangle counts; inspect ideal Grover success, count repeated versus cached edge reads and compare published query exponents at a separate selected vertex count." model={["Classical demo", "Ideal probabilities"]} notShown="The published faster walk and learning-graph constructions; the toy uses classical edge reads and ideal Grover odds. Bounds count adjacency-matrix oracle queries versus classical matrix queries, not gate time.">
+  <Guess {...guess} />
   <GraphQueryTrail mode="triangle-finding" />
 </Lab>

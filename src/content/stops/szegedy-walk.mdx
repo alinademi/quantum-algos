@@ -7,12 +7,14 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/szegedy-walk.ts';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/szegedy-walk.ts';
 
 <Depth level="kid">
 
-Imagine a map where a walker has a different menu of next moves depending on the room. Some rooms offer two equal choices, others often tell the walker to stay. Instead of picking a move and forgetting the choices, make a wave on the set of possible directed moves. A mirror can reflect the wave about the pattern of moves leaving a room; a second mirror uses moves coming into that room. The two mirrors make a Szegedy quantum walk from ordinary walk rules, called a Markov chain. In the lab, change how often the ordinary walker stays in place, then look at the coherent edge probabilities. They do not behave like ordinary repeated coin tosses. For suitable walk rules and easy setup, the MNRS method can reduce the step-count bound for finding a marked room from about a million to about a thousand.
+Imagine a walker choosing moves according to the current room, sometimes staying put. Instead of picking a move and forgetting the choices, make a wave on the set of possible directed moves. A mirror can reflect the wave about the pattern of moves leaving a room; a second mirror uses the reverse move rules. The two mirrors make a Szegedy quantum walk from ordinary walk rules, called a Markov chain. In the lab, change how often the ordinary walker stays in place, then look at the coherent edge probabilities. They do not behave like ordinary repeated coin tosses. For suitable walk rules and easy setup, the MNRS method can reduce the step-count bound for finding a marked room from about a million to about a thousand, as a scale for walk updates, not a promise about every walk or mixing time.
 
 </Depth>
 
@@ -20,20 +22,21 @@ Imagine a map where a walker has a different menu of next moves depending on the
 
 A Markov chain transition matrix P gives next-state probabilities. For the symmetric case here, form a normalized state for each starting vertex, with square roots of its row probabilities as edge amplitudes.
 
-Reflect about the span of the outgoing edge states. Then reflect about the corresponding span formed by exchanging the two registers. These two reflections define the Szegedy walk, a unitary built from a classical chain rather than a classical step with hidden measurements. Its eigenphases depend on the singular values of the chain's discriminant matrix. Try different stay probabilities in the four-cycle lab. The construction extends to general Markov chains. For suitable reversible chains, MNRS search replaces the classical hitting bound O(1/(εδ)) with O(1/√(εδ)) quantum updates (ε is marked stationary mass and δ the spectral gap), assuming efficient preparation and checking. See [quantum walk search](/learn/spatial-search/) and [Markov-chain speedups](/learn/markov-speedup/).
+Reflect about the span of the outgoing edge states. Then reflect about the corresponding span formed by exchanging the two registers. Together they form a unitary Szegedy walk without measurements. Its eigenphases depend on the singular values of the chain's discriminant matrix. For stay probability 1/2 on the four-cycle, the two neighbors each have probability 1/4. The construction extends to any finite Markov chain using a second stochastic map, or time reversal with positive stationary probabilities. For suitable reversible chains, MNRS search replaces the classical stationary-start hitting bound O(1/(εδ)) with O(1/√(εδ)) quantum updates (ε is marked stationary mass and δ the spectral gap), assuming efficient preparation and checking. See [quantum walk search](/learn/spatial-search/) and [Markov-chain speedups](/learn/markov-speedup/).
 
 </Depth>
 
 <Depth level="engineer">
 
-For a stochastic P, use $|a_x\rangle=|x\rangle\sum_y\sqrt{P_{xy}}|y\rangle$. With time-reversal probabilities for the reverse walk (when a positive stationary distribution exists), use corresponding $|b_y\rangle$. More generally one may specify two stochastic maps between the two registers. Let $\Pi_A=\sum_x|a_x\rangle\langle a_x|$ and analogously ΠB. The walk $W=(2\Pi_B-I)(2\Pi_A-I)$ has nontrivial phases ±2 arccos σ for singular values $\sigma\in(0,1)$ of the discriminant matrix $D_{xy}=\langle a_x|b_y\rangle$; for symmetric P these are absolute eigenvalues of P. The lab directly computes reflections of a coherent edge state for a four-cycle with configurable laziness.
+For a finite row-stochastic P, use $|a_x\rangle=|x\rangle\sum_y\sqrt{P_{xy}}|y\rangle$. With time-reversal probabilities for the reverse walk (when a positive stationary distribution exists), define $P^*_{yx}=\pi_xP_{xy}/\pi_y$ and $|b_y\rangle=\sum_x\sqrt{P^*_{yx}}|x\rangle|y\rangle$, where π is the positive stationary distribution. More generally one may specify two stochastic maps between the two registers. Let $\Pi_A=\sum_x|a_x\rangle\langle a_x|$ and analogously ΠB. The walk $W=(2\Pi_B-I)(2\Pi_A-I)$ has nontrivial phases ±2 arccos σ for singular values $\sigma\in(0,1)$ of the discriminant matrix $D_{xy}=\langle a_x|b_y\rangle$; for symmetric P these singular values are absolute eigenvalues of P. At σ=0 the paired directions have eigenvalue −1; at σ=1 the coincident directions have eigenvalue +1. The orthogonal complement of both spans also has eigenvalue +1. [Szegedy (2004), spectral theorem](https://arxiv.org/abs/quant-ph/0401053) gives the two-reflection spectrum. The lab directly computes reflections of a coherent edge state for a four-cycle with configurable laziness.
 
-For nonempty marked stationary fraction at least ε and reversible ergodic chain spectral gap δ (use a lazy chain to avoid negative eigenvalue complications), [MNRS search (2011)](https://arxiv.org/abs/quant-ph/0608026) costs S+O((U/√δ+C)/√ε), where S prepares the coherent stationary state, U updates it and C checks marks. Corresponding classical walk hitting/search scales can be of order 1/(εδ) under suitable conditions. This is conditional on efficient coherent transitions and is not a generic mixing algorithm.
+For nonempty marked stationary fraction at least ε and reversible ergodic chain spectral gap δ (use a lazy chain to avoid negative eigenvalue complications), [MNRS search (2011)](https://arxiv.org/abs/quant-ph/0608026v4) finds a marked state (or decides none exist) with bounded error at cost S+O((U/√δ+C)/√ε), where S prepares the coherent stationary state, U updates it and C checks marks. For a lazy chain started at stationarity, the classical hitting-time upper bound is O(1/(εδ)), not a universal lower bound. Setup and checking also have costs in both algorithms. This is conditional on efficient coherent transitions and is not a generic mixing algorithm.
 
 Prerequisites used by this method: [Quantum walks](/learn/quantum-walks/), [Quantum phase estimation](/learn/phase-estimation/), [Random processes as matrices](/learn/stochastic-matrices/).
 
 </Depth>
 
 <Lab title="Reflect on graph edges" intro="Choose stay probability and number of reflection pairs; inspect the joint edge distribution." model={["Exact simulation", "Sampled from ideal model"]} notShown="Full search or coherent transition-oracle implementation; quantum query costs assume reversible transition access, compared with classical chain updates.">
+  <Guess {...guess} />
   <GateLab id="szegedy-walk" lab={lab} />
 </Lab>
