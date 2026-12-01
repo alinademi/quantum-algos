@@ -174,3 +174,5 @@ Batch 11 proof follow-up V: independently derive a Gibbs trace-estimation constr
 Batch 11 proof follow-up VI: establish a gap-free sample-and-query spectral filter and separate dense random-subsampling preference recovery theorem with explicit assumptions; no claim of exact source constants.
 
 Batch 11 follow-up VII: distinguish projected matrix entry counts from distinct measurements and clarify sample-based subspace accuracy and nested-space monotonicity.
+
+Batch 11 browser follow-up: move qPCA's long partial-SWAP identity to an accessible display-math block to prevent 320px engineer-level overflow.
