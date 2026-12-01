@@ -7,8 +7,10 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/hhl.ts';
+import { guess } from '../../lib/sims/hhl.ts';
 
 <Depth level="kid">
 
@@ -18,7 +20,7 @@ Imagine two pipes that squeeze water by different amounts. You are given the wat
 
 <Depth level="student">
 
-The linear system Ax = b asks for x given the matrix A and vector b. HHL targets a quantum state proportional to A⁻¹|b⟩, rather than outputting all coordinates. For an invertible Hermitian A, express |b⟩ in its eigenbasis. [Phase estimation](/learn/phase-estimation/) supplies eigenvalue information.
+The linear system Ax = b asks for x given the matrix A and vector b. HHL targets a quantum state proportional to A⁻¹|b⟩, rather than outputting all coordinates. For an invertible Hermitian A and a nonzero right-hand side b normalized to a unit state, express |b⟩ in its eigenbasis. [Phase estimation](/learn/phase-estimation/) supplies eigenvalue information.
 
 In the positive diagonal lab, eigenvalues are a and 1. Rotate a flag qubit so the amplitude for flag 1 is C/λ, with C = a. Measuring flag 1 and removing eigenvalue information leaves reciprocal-weighted amplitudes. For a = 1/4 and an equal input, the output odds favor the first direction 16 to 1, but not every flag succeeds. For a sparse, well-conditioned matrix with fast input loading, the cost can be polylogarithmic in matrix dimension; [simulation](/learn/simulation/) and output access still cost work. [Modern linear solvers](/learn/linear-solvers/) can avoid explicit phase estimation.
 
@@ -26,10 +28,11 @@ In the positive diagonal lab, eigenvalues are a and 1. Rotate a flag qubit so th
 
 <Depth level="engineer">
 
-For positive eigenvalues $\lambda_j$ and coefficients $b_j$, choose $0<C\le\min_j\lambda_j$. The success probability is $C^2\sum_j |b_j/\lambda_j|^2$. The accepted state is proportional to $\sum_j b_j|u_j\rangle/\lambda_j$. Original HHL has runtime $\widetilde O(s^2\kappa^2\log N/\epsilon)$ in the sparse-access model, with fast $|b\rangle$ preparation, condition number κ and target precision ε. For an explicit sparse positive-definite matrix, classical conjugate gradients cost roughly $O(Ns\sqrt\kappa\log(1/\epsilon))$ up to norm and conditioning factors (indefinite systems require another method). The possible dimension advantage assumes sparsity, polylogarithmic κ, efficient preparation (sometimes assumed QRAM), and sampling or estimating an observable rather than reading all N components. Precision and readout costs can remove it; low-rank sample-and-query variants have dequantized classical counterparts. This lab assumes exact eigenvalue labels.
+For nonzero eigenvalues $\lambda_j$ of Hermitian A and normalized coefficients $b_j$, choose $0<C\le\min_j|\lambda_j|$. The signed real flag amplitude is C/λ. The success probability is $C^2\sum_j |b_j/\lambda_j|^2$. The accepted state is proportional to $\sum_j b_j|u_j\rangle/\lambda_j$. [Harrow, Hassidim and Lloyd (2009)](https://arxiv.org/abs/0811.3171) give original HHL gate-time scaling $\widetilde O(s^2\kappa^2\log N/\epsilon)$ in the sparse-access model, with efficient sparse-access oracles, fast $|b\rangle$ preparation, condition number κ = ‖A‖₂‖A⁻¹‖₂ and target normalized-state error ε. Rescale so the singular values lie in [1/κ,1]. A non-Hermitian invertible A can use the Hermitian block matrix with off-diagonal blocks A and its adjoint. For an explicit sparse positive-definite matrix, classical conjugate gradients give an upper bound of $O(Ns\sqrt\kappa\log(1/\epsilon))$ for relative error in the A-norm, from zero start (indefinite systems require another method). The possible dimension advantage assumes sparsity, polylogarithmic κ, efficient preparation (sometimes assumed QRAM), and sampling or estimating an observable rather than reading all N components. This classical bound is for the full vector; no general lower bound establishes an exponential advantage for the matched classical output task. Precision and readout costs can remove it; low-rank sample-and-query variants have dequantized classical counterparts. This lab assumes exact eigenvalue labels.
 
 </Depth>
 
 <Lab title="Reciprocal rotation" intro="Choose the spectrum and input. Inspect the success probability and the conditional solution state." model={["Exact simulation", "Sampled from ideal model"]} notShown="State preparation, phase estimation, reciprocal arithmetic and inverse QPE; assumes diagonal eigenbasis. Complexity concerns solution-state preparation with sparse access and conditioning, versus classical linear solving with matched output.">
+  <Guess {...guess} />
   <GateLab id="hhl" lab={lab} />
 </Lab>

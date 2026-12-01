@@ -7,7 +7,7 @@ import {lab} from '../../lib/sims/linear-solvers.ts';
  <div class="algorithm-legend"><span><i></i>Exact reciprocal</span><span><i class="other"></i>Geometric series</span><span><i style="border-color:currentColor;border-top-style:dashed"></i>Chebyshev</span></div>
  <svg class="algorithm-picture" role="img" aria-label="Reciprocal function, geometric series and Chebyshev truncation over the selected positive interval"></svg>
  <p class="algorithm-status tool-readout" aria-live="polite"></p><dl class="algorithm-data"></dl>
- <p class="note">Both polynomials are evaluated classically, not implemented as quantum circuits. The Chebyshev curve retains the selected number of odd terms of a reference source series (or all its terms if fewer). Its source is chosen for 0.01 absolute inverse error before truncation.</p>
+ <p class="note">Both polynomials are evaluated classically, not implemented as quantum circuits. The Chebyshev curve retains the selected number of odd terms of a reference source series (or all its terms if fewer). Its source is chosen for 0.01 absolute inverse error before truncation. When the smallest eigenvalue is 1, the actual spectrum is the single point 1; the plot includes a nearby interval only for visibility.</p>
 </qce-inverse-curve>
 <script>
  import {lab,inversePolynomial,chebyshevBase,chebyshevCoefficients,chebyshevInverse} from '../../lib/sims/linear-solvers.ts';

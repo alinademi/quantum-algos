@@ -12,7 +12,7 @@ const {mode}=Astro.props;
  <div class="algorithm-legend"><span><i></i>Real entry</span>{mode!=='qubitization'&&<span><i class="other"></i>Imaginary entry</span>}</div>
  <svg class="algorithm-picture" role="img" aria-label="Transformed matrix entries as a function of the encoded spectral value"></svg>
  <p class="algorithm-status tool-readout" aria-live="polite"></p>
- <p class="note">Open circles mark selected input entries. The graph is an amplitude or signed matrix entry, not a probability. The phase controls in QSP and QSVT are supplied, not optimized; qubitization uses no variable phase.</p>
+ <p class="note">Open circles mark selected input entries. The graph is an amplitude or signed matrix entry, not a probability. Displayed decimals are rounded. The phase controls in QSP and QSVT are supplied, not optimized; qubitization uses no variable phase.</p>
  <dl class="algorithm-data"></dl>
 </qce-spectral-curve>
 <script>
@@ -20,13 +20,11 @@ const {mode}=Astro.props;
  import {lab as qubitization} from '../../lib/sims/qubitization.ts';
  import {lab as qsvt,transformedEntry} from '../../lib/sims/qsvt.ts';
  import {connect,select,linePlot,rows,fmt} from '../../lib/algorithm-ui.ts';
- import {c,ket0,matVec,Z} from '../../lib/quantum.ts';
- import {phaseRotation} from '../../lib/sims/gate-lab.ts';
- import {signal} from '../../lib/sims/algorithm-hamiltonian.ts';
+ import {spectralPrefixes} from '../../lib/sims/spectral-polynomial.ts';
  const labs={qsp,qubitization,qsvt};
  class SpectralCurve extends HTMLElement{connectedCallback(){const mode=this.dataset.mode as keyof typeof labs,lab=labs[mode],s=select<SVGSVGElement>(this,'svg');connect(this,lab,v=>{
   const d=mode==='qsvt'?3:+v.d,phi=mode==='qubitization'?0:+v.phi,first=mode==='qsvt'?0:-1;
-  const f=(x:number)=>{if(mode==='qsvt')return transformedEntry(x,phi);if(mode==='qubitization')return c(Math.cos(d*Math.acos(x)));let a=ket0();for(let i=0;i<d;i++){if(i)a=matVec(phaseRotation(Z,phi),a);a=matVec(signal(x),a);}return a[0];};
+  const f=(x:number)=>{if(mode==='qsvt')return transformedEntry(x,phi);const ops:('signal'|'phase')[]=[];for(let i=0;i<d;i++){if(i&&mode==='qsp')ops.push('phase');ops.push('signal');}return spectralPrefixes(x,phi,ops,mode==='qsp').at(-1)![0];};
   const points=Array.from({length:101},(_,i)=>{const x=first+(1-first)*i/100;return {x,z:f(x)};}),selected=mode==='qsvt'?[+v.a,+v.b]:[+v.x],end=lab.run(v).at(-1)!;
   const curves=[{points:points.map(p=>({x:p.x,y:p.z.re}))},...(mode!=='qubitization'?[{points:points.map(p=>({x:p.x,y:p.z.im})),dash:true}]:[])];
   linePlot(s,curves,{x0:first,x1:1,y0:-1,y1:1},'Encoded value x','Selected entry',selected.map(x=>({x,y:f(x).re})));

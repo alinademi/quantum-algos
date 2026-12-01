@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/condensed-matter.ts';
 import EvolutionCurve from '../../components/tools/EvolutionCurve.astro';
 
 <Depth level="kid">
@@ -19,7 +21,7 @@ Picture two tiny magnets next to each other. One points up and the other down. Q
 
 A spin model describes local quantum spins and their interactions. The lab uses a two-spin Heisenberg interaction H = J(XX + YY + ZZ)/4, with Pauli matrices on two wires. Start in |01⟩. The XX and YY terms exchange the two opposite-spin configurations, while the ZZ part gives a diagonal energy.
 
-The probability of |10⟩ oscillates as sin²(Jt/2); no population moves into |00⟩ or |11⟩ in this example. Try changing the sign or magnitude of J and observe the odds. The Fermi-Hubbard model describes fermion hopping and onsite interaction, with [fermion mapping](/learn/fermion-mapping/) used for electrons. [Product formulas](/learn/trotter/) can approximate evolution in larger systems. Ground-state energies and correlations describe static properties; time evolution probes dynamics. Such interacting lattice models are promising early quantum-simulation targets, not proof of advantage.
+For J = 2 and t = 1, the probability of |10⟩ is sin²(1) ≈ 0.708; in general it oscillates as sin²(Jt/2); no population moves into |00⟩ or |11⟩ in this example. Try changing the sign or magnitude of J and compare the ideal odds. The Fermi-Hubbard model describes fermion hopping and onsite interaction, with [fermion mapping](/learn/fermion-mapping/) used for electrons. [Product formulas](/learn/trotter/) can approximate evolution in larger systems. Ground-state energies and correlations describe static properties; time evolution probes dynamics. Such interacting lattice models are promising early quantum-simulation targets, not proof of advantage.
 
 </Depth>
 
@@ -27,10 +29,11 @@ The probability of |10⟩ oscillates as sin²(Jt/2); no population moves into |0
 
 The isotropic two-spin Hamiltonian $H=J(XX+YY+ZZ)/4$ reduces to $H=-J I/4+JX/2$ in the one-excitation sector. Thus from |01⟩ the probability of |10⟩ at time t is $\sin^2(Jt/2)$. The full 4×4 Hamiltonian evolution in the lab preserves excitation number. A Fermi-Hubbard Hamiltonian has nearest-neighbor hopping $-t_h\sum_{\langle i,j\rangle,\sigma}(c^\dagger_{i\sigma}c_{j\sigma}+c^\dagger_{j\sigma}c_{i\sigma})$ and onsite interaction $U\sum_i n_{i\uparrow}n_{i\downarrow}$. State preparation and energy/correlation measurements probe statics; Hamiltonian evolution probes dynamics. The lab is a spin-dynamics example only.
 
-For an n-site local spin or Hubbard model, local-term simulation can have polynomial gate cost in n, time and inverse accuracy (given efficient mapped terms). Dense state-vector storage grows exponentially, but integrable, free-fermion and low-entanglement systems admit efficient classical methods. Strongly interacting lattice models are promising early targets (Wecker et al., 2015; Kivlichan et al., 2020), but a useful material prediction also needs state preparation and observable accuracy.
+For a regulated n-site spin or Hubbard model with polynomially many mapped terms of polynomial norm, each efficiently exponentiable, product-formula simulation has polynomial gate cost in n, time and inverse operator-norm error. Dense state-vector storage grows exponentially, but free-fermion models and some integrable or low-entanglement regimes admit efficient classical methods for suitable observables. Strongly interacting lattice models are promising early targets ([Wecker et al., 2015, Sec. II](https://arxiv.org/abs/1506.05135v2); [Kivlichan et al., 2020](https://arxiv.org/abs/1902.10673)), but a useful material prediction also needs state preparation and observable accuracy.
 
 </Depth>
 
-<Lab title="Exchange two spins" intro="Pick exchange strength J (−1 to 2) and time (0 to 3); compare the ideal |01⟩ to |10⟩ transfer probability with the curve." model="Exact simulation" notShown="Noise, many-body scaling or a classical-solver benchmark; only two ideal spins evolve.">
+<Lab title="Exchange two spins" intro="Start in |01⟩. Pick exchange strength J (−1 to 2) and time (0 to 3); numerically evolve the ideal Hamiltonian and compare the ideal |01⟩ to |10⟩ transfer probability with the curve." model="Exact simulation" notShown="Noise, many-body scaling or a classical-solver benchmark; only two ideal spins evolve.">
+  <Guess {...guess} />
   <EvolutionCurve mode="condensed-matter" />
 </Lab>

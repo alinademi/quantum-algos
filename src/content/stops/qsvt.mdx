@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import {guess} from '../../lib/sims/qsvt.ts';
 import SpectralCurve from '../../components/tools/SpectralCurve.astro';
 
 <Depth level="kid">
@@ -17,18 +19,19 @@ Imagine a machine with several independent directions, where each direction gets
 
 <Depth level="student">
 
-The singular values of a matrix describe how it rescales special orthogonal input directions into output directions. [Block encoding](/learn/block-encoding/) allows that matrix to sit inside a larger unitary. Quantum singular value transformation applies suitable polynomial transformations to the singular values, using sequences of signal operations and phase reflections.
+The singular values of a matrix describe how it rescales special orthogonal input directions into output directions. [Block encoding](/learn/block-encoding/) allows that matrix to sit inside a larger unitary. Quantum singular value transformation applies suitable polynomials to singular values using signal operations and phase reflections.
 
-In the lab the encoded matrix is diagonal and nonnegative, with two singular values a and b. Three [qubitization](/learn/qubitization/) walk steps with a helper phase between the first two give a tunable odd polynomial. At phase zero it is T₃(x) = 4x³ − 3x; at other phases the block entries can be complex. A negative entry includes a sign; a singular value by definition is nonnegative. This is a special odd polynomial transform, with the correct block scaling. General QSVT can support [search](/learn/amplitude-amplification/), inverse approximations and Hamiltonian simulation, but requires suitable polynomial bounds, phases and matrix access.
+In the lab the encoded matrix is diagonal and nonnegative, with two singular values a and b. Three [qubitization](/learn/qubitization/) walk steps with a helper phase between the first two give a tunable odd polynomial. At phase zero it is T₃(x) = 4x³ − 3x, giving −1 at x = 0.5; at other phases the block entries can be complex. A negative entry includes a sign; a singular value by definition is nonnegative. This is a special odd polynomial transform, with the correct block scaling. General QSVT can support [search](/learn/amplitude-amplification/), inverse approximations and Hamiltonian simulation, but requires suitable polynomial bounds, phases and matrix access.
 
 </Depth>
 
 <Depth level="engineer">
 
-For a singular value decomposition $A=W\Sigma V^\dagger$, an odd singular-value transform has the form $W p(\Sigma)V^\dagger$; even transformations act on the appropriate singular-vector side. This lab uses diagonal nonnegative A and three walk uses with an intermediate helper phase φ: $p_\phi(x)=T_3(x)\cos\phi-i x\sin\phi$. The selected block is diag(pφ(a),pφ(b)). A real degree-d polynomial satisfying |p(x)| ≤ 1 on [−1,1] and parity d modulo 2 can be implemented (with the real-part construction when needed) using O(d), specifically d signal-unitary uses in a length-d transform, plus phase reflections and auxiliary access. On singular values in $[1/\kappa,1]$, scaled inverse approximation has degree $O(\kappa\log(\kappa/\epsilon))$; extracting a normalized inverse state may cost more. For normalized Hermitian H with block normalization α, Hamiltonian simulation uses degree $O(\alpha|t|+\log(1/\epsilon))$ with parity components. No generic classical speedup follows without efficient block access and suitable output. Negative polynomial values are signed matrix entries, not negative singular values. Search fits the same framework: for initial good amplitude $a=\sqrt p$, one amplitude-amplification round has success $|T_3(a)|^2=\sin^2(3\arcsin a)$; $|T_{2k+1}(a)|^2$ gives the success probability after k rounds (the amplitude signs can differ).
+For a singular value decomposition $A=W\Sigma V^\dagger$, an odd singular-value transform has the form $W p(\Sigma)V^\dagger$; even transformations act on the right singular-vector side as $V p(\Sigma)V^\dagger$ (including p(0) on the right kernel), in the convention starting at the input projector. This lab uses diagonal nonnegative A and three walk uses with an intermediate helper phase φ: $p_\phi(x)=T_3(x)\cos\phi-i x\sin\phi$. The selected block is diag(pφ(a),pφ(b)). A real degree-d polynomial satisfying |p(x)| ≤ 1 on [−1,1] and parity d modulo 2 can be implemented (with the real-part construction when needed) using O(d) uses of the block unitary and its inverse, plus phase reflections and auxiliary controlled access ([Gilyén et al., 2019, Theorem 17 and Corollary 18](https://arxiv.org/abs/1806.01838)). Odd transformations alternate U and U† in general. On singular values in $[1/\kappa,1]$, a bounded polynomial approximating a constant times $1/(\kappa x)$ uniformly to error ε has degree $O(\kappa\log(\kappa/\epsilon))$ (κ ≥ 2 and 0 < ε < 1/2); use the encoding of A† for the pseudoinverse; extracting a normalized inverse state may cost more. For Hermitian H with exact block normalization α ≥ ‖H‖, Hamiltonian simulation uses degree $O(\alpha|t|+\log(1/\epsilon))$ with parity components. No generic classical speedup follows without efficient block access and suitable output. Negative polynomial values are signed matrix entries, not negative singular values. Search fits the same framework: for initial good amplitude $a=\sqrt p$, one amplitude-amplification round has success $|T_3(a)|^2=\sin^2(3\arcsin a)$; $|T_{2k+1}(a)|^2$ gives the success probability after k rounds (the amplitude signs can differ).
 
 </Depth>
 
 <Lab title="Reshape two singular values" intro="Choose two singular values, input and intermediate phase; inspect transformed entries and helper-zero probability." model="Exact simulation" notShown="Arbitrary polynomial phase synthesis or a general block-encoding construction; the transformation uses supplied phases and two known singular values. Cost counts block-encoding calls with block access assumed, not gates.">
+  <Guess {...guess} />
   <SpectralCurve mode="qsvt" />
 </Lab>

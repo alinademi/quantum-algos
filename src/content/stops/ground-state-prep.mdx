@@ -7,30 +7,34 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import FilterTradeoff from '../../components/tools/FilterTradeoff.astro';
+
+import { guess } from '../../lib/sims/ground-state-prep.ts';
 
 <Depth level="kid">
 
-The ground state is the wave with the lowest energy. To read that energy with a method called phase estimation, your starting wave must contain some of it. One way to prepare it is to slowly change an easy energy rule into the desired one (an adiabatic path). Another way is a filter, like a sieve that keeps more of the ingredient you want. If none is there to start with, a sieve cannot create it. In the lab, use stronger filtering and compare the amount of the lowest-energy wave among kept runs with the chance of keeping a run. Better quality does not always mean more successful runs.
+The ground state is the wave with the lowest energy. To reliably read that energy by measuring its phase from a starting wave, the wave must contain some of the ground pattern. One way to prepare it is to slowly change an easy energy rule into the desired one (an adiabatic path). Another way is a filter, like a sieve that keeps more of the ingredient you want. If none is there to start with, a sieve cannot create it. In the lab, use stronger filtering and compare the amount of the lowest-energy wave among kept runs with the chance of keeping a run. Better quality does not always mean more successful runs.
 
 </Depth>
 
 <Depth level="student">
 
-[Phase estimation](/learn/phase-estimation/) on a trial state yields an energy with probability given by the state's squared overlap with that energy subspace. For a useful ground-energy result, the starting state must contain ground weight. One approach is adiabatic preparation: start in an easy ground state and slowly change the Hamiltonian, keeping a sufficient gap along the path.
+Ideal resolved [phase estimation](/learn/phase-estimation/) yields an energy with probability given by the state's squared overlap with that energy subspace; finite registers give approximate phase bins. Ground preparation can start from an easy ground state and slowly change the Hamiltonian along a smooth gapped path.
 
-Another approach is a spectral filter shifted to the ground energy, exp[−β(H−E₀)], with higher energies suppressed. In a two-level model, the ground weight p is unchanged before normalization; excited weight is multiplied by exp(−2βΔ), where Δ is the energy gap. Renormalizing the accepted state increases its ground fraction when both components are present and βΔ is positive. The lab separately shows acceptance probability and the conditional state. At p = 0 the filter cannot produce the ground state. See [imaginary time](/learn/imaginary-time/) and [adiabatic optimization](/learn/adiabatic-optimization/) for related preparation ideas.
+A spectral filter exp[−β(H−E₀)] suppresses higher energies. In two levels, ground weight p stays unchanged before normalization; excited weight is multiplied by exp(−2βΔ), where Δ is the gap. Normalizing increases the accepted ground fraction when both components are present and βΔ is positive. For p = 1/2, gap 1 and strength 1, acceptance is about 0.568 and accepted ground weight about 0.881. The lab shows both. At p = 0, filtering cannot create ground weight. See [imaginary time](/learn/imaginary-time/) and [adiabatic optimization](/learn/adiabatic-optimization/).
 
 </Depth>
 
 <Depth level="engineer">
 
-For initial ground weight p in a two-level model, the unnormalized filtered norm squared is $s=p+(1-p)e^{-2\beta\Delta}$ and conditional ground weight is p/s. The lab computes these exactly and does not simulate a particular filter circuit or assume E0 is known in a real problem.
+For initial ground weight p in a two-level model, the unnormalized filtered norm squared is $s=p+(1-p)e^{-2\beta\Delta}$ and conditional ground weight is p/s. The lab evaluates these closed-form ideal probabilities numerically and does not simulate a particular filter circuit or assume E0 is known in a real problem.
 
-Given an efficiently prepared trial with ground weight p and spectral gap Δ, distinguishing it from excited energies by phase measurements needs evolution time of order 1/Δ per trial (assuming an unaliased energy scale and gap-level precision) and expected O(1/p) trials; coherent amplification can reduce this factor to O(1/√p) with a reversible preparation and reliable marking. [Lin and Tong (2020)](https://arxiv.org/abs/2002.12508) study efficient filtering given access to a trial state and gap information. Filters also incur approximation and normalization costs. For adiabatic preparation, an easy starting ground state and a smooth gapped path are needed; runtime depends on the smallest path gap and derivatives of H along it. No universal efficient preparation is known for arbitrary local Hamiltonians.
+Given an efficiently prepared trial with ground weight p > 0, a known spectral separation Δ and an unaliased scale, resolving energies to gap-level precision by QPE takes O(1/Δ) total controlled evolution time per eigenstate trial at constant confidence. Reliable ground marking yields expected O(1/p) trials; coherent amplification can reduce this factor to O(1/√p) with a reversible preparation and reliable marking. [Lin and Tong (2020)](https://arxiv.org/abs/2002.12508) (Theorem 6, PDF p. 7) study efficient approximate projectors given a Hamiltonian block encoding, a trial preparation, gap and overlap bounds, and ground-energy threshold information or an additional energy-estimation step. Filters also incur approximation and normalization costs. For adiabatic preparation, a known starting ground state and a smooth path with an isolated ground eigenspace of constant rank and nonzero gap suffice for the adiabatic limit; runtime depends on the smallest path gap and derivatives of H along it. No universal efficient preparation is known for arbitrary local Hamiltonians. Zero overlap is a limit of spectral filtering, not all methods: other dynamics can move population into a ground space.
 
 </Depth>
 
 <Lab title="Filter a two-level state" intro="Choose initial ground weight 0–1, gap 0.25–2 and filter strength 0–4; compare exact acceptance probability and conditional ground weight (no circuit or shots)." model="Ideal probabilities" notShown="A circuit for the nonunitary filter, its heralding overhead or arbitrary Hamiltonian access; the example assumes a known two-level spectrum and initial overlap.">
+  <Guess {...guess} />
   <FilterTradeoff />
 </Lab>

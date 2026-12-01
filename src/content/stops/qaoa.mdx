@@ -7,11 +7,13 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/qaoa.ts';
 import QaoaTriangle from '../../components/tools/QaoaTriangle.astro';
 
 <Depth level="kid">
 
-Imagine three friends standing at the corners of a triangle. You want to divide them into two teams so that as many friendship lines as possible cross between teams. You cannot make every line cross, since there are three people. Start a quantum wave spread over all possible team assignments. One operation gives each assignment a phase based on its score; another mixes the assignments so their waves interfere. Choose the two knobs well and high-scoring assignments may become more likely. In the lab, turn the cost and mixing knobs and see the average score. Even good average scores can include bad individual results. The best answer for this tiny triangle is known, so you can compare.
+Imagine three friends standing at the corners of a triangle. You want to divide them into two teams so that as many friendship lines as possible cross between teams. You cannot make every line cross, since there are three people. Start a quantum wave spread over all possible team assignments. One operation gives each assignment a phase based on its score; another mixes the assignments so their waves interfere. Choose the two knobs well and high-scoring assignments may become more likely. In the lab, turn the cost and mixing knobs and see the average score. Even good average scores can include bad individual results. The best answer for this tiny triangle is known, so you can compare. Unlike ordinary team assignments, amplitudes can interfere before being measured.
 
 </Depth>
 
@@ -19,16 +21,17 @@ Imagine three friends standing at the corners of a triangle. You want to divide 
 
 QAOA is a [variational circuit](/learn/variational/) with alternating cost and mixer operations. In MaxCut, each bit chooses a side of a cut and the cost C counts edges crossing it. Begin with all bit strings in equal superposition. The cost unitary multiplies each amplitude by exp(−iγC), then a mixer made of X rotations changes the amplitudes.
 
-A final measurement samples one assignment. For a triangle the best cut has size two, while both all-equal assignments score zero. The lab evaluates a single cost and mixer layer for chosen angles γ and β and reports both expected cut and probability of a best cut. Changing these angles is not itself an optimizer. [QAOA variants](/learn/qaoa-variants/) can use different mixers and constraints. There is no universal low-depth optimality guarantee.
+A final measurement samples one assignment. For a triangle the best cut has size two, while both all-equal assignments score zero. With both angles zero, all eight assignments are equally likely: six score two, so the expected score is 1.5 and the optimum probability is 3/4. The lab evaluates a single cost and mixer layer for chosen angles γ and β and reports both expected cut and probability of a best cut. Changing these angles is not itself an optimizer. [QAOA variants](/learn/qaoa-variants/) can use different mixers and constraints. There is no universal low-depth optimality guarantee.
 
 </Depth>
 
 <Depth level="engineer">
 
-For MaxCut, $C(z)$ counts edges crossing a cut and $B=\sum_j X_j$. The state is $e^{-i\beta_p B}e^{-i\gamma_p C}\cdots e^{-i\beta_1B}e^{-i\gamma_1C}|+\rangle^{\otimes n}$. Each layer costs O(n+|E|) one- and two-qubit operations on an n-vertex graph given direct connectivity. For unweighted 3-regular graphs the original p=1 expected approximation ratio bound is 0.6924 with suitable angles; classical Goemans–Williamson guarantees about 0.878 for general nonnegative weighted MaxCut. Neither comparison proves a quantum speedup. One round starts in $|+\rangle^{\otimes3}$. The lab computes the exact expected cut size and probability of an optimal cut (maximum 2). It does not optimize its parameters.
+For MaxCut, $C(z)$ counts edges crossing a cut and $B=\sum_j X_j$. The state is $e^{-i\beta_p B}e^{-i\gamma_p C}\cdots e^{-i\beta_1B}e^{-i\gamma_1C}|+\rangle^{\otimes n}$. Each layer uses O(n+|E|) one- and two-qubit operations with continuous rotation access on an n-vertex graph given direct connectivity. For unweighted 3-regular graphs the original p=1 expected approximation ratio bound is 0.6924 with suitable angles ([Farhi, Goldstone and Gutmann, 2014, Sec. VI](https://arxiv.org/abs/1411.4028)); classical [Goemans–Williamson](https://math.mit.edu/~goemans/PAPERS/maxcut-jacm.pdf#page=5) guarantees about 0.87856 in expectation for general nonnegative weighted MaxCut in the ideal SDP model (arbitrarily small numerical tolerance loss). Neither comparison proves a quantum speedup. One round starts in $|+\rangle^{\otimes3}$. The lab computes the exact expected cut size and probability of an optimal cut (maximum 2). It does not optimize its parameters.
 
 </Depth>
 
 <Lab title="One QAOA layer" intro="Adjust cost and mixer angles and inspect ideal assignment probabilities and sample one cut." model={["Exact simulation", "Sampled from ideal model"]} notShown="A shot-based or classical optimizer, multiple layers, noise or comparison with classical optimization; one exact layer on a triangle only.">
+  <Guess {...guess} />
   <QaoaTriangle />
 </Lab>

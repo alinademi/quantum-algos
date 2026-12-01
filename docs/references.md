@@ -874,6 +874,20 @@ Rules:
 | berry-2015-taylor | Berry et al. | 2015 | Simulating Hamiltonian dynamics with a truncated Taylor series | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.114.090502 | arXiv:1412.4687 | https://arxiv.org/abs/1412.4687 | Equations 1–15, truncated Taylor series and robust amplitude amplification |
 | farhi-2008-nand | Farhi, Goldstone and Gutmann | 2007 | A Quantum Algorithm for the Hamiltonian NAND Tree | arXiv | Paper | Research | - | arXiv:quant-ph/0702144 | https://arxiv.org/abs/quant-ph/0702144 | Journal version 2008; balanced tree scattering |
 | feynman-1982-simulation | Feynman | 1982 | Simulating Physics with Computers | International Journal of Theoretical Physics | Paper | Research | 10.1007/BF02650179 | - | https://www.ccsl.carleton.ca/~saran/other-papers/Feynman_SimulatingPhysicsWithComputers.pdf#page=8 | Original local quantum simulation proposal |
+| martyn-2021-unification | Martyn et al. | 2021 | Grand Unification of Quantum Algorithms | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.2.040203 | arXiv:2105.02859 | https://arxiv.org/abs/2105.02859 | - |
+| motlagh-2024-gqsp | Motlagh and Wiebe | 2024 | Generalized Quantum Signal Processing | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.5.020368 | arXiv:2308.01501 | https://arxiv.org/abs/2308.01501 | - |
+| caesura-2025-chemistry | Caesura et al. | 2025 | Faster quantum chemistry simulations on a quantum computer with improved tensor factorization and active volume compilation | arXiv | Paper | Research | - | arXiv:2501.06165 | https://arxiv.org/abs/2501.06165v3 | 2026 revision |
+| kroell-2026-cat | Kroell et al. | 2026 | Ground-state energy estimation compiled on cat qubits: 6 808 qubits for FeMoco-54 in 23.6 hours | arXiv | Paper | Research | - | arXiv:2610.37840 | https://arxiv.org/abs/2610.37840v2 | November 2026 revision, preprint |
+| zhai-2026-femoco | Zhai et al. | 2026 | Classical quantum chemical solution of the FeMo-cofactor model to chemical accuracy and its implications | Science Advances | Paper | Research | 10.1126/sciadv.aeg7106 | arXiv:2601.04621 | https://arxiv.org/abs/2601.04621v2 | arXiv title: "Classical computational simulation of the FeMo-cofactor model to chemical accuracy and its implications" |
+| wecker-2015-correlated | Wecker et al. | 2015 | Solving strongly correlated electron models on a quantum computer | arXiv | Paper | Research | - | arXiv:1506.05135 | https://arxiv.org/abs/1506.05135 | - |
+| martinez-2016-lattice | Martinez et al. | 2016 | Real-time dynamics of lattice gauge theories with a few-qubit quantum computer | Nature | Paper | Research | - | arXiv:1605.04570 | https://arxiv.org/abs/1605.04570 | - |
+| bravo-prieto-2026-optimal | Bravo-Prieto, Harrow and Kothari | 2026 | An Optimal Quantum Linear Systems Algorithm | arXiv | Paper | Research | - | arXiv:2609.35660 | https://arxiv.org/abs/2609.35660 | September 2026 preprint |
+| shin-2026-learning | Shin, Lee and Oh | 2026 | Heisenberg-Limited Hamiltonian Learning Without Short-Time Control | PRX Quantum | Paper | Research | 10.1103/kjvf-jgqj | arXiv:2604.27838 | https://arxiv.org/abs/2604.27838 | - |
+| liu-2026-correction | Liu et al. | 2026 | Correction to Supporting Information for Liu et al., Efficient quantum algorithm for dissipative nonlinear differential equations | Proceedings of the National Academy of Sciences | Paper | Research | 10.1073/pnas.2615307123 | - | https://pmc.ncbi.nlm.nih.gov/articles/PMC13213974/ | Corrigendum, May 2026 |
+| lin-2022-early-ft | Lin and Tong | 2022 | Heisenberg-Limited Ground-State Energy Estimation for Early Fault-Tolerant Quantum Computers | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.3.010318 | arXiv:2102.11340 | https://arxiv.org/abs/2102.11340 | - |
+| ding-2023-qcels | Ding and Lin | 2023 | Even Shorter Quantum Circuit for Phase Estimation on Early Fault-Tolerant Quantum Computers with Applications to Ground-State Energy Estimation | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.4.020331 | arXiv:2211.11973 | https://arxiv.org/abs/2211.11973 | - |
+| bravyi-2019-symmetry | Bravyi et al. | 2019 | Obstacles to State Preparation and Variational Optimization from Symmetry Protection | arXiv | Paper | Research | - | arXiv:1910.08980 | https://arxiv.org/abs/1910.08980 | - |
+| hadfield-2019-alternating | Hadfield et al. | 2019 | From the Quantum Approximate Optimization Algorithm to a Quantum Alternating Operator Ansatz | Algorithms | Paper | Research | 10.3390/a12020034 | arXiv:1709.03489 | https://arxiv.org/abs/1709.03489 | - |
 
 ## Learn more
 
@@ -1376,7 +1390,7 @@ Rules:
 | qsp | dalzell-2023-survey | Section 10.3, Quantum signal processing | https://arxiv.org/abs/2310.03011 |
 | qubitization | childs-notes | Section 29.3, Qubitization | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=154 |
 | qubitization | lin-2022-notes | Section 7.1, Qubitization of Hermitian matrices | https://arxiv.org/abs/2201.08309 |
-| qubitization | low-2019-qubitization | Full paper: Hamiltonian simulation by qubitization | https://quantum-journal.org/papers/q-2019-07-12-163/pdf/ |
+| qubitization | low-2019-qubitization | Full paper: Hamiltonian simulation by qubitization | https://arxiv.org/abs/1610.06546 |
 | qsvt | lin-2022-notes | Section 8.3, Quantum singular value transformation | https://arxiv.org/abs/2201.08309 |
 | qsvt | dalzell-2023-survey | Section 10.5, Quantum singular value transformation | https://arxiv.org/abs/2310.03011 |
 | qsvt | gilyen-2019-qsvt | Full paper: QSVT | https://arxiv.org/abs/1806.01838 |
@@ -1386,14 +1400,14 @@ Rules:
 | electronic-structure | mcardle-2020-chemistry | Section V.A, Quantum phase estimation | https://arxiv.org/abs/1808.10402 |
 | electronic-structure | aspuruguzik-2005-energies | Full paper: molecular energies by phase estimation | https://arxiv.org/abs/quant-ph/0604193 |
 | ground-state-prep | lin-2022-notes | Section 7.8, Application: Ground state preparation | https://arxiv.org/abs/2201.08309 |
-| ground-state-prep | lin-2020-groundstate | Full paper: near-optimal ground state preparation | https://quantum-journal.org/papers/q-2020-12-14-372/pdf/ |
-| early-ft-qpe | wang-2023-groundenergy | Full paper: short-depth ground energy estimation | https://quantum-journal.org/papers/q-2023-11-06-1167/pdf/ |
-| early-ft-qpe | ding-2023-multiple | Full paper: multiple eigenvalues with short circuits (QMEGS) | https://quantum-journal.org/papers/q-2023-10-11-1136/pdf/ |
+| ground-state-prep | lin-2020-groundstate | Full paper: near-optimal ground state preparation | https://arxiv.org/abs/2002.12508 |
+| early-ft-qpe | wang-2023-groundenergy | Full paper: short-depth ground energy estimation | https://arxiv.org/abs/2209.06811 |
+| early-ft-qpe | ding-2023-multiple | Full paper: multiple eigenvalues with short circuits (QMEGS) | https://arxiv.org/abs/2303.05714 |
 | femoco | dalzell-2023-survey | Section 2.1, Existing resource estimates (FeMoco) | https://arxiv.org/abs/2310.03011 |
 | femoco | reiher-2017-femoco | Full paper: FeMoco reaction mechanisms | https://arxiv.org/abs/1605.03590 |
 | condensed-matter | dalzell-2023-survey | Section 1.1, Fermi-Hubbard model | https://arxiv.org/abs/2310.03011 |
 | condensed-matter | dalzell-2023-survey | Section 1.2, Spin models | https://arxiv.org/abs/2310.03011 |
-| condensed-matter | kivlichan-2020-trotter | Full paper: Trotter simulation of correlated electrons | https://quantum-journal.org/papers/q-2020-07-16-296/pdf/ |
+| condensed-matter | kivlichan-2020-trotter | Full paper: Trotter simulation of correlated electrons | https://arxiv.org/abs/1902.10673 |
 | lattice-gauge | dalzell-2023-survey | Section 3.1, Quantum field theories | https://arxiv.org/abs/2310.03011 |
 | lattice-gauge | jordan-2012-qft | Full paper: quantum algorithms for quantum field theories | https://arxiv.org/abs/1111.3633 |
 | gibbs-sampling | dalzell-2023-survey | Section 15, Gibbs sampling | https://arxiv.org/abs/2310.03011 |
@@ -1416,11 +1430,10 @@ Rules:
 | adiabatic-optimization | aaronson-2018-qclec | Lecture 26.2, The Adiabatic Algorithm | https://www.scottaaronson.com/qclec.pdf#page=223 |
 | adiabatic-optimization | childs-notes | Section 31.1, An adiabatic optimization algorithm | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=165 |
 | adiabatic-optimization | dalzell-2023-survey | Section 16, Quantum adiabatic algorithm | https://arxiv.org/abs/2310.03011 |
-| qaoa | ibm-practice-course | Utility-scale QAOA | https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/utility-scale-qaoa |
 | qaoa | farhi-2014-qaoa | Full paper: the original QAOA | https://arxiv.org/abs/1411.4028 |
 | qaoa | blekos-2024-qaoa | Section 2.5, The Quantum Approximate Optimization Algorithm (QAOA) | https://arxiv.org/abs/2306.09198 |
 | qaoa-variants | blekos-2024-qaoa | Section 3.1, Ansatz Variants | https://arxiv.org/abs/2306.09198 |
-| qaoa-variants | egger-2021-warmstart | Full paper: warm-starting quantum optimization | https://quantum-journal.org/papers/q-2021-06-17-479/pdf/ |
+| qaoa-variants | egger-2021-warmstart | Full paper: warm-starting quantum optimization | https://arxiv.org/abs/2009.10095 |
 | dqi | jordan-2025-dqi | Full paper: optimization through Fourier transformation and decoding | https://arxiv.org/abs/2408.08292 |
 | sdp-solvers | dalzell-2023-survey | Section 5.2, Conic programming: Solving LPs, SOCPs, and SDPs | https://arxiv.org/abs/2310.03011 |
 | sdp-solvers | vanapeldoorn-2020-sdp | Full paper: quantum SDP solvers | https://quantum-journal.org/papers/q-2020-02-14-230/pdf/ |

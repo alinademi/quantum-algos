@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import {guess} from '../../lib/sims/qsp.ts';
 import SpectralCurve from '../../components/tools/SpectralCurve.astro';
 
 <Depth level="kid">
@@ -17,7 +19,7 @@ Imagine that a little turning machine contains a hidden number between minus one
 
 <Depth level="student">
 
-Let a signal rotation W(x) have top-left amplitude x, for x between −1 and 1. It is a rotation by an angle related to arccos x. Applying it twice gives top-left amplitude 2x² − 1; three uses give 4x³ − 3x. These are Chebyshev polynomials.
+Let a signal rotation W(x) have top-left amplitude x, for x between −1 and 1. It is a rotation by an angle related to arccos x. Applying it twice gives top-left amplitude 2x² − 1; three uses give 4x³ − 3x. These are Chebyshev polynomials. For x = 0.5, two uses give −0.5, not 0.25.
 
 Quantum signal processing interleaves signal uses with chosen [phase rotations](/learn/phase-gates/). The phases can be designed to make a matrix entry approximate a desired polynomial, subject to constraints from unitarity and degree parity. Try zero interleaved phase in the lab to see the Chebyshev curve, then a nonzero phase to see the complex entry change. The lab evaluates supplied phases, not the general phase-design problem. With [qubitization](/learn/qubitization/) the hidden number may represent an encoded matrix eigenvalue.
 
@@ -25,7 +27,7 @@ Quantum signal processing interleaves signal uses with chosen [phase rotations](
 
 <Depth level="engineer">
 
-With $W(x)=xI+i\sqrt{1-x^2}X$, $\langle0|W(x)^d|0\rangle=T_d(x)=\cos(d\arccos x)$. General QSP interleaves W with Z phases, for example $U_\Phi(x)=e^{i\phi_0 Z}\prod_{j=1}^{d}(W(x)e^{i\phi_j Z})$. The top entry P(x) is a complex polynomial of degree at most d and parity d, bounded by one on [−1,1]. Its companion off-diagonal factor Q has degree at most d−1 and opposite parity, with $|P(x)|^2+(1-x^2)|Q(x)|^2=1$ on that interval. The unitarity equation and degree/parity conditions characterize admissible pairs (P,Q) in this convention (Martyn et al., 2021). Admissible phases implement the polynomial coherently; general bounded real polynomials need the appropriate parity decomposition or extra ancilla construction. The lab interleaves $e^{-iφ Z}$ with W; the Chebyshev identity is shown for zero intermediate phase. It computes exact matrix products; it does not solve the general phase-finding problem.
+With $W(x)=xI+i\sqrt{1-x^2}X$, $\langle0|W(x)^d|0\rangle=T_d(x)=\cos(d\arccos x)$. General QSP interleaves W with Z phases, for example $U_\Phi(x)=e^{i\phi_0 Z}\prod_{j=1}^{d}(W(x)e^{i\phi_j Z})$. The top entry P(x) is a complex polynomial of degree at most d and parity d, bounded by one on [−1,1]. Its companion off-diagonal factor Q has degree at most d−1 and opposite parity, with $|P(x)|^2+(1-x^2)|Q(x)|^2=1$ on that interval. The unitarity equation and degree/parity conditions characterize admissible pairs (P,Q) in this convention ([Martyn et al., 2021, Theorem 1](https://arxiv.org/abs/2105.02859)). Admissible phases implement the polynomial coherently; general bounded real polynomials need the appropriate parity decomposition or extra ancilla construction. These restrictions refer to this rotation convention; [generalized QSP (Motlagh and Wiebe, 2024)](https://arxiv.org/abs/2308.01501) uses a different signal and more general phase gates, removing fixed parity for its Laurent-polynomial representation. The lab interleaves $e^{-iφ Z}$ with W; the Chebyshev identity is shown for zero intermediate phase. It evaluates the matrix products numerically, with exact support on the menu; it does not solve the general phase-finding problem.
 
 A degree-d admissible polynomial uses d signal calls and O(d) single-qubit phase operations. Selecting phases and supplying the signal unitary have separate costs. Classical evaluation of a degree-d scalar polynomial also takes O(d) arithmetic operations; the quantum value is transforming amplitudes coherently, not scalar arithmetic acceleration.
 
@@ -33,6 +35,7 @@ Prerequisites used by this method: [Rotation gates](/learn/rotations/), [Phase k
 
 </Depth>
 
-<Lab title="Build a signal polynomial" intro="Choose x at five values from −1 to 1, 1 to 5 signal uses, and an intermediate Z phase (0 to π/2). Inspect the exact real and imaginary entry across x, not sampled probabilities. Zero phase gives Chebyshev." model="Exact simulation" notShown="General phase synthesis or a full algorithm; the displayed entry uses the selected known phases. Cost counts signal calls with signal access assumed, not gates.">
+<Lab title="Build a signal polynomial" intro="Choose x at five values from −1 to 1, 1 to 5 signal uses, and an intermediate Z phase (0 to π/2). Inspect the ideal real and imaginary entry across x, not sampled probabilities. Zero phase gives Chebyshev." model="Exact simulation" notShown="General phase synthesis or a full algorithm; the displayed entry uses the selected known phases. Cost counts signal calls with signal access assumed, not gates.">
+  <Guess {...guess} />
   <SpectralCurve mode="qsp" />
 </Lab>

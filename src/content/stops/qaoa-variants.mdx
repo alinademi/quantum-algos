@@ -7,18 +7,20 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/qaoa-variants.ts';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/qaoa-variants.ts';
 
 <Depth level="kid">
 
-Suppose a puzzle says exactly one of two lamps must be on. Swapping the lamps follows the rule; flipping each alone can break it. The alternating operator version of QAOA alternates scoring answers and moves that can keep them valid, like swapping. Others start from a good guess made by an ordinary computer (a warm start). Recursive QAOA uses links between bits to shrink the puzzle, then solves the smaller one. Multi-angle QAOA lets each move have its own dial instead of one shared dial. In the lab, switch between the two lamp moves and change their strength. Check the chance that the rule holds. These tricks can help on some puzzles, but better valid answers or faster solutions are not guaranteed.
+Suppose a puzzle says exactly one of two lamps must be on. Swapping the lamps follows the rule; flipping each alone can break it. The alternating operator version of QAOA alternates scoring answers and moves that can keep them valid, like swapping. Others start from a good guess made by an ordinary computer (a warm start). Recursive QAOA uses links between bits to shrink the puzzle, then solves the smaller one. Multi-angle QAOA lets each move have its own dial instead of one shared dial. In the lab, switch between the two lamp moves and change their strength. Check the chance that the rule holds. Unlike classical lamps, quantum moves can combine amplitudes for several assignments before measurement. These tricks can help on some puzzles, but better valid answers or faster solutions are not guaranteed.
 
 </Depth>
 
 <Depth level="student">
 
-The usual [QAOA](/learn/qaoa/) alternates a cost operation with a product of X rotations. The alternating operator ansatz can choose a feasible initial state and mixer that respect constraints. With exactly one 1 in two bits, the exchange generator (XX+YY)/2 moves amplitudes between |01⟩ and |10⟩, while independent X rotations can leave this subspace.
+The usual [QAOA](/learn/qaoa/) alternates a cost operation with a product of X rotations. The alternating operator ansatz can choose a feasible initial state and mixer that respect constraints. With exactly one 1 in two bits, the exchange generator (XX+YY)/2 moves amplitudes between |01⟩ and |10⟩, while independent X rotations can leave this subspace. At mixing angle π/4, exchange preserves feasibility with probability 1; independent X puts equal probability on all four strings, so feasibility is 1/2.
 
 Warm starts prepare a state from a classical approximate solution. Recursive QAOA uses correlations to fix relations and eliminate variables before solving a smaller problem. Multi-angle QAOA gives individual terms their own angles instead of shared layer angles. More freedom can improve the best reachable cost, but [ansatz](/learn/ansatz/) depth and training cost matter. Some variants improve specific benchmarks; no general advantage over classical solvers is proved. The lab compares only the two mixers.
 
@@ -26,12 +28,13 @@ Warm starts prepare a state from a classical approximate solution. Recursive QAO
 
 <Depth level="engineer">
 
-For the alternating operator ansatz use a feasible input and mixer $U_B(\beta)$ preserving the feasible subspace, with a cost layer $e^{-i\gamma C}$ diagonal in the bit-string basis. For one-hot two-qubit inputs the exchange generator $(XX+YY)/2$ acts as X on the span of $|01\rangle,|10\rangle$ and is zero on the other basis states. The lab compares its evolution $e^{-i\beta(XX+YY)/2}$ with $R_X(2\beta)\otimes R_X(2\beta)$. Only the former guarantees feasibility.
+For the [alternating operator ansatz (Hadfield et al., 2019)](https://arxiv.org/abs/1709.03489) use a feasible input and mixer $U_B(\beta)$ preserving the feasible subspace, with a cost layer $e^{-i\gamma C}$ diagonal in the bit-string basis. For one-hot two-qubit inputs the exchange generator $(XX+YY)/2$ acts as X on the span of $|01\rangle,|10\rangle$ and is zero on the other basis states. The lab compares its evolution $e^{-i\beta(XX+YY)/2}$ with $R_X(2\beta)\otimes R_X(2\beta)$. Only the former guarantees feasibility for all mixing angles; independent rotations also preserve it at special angles such as 0 and π/2.
 
-Cost per layer depends on the mixer and problem graph. Warm starts can encode a relaxed classical solution in the initial rotations and adjust the mixer. Recursive QAOA uses measured correlations to impose relations, reduces the problem one variable at a time, solves the remainder classically, then backtracks. For MaxCut on n vertices and m edges, multi-angle QAOA has p(n+m) rotation angles vs 2p shared angles at depth p. It contains the standard ansatz, but extra optimization can be costly. [Herrman et al. (2022)](https://arxiv.org/abs/2109.11455) found one multi-angle layer comparable to three standard layers on a set of eight-vertex graphs. This is a benchmark, not a universal advantage; Bravyi et al. (2020) show constant-depth standard QAOA loses to Goemans-Williamson on certain MaxCut instances.
+Cost per layer depends on the mixer and problem graph. [Warm starts (Egger et al., 2021)](https://arxiv.org/abs/2009.10095) can encode a relaxed classical solution in the initial rotations and adjust the mixer. Recursive QAOA uses measured correlations to impose relations, reduces the problem one variable at a time, solves the remainder classically, then backtracks. For MaxCut on n vertices and m edges, multi-angle QAOA has p(n+m) rotation angles vs 2p shared angles at depth p. It contains the standard ansatz, but extra optimization can be costly. [Herrman et al. (2022)](https://arxiv.org/abs/2109.11455) reported mean approximation ratios 0.9257 for one multi-angle layer versus 0.9192 for three standard layers on all connected non-isomorphic eight-vertex graphs (Table II, numerical angle optimization, not hardware measurements). This is a benchmark, not a universal advantage; [Bravyi et al. (2020)](https://arxiv.org/abs/1910.08980) prove constant-layer standard QAOA has a lower expected approximation ratio than Goemans-Williamson on some bounded-degree bipartite expander families.
 
 </Depth>
 
 <Lab title="Stay feasible" intro="Choose exchange or independent X mixing from |01⟩ at one of four times (0 to π/2 radians). Go to the final step to compare ideal feasible probability; optional shots sample the displayed state." model={["Exact simulation", "Sampled from ideal model"]} notShown="A full cost layer, classical optimizer, warm-start or recursive procedure. The lab compares only mixer feasibility, not runtime or solution quality against classical optimization.">
+  <Guess {...guess} />
   <GateLab id="qaoa-variants" lab={lab} />
 </Lab>

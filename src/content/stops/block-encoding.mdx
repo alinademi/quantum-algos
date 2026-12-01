@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import {guess} from '../../lib/sims/block-encoding.ts';
 import BlockEncodingPicture from '../../components/tools/BlockEncodingPicture.astro';
 
 <Depth level="kid">
@@ -17,20 +19,21 @@ Imagine a machine that makes two separate parts of a wave weaker by different am
 
 <Depth level="student">
 
-Many algorithms need a matrix A that is not unitary. A block encoding embeds a scaled A into part of a larger unitary U. Prepare extra helper qubits at zero. The block connecting helper-zero input to helper-zero output equals A divided by a normalization α.
+Algorithms may need a nonunitary matrix A. A block encoding embeds a scaled A into part of a larger unitary U. Prepare extra helper qubits at zero. For an exact encoding, the block connecting helper-zero input to helper-zero output equals A divided by a positive normalization α.
 
-For the lab's real diagonal A with entries between −1 and 1, let each complementary entry be √(1−aᵢ²). Pair the two amounts so the full unitary preserves probability. Inspect the helper-zero sector: its amplitudes are exactly A times the input amplitudes with α = 1. Seeing that sector is not the same as preparing its normalized state with certainty. A [linear combination of unitaries](/learn/lcu/) can construct block encodings; [qubitization](/learn/qubitization/) turns these blocks into walk phases, and [QSVT](/learn/qsvt/) applies polynomial transformations for tasks such as simulation and linear equations.
+For real diagonal A with entries between −1 and 1, let each complementary entry be √(1−aᵢ²). Pair the two amounts so the full unitary preserves probability. Inspect the helper-zero sector: its amplitudes are exactly A times the input amplitudes with α = 1. For A = diag(0.5, −0.5) and data input |0⟩, helper zero has chance 0.25. Seeing that sector is not the same as preparing its normalized state with certainty. A [linear combination of unitaries](/learn/lcu/) can construct block encodings; [qubitization](/learn/qubitization/) turns these blocks into walk phases, and [QSVT](/learn/qsvt/) applies polynomial transformations for tasks such as simulation and linear equations.
 
 </Depth>
 
 <Depth level="engineer">
 
-In the [Gilyén et al. (2019)](https://arxiv.org/abs/1806.01838) convention, an $(\alpha,a,\epsilon)$ block encoding satisfies $\|A-\alpha(\langle0^a|\otimes I)U(|0^a\rangle\otimes I)\|\leq\epsilon$ in operator norm. For exact encoding, α ≥ ‖A‖. This interface is the input for modern Hamiltonian simulation, linear solvers and QSVT. Here α=1, $U\text{ has block rows }(A,B)\text{ and }(B,-A)$ with $B^2=I-A^2$ and [A,B]=0. The probability of helper 0 is the squared norm of the encoded action. The lab shows the whole state, including the other block.
+In the [Gilyén et al. (2019)](https://arxiv.org/abs/1806.01838) convention, an $(\alpha,a,\epsilon)$ block encoding satisfies $\|A-\alpha(\langle0^a|\otimes I)U(|0^a\rangle\otimes I)\|\leq\epsilon$ in operator norm. Here α > 0; for exact encoding, α ≥ ‖A‖. With error ε, α ≥ ‖A‖ − ε. This interface is the input for modern Hamiltonian simulation, linear solvers and QSVT. Here α=1, $U\text{ has block rows }(A,B)\text{ and }(B,-A)$ with $B=\sqrt{I-A^2}$, the positive diagonal square root, and $AB=BA$. The full U is Hermitian and $U^2=I$. For a unit input ψ, the probability of helper zero is the squared norm of the actual encoded block acting on ψ. The lab shows the whole state, including the other block.
 
 One exact encoded action uses one call to U, but a success probability p = ||Aψ||²/α² means repeated postselection costs an expected 1/p attempts at nonzero p; coherent amplification may improve it. At p = 0 the input is in the kernel of A, so this procedure cannot output a normalized Aψ. Cost depends on constructing U and normalization α. The full block for an arbitrary explicit dense matrix is not necessarily efficient to prepare.
 
 </Depth>
 
-<Lab title="Hide a diagonal contraction" intro="Choose both diagonal entries and an input; inspect the ideal unitary, output amplitudes in both helper sectors and exact helper-zero odds (no shots)." model="Exact simulation" notShown="Construction of a block encoding for arbitrary input data or repeated heralding costs. The query count assumes a supplied unitary; its gate synthesis is separate. Building U for a given A or α > 1 is not shown; this U is supplied with α = 1.">
+<Lab title="Hide a diagonal contraction" intro="Choose both diagonal entries and an input; inspect the ideal unitary, output amplitudes in both helper sectors and ideal helper-zero odds (no shots; displayed decimals rounded)." model="Exact simulation" notShown="Construction of a block encoding for arbitrary input data or repeated heralding costs. The query count assumes a supplied unitary; its gate synthesis is separate. Building U for a given A or α > 1 is not shown; this U is supplied with α = 1.">
+  <Guess {...guess} />
   <BlockEncodingPicture />
 </Lab>

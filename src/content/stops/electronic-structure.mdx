@@ -1,14 +1,16 @@
 ---
 description: "Find eigenenergies of a minimal two-orbital model and see phase-estimation weights."
-answer: "Quantum electronic-structure algorithms estimate molecular energies from an encoded electronic Hamiltonian; phase estimation samples eigenvalues according to input-state overlaps."
+answer: "Quantum electronic-structure algorithms estimate molecular energies from an encoded electronic Hamiltonian; ideal resolved phase estimation samples eigenvalues according to input-state squared overlap."
 myth:
   claim: "The lowest energy always appears in one phase-estimation run."
   truth: "Its probability depends on ground-state overlap, and the energy precision and Hamiltonian approximation also matter."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/electronic-structure.ts';
+import { guess } from '../../lib/sims/electronic-structure.ts';
 
 <Depth level="kid">
 
@@ -18,22 +20,23 @@ A molecule is not a little solar system with electrons following neat circles. Q
 
 <Depth level="student">
 
-Electronic-structure calculations seek the low-energy spectrum of an electronic Hamiltonian. [Fermion mappings](/learn/fermion-mapping/) express occupation and interaction terms in qubit operators. A trial state can then be evolved under that Hamiltonian. [Phase estimation](/learn/phase-estimation/) reads an eigenenergy through its evolution phase, provided the energy range and resolution allow decoding.
+Electronic-structure calculations seek low-energy levels of an electronic Hamiltonian. [Fermion mappings](/learn/fermion-mapping/) express occupations and interactions in qubit operators. [Phase estimation](/learn/phase-estimation/) extracts an eigenenergy from evolution, provided the energy range and resolution allow decoding.
 
-For two orbitals with one electron, the toy Hamiltonian has a diagonal splitting a and hopping b. Its energies are ±√(a²+b²). Starting in one orbital does not usually give a single energy eigenstate. The lab calculates exact probabilities of each energy from its overlap with the initial state. Changing the input can improve the chance of the ground-state reading. The squared overlap of an easy trial state with the real ground state can decrease exponentially with system size, increasing repetition cost. Real molecular simulations include more orbitals, interactions, encoding costs and precision requirements, as [FeMoco estimates](/learn/femoco/) illustrate.
+For two orbitals with one electron, the toy Hamiltonian has diagonal energies +a and −a and hopping b. Energies are ±√(a²+b²). With a = b = 1, starting in orbital 0 gives ground probability about 0.146. An orbital is not usually an energy eigenstate. The lab gives ideal resolved spectral probabilities from initial-state overlap; changing the input changes these weights. An easy trial state's squared ground overlap can decrease exponentially with system size. Real molecules require more orbitals, interactions, encoding and precision, as [FeMoco estimates](/learn/femoco/) illustrate.
 
 </Depth>
 
 <Depth level="engineer">
 
-For $H=aZ+bX$, the eigenvalues are ±r with $r=\sqrt{a^2+b^2}$. Projectors are $(I\pm H/r)/2$. Starting at |0⟩, the ground weight is $(1-a/r)/2$. The exact two-level spectral measurement in the lab is a benchmark for energy-estimation algorithms, not an ab initio molecular calculation.
+For $H=aZ+bX$, the eigenvalues are ±r with $r=\sqrt{a^2+b^2}$. For r > 0, projectors are $(I\pm H/r)/2$. If r = 0 there is only one, degenerate energy level. The lab uses b > 0. Starting at |0⟩, the ground weight is $(1-a/r)/2$; at |1⟩ it is $(1+a/r)/2$. The exact two-level spectral measurement in the lab is a benchmark for energy-estimation algorithms, not an ab initio molecular calculation.
 
-With normalized Hamiltonian block encoding H/α, resolving energies to additive ΔE takes coherent evolution time O(1/ΔE) at constant confidence (simulation/query costs depend on α). A trial ground overlap squared p means order 1/p repeated preparations without amplification; for some families of systems, overlaps of practical trial states can fall exponentially with system size, as discussed by [Lee et al. (2023)](https://arxiv.org/abs/2208.02199). Full configuration interaction is exponential in general orbital count; classical methods such as coupled cluster or tensor networks may work well, and general chemistry speedup is not proved.
+Given accurate controlled Hamiltonian evolution and a known spectral interval to remove phase aliases, QPE on an eigenstate resolves energy to additive ΔE with total controlled evolution time O(1/ΔE) at constant confidence. If implementing it from an H/α block encoding, query and gate costs depend on α and simulation precision. A trial ground-space weight p > 0 means expected order 1/p repeated preparations without amplification when the ground energy can be reliably identified; for some families of systems, overlaps of practical trial states can fall exponentially with system size, as discussed by [Lee et al. (2023)](https://arxiv.org/abs/2208.02199) (PDF p. 5). Full configuration interaction explicitly builds a many-electron space of dimension $\binom{m}{N}$, exponential for fixed nonzero filling fraction; classical methods such as coupled cluster or tensor networks may work well, and [classical dequantization](https://arxiv.org/abs/2111.09079) gives efficient constant-precision results in restricted guided-Hamiltonian settings; general chemistry speedup is not proved.
 
 Prerequisites used by this method: [Simulating physics](/learn/simulation/).
 
 </Depth>
 
-<Lab title="Sample orbital energies" intro="Change splitting, hopping and prepared basis; see both eigenenergies and their spectral weights." model="Sampled from ideal model" notShown="Hamiltonian construction, finite-register QPE, state preparation, hardware noise or scaling against classical electronic-structure methods.">
+<Lab title="Sample orbital energies" intro="Change splitting, hopping and prepared basis; see both eigenenergies and their spectral weights." model={["Ideal probabilities", "Sampled from ideal model"]} notShown="Hamiltonian construction, finite-register QPE, state preparation, hardware noise or scaling against classical electronic-structure methods.">
+  <Guess {...guess} />
   <GateLab id="electronic-structure" lab={lab} />
 </Lab>

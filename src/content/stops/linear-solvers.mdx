@@ -7,30 +7,39 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/linear-solvers.ts';
 import InverseCurve from '../../components/tools/InverseCurve.astro';
 
 <Depth level="kid">
 
-Imagine a machine that squashes some directions of a drawing more than others. You want to unsquash it, but the squashed directions are not all equally easy to recover. Older quantum solvers carefully read the squashing amount before undoing it. Newer methods either use a series of corrections or slowly change an easy problem into the desired one. They reach high accuracy much faster and handle very small squashing factors with nearly the best possible number of steps. In the lab, change the smallest squashing factor and the number of correction terms. Compare a simple series and a faster approximation built from wave-like polynomial terms with the true answer. The experiment shows the approximation, not all the work needed to run it on a quantum device.
+Imagine a machine that squashes some directions of a drawing more than others. You want to unsquash it, but the squashed directions are not all equally easy to recover. Older quantum solvers carefully read the squashing amount before undoing it. Newer methods either use a series of corrections or slowly change an easy problem into the desired one. With fast access to the problem and a wave output, they can improve the cost of high accuracy and very strong squashing. In the lab, change the smallest squashing factor and the number of correction terms. Compare a simple series and a faster approximation built from wave-like polynomial terms with the true answer. The lab shows the approximation, not all the work needed to run it on a quantum device.
 
 </Depth>
 
 <Depth level="student">
 
-[HHL](/learn/hhl/) estimates eigenvalues and applies reciprocals. Childs, Kothari and Somma use inverse approximations to improve precision cost exponentially. Newer adiabatic solvers and [QSVT](/learn/qsvt/) can also achieve nearly optimal condition-number dependence. Consider positive eigenvalues between a and 1, where a is nonzero.
+[HHL](/learn/hhl/) estimates eigenvalues and applies reciprocals. Childs, Kothari and Somma instead use inverse approximations, exponentially improving precision cost. Adiabatic solvers improve query cost in the block-encoding model. [QSVT](/learn/qsvt/) can implement bounded inverse polynomials.
 
-The lab compares the geometric inverse polynomial with a truncated Chebyshev expansion of a longer, accurate geometric series. For the geometric series, at x = 1 even one term gives the exact reciprocal. For a small x, the missing relative fraction (1−x²)ᵈ decreases much more slowly with the number d of terms. Increase d and compare both approximations and their normalized solution fidelities. Here the condition number κ = 1/a, so small a makes inversion harder. An actual quantum implementation requires bounded and appropriately scaled polynomials, suitable matrix access and success resources.
+The lab compares a geometric polynomial and a Chebyshev expansion of a longer geometric series. At x = 1, one geometric term gives an exact reciprocal. At x = 1/2, one term leaves 75% relative error and four leave about 32%. Increase the number of terms and compare errors and normalized solution fidelities. For smallest eigenvalue a and largest 1, condition number κ = 1/a. A small a makes inversion harder. Quantum implementation needs bounded scaled polynomials, fast matrix and state access, and success resources.
 
 </Depth>
 
 <Depth level="engineer">
 
-For $0<a\le x\le1$, $p_d(x)=x\sum_{k=0}^{d-1}(1-x^2)^k=[1-(1-x^2)^d]/x$. The relative scalar inverse error is $(1-x^2)^d$. This polynomial approximation alone is not a complete bounded QSVT implementation; rescaling, access and success costs matter.
+For $0<a\le x\le1$,
 
-The geometric polynomial reaches relative error ε on [a,1] with d=O(a⁻² log(1/ε)); [Childs–Kothari–Somma (CKS), Lemmas 17–19](https://arxiv.org/abs/1511.02306) expand a longer series in odd Chebyshev polynomials and truncate it to degree O(κ log(κ/ε)) for absolute inverse error ε. The lab shows both methods: its Chebyshev source uses b=⌈a⁻² ln(1/(0.01a))⌉ terms, then retains up to d odd Chebyshev terms. The query costs (suppressing other access and sparsity factors) progress from HHL O(κ²/ε) to CKS O(κ polylog(κ/ε)) using variable-time amplitude amplification. [Costa et al. (2022)](https://arxiv.org/abs/2111.08152) obtain $O(\kappa\log(1/\epsilon))$ expected queries, matching the Ω(κ log(1/ε)) query lower bound, with unit-normalized block-encoding and controlled right-hand-side preparation access. Classical CG for positive-definite explicit sparse A has roughly O(Ns√κ log(1/ε)) work; output and access caveats remain.
+$$
+p_d(x)=x\sum_{k=0}^{d-1}(1-x^2)^k=\frac{1-(1-x^2)^d}{x}.
+$$
+
+ The relative scalar inverse error is $(1-x^2)^d$. This polynomial approximation alone is not a complete bounded QSVT implementation; rescaling, access and success costs matter.
+
+The geometric polynomial reaches relative error ε on [a,1] with d=O(κ² log(1/ε)); [Childs–Kothari–Somma (CKS), Lemmas 17–19](https://arxiv.org/abs/1511.02306) expand a longer series in odd Chebyshev polynomials and truncate it to degree O(κ log(κ/ε)) on a scaled unit spectral interval for absolute inverse error ε. The lab shows both methods: its Chebyshev source uses b = ⌈a⁻² ln(1/(0.01a))⌉ terms, then retains up to d odd Chebyshev terms. The query costs (suppressing other access and sparsity factors) progress from HHL O(κ²/ε) to CKS O(κ polylog(κ/ε)) using variable-time amplitude amplification. [Costa et al. (2022)](https://arxiv.org/abs/2111.08152) obtain $O(\kappa\log(1/\epsilon))$ expected queries, matching the Ω(κ log(1/ε)) query lower bound, with unit-normalized block-encoding and controlled right-hand-side preparation and inverse access, for normalized-state error ε. The lower bound is worst-case in the nontrivial asymptotic regime of large κ and small ε, not for every input. A [September 2026 preprint by Bravo-Prieto, Harrow and Kothari](https://arxiv.org/abs/2609.35660) gives matching upper and lower matrix-query bounds Θ(κ√s log(1/ε)) for sparse location and value oracles for A and its adjoint, counting only matrix queries, with efficient b preparation and bounded heralded success. The matching lower bound assumes sufficiently large κ, s and 1/ε. Classical CG for positive-definite explicit sparse A gives O(Ns√κ log(1/ε)) work for relative A-norm error. This is a full-vector upper bound, not a lower bound for matched sampling or observables. Output and access caveats, including low-rank dequantization with sample-and-query access, remain.
 
 </Depth>
 
 <Lab title="Inverse approximation" intro="Choose the smallest eigenvalue, number of terms and input; compare the geometric and Chebyshev-truncated inverse polynomials, their scalar errors and normalized solution fidelities with exact inversion." model="Classical demo" notShown="Matrix block-encoding, data preparation or classical-vector output. Complexity assumes the stated spectrum, coherent access, conditioning and precision; compare classical solvers for the same output task.">
+  <Guess {...guess} />
   <InverseCurve />
 </Lab>

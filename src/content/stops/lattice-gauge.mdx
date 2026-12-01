@@ -7,8 +7,10 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/lattice-gauge.ts';
+import { guess } from '../../lib/sims/lattice-gauge.ts';
 
 <Depth level="kid">
 
@@ -20,7 +22,7 @@ Imagine a game played on a line of three switches. A rule says the first two swi
 
 Lattice gauge theory describes matter on sites and gauge degrees of freedom on links. Real-time simulation tracks scattering or pair creation (the Schwinger model). Oscillatory weights make classical Monte Carlo difficult. Physical states obey local constraints, which the Hamiltonian must preserve.
 
-The lab uses a toy three-qubit parity model with two constraint operators: Z₀Z₁ and Z₁Z₂. Start with both eigenvalues +1, so |000⟩ is allowed. A three-qubit X product anticommutes with two factors in each constraint, so it commutes with both overall. A single X on wire 0 violates the first constraint. Compare the sector probability during these two evolutions. [Pauli strings](/learn/pauli-strings/) make these commutation rules explicit, and [Trotter simulation](/learn/trotter/) is one method for larger Hamiltonians. This parity toy is not a full lattice gauge theory.
+The lab uses a toy three-qubit parity model with two constraint operators: Z₀Z₁ and Z₁Z₂. Start with both eigenvalues +1, so |000⟩ is allowed. A three-qubit X product anticommutes with two factors in each constraint, so it commutes with both overall. A single X on wire 0 violates the first constraint. At time π/2, the single flip produces |100⟩ up to phase and stays in the allowed sector with probability 0; flipping all three gives |111⟩ up to phase and probability 1. [Pauli strings](/learn/pauli-strings/) make these commutation rules explicit, and [Trotter simulation](/learn/trotter/) is one method for larger Hamiltonians. This parity toy is not a full lattice gauge theory.
 
 </Depth>
 
@@ -28,10 +30,11 @@ The lab uses a toy three-qubit parity model with two constraint operators: Z₀Z
 
 The commuting constraints are $G_L=Z\otimes Z\otimes I$ and $G_R=I\otimes Z\otimes Z$. The operator $X\otimes X\otimes X$ commutes with both, while a single X on the left matter wire anticommutes with GL. The lab evolves $|000\rangle$ by $e^{-iHt}$ and evaluates the sector weight $\langle (I+G_L)(I+G_R)/4\rangle$: 1 for the conserving term and $\cos^2 t$ for the violating term.
 
-Lattice simulations use local gauge-invariant operators and require a finite spatial lattice and, for infinite-dimensional gauge links, a truncation. Real-time gate simulation can scale polynomially in those regulated parameters and inverse error under efficient local access; classical Monte Carlo is often obstructed by oscillatory weights, not proven impossible for every model. Jordan, Lee and Preskill (2012) give a polynomial-time scattering algorithm for massive quartic scalar field theory (not itself a gauge theory). Martínez et al. (2016) used four trapped-ion qubits for real-time pair-creation dynamics of a small (1+1)-dimensional Schwinger model, not an advantage demonstration.
+Lattice simulations use local gauge-invariant operators and require a finite spatial lattice and, for infinite-dimensional gauge links, a truncation. For a regulated Hamiltonian with polynomially many terms of polynomial norm, each efficiently exponentiable, real-time gate simulation can scale polynomially in those parameters, time and inverse operator-norm error; classical Monte Carlo is often obstructed by oscillatory weights, not proven impossible for every model. [Jordan, Lee and Preskill (2012), Table 1](https://arxiv.org/abs/1111.3633v2) give a polynomial-time scattering algorithm for massive quartic scalar field theory (not itself a gauge theory). [Martínez et al. (2016), Figs. 2–3](https://arxiv.org/abs/1605.04570) used four trapped-ion qubits with gauge links eliminated via Gauss law for real-time pair-creation dynamics of a small (1+1)-dimensional Schwinger model, not an advantage demonstration.
 
 </Depth>
 
-<Lab title="Stay in the gauge sector" intro="Choose a conserving or violating Pauli term and evolution time from 0 to π/2; compare ideal physical-sector probabilities." model={["Exact simulation", "Sampled from ideal model"]} notShown="A large or continuum gauge theory or noise; the three-qubit check tests the given constraint sector, not runtime against classical gauge simulation.">
+<Lab title="Stay in the gauge sector" intro="Start in |000⟩. Choose a conserving or violating Pauli term and evolution time from 0 to π/2; compare ideal physical-sector probabilities." model={["Exact simulation", "Sampled from ideal model"]} notShown="A large or continuum gauge theory or noise; the three-qubit check tests the given constraint sector, not runtime against classical gauge simulation.">
+  <Guess {...guess} />
   <GateLab id="lattice-gauge" lab={lab} />
 </Lab>

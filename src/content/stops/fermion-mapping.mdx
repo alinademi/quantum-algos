@@ -7,32 +7,36 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import OccupationSigns from '../../components/tools/OccupationSigns.astro';
+
+import { guess } from '../../lib/sims/fermion-mapping.ts';
 
 <Depth level="kid">
 
-Imagine filling a row of marked seats. Each seat can hold at most one particle of a certain kind. Adding a particle to an empty seat sounds easy: flip its label from empty to full. But electrons have a strange rule. Exchanging two identical electrons changes the sign of their mathematical wave, so which earlier seats are filled matters when adding or removing one. A rule called Jordan-Wigner stores a bit for each seat and counts earlier filled seats. Bravyi-Kitaev stores some of those counts as well. Both turn a molecule’s energy rules into sums of simple qubit operations called Pauli strings. In the lab, fill different seats and try adding a particle. Count the occupied seats before the target. Sometimes the sign changes; sometimes the operation gives zero. A minus sign changes the wave, not the chance of a seat being filled.
+Imagine a row of seats, each representing one electron mode that holds at most one electron. Two spin modes can share a spatial orbital. Adding an electron to an empty seat sounds simple: flip its label. But exchanging two identical electrons changes the sign of their mathematical wave. A rule called Jordan-Wigner stores one bit per seat and counts earlier filled seats. Bravyi-Kitaev stores selected parity bits instead. Both express energy rules using simple qubit operations called Pauli strings. In the lab, try adding or removing a particle. Sometimes the sign changes; sometimes the operation returns zero. A minus sign on a whole wave leaves probabilities unchanged, but relative signs between patterns can change interference.
 
 </Depth>
 
 <Depth level="student">
 
-In an occupation-number description, each fermionic mode is empty or occupied. Represent those choices on qubits as 0 and 1. Fermion creation and annihilation operators must anticommute on different modes, unlike simple qubit flips on separate wires.
+Each fermionic mode is empty or occupied, represented by qubit 0 or 1. Creation and annihilation operators anticommute on different modes, unlike qubit flips on separate wires.
 
-The Jordan-Wigner mapping attaches a string of [Pauli Z](/learn/pauli/) operators on all earlier modes. The sign is minus when the number of occupied earlier modes is odd. On the selected mode, creation changes 0 to 1 and kills an already occupied state; annihilation reverses this. Test occupations in the lab and see the resulting algebraic vector. These are nonunitary operators, not legal gates alone. Combining them into molecular Hamiltonians yields sums of Pauli strings that can be simulated, as in [electronic structure](/learn/electronic-structure/). Bravyi-Kitaev distributes occupation and parity information across qubits to shorten the strings.
+Jordan-Wigner attaches [Pauli Z](/learn/pauli/) operators to all earlier modes. The sign is minus when their occupation count is odd. Creation changes 0 to 1 and kills an occupied target; annihilation reverses this. Creating at mode 2 on input 100 gives −|101⟩; creating at mode 0 gives zero. Test occupations in the lab. These nonunitary operators are not gates alone. Combining them into Hamiltonians gives Pauli strings that can be simulated, as in [electronic structure](/learn/electronic-structure/). Bravyi-Kitaev stores selected occupation parities to shorten strings. The lab models Jordan-Wigner only.
 
 </Depth>
 
 <Depth level="engineer">
 
-The Jordan-Wigner map is $a_j^\dagger=(\prod_{k<j}Z_k)(X_j-iY_j)/2$ and $a_j=(a_j^\dagger)^\dagger$. It obeys $\{a_j,a_k^\dagger\}=\delta_{jk}I$ and $\{a_j,a_k\}=0$. The lab applies these nonunitary operators algebraically to basis states; it does not label the resulting zero or unnormalized vector as a physical prepared state.
+The Jordan-Wigner map is $a_j^\dagger=(\prod_{k<j}Z_k)(X_j-iY_j)/2$ and $a_j=(a_j^\dagger)^\dagger$. Here $\{A,B\}=AB+BA$ is the anticommutator. It obeys $\{a_j,a_k^\dagger\}=\delta_{jk}I$ and $\{a_j,a_k\}=0$. The lab applies these nonunitary operators algebraically to basis states; it does not label the resulting zero or unnormalized vector as a physical prepared state.
 
-For m fermionic modes, Jordan-Wigner uses m qubits and strings of length O(m) per ladder operator; [Bravyi-Kitaev](https://arxiv.org/abs/1208.5986) can reduce individual operator support to logarithmic size. A general two-body electronic Hamiltonian has O(m^4) coefficients before compression. Classical occupation-space dimension is 2^m (or a binomial sector), but symmetries and approximations reduce it.
+For m fermionic modes, Jordan-Wigner uses m qubits and strings of support at most m per ladder operator; [Bravyi-Kitaev](https://arxiv.org/abs/1208.5986) (PDF p. 13) maps each ladder operator to two Pauli strings of support O(log m). A number-conserving one- and two-body Hamiltonian has terms $h_{pq}a_p^\dagger a_q$ and $v_{pqrs}a_p^\dagger a_q^\dagger a_s a_r$ (with convention-dependent prefactors), hence O(m⁴) coefficients and Pauli terms before compression. The m-mode occupation space has dimension $2^m$, or $\binom{m}{N}$ at fixed electron number N. Symmetries and approximations can reduce the cost.
 
 Prerequisites used by this method: [Many qubits](/learn/multi-qubit/).
 
 </Depth>
 
-<Lab title="Track occupation signs" intro="Choose three occupations, a mode and an operator. Inspect the exact algebraic output, not a measured quantum state." model="Classical demo" notShown="A full electronic Hamiltonian or its measurement and evolution. Operator support compares Jordan–Wigner and Bravyi–Kitaev encodings, not total quantum gate cost or classical electronic-structure runtime.">
+<Lab title="Track occupation signs" intro="Choose three occupations, a mode and an operator. Inspect the exact algebraic output, not a measured quantum state." model="Classical demo" notShown="Bravyi–Kitaev encoding, a full electronic Hamiltonian, or its measurement and evolution. The lesson compares operator support in the two encodings, not total quantum gate cost or classical electronic-structure runtime.">
+  <Guess {...guess} />
   <OccupationSigns />
 </Lab>

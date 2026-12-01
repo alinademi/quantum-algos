@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/adiabatic-optimization.ts';
 import OptimizationPath from '../../components/tools/OptimizationPath.astro';
 
 <Depth level="kid">
@@ -19,18 +21,19 @@ Imagine a ball at the bottom of a landscape that slowly changes shape. If the la
 
 Adiabatic optimization begins with the ground state of an easy Hamiltonian and interpolates toward a problem Hamiltonian. In the lab H(s) = −(1−s)X − sgZ for s from zero to one. The starting ground state is |+⟩, and the final target for positive g is |0⟩.
 
-At each instant the two energy levels are separated by a gap. A small gap makes maintaining the instantaneous ground state harder. The minimum along the path, not just the gap at the end, affects the time needed. Change total evolution time and final field in the lab; the readout uses numerical coherent [simulation](/learn/simulation/) and shows the final target probability. The [adiabatic model](/learn/adiabatic/) has rigorous slow-evolution conditions, but finite-time effects and path details matter. This is not a guarantee of efficient optimization.
+The energy levels have a gap. A small gap makes maintaining the instantaneous ground state harder. The minimum along the path, not just the gap at the end, affects the time needed. For g = 1 the gap starts and ends at 2 but reaches √2 halfway. At total time zero the initial state remains unchanged, so the target probability is 1/2. Change evolution time and field; the readout uses numerical coherent [simulation](/learn/simulation/) and shows the final target probability. The [adiabatic model](/learn/adiabatic/) has rigorous slow-evolution conditions, but finite-time effects and path details matter. This is not a guarantee of efficient optimization.
 
 </Depth>
 
 <Depth level="engineer">
 
-Adiabatic optimization interpolates from an easy ground state to a Hamiltonian encoding the answer in its ground state. The lab approximates coherent evolution (ℏ = 1) along a one-qubit path $H(s)=-(1-s)X-sgZ$ by midpoint piecewise-constant propagation. The instantaneous gap is $2\sqrt{(1-s)^2+g^2s^2}$. For the positive g values in the lab, the displayed minimum is $2g/\sqrt{1+g^2}$. This is an isolated coherent example, not an efficiency proof.
+Adiabatic optimization interpolates from an easy ground state to a Hamiltonian encoding the answer in its ground state. The lab approximates coherent evolution (ℏ = 1) along a one-qubit path $H(s)=-(1-s)X-sgZ$ by midpoint piecewise-constant propagation. The instantaneous gap is $2\sqrt{(1-s)^2+g^2s^2}$. For the positive g values in the lab, the displayed minimum is $2g/\sqrt{1+g^2}$. The simulation uses 512 equal schedule intervals; its finite-time result is numerical, not exact continuous evolution. A midpoint error bound on the state-vector norm is below 0.00052 for these settings (ignoring floating-point roundoff). This is an isolated coherent example, not an efficiency proof.
 
-For smooth gapped paths, sufficient runtimes involve derivatives of H and inverse powers of the minimum spectral gap, often heuristically summarized by an inverse-gap-squared scale. The heuristic is not a universal theorem: the path, schedule and desired error matter. [Farhi et al.](https://arxiv.org/abs/quant-ph/0001106) apply this principle to satisfiability. Preparing the easy ground state and implementing the path are extra costs. Exponentially small gaps can require exponential time; no generic advantage over classical optimization is established.
+For smooth gapped paths, sufficient runtimes involve derivatives of H and inverse powers of the minimum spectral gap, often heuristically summarized by an inverse-gap-squared scale. The heuristic is not a universal theorem: the path, schedule and desired error matter. [Farhi et al.](https://arxiv.org/abs/quant-ph/0001106) (2000 preprint) apply this principle to satisfiability. Preparing the easy ground state and implementing the path are extra costs. Certain paths with exponentially small gaps can require exponential time; the minimum gap alone does not imply a runtime lower bound; no generic advantage over classical optimization is established.
 
 </Depth>
 
-<Lab title="Follow the ground state" intro="Change the final field and total evolution time; compare the exact instantaneous gap and numerically approximated ideal final-target probability (no sampled shots)." model="Exact simulation" notShown="An optimizer for arbitrary instances, noise or a classical solver benchmark; finite midpoint evolution of a one-qubit cost model.">
+<Lab title="Follow the ground state" intro="Change the final field and total evolution time; compare the exact instantaneous gap and numerically approximated ideal final-target probability (no sampled shots)." model="Math calculation" notShown="An optimizer for arbitrary instances, noise or a classical solver benchmark; finite midpoint evolution of a one-qubit cost model.">
+  <Guess {...guess} />
   <OptimizationPath />
 </Lab>

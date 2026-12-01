@@ -22,6 +22,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Batch 10 science audit follow-up: bounded polynomial transformations, fermion signs, energy preparation and estimation, chemistry resource assumptions, thermal states, oracle-specific solver bounds, exact interference support and independent regressions. See docs/audits/batch-10.md for the pinned ledger and remaining dependencies.
+
 - Batch 09 science audit follow-up: scoped search and walk query models, exact interference support, graph lower bounds, averaged-channel simulation, original experiments and independent regressions. See docs/audits/batch-09.md for the pinned ledger and remaining dependencies.
 
 - Batch 08 science audit follow-up: model-equivalence proofs, oracle and Fourier algorithms, exact measurement support, number-field and relation-lattice assumptions, current primary sources, prediction activities, and independent regressions. See docs/audits/batch-08.md for the pinned claim ledger, proofs, repairs, and explicitly unresolved dependencies.
