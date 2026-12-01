@@ -1,5 +1,11 @@
 ---
 // Every page: head, skip link, header, main, footer.
+import '@fontsource/doto/900.css';
+import '@fontsource/hanken-grotesk/400.css';
+import '@fontsource/hanken-grotesk/500.css';
+import '@fontsource/hanken-grotesk/600.css';
+import '@fontsource/hanken-grotesk/700.css';
+import '@fontsource/jetbrains-mono/500.css';
 import '../styles/base.css';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
@@ -21,9 +27,6 @@ const full = title ? `${title} · ${site}` : site;
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" />
     <slot name="head" />
   </head>
   <body>

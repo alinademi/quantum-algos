@@ -22,6 +22,7 @@ DOIs are checked with Crossref, arXiv ids with the arXiv API.
 import difflib, gzip, html, json, re, sys, time, urllib.request, urllib.parse, xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from html.parser import HTMLParser
 import subprocess
 
 UA = {'User-Agent': 'qce-ref-check/1.1'}
@@ -47,12 +48,56 @@ def surname(full):
     return ' '.join(w[i:])
 
 def doi(d):
-    m = json.loads(get('https://api.crossref.org/works/' + urllib.parse.quote(d)))['message']
+    try:
+        m = json.loads(get('https://api.crossref.org/works/' + urllib.parse.quote(d)))['message']
+    except urllib.error.HTTPError as exc:
+        if exc.code != 404:
+            raise
+        # Not all DOI registrations are in Crossref (for example, LIPIcs).
+        m = json.loads(get('https://api.datacite.org/dois/' + urllib.parse.quote(d.lower(), safe='/')))['data']['attributes']
+        if m.get('doi', '').lower() != d.lower():
+            raise LookupError('DataCite returned a different DOI')
+        title = (m.get('titles') or [{}])[0].get('title', '').strip()
+        year = str(m.get('publicationYear', ''))
+        if not title or not re.fullmatch(r'\d{4}', year):
+            raise LookupError('DataCite returned incomplete DOI metadata')
+        return {'year': year, 'authors': names([c.get('familyName') or c.get('name', '') for c in m.get('creators', [])]),
+                'title': title, 'venue': (m.get('container') or {}).get('title') or m.get('publisher', '')}
     clean = lambda t: ' '.join(html.unescape(re.sub(r'<[^>]+>', '', t or '')).split())
     return {'year': str((m.get('issued', {}).get('date-parts') or [[None]])[0][0]),
             'authors': names([a.get('family') or a.get('name', '') for a in m.get('author') or m.get('editor') or []]),
             'title': clean((m.get('title') or [''])[0]),
             'venue': clean((m.get('container-title') or [m.get('publisher', '')])[0])}
+
+class ArxivMetadata(HTMLParser):
+    """Official arXiv abstract-page citation metadata (no guessed titles)."""
+    def __init__(self):
+        super().__init__()
+        self.meta = {}
+
+    def handle_starttag(self, tag, attrs):
+        if tag != 'meta':
+            return
+        fields = dict(attrs)
+        name = fields.get('name', '').lower()
+        if name.startswith('citation_') and fields.get('content'):
+            self.meta.setdefault(name, []).append(fields['content'])
+
+
+def arxiv_abstract(identifier):
+    parser = ArxivMetadata()
+    parser.feed(get('https://arxiv.org/abs/' + urllib.parse.quote(identifier, safe='/')).decode('utf-8'))
+    meta = parser.meta
+    if bare(meta.get('citation_arxiv_id', [''])[0]) != identifier:
+        raise LookupError('arXiv abstract returned missing or different identifier')
+    title = meta.get('citation_title', [''])[0].strip()
+    year = meta.get('citation_date', [''])[0][:4]
+    if not title or not re.fullmatch(r'\d{4}', year):
+        raise LookupError('arXiv abstract returned incomplete metadata')
+    authors = names([a.split(',')[0].strip() if ',' in a else surname(a)
+                     for a in meta.get('citation_author', [])])
+    return {'year': year, 'title': title, 'venue': 'arXiv', 'authors': authors}
+
 
 def arxiv(ids):
     """Look up many arXiv ids at once. Returns {id: record}; missing ids are left out."""
@@ -60,7 +105,19 @@ def arxiv(ids):
     for i in range(0, len(ids), 50):
         if i: time.sleep(3)  # the arXiv API asks for a pause between calls
         batch = ids[i:i + 50]
-        x = ET.fromstring(get('https://export.arxiv.org/api/query?max_results=50&id_list=' + ','.join(map(urllib.parse.quote, batch))))
+        try:
+            x = ET.fromstring(get('https://export.arxiv.org/api/query?max_results=50&id_list=' + ','.join(map(urllib.parse.quote, batch))))
+        except (urllib.error.HTTPError, urllib.error.URLError, ET.ParseError, TimeoutError):
+            # Some networks deny the API but allow official abstract pages.
+            # Preserve fail-closed behavior: missing/invalid metadata never passes.
+            def lookup(identifier):
+                try:
+                    return identifier, arxiv_abstract(identifier)
+                except Exception as exc:
+                    return identifier, exc
+            with ThreadPoolExecutor(4) as pool:
+                out.update(pool.map(lookup, dict.fromkeys(batch)))
+            continue
         for e in x.findall('a:entry', ns):
             title = ' '.join(e.findtext('a:title', '', ns).split())
             got = re.sub(r'v\d+$', '', e.findtext('a:id', '', ns).split('/abs/')[-1])
@@ -319,6 +376,7 @@ if __name__ == '__main__':
             is_arxiv = ref.lower().startswith('arxiv:') or re.fullmatch(r'\d{4}\.\d{4,5}(v\d+)?|[a-z-]+/\d{7}', ref)
             rec = arxiv([bare(ref)]).get(bare(ref)) if is_arxiv else doi(ref)
             if not rec: raise LookupError('no such arXiv id')
+            if isinstance(rec, Exception): raise rec
             print(f'OK      {ref} | {rec["year"]} | {rec["authors"]} | {rec["title"]} | {rec["venue"]}')
         except Exception as e:
             print(f'MISSING {ref} | {type(e).__name__}: {e}')

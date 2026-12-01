@@ -11,6 +11,29 @@ refs = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(refs)
 
 
+class ArxivFallback(unittest.TestCase):
+    def test_api_denied_uses_official_metadata(self):
+        denied = refs.urllib.error.HTTPError('https://export.arxiv.org', 403, 'Forbidden', {}, None)
+        page = b'<meta name="citation_title" content="A &amp; B"><meta name="citation_arxiv_id" content="2001.00550"><meta name="citation_date" content="2020/01/02"><meta name="citation_author" content="Doe, Jane">'
+        with patch.object(refs, 'get', side_effect=[denied, page]) as get:
+            self.assertEqual(refs.arxiv(['2001.00550'])['2001.00550'],
+                             {'title': 'A & B', 'year': '2020', 'venue': 'arXiv', 'authors': 'Doe'})
+            self.assertEqual(get.call_args.args[0], 'https://arxiv.org/abs/2001.00550')
+
+    def test_datacite_fallback(self):
+        denied = refs.urllib.error.HTTPError('https://api.crossref.org', 404, 'Not Found', {}, None)
+        record = b'{"data":{"attributes":{"doi":"10.4230/lipics.icalp.2019.99","titles":[{"title":"Example"}],"publicationYear":2019,"creators":[{"familyName":"Doe"}],"publisher":"Dagstuhl"}}}'
+        with patch.object(refs, 'get', side_effect=[denied, record]):
+            self.assertEqual(refs.doi('10.4230/LIPIcs.ICALP.2019.99'),
+                             {'title':'Example','year':'2019','authors':'Doe','venue':'Dagstuhl'})
+
+    def test_wrong_identifier_fails_closed(self):
+        page = b'<meta name="citation_title" content="Wrong"><meta name="citation_arxiv_id" content="2001.00551"><meta name="citation_date" content="2020/01/02">'
+        with patch.object(refs, 'get', return_value=page):
+            with self.assertRaisesRegex(LookupError, 'different identifier'):
+                refs.arxiv_abstract('2001.00550')
+
+
 class PdfReading(unittest.TestCase):
     def test_text_layer_does_not_need_ocr(self):
         with patch.object(refs.subprocess, 'run', return_value=CompletedProcess([], 0, 'Theorem 1', '')) as run:
