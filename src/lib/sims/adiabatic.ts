@@ -1,7 +1,14 @@
+import { makeGuess } from '../guess.ts';
 import { c,X,Z,add,scale,matVec,fromBloch,inner,abs2,type State,type Matrix } from '../quantum.ts';
 import { choice,stateStep,row,phaseRotation,type Lab } from './gate-lab.ts';
 // H(s) = −(1−s)X − sZ; ħ = 1. Midpoint products of exact constant-H evolutions.
+function validatePath(time:number,steps:number){
+ if(!Number.isFinite(time)||time<0)throw Error('Expected finite nonnegative time');
+ if(!Number.isSafeInteger(steps)||steps<10||steps%10!==0)throw Error('Expected a positive step count divisible by 10');
+}
+function validateGap(gap:number){if(!Number.isFinite(gap)||gap<=0)throw Error('Expected positive finite gap');}
 export function evolution(time:number,steps=1000){
+ validatePath(time,steps);
  let psi=fromBloch(Math.PI/2,0);const snapshots=[{s:0,psi}];
  for(let j=0;j<steps;j++){const s=(j+.5)/steps,x=1-s,z=s,r=Math.hypot(x,z),p=X.map((row,i)=>row.map((v,k)=>scale(add(scale(v,x),scale(Z[i][k],z)),1/r)));psi=matVec(phaseRotation(p,-r*time/steps),psi);if((j+1)%(steps/10)===0)snapshots.push({s:(j+1)/steps,psi})}
  return snapshots;
@@ -14,9 +21,10 @@ export const lab:Lab={
 
 // H(s) = (2s−1) Z − g X. The minimum gap is 2g.
 // Exact ground eigenstates point along (g, 0, 1−2s).
-export const avoidedGround=(s:number,gap:number)=>fromBloch(Math.atan2(gap/2,1-2*s),0);
-export const avoidedSteps=(time:number)=>Math.max(2000,Math.ceil(time*40/10)*10);
+export const avoidedGround=(s:number,gap:number)=>{validateGap(gap);if(!Number.isFinite(s)||s<0||s>1)throw Error('Expected s in [0,1]');return fromBloch(Math.atan2(gap/2,1-2*s),0);};
+export const avoidedSteps=(time:number)=>{if(!Number.isFinite(time)||time<0)throw Error('Expected finite nonnegative time');return Math.max(2000,Math.ceil(time*40/10)*10);};
 export function avoidedPath(time:number,gap:number,steps=avoidedSteps(time)){
+ validatePath(time,steps);validateGap(gap);
  const g=gap/2;let psi=avoidedGround(0,gap);
  const result=[{s:0,psi,gap:2*Math.hypot(g,1),ground:1}];
  for(let j=0;j<steps;j++){
@@ -30,4 +38,10 @@ export function avoidedPath(time:number,gap:number,steps=avoidedSteps(time)){
  }
  return result;
 }
-export const adiabaticScale=(gap:number)=>2/gap**2;
+export const adiabaticScale=(gap:number)=>{validateGap(gap);return 2/gap**2;};
+
+const ratio=adiabaticScale(.5)/adiabaticScale(1);
+export const avoidedGuess=makeGuess({question:'Halve the minimum gap from 1 to 0.5. How much larger is the rough time scale?',choices:['2 times','4 times','Same'],answer:[2,4,1].indexOf(ratio),why:'Select each gap. The displayed rough scale is proportional to the inverse square of the gap; this does not guarantee a particular success probability.'});
+const final5=path(5).at(-1)!.ground;
+const earlier5=Math.min(...path(5).slice(0,-1).map(x=>x.ground));
+export const guess=makeGuess({question:'At T = 5, does the state remain at its final ground-state probability throughout?',choices:['Yes, never dips','No, it dips before recovering'],answer:earlier5<final5-1e-3?1:0,why:'Choose time 5. The intermediate ground-state probability dips, then interference brings it close to one at the end.'});

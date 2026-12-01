@@ -6,21 +6,23 @@ myth:
   truth: "It reduces control qubit count; the coherent evolution time and controlled-power cost remain."
 ---
 import Depth from '../../components/stop/Depth.astro';
+import Guess from '../../components/stop/Guess.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/iterative-qpe.ts';
+import { guess } from '../../lib/sims/iterative-qpe.ts';
 
 <Depth level="kid">
 
-Suppose a mystery wheel spins a hidden fraction of a turn. The same spare quantum bit reads a binary digit of that fraction at a time, starting at the end. You use a long spin first, then shorter spins. After each result, write it on paper and adjust the next experiment to remove what you already learned. You do not need a whole row of meters sitting on the table at once. The same single meter is reset and used again. In the lab, compare a fraction that fits the chosen digits with one between two possible answers. In the second case different trails of answers are possible. Reusing the meter saves hardware, not necessarily time.
+Suppose a mystery wheel spins a hidden fraction of a turn. The same spare quantum bit reads a digit of that fraction in ones and zeros at a time, starting at the end. You use a long spin first, then shorter spins. After each result, write it on paper and adjust the next experiment to remove what you already learned. You do not need a whole row of meters sitting on the table at once. The same single meter is reset and used again. In the lab, compare a fraction that fits the chosen digits with one between two possible answers. In the second case different trails of answers are possible. Reusing the meter saves hardware, not necessarily time.
 
 </Depth>
 
 <Depth level="student">
 
-Ordinary [phase estimation](/learn/phase-estimation/) holds all the control bits in a register. In the iterative version, reset a single probe to |+⟩, apply a controlled power of U, compensate for the bits already observed with a phase rotation, then apply [Hadamard](/learn/hadamard/) and measure.
+Ordinary [phase estimation](/learn/phase-estimation/) uses multiple controls. In the iterative version, reset a single probe to |+⟩, apply a controlled power of U, compensate for the bits already observed with a phase rotation, then apply [Hadamard](/learn/hadamard/) and measure.
 
-For a phase with an exact t-bit expansion, the largest power, 2ᵗ⁻¹, makes the least significant bit determine whether the probe's phase is 0 or half a turn. Save that bit and move to the next smaller power. Feedback removes the fractional contribution of the saved bits so the next bit is readable. Repeat until all t bits are known. The lab includes off-grid phases and follows the probabilities of all feedback histories, not just a lucky path. Kitaev’s related single-probe method estimates sine and cosine of powered phases. Reuse saves controls, not coherent evolution time.
+For a phase with an exact t-bit expansion, the largest power, 2ᵗ⁻¹, makes the least significant bit determine whether the probe's phase is 0 or half a turn. Save that bit and move to the next smaller power. Feedback removes the fractional contribution of the saved bits so the next bit is readable. Repeat for t bits. For example, 0.375 = 0.011 in binary: with three bits the results in time order are 1, 1, 0. The lab includes off-grid phases and follows the probabilities of all feedback histories, not just a lucky path. Kitaev’s related single-probe method estimates sine and cosine of powered phases. Reuse saves controls, not coherent evolution time.
 
 </Depth>
 
@@ -28,10 +30,11 @@ For a phase with an exact t-bit expansion, the largest power, 2ᵗ⁻¹, makes t
 
 Assume an eigenstate $U|\psi\rangle=e^{2\pi i\phi}|\psi\rangle$. At round j (from t−1 down to 0), the probe starts at $|+\rangle$ and gains phase $2\pi 2^j\phi$. If r lower bits have been recorded as integer l, subtract $2\pi l/2^{r+1}$ before H. The chance of 1 is $\sin^2(\pi(2^j\phi-l/2^{r+1}))$. The lab branches over both results to show the full output distribution; no single sampled feedback path is mistaken for certainty.
 
-Dobšíček et al. (2007) give this iterative feedback circuit. A t-bit exact-grid estimate uses one reusable control qubit, t controlled powers and t rounds of measurement/feedback; repeated base-U cost is 2^t−1. For off-grid estimates, extra precision or repetitions are needed for a confidence target. The full-register algorithm uses t controls and O(t²) inverse-QFT gates, trading width for feedback rather than improving the fundamental interrogation-time scaling.
+Dobšíček et al. (2007) give this iterative feedback circuit. A t-bit exact-grid estimate uses one reusable control qubit, t controlled powers and t rounds of measurement/feedback; if the powered gates are not directly available, the repeated controlled base-U cost is 2ᵗ−1. The same ideal outcome distribution as full-register QPE holds even off the grid. For off-grid estimates, use extra precision bits for a chosen confidence target, as in full-register QPE. Repetitions with suitable classical processing are another option. The full-register algorithm uses t controls and O(t²) inverse-QFT gates, trading width for feedback rather than improving the fundamental interrogation-time scaling.
 
 </Depth>
 
 <Lab title="Recycle a probe" intro="Choose an eigenphase and two to five output bits; inspect ideal probabilities for the accumulated low bits after each feedback round, then the full phase distribution." model={["Ideal probabilities", "Sampled from ideal model"]} notShown="A synthesized controlled-U or physical feed-forward timing; the branch tree uses ideal powers and classical feedback.">
+  <Guess {...guess} />
   <GateLab id="iterative-qpe" lab={lab} />
 </Lab>

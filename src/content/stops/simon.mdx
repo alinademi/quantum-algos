@@ -7,20 +7,22 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/simon.ts';
+import { guess } from '../../lib/sims/simon.ts';
 
 <Depth level="kid">
 
-Imagine a lock box with many numbered doors. Every door has exactly one partner, and the label inside both partners is identical. The same secret rule pairs every door: flip the bits where a hidden mask has a 1. You could open doors until you happen to find a pair, but that may take a long time. A quantum experiment does not usually hand you the mask in one try. It gives you a clue about which bit combinations fit the mask. Gather several independent clues and the secret becomes clear. In the lab, look at the allowed output strings after each choice of secret. Some clues repeat or say nothing. You need enough different clues, not just enough tries.
+Imagine a lock box with many numbered doors. Every door has exactly one partner, and the label inside both partners is identical. The same secret rule pairs every door: flip the bits where a hidden mask has a 1. You could open doors until you happen to find a pair, but finding a matching pair by random tries takes about the square root of the number of doors for a fixed chance of success. The quantum approach uses about as many questions as the number of bits in a door number. A quantum experiment does not usually hand you the mask in one try. It gives you a clue about which bit combinations fit the mask. Gather several independent clues and the secret becomes clear. In the lab, compare allowed outputs. Some clues repeat or say nothing. You need enough different clues, not just enough tries.
 
 </Depth>
 
 <Depth level="student">
 
-The promise is that a function has exactly two inputs per output, paired by XOR with a fixed nonzero string s. For s = 101, input 011 is paired with 110. XOR flips just the positions selected by s.
+A function pairs inputs by XOR with a fixed nonzero string s, exactly two per output. For s = 101, input 011 is paired with 110. XOR flips just the positions selected by s.
 
-Use [Hadamard](/learn/hadamard/) gates to create uniform inputs, query f into a helper, then ignore the helper. Measuring it would leave a uniform pair of inputs with the same label. A second Hadamard layer lets their contributions interfere. The surviving input strings y have an even parity of shared 1 bits with s. Each measurement is one equation in [binary arithmetic](/learn/gf2/). Collect about n independent samples on average, then solve the equations to recover s. A zero clue gives no information. The exponential classical query lower bound applies under this promise. See [Bernstein-Vazirani](/learn/bernstein-vazirani/) for a simpler hidden string. This Fourier-sample-then-solve pattern inspired [Shor](/learn/shor/).
+Use [Hadamard](/learn/hadamard/) gates to create uniform inputs, query f into a helper, then ignore the helper. Measuring it leaves a uniform input pair. A second Hadamard layer causes interference. The surviving input strings y have an even parity of shared 1 bits with s. Each measurement is one equation in [binary arithmetic](/learn/gf2/). Collect n−1 independent equations; samples may repeat or be zero. For a three-bit secret, the clues 010 and 101 tell us the middle bit is zero and the outer bits match, so the unique nonzero secret is 101. Fewer than n+1 queries suffice on average, versus about 2^(n/2) classical queries for a fixed error chance under this promise. Compare [Bernstein-Vazirani](/learn/bernstein-vazirani/). This pattern inspired [Shor](/learn/shor/).
 
 </Depth>
 
@@ -28,10 +30,11 @@ Use [Hadamard](/learn/hadamard/) gates to create uniform inputs, query f into a 
 
 For a measured label the input is $(|x\rangle+|x\oplus s\rangle)/\sqrt2$. Under $H^{\otimes n}$, amplitude at y is proportional to $(-1)^{x\cdot y}(1+(-1)^{s\cdot y})$. The lab keeps both registers and sums output probabilities, so it samples the unconditional input distribution without silently postselecting. A zero equation or a dependent one adds no rank.
 
-With an exact nonzero-mask two-to-one promise, O(n) independent Fourier samples and polynomial-time GF(2) elimination recover s with high probability. Classical randomized black-box collision search needs Θ(2^(n/2)) queries for bounded error. This is a proven query separation, not a claim about arbitrary explicit function descriptions. Simon is a precursor of Shor’s period-finding method.
+With an exact nonzero-mask two-to-one promise, Each fresh Fourier sample is uniform on the (n−1)-dimensional subspace perpendicular to s. Collecting n−1 linearly independent rows takes fewer than n+1 queries in expectation; for a failure target δ strictly between zero and one, n−1 + ceil(log₂(1/δ)) fresh samples suffice with failure probability at most δ by a union bound over nonzero linear functionals on that subspace. Binary elimination recovers the unique nonzero null vector in polynomial time. Worst-case classical randomized black-box recovery needs Θ(2^(n/2)) queries for bounded error. This is a proven query separation, not a claim about arbitrary explicit function descriptions. [Simon (1997)](https://www.cs.miami.edu/home/burt/learning/csc595.251/s0097539796298637.pdf#page=6) is a precursor of Shor’s period-finding method.
 
 </Depth>
 
 <Lab title="Find the XOR constraints" intro="Choose a nonzero mask; inspect the actual two-register state and the ideal equation distribution." model={["Exact simulation", "Sampled from ideal model"]} notShown="Repeated sampling and GF(2) reconstruction; query separation assumes a promised two-to-one coherent oracle versus classical collision queries.">
+  <Guess {...guess} />
   <GateLab id="simon" lab={lab} />
 </Lab>

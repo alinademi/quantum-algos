@@ -80,7 +80,9 @@ test('Eight-bit order sampling agrees with Fourier transform of modular exponent
   residues.forEach((r,k)=>lanes[r]=q.add(lanes[r],q.scale(q.expi(-2*Math.PI*k*y/M),1/M)));
   close(p,lanes.reduce((s,z)=>s+q.abs2(z),0));
  });
- assert.ok(s.rows!.some(r=>r.label.startsWith('Sample ')&&r.value.includes('5/12')));
+ const bins=s.rows!.filter(r=>r.label.startsWith('Outcome ')).map(r=>Number(r.label.split(' ')[1].split('/')[0]));
+ assert.equal(bins.length,6);assert.equal(new Set(bins).size,6);
+ const threshold=[...s.distribution!.p].sort((a,b)=>b-a)[5];for(const y of bins)assert.ok(s.distribution!.p[y]>=threshold-1e-12);
  close(value(s,'Ideal probability that a convergent has benchmark order'),.29234331267194774,1e-6);
 });
 

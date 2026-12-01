@@ -1,18 +1,20 @@
 ---
 description: "See how Fourier sampling identifies the annihilator of a hidden subgroup."
-answer: "The abelian hidden subgroup problem uses Fourier sampling to recover hidden symmetries of a function on a finite abelian group: the function is constant on each coset and distinct between cosets, and repeated samples generate its annihilator (the characters equal to one on the subgroup)."
+answer: "The abelian hidden subgroup problem uses Fourier sampling to recover hidden symmetries of a function on a finite abelian group: the function is constant on each coset and distinct between cosets, and sufficiently many independent uniform samples generate its annihilator with high probability (the characters equal to one on the subgroup)."
 myth:
   claim: "Fourier sampling always outputs a generator of the hidden subgroup itself."
   truth: "It outputs characters trivial on the subgroup; classical algebra recovers the subgroup from enough samples."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/abelian-hsp.ts';
+import { guess } from '../../lib/sims/abelian-hsp.ts';
 
 <Depth level="kid">
 
-Imagine standing on a round necklace of beads. Some beads have identical colors, scattered in a repeating rhythm. You want to learn which moves around the necklace always keep the color unchanged. If the colors exactly match that rhythm, a quantum wave can reveal clues to the hidden moves. A wave with the right frequency adds up over matching beads; others cancel out. Reading these frequencies is Fourier sampling. Combine enough clues and you recover the hidden moves. This is the abelian hidden subgroup method. It unites Simon’s hidden bit mask, Shor’s factoring method, discrete logarithms (finding a hidden power), and Kitaev’s problem of finding moves that leave an object unchanged. Try different spacings in the lab. The peak spacing changes, and the starting point affects phases but not the peak locations. All these puzzles ask which moves leave a result unchanged.
+Imagine standing on a round necklace of beads. Bead colors repeat. You want to learn which moves around the necklace always keep the color unchanged. If the colors exactly match that rhythm, a quantum wave can reveal clues to the hidden moves. A wave with the right frequency adds up over matching beads; others cancel out. Reading these frequencies is Fourier sampling. Combine enough clues and you recover the hidden moves. This is the abelian hidden subgroup method. It unites Simon’s hidden bit mask, Shor’s factoring method, discrete logarithms (finding a hidden power), and Kitaev’s problem of finding moves that leave an object unchanged. Try different spacings in the lab. The peak spacing changes, and the starting point affects phases but not the peak locations.  The necklace only shows cyclic moves; general commuting moves can have more than one independent direction.
 
 </Depth>
 
@@ -20,20 +22,21 @@ Imagine standing on a round necklace of beads. Some beads have identical colors,
 
 An abelian group is a set of reversible moves that commute. The hidden subgroup promise says a function has the same value exactly on each coset of a subgroup H. For a cyclic group of size 12 and H consisting of multiples of 3, the function is constant on the set 0, 3, 6, 9, and its shifts.
 
-A coherent query followed by measuring or ignoring the function label prepares or mixes uniform coset states. The [QFT](/learn/qft/) yields frequencies whose characters equal 1 on H. Here the peaks land at multiples of 4, whatever the coset shift. Repeated samples reveal the subgroup through group arithmetic. [Simon](/learn/simon/), [Shor](/learn/shor/) (through order finding), [discrete logarithm](/learn/discrete-log/) and Kitaev’s abelian stabilizer problem fit this framework: they reveal moves preserving a function or object. Efficient group operations and a suitable oracle are part of the model.
+A coherent query, with distinct function labels stored in orthogonal basis states, followed by measuring or ignoring the function label prepares or mixes uniform coset states. The [QFT](/learn/qft/) yields frequencies whose characters equal 1 on H. Here the peaks land at multiples of 4, whatever the coset shift. Repeated samples reveal the subgroup through group arithmetic. [Simon](/learn/simon/), [Shor](/learn/shor/) (through order finding), [discrete logarithm](/learn/discrete-log/) and Kitaev’s abelian stabilizer problem fit this framework: they reveal moves preserving a function or object. Efficient group operations and a suitable oracle are part of the model.
 
 </Depth>
 
 <Depth level="engineer">
 
-With $G=\mathbb Z_N$ and $H=\{0,d,2d,\ldots\}$ for d dividing N, the coset $a+H$ Fourier amplitude is proportional to $e^{2\pi i ay/N}\sum_{h\in H}e^{2\pi i hy/N}$. It vanishes unless y is a multiple of N/d. More generally, the Fourier sample is uniform on $H^\perp=\{\chi:\chi(h)=1\text{ for all }h\in H\}$, with size $|G|/|H|$. Taking O(log |G|) independent samples suffices with constant success probability to generate it; taking its annihilator recovers H. Requires an efficient group description and oracle.
+With $G=\mathbb Z_N$ and $H=\{0,d,2d,\ldots\}$ for d dividing N, the coset $a+H$ Fourier amplitude is proportional to $e^{2\pi i ay/N}\sum_{h\in H}e^{2\pi i hy/N}$. It vanishes unless y is a multiple of N/d. More generally, the Fourier sample is uniform on $H^\perp=\{\chi:\chi(h)=1\text{ for all }h\in H\}$, with size $|G|/|H|$. For a proper generated subgroup, the next uniform sample lies outside it with probability at least 1/2, and doubles its size or more. Taking O(log |G|) independent samples suffices with constant success probability to generate it; taking its annihilator recovers H. Requires an efficient group description and oracle.
 
-For efficiently presented finite abelian groups, polynomially many group/oracle operations in log |G| and polynomial abelian postprocessing suffice using efficient QFTs. Classical costs are problem-dependent: Simon's oracle has an exponential query separation, while integer factoring is compared to known classical methods rather than a proven time lower bound.
+For finite abelian groups given in efficient cyclic-product coordinates, with efficiently computable coherent oracle, polynomially many group/oracle operations in log |G| and polynomial abelian postprocessing suffice using efficient QFTs. Classical costs are problem-dependent: Simon's oracle has an exponential query separation, while integer factoring is compared to known classical methods rather than a proven time lower bound.
 
 Prerequisites used by this method: [Groups](/learn/groups/). Simon hides the two-element subgroup generated by s under XOR. Shor’s order finding hides the period subgroup rℤ (with a finite Fourier register approximating its frequencies). For a cyclic group generated by g, discrete log h = gˢ hides the kernel of (a,b) ↦ gᵃh⁻ᵇ. [Kitaev’s abelian stabilizer algorithm (1995)](https://arxiv.org/abs/quant-ph/9511026) likewise finds the subgroup of actions leaving an object fixed.
 
 </Depth>
 
-<Lab title="Read the annihilator" intro="Select a cyclic subgroup and coset. The model starts after coset selection and displays ideal support and Fourier probabilities. Run shots to sample either distribution." model={["Exact simulation", "Sampled from ideal model"]} notShown="Oracle evaluation, coset selection or subgroup reconstruction; the lab starts on an ideal coset and applies Fourier transformation. Counts group and oracle operations with an efficient QFT; Simon’s separation is in queries; factoring is compared with known classical algorithms, not a proven lower bound.">
+<Lab title="Read the annihilator" intro="Select a cyclic subgroup and coset. The model starts after coset selection and uses the exact character-sum support for ideal Fourier probabilities. Run shots to sample either distribution." model="Sampled from ideal model" notShown="Oracle evaluation, coset selection or subgroup reconstruction; the lab calculates ideal coset and Fourier odds in closed form, without implementing a QFT circuit. Counts group and oracle operations with an efficient QFT; Simon’s separation is in queries; factoring is compared with known classical algorithms, not a proven lower bound.">
+  <Guess {...guess} />
   <GateLab id="abelian-hsp" lab={lab} />
 </Lab>

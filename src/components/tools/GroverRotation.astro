@@ -11,7 +11,7 @@ const {mode}=Astro.props;
  <p class="note">The arrow is the state in the two-dimensional good/bad space, not a physical pointer. The squared magnitude |vertical component|² is the success probability. At zero good weight or zero bad weight only one direction is occupied.</p>
  <svg class="algorithm-picture" data-progress role="img" aria-label="Success probability versus completed rounds"></svg>
  <p class="algorithm-status tool-readout" aria-live="polite"></p>
- <details><summary>Exact success probabilities by round</summary><dl class="algorithm-data"></dl></details>
+ <details><summary>Ideal success probabilities by round (rounded)</summary><dl class="algorithm-data"></dl></details>
 </qce-grover-rotation>
 <script>
  import {lab as grover} from '../../lib/sims/grover.ts';
@@ -30,7 +30,7 @@ const {mode}=Astro.props;
    textAt(plane,319,cy+15,'good axis ↑','end');textAt(plane,cx+r+12,cy-7,'bad →','start');textAt(plane,cx,12,'Signed sector amplitudes');
    const arrow=(a:typeof end,color:string,dash:boolean)=>{const x=cx+r*a.bad,y=cy-r*a.good;put(plane,'line',{x1:cx,y1:cy,x2:x,y2:y,stroke:color,'stroke-width':3,'stroke-dasharray':dash?'5 4':'none'});put(plane,'circle',{cx:x,cy:y,r:5,fill:color});};
    arrow(start,hot,true);arrow(end,signal,false);textAt(plane,170,216,'Dashed: start · solid: selected round');
-   const ps=axes.map((a,i)=>({x:i,y:a.good*a.good}));linePlot(plot,[{points:ps}],{x0:0,x1:Math.max(1,ps.length-1),y0:0,y1:1},'completed rounds','Success probability');
+   const ps=axes.map((a,i)=>({x:i,y:mode==='grover'?Number(states[i].rows!.find(r=>r.label==='Marked probability')!.value):a.good*a.good}));linePlot(plot,[{points:ps}],{x0:0,x1:Math.max(1,ps.length-1),y0:0,y1:1},'completed rounds','Success probability');
    select(this,'.algorithm-status').textContent=(mode==='grover'?'Start: uniform superposition over '+2**+v.n+' inputs. ':'Start: good weight '+v.p+', bad weight '+fmt(1-+v.p)+'. ')+'Round '+(ps.length-1)+': good amplitude '+fmt(end.good)+', bad amplitude '+fmt(end.bad)+', success probability '+fmt(ps.at(-1)!.y)+'.';
    rows(select(this,'dl'),ps.map(p=>row('Round '+p.x,p.y)));
   });

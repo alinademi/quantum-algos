@@ -1,18 +1,20 @@
 ---
 description: "Combine dihedral coset phase states to cancel label bits."
-answer: "Kuperberg's algorithm combines phase states for the dihedral hidden subgroup problem in a quantum sieve, achieving subexponential resources in the logarithm of group size."
+answer: "Kuperberg's algorithm combines phase states for the dihedral hidden subgroup problem in a quantum sieve, achieving subexponential time and memory in the input bit length for ideal oracle access."
 myth:
   claim: "Pairing two phase states always produces the desired difference."
   truth: "A measurement chooses sum or difference; the sieve needs suitable labels and successful branches."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/kuperberg.ts';
+import { guess } from '../../lib/sims/kuperberg.ts';
 
 <Depth level="kid">
 
-Imagine a secret number written in the turning angle of a little compass. Each compass has a different multiplier, printed on its handle. Put two compasses together in a special machine and you get a new compass whose multiplier is either the sum or the difference of the old ones. A little measurement tells you which happened. By finding pairs with useful matching digits, you can gradually build a compass whose angle exposes one bit of the secret. Try two labels in the lab and step through both outcomes. You cannot choose which outcome occurs, but you learn the resulting multiplier. A full sieve needs many compasses, but the number grows slower than exponentially in the number of secret bits. Related methods threaten some isogeny-based cryptography, such as CSIDH; this lab shows only one pairing.
+Imagine a secret number encoded in a compass angle. Each compass has a different multiplier, printed on its handle. Put two compasses together in a special machine and you get a new compass whose multiplier is either the sum or the difference of the old ones. A little measurement tells you which happened. By finding pairs with useful matching digits, you can gradually build a compass whose angle exposes one bit of the secret. Try two labels in the lab and step through both outcomes. You cannot choose which outcome occurs, but you learn the resulting multiplier. A full sieve needs many compasses, but the number grows slower than exponentially in the number of secret bits, in the original sieve. Unlike real compass needles, these phases cannot simply be read out to reveal the secret. Related methods threaten some isogeny-based cryptography, such as CSIDH; this lab shows only one pairing.
 
 </Depth>
 
@@ -20,18 +22,19 @@ Imagine a secret number written in the turning angle of a little compass. Each c
 
 The [dihedral hidden subgroup problem](/learn/non-abelian-hsp/) hides a reflection parameter s. Its coset states can be Fourier transformed to produce qubits with relative phases 2πks/N, with labels k known but s unknown.
 
-Combine two such phase states, labelled k and l. Apply [CNOT](/learn/cnot/) and measure the second qubit. The first becomes a phase state labelled k + l or k − l modulo N, with the observed bit identifying the branch. Each branch has probability one half. Follow both branches in the lab and compare their relative phases; a branch can have label zero, which reveals nothing. For powers of two, the full sieve repeatedly matches labels so differences acquire more trailing zeros. A label N/2 encodes the parity of s. Kuperberg’s sieve is subexponential, not polynomial-time. The hidden-shift technique also attacks commutative isogeny group actions such as CSIDH, where implementing the shift matters; it is not the SIDH attack.
+Combine phase states labelled k and l. Apply [CNOT](/learn/cnot/) and measure the second qubit. The measured bit labels the first state k + l or k − l modulo N. Each branch has probability one half. With N=16, k=3 and l=5, the sum branch has label 8, revealing the parity of s, and the difference branch has label 14. Compare both branches; label zero reveals nothing. For powers of two, matching labels creates differences with more trailing zeros. A label N/2 encodes the parity of s. Kuperberg’s original construction uses subexponential time and memory; a polynomial-time algorithm is not ruled out. The technique attacks commutative isogeny actions such as CSIDH, including action evaluation costs, not SIDH.
 
 </Depth>
 
 <Depth level="engineer">
 
-The product of two phase states has four terms. CNOT from the first to second, then measurement 0, gives label k+l; measurement 1 gives k−l up to global phase. For N=2^n, progressively matching low label bits can produce label N/2, whose phase is $(-1)^s$. Kuperberg's original sieve takes $2^{O(\sqrt{\log N})}$ resources in the dihedral group order parameter, not polynomial time. The lab demonstrates one combination, not the full sieve.
+The product of two phase states has four terms. CNOT from the first to second, then measurement 0, gives label k+l; measurement 1 gives k−l up to global phase. For N=2^n, progressively matching low label bits can produce label N/2, whose phase is $(-1)^s$. [Kuperberg's original sieve](https://www.math.ucdavis.edu/static/research/infovault/greg/SIAM_JC-35-05.pdf#page=4), Algorithm 3.1 and Theorem 3.2, uses $2^{O(\sqrt{\log N})}$ queries, time and quantum memory for powers-of-two N with ideal oracle access and bounded error. N is the number of rotations; the dihedral group has 2N elements. Sections 5 and 7 of the paper extend the same asymptotic bound to general cyclic N and finite abelian hidden shifts. The lab demonstrates one combination, not the full sieve.
 
-For generic dihedral hidden shift, classical collision search uses order √N oracle queries by a birthday strategy. The original quantum sieve improves this to subexponential resources in log N, including substantial quantum memory; later variants trade time for space. [Childs–Jao–Soukharev (2014)](https://arxiv.org/abs/1012.4019) reduced ordinary-curve isogeny finding to an abelian hidden shift and obtained subexponential quantum time under GRH. The approach is relevant to [CSIDH](https://eprint.iacr.org/2018/383), which uses a commutative class-group action; costs depend on evaluating that action and group computations. This is distinct from SIDH, which uses different public-key information.
+For generic dihedral hidden shift, classical collision search uses O(√N) ideal injective-oracle queries for constant success by a birthday strategy. The original quantum sieve improves this to subexponential resources in log N, including substantial quantum memory; later variants trade time for space. [Childs–Jao–Soukharev (2014)](https://arxiv.org/abs/1012.4019v3) reduced ordinary-curve isogeny finding to an abelian hidden shift and obtained subexponential quantum time under GRH. The approach is relevant to [CSIDH](https://pure.tue.nl/ws/portalfiles/portal/115703333/2018_383.pdf#page=21), which uses a commutative class-group action; costs depend on evaluating that action and group computations. This is distinct from SIDH, which uses different public-key information.
 
 </Depth>
 
 <Lab title="Combine two phase states" intro="Pick labels and hidden shift; inspect each measurement branch and its probability." model={["Exact simulation", "Sampled from ideal model"]} notShown="A full sieve, oracle synthesis or memory scaling. Resource bounds assume dihedral phase-state access and compare with classical birthday-style collision queries.">
+  <Guess {...guess} />
   <GateLab id="kuperberg" lab={lab} />
 </Lab>

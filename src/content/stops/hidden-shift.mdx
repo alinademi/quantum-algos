@@ -7,20 +7,22 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/hidden-shift.ts';
+import { guess } from '../../lib/sims/hidden-shift.ts';
 
 <Depth level="kid">
 
-Two pictures hang on a wall. One is a strange pattern of black and white tiles. The other is the same pattern slid by a secret amount. You are allowed to ask about individual tiles, but want to discover the slide without reading the whole picture. Special patterns called bent functions allow just one quantum question. Mixing the waves, removing the known signs and mixing again reveals the slide. Another special number pattern, the Legendre symbol, also allows few questions. Related shift problems appear in a kind of cryptography based on links between curves (isogenies). Try the tiny bent pattern in the lab. Not every picture has this property. A blank picture, for example, looks the same after any slide, so no method can determine the secret.
+Two pictures hang on a wall. One is a strange pattern of black and white tiles. The other is the same pattern slid by a secret amount. You are allowed to ask about individual tiles, but want to discover the slide without reading the whole picture. Special patterns called bent functions allow just one quantum question about the shifted picture if the original pattern and its matching wave signs are available. The known signs also need to be applied. Mixing the waves, removing the known signs and mixing again reveals the slide. Another special number pattern, the Legendre symbol, also allows few questions. Related shift problems appear in a kind of cryptography based on links between curves (isogenies). Try the tiny bent pattern in the lab. Not every picture has this property. A blank picture, for example, looks the same after any slide, so no method can determine the secret.
 
 </Depth>
 
 <Depth level="student">
 
-Take a known binary function f and an oracle for g(x) = f(x XOR s), where s is hidden. A general f may not determine s uniquely. A bent function has a Walsh spectrum whose entries all have the same magnitude, making a particularly simple case.
+Given known binary f and oracle g(x) = f(x XOR s), recover hidden s if unique. Bent functions have equal-magnitude Walsh spectra.
 
-Use f(x) = x₀ x₁ in the lab. Apply g once as a [phase oracle](/learn/phase-kickback/) to a uniform state. The next [Hadamard](/learn/hadamard/) layer exposes its Walsh spectrum. Translation of f means the spectrum of g differs by a sign depending on s. Multiply by the known spectral signs of f. That leaves the pure hidden sign pattern, which the final Hadamards decode into s, as in [Bernstein-Vazirani](/learn/bernstein-vazirani/). The Legendre-symbol shift over integers modulo a prime also admits efficient quantum recovery. Hidden shifts in other groups also arise in isogeny cryptography, but can be harder to solve.
+The lab uses f(x) = x₀ x₁. Apply g once as a [phase oracle](/learn/phase-kickback/) to a uniform state. The next [Hadamard](/learn/hadamard/) layer exposes its Walsh spectrum. Translation of f means the spectrum of g differs by a sign depending on s. Multiply by the known spectral signs of f. That leaves the pure hidden sign pattern, which the final Hadamards decode into s, as in [Bernstein-Vazirani](/learn/bernstein-vazirani/). For shift 10, the four signs are +, −, +, + before the middle wave transform; the final readout is 10. The Legendre-symbol shift over integers modulo an odd prime also admits efficient bounded-error quantum recovery. Hidden shifts in other groups also arise in isogeny cryptography, but can be harder to solve.
 
 </Depth>
 
@@ -28,12 +30,13 @@ Use f(x) = x₀ x₁ in the lab. Apply g once as a [phase oracle](/learn/phase-k
 
 Write $g(x)=f(x\oplus s)$ and $\widehat F(y)=2^{-n/2}\sum_x(-1)^{f(x)+x\cdot y}$. Translation multiplies the spectrum by $(-1)^{s\cdot y}$. For bent f, $\widehat F(y)=\pm1$; the known dual phase removes that sign, leaving $H^{\otimes n}|s\rangle$. The lab implements this exact small case, not an arbitrary hidden-shift solver.
 
-As in [Roetteler’s algorithm](https://arxiv.org/abs/0811.3208), for a known even-variable bent Boolean f with efficiently computable dual sign, a single phase query to g plus O(n) Hadamards and one dual-phase application recover s exactly. Without efficient dual access that gate cost may dominate; classical exhaustive checking costs up to 2^n candidates, and no generic hidden-shift runtime comparison follows without a specified f/oracle. Shifted Legendre symbols over a prime field can be recovered efficiently using Fourier transforms and the quadratic character’s spectrum ([van Dam, Hallgren and Ip](https://arxiv.org/abs/quant-ph/0211140)). For some ordinary elliptic-curve isogeny problems a reduction to an abelian hidden shift gives a subexponential-time quantum algorithm under the generalized Riemann hypothesis ([Childs, Jao and Soukharev](https://arxiv.org/abs/1012.4019)); this is not the exact bent-function solver.
+As in [Roetteler’s algorithm](https://arxiv.org/abs/0811.3208), for a known even-variable bent Boolean f with efficiently computable dual sign, a single phase query to g plus O(n) Hadamards and one dual-phase application recover s exactly. Without efficient dual access that gate cost may dominate; for known f, k independent uniform classical queries leave any fixed wrong candidate consistent with probability 2^(−k), because distinct bent shifts disagree on half their inputs. Thus O(n + log(1/δ)) queries suffice with failure probability δ, but enumerating up to 2^n candidates can cost exponential processing time. No generic classical runtime lower bound follows. Shifted Legendre symbols over an odd prime field can be recovered with bounded error in polynomial time in the bit length of the prime (excluding coherent oracle implementation) using Fourier transforms and the quadratic character’s spectrum ([van Dam, Hallgren and Ip](https://arxiv.org/abs/quant-ph/0211140)). For two ordinary elliptic curves over the same finite field that are isogenous and have the same endomorphism ring with known discriminant, a reduction to an abelian hidden shift yields a subexponential-time quantum isogeny construction algorithm conditional on the generalized Riemann hypothesis ([Childs, Jao and Soukharev](https://arxiv.org/abs/1012.4019)); this is not the exact bent-function solver.
 
 Prerequisites used by this method: [Quantum Fourier transform](/learn/qft/).
 
 </Depth>
 
-<Lab title="Shift a bent pattern" intro="Select one of four shifts in a two-bit bent function. Follow ideal circuit states and sample the decoded string." model={["Exact simulation", "Sampled from ideal model"]} notShown="General hidden shift or dual-oracle synthesis. Query comparison assumes a known bent function and efficient dual phase access; classical exhaustive candidate checks are not a universal lower bound.">
+<Lab title="Shift a bent pattern" intro="Select one of four shifts in a two-bit bent function. Follow ideal circuit states and sample the decoded string." model={["Exact simulation", "Sampled from ideal model"]} notShown="General hidden shift or dual-oracle synthesis. Query comparison assumes a known bent function and efficient dual phase access; known f permits a linear number of randomized classical queries at fixed confidence, with potentially exponential classical candidate processing.">
+  <Guess {...guess} />
   <GateLab id="hidden-shift" lab={lab} />
 </Lab>

@@ -1,10 +1,20 @@
-import { c, add, sub, mul, scale, inner, abs2, type State } from '../quantum.ts';
+import { c, sub, mul, scale, inner, type State } from '../quantum.ts';
 import { stateStep,row,type Step } from './gate-lab.ts';
-import { range,uniform,phaseOdds } from './algorithm-fourier.ts';
+import { uniform,phaseOdds } from './algorithm-fourier.ts';
 export function reflect(s:State,axis:State){const k=scale(inner(axis,s),2);return s.map((x,i)=>sub(mul(k,axis[i]),x));}
 export function searchSteps(n:number,marked:number[],rounds:number):Step[]{
- const start=uniform(n),mark=new Set(marked),success=(s:State)=>s.reduce((t,x,i)=>t+(mark.has(i)?abs2(x):0),0),steps=[stateStep('Uniform input','Equal starting amplitudes.',start,[row('Marked probability',success(start)),row('Marked indices',marked.join(', ')||'none')])];let s=start;steps[0].start="uniform superposition over "+n+" inputs";
- for(let k=1;k<=rounds;k++){s=s.map((x,i)=>mark.has(i)?scale(x,-1):x);steps.push(stateStep('Round '+k+': oracle','Marked amplitudes gain a minus sign.',s));s=reflect(s,start);steps.push(stateStep('Round '+k+': diffusion','Reflect about the initial uniform state.',s,[row('Marked probability',success(s)),row('Oracle queries',k)]));}
+ const start=uniform(n),mark=new Set(marked),steps=[stateStep('Uniform input','Equal starting amplitudes.',start,[row('Marked probability',start.filter((_,i)=>mark.has(i)).length/n),row('Marked indices',marked.join(', ')||'none')])];let s=start;steps[0].start="uniform superposition over "+n+" inputs";
+ // For uniform input the amplitudes are integer numerators / (N^j sqrt(N)).
+ // Evolve those integers exactly; convert only for the displayed floating state.
+ let numerators=Array<bigint>(n).fill(1n), denominator=1n;
+ const vector=()=>{const d=Number(denominator);return numerators.map(x=>c(Number(x)/d/Math.sqrt(n)));};
+ for(let k=1;k<=rounds;k++){
+  numerators=numerators.map((x,i)=>mark.has(i)?-x:x);s=vector();
+  steps.push(stateStep('Round '+k+': oracle','Marked amplitudes gain a minus sign.',s));
+  const sum=numerators.reduce((a,b)=>a+b,0n);
+  numerators=numerators.map(x=>2n*sum-BigInt(n)*x);denominator*=BigInt(n);s=vector();
+  steps.push(stateStep('Round '+k+': diffusion','Reflect about the initial uniform state.',s,[row('Marked probability',Number(numerators.reduce((t,x,i)=>t+(mark.has(i)?x*x:0n),0n))/Number(denominator*denominator*BigInt(n))),row('Oracle queries',k)]));
+ }
  return steps;
 }
 export const groverChance=(p:number,j:number)=>Math.sin((2*j+1)*Math.asin(Math.sqrt(p)))**2;

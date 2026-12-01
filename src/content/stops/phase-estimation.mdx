@@ -6,29 +6,33 @@ myth:
   truth: "An arbitrary state can contain multiple eigenphases; the result is a distribution weighted by eigenstate overlaps."
 ---
 import Depth from '../../components/stop/Depth.astro';
+import Guess from '../../components/stop/Guess.astro';
 import Lab from '../../components/stop/Lab.astro';
 import PhaseGrid from '../../components/tools/PhaseGrid.astro';
 
+import { guess } from '../../lib/sims/phase-estimation.ts';
+
 <Depth level="kid">
 
-Imagine a wheel that turns by an unknown amount every time you press a button. A little turn is hard to see. Press many times and the difference builds up, although after a full round it can wrap around. Several controlled turns of different sizes can help identify the original turn. A quantum version stores the turning information in the phase of a group of waves. A final wave mixing step turns these hidden angles into visible measurement odds. Choose a phase that fits the lab's grid, then choose one that falls between grid marks. Notice the nearby outputs. More bits make the marks closer together, but the longer turns can cost more work. The wheel picture is about phase, not a physical pointer. Estimating phases helps find hidden periods, molecular energies and numbers needed for linear equations.
+Imagine a wheel that turns by an unknown amount every time you press a button. A little turn is hard to see. Press many times and the difference builds up, although after a full round it can wrap around. Several controlled turns of different sizes can help identify the original turn. A quantum version stores the turning information in the phase of a group of waves. A final wave mixing step turns these hidden angles into visible measurement odds. Choose a phase that fits the lab's grid, then choose one that falls between grid marks. Notice the nearby outputs, not always the closest mark. More bits make the marks closer together, but the longer turns can cost more work. The wheel picture is about phase, not a physical pointer. Estimating phases helps find hidden periods, molecular energies and numbers needed for linear equations.
 
 </Depth>
 
 <Depth level="student">
 
-If U acts on an eigenstate |u⟩, it multiplies that state by a phase measured in turns, φ. The target alone cannot reveal a global phase. With a superposition of control values we can use [phase kickback](/learn/phase-kickback/) to accumulate relative phases instead.
+If U acts on an eigenstate |u⟩, it multiplies that state by a phase measured in turns, φ. The target alone hides global phase. With a superposition of control values we can use [phase kickback](/learn/phase-kickback/) to accumulate relative phases instead.
 
-For t control bits, apply controlled powers of U with exponents 1, 2, 4 and so on. The control component indexed by k gets k times the eigenphase. The inverse [QFT](/learn/qft/) combines those phases into a peak near 2ᵗφ. If the phase lies exactly on the grid the correct output is certain; otherwise nearby outcomes have nonzero chance. Try the lab at φ = 0.25 and then 0.7 with two bits. More bits give a finer grid, typically requiring more base-U applications. [Iterative QPE](/learn/iterative-qpe/) trades control qubits for feedback. Applications include [Shor](/learn/shor/), [molecular energy](/learn/electronic-structure/) and [HHL](/learn/hhl/).
+For t controls, use controlled powers 1, 2, 4 and so on. The control component indexed by k gets k times the eigenphase. The inverse [QFT](/learn/qft/) combines those phases into a peak near 2ᵗφ. If the phase lies exactly on the grid the correct output is certain; otherwise nearby outcomes have nonzero chance. Try the lab at φ = 0.25 and then 0.7 with two bits: the first gives integer 1 for sure, the second favors 3 (phase 0.75) but other values are possible. More bits refine the grid but cost base-U applications. [Iterative QPE](/learn/iterative-qpe/) trades control qubits for feedback. Applications include [Shor](/learn/shor/), [molecular energy](/learn/electronic-structure/) and [HHL](/learn/hhl/).
 
 </Depth>
 
 <Depth level="engineer">
 
-The control amplitude before the inverse QFT is $M^{-1/2}e^{2\pi ik\phi}$ for $M=2^t$. After the inverse transform the probability at y is $|M^{-1}\sum_{k=0}^{M-1}e^{2\pi ik(\phi-y/M)}|^2$. If φ is not a grid point the probability of the nearest grid point is at least $4/\pi^2$. To estimate n bits with failure probability at most $\epsilon$ (within $2^{-n}$ in circular phase distance), a standard sufficient register size is $t=n+\lceil\log_2(2+1/(2\epsilon))\rceil$. Controlled powers have a cost: the standard construction uses up to M−1 applications of U if powers are not available directly. This is coherent eigenphase estimation, not a generic speedup over classical eigenvalue algorithms with explicit matrix access. It enables order finding, chemistry and linear-system solvers.
+For a general target, orthogonal eigenphase components give a classical mixture of these outcome laws weighted by squared overlaps. The control amplitude for a normalized eigenstate before the inverse QFT is $M^{-1/2}e^{2\pi ik\phi}$ for $M=2^t$. After the inverse transform the probability at y is $|M^{-1}\sum_{k=0}^{M-1}e^{2\pi ik(\phi-y/M)}|^2$. For the ideal eigenstate input, the probability of a nearest grid point in circular distance (with either choice at a tie) is at least $4/\pi^2$. For integer n≥1 and ε strictly between 0 and 1, to estimate with failure probability at most $\epsilon$ (within $2^{-n}$ in circular phase distance), a standard sufficient register size is $t=n+\lceil\log_2(2+1/(2\epsilon))\rceil$. Controlled powers have a cost: the standard construction uses M−1 controlled applications of U if powers are not available directly. This is coherent eigenphase estimation, not a generic speedup over classical eigenvalue algorithms with explicit matrix access. It enables order finding, chemistry and linear-system solvers.
 
 </Depth>
 
 <Lab title="Estimate an eigenphase" intro="Select an exact or off-grid phase and register width; inspect and sample the ideal inverse-QFT phase-bin distribution." model={["Exact simulation", "Sampled from ideal model"]} notShown="Construction of the controlled powers and target preparation; starts with ideal controlled phases. Base-U calls count repeated applications, not elementary gates.">
+  <Guess {...guess} />
   <PhaseGrid mode="phase-estimation" />
 </Lab>

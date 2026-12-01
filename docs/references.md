@@ -847,6 +847,22 @@ Rules:
 | uhlmann-1976-transition | Uhlmann | 1976 | The “transition probability” in the state space of a ∗-algebra | Reports on Mathematical Physics | Paper | Research | 10.1016/0034-4877(76)90060-4 | - | https://www.physik.uni-leipzig.de/~uhlmann/PDF/Uh76a.pdf#page=1 | Equation 1, squared convention |
 | gurvits-2003-separability | Gurvits | 2003 | Classical deterministic complexity of Edmonds’ problem and Quantum Entanglement | arXiv | Paper | Research | - | arXiv:quant-ph/0303055 | https://arxiv.org/abs/quant-ph/0303055v1 | Section 6, rational weak-membership complexity, not a fixed-dimensional PPT runtime |
 
+| jansen-2007-adiabatic | Jansen, Ruskai and Seiler | 2007 | Bounds for the adiabatic approximation with applications to quantum computation | Journal of Mathematical Physics | Paper | Research | 10.1063/1.2798382 | arXiv:quant-ph/0603175 | https://arxiv.org/abs/quant-ph/0603175 | Theorems 3–4 |
+| simon-1997-power | Simon | 1997 | On the Power of Quantum Computation | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539796298637 | - | https://www.cs.miami.edu/home/burt/learning/csc595.251/s0097539796298637.pdf#page=6 | Theorem 3.2 and §3.2 |
+| shor-1997-algorithms | Shor | 1997 | Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539795293172 | arXiv:quant-ph/9508027 | https://arxiv.org/abs/quant-ph/9508027 | Sections 4–6; first arXiv version 1995 |
+| ettinger-1999-hsp | Ettinger, Høyer and Knill | 1999 | Hidden Subgroup States are Almost Orthogonal | arXiv | Preprint | Research | - | arXiv:quant-ph/9901034 | https://arxiv.org/abs/quant-ph/9901034 | Theorem 1, bounded-error query complexity |
+| hallgren-2007-pell | Hallgren | 2007 | Polynomial-Time Quantum Algorithms for Pell’s Equation and the Principal Ideal Problem | Journal of the ACM | Paper | Research | 10.1145/1206035.1206039 | - | https://public.csusm.edu/ssharif/crypto/Hallgren-Pell.pdf#page=12 | Theorems 1–3 and Corollary 5.1 |
+| eisentrager-2014-units | Eisenträger, Hallgren, Kitaev and Song | 2014 | A quantum algorithm for computing the unit group of an arbitrary degree number field | Proceedings of the forty-sixth annual ACM symposium on Theory of computing | Paper | Research | 10.1145/2591796.2591860 | - | https://www.cse.psu.edu/~sjh26/units-stoc.pdf#page=1 | Theorems 1.2, 5.7, 6.1 |
+| grover-1996-search | Grover | 1996 | A fast quantum mechanical algorithm for database search | Proceedings of the twenty-eighth annual ACM symposium on Theory of computing | Paper | Research | 10.1145/237814.237866 | arXiv:quant-ph/9605043 | https://arxiv.org/abs/quant-ph/9605043 | Original search algorithm |
+
+| regev-2004-lattice | Regev | 2004 | Quantum Computation and Lattice Problems | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539703440678 | arXiv:cs/0304005 | https://arxiv.org/abs/cs/0304005 | 2003 arXiv version |
+| deutsch-jozsa-1992 | Deutsch and Jozsa | 1992 | Rapid solution of problems by quantum computation | Proceedings of the Royal Society of London A | Paper | Research | 10.1098/rspa.1992.0167 | - | https://www.isical.ac.in/~rcbose/internship/lectures2016/rt08deutschjozsa.pdf#page=3 | Original two-query method |
+| castryck-2018-csidh | Castryck et al. | 2018 | CSIDH: An Efficient Post-Quantum Commutative Group Action | IACR ePrint | Paper | Research | - | - | https://pure.tue.nl/ws/portalfiles/portal/115703333/2018_383.pdf#page=21 | ePrint 2018/383, group action and attack model |
+
+| deboer-2025-sunits | de Boer and Felderhoff | 2025 | Quantumly Computing S-unit Groups in Quantified Polynomial Time and Space | IACR ePrint | Preprint | Research | - | - | https://koendeboer.com/publication/quantumoracle/QuantumComputingSunits.pdf#page=3 | ePrint 2025/1825; revision 2026; Section 1 and Appendix G |
+
+| bartlett-2002-gaussian | Bartlett, Sanders, Braunstein and Nemoto | 2002 | Efficient Classical Simulation of Continuous Variable Quantum Information Processes | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.88.097904 | arXiv:quant-ph/0109047 | https://arxiv.org/abs/quant-ph/0109047v2 | Theorem 2, Gaussian-state simulation |
+
 ## Learn more
 
 | stop | key | Part | Link |
@@ -1227,61 +1243,64 @@ Rules:
 | mbqc | briegel-2009-mbqc | Full review | https://arxiv.org/abs/0910.1116 |
 | mbqc | raussendorf-2001-oneway | Full paper | https://arxiv.org/abs/quant-ph/0010033 |
 | adiabatic | aaronson-2018-qclec | Section 26.2, The Adiabatic Algorithm | https://www.scottaaronson.com/qclec.pdf#page=223 |
-| adiabatic | cuffaro-2024-quantcomp | Section 3.2, Adiabatic Algorithms | https://plato.stanford.edu/entries/qt-quantcomp/#AdiaAlgo |
-| adiabatic | albash-2018-adiabatic | Full review | https://arxiv.org/abs/1611.04471 |
+| adiabatic | aharonov-2007-adiabatic | Section 3, circuit-to-adiabatic simulation | https://arxiv.org/abs/quant-ph/0405098 |
+| adiabatic | jansen-2007-adiabatic | Theorems 3–4, gap and derivative bounds | https://arxiv.org/abs/quant-ph/0603175 |
 | topological-model | nayak-2008-anyons | Full review | https://arxiv.org/abs/0707.1889 |
+| topological-model | freedman-2002-universal | Section 2, braid representations and density | https://arxiv.org/abs/quant-ph/0001108 |
 | cv-model | lloyd-1999-cv | Full paper | https://arxiv.org/abs/quant-ph/9810082 |
 | cv-model | braunstein-2005-cv | Section VI, Quantum Computation with Continuous Variables | https://arxiv.org/abs/quant-ph/0410100 |
+| cv-model | bartlett-2002-gaussian | Theorem 2, efficient Gaussian simulation | https://arxiv.org/abs/quant-ph/0109047v2 |
 | deutsch | watrous-2025-understanding | Quantum query algorithms: Deutsch's algorithm | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-algorithm |
 | deutsch | aaronson-2018-qclec | Lecture 17.3, Deutsch's Algorithm | https://www.scottaaronson.com/qclec.pdf#page=138 |
-| deutsch | sep-quantum-computing | Section 3.1.2, Deutsch's Algorithm | https://plato.stanford.edu/entries/qt-quantcomp/#DeutAlgo |
+| deutsch | cleve-1997-revisited | Section 2, exact modern Deutsch circuit | https://arxiv.org/abs/quant-ph/9708016 |
 | deutsch-jozsa | watrous-2025-understanding | Quantum query algorithms: The Deutsch-Jozsa problem | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm#the-deutsch-jozsa-problem |
-| deutsch-jozsa | dewolf-notes | Section 2.4.1, Deutsch-Jozsa | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=30 |
-| deutsch-jozsa | aaronson-2018-qclec | Lecture 17.4, Deutsch-Jozsa Algorithm | https://www.scottaaronson.com/qclec.pdf#page=139 |
+| deutsch-jozsa | deutsch-jozsa-1992 | Original two-query method and deterministic classical bound | https://www.isical.ac.in/~rcbose/internship/lectures2016/rt08deutschjozsa.pdf#page=3 |
+| deutsch-jozsa | cleve-1997-revisited | Section 3, Deutsch–Jozsa | https://arxiv.org/abs/quant-ph/9708016 |
 | bernstein-vazirani | watrous-2025-understanding | Quantum query algorithms: The Bernstein-Vazirani problem | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm#the-bernstein-vazirani-problem |
-| bernstein-vazirani | aaronson-2018-qclec | Lecture 18.1, The Bernstein-Vazirani Problem | https://www.scottaaronson.com/qclec.pdf#page=142 |
 | bernstein-vazirani | dewolf-notes | Section 2.4.2, Bernstein-Vazirani | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=31 |
+| bernstein-vazirani | bernstein-1997-complexity | Parity problem, Section 7 | https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=47 |
 | simon | watrous-2025-understanding | Quantum query algorithms: Simon's algorithm | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm |
 | simon | dewolf-notes | Chapter 3, Simon's Algorithm | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=35 |
-| simon | aaronson-2018-qclec | Lecture 18.2, Simon's Problem | https://www.scottaaronson.com/qclec.pdf#page=144 |
-| hidden-shift | childs-2010-algebraic | Section VIII, Hidden Shift Problem | https://arxiv.org/abs/0812.0380 |
+| simon | simon-1997-power | Theorem 3.2 and Section 3.2 | https://www.cs.miami.edu/home/burt/learning/csc595.251/s0097539796298637.pdf#page=6 |
 | hidden-shift | vandam-2006-shift | Full paper: hidden shift problems | https://arxiv.org/abs/quant-ph/0211140 |
+| hidden-shift | roetteler-2008-bent | Theorem 6, bent hidden shifts | https://arxiv.org/abs/0811.3208 |
+| hidden-shift | childs-2010-isogenies | Sections 1.1 and 5, isogeny hidden shift under GRH | https://arxiv.org/abs/1012.4019 |
 | qft | watrous-2025-understanding | Phase estimation procedure: Quantum Fourier transform | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-procedure#quantum-fourier-transform |
 | qft | dewolf-notes | Section 4.4, The quantum Fourier transform | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=43 |
-| qft | aaronson-2018-qclec | Lecture 20.1, Quantum Fourier Transform | https://www.scottaaronson.com/qclec.pdf#page=159 |
+| qft | cleve-1997-revisited | Section 4 and Figure 5, Fourier circuit | https://arxiv.org/abs/quant-ph/9708016 |
 | phase-estimation | watrous-2025-understanding | Phase estimation and factoring: Phase estimation procedure | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-procedure |
 | phase-estimation | dewolf-notes | Section 4.6, Application: phase estimation | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=45 |
-| phase-estimation | lin-2022-notes | Section 3.4, Quantum phase estimation using quantum Fourier transform | https://arxiv.org/abs/2201.08309 |
+| phase-estimation | cleve-1997-revisited | Section 5 and Appendix C, phase estimation | https://arxiv.org/abs/quant-ph/9708016 |
 | iterative-qpe | lin-2022-notes | Section 3.2, Quantum phase estimation (Kitaev's method) | https://arxiv.org/abs/2201.08309 |
 | iterative-qpe | dobsicek-2007-iterative | Full paper: iterative phase estimation | https://arxiv.org/abs/quant-ph/0610214 |
-| iterative-qpe | kimmel-2015-robust | Full paper: robust phase estimation | https://arxiv.org/abs/1502.02677 |
+| iterative-qpe | kitaev-1995-stabilizer | Section 3, single-ancilla eigenvalue measurement | https://arxiv.org/abs/quant-ph/9511026 |
 | order-finding | watrous-2025-understanding | Shor's algorithm: Order finding through phase estimation | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/shor-algorithm#order-finding-through-phase-estimation |
 | order-finding | dewolf-notes | Section 5.3, Shor's period-finding algorithm | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=51 |
-| order-finding | aaronson-2018-qclec | Lecture 21.1, Continued Fraction Algorithm | https://www.scottaaronson.com/qclec.pdf#page=170 |
+| order-finding | shor-1997-algorithms | Sections 4–5, Fourier sampling and continued fractions | https://arxiv.org/abs/quant-ph/9508027 |
 | shor | watrous-2025-understanding | Shor's algorithm: Factoring by order finding | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/shor-algorithm#factoring-by-order-finding |
 | shor | dewolf-notes | Section 5.2, Reduction from factoring to period-finding | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=49 |
-| shor | aaronson-2018-qclec | Lecture 19.2.1, Factoring to Period-Finding Reduction | https://www.scottaaronson.com/qclec.pdf#page=154 |
-| discrete-log | dewolf-notes | Section 6.1.2, Definition and some instances of the HSP (discrete log) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=58 |
-| discrete-log | childs-notes | Section 5.1, Discrete log | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=29 |
-| discrete-log | childs-2010-algebraic | Section IV.B, Computing discrete logarithms | https://arxiv.org/abs/0812.0380 |
+| shor | shor-1997-algorithms | Sections 4–5, original factoring algorithm | https://arxiv.org/abs/quant-ph/9508027 |
+| discrete-log | shor-1997-algorithms | Section 6, original discrete logarithm algorithm | https://arxiv.org/abs/quant-ph/9508027 |
+| discrete-log | roetteler-2017-ecc | Section 3 and resource estimates | https://arxiv.org/abs/1706.06752 |
+| discrete-log | haner-2026-ecdlog | Sections II.2–II.3 and tables 1–3, modeled resources per attempt | https://arxiv.org/abs/2609.05625v1 |
 | abelian-hsp | dewolf-notes | Section 6.2, An efficient quantum algorithm if G is Abelian | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=59 |
 | abelian-hsp | childs-notes | Section 6.1, The abelian HSP | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=33 |
 | abelian-hsp | algorithm-zoo | Abelian Hidden Subgroup | https://quantumalgorithmzoo.org/#abelian_HSP |
-| non-abelian-hsp | dewolf-notes | Section 6.3, General non-Abelian HSP | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=62 |
-| non-abelian-hsp | childs-notes | Section 10.1, The nonabelian HSP and its applications | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=51 |
-| non-abelian-hsp | algorithm-zoo | Non-Abelian Hidden Subgroup | https://quantumalgorithmzoo.org/#nonabelian_HSP |
+| non-abelian-hsp | ettinger-1999-hsp | Theorem 1, bounded-error query bound | https://arxiv.org/abs/quant-ph/9901034 |
+| non-abelian-hsp | moore-2005-strong-fourier | Section 6.2, strong Fourier bound | https://arxiv.org/abs/quant-ph/0501056 |
+| non-abelian-hsp | moore-2005-multiregister | Theorem 1 and Sections 4–5, entangled measurements | https://arxiv.org/abs/quant-ph/0511149 |
 | kuperberg | childs-notes | Chapter 13, Kuperberg's algorithm for the dihedral HSP | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=63 |
 | kuperberg | childs-2010-algebraic | Section VII.F, The Kuperberg sieve | https://arxiv.org/abs/0812.0380 |
 | kuperberg | kuperberg-2005-dihedral | Full paper: dihedral hidden subgroup algorithm | https://arxiv.org/abs/quant-ph/0302112 |
-| pell-number-fields | childs-notes | Section 8.2, Pell's equation | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=41 |
-| pell-number-fields | childs-notes | Section 9.2, Period finding over the reals | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=47 |
-| pell-number-fields | childs-2010-algebraic | Section V, Quantum Algorithms for Number Fields | https://arxiv.org/abs/0812.0380 |
+| pell-number-fields | hallgren-2007-pell | Theorem 2, regulator; Theorem 3 and Section 5, ideal and class group | https://public.csusm.edu/ssharif/crypto/Hallgren-Pell.pdf#page=12 |
+| pell-number-fields | biasse-2016-classgroups | Theorems 1.1–1.3 and Sections 4–5 | https://fangsong.info/files/pubs/BS_SODA16.pdf#page=1 |
+| pell-number-fields | eisentrager-2014-units | Theorems 5.7–6.1, continuous hidden subgroup | https://www.cse.psu.edu/~sjh26/units-stoc.pdf#page=1 |
 | regev-factoring | regev-2025-factoring | Full paper: Regev's algorithm | https://arxiv.org/abs/2308.06572 |
-| regev-factoring | dalzell-2023-survey | Section 6.1, Breaking cryptosystems (Regev's approach) | https://arxiv.org/abs/2310.03011 |
 | regev-factoring | ragavan-2024-factoring | Full paper: space-efficient version of Regev's algorithm | https://arxiv.org/abs/2310.00899 |
+| regev-factoring | pilatte-2024-correctness | Theorems 1.1, 1.2 and 3.18, unconditional modified algorithms | https://arxiv.org/abs/2404.16450 |
 | grover | watrous-2025-understanding | Grover's algorithm: Description of Grover's algorithm | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/grover-algorithm/grover-algorithm-description |
-| grover | aaronson-2018-qclec | Lecture 22.1, The Algorithm | https://www.scottaaronson.com/qclec.pdf#page=177 |
-| grover | dewolf-notes | Section 7.2, Grover's algorithm | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=65 |
+| grover | grover-1996-search | Original algorithm | https://arxiv.org/abs/quant-ph/9605043 |
+| grover | bennett-1997-strengths | Section 3, query lower bound | https://arxiv.org/abs/quant-ph/9701001 |
 | amplitude-amplification | dewolf-notes | Section 7.3, Amplitude amplification | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=68 |
 | amplitude-amplification | lin-2022-notes | Section 2.3, Amplitude amplification | https://arxiv.org/abs/2201.08309 |
 | amplitude-amplification | brassard-2002-amplification | Full paper: amplitude amplification and estimation | https://arxiv.org/abs/quant-ph/0005055 |
@@ -2233,7 +2252,7 @@ From the curators, November 2026. Stops with no pick: `network-milestones`, `ato
 No stop is left empty. Weak spots:
 
 - `multi-controlled`, `pauli-rotations`: only one section of a research paper. No free source at Intermediate level found.
-- `topological-model`: only Nayak et al. (research review).
+- `topological-model`: Nayak et al. and the Freedman–Larsen–Wang research proof; no introductory pick.
 - `single-qubit-unitary`: only the OpenQASM 2 paper (U(θ,φ,λ) = Rz(φ)Ry(θ)Rz(λ)).
 - `decomposition`: no free pick shows the split into two-level gates.
 - One pick only: `mach-zehnder`, `quantum-zeno`, `ghz-paradox`, `no-signaling`, `fredkin`, `zx-calculus`.

@@ -6,29 +6,32 @@ myth:
   truth: "Quantum measurement uncertainty, finite energy and finite precision limit accessible information."
 ---
 import Depth from '../../components/stop/Depth.astro';
+import Guess from '../../components/stop/Guess.astro';
 import Lab from '../../components/stop/Lab.astro';
+import { guess } from '../../lib/sims/cv-model.ts';
 import GaussianQuadrature from '../../components/tools/GaussianQuadrature.astro';
 
 <Depth level="kid">
 
-Imagine a spot of light described not by two possible values but by a cloud of possible measurement results. The cloud has a center and width in two directions. An optical device can move the center, rotate the cloud or squeeze it narrower in one direction while spreading it in the other. Light modes can perform calculations by passing through such devices and connecting to other modes. For general quantum computing, those simple changes need an extra kind of nonlinear operation, which can be supplied by certain materials. The picture breaks because the cloud is not a swarm of light particles: it illustrates measurement uncertainty, and a single reading never gives unlimited information.
+Imagine a spot of light described not by two possible values but by a cloud of possible measurement results. The cloud has a center and width in two directions. An optical device can move the center, rotate the cloud or squeeze it narrower in one direction while spreading it in the other. Light modes can perform calculations by passing through such devices and connecting to other modes. To build more general transformations or a universal encoded computer, those simple changes alone are insufficient; an extra non-Gaussian resource such as a nonlinear operation is needed. The picture breaks because the cloud is not a swarm of light particles: it illustrates measurement uncertainty, and a single reading never gives unlimited information.
 
 </Depth>
 
 <Depth level="student">
 
-In continuous-variable computation, modes of light provide continuous quantum observables called quadratures, x and p, rather than two-level qubits. Vacuum has equal quadrature uncertainty. Squeezing reduces one variance and increases the other, displacement shifts the means without changing covariance, and rotation turns both the mean and uncertainty ellipse. Optical beam splitters can couple modes. These Gaussian operations alone with Gaussian inputs and measurements admit efficient classical descriptions. Universal computation additionally needs a non-Gaussian resource, such as a Kerr nonlinearity or a cubic phase gate. The [uncertainty principle](/learn/uncertainty/) limits simultaneous precision, and finite energy and measurement precision matter. This lab models only a single pure Gaussian mode.
+In continuous-variable computation, modes of light provide continuous quantum observables called quadratures, x and p, rather than two-level qubits. Vacuum has equal quadrature uncertainty. Squeezing reduces one variance and increases the other, displacement shifts the means without changing covariance, and rotation turns both the mean and uncertainty ellipse. Optical beam splitters can couple modes. For example, squeezing by r = ln 2 gives variances 1/8 and 2; displace by 1 along x and rotate 90°, and the means become 0 and 1 while the variances swap. Gaussian inputs, Gaussian operations and quadrature measurements with efficient classical control admit efficient classical descriptions at controlled numerical precision. A non-Gaussian resource such as Kerr nonlinearity lets ideal controls build more general transformations. A cubic phase gate is another non-Gaussian resource at the level of polynomial Hamiltonian control. The [uncertainty principle](/learn/uncertainty/) limits simultaneous precision, and finite energy and measurement precision matter. This lab models only a single pure Gaussian mode.
 
 </Depth>
 
 <Depth level="engineer">
 
-Use dimensionless quadratures $[x,p]=i$, vacuum covariance $I/2$, and symmetric covariance $V_{jk}=\langle\{R_j-\bar R_j,R_k-\bar R_k\}\rangle/2$. Squeezing gives variances $e^{-2r}/2$ and $e^{2r}/2$. Rotation O maps $V\mapsto OVO^T$ and $\bar R\mapsto O\bar R$; displacement shifts $\bar R$ and leaves V unchanged. Here $\det V=1/4$ and $\Delta x\Delta p\ge1/2$. Gaussian light modes, linear optics, squeezing and Gaussian measurements are efficiently described by means and covariance. Universal CV computation requires an additional non-Gaussian resource, e.g. $e^{i\gamma x^3}$ or Kerr evolution ([Lloyd and Braunstein](https://arxiv.org/abs/quant-ph/9810082)). Physical finite energy and precision limit idealized operations.
+Use dimensionless quadratures $[x,p]=i$, vacuum covariance $I/2$, and symmetric covariance $V_{jk}=\langle\{R_j-\bar R_j,R_k-\bar R_k\}\rangle/2$. Squeezing gives variances $e^{-2r}/2$ and $e^{2r}/2$. Rotation O maps $V\mapsto OVO^T$ and $\bar R\mapsto O\bar R$; displacement shifts $\bar R$ and leaves V unchanged. Here $\det V=1/4$ and $\Delta x\Delta p=\sqrt{1/4+V_{xp}^2}\ge1/2$ for this pure single-mode Gaussian model. Gaussian light modes with Gaussian inputs, linear optics, squeezing and Gaussian measurements are efficiently described by means and covariance, with controlled numerical precision and efficient feedback. Gaussian controls generate only degree-at-most-two polynomial Hamiltonians. Adding a cubic phase resource $e^{i\gamma x^3}$ or Kerr evolution generates the polynomial Hamiltonian Lie algebra ([Lloyd and Braunstein](https://arxiv.org/abs/quant-ph/9810082)); turning these formal commutators into operation approximations requires suitable self-adjoint domains and convergence on the chosen states. Gaussian controls plus Kerr can also approximate universal qubit gates in finite photon-number encodings. This is not uniform approximation of every unitary on the full infinite-dimensional mode. Physical finite energy and measurement precision limit idealized operations.
 
-Unlike a [qudit](/learn/qudits/) or a two-level [photonic qubit](/learn/photonic/), the ideal CV mode spans an infinite-dimensional Hilbert space; its [universal gate set](/learn/universal/) requires appropriately general continuous-variable operations.
+Unlike a [qudit](/learn/qudits/) or a two-level [photonic qubit](/learn/photonic/), the ideal CV mode spans an infinite-dimensional Hilbert space; its [universal gate set](/learn/universal/) requires specifying the transformation class or encoded subspace and the approximation criterion.
 
 </Depth>
 
 <Lab title="Transform a Gaussian mode" intro="Change squeezing, displacement and rotation; inspect the means, covariance and uncertainty product." model={["Exact simulation", "Sampled from ideal model"]} notShown="Non-Gaussian resources, detector noise or hardware; only ideal Gaussian transformations of one mode.">
+  <Guess {...guess} />
   <GaussianQuadrature />
 </Lab>

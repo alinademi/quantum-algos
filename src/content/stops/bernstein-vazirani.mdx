@@ -7,8 +7,10 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/bernstein-vazirani.ts';
+import { guess } from '../../lib/sims/bernstein-vazirani.ts';
 
 <Depth level="kid">
 
@@ -26,12 +28,13 @@ Start every input qubit in |+⟩ and the helper in |−⟩. The [phase oracle](/
 
 <Depth level="engineer">
 
-For the [Bernstein-Vazirani hidden-string problem (1997)](https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=46), the kickback state is $2^{-n/2}\sum_x(-1)^{s\cdot x}|x\rangle=H^{\otimes n}|s\rangle$. The last H layer produces $|s\rangle$ exactly by orthogonality of the binary characters. The oracle itself is a product of CNOTs from the selected input bits to the target, so one query need not be one elementary gate.
+For the [Bernstein-Vazirani hidden-string problem (1997)](https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=47), the modern one-query circuit ([Cleve et al.](https://arxiv.org/abs/quant-ph/9708016)) uses the kickback state $2^{-n/2}\sum_x(-1)^{s\cdot x}|x\rangle=H^{\otimes n}|s\rangle$. The last H layer produces $|s\rangle$ exactly by orthogonality of the binary characters. The oracle itself is a product of CNOTs from the selected input bits to the target, so one query need not be one elementary gate.
 
-One quantum query and O(n) Hadamards recover all n bits exactly under the linear promise; classical exact recovery needs n queries (each returns one bit). A random classical algorithm also needs Ω(n) for bounded-error full-string recovery. Oracle synthesis and output n bits still cost work. This is an exact binary Fourier sample: the character labelled s is the only nonzero Fourier component.
+One quantum query and O(n) Hadamards recover all n bits exactly under the linear promise; classical exact recovery needs n queries (each returns one bit). For worst-case query count k, any randomized classical algorithm has average success at most 2^(k−n) over uniform secrets: fix its coins and count the at most 2^k binary answer transcripts. Thus k ≥ n is required for worst-case success greater than 1/2. Oracle synthesis and output n bits still cost work. This is an exact binary Fourier sample: the character labelled s is the only nonzero Fourier component.
 
 </Depth>
 
 <Lab title="Decode a secret string" intro="Pick a hidden string and follow the actual oracle gates to the deterministic readout." model={["Exact simulation", "Sampled from ideal model"]} notShown="General oracle synthesis; one coherent linear-function query versus n classical parity queries, not one elementary gate.">
+  <Guess {...guess} />
   <GateLab id="bernstein-vazirani" lab={lab} />
 </Lab>

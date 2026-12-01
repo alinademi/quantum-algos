@@ -6,33 +6,37 @@ myth:
   truth: "A peak may encode a reduced fraction s/r; repeat and verify candidate denominators."
 ---
 import Depth from '../../components/stop/Depth.astro';
+import Guess from '../../components/stop/Guess.astro';
 import Lab from '../../components/stop/Lab.astro';
 import ModularOrbit from '../../components/tools/ModularOrbit.astro';
 
+import { guess } from '../../lib/sims/order-finding.ts';
+
 <Depth level="kid">
 
-Start with a number on a clock with fifteen positions. Each turn doubles the number and wraps it back into the clock. Starting at 1, the sequence reads 1, 2, 4, 8, and then 1 again. It takes four turns before the starting number returns. That is the order. Finding the return time of a huge clock by walking around it can take a very long time. A quantum method reads clues about the repetition using waves: related phases line up like beats in music. A phase estimate tells you part of a turn. A method called continued fractions finds a simple fraction from that estimate to guess the loop length. The lab shows the small clock’s full loop. Change the multiplier and the clock size. A single phase clue may not tell you the full loop length.
+Start with a number on a clock with fifteen positions. Each turn doubles the number and wraps it back into the clock. Starting at 1, the sequence reads 1, 2, 4, 8, and then 1 again. It takes four turns before the starting number returns. That is the order. Finding the return time of a huge clock by walking around it can take a very long time. A quantum method reads clues about the repetition using waves: related phases line up like beats in music. A phase estimate tells you part of a turn. A method called continued fractions finds a simple fraction from that estimate to guess the loop length. The lab shows the small clock’s full loop. Change the multiplier and the clock size. A single phase clue may not tell you the full loop length; test a guessed length by checking whether the number returns to 1.
 
 </Depth>
 
 <Depth level="student">
 
-For coprime integers a and N, multiply by a modulo N starting at 1. The smallest positive r for which aʳ is 1 modulo N is the order. For a = 2 and N = 15, the cycle contains 1, 2, 4 and 8.
+For an integer modulus N≥2 and an integer a coprime to N, multiply by a modulo N starting at 1. The smallest positive r for which aʳ is 1 modulo N is the order. For a = 2 and N = 15, the cycle contains 1, 2, 4 and 8.
 
-Modular multiplication is reversible because a has a modular inverse; it therefore defines a permutation unitary. On the cycle of length r, its eigenvalues are the r equally spaced phases. The basis state 1 contains these eigenstates equally. [Phase estimation](/learn/phase-estimation/) samples one of those fractions, approximately s/r. Continued fractions can recover a candidate denominator from a sufficiently precise estimate. A common factor between s and r can hide the full r, so check candidates and repeat. This is the key ingredient of [Shor](/learn/shor/). The lab uses a small explicit cycle rather than compiled modular arithmetic.
+Modular multiplication is reversible because a has a modular inverse; it defines a permutation on residues (leave unused basis labels unchanged). On the cycle of length r, its eigenvalues are the r equally spaced phases. The basis state 1 contains these eigenstates equally. [Phase estimation](/learn/phase-estimation/) samples one of those fractions, approximately s/r. Continued fractions can recover a candidate denominator from a sufficiently precise estimate. A common factor between s and r can hide the full r, so check candidates and repeat. This is the key ingredient of [Shor](/learn/shor/). The lab uses a small explicit cycle rather than compiled modular arithmetic.
 
 </Depth>
 
 <Depth level="engineer">
 
-In the orbit basis $|a^k\bmod N\rangle$, multiplication shifts k to k+1 modulo r; eigenvalues are $e^{2\pi i s/r}$. Starting at 1 weights each phase by 1/r; explicitly $|u_s\rangle=r^{-1/2}\sum_{k=0}^{r-1}e^{-2\pi isk/r}|a^k\bmod N\rangle$. The lab calculates the exact finite-register mixture of QPE distributions for small N, not an efficient modular arithmetic circuit. With error below $1/(2r^2)$, a reduced phase fraction occurs among the continued-fraction convergents. Correct reduced denominators divide r, and the least common multiple of enough independent ones is likely to equal r. Check candidate orders by modular exponentiation; an accepted multiple is not automatically minimal.
+In the orbit basis $|a^k\bmod N\rangle$, multiplication shifts k to k+1 modulo r; eigenvalues are $e^{2\pi i s/r}$. Starting at 1 weights each phase by 1/r; explicitly $|u_s\rangle=r^{-1/2}\sum_{k=0}^{r-1}e^{-2\pi isk/r}|a^k\bmod N\rangle$. The lab calculates the exact finite-register mixture of QPE distributions for small N, not an efficient modular arithmetic circuit. With ordinary absolute error below $1/(2r^2)$ around the rational representative s/r (also check the wrapped endpoint), the reduced phase fraction occurs among the continued-fraction convergents. Correct reduced denominators divide r. If the numerators s are independent uniform draws and all recovered fractions are correct, the least common multiple of sufficiently many denominators equals r with high probability. Incorrect convergents can introduce other factors; an arbitrary LCM is not guaranteed to work. Check candidate orders by modular exponentiation; an accepted multiple is not automatically minimal.
 
-For n-bit N, choose t about 2n (plus confidence bits) to resolve phases to order 1/N², with modular repeated squaring implementing controlled powers. Schoolbook arithmetic gives O(n³) gates per circuit (up to rotation synthesis); continued fractions and verification are polynomial in n. Direct classical orbit enumeration can require order r, exponential in n; this is not a lower bound on all classical order algorithms.
+For n-bit N, choose t=2n, so a nearest phase bin has error at most $1/(2\cdot 2^{2n})$, strictly below $1/(2N^2)$. Classically precompute the squared constants and use controlled reversible modular multiplication. Schoolbook arithmetic with work qubits gives O(n³) logical gates per circuit, with controlled phase rotations supplied; continued fractions and exponent tests cost polynomial classical time. For gcd(s,r)=1 and a nearest bin the exact order is recovered among the convergents. Taking the smallest accepted denominator over many runs gives r with high probability, not a guarantee after one run. Direct classical orbit enumeration can require order r, exponential in n; this is not a lower bound on all classical order algorithms.
 
 Prerequisites used by this method: [Continued fractions](/learn/continued-fractions/), [Modular arithmetic and gcd](/learn/modular-arithmetic/).
 
 </Depth>
 
-<Lab title="Find a repeating remainder" intro="Select a coprime base, modulus and four, six or eight counting bits; see the classically enumerated orbit, exact phase probabilities and convergents for the six highest-probability outcomes. The benchmark probability sums outcomes whose convergents include the known order; it is not a postprocessing success guarantee. Try N=35, a=2 with eight counting bits." model={["Classical demo", "Ideal probabilities"]} notShown="Modular exponentiation and controlled-QPE synthesis; the orbit is enumerated classically. The phase readout assumes access to controlled modular multiplication, not free arithmetic.">
+<Lab title="Find a repeating remainder" intro="Select a coprime base, modulus and four, six or eight counting bits; see the classically enumerated orbit, ideal finite-register phase probabilities and convergents for the six highest-probability outcomes. The benchmark probability sums outcomes whose convergents include the known order; it is not a postprocessing success guarantee. Try N=35, a=2 with eight counting bits." model={["Classical demo", "Ideal probabilities"]} notShown="Modular exponentiation and controlled-QPE synthesis; the orbit is enumerated classically. The phase readout assumes access to controlled modular multiplication, not free arithmetic.">
+  <Guess {...guess} />
   <ModularOrbit mode="order-finding" />
 </Lab>

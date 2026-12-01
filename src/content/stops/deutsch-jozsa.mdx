@@ -1,18 +1,20 @@
 ---
 description: "Use one oracle call to decide whether a promised Boolean function is constant or balanced."
-answer: "Deutsch-Jozsa uses one quantum query to distinguish a constant Boolean function on n bits from one that is exactly balanced, under that promise, versus 2^(n−1)+1 worst-case queries for an exact deterministic classical answer."
+answer: "Deutsch-Jozsa uses one quantum query to distinguish a constant Boolean function on n ≥ 1 bits from one that is exactly balanced, under that promise, versus 2^(n−1)+1 worst-case queries for an exact deterministic classical answer."
 myth:
   claim: "Deutsch–Jozsa gives an exponential query advantage over randomized classical algorithms."
   truth: "The exponential separation is for exact deterministic classical queries; bounded-error randomized sampling uses constant queries."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/deutsch-jozsa.ts';
+import { guess } from '../../lib/sims/deutsch-jozsa.ts';
 
 <Depth level="kid">
 
-Picture a huge vending machine with a button for each secret code. Every code returns either a black or white token. Someone promises that either every button returns the same color, or exactly half return black and half white. Ordinary presses can take half the buttons plus one to be sure. A quantum machine uses just one coherent query: it combines the effects of all the codes as waves. When all colors match, the waves meet in one place; when they split evenly, that place goes dark. Try the unusual case where only one button differs: the promise is broken, and the result no longer settles the question. The machine does not print a list of colors. This is the Deutsch-Jozsa test for many input bits.
+Picture a huge vending machine with a button for each secret code. Every code returns either a black or white token. Someone promises that either every button returns the same color, or exactly half return black and half white. Ordinary presses can take half the buttons plus one to be sure. If an occasional wrong answer is allowed, three random presses already give at least a three-in-four chance of being right. A quantum machine uses just one coherent query: it combines the effects of all the codes as waves. When all colors match, the waves meet in one place; when they split evenly, that place goes dark. Try the unusual case where only one button differs: the promise is broken, and the result no longer settles the question. The machine does not print a list of colors. This is the Deutsch-Jozsa test for many input bits.
 
 </Depth>
 
@@ -20,18 +22,19 @@ Picture a huge vending machine with a button for each secret code. Every code re
 
 [Deutsch](/learn/deutsch/) handles two inputs. Here there are N = 2ⁿ possible input strings and a promise: f is constant or returns 1 for exactly half of them. We want one bit of information about the whole function, not the truth table.
 
-Prepare the input register in equal superposition and the helper in |−⟩. One coherent [oracle](/learn/oracles/) call writes the function into signs of the input amplitudes. Apply [Hadamard](/learn/hadamard/) to every input qubit. The amplitude for all zeros is the average of those signs. Constant signs add, giving all zeros with certainty. Half plus and half minus cancel, making all zeros impossible. A deterministic classical algorithm can need 2ⁿ⁻¹ + 1 queries. Random classical sampling can often decide much faster if a small error chance is allowed. Test the promise-breaking setting in the lab.
+Prepare the input register in equal superposition and the helper in |−⟩. One coherent [oracle](/learn/oracles/) call writes the function into signs of the input amplitudes. Apply [Hadamard](/learn/hadamard/) to every input qubit. The amplitude for all zeros is the average of those signs. Constant signs add, giving all zeros with certainty. Half plus and half minus cancel, making all zeros impossible. For three input bits there are eight possible inputs, so a deterministic classical algorithm needs at most five queries and sometimes needs all five. Three independent random queries have error at most 1/4 under the promise. Test the promise-breaking setting in the lab.
 
 </Depth>
 
 <Depth level="engineer">
 
-With $N=2^n$, the final input amplitude at $z$ is $N^{-1}\sum_x(-1)^{f(x)+x\cdot z}$, with the dot product mod 2. At $z=0$ this is $1-2w/N$, where w is the number of ones. It is ±1 for a constant function and 0 for a balanced one. The lab includes an off-promise function to show why the conclusion then fails. This is a query-complexity statement, not a gate-count claim.
+For $n\geq1$, with $N=2^n$, the final input amplitude at $z$ is $N^{-1}\sum_x(-1)^{f(x)+x\cdot z}$, with the dot product mod 2. At $z=0$ this is $1-2w/N$, where w is the number of ones. It is ±1 for a constant function and 0 for a balanced one. The lab includes an off-promise function to show why the conclusion then fails. This is a query-complexity statement, not a gate-count claim.
 
-The modern exact version (Cleve et al., 1998) uses one quantum query under the constant-or-balanced promise, with O(n) additional single-qubit gates. Exact deterministic classical decision needs 2^(n−1)+1 queries in the worst case; randomized bounded-error sampling needs only O(1) at fixed confidence. Oracle construction is excluded.
+The modern exact version ([Cleve et al., 1998](https://arxiv.org/abs/quant-ph/9708016)) uses one quantum query under the constant-or-balanced promise, with O(n) additional single-qubit gates. Exact deterministic classical decision needs 2^(n−1)+1 queries in the worst case; randomized bounded-error sampling needs only O(1) at fixed confidence: k independent uniform queries have error at most 2^(1−k) when deciding balanced as soon as both values appear. Oracle construction is excluded.
 
 </Depth>
 
 <Lab title="Make the zero result disappear" intro="Choose 2–4 input bits and a function; follow the one-query circuit, compare ideal zero-string odds, and sample outcomes, including an off-promise case." model={["Exact simulation", "Sampled from ideal model"]} notShown="Oracle construction. One coherent query versus worst-case exact classical queries under the promise; randomized bounded-error classical queries are constant.">
+  <Guess {...guess} />
   <GateLab id="deutsch-jozsa" lab={lab} />
 </Lab>
