@@ -1476,7 +1476,6 @@ Rules:
 | barren-plateaus | cerezo-2021-vqa | Section IV.A.1, Barren plateaus | https://arxiv.org/abs/2012.09265 |
 | data-encoding | ibm-qml-course | Data encoding: Methods of encoding | https://quantum.cloud.ibm.com/learning/en/courses/quantum-machine-learning/data-encoding#methods-of-encoding |
 | data-encoding | dalzell-2023-survey | Section 17.2, Preparing quantum states from classical data | https://arxiv.org/abs/2310.03011 |
-| quantum-kernels | liu-2021-kernel | Theorems 1–2, conditional learning separation | https://arxiv.org/abs/2010.02174 |
 | quantum-kernels | ibm-qml-course | Quantum kernels: Introduction to quantum kernels | https://quantum.cloud.ibm.com/learning/en/courses/quantum-machine-learning/quantum-kernel-methods#introduction-to-quantum-kernels |
 | quantum-kernels | havlicek-2019-feature | Full paper: quantum enhanced feature spaces | https://arxiv.org/abs/1804.11326 |
 | quantum-kernels | schuld-2019-feature | Full paper: kernels in feature Hilbert spaces | https://arxiv.org/abs/1803.07128 |

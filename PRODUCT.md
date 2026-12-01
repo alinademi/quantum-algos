@@ -168,3 +168,5 @@ WCAG 2.2 AA on every page. Keyboard and screen reader support for every widget.
 Batch 11 proof follow-up: specify the SDP dual output and the TDA modeled gate count, relative precision, and enumeration baseline; retain incomplete certification until remaining checks are closed.
 
 Batch 11 proof follow-up IV: date folded DQI oracle separation and nonoptimal semicircle guarantee, and state the conditional discrete-logarithm kernel example. Distinguish source-verified specialized theorems from independently derived reductions.
+
+Batch 11 proof follow-up V: independently derive a Gibbs trace-estimation construction and exact sparse dual-selection geometry; record browser and reference structural validation; retain citation registry source and cap Learn More picks at three.
