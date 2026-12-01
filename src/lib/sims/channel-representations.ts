@@ -26,11 +26,12 @@
 // - The slider runs in hundredths, so p is k/100 for whole k from 0 to 100. Angles are whole degrees from 0 to 180.
 import { c, add, sub, mul, scale, conj, abs2, inner, norm2, fromBloch, I, X, Y, Z, matMul, dagger, kron, matVec, draw, type C, type Matrix, type State } from '../quantum.ts';
 import { pct } from '../draw.ts';
+import { makeGuess } from '../guess.ts';
 
 export type Channel = 'bit' | 'phase' | 'depol' | 'damp';
 
 const RAD = Math.PI / 180;
-/** Float dust: cos(90 degrees) is 6e-17, not 0. Below this we call a number exactly 0. */
+/** Float dust for the lab's discrete angle and strength settings: sin(180 degrees) is about 1e-16. */
 const DUST = 1e-12;
 const clean = (x: number) => (Math.abs(x) < DUST ? 0 : x);
 /** A chance with float dust next to 0 or 1 set to exactly 0 or 1. */
@@ -129,6 +130,9 @@ export const bellPair = (): State => [c(Math.SQRT1_2), c(0), c(0), c(Math.SQRT1_
  */
 export function decompose(J: Matrix, tol = 1e-9): State[] | null {
   const n = J.length;
+  if (!Number.isFinite(tol) || tol < 0 || n === 0 ||
+      J.some((row) => row.length !== n || row.some((z) => !Number.isFinite(z.re) || !Number.isFinite(z.im))) ||
+      maxDiff(J, dagger(J)) > tol) return null;
   let R = J.map((row) => row.map((x) => ({ ...x })));
   const vs: State[] = [];
   for (let step = 0; step <= n; step++) {
@@ -141,7 +145,7 @@ export function decompose(J: Matrix, tol = 1e-9): State[] | null {
     vs.push(v);
   }
   const left = Math.max(0, ...R.flatMap((row) => row.map((x) => Math.sqrt(abs2(x)))));
-  return left < 1e-7 ? vs : null;
+  return left <= tol ? vs : null;
 }
 
 /** Kraus operators from a Choi matrix: un-stack each vector, A_k[y][a] = v_k[2a + y]. Null if J is not positive semidefinite. */
@@ -159,6 +163,8 @@ export const choiRank = (J: Matrix): number | null => decompose(J)?.length ?? nu
 /** The unitary of a Stinespring form for these Kraus operators. 2N by 2N. Its first two columns hold the Kraus operators. */
 export function stinespring(ks: readonly Matrix[]): Matrix {
   const dim = 2 * ks.length;
+  if (!ks.length || ks.some((A) => A.length !== 2 || A.some(row => row.length !== 2)) ||
+      !(maxDiff(completeness(ks), I) <= 1e-9)) throw new RangeError('Stinespring requires a trace-preserving qubit Kraus list');
   const cols: State[] = [0, 1].map((x) => Array.from({ length: dim }, (_, r) => ks[r >> 1][r & 1][x]));
   // Fill the other columns: each time, orthogonalize every unit vector against the columns so far and keep the longest remainder.
   while (cols.length < dim) {
@@ -192,7 +198,7 @@ export function turn(n: number, alphaDeg: number): Matrix {
 export const turned = (U: Matrix, V: Matrix): Matrix => matMul(kron(V, I), U);
 
 /** True when U^dagger U is the identity. */
-export const isUnitary = (U: Matrix, eps = 1e-9): boolean => maxDiff(matMul(dagger(U), U), eye(U.length)) < eps;
+export const isUnitary = (U: Matrix, eps = 1e-9): boolean => U.length > 0 && U.every(row => row.length === U.length) && maxDiff(matMul(dagger(U), U), eye(U.length)) < eps;
 
 /** Tr_G of a 2N by 2N matrix: drop the first factor. Entry (y, y') is sum_g M[2g + y][2g + y']. */
 export const dropWorkspace = (M: Matrix): Matrix => {
@@ -310,11 +316,11 @@ export const CHANNELS: Record<Channel, { name: string; phrase: string; sym: stri
   },
   depol: {
     name: 'Depolarizing', phrase: 'depolarizing noise', sym: 'p', slider: 'Replace chance p',
-    what: 'With chance p, the qubit is swapped for the fully mixed state I/2. It needs four Kraus operators, so the workspace is two qubits.',
+    what: 'With chance p, the qubit is swapped for the fully mixed state I/2. For p > 0 it needs four Kraus operators. This lab uses two workspace qubits even at p = 0, when the channel is the identity.',
   },
   damp: {
     name: 'Amplitude damping', phrase: 'amplitude damping', sym: 'γ', slider: 'Decay chance γ',
-    what: 'With chance γ, the excited state 1 decays to 0. In the circuit, a workspace qubit marks whether a decay happened.',
+    what: 'For input 1 the decay chance is γ; for input 0 it is zero. In the circuit, a workspace qubit marks whether a decay happened.',
   },
 };
 
@@ -348,15 +354,22 @@ export function describe(ch: Channel, p: number, i: number, alpha: number, got?:
   const chances = outcomes(Ut, i), keep = keepFromOutcomes(chances), fromChoi = keepFromChoi(J, i), rank = choiRank(J);
   const sameJ = maxDiff(J, choiFromKraus(ks)) < 1e-9, sameA = krausOf(Ut).every((A, k) => maxDiff(A, krausOf(U)[k]) < 1e-9);
   const head = `Started as ${s.name}, then ${C.phrase} with ${C.sym} = ${strength(p)}. The circuit adds a workspace of ${workspaceName(N)} that starts as 0, applies a unitary to workspace and qubit together, then drops the workspace.`;
-  const odds = keep === 1 ? `Measured in the ${s.basis} basis, every shot gives ${s.name}.`
-    : keep === 0 ? `Measured in the ${s.basis} basis, every shot gives ${s.other}.`
-    : `Measured in the ${s.basis} basis, a shot gives ${s.name} with chance ${pct(keep)} and ${s.other} with chance ${pct(1 - keep)}.`;
+  const odds = keep === 1 ? `Ideal odds in the ${s.basis} basis: every shot gives ${s.name}.`
+    : keep === 0 ? `Ideal odds in the ${s.basis} basis: every shot gives ${s.other}.`
+    : `Ideal odds in the ${s.basis} basis: a shot gives ${s.name} with chance ${pct(keep)} and ${s.other} with chance ${pct(1 - keep)}.`;
   const agree = Math.abs(keep - fromChoi) < 1e-9
     ? `The Choi matrix, read block by block, gives the same chance.`
     : `The Choi matrix gives a different chance, ${pct(fromChoi)}.`;
   const turnPart = alpha === 0 ? turnText(N, alpha)
     : `The workspace is turned by ${degrees(alpha)}: the Kraus operators ${sameA ? 'stayed' : 'changed'}, and the Choi matrix ${sameJ ? 'did not change' : 'changed too'}. ${turnText(N, alpha)}`;
-  const need = rank === null ? '' : ` The fewest workspace levels this channel needs is ${rank}, the rank of its Choi matrix.`;
+  const need = rank === null ? '' : ` The numerical minimum number of workspace levels is ${rank}, the rank of its Choi matrix at tolerance 10⁻⁹.`;
   const tail = got === undefined ? '' : ` This batch of ${n} shots gave ${s.name} ${got} times. Each column groups the shots by the workspace result, a label that depends on how the workspace is measured.`;
   return `${head} ${odds} ${agree} ${turnPart}${need}${tail}`;
 }
+
+export const guess = makeGuess({
+  question: 'For a bit flip with p = 0.20, started as 0, what is the ideal chance of getting 0 after turning the workspace by 45°?',
+  choices: ['20%', '80%', 'It depends on the turn'],
+  answer: [0.2, 0.8].findIndex(x => Math.abs(x - keepFromChoi(choiFromCircuit(turned(stinespring(kraus('bit', 0.2)), turn(2, 45))), 0)) < 1e-10),
+  why: 'Use bit flip with p = 0.20 and start as 0. Turning the workspace by 45° changes the outcome labels but does not change the channel or its ideal chance of 0.',
+});

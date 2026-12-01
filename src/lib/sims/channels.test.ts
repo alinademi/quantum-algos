@@ -5,7 +5,7 @@ import {
   KINDS, SHOTS, THETA, CHANNELS,
   trace, traceC, outer, gap, num, pointText, startKet, startPoint, startText, shrinkWeights, krausOps, completeness, keepsTrace, applyMap,
   pointOf, output, circleImage, jumps, lostChance, pick, batch, tally, pairOutput, hermitianEigenvalues, pairEigenvalues, pairVerdict,
-  valueText, valueShort, describe, type Kind,
+  valueText, valueShort, describe, guess, type Kind,
 } from './channels.ts';
 
 const close = (a: number, b: number, eps = 1e-12) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -540,10 +540,10 @@ test('readouts: a channel says the chances add to 1, a non-channel says it is no
   assert.match(describe('drop', 50, 90), /rescaled to trace 1/);
   assert.match(describe('drop', 50, 90), /completely positive, but they add to .* not 1/);
   assert.doesNotMatch(describe('flip', 25, 0), /kept branch|not a channel/);
-  assert.match(describe('drop', 50, 90), /share 0\.\d\d of the shots survive/);
+  assert.match(describe('drop', 50, 90), /ideal survival probability is 0\.\d\d/);
   const bad = describe('shrink', -100, 90);
-  assert.match(bad, /No set of operators/); assert.match(bad, /not completely positive/); assert.match(bad, /negative chance/);
-  assert.doesNotMatch(describe('shrink', 0, 90), /negative chance/);
+  assert.match(bad, /No set of operators/); assert.match(bad, /not completely positive/); assert.match(bad, /negative probability/);
+  assert.doesNotMatch(describe('shrink', 0, 90), /negative probability/);
   assert.match(describe('flip', 25, 0, tally(jumps('flip', 25, 0), [0, 0, 1])), /3 shots: 3 fired an operator\. Average of the dots/);
 });
 
@@ -590,4 +590,35 @@ test('a shot is never lost to rounding when the operators keep trace', () => {
     if (!js.length || lostChance(js) > 0) continue;
     assert.notEqual(pick(js, 1 - Number.EPSILON / 2), -1, kind);
   }
+});
+
+test('Guess: a bit flip with p=1/4 on |0> gives |1> with probability 1/4', () => {
+  assert.equal(guess.choices[guess.answer], '25%');
+});
+
+test('pair spectrum agrees with a separately diagonalized Choi matrix for the full UI parameter ranges', () => {
+  for (const kind of KINDS) for (let v = CHANNELS[kind].min; v <= CHANNELS[kind].max; v += CHANNELS[kind].step) {
+    const exact = pairEigenvalues(kind, v), computed = hermitianEigenvalues(pairOutput(kind, v));
+    exact.forEach((e,i) => close(e, computed[i], 1e-11));
+  }
+});
+
+test('tiny but nonzero survival, jump probability and complete positivity violation are not rounded into impossible/physical cases', () => {
+  const v = 100 - 2**-36, actual = 1 - v/100;
+  const tiny = output('drop', v, 180);
+  assert.ok(tiny.trace > 0);
+  assert.ok(Math.abs(tiny.trace/actual - 1) < 1e-12);
+  assert.deepEqual(tiny.point, [0,-1]);
+  const js = jumps('flip', 1e-11, 0);
+  assert.equal(js.length, 2);
+  assert.ok(Math.abs(js[1].p/1e-13 - 1) < 1e-12);
+  const l = -100/3 - 1e-9;
+  assert.ok(pairEigenvalues('shrink', l)[3] < 0);
+  assert.equal(pairVerdict('shrink', l).state, false);
+  assert.equal(krausOps('shrink', l), null);
+  assert.equal(pairVerdict('drop', 0).keeps, true);
+  assert.equal(pairVerdict('drop', 1e-11).keeps, false);
+  assert.throws(() => krausOps('flip', -1), RangeError);
+  assert.throws(() => krausOps('shrink', 101), RangeError);
+  assert.throws(() => pick(js, 1), RangeError);
 });

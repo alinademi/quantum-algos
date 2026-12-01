@@ -18,6 +18,7 @@
 // Sources: Watrous, Understanding Quantum Information and Computation (IBM Quantum Learning), General measurements:
 //   Formulations of measurements (general measurements: the definition and its examples; the trine itself is not one of them) and Naimark's theorem (statement and proof);
 //   de Wolf, Quantum Computing: Lecture Notes (arXiv:1907.09415), Section 1.2.2 (POVM) and footnote 5 (Neumark).
+import { makeGuess } from '../guess.ts';
 import { c, add, sub, mul, conj, scale, abs2, inner, matVec, matMul, dagger, draw, ket0, ket1, type Matrix, type State } from '../quantum.ts';
 import { pct } from '../draw.ts';
 
@@ -43,7 +44,16 @@ export const MAX_CHANCE = 2 / 3;
 // ---- States and matrices
 
 /** The state cos φ|0> + sin φ|1>. */
-export const ket = (deg: number): State => [c(Math.cos(deg * RAD)), c(Math.sin(deg * RAD))];
+export function ket(deg: number): State {
+  // Exact cardinal angles; do not erase real nonzero amplitudes near them.
+  const rem = deg % 360;
+  const angle = rem < 0 ? rem + 360 : rem;
+  if (angle === 0) return [c(1), c(0)];
+  if (angle === 90) return [c(0), c(1)];
+  if (angle === 180) return [c(-1), c(0)];
+  if (angle === 270) return [c(0), c(-1)];
+  return [c(Math.cos(deg * RAD)), c(Math.sin(deg * RAD))];
+}
 /** w |v><v|. */
 export const proj = (v: State, w = 1): Matrix => v.map((x) => v.map((y) => scale(mul(x, conj(y)), w)));
 export const addM = (a: Matrix, b: Matrix): Matrix => a.map((row, i) => row.map((x, j) => add(x, b[i][j])));
@@ -80,6 +90,7 @@ export const chancesRho = (E: Matrix[], rho: Matrix): number[] => E.map((e) => m
 
 /** Every part is Hermitian with eigenvalues of at least 0, and the parts sum to I. */
 export function isPovm(E: Matrix[], eps = 1e-12): boolean {
+  if (!E.length || E.some(e => e.length !== 2 || e.some(row => row.length !== 2))) return false;
   const herm = E.every((e) => Math.abs(e[0][1].re - e[1][0].re) < eps && Math.abs(e[0][1].im + e[1][0].im) < eps && Math.abs(e[0][0].im) < eps && Math.abs(e[1][1].im) < eps);
   const psd = E.every((e) => eigs2(e)[0] > -eps);
   const s = sumParts(E);
@@ -89,6 +100,9 @@ export function isPovm(E: Matrix[], eps = 1e-12): boolean {
 
 /** A part is a projector when E·E = E. */
 export function isProjector(e: Matrix, eps = 1e-12): boolean {
+  if (e.length === 0 || e.some(row => row.length !== e.length)) return false;
+  const adj = dagger(e);
+  if (e.some((row, i) => row.some((x, j) => abs2(sub(x, adj[i][j])) >= eps * eps))) return false;
   const ee = matMul(e, e);
   return e.every((row, i) => row.every((x, j) => Math.abs(ee[i][j].re - x.re) < eps && Math.abs(ee[i][j].im - x.im) < eps));
 }
@@ -120,10 +134,12 @@ export function completeToUnitary(V: Matrix): Matrix {
     const len = Math.sqrt(v.reduce((t, x) => t + abs2(x), 0));
     if (len > 1e-8) cols.push(v.map((x) => scale(x, 1 / len)));
   }
+  if (cols.length !== N) throw new Error('povm: could not complete isometry');
   return V.map((_, i) => cols.map((col) => col[i]));
 }
 
 export const isUnitary = (U: Matrix, eps = 1e-12): boolean => {
+  if (!U.length || U.some(row => row.length !== U.length)) return false;
   const p = matMul(dagger(U), U);
   return p.every((row, i) => row.every((x, j) => Math.abs(x.re - (i === j ? 1 : 0)) < eps && Math.abs(x.im) < eps));
 };
@@ -133,13 +149,14 @@ export const trineIsometry = (): Matrix => TRINE.map((d) => [c(Math.sqrt(WEIGHT)
 /** The qutrit state V|ψ>: one amplitude for each of A, B, C. */
 export const qutritState = (deg: number): State => matVec(trineIsometry(), ket(deg));
 /** The qutrit's three amplitudes, real, as the tool shows them. */
-export const qutritAmps = (deg: number): number[] => qutritState(deg).map((a) => clean(a.re));
+export const qutritAmps = (deg: number): number[] => qutritState(deg).map((a, k) => foot(deg, TRINE[k]) === 0 ? 0 : a.re);
 
 /** Chances of the outcomes for each mode, as three numbers (the standard measurement's third is always 0). */
 export function chances(mode: Mode, deg: number): number[] {
-  if (mode === 'bigger') return qutritState(deg).map((a) => clean(abs2(a)));
-  const p = chancesOf(povm(mode), ket(deg)).map(clean);
-  return mode === 'standard' ? [...p, 0] : p;
+  if (mode === 'standard') return [...ket(deg).map(abs2), 0];
+  // Same analytically proved probabilities in the two equivalent builds. A direct projection
+  // avoids cancellation in <ψ|E|ψ> close to a zero-probability direction.
+  return TRINE.map(d => WEIGHT * foot(deg, d) ** 2);
 }
 
 /** The parts for the picture: name, direction in degrees, weight. */
@@ -150,7 +167,11 @@ export function parts(mode: Mode): { name: string; deg: number; w: number }[] {
 }
 
 /** Where the state's tip drops straight onto a part's line, as a fraction of the arrow's length (signed). */
-export const foot = (deg: number, partDeg: number): number => clean(Math.cos((deg - partDeg) * RAD));
+export function foot(deg: number, partDeg: number): number {
+  const d = (deg - partDeg) % 360;
+  if (d === 90 || d === -90 || d === 270 || d === -270) return 0;
+  return Math.cos(d * RAD);
+}
 
 // ---- Shots
 
@@ -190,17 +211,17 @@ export const num = (x: number): string => {
 /** A signed number with a true minus sign. */
 export const signed = (x: number): string => (clean(x) < 0 ? '−' : '') + num(Math.abs(x));
 
-/** The state as text: "|0⟩" at 0°, "|1⟩" at 90°, else "0.71|0⟩ + 0.71|1⟩", with what it is called when it has a name. */
+/** The state as text: "|0⟩" at 0°, "|1⟩" at 90°, else exact common states or a rounded amplitude expansion. */
 export function stateText(deg: number): string {
   if (deg === 0) return '|0⟩';
   if (deg === 90) return '|1⟩';
   if (deg === 180) return '−|0⟩, the same state as |0⟩';
-  const t = `${signed(Math.cos(deg * RAD))}|0⟩ + ${num(Math.sin(deg * RAD))}|1⟩`;
-  return deg === 45 ? `${t}, which is |+⟩` : deg === 135 ? `${t}, the same state as |−⟩` : t;
+  const t = `approximately ${signed(Math.cos(deg * RAD))}|0⟩ + ${num(Math.sin(deg * RAD))}|1⟩`;
+  return deg === 45 ? '|+⟩ = (|0⟩ + |1⟩)/√2' : deg === 135 ? '(−|0⟩ + |1⟩)/√2, the same state as |−⟩' : t;
 }
 
 /** Chances as percents, in outcome order. Never shows a real chance as 0% or 100%. */
-export const chanceTexts = (p: number[]): string[] => p.map((x) => pct(clean(x)));
+export const chanceTexts = (p: number[]): string[] => p.map((x) => pct(Math.max(0, Math.min(1, x))));
 
 const list = (names: string[], vals: string[], sep = ' ') => names.map((n, i) => `${n}${sep}${vals[i]}`).join(', ');
 
@@ -209,15 +230,15 @@ export function modeText(mode: Mode, deg: number): string {
   const names = OUTCOMES[mode], p = chances(mode, deg).slice(0, names.length), t = chanceTexts(p);
   const head = `Each shot started as ${stateText(deg)}.`;
   if (mode === 'standard') {
-    return `${head} Standard 0/1 measurement: outcome 0 with chance ${t[0]}, outcome 1 with chance ${t[1]}. It has two outcomes, because a qubit has room for only two directions at right angles.`;
+    return `${head} Standard 0/1 measurement: outcome 0 with chance ${t[0]}, outcome 1 with chance ${t[1]}. It has two nonzero projective outcomes, because a qubit has room for only two directions at right angles.`;
   }
   const never = names.filter((_, i) => p[i] === 0);
-  const tail = `${never.length ? `Outcome ${never.join(' and ')} never happens for this state. ` : ''}No state makes an outcome certain: ${pct(MAX_CHANCE)} is the most any outcome can reach.`;
+  const tail = `${never.length ? `Outcome ${never.join(' and ')} never happens for this state. ` : ''}No state makes an outcome certain: 2/3 (about ${pct(MAX_CHANCE)}) is the most any outcome can reach.`;
   if (mode === 'trine') {
     return `${head} Trine measurement, three outcomes on one qubit: ${list(names, t)}. ${tail}`;
   }
   const a = qutritAmps(deg).map(signed);
-  return `${head} Built from a bigger system: the qubit sits inside a three-level system as three amplitudes for A, B and C, here (${a.join(', ')}), which add to 0. A standard three-way measurement of that system gives ${list(names, t)}, the chance of each being |amplitude|². These are exactly the chances of the trine measurement. ${tail}`;
+  return `${head} Built from a bigger system: the qubit sits inside a three-level system as three amplitudes for A, B and C, here approximately (${a.join(', ')}), whose unrounded values add to 0. A standard three-way measurement of that system gives ${list(names, t)}, the chance of each being |amplitude|². These are exactly the chances of the trine measurement. ${tail}`;
 }
 
 /** The readout: the measurement, and the batch so far. */
@@ -237,3 +258,10 @@ export function partsText(mode: Mode): string {
 
 /** Slider value text: the angle and the state. */
 export const valueText = (deg: number): string => `${deg} ${deg === 1 ? 'degree' : 'degrees'}, state ${stateText(deg)}`;
+
+export const guess = makeGuess({
+  question: 'At the starting angle, what is the chance of outcome 0 in the standard measurement?',
+  choices: ['0%', '50%', '100%'],
+  answer: ['0%', '50%', '100%'].indexOf(pct(chances('standard', ANGLE.start)[0])),
+  why: 'At 45°, the two amplitudes have equal magnitudes. Squaring either gives 1/2.'
+});

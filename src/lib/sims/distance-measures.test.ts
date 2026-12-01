@@ -394,3 +394,48 @@ test('every preset is a valid state pair on the slider grids', () => {
   }
   assert.equal(d.wrap(-30), 330); assert.equal(d.wrap(360), 0);
 });
+
+test('tiny nonzero Bloch separation and PSD square root are not snapped to zero', () => {
+  const u: d.Vec3 = [1e-13,0,0], v: d.Vec3 = [0,0,0];
+  assert.equal(d.traceDistance(u,v), 5e-14);
+  assert.equal(d.bestAxis(u,v), 90);
+  assert.equal(d.gap(u,v,90), 5e-14);
+  const m = [[q.c(1e-28),q.c(0)],[q.c(0),q.c(0)]];
+  const sq = d.sqrtPsd(m);
+  assert.ok(Math.abs(sq[0][0].re / 1e-14 - 1) < 1e-14);
+  assert.ok(d.traceNorm([[q.c(1e-14),q.c(0)],[q.c(0),q.c(0)]]) > 0);
+  const f = 1-1e-13;
+  assert.ok(d.boundsOnT(f)[0] > 0);
+  assert.ok(d.boundsOnT(f)[1] > 0);
+});
+
+test('distance Guess is independently the gap between |0⟩ and H|0⟩, not a sampled count', () => {
+  assert.equal(d.guess.choices[d.guess.answer], 'About 71%');
+  const rho = q.ket0().map(x => q.ket0().map(y => q.mul(x,q.conj(y))));
+  const h = q.matVec(q.H,q.ket0());
+  const sigma = h.map(x => h.map(y => q.mul(x,q.conj(y))));
+  const diff = rho.map((row,i) => row.map((x,j) => q.sub(x,sigma[i][j])));
+  // traceless 2x2 Hermitian difference: eigenvalues ±√(-det).
+  const det = q.sub(q.mul(diff[0][0],diff[1][1]),q.mul(diff[0][1],diff[1][0])).re;
+  close(d.traceDistance(d.vecOf(d.START.a),d.vecOf(d.START.b)), Math.sqrt(-det));
+  assert.match(d.describe(d.START.a,d.START.a,0,true,34), /34 guesses were right/);
+});
+
+test('every integer-angle pair of orthogonal pure states gives exact ideal endpoints in the UI', () => {
+  for(let angle=0;angle<360;angle++) {
+    const a={angle,len:100}, b={angle:(angle+180)%360,len:100};
+    assert.deepEqual(d.stateMetrics(a,b),{t:1,f:0});
+    const mu=d.bestStateAxis(a,b);
+    assert.equal(d.stateChance(a,mu),1);
+    assert.equal(d.stateChance(b,mu),0);
+    assert.equal(d.stateGuessChance(a,b,mu),1);
+  }
+  // Mixed, arbitrary plane settings: compare both ideal odds and metrics with independent matrix definitions.
+  for (const a of d.PRESETS.map(p=>p.a)) for (const b of d.PRESETS.map(p=>p.b)) {
+    const rho=d.rhoOf(d.vecOf(a)), sigma=d.rhoOf(d.vecOf(b)), m=d.bestStateAxis(a,b);
+    const vals=d.stateMetrics(a,b);
+    close(vals.t,d.traceDistanceMatrix(rho,sigma),1e-9);
+    close(vals.f,d.fidelityMatrix(rho,sigma),1e-7);
+    close(d.stateChance(a,m),d.chanceOf(d.plusProjector(d.axisVec(m)),rho));
+  }
+});

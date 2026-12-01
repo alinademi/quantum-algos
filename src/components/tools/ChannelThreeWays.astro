@@ -40,7 +40,7 @@ const BITS = ['00', '01', '10', '11'];
       <div class="slider">
         <div class="row"><label for={`${uid}-a`}>Turn the workspace</label><output for={`${uid}-a`} data-out="a">{degrees(TURN.start)}</output></div>
         <input id={`${uid}-a`} name="turn" type="range" min={TURN.min} max={TURN.max} step={TURN.step} value={TURN.start} aria-valuetext={`${TURN.start} degrees`} />
-        <p class="hint">Turns the workspace basis in each pair of workspace levels, as a real rotation. The Kraus operators change. Watch the Choi matrix.</p>
+        <p class="hint">Turns the workspace basis in each pair of workspace levels, as a real rotation. The Kraus operators can change. Watch the Choi matrix.</p>
       </div>
 
       <table>
@@ -57,7 +57,7 @@ const BITS = ['00', '01', '10', '11'];
       <dl class="views">
         <div><dt class="label">Fewest workspace levels (Choi rank)</dt><dd data-v="rank">{choiRank(J0)}</dd></div>
         <div><dt class="label">Chance a shot gives the start state, from the circuit</dt><dd data-v="circuit">{pct(keepFromOutcomes(outcomes(U0, S0)))}</dd></div>
-        <div><dt class="label">The same chance, from the Choi matrix</dt><dd data-v="choi">{pct(keepFromChoi(J0, S0))}</dd></div>
+        <div><dt class="label">The same ideal chance, from the Choi matrix</dt><dd data-v="choi">{pct(keepFromChoi(J0, S0))}</dd></div>
       </dl>
 
       <button type="button" class="btn btn-sm btn-line again">Run {SHOTS} new shots</button>
@@ -65,7 +65,7 @@ const BITS = ['00', '01', '10', '11'];
   </div>
 
   <p class="tool-readout" aria-live="polite">{describe(CH0, P0, S0, TURN.start)}</p>
-  <p class="note">A simulation of ideal qubits: the workspace starts exactly as 0 and every gate is perfect. It shows that a standard circuit exists for each of these one-qubit channels, not that a real device has this workspace. The workspace result depends on how the workspace is measured: turn the workspace and shots move between columns while the channel stays. The Choi rank is found numerically: a weight below about 10⁻⁹ counts as 0. Each shot is drawn from your browser's random numbers with Born rule odds from U.</p>
+  <p class="note">A simulation of ideal qubits: the workspace starts exactly as 0 and every gate is perfect. It shows that a standard circuit exists for each of these one-qubit channels, not that a real device has this workspace. The workspace result depends on how the workspace is measured: turn the workspace and shots move between columns while the channel stays. The Choi rank is found numerically: the pivot and residual-entry tolerances are 10⁻⁹. Each shot is drawn from your browser's random numbers with Born rule odds from U.</p>
 </qce-channel-three-ways>
 
 <script>

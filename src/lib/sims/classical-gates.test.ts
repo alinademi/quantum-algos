@@ -10,3 +10,11 @@ test('classical truth tables and NAND universality',()=>{
 });
 
 test('a unary NOT truth table has two rows and no unused input',()=>{const steps=run('classical-gates',{gate:'NOT',a:'1',b:'1'});assert.deepEqual(steps[0].rows!.map(r=>[r.label,r.value]),[['0','1'],['1','0']]);assert.deepEqual(steps[1].rows!.map(r=>r.label),['A','NOT']);});
+
+test('NAND trace is a concrete four-gate XOR circuit and the Guess agrees with the 11 NAND truth-table entry', async () => {
+ const {nandTrace,guess}=await import('./classical-gates.ts');
+ assert.deepEqual(nandTrace('XOR',1,0),{out:1,trace:[{a:1,b:0,out:1},{a:1,b:1,out:0},{a:0,b:1,out:1},{a:0,b:1,out:1}]});
+ assert.equal(guess.choices[guess.answer],'0');
+ assert.throws(()=>nandTrace('unknown',0,1), /unknown/);
+ assert.throws(()=>boolean('NAND',2,1), RangeError);
+});

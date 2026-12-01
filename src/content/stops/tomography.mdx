@@ -3,19 +3,21 @@ description: "Estimate a qubit state from simulated measurements in three Pauli 
 answer: "State tomography rebuilds an unknown quantum state from many measurements on identical copies. For one qubit, the usual way is to measure in the X, Y and Z bases: the three average results estimate the Bloch vector, and so ρ = ½(I + xX + yY + zZ)."
 myth:
   claim: "Measure a qubit and you learn its state."
-  truth: "One ideal standard-basis measurement gives one bit and leaves the qubit in the matching basis state, so an immediate repetition gives the same result. To learn an unknown state you need many identical copies, measured in three bases (X, Y and Z) for one qubit, or all with one four-outcome general measurement (a POVM)."
+  truth: "One ideal standard-basis measurement gives one bit and leaves the qubit in the matching basis state, so an immediate repetition in that basis gives the same result. To learn an unknown state you need many identical copies, measured in three bases (X, Y and Z) for one qubit, or all with one four-outcome general measurement (a POVM)."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/tomography.ts';
 import StateRebuild from '../../components/tools/StateRebuild.astro';
 
 <Depth level="kid">
 
 Picture a hidden arrow in a box. You cannot look at it. You may only ask how far it leans in three directions: right, front and up. Three numbers rebuild the arrow.
 
-A qubit's state is like that arrow. But a qubit answers only once: a measurement gives one answer, 0 or 1, and leaves the qubit matching that answer. Ask again and it just repeats itself. So a machine makes the same state again and again. You measure many copies one way, many a second way, many a third way. Each pile of answers gives one number.
+A qubit's state is like that arrow. But when you ask one of these yes-or-no questions of a qubit, it gives one answer and is left matching that answer. Ask the same question again straight away and it repeats itself. A different question may change it. So a machine makes the same state again and again. You measure many copies one way, many a second way, many a third way. Each pile of answers gives one number.
 
-The numbers are rarely exact, because answers are random draws. If the real arrow touches the edge, the rebuilt one is often a little too long, longer than any real state allows. More copies make it less too long on average.
+The numbers are rarely exact, because answers are random draws. If the real arrow touches the edge, the rebuilt one is often a little too long, longer than any real state allows. More copies shrink the typical error, but any one new pile can give a worse guess.
 
 Where the picture breaks: a real arrow can be measured exactly. Here, every number is a guess from random answers.
 
@@ -27,7 +29,7 @@ A machine makes the same unknown state again and again, and you measure each fre
 
 One qubit's state is a point (x, y, z) in the [Bloch ball](/learn/bloch/). Measure in the Z basis, with 0 as +1 and 1 as −1: the average of many results estimates z. The X basis gives x, the Y basis y. Three piles of shots estimate the state ρ = ½(I + xX + yY + zZ).
 
-Example: the state started as 0, then a Hadamard gate, has (x, y, z) = (1, 0, 0). With 100 shots per basis, the X pile is all +1, but the Y and Z averages wander about 0.1 around 0. The rebuilt point is slightly off, almost always outside the ball. That is not a state: some measurement would give a negative chance. Move it to the nearest point of the ball.
+Example: the state started as 0, then a Hadamard gate, has (x, y, z) = (1, 0, 0). With 100 independent shots per basis, the X pile is all +1, but the Y and Z averages wander around 0 with a standard deviation of 0.1. The rebuilt point is slightly off, almost always outside the ball. That is not a state: some measurement would give a negative chance. Move it to the nearest point of the ball.
 
 Only Z? Every state with the same z gives the same results, so X and Y are needed too: with only two bases, usually a whole line of states still matches. Three bases are needed for two-answer tests like these. One general measurement with four answers, used on many copies, can replace all three: see [general measurements](/learn/povm/).
 
@@ -35,22 +37,23 @@ Only Z? Every state with the same z gives the same results, so X and Y are neede
 
 <Depth level="engineer">
 
-For a qubit, $\rho = \tfrac12(I + \vec r\cdot\vec\sigma)$ with $r_k = \operatorname{tr}(\sigma_k\rho)$, so measuring $\sigma_k$ gives $+1$ with probability $\tfrac12(1 + r_k)$. Measuring $X$ is a Hadamard gate, then $Z$. With $n$ shots per basis, the average result $\alpha_k$ is unbiased with variance $(1 - r_k^2)/n$, and linear inversion gives
+For a qubit, $\rho = \tfrac12(I + \vec r\cdot\vec\sigma)$ with $r_k = \operatorname{tr}(\sigma_k\rho)$, so measuring $\sigma_k$ gives $+1$ with probability $\tfrac12(1 + r_k)$. Measuring $X$ is a Hadamard gate, then $Z$. With $n>0$ independent shots per basis from identical copies, the average result $\alpha_k$ is unbiased with variance $(1 - r_k^2)/n$, and linear inversion gives
 
 $$
 \tilde\rho = \tfrac12\,(I + \alpha_x X + \alpha_y Y + \alpha_z Z).
 $$
 
-It has trace 1, but its eigenvalues $\tfrac12(1 \pm |\vec\alpha|)$ are both nonnegative only if $|\vec\alpha| \le 1$. Near the surface, noise often pushes it outside: a negative eigenvalue, so some measurement would get a negative probability. One rounding Watrous describes sets negative eigenvalues to 0 and renormalizes. For a qubit that moves $\vec\alpha$ to $\vec\alpha/|\vec\alpha|$, the nearest point of the ball, which cannot be farther from the true state. Maximum likelihood (James et al., 2001) always returns a physical state.
+It has trace 1, but its eigenvalues $\tfrac12(1 \pm |\vec\alpha|)$ are both nonnegative only if $|\vec\alpha| \le 1$. Near the surface, noise often pushes it outside: a negative eigenvalue, so some measurement would get a negative probability. One rounding Watrous describes sets negative eigenvalues to 0 and renormalizes. For a qubit outside the ball that moves $\vec\alpha$ to $\vec\alpha/|\vec\alpha|$, the nearest point of the ball, which cannot be farther from the true state. Maximum-likelihood estimation constrained to density matrices (James et al., 2001) also yields a physical estimate when a likelihood maximum is found.
 
-The mean squared error of $\vec\alpha$ is $\sum_k (1 - r_k^2)/n = (3 - r^2)/n$. The half trace norm of $\tilde\rho - \rho$ is $\tfrac12|\vec\alpha - \vec r|$, so it falls like $1/\sqrt{n}$. It is a [trace distance](/learn/distance-measures/) only when $\tilde\rho$ is a state. One basis fixes only one $r_k$, so three two-outcome Pauli bases are needed. One four-outcome [POVM](/learn/povm/) with $E_k = \tfrac14(I + \vec n_k\cdot\vec\sigma)$, $\vec n_k$ unit vectors to the corners of a regular tetrahedron, does it alone: $p_k = \tfrac14(1 + \vec n_k\cdot\vec r)$, so $\vec r = 3\sum_k p_k\vec n_k$.
+The mean squared error of $\vec\alpha$ is $\sum_k (1 - r_k^2)/n = (3 - r^2)/n$. The half trace norm of $\tilde\rho - \rho$ is $\tfrac12|\vec\alpha - \vec r|$, so its root mean square is $\tfrac12\sqrt{(3-r^2)/n}$, falling like $1/\sqrt n$. An individual estimate need not improve at every new shot. It is a [trace distance](/learn/distance-measures/) only when $\tilde\rho$ is a state. One basis fixes only one $r_k$, so three two-outcome Pauli bases are needed. One four-outcome [POVM](/learn/povm/) with $E_k = \tfrac14(I + \vec n_k\cdot\vec\sigma)$, $\vec n_k$ unit vectors to the corners of a regular tetrahedron, does it alone: $p_k = \tfrac14(1 + \vec n_k\cdot\vec r)$, so $\vec r = 3\sum_k p_k\vec n_k$.
 
-For $m$ qubits, $\rho = 2^{-m}\sum_P \operatorname{tr}(P\rho)\,P$ over $4^m$ [Pauli strings](/learn/pauli-strings/): $4^m - 1$ real numbers. If each setting measures every qubit in $X$, $Y$ or $Z$, $3^m$ settings are needed (a string with no identity needs its own) and enough. The cost is exponential; [classical shadows](/learn/classical-shadows/) predict chosen properties from fewer runs.
+For $m$ qubits, $\rho = 2^{-m}\sum_P \operatorname{tr}(P\rho)\,P$ over $4^m$ [Pauli strings](/learn/pauli-strings/): $4^m - 1$ real numbers. If each setting is a fixed product measurement choosing $X$, $Y$ or $Z$ separately for every qubit, $3^m$ settings are needed (a string with no identity needs its own) and enough. With $n$ shots in every setting this uses $n3^m$ copies. [Classical shadows](/learn/classical-shadows/) can instead estimate selected observables, not all the matrix entries.
 
 This trusts identical, independent copies and exact measurements. Measurement errors leak into the answer; [gate set tomography](/learn/gate-set-tomography/) addresses that.
 
 </Depth>
 
-<Lab title="Rebuild a hidden state" intro="Run shots in X, Y and Z and watch the rebuilt point close in on the true ring. Try |0⟩ or |+⟩: the rebuild almost always lands just outside the ball, even with many shots. Untick a basis to see what the data cannot tell apart." model="Sampled from ideal model" notShown="Many-qubit reconstruction, measurement calibration or hardware noise. The lab estimates one state from independent ideal copies; predicting selected observables is not full tomography.">
+<Lab title="Rebuild a hidden state" intro="Run shots in X, Y and Z: the typical reconstruction error shrinks, though individual estimates may get worse. Try |0⟩ or |+⟩: the rebuild almost always lands just outside the ball, even with many shots. Untick a basis to see what the data cannot tell apart." model="Sampled from ideal model" notShown="Many-qubit reconstruction, measurement calibration or hardware noise. The lab estimates one state from independent ideal copies; predicting selected observables is not full tomography.">
+  <Guess {...guess} />
   <StateRebuild />
 </Lab>

@@ -6,7 +6,7 @@
 // On this slice that is a mirror across the 45 degree line, so t becomes 90 - t.
 // Two measurements: Z asks 0 or 1, X asks + or -. After one H, the Z odds are the old X odds and the X odds are the old Z odds,
 // because P(0 after H) = |<0|H|psi>|^2 = |<+|psi>|^2 and H = H^dagger (de Wolf, Quantum Computing: Lecture Notes, 1.4; Watrous, Single systems).
-import { H, abs2, bloch, fromBloch, inner, matVec, minus, plus, probs, type State } from '../quantum.ts';
+import { H, abs2, bloch, c, fromBloch, inner, ket0, ket1, matVec, minus, plus, type State } from '../quantum.ts';
 import { pct } from '../draw.ts';
 import { makeGuess } from '../guess.ts';
 
@@ -21,10 +21,14 @@ export const PRESETS: readonly { angle: number; name: string }[] = [
 ];
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
-// Float dust: cos(pi/2) is 6e-17, not 0. Odds are rounded to 12 places, so dust can never move a dot.
-const tidy = (p: number) => Math.round(p * 1e12) / 1e12;
+// Normalize the two computed Born weights to repair their floating-point sum, without deleting small positive weights.
+const normalizedOdds = (p: number[]): number[] => {
+  const total = p[0] + p[1];
+  if (p.length !== 2 || !(total > 0) || !Number.isFinite(total)) throw new RangeError('invalid single-qubit Born weights');
+  return p.map(x => x / total);
+};
 
-/** An angle in degrees, wrapped to -179 ... 180. */
+/** Round to the nearest integer degree, then wrap to the slider range -179 ... 180. */
 export const wrapAngle = (deg: number): number => {
   const w = ((Math.round(deg) % 360) + 360) % 360;
   return w > 180 ? w - 360 : w;
@@ -33,7 +37,15 @@ export const wrapAngle = (deg: number): number => {
 // ---- States and the gate
 
 /** The start state at angle t: cos(t/2)|0> + sin(t/2)|1>. */
-export const startState = (t: number): State => fromBloch(rad(t), 0);
+export const startState = (t: number): State => {
+  // Preserve analytic zeros and exactly equal/opposite amplitudes at the cardinal presets.
+  if (t === 0) return ket0();
+  if (t === 90) return plus();
+  if (t === -90) return minus();
+  if (t === 180) return ket1();
+  if (t === -180) return [c(0), c(-1)];
+  return fromBloch(rad(t), 0);
+};
 
 /** One Hadamard gate. */
 export const hadamard = (s: State): State => matVec(H, s);
@@ -53,10 +65,10 @@ export const onMirror = (t: number): boolean => t === 45 || t === -135;
 // ---- What the two measurements give (Born rule: probability is |amplitude|^2)
 
 /** Z measurement: [chance of 0, chance of 1]. */
-export const oddsZ = (s: State): number[] => probs(s).map(tidy);
+export const oddsZ = (s: State): number[] => normalizedOdds(s.map(abs2));
 
 /** X measurement: [chance of +, chance of -], that is |<+|psi>|^2 and |<-|psi>|^2. */
-export const oddsX = (s: State): number[] => [abs2(inner(plus(), s)), abs2(inner(minus(), s))].map(tidy);
+export const oddsX = (s: State): number[] => normalizedOdds([abs2(inner(plus(), s)), abs2(inner(minus(), s))]);
 
 export type Cell = 'zBefore' | 'xBefore' | 'zAfter' | 'xAfter';
 export const CELLS: readonly Cell[] = ['zBefore', 'xBefore', 'zAfter', 'xAfter'];
@@ -82,11 +94,13 @@ export function zeros(us: readonly number[], p: number, n = us.length): number {
   return z;
 }
 
-/** Biggest dot pitch (at most maxPitch) that fits n dots in a w by h box, filled row by row from the bottom. */
+/** Approximate dot pitch (at most maxPitch) that fits n dots in a w by h box, filled row by row from the bottom. */
 export function pileGrid(w: number, h: number, n: number, maxPitch = 12): { cols: number; rows: number; pitch: number } {
-  if (w <= 0 || h <= 0 || n <= 0) return { cols: 1, rows: Math.max(0, n), pitch: 0 };
-  let pitch = Math.min(maxPitch, Math.sqrt((w * h) / n));
-  while (pitch > 0.5 && Math.floor(w / pitch) * Math.floor(h / pitch) < n) pitch *= 0.98;
+  if (!Number.isSafeInteger(n) || !Number.isFinite(w) || !Number.isFinite(h) || !Number.isFinite(maxPitch)) throw new RangeError('invalid pile grid size');
+  if (w <= 0 || h <= 0 || n <= 0 || maxPitch <= 0) return { cols: 1, rows: Math.max(0, n), pitch: 0 };
+  let pitch = Math.min(maxPitch, w, h, Math.sqrt(w / n) * Math.sqrt(h));
+  while (pitch > 0 && Math.floor(w / pitch) * Math.floor(h / pitch) < n) pitch *= 0.98;
+  if (pitch === 0) return { cols: 1, rows: n, pitch: 0 };
   const cols = Math.max(1, Math.floor(w / pitch));
   return { cols, rows: Math.ceil(n / cols), pitch };
 }
@@ -105,14 +119,15 @@ export function ketText(t: number): string {
 /** What the slider says to a screen reader. */
 export const sliderText = (t: number): string => {
   const name = nameOf(t);
-  return name ? `${t} degrees, the state ${name}` : `${t} degrees, the state ${ketText(t)}`;
+  return name ? `${t} degrees, the state ${name}` : `${t} degrees, the state approximately ${ketText(t)}`;
 };
 
 /** Odds in words: "always 0", or "0 with chance 50%, 1 with chance 50%". */
 export function oddsText(p: number[], a: string, b: string): string {
-  if (p[0] >= 1) return `always ${a}`;
-  if (p[1] >= 1) return `always ${b}`;
-  return `${a} with chance ${pct(p[0])}, ${b} with chance ${pct(p[1])}`;
+  if (p[1] === 0) return `always ${a}`;
+  if (p[0] === 0) return `always ${b}`;
+  const percent = (x: number) => x >= 1 ? '>99.9%' : pct(x);
+  return `${a} with chance ${percent(p[0])}, ${b} with chance ${percent(p[1])}`;
 }
 
 /** Plural counts: "1 zero", "52 zeros". */
@@ -124,17 +139,17 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
  */
 export function readout(t: number, counts: Record<Cell, number>, n = SHOTS): string {
   const v = view(t), name = nameOf(t);
-  const start = name ? `Start state ${name}.` : `Start state ${ketText(t)}, a state with real amplitudes.`;
+  const start = name ? `Start state ${name}.` : `Start state approximately ${ketText(t)}, a state with real amplitudes.`;
   const parts = [
     start,
-    `Before the gate: Z measurement, ${oddsText(v.odds.zBefore, '0', '1')}. X measurement, ${oddsText(v.odds.xBefore, '+', '−')}.`,
-    `After one H: Z measurement, ${oddsText(v.odds.zAfter, '0', '1')}. X measurement, ${oddsText(v.odds.xAfter, '+', '−')}.`,
+    `Ideal odds before the gate: Z measurement, ${oddsText(v.odds.zBefore, '0', '1')}. X measurement, ${oddsText(v.odds.xBefore, '+', '−')}.`,
+    `Ideal odds after one H: Z measurement, ${oddsText(v.odds.zAfter, '0', '1')}. X measurement, ${oddsText(v.odds.xAfter, '+', '−')}.`,
   ];
   if (onMirror(t)) parts.push('This state sits on the mirror line, so H leaves it as it is, up to a global sign. The two measurements already give the same odds.');
   else parts.push('H swapped the odds of the two measurements.');
-  parts.push('A second H takes the qubit back to the start state.');
+  parts.push('A second H, without an intervening measurement, takes the qubit back to the start state.');
   parts.push(
-    `This batch, ${n} copies in each pile. Before: Z ${count(counts.zBefore, 'zero', 'zeros')} and ${count(n - counts.zBefore, 'one', 'ones')}, X ${count(counts.xBefore, 'plus', 'pluses')} and ${count(n - counts.xBefore, 'minus', 'minuses')}.` +
+    `This simulated batch, ${n} copies in each pile. Before: Z ${count(counts.zBefore, 'zero', 'zeros')} and ${count(n - counts.zBefore, 'one', 'ones')}, X ${count(counts.xBefore, 'plus', 'pluses')} and ${count(n - counts.xBefore, 'minus', 'minuses')}.` +
     ` After: Z ${count(counts.zAfter, 'zero', 'zeros')} and ${count(n - counts.zAfter, 'one', 'ones')}, X ${count(counts.xAfter, 'plus', 'pluses')} and ${count(n - counts.xAfter, 'minus', 'minuses')}.`,
   );
   return parts.join(' ');

@@ -291,3 +291,20 @@ test('verdict text names the start state, the rule and the ebits', () => {
 });
 
 test("Guess: Bell to 90/10 is allowed by the first cumulative weight",()=>{assert.equal(L.guess.choices[L.guess.answer],"Yes");assert.ok(0.5<=0.9);});
+
+test('rank mismatch is forbidden even for a nonzero Schmidt weight below the old float-dust threshold', () => {
+  const eps=2**-40;
+  assert.equal(L.canConvert([1], [1-eps, eps]), false);
+  assert.notEqual(L.protocol([1-eps, eps], [1]), null);
+  const br=L.protocol([1-eps, eps], [1])!;
+  assert.equal(br.length,2);
+  assert.ok(br.some(b => Math.abs(b.p/eps - 1) < 1e-12));
+  for(let i=0;i<4;i++) close(sum(br.map(b=>b.m[i]**2)),1,1e-12);
+  assert.throws(()=>L.canConvert([1.1, -0.1], [1]), RangeError);
+});
+test('zero-success filter cannot normalize an impossible branch', () => {
+  const f=L.filter([1,0],[0,1]);
+  assert.deepEqual(f.p,[0,1]);
+  assert.deepEqual(f.post,[[0,0],[1,0]]);
+  assert.equal(L.guess.choices[L.guess.answer], 'Yes'); // Bell weights 1/2 ≤ 9/10
+});

@@ -77,7 +77,7 @@ const choices: [Kind, string][] = [
   </dl>
 
   <p class="tool-readout" aria-live="polite">{readout(kind, state, 0, 0, [0, 0, 0, 0])}</p>
-  <p class="note">A simulation of ideal, noise-free qubits. Each result is a Born rule draw from your browser's random numbers. Turning a basis by θ makes result 0 the state cos θ|0⟩ + sin θ|1⟩ and result 1 the state −sin θ|0⟩ + cos θ|1⟩. That is a turn of 2θ on the Bloch sphere, in one plane only. So the tool reaches real states and these real bases only. A state with complex amplitudes can need complex bases, which are not here. Turn one basis by 90° and its two results swap names: "agree" becomes "differ". With equal coefficients, as in the Bell pair, every turn of A works, as long as B is turned the same way.</p>
+  <p class="note">A simulation of ideal, noise-free qubits. Numbers are rounded for display. The numerical decomposition and dot products treat relative cancellation within 32 machine epsilons as zero; exact rank and exact zero probabilities are mathematical properties, not facts established by a finite sample. Each result is a Born rule draw from your browser's random numbers. Turning a basis by θ makes result 0 the state cos θ|0⟩ + sin θ|1⟩ and result 1 the state −sin θ|0⟩ + cos θ|1⟩. That is a turn of 2θ on the Bloch sphere, in one plane only. So the tool reaches real states and these real bases only. A state with complex amplitudes can need complex bases, which are not here. Turn one basis by 90° and its two results swap names: "agree" becomes "differ". With equal coefficients, as in the Bell pair, every turn of A works, as long as B is turned the same way.</p>
 </qce-schmidt-bases>
 
 <script>

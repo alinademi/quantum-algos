@@ -58,7 +58,7 @@ const rows = [
 
   <p class="tool-readout" aria-live="polite">Start state |0⟩. Pick a preset, move the slider or press New batch of shots to read out the odds and the counts.</p>
   <p class="key">The circle is a picture of the qubit, not something you can measure: a slice of the Bloch sphere through |0⟩ (top), |+⟩ (right), |1⟩ (bottom) and |−⟩ (left). The higher the point, the likelier a 0 in a Z measurement. The further right, the likelier a + in an X measurement. This tool reaches only states with real amplitudes, which sit on this circle. H works on every state: it sends the Bloch point (x, y, z) to (z, −y, x), which on this circle is a flip across the mirror line.</p>
-  <p class="key">Each dot is one fresh copy of an ideal qubit, measured once, with Born rule odds. Blue dots (left pile) gave the first answer, grey dots (right pile) the second. The dashed line on each pile marks the Born rule prediction for 100 copies. Each copy keeps its own random draw, so a dot flips only when the odds pass it. Each pile is its own batch of fresh copies, so two piles with the same odds can still differ in their counts.</p>
+  <p class="key">Each dot is a simulated measurement on one fresh ideal qubit, with Born rule odds. The ideal percentages and displayed amplitudes are rounded. Blue dots (left pile) gave the first answer, grey dots (right pile) the second. The dashed line on each pile marks the Born rule prediction for 100 copies. Each copy keeps its own random draw, so a dot flips only when the odds pass it. Each pile is its own batch of fresh copies, so two piles with the same odds can still differ in their counts.</p>
 </qce-hadamard-mirror>
 
 <script>

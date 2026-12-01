@@ -3,7 +3,7 @@ description: "What does the Hadamard gate do? It turns |0⟩ into |+⟩ and back
 answer: "The Hadamard gate (H) is a one-qubit gate that turns |0⟩ into |+⟩ and |1⟩ into |−⟩, and turns them back. It swaps the Z basis (0 or 1) with the X basis (+ or −), so a Z measurement after H gives the odds an X measurement would have given before it."
 myth:
   claim: "A Hadamard gate just makes a qubit random, like a coin flip."
-  truth: "A gate is reversible. Started as 0, one H gives equal amplitudes for 0 and 1, so a measurement gives either with equal chance, but a second H gives 0 every time, which a coin flip could never do."
+  truth: "A gate is reversible. Started as 0, one H gives equal amplitudes for 0 and 1, so a measurement gives either with equal chance, but applying a second H without measuring in between gives 0 every time. Two independent fair coin flips do not have this property."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -17,7 +17,7 @@ Picture a qubit as an arrow. Up means |0⟩, down means |1⟩, right means |+⟩
 
 You can ask an arrow two questions: "up or down?" and "left or right?". The up arrow answers "up" every time. Asked "left or right?", it gives either answer with equal chance.
 
-A Hadamard gate (H) flips the arrow over a diagonal mirror. Up goes to right, down goes to left, and the other way back. So the qubit that started as 0 now answers "right" every time, and "up or down?" gives either answer with equal chance. H swaps the two questions. Flip again and the arrow points up once more.
+For arrows in this flat circle, a Hadamard gate (H) flips the arrow over a diagonal mirror. In the full three-dimensional picture it is a half turn about that diagonal. Up goes to right, down goes to left, and the other way back. So the qubit that started as 0 now answers "right" every time, and "up or down?" gives either answer with equal chance. H swaps the two questions. Flip again without measuring in between and the arrow points up once more.
 
 The picture breaks here: a qubit does not point anywhere in space. The arrow draws two amplitudes, and H adds and subtracts them. Amplitudes can cancel, which an arrow cannot show.
 
@@ -27,9 +27,9 @@ The picture breaks here: a qubit does not point anywhere in space. The arrow dra
 
 A qubit has two amplitudes, one for 0 and one for 1. A Hadamard gate (H) adds them to make the new amplitude for 0, subtracts them to make the new amplitude for 1, and divides both by √2 (about 1.41).
 
-Started as 0, the amplitudes are 1 and 0, and H gives 1/√2 and 1/√2 (about 0.71 each): the state |+⟩. Started as 1, H gives 1/√2 and −1/√2: the state |−⟩. Either way the two amplitudes have the same size, so a measurement gives 0 or 1 with equal chance.
+Started as 0, the amplitudes are 1 and 0, and H gives 1/√2 and 1/√2 (about 0.71 each): the state |+⟩. Started as 1, H gives 1/√2 and −1/√2: the state |−⟩. Either way the two amplitudes have the same size, so a Z measurement gives 0 or 1 with equal chance.
 
-Apply H to |+⟩: adding gives (1/√2 + 1/√2) / √2 = 1, and subtracting gives 0. So H turns |+⟩ back into |0⟩, and |−⟩ into |1⟩. Two H gates in a row do nothing.
+Apply H to |+⟩: adding gives (1/√2 + 1/√2) / √2 = 1, and subtracting gives 0. So H turns |+⟩ back into |0⟩, and |−⟩ into |1⟩. Two H gates in a row with no intervening measurement return the original state.
 
 The Z basis asks "0 or 1?" and the X basis asks "+ or −?". H swaps them: a Z measurement after H gives the odds an X measurement would have given before it. So H, then a measurement, tells |+⟩ and |−⟩ apart.
 
@@ -43,7 +43,7 @@ $$
 H = |{+}\rangle\langle 0| + |{-}\rangle\langle 1| = \tfrac{X + Z}{\sqrt{2}},
 $$
 
-so $H(a|0\rangle + b|1\rangle) = \tfrac{a+b}{\sqrt{2}}|0\rangle + \tfrac{a-b}{\sqrt{2}}|1\rangle$. It is unitary and $H = H^\dagger$, so $H^2 = I$. Started as $|0\rangle$, two Hadamard gates give $|0\rangle$ with certainty: in $H|{+}\rangle$ the two contributions to the amplitude for $|1\rangle$, $+\tfrac{1}{2}$ and $-\tfrac{1}{2}$, cancel.
+so $H(a|0\rangle + b|1\rangle) = \tfrac{a+b}{\sqrt{2}}|0\rangle + \tfrac{a-b}{\sqrt{2}}|1\rangle$. It is unitary and $H = H^\dagger$, so $H^2 = I$. Started as $|0\rangle$, two Hadamard gates with no intervening measurement give $|0\rangle$ with certainty: in $H|{+}\rangle$ the two contributions to the amplitude for $|1\rangle$, $+\tfrac{1}{2}$ and $-\tfrac{1}{2}$, cancel.
 
 H swaps the Z and X bases. $H|0\rangle = |{+}\rangle$, $H|1\rangle = |{-}\rangle$, $H|{+}\rangle = |0\rangle$, $H|{-}\rangle = |1\rangle$, and $HZH = X$, $HXH = Z$, $HYH = -Y$. For every $|\psi\rangle$,
 

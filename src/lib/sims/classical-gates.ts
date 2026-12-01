@@ -1,5 +1,7 @@
+import { makeGuess } from '../guess.ts';
 import { choice, details, row, type Lab } from './gate-lab.ts';
 export const boolean = (name: string, a: number, b: number): number => {
+  if ((a !== 0 && a !== 1) || (name !== 'NOT' && b !== 0 && b !== 1)) throw new RangeError('Boolean gate inputs must be bits');
   if (name === 'NOT') return a ^ 1;
   if (name === 'AND') return a & b;
   if (name === 'OR') return a | b;
@@ -15,7 +17,8 @@ export function nandTrace(name: string, a: number, b: number) {
   if (name === 'AND') { const t=n(a,b);return n(t,t); }
   if (name === 'OR') return n(n(a,a), n(b,b));
   if (name === 'XOR') { const t = n(a,b); return n(n(a,t), n(b,t)); }
-  return n(a,b);
+  if (name === 'NAND') return n(a,b);
+  throw Error('unknown Boolean gate');
   };
   return {out:evaluate(),trace};
 }
@@ -28,3 +31,10 @@ export const lab: Lab = {
     details('NAND only','The same result, calculated using only NAND gates in order.',[...nandTrace(gate,+a,+b).trace.map((t,i)=>row('Gate '+(i+1),'NAND('+t.a+', '+t.b+') = '+t.out)),row('Output',viaNand(gate,+a,+b))])
   ],
 };
+
+export const guess = makeGuess({
+  question: 'What does NAND output if both input bits are 1?',
+  choices: ['0', '1', 'It depends on the last output'],
+  answer: ['0', '1'].indexOf(String(boolean('NAND', 1, 1))),
+  why: 'Set the gate to NAND and both inputs to 1. AND gives 1 and NAND flips that result.',
+});

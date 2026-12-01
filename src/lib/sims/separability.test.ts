@@ -501,13 +501,13 @@ test('measuredText: a reading below 0 by less than two wobbles says luck could d
   const four = { x: [[0, 0], [0, 0], [0, 0], [0, 1]], y: [[0, 1], [0, 1], [0, 1], [0, 0]], z: [[0, 0], [0, 0], [0, 0], [0, 1]] } as Record<s.Basis, s.Pair[]>;
   const t = s.measuredText(r, four);
   assert.match(t, /reads −0\.13, with an approximate error bar of about 0\.20/); // -0.125 rounds to -0.13 (0.125 is exact in binary)
-  assert.match(t, /by less than two error bars: luck could do this/);
+  assert.match(t, /by at most two error bars: luck could do this/);
   // Fifty pairs a setting at 60%: correlations 0.6, -0.6, 0.6 measured as 0.6, -0.6, 0.6, so W = -0.2, wobble 0.049.
   const agree = (n: number, k: number): s.Pair[] => Array.from({ length: n }, (_, i) => (i < k ? [0, 0] : [0, 1]) as s.Pair);
   const strong = { x: agree(50, 40), y: agree(50, 10), z: agree(50, 40) };
   const u = s.measuredText(s.rho('white', 0.6, 0), strong);
   assert.match(u, /From 150 measured pairs the witness reads −0\.20, with an approximate error bar of about 0\.05/);
-  assert.match(u, /by more than two error bars.*normal approximation.*about 1 time in 40.*point to entangled.*not a proof/);
+  assert.match(u, /by more than two error bars.*point to entangled.*not a proof/);
 });
 
 test('measuredText: the error bar is labelled simulation-only and approximate, never exact', () => {
@@ -516,7 +516,7 @@ test('measuredText: the error bar is labelled simulation-only and approximate, n
   assert.match(t, /approximate error bar/);
   assert.match(t, /simulation only/);
   assert.match(t, /true correlations, which a real experiment does not know/);
-  assert.match(t, /normal approximation/);
+  assert.match(t, /not a proof or a calibrated significance test/);
   assert.doesNotMatch(t, /luck alone does that about 1 time in 40, so the shots say/);
 });
 
@@ -532,4 +532,22 @@ test('report: starts with the start state, then PPT, witness and shots', () => {
   assert.match(twisted, /RY\(120°\)/);
   assert.match(twisted, /smallest eigenvalue of ρ\^Γ is −0\.20/); // unchanged by the gate on B
   assert.match(twisted, /says nothing, yet the state is entangled/);
+});
+
+
+test('audit: product recipe never claims an NPT state near the analytical threshold', () => {
+  assert.equal(s.recipe('white',1/3+1e-10,0), null);
+  assert.equal(s.recipe('coin',1e-10,0), null);
+  const rec = s.recipe('white',1e-10,0)!;
+  assert.ok(rec.some(p => p.w > 0 && p.w < 1e-9));
+  close(sum(rec.map(p=>p.w)),1,1e-14);
+  closeM(s.mixture(rec),s.rho('white',1e-10,0),1e-14);
+  assert.equal(s.isPpt(s.rho('coin',1e-10,0)),false);
+  assert.equal(s.isPpt(s.rho('white',1/3+1e-10,0)),false);
+});
+
+test('audit: Guess independent from eigenvalue -0.05 and singlet orthogonality', () => {
+  assert.equal(s.guess.choices[s.guess.answer], 'Only PPT');
+  close(s.smallestPpt(s.rho('white',0.4,180)),-0.05);
+  close(s.witness(s.rho('white',0.4,180)),0.35);
 });

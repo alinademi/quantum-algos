@@ -1,9 +1,9 @@
 ---
-import { shotSizes } from '../../lib/sims/shots.ts';
+import { shotSizes, shotAngles } from '../../lib/sims/shots.ts';
 ---
 <qce-shot-noise-study class="tool">
   <div class="tool-controls controls">
-    <label>RY angle from |0⟩ <select data-angle><option>90</option><option>30</option><option>60</option><option>120</option><option>0</option><option>180</option></select></label>
+    <label>RY angle from |0⟩ (degrees) <select data-angle>{shotAngles.map(a=><option value={a}>{a}</option>)}</select></label>
     <label>Show one batch of <select data-size>{shotSizes.map(n=><option value={n}>{n}</option>)}</select> shots</label>
     <button class="btn btn-sm" type="button" data-run>Run 64 batches at each size</button>
   </div>
@@ -13,7 +13,7 @@ import { shotSizes } from '../../lib/sims/shots.ts';
   <canvas data-batches aria-hidden="true"></canvas>
   <dl data-table></dl>
   <p class="tool-readout" aria-live="polite"></p>
-  <p class="note">Each dot is a fresh measurement, grouped by its result. The second picture uses the same 0-to-1 axis for every batch size; its dashed line is the exact probability. The table reports the root mean square error of 64 separate batches and the exact predicted standard error. They need not agree perfectly. Every run starts from a fresh reset; hardware noise is not modeled.</p>
+  <p class="note">Each dot is a fresh measurement, grouped by its result. The second picture uses the same 0-to-1 axis for every batch size; its dashed line is the ideal model probability. The table reports the root mean square error of 64 separate batches about the true probability and the predicted standard error (numbers rounded). They need not agree perfectly. Every simulated shot starts from the same ideal preparation; hardware noise is not modeled.</p>
 </qce-shot-noise-study>
 <script>
   import { shotStudy } from '../../lib/sims/shots.ts';

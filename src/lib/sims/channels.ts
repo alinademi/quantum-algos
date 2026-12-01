@@ -3,7 +3,7 @@
 // that must still give a density matrix when it acts on one part of a larger system; transposition is the simplest
 // linear map that fails this) and "Channel representations: Kraus representations" (Phi(rho) = sum_k A_k rho A_k^dagger,
 // trace preserving exactly when sum_k A_k^dagger A_k = I, at most n*m operators; the Choi matrix is the channel applied to
-// half of a maximally entangled pair). Wilde, Quantum Information Theory, 4.4.1 and 4.7. Nielsen and Chuang, 8.2.
+// half of a maximally entangled pair). Wilde, Quantum Information Theory (free author preprint), 4.4.1.
 // Conventions (as in quantum.ts):
 // - One qubit. Bloch vector (x, y, z): z = +1 is |0>. The tool draws the x-z plane only, so a point is (x, z).
 // - The start state is cos(theta/2)|0> + sin(theta/2)|1>, whole degrees: real amplitudes, Bloch point (sin theta, 0, cos theta).
@@ -12,11 +12,12 @@
 //   Door k "fires" with chance p_k = <psi|K_k^dagger K_k|psi> and leaves the state K_k|psi> / sqrt(p_k). The channel only fixes
 //   the average of these jumps; a different Kraus set for the same channel gives different jumps with the same average.
 //   So a Kraus label is not one physical event. A channel (nothing picked out) is CPTP: sum K†K = I.
-//   The "drop left out" map is one kept branch: completely positive, trace-nonincreasing, not a channel. The state shown for it
+//   The "drop left out" map is one kept branch: completely positive, trace-nonincreasing, not a channel when γ > 0. The state shown for it
 //   is that branch divided by its trace, which is not linear in the input; nothing is shown when the trace is 0.
 // - The pair test: (E tensor id) applied to (|00> + |11>)/sqrt2, E on qubit 0, qubit 1 untouched. Index 2a + b.
-//   The result is a valid state only when E is completely positive. Its trace is 1 only when E preserves trace.
-import { c, add, mul, scale, conj, norm2, normalize, matMul, matVec, dagger, fromBloch, I, X, Y, Z, RY, type C, type Matrix, type State } from '../quantum.ts';
+//   The result is positive semidefinite iff E is completely positive. A channel also preserves trace on all inputs.
+import { makeGuess } from '../guess.ts';
+import { c, add, mul, scale, conj, norm2, normalize, matMul, matVec, dagger, fromBloch, I, X, Y, Z, type C, type Matrix, type State } from '../quantum.ts';
 import { pct } from '../draw.ts';
 
 export type Kind = 'gate' | 'flip' | 'damp' | 'shrink' | 'drop';
@@ -40,9 +41,6 @@ export const CHANNELS: Record<Kind, { name: string; slider: string; min: number;
 };
 
 const DEG = Math.PI / 180;
-// Float dust: cos(90 deg) is 6e-17, not 0. Below this a number counts as exactly 0.
-const DUST = 1e-12;
-const clean = (x: number) => (Math.abs(x) < DUST ? 0 : x);
 const SUB = ['₀', '₁', '₂', '₃'];
 const S = (m: number[][]): Matrix => m.map((r) => r.map((x) => c(x)));
 
@@ -76,9 +74,17 @@ export const pointText = (p: Pt): string => `(${num(p[0])}, ${num(p[1])})`;
 // ---- Start state
 
 /** cos(theta/2)|0> + sin(theta/2)|1> at whole-degree theta. */
-export const startKet = (theta: number): State => fromBloch(theta * DEG, 0).map((z) => c(clean(z.re), clean(z.im)));
+export function startKet(theta: number): State {
+  if (!Number.isFinite(theta)) throw new RangeError('channels: finite angle required');
+  if (theta === 90) return [c(Math.SQRT1_2), c(Math.SQRT1_2)];
+  if (theta === 270) return [c(-Math.SQRT1_2), c(Math.SQRT1_2)];
+  if (theta % 360 === 0) return [c(Math.cos(theta * DEG / 2) < 0 ? -1 : 1), c(0)];
+  if (theta % 360 === 180 || theta % 360 === -180)
+    return [c(0), c(Math.sin(theta * DEG / 2) < 0 ? -1 : 1)];
+  return fromBloch(theta * DEG, 0);
+}
 /** Its point (x, z) on the unit circle. */
-export const startPoint = (theta: number): Pt => [clean(Math.sin(theta * DEG)), clean(Math.cos(theta * DEG))];
+export const startPoint = (theta: number): Pt => pointOf(outer(startKet(theta)))!;
 /** "Started as 0, then an RY turn of 90°" and the state it makes. */
 export function startText(theta: number): string {
   const name = ({ 0: '|0⟩', 90: '|+⟩', 180: '|1⟩', 270: '|−⟩' } as Record<number, string>)[theta];
@@ -88,7 +94,10 @@ export function startText(theta: number): string {
 
 // ---- The channels
 
-const WEIGHT_LOW = -1 / 3;
+function validValue(kind: Kind, v: number): void {
+  if (!Number.isFinite(v) || (kind !== 'gate' && (v < CHANNELS[kind].min || v > CHANNELS[kind].max)))
+    throw new RangeError('channels: parameter outside supported range');
+}
 
 /** The Pauli weights of "scale by lambda": rho goes to w_I rho + w_P (X rho X + Y rho Y + Z rho Z). */
 export const shrinkWeights = (lambda: number): { identity: number; pauli: number } => ({ identity: (1 + 3 * lambda) / 4, pauli: (1 - lambda) / 4 });
@@ -98,11 +107,12 @@ export const shrinkWeights = (lambda: number): { identity: number; pauli: number
  * Operators with weight 0 are left out. Null when no set of operators gives the map: scale factors below −1/3.
  */
 export function krausOps(kind: Kind, v: number): Op[] | null {
+  validValue(kind, v);
   const p = v / 100;
   const list = (items: [Matrix, string, number][]): Op[] =>
     items.filter(([, , w]) => w > 0).map(([m, text], k) => ({ name: 'K' + SUB[k], m, text }));
   switch (kind) {
-    case 'gate': return [{ name: 'K₀', m: RY(v * DEG).map((r) => r.map((z) => c(clean(z.re), clean(z.im)))), text: `RY(${v}°)` }];
+    case 'gate': { const [a,b] = startKet(v); return [{ name: 'K₀', m: S([[a.re, -b.re], [b.re, a.re]]), text: `RY(${v}°)` }]; }
     case 'flip': return list([[mScale(I, Math.sqrt(1 - p)), `√${w3(1 - p)} · I`, 1 - p], [mScale(X, Math.sqrt(p)), `√${w3(p)} · X`, p]]);
     case 'damp': return list([
       [S([[1, 0], [0, Math.sqrt(1 - p)]]), `diag(1, √${w3(1 - p)})`, 1],
@@ -122,10 +132,11 @@ export function krausOps(kind: Kind, v: number): Op[] | null {
 export function completeness(ops: Op[]): Matrix {
   return ops.reduce((t, o) => mAdd(t, matMul(dagger(o.m), o.m)), zeros(2));
 }
-export const keepsTrace = (ops: Op[]): boolean => gap(completeness(ops), I) < 1e-9;
+export const keepsTrace = (ops: Op[]): boolean => gap(completeness(ops), I) <= 8 * Number.EPSILON;
 
 /** The map on any 2x2 matrix M (not only density matrices). Linear. */
 export function applyMap(kind: Kind, v: number, m: Matrix): Matrix {
+  validValue(kind, v);
   if (kind === 'shrink') {
     const l = v / 100;
     // lambda M + (1 − lambda) tr(M) I/2: the Bloch vector is scaled by lambda, the trace is kept.
@@ -140,8 +151,8 @@ export function applyMap(kind: Kind, v: number, m: Matrix): Matrix {
 /** The point (x, z) of a 2x2 matrix with trace t > 0: its Bloch vector. Null when nothing is left. */
 export function pointOf(rho: Matrix): Pt | null {
   const t = trace(rho);
-  if (t < DUST) return null;
-  return [clean((2 * rho[0][1].re) / t), clean((rho[0][0].re - rho[1][1].re) / t)];
+  if (!(t > 0)) return null;
+  return [(2 * rho[0][1].re) / t, (rho[0][0].re - rho[1][1].re) / t];
 }
 
 /** What comes out for a start state: the matrix (trace 1 for a channel that keeps trace), its trace, and its point. */
@@ -167,16 +178,21 @@ export function jumps(kind: Kind, v: number, theta: number): Jump[] {
   const out: Jump[] = [];
   ops.forEach((o, k) => {
     const out_ = matVec(o.m, psi), p = norm2(out_);
-    if (p > DUST) out.push({ k, p, point: pointOf(outer(normalize(out_)))! });
+    if (p > 0) out.push({ k, p, point: pointOf(outer(normalize(out_)))! });
   });
   return out;
 }
 /** Chance that no operator fires and the shot is lost: 1 minus the chances, 0 when the operators keep trace. */
-export const lostChance = (js: Jump[]): number => clean(1 - js.reduce((t, j) => t + j.p, 0));
+export const lostChance = (js: Jump[]): number => {
+  const deficit = 1 - js.reduce((t, j) => t + j.p, 0);
+  return deficit <= 8 * Number.EPSILON ? 0 : deficit;
+};
 
 /** One shot: u in [0, 1) picks index into js by the chances, or −1 when the shot is lost. */
 export function pick(js: Jump[], u: number): number {
-  let r = u;
+  if (!Number.isFinite(u) || u < 0 || u >= 1) throw new RangeError('channels: draw must be in [0,1)');
+  // For a trace-preserving list normalize accepted roundoff, not real loss.
+  let r = lostChance(js) === 0 ? u * js.reduce((t, j) => t + j.p, 0) : u;
   for (let i = 0; i < js.length; i++) { r -= js[i].p; if (r < 0) return i; }
   // Past every chance: a real loss only if the operators lose trace, else rounding, so keep the last door.
   return lostChance(js) > 0 || !js.length ? -1 : js.length - 1;
@@ -227,17 +243,29 @@ export function hermitianEigenvalues(m: Matrix): number[] {
     }
   }
   const all = a.map((r, i) => r[i]).sort((x, y) => y - x);
-  return all.filter((_, i) => i % 2 === 0).map(clean);
+  return all.filter((_, i) => i % 2 === 0);
 }
 
 /** The four eigenvalues of the pair after the map, largest first. A map is completely positive exactly when none is negative. */
-export const pairEigenvalues = (kind: Kind, v: number): number[] => hermitianEigenvalues(pairOutput(kind, v));
+export function pairEigenvalues(kind: Kind, v: number): number[] {
+  validValue(kind, v);
+  const p = v / 100;
+  // Exact analytic spectra of the normalized Choi matrices for the five
+  // pictured families. Keeping the signs avoids hiding a violation near −1/3.
+  switch (kind) {
+    case 'gate': return [1, 0, 0, 0];
+    case 'flip': return [Math.max(p, 1-p), Math.min(p, 1-p), 0, 0];
+    case 'damp': return [1-p/2, p/2, 0, 0];
+    case 'drop': return [1-p/2, 0, 0, 0];
+    case 'shrink': return [(1+3*p)/4, (1-p)/4, (1-p)/4, (1-p)/4].sort((a,b) => b-a);
+  }
+}
 
 export type Verdict = { low: number; sum: number; state: boolean; keeps: boolean };
-/** Is the pair's output a state? `state`: no negative eigenvalue. `keeps`: the trace is still 1. */
+/** For these five families, `state`: positive semidefinite; `keeps`: trace-preserving. Both are required for a channel. */
 export function pairVerdict(kind: Kind, v: number): Verdict {
   const e = pairEigenvalues(kind, v), low = e[e.length - 1], sum = e.reduce((t, x) => t + x, 0);
-  return { low, sum, state: low >= -1e-9, keeps: Math.abs(sum - 1) < 1e-9 };
+  return { low, sum, state: low >= 0, keeps: kind !== 'drop' || v === 0 };
 }
 
 // ---- Words
@@ -257,24 +285,24 @@ export function describe(kind: Kind, v: number, theta: number, sample?: ReturnTy
   const parts: string[] = [`${startText(theta)}. ${CHANNELS[kind].name}, ${symbol(kind)} = ${valueShort(kind, v)}.`];
 
   if (!ops) {
-    parts.push(`No set of operators gives this map, because it is not completely positive: the weight on "do nothing" would be ${num(shrinkWeights(v / 100).identity, 3)}, below 0.`);
+    parts.push(`No set of operators in Kraus form gives this map, because it is not completely positive: the weight on "do nothing" would be ${num(shrinkWeights(v / 100).identity, 3)}, below 0.`);
   } else {
     parts.push(`${ops.length === 1 ? 'One operator' : `${ops.length} operators`}: ${ops.map((o) => `${o.name} = ${o.text}`).join(', ')}.`);
     const tot = completeness(ops);
-    parts.push(keepsTrace(ops)
+    parts.push(verdict.keeps
       ? 'The sum of K†K is I, so the chances of the operators add to 1 for every start state.'
       : `The sum of K†K is diag(${num(tot[0][0].re)}, ${num(tot[1][1].re)}), not I, so this is not a channel: it is one kept branch, and shots can be lost.`);
   }
 
   if (!out.point) parts.push('Nothing survives this map for this start state.');
-  else if (ops && !keepsTrace(ops)) parts.push(`A share ${num(out.trace)} of the shots survive, and the survivors, rescaled to trace 1, sit at (x, z) = ${pointText(out.point)}.`);
+  else if (ops && !verdict.keeps) parts.push(`The ideal survival probability is ${num(out.trace)}, and the survivors, rescaled to trace 1, sit at (x, z) = ${pointText(out.point)}.`);
   else parts.push(`Out comes the point (x, z) = ${pointText(out.point)}, at distance ${num(Math.hypot(...out.point))} from the center${Math.hypot(...out.point) > 1 - 1e-9 ? ': still a pure state' : ''}.`);
 
   const eig = pairEigenvalues(kind, v);
-  parts.push(`Half of the pair (|00⟩ + |11⟩)/√2 through the same map gives eigenvalues ${eig.map((x) => num(x, 3)).join(', ')}.`);
+  parts.push(`Half of the pair (|00⟩ + |11⟩)/√2 through the same map gives eigenvalues (rounded) ${eig.map((x) => num(x, 3)).join(', ')}.`);
   parts.push(verdict.state
     ? (verdict.keeps ? 'None is negative: a state.' : `None is negative, so the map is completely positive, but they add to ${num(verdict.sum)}, not 1: the trace is not kept.`)
-    : `The lowest is negative, so the pair would predict a negative chance. No physical process does this, even though one qubit alone comes out as a state.`);
+    : `The lowest is negative, so the pair would predict an impossible negative probability. No physical process does this, even though one qubit alone comes out as a state.`);
 
   if (sample && ops) {
     const mean = sample.mean ? ` Average of the dots: (x, z) = ${pointText(sample.mean)}.` : '';
@@ -285,3 +313,10 @@ export function describe(kind: Kind, v: number, theta: number, sample?: ReturnTy
 
 /** The chance of each door as a percent, for the operator list. */
 export const chanceText = (p: number): string => pct(p);
+
+export const guess = makeGuess({
+  question: 'At the starting settings, what is the chance that the bit flip changes |0⟩ to |1⟩?',
+  choices: ['0%', '25%', '75%', '100%'],
+  answer: ['0%', '25%', '75%', '100%'].indexOf(pct(output('flip', CHANNELS.flip.start, THETA.start).rho[1][1].re)),
+  why: 'The bit-flip setting is 25%. A flip changes the starting |0⟩ to |1⟩; otherwise it remains |0⟩.'
+});

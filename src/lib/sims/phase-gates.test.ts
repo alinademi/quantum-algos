@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { guess } from './phase-gates.ts';
 import * as q from '../quantum.ts';
 import * as g from './gate-lab.ts';
 
@@ -22,4 +23,25 @@ test('the H-only comparison and explanation agree with the actual phase and star
   else if(Math.abs(after-baseline)<1e-9)assert.match(s.note,/H alone cannot/);
   else assert.match(s.note,/different standard-basis odds/);
  }
+});
+
+test('H after phase, every named start and angle, with independent closed form and exact cardinal zeros',()=>{
+  const oracle=(start:string,theta:number) => {
+    if(start==='0'||start==='1')return .5;
+    if(start==='+')return (1-Math.cos(theta))/2;
+    if(start==='−')return (1+Math.cos(theta))/2;
+    if(start==='+i')return (1+Math.sin(theta))/2;
+    return (1-Math.sin(theta))/2;
+  };
+  for(const start of g.kets)for(const gate of ['Z','S','T','P'])for(const phi of g.angles) {
+    const theta=gate==='Z'?Math.PI:gate==='S'?Math.PI/2:gate==='T'?Math.PI/4:Number(phi)*Math.PI/180;
+    const steps=run('phase-gates',{start,gate,phi}),f=steps[2].state!;
+    const got=f[1].re**2+f[1].im**2, want=oracle(start,theta);
+    close(got,want);
+    if(want===0) {assert.equal(got,0);assert.deepEqual(q.sample(q.probs(f),1,()=>1-2**-53),[1,0]);}
+    if(want===1) {assert.equal(f[0].re**2+f[0].im**2,0);assert.deepEqual(q.sample(q.probs(f),1,()=>0),[0,1]);}
+  }
+  assert.equal(guess.choices[guess.answer],'15%');
+  const t=last('phase-gates',{start:'+',gate:'T'}).state![1];
+  close(t.re*t.re+t.im*t.im,(2-Math.SQRT2)/4);
 });

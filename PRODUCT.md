@@ -22,6 +22,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Batch 05 science audit follow-up: finite-dimensional entanglement, PPT, LOCC and measurement theorems, channel and tomography assumptions, exact gate conventions, sampling error, free original references and independent regression tests. See docs/audits/batch-05.md for the pinned ledger and verification.
+
 - Batch 04 science audit follow-up: scoped entanglement classes and nonlocal games, exact finite-dimensional measurement and channel rules, interference and collapse-model limits, independent mathematical proofs, original free references, Guess activities, and independent regression tests. See docs/audits/batch-04.md for the pinned ledger and verification.
 
 - Batch 03 science audit follow-up: ideal measurement and coherence assumptions, exact impossible-outcome handling, Stern–Gerlach filtering, global-phase invariance, scoped CHSH limits, original experimental sources, prediction activities and independent regressions. See docs/audits/batch-03.md for the pinned ledger, remediation, and remaining limits.

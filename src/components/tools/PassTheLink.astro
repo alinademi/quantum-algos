@@ -42,7 +42,7 @@ const presetName: Record<number, string> = { 0: '0° Bob', 45: '45° split', 90:
       <li class="k-carol">Alice and Carol <b data-val="carol">{num(b0.carol)}</b></li>
       <li class="k-three">Three-way <b data-val="three">{num(b0.three)}</b></li>
     </ul>
-    <p class="hint">Tangle scores a pair of qubits from 0, no entanglement, to 1, a Bell pair. The bar is exact, worked out from the state, not counted from dots. Three-way is entanglement that needs all three qubits.</p>
+    <p class="hint">Tangle scores a pair of qubits from 0, no entanglement, to 1, a maximally entangled two-qubit state. The bar is model-computed, worked out from the state, not counted from dots. Three-way is entanglement that needs all three qubits.</p>
   </div>
 
   <div class="tool-controls">
@@ -70,7 +70,7 @@ const presetName: Record<number, string> = { 0: '0° Bob', 45: '45° split', 90:
   </div>
 
   <p class="key2"><span class="k-same">Matched Alice</span><span class="k-diff">differed from Alice</span></p>
-  <p class="legend">Each dot is one run: a fresh copy of the state, measured by all three. The runs take turns: one in which all three measure 0/1, the next in which all three measure +/−. A Bell pair matches in both tests, so both of its rows fill with solid dots. A plain shared list of bits matches in 0/1 only. Turn the gate or switch the state and the same runs are drawn again, so dots flip instead of being re-rolled.</p>
+  <p class="legend">Each dot is one run: a fresh copy of the state, measured by all three. The runs take turns: one in which all three measure 0/1, the next in which all three measure +/−. The Bell pair used here matches in both tests, so both of its rows fill with solid dots. A plain shared list of bits matches in 0/1 only. Turn the gate or switch the state and the same runs are drawn again, so dots flip instead of being re-rolled.</p>
 
   <p class="tool-readout" aria-live="polite">{readout(K0, D0, [])}</p>
   <p class="note">A simulation of ideal, noise-free qubits. It offers two states: the Bell pair of Alice and Bob passed on by a gate on Bob and Carol, and GHZ. Both have real amplitudes, and the tests are only 0/1 and +/−. Other three-qubit states, such as W, (|100⟩ + |010⟩ + |001⟩)/√3, obey the same limit. Each result is a Born rule draw from your browser's random numbers. The picture is Alice's tangle budget, not a drawing of the qubits.</p>

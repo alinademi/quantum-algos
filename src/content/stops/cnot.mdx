@@ -8,32 +8,38 @@ myth:
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/cnot.ts';
+import { lab, guess } from '../../lib/sims/cnot.ts';
+import Guess from '../../components/stop/Guess.astro';
 
 <Depth level="kid">
 
-Imagine two switches. The first tells a machine whether to flip the second. If the first is off, nothing changes. If the first is on, the second flips. The first switch itself is not read or changed by the classical rule. Running it twice puts both switches back where they started.
+Imagine two switches. The first tells a machine whether to flip the second. If the first is off, nothing changes. If the first is on, the second flips. The classical rule uses the value of the first switch without changing it. Running it twice puts both switches back where they started.
 
-Here is where the picture breaks: a quantum switch has a wave-like description for its possible results. Start the first in a wave with equal contributions for 0 and 1 and the second in 0, and the machine links the pair. When measured in the 0/1 test they always agree, but either pair can come out. They are linked as one quantum state, not two hidden switches.
+Here is where the picture breaks: a quantum switch has a wave-like description for its possible results. Start the first in a wave with equal contributions for 0 and 1 and the second in 0, and the machine links the pair. When measured in the 0/1 test they always agree, but either pair can come out. The two outputs agree in this test, but the pair is one quantum state, not a pair of independent copies of the first switch. A quantum control can also change even when its 0/1 odds stay the same.
 
 </Depth>
 
 <Depth level="student">
 
-CNOT is a two-qubit gate with an ordered control and target. For input 00 or 01 it does nothing; 10 becomes 11 and 11 becomes 10. The control is not measured. Apply the same gate twice and it undoes itself.
+CNOT is a two-qubit gate with an ordered control and target. For input 00 or 01 it does nothing; 10 becomes 11 and 11 becomes 10. The control is not measured and its own 0/1 measurement probabilities are unchanged, but its quantum state can change. Apply the same gate twice and it undoes itself.
 
-Prepare the control in |+⟩ and the target in |0⟩. CNOT gives a Bell state, (|00⟩ + |11⟩)/√2, which is [entangled](/learn/entanglement/). Its equal amplitudes for 00 and 11 give either result with equal chance. The two qubits no longer have separate pure states. If the target instead starts in |+⟩, nothing changes: entanglement depends on the input, not merely the gate.
+Prepare the control in |+⟩ and the target in |0⟩. CNOT gives a Bell state, (|00⟩ + |11⟩)/√2, which is [entangled](/learn/entanglement/). Its equal amplitudes for 00 and 11 give either result with equal chance. The two qubits no longer have separate pure states. If the target instead starts in |+⟩, nothing changes, and if it starts in |−⟩, the control becomes |−⟩ while the target stays |−⟩: entanglement depends on the input, not merely the gate.
 
 </Depth>
 
 <Depth level="engineer">
 
-For basis states $|a,b\rangle$, CNOT maps $|a,b\rangle\mapsto|a,a\oplus b\rangle$. It is a unitary permutation and $CX^2=I$. Reversing control and target changes the matrix.
+For basis states $|a,b\rangle$, CNOT maps $|a,b\rangle\mapsto|a,a\oplus b\rangle$. With control first and target second in the basis $|00\rangle,|01\rangle,|10\rangle,|11\rangle$, its matrix is $\operatorname{diag}(I,X)$. It is a unitary permutation and $CX^2=I$. Reversing control and target changes the matrix: for example, the reversed gate leaves $|10\rangle$ unchanged, rather than mapping it to $|11\rangle$.
 
-By linearity, starting with $|+\rangle|0\rangle$ gives $(|00\rangle+|11\rangle)/\sqrt2$, an entangled Bell state: each reduced state is $I/2$. In contrast $|+\rangle|+\rangle$ is unchanged since X has eigenvalue +1 on the target. A [multi-qubit state](/learn/multi-qubit/) cannot in general be expressed as a product. The [Pauli X gate](/learn/pauli/) is applied coherently in the control-one branch. The gate does not copy arbitrary unknown qubits.
+By linearity, starting with $|+\rangle|0\rangle$ gives $(|00\rangle+|11\rangle)/\sqrt2$, an entangled Bell state: each reduced state is $I/2$. In contrast $|+\rangle|+\rangle$ is unchanged since X has eigenvalue +1 on the target. A [multi-qubit state](/learn/multi-qubit/) cannot in general be expressed as a product. The [Pauli X gate](/learn/pauli/) is applied coherently in the control-one branch. The target $|{-}\rangle$ is an X eigenstate with eigenvalue −1, so CNOT maps $|+\rangle|{-}\rangle$ to $|{-}\rangle|{-}\rangle$: the phase is kicked back onto the control, whose 0/1 probabilities do not change.
+
+More generally for normalized product input $(a|0\rangle+b|1\rangle)(u|0\rangle+v|1\rangle)$, the output coefficients in row-major order are $(au,av,bv,bu)$. Let $M$ be the 2×2 matrix of these coefficients. For any normalized pure two-qubit state, the reduced state is $MM^\dagger$, with trace 1 and determinant $|\det M|^2$. A pure bipartite state is product exactly when $M$ has rank 1, i.e. $\det M=0$. The lab's pure-state concurrence $C=2|\det M|=2|ab(u^2-v^2)|$ ranges from 0 (product) to 1 (maximally entangled), since the two nonnegative reduced eigenvalues sum to 1. Thus CNOT entangles this product input exactly if $a,b\ne0$ and the target is not an X eigenstate ($u\ne\pm v$). The lab uses a finite set of pure inputs and a numerical zero tolerance of $10^{-10}$.
+
+The gate does not copy arbitrary unknown qubits: the Bell-state output for $|+\rangle|0\rangle$ is not $|+\rangle|+\rangle$.
 
 </Depth>
 
 <Lab title="Control a flip" intro="Start with |+⟩ and |0⟩: compare concurrence 1 after one CNOT with 0 after two." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <GateLab id="cnot" lab={lab} />
 </Lab>

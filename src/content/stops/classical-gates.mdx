@@ -7,14 +7,15 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/classical-gates.ts';
+import { lab, guess } from '../../lib/sims/classical-gates.ts';
 
 <Depth level="kid">
 
 Picture two switches and a lamp. One rule lights the lamp only when both switches are on. Another lights it when at least one is on. A third lights it when the two switches disagree. You can also make a rule that flips a single switch's answer, and one that lights the lamp unless both switches are on.
 
-The last rule is special. Give it the same switch twice and it flips the answer. Combine several copies and you can build all the other rules, and any finite rule about bits. The picture breaks because the same bit may be fed into more than one gate without needing two physical switches. Real circuits use signals to carry those bits.
+The last rule is special. Give it the same switch twice and it flips the answer. Combine several copies and you can build all the other rules, and any rule with at least one input bit. The picture breaks because the same bit may be fed into more than one gate without needing two physical switches. Real circuits use signals to carry those bits.
 
 </Depth>
 
@@ -22,18 +23,19 @@ The last rule is special. Give it the same switch twice and it flips the answer.
 
 A [bit](/learn/binary/) is 0 or 1. NOT flips a bit. AND gives 1 only for 11. OR gives 1 for 01, 10 or 11. XOR gives 1 for 01 or 10. NAND is the opposite of AND, so it gives 0 only for 11.
 
-NAND alone can build every Boolean function. NOT(a) is NAND(a,a). AND(a,b) is NOT(NAND(a,b)). OR(a,b) is NAND(NOT(a),NOT(b)). Since NOT and AND can build every Boolean function, so can NAND. XOR needs four NAND operations in one common construction. Try the truth table, then follow the NAND steps for the same input.
+NAND alone can build every Boolean function of one or more input bits, with wires allowed to feed more than one gate. NOT(a) is NAND(a,a). AND(a,b) is NOT(NAND(a,b)). OR(a,b) is NAND(NOT(a),NOT(b)). Since NOT and AND can build every Boolean function, so can NAND. One common XOR construction uses four NAND gates. Try the truth table, then follow the NAND steps for the same input.
 
 </Depth>
 
 <Depth level="engineer">
 
-For bits $a,b$, AND is $ab$, OR is $a+b-ab$, XOR is $(a+b)\bmod2$, and NAND is $1-ab$. NOT is $1-a$. NAND is functionally complete: NOT and AND can be expressed with NAND, and any truth table can be expressed as an OR of ANDs of literals (using NOT for negated inputs). By De Morgan's law OR can be built from NOT and AND.
+For bits $a,b$, AND is $ab$, OR is $a+b-ab$, XOR is $(a+b)\bmod2$, and NAND is $1-ab$. NOT is $1-a$. NAND is functionally complete: NOT and AND can be expressed with NAND, and any truth table on one or more input bits can be expressed as an OR of ANDs of literals (using NOT for negated inputs). Constant 0 is $a\land\neg a$ and constant 1 is its negation; zero-input functions require a source of constants. By De Morgan's law OR can be built from NOT and AND.
 
-AND, OR, XOR and NAND map more than one input pair to the same output. They discard information if only their output is kept. NOT is a bijection. An ideal quantum gate must be a unitary map on its full input space, so irreversible Boolean operations need a reversible embedding, as in [Toffoli](/learn/toffoli/).
+AND, OR, XOR and NAND map more than one input pair to the same output. They discard information if only their output is kept. NOT is a bijection. An ideal quantum gate must be a unitary map on its full input space, so irreversible Boolean operations need a reversible embedding. For any Boolean function $f$, the map $(a,b,t)\mapsto(a,b,t\oplus f(a,b))$ is its own inverse, since applying the same XOR twice restores $t$, as in [Toffoli](/learn/toffoli/) for AND.
 
 </Depth>
 
 <Lab title="Build a truth table" intro="Change the input bits and verify the same output using only NAND." model="Classical demo">
+  <Guess {...guess} />
   <GateLab id="classical-gates" lab={lab} />
 </Lab>

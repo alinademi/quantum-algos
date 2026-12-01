@@ -13,7 +13,7 @@ const { pauli = false } = Astro.props;
   </div>
   <canvas aria-hidden="true"></canvas>
   <p class="tool-readout" aria-live="polite"></p>
-  <p class="note">The spheres are diagrams of the starting and selected Bloch vectors, not measurements. The dots below the result are one measurement each, grouped by the outcome. Global phase is not visible on a Bloch sphere.</p>
+  <p class="note">The spheres are diagrams of the starting and selected Bloch vectors, not measurements. The dots below the result are simulated standard-basis measurements of fresh copies, grouped by outcome. The displayed amplitudes, Bloch coordinates and ideal Z odds are rounded. Global phase is not visible on a Bloch sphere.</p>
 </qce-bloch-gate-study>
 <script>
   import { lab as pauli } from '../../lib/sims/pauli.ts';
@@ -55,7 +55,7 @@ const { pauli = false } = Astro.props;
       };
       const update=(announce:boolean)=>{
         steps=data();counts=sample(probs(steps[+step.value].state!),100,Math.random);if(angle)this.querySelector('[data-degrees]')!.textContent=angle.value+'°';
-        if(announce){const current=steps[+step.value].state!,[x,y,z]=bloch(current).map(n=>Math.abs(n)<1e-10?'0':n.toFixed(3));const odds=probs(current),first=isPauli?axis.value+' (half turn)':'R'+axis.value+'('+angle!.value+'°)',action=step.value==='1'?first:first+' then '+(isPauli?(follow!.value==='Hadamard'?'H':axis.value):'R'+axis.value+'('+(-Number(angle!.value))+'°)');$('.tool-readout').textContent='Started as |'+start.value+'⟩, after '+action+': amplitudes ('+current.map(complex).join(', ')+'), Bloch ('+x+', '+y+', '+z+'). Exact odds of 1: '+pct(odds[1])+'. 100 shots: '+counts[0]+' zeros, '+counts[1]+' ones.';}
+        if(announce){const current=steps[+step.value].state!,[x,y,z]=bloch(current).map(n=>Math.abs(n)<1e-10?'0':n.toFixed(3));const odds=probs(current),first=isPauli?axis.value+' (half turn)':'R'+axis.value+'('+angle!.value+'°)',action=step.value==='1'?first:first+' then '+(isPauli?(follow!.value==='Hadamard'?'H':axis.value):'R'+axis.value+'('+(-Number(angle!.value))+'°)');$('.tool-readout').textContent='Started as |'+start.value+'⟩, after '+action+': amplitudes ('+current.map(complex).join(', ')+'), Bloch ('+x+', '+y+', '+z+'). Ideal Z odds of 1 (rounded): '+pct(odds[1])+'. 100 simulated shots: '+counts[0]+' zeros, '+counts[1]+' ones.';}
         draw();
       };
       for(const el of [start,axis,angle,follow,step])el?.addEventListener('change',()=>update(true));

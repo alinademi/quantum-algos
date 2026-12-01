@@ -17,7 +17,7 @@ Two machines each print a dot, red or blue, with set chances. A friend picks one
 
 If the machines print alike, you are right about half the time. If one prints only red and the other only blue, you are right every time. The trace distance is a score from 0 to 1 for how far above a coin flip your best guess can get: your best chance of being right is one half plus half the score.
 
-Two quantum states are like two such machines, except that each way of measuring gives its own set of chances. The trace distance counts the best way.
+Where the picture breaks: a quantum state is not a machine with one fixed pair of dot chances. Each way of measuring gives its own set of chances. The trace distance counts the best way.
 
 Fidelity is a second score, for overlap: 1 for the same state, 0 for states that one measurement tells apart every time.
 
@@ -27,7 +27,7 @@ Fidelity is a second score, for overlap: 1 for the same state, 0 for states that
 
 Measure a qubit and each result has a chance. Two states can give different chances. The trace distance T is the biggest gap in the chance of one result that any way of measuring can make: 0 for the same state, 1 when a measurement tells the two apart every time.
 
-Say A started as 0, and B started as 0, then a Hadamard gate. Measured as 0 or 1, A gives 0 every time and B gives 0 with chance 50%: a gap of 0.50. Tilting the measurement toward |−⟩ widens the gap, up to $T=1/\sqrt2\approx 0.71$ at 45°. No measurement goes past it. If a fair coin picks A or B, the best guess is right with chance ½ + ½T, about 85%.
+Say A started as 0, and B started as 0, then a Hadamard gate. Measured as 0 or 1, A gives 0 every time and B gives 0 with chance 50%: a gap of 0.50. Turning the measurement 45° from |0⟩ toward |−⟩ widens the ideal gap to $T=1/\sqrt2\approx 0.71$. No measurement has a larger ideal gap; finite shot counts can fluctuate. If a fair coin picks A or B, the best guess is right with chance ½ + ½T, about 85%.
 
 Fidelity F scores overlap: 1 for the same state, 0 for states a measurement tells apart every time. For pure states, F = |⟨ψ|φ⟩|², here 0.50. If A is pure, F is the chance that B passes the test "is it A?", 50% here.
 
@@ -35,7 +35,7 @@ Fidelity F scores overlap: 1 for the same state, 0 for states a measurement tell
 
 <Depth level="engineer">
 
-For two states $\rho$ and $\sigma$, the trace distance and the fidelity are
+For two finite-dimensional density matrices $\rho$ and $\sigma$ on the same space, the trace distance and the fidelity are
 
 $$
 T = \tfrac12\lVert\rho-\sigma\rVert_1, \qquad F = (\operatorname{tr}\sqrt{\sqrt\rho\,\sigma\sqrt\rho})^2 = \lVert\sqrt\rho\,\sqrt\sigma\rVert_1^2.
@@ -43,9 +43,9 @@ $$
 
 This site uses squared fidelity $F$; some authors call its square root fidelity. For the norms, see [matrix norms](/learn/matrix-norms/).
 
-$T$ is the largest gap in the chance of one outcome, $T = \max_{0\le E\le I}\operatorname{tr}[E(\rho-\sigma)]$. With equal priors, the best one-shot guess is right with chance $\tfrac12+\tfrac12T$ (Helstrom, see [telling states apart](/learn/state-discrimination/)). $T=0$ only for equal states, $T=1$ only when the supports are orthogonal, and unitaries keep $T$, and no channel can raise it.
+$T$ is the largest absolute gap in the chance of one outcome (an effect, or a group of outcomes), $T = \max_{0\le E\le I}\operatorname{tr}[E(\rho-\sigma)]$. With equal priors, the best one-shot guess is right with chance $\tfrac12+\tfrac12T$ (Helstrom, see [telling states apart](/learn/state-discrimination/)). $T=0$ only for equal states, $T=1$ only when the supports are orthogonal, unitaries keep $T$, and no quantum channel can raise it.
 
-$F$ is symmetric, $F=1$ only for equal states, $F=0$ only for orthogonal supports, and no channel can lower it. For pure states $F=|\langle\psi|\phi\rangle|^2$, and if $\psi$ is pure, $F=\langle\psi|\sigma|\psi\rangle$. Uhlmann's theorem: $F$ is the largest $|\langle\Psi_\rho|\Psi_\sigma\rangle|^2$ over [purifications](/learn/purification/) of $\rho$ and $\sigma$.
+$F$ is symmetric, $F=1$ only for equal states, $F=0$ only for orthogonal supports, and no channel can lower it. For pure states $F=|\langle\psi|\phi\rangle|^2$, and if $\psi$ is pure, $F=\langle\psi|\sigma|\psi\rangle$. Uhlmann's theorem: $F$ is the largest $|\langle\Psi_\rho|\Psi_\sigma\rangle|^2$ over [purifications](/learn/purification/) of $\rho$ and $\sigma$ on the same larger space, with helper dimension at least the larger of their ranks.
 
 The Fuchs-van de Graaf inequalities tie them:
 
@@ -53,7 +53,7 @@ $$
 1 - \sqrt F \le T \le \sqrt{1-F}.
 $$
 
-The right side is equality for pure pairs. Mixed pairs can sit strictly inside, so $F$ does not fix $T$.
+The right side is equality for pure pairs. Mixed pairs can sit strictly inside, as the pure state versus the center in the myth above for $F=1/2$. A pure pair with $F=1/2$ instead has $T=1/\sqrt2$, so $F$ does not fix $T$.
 
 For a qubit, $\rho=\tfrac12(I+\mathbf r\cdot\boldsymbol\sigma)$ and $\sigma=\tfrac12(I+\mathbf s\cdot\boldsymbol\sigma)$ give
 
@@ -65,7 +65,7 @@ The second follows because $\operatorname{tr}\sqrt M=\sqrt{\operatorname{tr}M+2\
 
 </Depth>
 
-<Lab title="Tell two states apart" intro="Set states A and B, then send 50 copies of each through one measurement: no axis gives a gap above T, and the best axis gives a right guess with chance ½ + ½T." model="Sampled from ideal model">
+<Lab title="Tell two states apart" intro="Set states A and B, then send 50 copies of each through one measurement: no axis gives an ideal gap above T, and the best axis gives an ideal right-guess chance of ½ + ½T. Sample counts can vary." model="Sampled from ideal model">
   <Guess {...guess} />
   <TwoStatesApart />
 </Lab>

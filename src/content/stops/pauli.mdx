@@ -8,20 +8,22 @@ myth:
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import BlochGateStudy from '../../components/tools/BlochGateStudy.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/pauli.ts';
 
 <Depth level="kid">
 
 Picture an arrow fixed at the center of a ball. Spin the ball halfway around a line through its center and the arrow changes direction unless it lies along that line. There are three special lines: one left to right, one front to back, and one top to bottom. A half turn around each line is a different operation. The turn around the left-to-right line flips an arrow pointing up to one pointing down, and vice versa.
 
-Repeat any one of the turns and the arrow returns. The picture breaks because the arrow is a way of drawing an ideal qubit's amplitudes; there is no little spinning object inside the qubit.
+The gates for these turns are called X, Y and Z. X swaps the up and down states, so it flips the value of a qubit prepared as 0 or 1. Repeat any one of the turns without measuring in between and the arrow returns. The picture breaks because the arrow is a way of drawing an ideal qubit's amplitudes; there is no little spinning object inside the qubit.
 
 </Depth>
 
 <Depth level="student">
 
-The Pauli gates X, Y and Z are half turns of the [Bloch sphere](/learn/bloch/) around its x, y and z axes. X is the quantum NOT: it exchanges the 0 and 1 amplitudes. Z leaves the 0 amplitude unchanged and changes the sign of the 1 amplitude. Y exchanges them, multiplying the new 0 amplitude by −i and the new 1 amplitude by i.
+The ideal Pauli gates X, Y and Z act as half turns of the [Bloch sphere](/learn/bloch/) around its x, y and z axes. As matrices they differ from those rotations by an overall phase. X is the quantum NOT: it exchanges the 0 and 1 amplitudes. Z leaves the 0 amplitude unchanged and changes the sign of the 1 amplitude. Y exchanges them, multiplying the new 0 amplitude by −i and the new 1 amplitude by i.
 
-For an ideal qubit, all three gates undo themselves: applying X, Y or Z twice gives exactly the original amplitudes. Start in |0⟩ and X gives |1⟩. Start in |+⟩ and Z gives |−⟩. Z never changes the 0/1 odds; X and Y swap them.
+For an ideal qubit, all three gates undo themselves: applying X, Y or Z twice without measuring in between gives exactly the original amplitudes. Start in |0⟩ and X gives |1⟩. Start in |+⟩ and Z gives |−⟩. Z never changes the 0/1 odds; X and Y swap them. But Z followed by H on |+⟩ gives 1 with certainty, while H alone on |+⟩ gives 0.
 
 </Depth>
 
@@ -33,6 +35,7 @@ With $R_P(\theta)=e^{-i\theta P/2}$, we have $R_P(\pi)=-iP$. The factor is globa
 
 </Depth>
 
-<Lab title="Try the Pauli axes" intro="Choose the input and axis, then repeat the gate or follow it with H to reveal a relative phase." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Try the Pauli axes" intro="Choose the input and axis, then repeat the gate or follow it with H to make some phase changes visible in the 0/1 odds." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <BlochGateStudy pauli={true} />
 </Lab>

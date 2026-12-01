@@ -1,9 +1,9 @@
 ---
 description: "Alice and Bob act at home and phone each other. See what that can and cannot do to a shared pair, and count the entanglement in ebits."
-answer: "LOCC means local operations and classical communication: each side acts on its own qubits and they send each other ordinary messages. LOCC cannot create entanglement and cannot raise it on average, so entanglement is counted as a resource, in ebits. One Bell pair is one ebit."
+answer: "LOCC means local operations and classical communication: each side acts on its own qubits and they send each other ordinary messages. Without additional shared entanglement, LOCC cannot create entanglement from a separable state. For pure states, the average entropy of entanglement cannot rise; it is counted in ebits. One Bell pair is one ebit."
 myth:
   claim: "Alice and Bob can build entanglement just by working at home and talking on the phone."
-  truth: "Local actions and phone calls cannot turn a product state into an entangled one, and they never raise entanglement on average. It must be made by acting on both halves together, or sent by qubits."
+  truth: "Local actions and phone calls cannot turn a separable state into an entangled one. A quantum interaction across the two sides, quantum communication, or an existing shared quantum resource is needed."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -15,9 +15,9 @@ import { guess } from '../../lib/sims/locc.ts';
 
 Alice and Bob live far apart. Each holds one half of an entangled pair. They can each do anything they like with their own half. They can also phone each other. Together this is called LOCC: local actions and classical messages. What they cannot do is bring the two halves together.
 
-We count entanglement in ebits. One Bell pair is one ebit.
+For the pure pairs here, we count entanglement in ebits. One Bell pair is one ebit.
 
-LOCC can use up entanglement, or turn a strong pair into a weaker one. It cannot make entanglement from nothing. A lucky try might end with a stronger pair, but over many tries the average never goes up.
+LOCC can use up entanglement, or turn a strong pair into a weaker one. It cannot make entanglement from nothing. A lucky try might end with a stronger pair, but the average number of ebits (weighted by each result’s chance) never goes up for these pure-state pairs.
 
 Think of a water tank that a phone call cannot fill. The picture breaks here: having more ebits does not always let you make a pair with fewer. The shape of the link matters too, and the Lab shows examples.
 
@@ -37,7 +37,7 @@ To change a pair every time, add up the biggest weights: one, then two, and so o
 
 <Depth level="engineer">
 
-LOCC: each side applies any local operation, measurements included, and sends the other its results. Write a pure state in [Schmidt form](/learn/schmidt/), $|\psi\rangle = \sum_i \sqrt{\lambda_i}\,|i\rangle|i\rangle$ with $\lambda_1 \ge \lambda_2 \ge \dots$. Its entanglement in ebits is the [entropy of entanglement](/learn/entanglement-entropy/), $E(\psi) = -\sum_i \lambda_i \log_2 \lambda_i$. A Bell pair has $E = 1$.
+LOCC: each side applies any local operation, measurements included, and sends the other its results. Consider known, finite-dimensional pure bipartite states, with no extra shared entanglement. Pad the sorted Schmidt weights with zeros to a common length. Write the state in [Schmidt form](/learn/schmidt/), $|\psi\rangle = \sum_i \sqrt{\lambda_i}\,|i\rangle|i\rangle$ with $\lambda_1 \ge \lambda_2 \ge \dots$. Its entanglement in ebits is the [entropy of entanglement](/learn/entanglement-entropy/), $E(\psi) = -\sum_i \lambda_i \log_2 \lambda_i$. A Bell pair has $E = 1$.
 
 Nielsen's theorem: $|\psi\rangle \to |\varphi\rangle$ by LOCC with certainty exactly when $\lambda(\psi)$ is majorized by $\lambda(\varphi)$:
 
@@ -45,11 +45,11 @@ $$
 \sum_{i \le k} \lambda_i(\psi) \le \sum_{i \le k} \lambda_i(\varphi) \quad \text{for every } k.
 $$
 
-One message from Alice to Bob is enough. Since $E$ is Schur-concave, such a conversion never raises $E$. A product state, $\lambda = (1, 0, \dots)$, is majorized only by itself, so it stays a product state. The uniform $\lambda$ over $d$ levels is majorized by every $\lambda$ with at most $d$ nonzero entries. "$E$ falls" is not enough: $(0.4, 0.4, 0.2)$ has $E \approx 1.52$ and $(0.5, 0.25, 0.25)$ has $E = 1.5$, yet the $k=2$ sums are 0.8 and 0.75, and the $k=1$ sums run the other way, so neither converts to the other.
+One message from Alice to Bob is enough. Since $E$ is Schur-concave, such a conversion never raises $E$. A product state, $\lambda = (1, 0, \dots)$, is majorized only by itself. It also stays product on every fully resolved nonzero-probability local Kraus history. Discarding the outcome record produces a mixture of product states, so LOCC preserves separability of mixed states. The uniform $\lambda$ over $d$ levels is majorized by every $\lambda$ with at most $d$ nonzero entries. "$E$ falls" is not enough: $(0.4, 0.4, 0.2)$ has $E \approx 1.52$ and $(0.5, 0.25, 0.25)$ has $E = 1.5$, yet the $k=2$ sums are 0.8 and 0.75, and the $k=1$ sums run the other way, so neither converts to the other.
 
-Without certainty, a lucky outcome can gain; the average cannot. From $\lambda = (0.9, 0.1)$, Alice measures her half with $M_0 = \mathrm{diag}(\tfrac13, 1)$ and $M_1 = \mathrm{diag}(\tfrac{\sqrt8}{3}, 0)$. Outcome 0, chance 0.2, leaves a Bell pair. Outcome 1 leaves a product state. The average is 0.2 ebits, below 0.47. From a pure state, the expected $E$ never rises under LOCC. Luck cannot raise the number of nonzero weights (the Schmidt rank): a product state stays a product state on every outcome. Here 0.2 is the best possible chance.
+Without certainty, a lucky outcome can gain; the average cannot. From $\lambda = (0.9, 0.1)$, Alice measures her half with $M_0 = \mathrm{diag}(\tfrac13, 1)$ and $M_1 = \mathrm{diag}(\tfrac{\sqrt8}{3}, 0)$. Outcome 0, chance 0.2, leaves a Bell pair. Outcome 1 leaves a product state. The average is 0.2 ebits, below 0.47. From a pure state, the expected $E$ never rises under LOCC. Luck cannot raise the number of nonzero weights (the Schmidt rank): a pure product state stays product on every fully resolved outcome. Here 0.2 is the best possible chance.
 
-[Teleporting a qubit](/learn/teleportation/) costs one ebit and two classical bits. For pure states, many copies convert to $E$ ebits per copy and back, in the limit ([entanglement concentration and dilution](/learn/entanglement-distillation/)).
+The standard exact protocol for [teleporting a qubit](/learn/teleportation/) uses one shared Bell pair and two classical bits. For known pure states, many identical copies can be converted to Bell pairs and back at the asymptotic rate of $E$ ebits per copy, with vanishing error ([entanglement concentration and dilution](/learn/entanglement-distillation/)).
 
 </Depth>
 

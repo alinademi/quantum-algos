@@ -815,6 +815,24 @@ Rules:
 | pan-2000-ghz | Pan et al. | 2000 | Experimental test of quantum nonlocality in three-photon Greenberger–Horne–Zeilinger entanglement | Nature | Paper | Research | - | - | https://web.physics.ucsb.edu/~quopt/ghz.pdf#page=4 | Postselected fourfold experiment, measured visibility and limitations |
 | bohm-1952-hidden | Bohm | 1952 | A suggested interpretation of the quantum theory in terms of hidden variables. I | Physical Review | Paper | Research | - | - | https://cqi.inf.usi.ch/qic/bohm1.pdf#page=5 | Eq. 5, 7 and explicit assumptions for empirical equivalence |
 | greenberger-1990-bell | Greenberger, Horne, Shimony and Zeilinger | 1990 | Bell’s theorem without inequalities | American Journal of Physics | Paper | Research | - | - | https://isy.gitlab-pages.liu.se/icg/phd-courses/quantum_foundations/assignments/Greenberger1990.pdf#page=6 | Original scanned article, PDF pp. 4–7 |
+| osborne-2006-monogamy | Osborne and Verstraete | 2006 | General Monogamy Inequality for Bipartite Qubit Entanglement | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.96.220503 | arXiv:quant-ph/0502176 | https://arxiv.org/abs/quant-ph/0502176v5 | General qubit monogamy; 2005 preprint, 2006 journal |
+| nayak-2026-bounded-tomography | Nayak and Zhou | 2026 | Optimal Low-Rank Quantum State Tomography with Bounded-Sample Joint Measurements | arXiv | Preprint | Research | - | arXiv:2609.10514 | https://arxiv.org/abs/2609.10514v1 | Theorems 1.1–1.2, rank and joint-copy bounds |
+| chen-2026-channel-tomography | Chen and Oufkir | 2026 | Quantum channel tomography: optimal bounds in the near-boundary regime | arXiv | Preprint | Research | - | arXiv:2611.03639 | https://arxiv.org/abs/2611.03639v1 | Theorems 1.2 and 1.4, near-boundary regime |
+| zambrano-2026-noniid | Zambrano | 2026 | Quantum tomography for non-iid sources | arXiv | Preprint | Research | - | arXiv:2602.22057 | https://arxiv.org/abs/2602.22057v1 | Theorem 1, conditional time-averaged state |
+| horodecki-1996-ppt | Horodecki, Horodecki and Horodecki | 1996 | Separability of mixed states: necessary and sufficient conditions | Physics Letters A | Paper | Research | 10.1016/S0375-9601(96)00706-2 | arXiv:quant-ph/9605038 | https://arxiv.org/abs/quant-ph/9605038v2 | Theorem 3 |
+| horodecki-1997-ppt-entangled | Horodecki | 1997 | Separability criterion and inseparable mixed states with positive partial transposition | Physics Letters A | Paper | Research | 10.1016/S0375-9601(97)00416-7 | arXiv:quant-ph/9703004 | https://arxiv.org/abs/quant-ph/9703004v2 | 2×4 PPT entangled construction, pp. 10–12 |
+| bennett-1996-concentration | Bennett, Bernstein, Popescu and Schumacher | 1996 | Concentrating partial entanglement by local operations | Physical Review A | Paper | Research | 10.1103/PhysRevA.53.2046 | arXiv:quant-ph/9511030 | https://arxiv.org/abs/quant-ph/9511030v1 | Concentration and dilution; preprint 1995 |
+| woronowicz-1976-lowdim | Woronowicz | 1976 | Positive maps of low dimensional matrix algebras | Reports on Mathematical Physics | Paper | Research | 10.1016/0034-4877(76)90038-0 | - | https://users.fuw.edu.pl/~slworono/PDF-y/Marsylia/Lowdim.pdf#page=8 | Author’s 1975 preprint, §3, rank-one residuals |
+| vidal-1999-single-copy | Vidal | 1999 | Entanglement of pure states for a single copy | arXiv | Paper | Research | - | arXiv:quant-ph/9902033 | https://arxiv.org/abs/quant-ph/9902033v2 | Optimal probability for a pure-state conversion |
+| ou-2006-higher-monogamy | Ou | 2006 | Violation of monogamy inequality for higher-dimensional objects | arXiv | Paper | Research | - | arXiv:quant-ph/0612127 | https://arxiv.org/abs/quant-ph/0612127v3 | Qutrit counterexample |
+| verstraete-2002-fidelity | Verstraete and Verschelde | 2002 | On the fidelity of mixed states of two qubits | arXiv | Paper | Research | - | arXiv:quant-ph/0203073 | https://arxiv.org/abs/quant-ph/0203073v2 | Rank-two reduction used in monogamy proof |
+| weir-2018-trine | Weir et al. | 2018 | Optimal measurement strategies for the trine states with arbitrary prior probabilities | arXiv | Paper | Research | - | arXiv:1803.03590 | https://arxiv.org/abs/1803.03590v1 | Trine discrimination |
+| weiner-2026-profiles | Weiner | 2026 | Classical, quantum, and general probabilistic state-discrimination profiles | arXiv | Preprint | Research | - | arXiv:2609.17920 | https://arxiv.org/abs/2609.17920v1 | Section 6.2, trine |
+| schmid-2018-correlations | Schmid, Ried and Spekkens | 2018 | Why initial system-environment correlations do not imply the failure of complete positivity: a causal perspective | arXiv | Paper | Research | - | arXiv:1806.02381 | https://arxiv.org/abs/1806.02381v3 | Causal interpretation of initial system-environment correlations |
+| stinespring-1955-positive | Stinespring | 1955 | Positive functions on C*-algebras | Proceedings of the American Mathematical Society | Paper | Research | 10.1090/S0002-9939-1955-0069403-4 | - | https://community.ams.org/journals/proc/1955-006-02/S0002-9939-1955-0069403-4/S0002-9939-1955-0069403-4.pdf#page=2 | Theorem 1 |
+| choi-1975-cp | Choi | 1975 | Completely positive linear maps on complex matrices | Linear Algebra and its Applications | Paper | Research | 10.1016/0024-3795(75)90075-0 | - | https://core.ac.uk/download/pdf/82789302.pdf#page=2 | Theorems 1–2 |
+| uhlmann-1976-transition | Uhlmann | 1976 | The “transition probability” in the state space of a ∗-algebra | Reports on Mathematical Physics | Paper | Research | 10.1016/0034-4877(76)90060-4 | - | https://www.physik.uni-leipzig.de/~uhlmann/PDF/Uh76a.pdf#page=1 | Equation 1, squared convention |
+| gurvits-2003-separability | Gurvits | 2003 | Classical deterministic complexity of Edmonds’ problem and Quantum Entanglement | arXiv | Paper | Research | - | arXiv:quant-ph/0303055 | https://arxiv.org/abs/quant-ph/0303055v1 | Section 6, rational weak-membership complexity, not a fixed-dimensional PPT runtime |
 
 ## Learn more
 
@@ -1034,56 +1052,61 @@ Rules:
 | partial-trace | watrous-2025-understanding | Reduced states and the partial trace | https://arxiv.org/pdf/2507.11536v1#page=285 |
 | partial-trace | aaronson-2018-qclec | Section 6.1.3, Partial Trace and Reduced Density Matrices | https://www.scottaaronson.com/qclec.pdf#page=48 |
 | partial-trace | wilde-qit | Section 4.3.3, Local Density Operators and Partial Trace | https://arxiv.org/pdf/1106.1445v8#page=139 |
-| schmidt | watrous-2025-understanding | Purifications: Schmidt decompositions | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/purifications-and-fidelity/purifications#schmidt-decompositions |
+| schmidt | watrous-2025-understanding | Schmidt decompositions | https://arxiv.org/pdf/2507.11536v1#page=359 |
 | schmidt | aaronson-2018-qclec | Section 11.1, Schmidt Decomposition | https://www.scottaaronson.com/qclec.pdf#page=77 |
 | schmidt | dewolf-notes | Section 18.3, Reduced density matrices and the Schmidt decomposition | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=170 |
-| purification | watrous-2025-understanding | Purifications: Definition, existence and unitary equivalence | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/purifications-and-fidelity/purifications#definition-of-purifications |
-| purification | wilde-qit | Section 5.1, Purification | https://arxiv.org/abs/1106.1445 |
-| purification | watrous-tqi | Section 2.1.3, Reductions and purifications of quantum states | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=75 |
-| entanglement-entropy | aaronson-2018-qclec | Section 11.2.1, Entanglement Entropy | https://www.scottaaronson.com/qclec.pdf#page=78 |
-| entanglement-entropy | wilde-qit | Section 11.2.1, Marginal Entropies of a Pure Bipartite State | https://arxiv.org/abs/1106.1445 |
-| separability | aaronson-2018-qclec | Section 11.3, Mixed State Entanglement | https://www.scottaaronson.com/qclec.pdf#page=80 |
-| separability | peres-1996-separability | Full paper | https://arxiv.org/abs/quant-ph/9604005 |
+| purification | watrous-2025-understanding | Unitary equivalence of purifications | https://arxiv.org/pdf/2507.11536v1#page=363 |
+| purification | wilde-qit | Section 5.1, Purification | https://arxiv.org/pdf/1106.1445v8#page=184 |
+| purification | watrous-2025-understanding | Hughston–Jozsa–Wootters theorem | https://arxiv.org/pdf/2507.11536v1#page=366 |
+| entanglement-entropy | aaronson-2018-qclec | Section 11.2.1, Entanglement Entropy | https://www.scottaaronson.com/qclec.pdf#page=79 |
+| entanglement-entropy | wilde-qit | Section 11.2.1, Marginal Entropies of a Pure Bipartite State | https://arxiv.org/pdf/1106.1445v8#page=325 |
+| entanglement-entropy | bennett-1996-concentration | Concentration by Schmidt projection (p. 5); dilution (pp. 14–16) | https://arxiv.org/abs/quant-ph/9511030v1 |
+| separability | horodecki-1996-ppt | Theorem 3, low-dimensional PPT criterion (p. 8) | https://arxiv.org/abs/quant-ph/9605038v2 |
+| separability | peres-1996-separability | Equations 1–7, partial transpose and example (pp. 2–3) | https://arxiv.org/abs/quant-ph/9604005 |
 | separability | watrous-tqi | Section 6.2.3, Bound entanglement and partial transposition | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=360 |
 | monogamy | aaronson-2018-qclec | Section 10.1.2, The GHZ State and Monogamy of Entanglement | https://www.scottaaronson.com/qclec.pdf#page=73 |
-| monogamy | coffman-2000-distributed | Full paper | https://arxiv.org/abs/quant-ph/9907047 |
+| monogamy | coffman-2000-distributed | Three-qubit inequality and residual tangle (PDF p. 2) | https://arxiv.org/abs/quant-ph/9907047v2 |
+| monogamy | osborne-2006-monogamy | Proof of N-qubit squared-concurrence inequality (PDF p. 2) | https://arxiv.org/abs/quant-ph/0502176v5 |
 | locc | watrous-tqi | Section 6.1.2, Separable maps and the LOCC paradigm | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=332 |
-| locc | watrous-tqi | Section 6.2.1, Entanglement transformation | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=347 |
-| locc | chitambar-2014-locc | Full paper | https://arxiv.org/abs/1210.4583 |
-| povm | watrous-2025-understanding | Formulations of measurements: General measurements | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/general-measurements/formulations-of-measurements#general-measurements |
-| povm | watrous-2025-understanding | Naimark's theorem: Theorem statement and proof | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/general-measurements/naimark-theorem#theorem-statement-and-proof |
+| locc | chitambar-2014-locc | LOCC instruments and communication rounds (PDF p. 4) | https://arxiv.org/abs/1210.4583v2 |
+| locc | nielsen-1999-conversion | Theorem 1, deterministic pure-state transformation (PDF p. 1) | https://arxiv.org/abs/quant-ph/9811053v2 |
+| povm | watrous-2025-understanding | General measurement definition | https://arxiv.org/pdf/2507.11536v1#page=330 |
+| povm | watrous-2025-understanding | Naimark theorem statement and proof | https://arxiv.org/pdf/2507.11536v1#page=341 |
 | povm | dewolf-notes | Section 15.1, Mixed states and general measurements | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=139 |
-| channels | watrous-2025-understanding | Quantum channel basics | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/quantum-channels/quantum-channel-basics |
-| channels | watrous-2025-understanding | Channel representations: Kraus representations | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/quantum-channels/representations-of-channels#kraus-representations |
-| channels | wilde-qit | Section 4.4.1, Axiomatic Approach to Quantum Evolutions | https://arxiv.org/abs/1106.1445 |
-| channel-representations | watrous-2025-understanding | Channel representations: Stinespring representations | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/quantum-channels/representations-of-channels#stinespring-representations |
-| channel-representations | watrous-2025-understanding | Channel representations: Choi representations | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/quantum-channels/representations-of-channels#choi-representations |
+| channels | watrous-2025-understanding | Quantum channel basics | https://arxiv.org/pdf/2507.11536v1#page=294 |
+| channels | watrous-2025-understanding | Kraus representations | https://arxiv.org/pdf/2507.11536v1#page=310 |
+| channels | wilde-qit | Section 4.4.1, Axiomatic Approach to Quantum Evolutions | https://arxiv.org/pdf/1106.1445v8#page=147 |
+| channel-representations | watrous-2025-understanding | Stinespring representations | https://arxiv.org/pdf/2507.11536v1#page=303 |
+| channel-representations | watrous-2025-understanding | Choi matrix definition | https://arxiv.org/pdf/2507.11536v1#page=314 |
 | channel-representations | watrous-tqi | Section 2.2.2, Representations and characterizations of channels | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=85 |
-| distance-measures | watrous-2025-understanding | Fidelity: Definition of fidelity | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/purifications-and-fidelity/fidelity#definition-of-fidelity |
-| distance-measures | wilde-qit | Section 9.1, Trace Distance | https://arxiv.org/abs/1106.1445 |
-| distance-measures | fuchs-1999-distinguishability | Full paper: inequalities linking distinguishability measures | https://arxiv.org/abs/quant-ph/9712042v2 |
-| tomography | watrous-2025-understanding | State discrimination and tomography: Quantum state tomography | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/general-measurements/discrimination-and-tomography#quantum-state-tomography |
-| tomography | james-2001-qubits | Full paper | https://arxiv.org/abs/quant-ph/0103121 |
-| classical-gates | watrous-2025-understanding | Circuits: Boolean circuits | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/circuits#boolean-circuits |
-| classical-gates | aaronson-2018-qclec | Section 16.2.1, Classical Universality | https://www.scottaaronson.com/qclec.pdf#page=126 |
+| distance-measures | watrous-2025-understanding | Definition of fidelity | https://arxiv.org/pdf/2507.11536v1#page=369 |
+| distance-measures | wilde-qit | Section 9.1, Trace Distance | https://arxiv.org/pdf/1106.1445v8#page=250 |
+| distance-measures | fuchs-1999-distinguishability | Theorem 1, Eq. 46 (root-fidelity convention) (PDF p. 17) | https://arxiv.org/abs/quant-ph/9712042v2 |
+| tomography | watrous-2025-understanding | Single-qubit tomography with Pauli measurements | https://arxiv.org/pdf/2507.11536v1#page=351 |
+| tomography | james-2001-qubits | Section IV, physical maximum-likelihood estimation (PDF p. 8) | https://arxiv.org/abs/quant-ph/0103121v1 |
+| tomography | huang-2020-shadows | Theorem 1, prediction of many observables, not full state tomography (PDF p. 3) | https://arxiv.org/abs/2002.08953v2 |
+| classical-gates | watrous-2025-understanding | Boolean circuits | https://arxiv.org/pdf/2507.11536v1#page=70 |
+| classical-gates | aaronson-2018-qclec | Section 16.2.1, NAND universality, Figure 16.1 | https://www.scottaaronson.com/qclec.pdf#page=127 |
 | classical-gates | dewolf-notes | Section 2.1.1, Classical circuits | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=25 |
-| gates | watrous-2025-understanding | Single systems: Unitary operations | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information#unitary-operations |
+| gates | watrous-2025-understanding | Unitary operations | https://arxiv.org/pdf/2507.11536v1#page=24 |
 | gates | dewolf-notes | Section 1.4, Elementary gates | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=21 |
 | gates | aaronson-2018-qclec | Section 4.1, Quantum Gates | https://www.scottaaronson.com/qclec.pdf#page=25 |
-| pauli | watrous-2025-understanding | Single systems: Examples of unitary operations on qubits | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information#examples-of-unitary-operations-on-qubits |
+| pauli | watrous-2025-understanding | Examples of unitary operations on qubits | https://arxiv.org/pdf/2507.11536v1#page=25 |
 | pauli | aaronson-2018-qclec | Section 7.1.1, Quantum Gates in the Bloch Sphere Representation | https://www.scottaaronson.com/qclec.pdf#page=54 |
 | pauli | dewolf-notes | Appendix A.9, The Pauli matrices | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=210 |
-| hadamard | watrous-2025-understanding | Single systems: Examples of unitary operations on qubits | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information#examples-of-unitary-operations-on-qubits |
+| hadamard | watrous-2025-understanding | Hadamard operation | https://arxiv.org/pdf/2507.11536v1#page=26 |
 | hadamard | dewolf-notes | Section 1.4, Elementary gates | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=21 |
-| phase-gates | watrous-2025-understanding | Single systems: Examples of unitary operations on qubits | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information#examples-of-unitary-operations-on-qubits |
+| phase-gates | watrous-2025-understanding | Phase operations | https://arxiv.org/pdf/2507.11536v1#page=26 |
 | phase-gates | dewolf-notes | Section 1.4, Elementary gates | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=21 |
-| rotations | wilde-qit | Section 3.3.5, Rotation Operators | https://arxiv.org/abs/1106.1445 |
+| rotations | cross-2022-openqasm | Section 4.1, equations 1–2, rotation convention (PDF p. 12) | https://arxiv.org/abs/2104.14722v2 |
 | rotations | aaronson-2018-qclec | Section 7.1.1, Quantum Gates in the Bloch Sphere Representation | https://www.scottaaronson.com/qclec.pdf#page=54 |
-| single-qubit-unitary | cross-2017-openqasm | Section 2, Language (built-in gate U(θ,φ,λ)) | https://arxiv.org/abs/1707.03429 |
-| shots | illowsky-2023-stats | Section 8.3, A Population Proportion | https://openstax.org/books/introductory-statistics-2e/pages/8-3-a-population-proportion |
-| shots | illowsky-2023-stats | Section 7.1, The Central Limit Theorem for Sample Means | https://openstax.org/books/introductory-statistics-2e/pages/7-1-the-central-limit-theorem-for-sample-means-averages |
-| cnot | watrous-2025-understanding | Multiple systems: Controlled-unitary operations | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information#controlled-unitary-operations |
-| cnot | dewolf-notes | Section 1.4, Elementary gates | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=21 |
+| single-qubit-unitary | cross-2017-openqasm | Section 2, equation 2, U(θ,φ,λ) up to global phase (PDF p. 5) | https://arxiv.org/abs/1707.03429v2 |
+| single-qubit-unitary | cross-2022-openqasm | Section 4.1, equations 1–2, phase convention (PDF p. 12) | https://arxiv.org/abs/2104.14722v2 |
+| single-qubit-unitary | openqasm-3-spec | Built-in single-qubit gate U (current online phase convention differs from the paper) | https://openqasm.com/versions/3.0/language/gates.html#built-in-single-qubit-gate-u |
+| shots | illowsky-2023-stats | Section 4.3, Binomial Distribution | https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution |
+| shots | hoeffding-1963-bounds | Theorem 2, independent bounded-variable tail bound | https://www.cs.rpi.edu/academics/courses/spring06/random/hoefding.pdf#page=4 |
+| cnot | watrous-2025-understanding | Controlled-unitary operations | https://arxiv.org/pdf/2507.11536v1#page=67 |
+| cnot | dewolf-notes | Section 1.4, CNOT | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=22 |
 | cnot | aaronson-2018-qclec | Section 5.3.1, Multi-Qubit Operations | https://www.scottaaronson.com/qclec.pdf#page=38 |
 | circuits | watrous-2025-understanding | Circuits: Quantum circuits | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/circuits#quantum-circuits |
 | circuits | aaronson-2018-qclec | Section 4.2, Quantum Circuit Notation | https://www.scottaaronson.com/qclec.pdf#page=29 |

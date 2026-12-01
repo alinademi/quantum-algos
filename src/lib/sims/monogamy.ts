@@ -14,6 +14,7 @@
 // panel counts how often Bob's, or Carol's, result matches Alice's.
 // Entanglement of formation of two qubits is E = h((1 + √(1 − τ))/2) (Wootters 1998; CKW footnote 1). It is not additive
 // the way the tangle is: at 45° each pair has E ≈ 0.601, and 2 × 0.601 > 1 (CKW, after Eq. 15).
+import { makeGuess } from '../guess.ts';
 import { c, H, abs, abs2, add, apply1, basis, cnot, conj, draw, mul, probs, scale, sub, type C, type State } from '../quantum.ts';
 
 export type Kind = 'pass' | 'ghz';
@@ -31,9 +32,8 @@ export const STRIP = MAX / 2;
 /** The gate's preset angles in degrees: all with Bob, an even split, all with Carol. */
 export const PRESETS = [0, 45, 90] as const;
 
-// Float dust: (1/√2)² is 0.5000000000000001. Below this a number counts as exactly 0 (or exactly 1).
-const DUST = 1e-12;
-const clean = (x: number) => (Math.abs(x) < DUST ? 0 : Math.abs(x - 1) < DUST ? 1 : x);
+// Clamp values just outside the mathematical probability interval from floating-point roundoff.
+const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const S2 = Math.SQRT1_2;
 
 /** cos and sin of an angle in degrees, exact at 0°, 45° and 90° (Math.cos(π/2) is 6e-17, not 0). */
@@ -98,14 +98,14 @@ export function pairTangle(s: State, p: number, q: number): number {
   const m00 = yy(v0, v0), m01 = yy(v0, v1), m11 = yy(v1, v1);
   const frob = abs2(m00) + 2 * abs2(m01) + abs2(m11);
   const det = abs(sub(mul(m00, m11), mul(m01, m01)));
-  return clean(Math.max(0, frob - 2 * det));
+  return Math.max(0, frob - 2 * det);
 }
 
 /** Entanglement of formation, in ebits, of two qubits with tangle τ: h((1 + √(1 − τ))/2), h the binary entropy. 0 at 0, 1 at 1. */
 export function formation(tau: number): number {
-  const x = (1 + Math.sqrt(Math.max(0, 1 - tau))) / 2;
-  const h = (y: number) => (y <= 0 || y >= 1 ? 0 : -y * Math.log2(y) - (1 - y) * Math.log2(1 - y));
-  return h(x);
+  const t = Math.max(0, Math.min(1, tau)); // tolerate endpoint floating-point roundoff
+  const p = t / (2 * (1 + Math.sqrt(1 - t))); // smaller Schmidt weight; avoids cancellation near zero
+  return p === 0 ? 0 : -p * Math.log2(p) - (1 - p) * Math.log1p(-p) / Math.LN2;
 }
 
 /** Concurrence of the pair (p, q): the square root of its tangle. 0 for no entanglement, 1 for a Bell pair. */
@@ -123,8 +123,11 @@ export function oneQubit(s: State, q: number): C[][] {
 
 /** Tangle of qubit q with the other two together, 4 det ρ_q (CKW, after Eq. 11). Between 0 and 1 for a pure state. */
 export function focusTangle(s: State, q: number): number {
-  const m = oneQubit(s, q);
-  return clean(4 * (m[0][0].re * m[1][1].re - abs2(m[0][1])));
+  const v = s.filter((_, i) => bitOf(i, q) === 0), w = s.filter((_, i) => bitOf(i, q) === 1);
+  let total = 0; // Cauchy–Binet: Gram determinant is the sum of squared 2-by-2 minors.
+  for (let i = 0; i < v.length; i++) for (let j = i + 1; j < v.length; j++)
+    total += abs2(sub(mul(v[i], w[j]), mul(v[j], w[i])));
+  return 4 * total;
 }
 
 /**
@@ -137,14 +140,15 @@ export function threeTangle(s: State): number {
   const d1 = sum(m(0, 0, 7, 7), m(1, 1, 6, 6), m(2, 2, 5, 5), m(4, 4, 3, 3));
   const d2 = sum(m(0, 7, 3, 4), m(0, 7, 5, 2), m(0, 7, 6, 1), m(3, 4, 5, 2), m(3, 4, 6, 1), m(5, 2, 6, 1));
   const d3 = sum(m(0, 6, 5, 3), m(7, 1, 2, 4));
-  return clean(4 * abs(add(sub(d1, scale(d2, 2)), scale(d3, 4))));
+  return 4 * abs(add(sub(d1, scale(d2, 2)), scale(d3, 4)));
 }
 
 /** Alice's tangle budget: with Bob, with Carol, three-way, and with Bob and Carol together (the limit, 4 det ρ_A). */
 export type Budget = { bob: number; carol: number; three: number; limit: number };
 export function budget(k: Kind, deg: number): Budget {
   const s = stateOf(k, deg);
-  return { bob: pairTangle(s, ALICE, BOB), carol: pairTangle(s, ALICE, CAROL), three: threeTangle(s), limit: focusTangle(s, ALICE) };
+  // The tool uses integer degrees; only its exact endpoints need snapping for display.
+  return { bob: Math.min(1, pairTangle(s, ALICE, BOB)), carol: Math.min(1, pairTangle(s, ALICE, CAROL)), three: Math.min(1, threeTangle(s)), limit: Math.min(1, focusTangle(s, ALICE)) };
 }
 
 // ---- What the measurements give (Born rule)
@@ -157,7 +161,10 @@ export const chances = (k: Kind, deg: number, b: Basis): number[] => probs(turn(
 
 /** Chance that the partner's result matches Alice's, when all three measure in basis b. */
 export function matchChance(k: Kind, deg: number, b: Basis, who: Partner): number {
-  return clean(chances(k, deg, b).reduce((t, p, i) => t + (bitOf(i, ALICE) === bitOf(i, who) ? p : 0), 0));
+  // At these exact model settings, use the known endpoint probabilities.
+  if (k === 'ghz') return b === 'Z' ? 1 : 0.5;
+  if (deg === 0 || deg === 90) return (deg === 0 ? who === BOB : who === CAROL) ? 1 : 0.5;
+  return clamp(chances(k, deg, b).reduce((t, p, i) => t + (bitOf(i, ALICE) === bitOf(i, who) ? p : 0), 0));
 }
 
 // ---- Runs, drawn with the Born rule
@@ -205,7 +212,7 @@ export const basisName = (b: Basis): string => (b === 'Z' ? '0/1' : '+/−');
 
 /** A tangle for people: "0", "1", "0.75", "0.5", and never "0.00" or "1.00" for a value that is not exactly 0 or 1. */
 export function num(x: number): string {
-  const v = clean(x);
+  const v = clamp(x);
   if (v === 0 || v === 1) return String(v);
   const r = v.toFixed(2);
   if (r === '0.00') return '<0.01';
@@ -215,9 +222,9 @@ export function num(x: number): string {
 
 /** A chance as a percent: whole numbers, one decimal near 0 and 100, and never 0% or 100% for a chance that is not exact. */
 export function percent(p: number): string {
-  const v = clean(p) * 100;
+  const v = clamp(p) * 100;
   if (v > 0 && v < 0.05) return '<0.1%';
-  if (v > 99.95 && v < 100) return '>99.9%';
+  if (v >= 99.95 && v < 100) return '>99.9%';
   return `${(v > 0 && v < 1) || (v > 99 && v < 100) ? v.toFixed(1) : Math.round(v)}%`;
 }
 
@@ -287,3 +294,10 @@ export function readout(k: Kind, deg: number, runs: readonly Run[]): string {
   if (runs.length >= MAX) out.push('The panels are full. Press Clear to start again.');
   return out.join(' ');
 }
+
+export const guess = makeGuess({
+  question: "At the starting angle, how often will Carol's 0/1 result match Alice's?",
+  choices: ['0%', '50%', '100%'],
+  answer: ['0%', '50%', '100%'].indexOf(percent(matchChance('pass', 0, 'Z', CAROL))),
+  why: "Alice is equally likely to read 0 or 1. Carol is still in state |0⟩, independent of Alice and Bob."
+});

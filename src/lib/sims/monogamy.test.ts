@@ -4,7 +4,7 @@ import * as q from '../quantum.ts';
 import {
   cosd, sind, idx, bitOf, shareGate, bellWithBob, stateOf, branches, pairTangle, pairConcurrence, formation, oneQubit, focusTangle,
   threeTangle, budget, turn, chances, matchChance, basisFor, newRun, outcome, results, tally, num, percent, ketLine, madeText,
-  sliderText, budgetText, lesson, countText, readout, basisName, NAME, PRESETS, MAX, STRIP, ALICE, BOB, CAROL,
+  sliderText, budgetText, lesson, guess, countText, readout, basisName, NAME, PRESETS, MAX, STRIP, ALICE, BOB, CAROL,
   type Run, type Kind, type Basis,
 } from './monogamy.ts';
 
@@ -19,7 +19,7 @@ const ANGLES = [0, 1, 10, 30, 45, 60, 80, 89, 90];
 /** The three-qubit state as the test writes it by hand: (|000> + cos t|110> + sin t|101>)/√2. */
 const byHand = (deg: number): q.State => {
   const s = Array.from({ length: 8 }, () => q.c(0));
-  s[idx(0, 0, 0)] = q.c(S2); s[idx(1, 1, 0)] = q.c(S2 * cosd(deg)); s[idx(1, 0, 1)] = q.c(S2 * sind(deg));
+  s[idx(0, 0, 0)] = q.c(S2); s[idx(1, 1, 0)] = q.c(S2 * Math.cos(deg*Math.PI/180)); s[idx(1, 0, 1)] = q.c(S2 * Math.sin(deg*Math.PI/180));
   return s;
 };
 /** A seeded random pure state of three qubits with complex amplitudes. */
@@ -387,7 +387,7 @@ test('tally counts every run once per partner and splits them by test', () => {
 // ---- Words and numbers
 
 test('num: exact 0 and 1, two decimals, never 0.00 or 1.00 for a value that is not exact', () => {
-  assert.equal(num(0), '0'); assert.equal(num(1), '1'); assert.equal(num(1 + 1e-15), '1'); assert.equal(num(1e-15), '0');
+  assert.equal(num(0), '0'); assert.equal(num(1), '1'); assert.equal(num(1 + 1e-15), '1'); assert.equal(num(1e-15), '<0.01');
   assert.equal(num(0.5), '0.5'); assert.equal(num(0.75), '0.75'); assert.equal(num(0.1), '0.1'); assert.equal(num(4 / 9), '0.44');
   assert.equal(num(0.001), '<0.01'); assert.equal(num(0.999), '>0.99');
 });
@@ -396,7 +396,7 @@ test('percent: whole numbers, one decimal near the ends, never 0% or 100% for a 
   assert.equal(percent(0.5), '50%'); assert.equal(percent(1), '100%'); assert.equal(percent(0), '0%');
   assert.equal(percent(0.75), '75%'); assert.equal(percent((1 + S2) / 2), '85%');
   assert.equal(percent(0.0002), '<0.1%'); assert.equal(percent(0.9998), '>99.9%'); assert.equal(percent(0.995), '99.5%');
-  assert.equal(percent(1 - 1e-15), '100%');
+  assert.equal(percent(1 - 1e-15), '>99.9%');
 });
 
 test('ketLine writes the state exactly at the presets and with two decimals between', () => {
@@ -558,4 +558,20 @@ test('mixing Bell pairs of Alice and Bob with Alice and Carol keeps the tangle s
     const sum = mixedTangle([bellAB, bellAC], [1 - x || 1e-12, x || 1e-12], 0, 1) + mixedTangle([bellAB, bellAC], [1 - x || 1e-12, x || 1e-12], 0, 2);
     assert.ok(sum <= 1 + 1e-9, `${x}: ${sum}`);
   }
+});
+
+test('Guess: Carol is |0> while Alice is maximally mixed, so match chance is 1/2', () => {
+  assert.equal(guess.choices[guess.answer], '50%');
+});
+test('tiny true tangle and entropy are positive, not erased as numerical dust', () => {
+  const t = 2**-24, a = Math.sqrt(1-t*t);
+  // (a|000>+t|110>) is a pure AB Schmidt state, tensored with C=|0>.
+  const s = [a,0,0,0,0,0,t,0].map(x=>q.c(x));
+  const want = 4*(1-t*t)*t*t;
+  assert.ok(Math.abs(pairTangle(s, 0, 1)/want - 1) < 1e-12);
+  assert.ok(Math.abs(focusTangle(s, 0)/want - 1) < 1e-12);
+  const p = t*t, h = -p*Math.log2(p)-(1-p)*Math.log1p(-p)/Math.LN2;
+  assert.ok(Math.abs(formation(want)/h - 1) < 1e-12);
+  const ghz = [a,0,0,0,0,0,0,t].map(x=>q.c(x));
+  assert.ok(Math.abs(threeTangle(ghz)/want-1)<1e-12);
 });

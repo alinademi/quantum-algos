@@ -3,17 +3,19 @@ description: "Repeat a qubit experiment at different shot counts to compare the 
 answer: "A shot is one execution of a preparation and measurement circuit, yielding one sample from its outcome distribution."
 myth:
   claim: "Ten times as many shots gives ten times the accuracy."
-  truth: "For independent shots at fixed probability, reducing standard error tenfold requires a hundred times as many shots."
+  truth: "For independent shots at a fixed probability strictly between 0 and 1, reducing standard error tenfold requires a hundred times as many shots."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/shots.ts';
 import ShotNoiseStudy from '../../components/tools/ShotNoiseStudy.astro';
 
 <Depth level="kid">
 
-Imagine a bag containing equal numbers of two kinds of marble. Draw one, record its kind, then put it back and shake the bag. With four draws you may not get two of each. With a hundred draws the fraction is usually closer to half. The more draws you make, the less the fraction tends to wobble.
+Imagine a bag containing equal numbers of two kinds of marble. Draw one, record its kind, then put it back and shake the bag. With four draws you may not get two of each. Across many hundred-draw batches, the fractions have a smaller typical spread around half. A particular larger batch can still be farther away. The more draws you make, the less the fraction tends to wobble.
 
-There is a useful rule: four times as many draws halves the typical error, and a hundred times as many cuts it to one tenth. The picture breaks because a quantum shot means preparing a fresh qubit, applying its instructions and measuring it, not pulling a marble with a secret color already chosen.
+There is a useful rule: four times as many independent draws at the same probability halves the root-mean-square error, and a hundred times as many cuts it to one tenth. The picture breaks because a quantum shot means preparing a fresh qubit, applying its instructions and measuring it. The marble analogy models the random draws, not the complex amplitudes that determine their probabilities.
 
 </Depth>
 
@@ -21,18 +23,25 @@ There is a useful rule: four times as many draws halves the typical error, and a
 
 Each shot runs the preparation and [measurement](/learn/measurement/) again. If a qubit has predicted probability p of giving 1, N independent shots give a count K of ones. The estimate K/N is random and can differ from p. Its typical spread, the standard error, is √(p(1−p)/N).
 
-At p = 0.5, 100 shots give a standard error of 0.05; 400 shots give 0.025. Four times more shots halves the typical error, so the law is 1/√N. More shots do not guarantee a closer answer in every single run. Try repeated independent batches and compare the measured errors to these [probability](/learn/probability/) predictions.
+At p = 0.5, 100 shots give a standard error of 0.05 (five percentage points); 400 shots give 0.025. For p = 0 or 1 there is no sampling spread. Four times more shots halves the typical error, so the law is 1/√N. More shots do not guarantee a closer answer in every single run. Try repeated independent batches and compare the measured errors to these [probability](/learn/probability/) predictions.
 
 </Depth>
 
 <Depth level="engineer">
 
-For independent identically prepared and measured ideal qubits, $K\sim\mathrm{Binomial}(N,p)$ and $\hat p=K/N$. The expectation is $p$ and variance is $p(1-p)/N$. Thus $\operatorname{sd}(\hat p)=\sqrt{p(1-p)/N}$. It is zero for deterministic preparations. Confidence intervals require an appropriate sampling method; a standard deviation is not a guaranteed bound.
+For independent identically prepared and measured ideal qubits, $K\sim\mathrm{Binomial}(N,p)$ and $\hat p=K/N$. The expectation is $p$ and variance is $p(1-p)/N$. Thus $\operatorname{sd}(\hat p)=\sqrt{p(1-p)/N}$. This follows by writing $K=\sum_{j=1}^{N}X_j$ for independent Bernoulli variables: $E[X_j]=E[X_j^2]=p$ and $\operatorname{Var}(X_j)=p-p^2$. Hence the variance of $K/N$ is the sum of the individual variances divided by $N^2$. The standard error is the root mean square error about the true $p$ and is zero for deterministic outcomes. A standard deviation is not a guaranteed error bound.
 
-If preparations are correlated, drift, or suffer noise, the binomial model may be inaccurate. Increasing N reduces independent sampling noise, not systematic error. Each shot starts from a fresh reset and preparation. The tool shows repeated batch estimates and the predicted standard error for each N.
+A rigorous (conservative) probability bound for independent shots is Hoeffding's inequality:
+$$
+\Pr(|\hat p-p|\ge\epsilon)\le 2e^{-2N\epsilon^2}\quad(\epsilon>0).
+$$
+For $0<\delta<1$, taking $N\ge\lceil\ln(2/\delta)/(2\epsilon^2)\rceil$ is sufficient for failure probability at most $\delta$, not necessarily the minimum number of shots.
+
+If outcomes are correlated or probabilities drift, the binomial model may be inaccurate. Independent shots with fixed noisy probability can still be binomial, but may estimate a different probability from the ideal circuit. Increasing N reduces independent sampling noise, not systematic error. Each simulated shot starts from the same ideal preparation. The tool compares the root mean square of errors across 64 separate batches with the predicted standard error for each N; the measured RMS is itself random.
 
 </Depth>
 
 <Lab title="Repeat the experiment" intro="Choose the preparation angle, run fresh shots and compare observed frequencies with the predicted probability and standard error." model="Sampled from ideal model">
+  <Guess {...guess} />
   <ShotNoiseStudy />
 </Lab>

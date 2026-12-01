@@ -1,8 +1,7 @@
 import { makeGuess } from '../guess.ts';
 // Purification: the pure math behind the HiddenPartner tool. No DOM.
 // Sources: Watrous, Understanding Quantum Information and Computation, "Purifications" (definition, existence, the
-// theorem on unitary equivalence of purifications, and the Hughston-Jozsa-Wootters theorem); Nielsen and Chuang 2.5
-// and Exercise 2.81; Preskill ch. 2.
+// theorem on unitary equivalence of purifications, and the Hughston-Jozsa-Wootters theorem); Wilde 5.1.
 // Conventions (as in quantum.ts):
 // - Two qubits. A is qubit 0, the partner R is qubit 1. Index i = 2a + r: in |ar> A's bit is on the left.
 // - A's own state is plain odds along 0/1: rho_A = diag(l0, l1), l0 = chance of 0, l0 >= 1/2, l1 = 1 - l0.
@@ -18,7 +17,7 @@ import { makeGuess } from '../guess.ts';
 //     k = 0:  p0 = l0 c^2 + l1 s^2,  |phi_0> proportional to sqrt(l0) c |0> - sqrt(l1) s |1>
 //     k = 1:  p1 = l0 s^2 + l1 c^2,  |phi_1> proportional to sqrt(l0) s |0> + sqrt(l1) c |1>
 //   and p0 |phi_0><phi_0| + p1 |phi_1><phi_1| = rho_A for every alpha: the gate cannot change A alone.
-import { c, add, sub, mul, conj, abs, abs2, scale, apply1, RY, probOne, bloch, normalize, norm2, type State, type Matrix, type C } from '../quantum.ts';
+import { c, add, sub, mul, conj, abs, abs2, scale, apply1, RY, draw, bloch, norm2, type State, type Matrix, type C } from '../quantum.ts';
 import { pct } from '../draw.ts';
 
 export type Bit = 0 | 1;
@@ -34,8 +33,6 @@ export const TURN = { min: 0, max: 180, step: 1, start: 0 } as const;
 /** Pairs one press measures. */
 export const PAIRS = 40;
 
-/** Below this a chance is float dust: it counts as "never". */
-const NEVER = 1e-9;
 const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x));
 const RAD = Math.PI / 180;
 
@@ -48,15 +45,24 @@ export const turnRad = (deg: number): number => clamp(Math.round(deg), TURN.min,
 
 /** sqrt(l0)|00> + sqrt(l1)|11>: a purification of diag(l0, 1 - l0). */
 export function purify(l0: number): State {
-  const p = clamp(l0, 0, 1);
+  if (!Number.isFinite(l0) || l0 < 0 || l0 > 1) throw new RangeError('invalid weight');
+  const p = l0;
   return [c(Math.sqrt(p)), c(0), c(0), c(Math.sqrt(1 - p))];
 }
 
 /** The purification after a turn of alpha (radians) on the partner alone: (I x RY(alpha)) |psi>. */
-export const turned = (l0: number, alpha: number): State => apply1(purify(l0), RY(alpha), 1, 2);
+export const turned = (l0: number, alpha: number): State => {
+  const p = purify(l0);
+  if (alpha === Math.PI) return [c(0), p[0], scale(p[3], -1), c(0)];
+  return apply1(p, RY(alpha), 1, 2);
+};
 
 /** A purification built from any list of pure states of A with chances: sum_k sqrt(p_k) |phi_k>|k>. Two entries, partner is a qubit. */
 export function fromEnsemble(list: { p: number; state: State }[]): State {
+  if (list.length < 1 || list.length > 2 ||
+      list.some(({ p, state }) => !Number.isFinite(p) || p < 0 || p > 1 || state.length !== 2 || !Number.isFinite(norm2(state)) || Math.abs(norm2(state) - 1) > 1e-12) ||
+      Math.abs(list.reduce((n, x) => n + x.p, 0) - 1) > 1e-12)
+    throw new RangeError('expected one or two normalized qubit states with weights adding to 1');
   const out: State = [c(0), c(0), c(0), c(0)];
   list.forEach(({ p, state }, k) => {
     for (let a = 0; a < 2; a++) out[2 * a + k] = add(out[2 * a + k], scale(state[a], Math.sqrt(p)));
@@ -88,9 +94,9 @@ export const purity = (rho: Matrix): number => {
 };
 
 /** A's chance of reading 0, from the joint state. The partner's gate never changes it. */
-export const aChance0 = (psi: State): number => 1 - probOne(psi, 0, 2);
+export const aChance0 = (psi: State): number => abs2(psi[0]) + abs2(psi[1]);
 /** The partner's chances of reading 0 and 1. */
-export const partnerChances = (psi: State): [number, number] => [1 - probOne(psi, 1, 2), probOne(psi, 1, 2)];
+export const partnerChances = (psi: State): [number, number] => [abs2(psi[0]) + abs2(psi[2]), abs2(psi[1]) + abs2(psi[3])];
 
 // ---- Measuring the partner
 
@@ -107,7 +113,8 @@ export function branches(psi: State): [Branch, Branch] {
   const make = (k: Bit): Branch => {
     const v = [psi[k], psi[2 + k]];
     const p = abs2(v[0]) + abs2(v[1]);
-    return { k, p, state: p < NEVER ? null : dropPhase(normalize(v)) };
+    const n = Math.hypot(...v.flatMap((x) => [x.re, x.im]));
+    return { k, p, state: n === 0 ? null : dropPhase(v.map((x) => c(x.re / n, x.im / n))) };
   };
   return [make(0), make(1)];
 }
@@ -137,11 +144,13 @@ export const rhoHeight = (l0: number): number => 2 * l0 - 1;
 /** A's result from u1, then the partner's from u2 given A's: the chain rule, so the joint chances are exactly |psi|^2 and A's results never depend on the gate. */
 export function conditionalR0(psi: State, a: Bit): number {
   const pa = abs2(psi[2 * a]) + abs2(psi[2 * a + 1]);
-  return pa < NEVER ? 1 : abs2(psi[2 * a]) / pa;
+  if (pa === 0) throw new RangeError('conditional probability of an impossible A result');
+  return abs2(psi[2 * a]) / pa;
 }
 export function shot(psi: State, d: Draw): Shot {
-  const a: Bit = d.u1 < aChance0(psi) ? 0 : 1;
-  const r: Bit = d.u2 < conditionalR0(psi, a) ? 0 : 1;
+  const a = draw([aChance0(psi), abs2(psi[2]) + abs2(psi[3])], () => d.u1) as Bit;
+  const p0 = abs2(psi[2 * a]), p1 = abs2(psi[2 * a + 1]), pa = p0 + p1;
+  const r = draw([p0 / pa, p1 / pa], () => d.u2) as Bit;
   return { a, r };
 }
 /** One pair per draw, all from the same joint state. */
@@ -154,24 +163,28 @@ export const tally = (ss: Shot[]): Tally => ({ n: ss.length, a0: ss.filter((s) =
 
 const det = (m: Matrix): C => sub(mul(m[0][0], m[1][1]), mul(m[0][1], m[1][0]));
 const inv = (m: Matrix): Matrix | null => {
-  const d = det(m), n = abs2(d);
-  if (n < 1e-18) return null;
-  const k = c(d.re / n, -d.im / n); // 1/d
+  const d = det(m), n = Math.hypot(d.re, d.im);
+  if (n <= 32 * Number.EPSILON * (abs(m[0][0]) * abs(m[1][1]) + abs(m[0][1]) * abs(m[1][0]))) return null;
+  const k = c((d.re / n) / n, -(d.im / n) / n); // 1/d
   return [[mul(m[1][1], k), mul(scale(m[0][1], -1), k)], [mul(scale(m[1][0], -1), k), mul(m[0][0], k)]];
 };
 
-/** The gate U on the partner with (I x U) psi1 = psi2, found when rho_A has full rank (then U is unique). Null otherwise. */
+/** Unique numerical gate for matching full-rank purifications. Null for singular/ill-conditioned or inconsistent inputs. */
 export function unitaryBetween(psi1: State, psi2: State): Matrix | null {
   // Write a state as the matrix M[a][r] = psi[2a + r]. Then (I x U) psi becomes M U^T, so U^T = M1^-1 M2.
   const m1: Matrix = [[psi1[0], psi1[1]], [psi1[2], psi1[3]]], m2: Matrix = [[psi2[0], psi2[1]], [psi2[2], psi2[3]]];
+  const r1 = reducedA(psi1), r2 = reducedA(psi2);
+  if (r1.some((row, i) => row.some((x, j) => abs(sub(x, r2[i][j])) > 1e-12))) return null;
   const i1 = inv(m1);
   if (!i1) return null;
   const ut = i1.map((row) => [0, 1].map((j) => add(mul(row[0], m2[0][j]), mul(row[1], m2[1][j]))));
-  return [[ut[0][0], ut[1][0]], [ut[0][1], ut[1][1]]];
+  const u = [[ut[0][0], ut[1][0]], [ut[0][1], ut[1][1]]];
+  return isUnitary(u) ? u : null;
 }
 
 /** True when m m-dagger is the identity: m is a unitary. */
 export function isUnitary(m: Matrix, eps = 1e-9): boolean {
+  if (m.length !== 2 || m.some(row => row.length !== 2 || row.some(x => !Number.isFinite(x.re) || !Number.isFinite(x.im)))) return false;
   for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
     const t = add(mul(m[i][0], conj(m[j][0])), mul(m[i][1], conj(m[j][1])));
     if (abs(sub(t, c(i === j ? 1 : 0))) > eps) return false;
@@ -217,7 +230,7 @@ export function describe(odds: number, deg: number, t?: Tally): string {
   const start = purify(l0), psi = turned(l0, turnRad(deg));
   const parts: string[] = [`Started as the pair ${stateText(start)}.`];
   parts.push(deg === 0 ? 'No gate on the partner.' : `Then a gate turns the partner by ${deg}°, and the pair is ${stateText(psi)}.`);
-  if (l1 < NEVER) {
+  if (l1 === 0) {
     parts.push('A alone is |0⟩ here, and the partner is not linked to it: A stays |0⟩ whatever the partner reads.');
   } else {
     parts.push(`A alone reads 0 with chance ${chanceText(l0)} and 1 with chance ${chanceText(l1)}, the same for every gate on the partner.`);

@@ -3,18 +3,19 @@ description: "Build a general one-qubit gate from three rotations and compare th
 answer: "Every one-qubit unitary is a global phase times a sequence of three rotations around Z, Y and Z."
 myth:
   claim: "Three rotation angles are needed to specify the final state of a single pure qubit."
-  truth: "Two angles specify its Bloch vector. Three are needed for a general gate, which acts on every possible input."
+  truth: "Two angles specify its Bloch vector. Three independent angles describe a general unitary gate up to global phase; a particular gate may use fewer."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/single-qubit-unitary.ts';
+import { lab, guess } from '../../lib/sims/single-qubit-unitary.ts';
+import Guess from '../../components/stop/Guess.astro';
 
 <Depth level="kid">
 
 Imagine trying to turn a small globe from one position to another. You can turn it around a vertical line, then a horizontal line, then the vertical line again. With the right three angles you can reach any orientation. Some choices reach the same orientation in different ways.
 
-An ideal qubit has a similar picture: three turns are enough to describe any single-qubit gate, apart from a shared phase on every amplitude that cannot be seen when the gate acts alone. The picture breaks because the globe has a literal orientation. The qubit has complex amplitudes, and its rotation angles describe a mathematical operation.
+An ideal qubit has a similar picture: three turns are enough to describe any single-qubit unitary gate, apart from a shared phase on every amplitude that cannot be seen when the gate acts alone. The picture breaks because the globe has a literal orientation. A shared phase may matter when the operation is controlled by another qubit. The qubit has complex amplitudes, and its rotation angles describe a mathematical operation.
 
 </Depth>
 
@@ -22,18 +23,21 @@ An ideal qubit has a similar picture: three turns are enough to describe any sin
 
 Every one-qubit [unitary matrix](/learn/unitary-matrices/) can be written as a global phase times three [rotations](/learn/rotations/): first RZ(λ), then RY(θ), then RZ(φ). The angles describe an operation on every input, not only one starting qubit.
 
-A compact gate called U(θ,φ,λ) in one common convention produces the same result up to global phase. Both describe arbitrary one-qubit operations once an overall phase is allowed. Choose three angles in the lab, inspect each step and compare the Euler product and U matrices. The direct matrices can differ by a common factor even though all measurements of an unconditional gate agree. Relative phase, unlike global phase, is observable.
+A compact gate called U(θ,φ,λ) in the convention used here produces the same result up to global phase. Both describe arbitrary one-qubit unitary gates once an overall phase is allowed (not measurements or noise). For example U(90°,0°,180°) is exactly H; the Euler product in this example differs by a common phase. At the poles θ = 0° and 180°, only a sum or difference of the other angles matters, so the angles are not unique. Choose three angles in the lab, inspect each step and compare the Euler product and U matrices. The direct matrices can differ by a common factor even though all measurements of an unconditional gate agree. Relative phases, unlike a common global phase, can affect suitable measurement probabilities.
 
 </Depth>
 
 <Depth level="engineer">
 
-A common convention (OpenQASM 3 and Qiskit) is $U(\theta,\phi,\lambda)=e^{i(\phi+\lambda)/2}R_Z(\phi)R_Y(\theta)R_Z(\lambda)$. Its first column is $(\cos(\theta/2),e^{i\phi}\sin(\theta/2))^T$; its second is $(-e^{i\lambda}\sin(\theta/2),e^{i(\phi+\lambda)}\cos(\theta/2))^T$.
+The convention in the 2022 OpenQASM 3 paper (eqs. 1–2) and Qiskit is $U(\theta,\phi,\lambda)=e^{i(\phi+\lambda)/2}R_Z(\phi)R_Y(\theta)R_Z(\lambda)$. Its first column is $(\cos(\theta/2),e^{i\phi}\sin(\theta/2))^T$; its second is $(-e^{i\lambda}\sin(\theta/2),e^{i(\phi+\lambda)}\cos(\theta/2))^T$.
 
-OpenQASM 2 uses the Euler product without the prefactor (Cross et al., eq. 2); the conventions differ only by a global phase. Chronological order is rightmost matrix first. These rotations cover SU(2), and multiplying by a phase covers U(2). The [phase gate](/learn/phase-gates/) and RZ conventions likewise differ by a global phase. Do not discard phases when making controlled versions without checking the relative phase between control branches.
+The 2017 OpenQASM 2 paper (eq. 2) uses the Euler product without the prefactor. The published OpenQASM 3 web specification has since defined its built-in U with another factor $e^{i\theta/2}$, so it is $2\pi$-periodic in all three parameters. The lab uses the 2022 paper/Qiskit matrix, not this later exact phase convention. Chronological order is rightmost matrix first.
+
+To prove coverage, any $V\in U(2)$ has $|\det V|=1$, so $W=e^{-i\chi}V\in SU(2)$ for $\chi=\arg(\det V)/2$. Its normalized first column $(a,b)^T$ forces the second column to be $(-b^*,a^*)^T$: this is orthogonal to the first column and gives determinant 1, fixing its phase. Set $\theta=2\operatorname{atan2}(|b|,|a|)\in[0,\pi]$. If $a,b\ne0$, take $\phi=\arg b-\arg a$ and $\lambda=-\arg a-\arg b$. Multiplying the Euler product gives $a=e^{-i(\phi+\lambda)/2}\cos(\theta/2)$ and $b=e^{i(\phi-\lambda)/2}\sin(\theta/2)$. If $b=0$, only $\phi+\lambda$ is fixed modulo $4\pi$; if $a=0$, only $\phi-\lambda$ is fixed modulo $4\pi$. Either way a solution exists and the angles need not be unique. Thus these rotations cover SU(2), and multiplying by a phase covers U(2). The [phase gate](/learn/phase-gates/) and RZ conventions likewise differ by a global phase. Do not discard phases when making controlled versions without checking the relative phase between control branches.
 
 </Depth>
 
 <Lab title="Build a general single-qubit gate" intro="Choose a target preset or change the three angles and inspect the matrix comparison after the last rotation." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <GateLab id="single-qubit-unitary" lab={lab} />
 </Lab>

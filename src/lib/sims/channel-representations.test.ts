@@ -427,7 +427,7 @@ test('the readout names the start state and the noise, and is right about the ch
   const t = describe('bit', 0.2, 0, 0);
   assert.match(t, /Started as \|0⟩, then a bit flip with p = 0\.20/);
   assert.match(t, /a qubit that starts as 0|workspace of a qubit that starts as 0/);
-  assert.match(t, /Measured in the 0\/1 basis, a shot gives \|0⟩ with chance 80% and \|1⟩ with chance 20%/);
+  assert.match(t, /Ideal odds in the 0\/1 basis: a shot gives \|0⟩ with chance 80% and \|1⟩ with chance 20%/);
   assert.match(t, /same chance/);
   assert.match(t, /not turned/);
   assert.match(t, /rank of its Choi matrix/);
@@ -452,4 +452,26 @@ test('the readout names the start state and the noise, and is right about the ch
 test('the slider text names the start state', () => {
   assert.match(valueText('phase', 0.1, 2), /Started as \|\+⟩, a shot gives \|\+⟩ with chance 90%/);
   assert.equal(CHANNELS.damp.sym, 'γ');
+});
+
+test('Choi decomposition rejects non-Hermitian or genuinely indefinite matrices outside its stated tolerance', () => {
+  assert.equal(decompose(real([[1, .5], [0, 1]])), null);
+  assert.equal(decompose(real([[1, 0], [0, -1e-8]])), null);
+  assert.equal(decompose([[q.c(1, 1e-8)]]), null);
+  assert.equal(decompose([[q.c(NaN)]]), null);
+  // Complex PSD rank one: v=(1,i,0,0); no real-only oracle can hide a sign error.
+  const J = [[q.c(1),q.c(0,-1),q.c(0),q.c(0)], [q.c(0,1),q.c(1),q.c(0),q.c(0)], [q.c(0),q.c(0),q.c(0),q.c(0)], [q.c(0),q.c(0),q.c(0),q.c(0)]];
+  assert.equal(choiRank(J), 1);
+  closeM(choiFromVec(krausFromChoi(J)!), J);
+});
+
+test('Stinespring requires a trace-preserving list and a unitary is square', () => {
+  assert.throws(() => stinespring([real([[1, 0], [0, 0]])]), RangeError);
+  assert.equal(isUnitary(real([[1], [0]])), false);
+});
+
+test('workspace-turn Guess and exact bit flip example have the independent 4/5 ideal retained-state probability', async () => {
+  const { guess } = await import('./channel-representations.ts');
+  assert.equal(guess.choices[guess.answer], '80%');
+  close(keepFromChoi(choiFromCircuit(turned(stinespring(kraus('bit', 1/5)), turn(2,45))), 0), 4/5);
 });

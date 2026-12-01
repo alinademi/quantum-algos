@@ -1,7 +1,8 @@
+import { makeGuess } from '../guess.ts';
 // Schmidt decomposition stop: the pure math behind the SchmidtBases tool. No DOM.
 // A pure state of qubits A and B has an amplitude matrix M, with M[j][k] the amplitude of |j>_A |k>_B. Its Schmidt
 // decomposition is |psi> = sum_i lambda_i |a_i>|b_i>: lambda_i > 0, {a_i} orthonormal for A, {b_i} orthonormal for B
-// (N&C 2.5; Aaronson, Lecture notes 11.1; de Wolf, Lecture notes 18.3; Watrous, Understanding Quantum Information and
+// (Aaronson, Lecture notes 11.1; de Wolf, Lecture notes 18.3; Watrous, Understanding Quantum Information and
 // Computation, Purifications: Schmidt decompositions). It comes from the singular value decomposition M = sum_i lambda_i u_i v_i^dagger,
 // with |a_i> = u_i and |b_i> = the complex conjugate of v_i. Also: rho_A = M M^dagger = sum_i lambda_i^2 |a_i><a_i|, and rho_B has
 // the same nonzero eigenvalues. A's measurement in {a_i} and B's in {b_i} give the pair (i, j) with chance |lambda_i|^2 if i = j
@@ -15,11 +16,9 @@ import {
 const RAD = Math.PI / 180;
 /** Float dust: cos(90°) is 6e-17, not 0. Below this an amplitude counts as exactly 0. */
 const DUST = 1e-12;
-/** A Schmidt coefficient below this counts as 0 (the state is a product). */
-const RANK_TOL = 1e-9;
-const cleanAmp = (x: number) => (Math.abs(x) < DUST ? 0 : x);
-/** A chance this small is float dust from an amplitude of 0. */
-const cleanChance = (p: number) => (p < 1e-24 ? 0 : p);
+/** Relative cancellation tolerance for floating-point dot products and determinants. No absolute cutoff on small coefficients. */
+const CANCEL = 32 * Number.EPSILON;
+const magnitude = (z: C) => Math.hypot(z.re, z.im);
 
 export type Chances = [number, number, number, number];
 export type Tally = [number, number, number, number];
@@ -49,36 +48,41 @@ export type Schmidt = {
   /** A's basis states and B's. Where lambda[i] is 0, a[i] and b[i] are just a completing orthonormal vector. */
   a: Basis;
   b: Basis;
-  /** Number of nonzero coefficients: 1 for a product state, 2 for an entangled pair of qubits. */
+  /** Numerical rank, with relative cancellation at machine precision treated as zero. */
   rank: 1 | 2;
 };
 
 /** The unit vector orthogonal to a one-qubit state v. */
 const complement = (v: State): State => [scale(conj(v[1]), -1), conj(v[0])];
 
-/** Top eigenvector of the Hermitian matrix [[p, z], [conj z, t]] with top eigenvalue mu. */
-function topEigenvector(p: number, t: number, z: C, mu: number): State {
-  const v: State = [z, c(mu - p)], w: State = [c(mu - t), conj(z)];
-  const best = norm2(v) >= norm2(w) ? v : w;
-  // Both zero: the matrix is a multiple of the identity, so any basis works. Use 0 and 1.
-  return norm2(best) < 1e-24 ? ket0() : normalize(best);
+/** Use the non-cancelling eigenvector of [[p,z],[conj(z),t]], even when nearly degenerate. */
+function topEigenvector(delta: number, z: C, gap: number): State {
+  if (gap === 0) return ket0();
+  const v = delta >= 0 ? [c(gap + delta), conj(z)] : [z, c(gap - delta)];
+  const n = Math.hypot(...v.flatMap((x) => [x.re, x.im]));
+  return v.map((x) => c(x.re / n, x.im / n));
 }
 
-/** Schmidt decomposition of a two-qubit pure state (any complex amplitudes; the state is normalized first). */
+/** Schmidt decomposition of a two-qubit pure state (any complex amplitudes; normalized first). */
 export function schmidt(state: State): Schmidt {
+  if (state.length !== 4) throw new RangeError('expected two qubits');
   const s = normalize(state);
   const rho = reducedA(s);
   const p = rho[0][0].re, t = rho[1][1].re, z = rho[0][1];
-  const half = (p - t) / 2, mu1 = (p + t) / 2 + Math.sqrt(half * half + abs2(z));
-  // det(rho_A) = |det M|^2 = mu1 mu2. This form does not lose digits when mu2 is near 0.
-  // Rounding can push a coefficient a hair past its limits: keep 0 <= lambda2 <= lambda1 <= 1.
-  const lambda1 = Math.min(1, Math.sqrt(mu1)), lambda2 = Math.min(lambda1, Math.sqrt(abs2(determinant(s))) / lambda1);
-  const a1 = topEigenvector(p, t, z, mu1), a2 = complement(a1);
-  // b_i = M^T conj(a_i) / lambda_i, the complex conjugate of M^dagger a_i / lambda_i.
-  const partner = (a: State, lam: number): State => [0, 1].map((k) => scale([0, 1].reduce((tt, j) => add(tt, mul(s[2 * j + k], conj(a[j]))), c(0)), 1 / lam));
-  const b1 = partner(a1, lambda1);
-  if (lambda2 < RANK_TOL) return { lambda: [lambda1, 0], a: [a1, a2], b: [b1, complement(b1)], rank: 1 };
-  return { lambda: [lambda1, lambda2], a: [a1, a2], b: [b1, partner(a2, lambda2)], rank: 2 };
+  const half = (p - t) / 2, gap = Math.hypot(half, magnitude(z)), mu1 = (p + t) / 2 + gap;
+  const lambda1 = Math.min(1, Math.sqrt(mu1));
+  const d = determinant(s), detAbs = magnitude(d);
+  const detScale = magnitude(s[0]) * magnitude(s[3]) + magnitude(s[1]) * magnitude(s[2]);
+  const lambda2 = detAbs <= CANCEL * detScale ? 0 : Math.min(lambda1, detAbs / lambda1);
+  // If the gap is indistinguishable from roundoff, choosing 0,1 gives a stable approximate decomposition.
+  const a1 = gap <= CANCEL * (p + t) ? ket0() : topEigenvector(half, z, gap), a2 = complement(a1);
+  const b1 = normalize([0, 1].map((k) => add(mul(s[k], conj(a1[0])), mul(s[2 + k], conj(a1[1])))));
+  // The completing vectors have unit determinant in their basis matrices. Fix the phase of b2 by det(M);
+  // this avoids cancellation in M^T conjugate(a2) when lambda2 is tiny.
+  const b2 = complement(b1);
+  if (lambda2 === 0) return { lambda: [lambda1, 0], a: [a1, a2], b: [b1, b2], rank: 1 };
+  const phase = c(d.re / detAbs, d.im / detAbs);
+  return { lambda: [lambda1, lambda2], a: [a1, a2], b: [b1, b2.map((x) => mul(x, phase))], rank: 2 };
 }
 
 /** The sum lambda_1 |a_1>|b_1> + lambda_2 |a_2>|b_2> as a state. It gives back the state the decomposition came from. */
@@ -94,7 +98,11 @@ export function entropy(lambda: number[]): number {
 
 /** The basis turned by deg degrees in the 0/1 plane: result 0 is cos|0> + sin|1>, result 1 is -sin|0> + cos|1>. */
 export function turnedBasis(deg: number): Basis {
-  const co = cleanAmp(Math.cos(deg * RAD)), si = cleanAmp(Math.sin(deg * RAD));
+  const a = deg % 360;
+  const i = ((a / 45) % 8 + 8) % 8;
+  const special = [1, Math.SQRT1_2, 0, -Math.SQRT1_2, -1, -Math.SQRT1_2, 0, Math.SQRT1_2];
+  const co = a % 45 === 0 ? special[i] : Math.cos(deg * RAD);
+  const si = a % 45 === 0 ? special[(i + 6) % 8] : Math.sin(deg * RAD);
   return [[c(co), c(si)], [c(-si), c(co)]];
 }
 
@@ -104,8 +112,12 @@ export const amplitudesIn = (s: State, a: Basis, b: Basis): Matrix =>
 
 /** Born rule chances of the pairs of results [00, 01, 10, 11] when A measures in basis a and B in basis b. */
 export function jointChances(s: State, a: Basis, b: Basis): Chances {
-  const m = amplitudesIn(s, a, b);
-  return [cleanChance(abs2(m[0][0])), cleanChance(abs2(m[0][1])), cleanChance(abs2(m[1][0])), cleanChance(abs2(m[1][1]))];
+  return [0, 1, 2, 3].map((k) => {
+    const v = tensor(a[k >> 1], b[k & 1]), z = inner(v, s);
+    const bound = v.reduce((t, x, i) => t + magnitude(x) * magnitude(s[i]), 0);
+    // Only remove cancellation indistinguishable from roundoff, not small noncancelling terms.
+    return magnitude(z) <= CANCEL * bound ? 0 : abs2(z);
+  }) as Chances;
 }
 /** Chance that the two results differ (01 or 10). */
 export const differ = (ch: Chances): number => ch[1] + ch[2];
@@ -193,8 +205,8 @@ export function amp(x: number): string {
 
 /** Percent for readouts. Never shows a real chance as 0% or 100%. */
 export function percent(p: number): string {
-  if (p < DUST) return '0%';
-  if (p > 1 - DUST) return '100%';
+  if (p <= 0) return '0%';
+  if (p >= 1) return '100%';
   const v = p * 100;
   if (v < 0.1) return 'under 0.1%';
   if (v > 99.9) return 'over 99.9%';
@@ -247,3 +259,11 @@ export function readout(kind: Kind, state: State, degA: number, degB: number, sh
     : `Pairs sent: ${n}. ${shots[0] + shots[3]} agreed (${shots[0]} as 00, ${shots[3]} as 11), ${shots[1] + shots[2]} differed (${shots[1]} as 01, ${shots[2]} as 10).`;
   return `${startText(kind)}, which gives ${ketOf(kind)}. ${coefficientText(sd)} A's basis is turned ${degA}°, B's ${degB}°. ${verdict(ch, sd)} ${sent}`;
 }
+
+
+export const guess = makeGuess({
+  question: 'For the lopsided pair, which choices give the same result on A and B every time, in the ideal model?',
+  choices: ['A: 0°, B: 0°', 'A: 0°, B: 45°', 'A: 45°, B: 45°'],
+  answer: [[0, 0], [0, 45], [45, 45]].findIndex(([a, b]) => differ(jointChances(lopsidedState(), turnedBasis(a), turnedBasis(b))) === 0),
+  why: 'At 0° on A and 45° on B, the two matched pairs have ideal chances 64% and 36%. The other two pairs have chance zero.',
+});

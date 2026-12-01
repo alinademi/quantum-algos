@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/entanglement-entropy.ts';
 import HalfEntropy from '../../components/tools/HalfEntropy.astro';
 
 <Depth level="kid">
@@ -27,36 +29,41 @@ Start as 00, then a Hadamard gate on the first qubit and a [CNOT](/learn/cnot/):
 
 Entropy scores odds: add p × log2(1/p) over the odds, in bits. A fair coin gives ½ + ½ = 1 bit. Odds of 90% and 10% give about 0.47.
 
-Write a pure pair in [Schmidt form](/learn/schmidt/): terms with weights adding to 1. The entanglement entropy is the entropy of the weights, the same for A and B. A product has one weight, 100%: entropy 0. Two qubits reach at most 1 bit, from weights of 50% and 50%. A gate on one qubit alone leaves the weights alone. Measuring A in any basis (a test with two results) gives an average surprise per shot never below this entropy; the basis of A's Schmidt terms reaches it.
+Write a finite-dimensional pure pair in [Schmidt form](/learn/schmidt/): square each coefficient to get weights adding to 1. The entanglement entropy is the entropy of the weights, the same for A and B. A product has one weight, 100%: entropy 0. Two qubits reach at most 1 bit, from weights of 50% and 50%. A gate on one qubit alone leaves the weights alone. Measuring A in any basis (a test with two results) gives an average surprise per shot never below this entropy; the basis of A's Schmidt terms reaches it.
 
 This needs the pair to be pure: a coin that picks 00 or 11 also gives A 1 bit, with no entanglement.
 
-One ebit is one Bell pair's worth. Take a large number n of copies of the same pure pair: local actions plus messages turn them into about n times the entanglement entropy (in bits) Bell pairs, and back.
+One ebit is one Bell pair's worth. Take many copies of the same pure pair. With local actions and messages, you can get almost that many times the entanglement entropy (in bits) Bell pairs, or use a little more to rebuild the copies. The error can approach zero and the rates approach the entropy as the number of copies grows.
 
 </Depth>
 
 <Depth level="engineer">
 
-A pure state has Schmidt form $|\psi\rangle = \sum_i \sqrt{\lambda_i}\,|a_i\rangle|b_i\rangle$ with $\lambda_i > 0$, $\sum_i \lambda_i = 1$ ([Schmidt](/learn/schmidt/)). Then $\rho_A = \sum_i \lambda_i |a_i\rangle\langle a_i|$, and $\rho_B$ has the same eigenvalues. So
+A finite-dimensional pure state has Schmidt form $|\psi\rangle = \sum_i \lambda_i\,|a_i\rangle|b_i\rangle$ with positive coefficients and weights $p_i=\lambda_i^2$, $\sum_i p_i=1$ ([Schmidt](/learn/schmidt/)). Then $\rho_A = \sum_i p_i |a_i\rangle\langle a_i|$, and $\rho_B$ has the same nonzero eigenvalues. So
 
-$$E(\psi) = S(\rho_A) = S(\rho_B) = -\sum_i \lambda_i \log_2 \lambda_i,$$
+$$E(\psi) = S(\rho_A) = S(\rho_B) = -\sum_i p_i \log_2 p_i,$$
 
-while $S(\rho_{AB}) = 0$ (Wilde, Theorem 11.2.1). Here $S$ is the information missing about one half, in bits. It equals a thermodynamic entropy (times $k_B \ln 2$) only for special states, such as thermal ones. $E = 0$ exactly for products. $E \le \log_2 \min(d_A, d_B)$, with equality exactly when there are $\min(d_A, d_B)$ weights, all equal. $U_A \otimes U_B$ keeps $E$, and $E(\psi_{AB} \otimes \phi_{A'B'}) = E(\psi) + E(\phi)$ across the cut $AA'|BB'$.
+while $S(\rho_{AB}) = 0$ (Wilde, Theorem 11.2.1). Here $S(\rho)=-\operatorname{tr}(\rho\log_2\rho)$ is the von Neumann entropy in bits, using $0\log_2 0=0$. For a Gibbs equilibrium state, the thermodynamic entropy is $k_B\ln 2$ times $S$. $E = 0$ exactly for products. $E \le \log_2 \min(d_A, d_B)$, with equality exactly when there are $\min(d_A, d_B)$ weights, all equal. $U_A \otimes U_B$ keeps $E$, and $E(\psi_{AB} \otimes \phi_{A'B'}) = E(\psi) + E(\phi)$ across the cut $AA'|BB'$.
 
 For two qubits, $\det \rho_A = |\psi_{00}\psi_{11} - \psi_{01}\psi_{10}|^2$, the quantity from [entanglement](/learn/entanglement/). With $C = 2\,|\psi_{00}\psi_{11} - \psi_{01}\psi_{10}|$,
 
-$$\lambda_\pm = \tfrac12\bigl(1 \pm \sqrt{1 - C^2}\bigr).$$
+$$p_\pm = \tfrac12\bigl(1 \pm \sqrt{1 - C^2}\bigr).$$
 
-Started as $|00\rangle$, a gate on A that makes $\sqrt{1-p}\,|0\rangle + \sqrt{p}\,|1\rangle$, then a CNOT, give $\sqrt{1-p}\,|00\rangle + \sqrt{p}\,|11\rangle$, so $E = h(p) = -p\log_2 p - (1-p)\log_2(1-p)$.
+Started as $|00\rangle$, a gate on A that makes $\sqrt{1-p}\,|0\rangle + \sqrt{p}\,|1\rangle$, then a CNOT, give $\sqrt{1-p}\,|00\rangle + \sqrt{p}\,|11\rangle$, so
 
-Also $S(\rho) = \min_U H(\operatorname{diag} U\rho U^\dagger)$ (Aaronson, eq. 11.6): measuring A in any orthonormal basis gives results with Shannon entropy at least $E$, equal in the eigenbasis of $\rho_A$. Every rank-one POVM also gives at least $E$; only a coarse-grained one goes lower, such as a one-outcome test, with entropy 0.
+$$
+E = h(p) = -p\log_2 p - (1-p)\log_2(1-p)
+$$
 
-For $n$ copies, local operations and classical communication convert $|\psi\rangle^{\otimes n}$ to about $nE$ Bell pairs and back as $n$ grows (Wilde, ch. 19). A single copy cannot always be converted exactly.
+Also $S(\rho) = \min_U H(\operatorname{diag} U\rho U^\dagger)$ (Aaronson, eq. 11.6): measuring A in any orthonormal basis gives results with Shannon entropy at least $E$, equal in the eigenbasis of $\rho_A$. Every rank-one POVM also gives at least $E$; a general higher-rank POVM can go lower, such as the one-outcome test $\{I\}$, with entropy 0.
+
+For independent copies of a fixed finite-dimensional pure pair, the optimal asymptotic concentration and dilution rate under local operations and classical communication is $E$ ebits per copy, with error tending to zero. For any $\delta>0$, concentration yields $\lfloor n(E-\delta)\rfloor$ Bell pairs if $E>\delta$, and dilution uses $\lceil n(E+\delta)\rceil$ Bell pairs (Wilde, ch. 19). This is not an exact single-copy conversion.
 
 This fails for mixed pairs: $\tfrac12(|00\rangle\langle 00| + |11\rangle\langle 11|)$ has $S(\rho_A) = 1$, yet it is a mix of products.
 
 </Depth>
 
-<Lab title="Find the lowest point" intro="Pick a pair, measure qubit A at different angles, and find the angle where the average surprise per shot drops to the entanglement entropy and no lower." model="Sampled from ideal model">
+<Lab title="Find the lowest point" intro="Pick a pair, measure qubit A at different angles, and find the angle where the ideal Shannon entropy of the outcomes drops to the entanglement entropy and no lower." model={["Exact simulation", "Math calculation", "Sampled from ideal model"]} notShown="Asymptotic concentration and dilution, general complex states and higher dimensions.">
+  <Guess {...guess} />
   <HalfEntropy />
 </Lab>

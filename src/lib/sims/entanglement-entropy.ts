@@ -1,3 +1,4 @@
+import { makeGuess } from '../guess.ts';
 // Entanglement entropy: the pure math behind the HalfEntropy tool. No DOM.
 // Sources: Aaronson, Introduction to Quantum Information Science lecture notes, 11.2 and 11.2.1 (S(rho) from the
 // eigenvalues, eq. 11.5; S(rho) = the least Shannon entropy over measurement bases, eq. 11.6; E(psi) = S(rho_A) =
@@ -22,8 +23,8 @@ export type Pair = [number, number];
 export const CAP = 200;
 /** Below this a gap is float dust. */
 const DUST = 1e-9;
-/** Two weights closer than this are equal: sqrt(1 - C^2) turns float dust of 1e-16 into 1e-8. */
-const WEQ = 1e-6;
+/** Numerical degeneracy tolerance, relative to the normalized spectrum. */
+const WEQ = 64 * Number.EPSILON;
 const clamp01 = (p: number) => Math.max(0, Math.min(1, p));
 export const rad = (deg: number): number => (deg * Math.PI) / 180;
 export const deg = (r: number): number => (r * 180) / Math.PI;
@@ -38,7 +39,10 @@ export function entropy(weights: readonly number[]): number {
 }
 
 /** h(p): the entropy of a coin that gives 1 with chance p. h(1/2) = 1. */
-export const binaryEntropy = (p: number): number => entropy([clamp01(p), 1 - clamp01(p)]);
+export function binaryEntropy(p: number): number {
+  const w = clamp01(p);
+  return w === 0 || w === 1 ? 0 : -(w * Math.log2(w) + (1 - w) * Math.log1p(-w) / Math.LN2);
+}
 
 /** The most entropy d odds can have, reached by equal odds: log2 d. */
 export const maxEntropy = (d: number): number => Math.log2(d);
@@ -50,8 +54,10 @@ export const gateAngle = (p: number): number => 2 * Math.asin(Math.sqrt(clamp01(
 
 /** Started as |00>, then RY on A (sin^2(theta/2) = p), then a CNOT from A to B, then RY(alpha) on A alone. */
 export function pairState(p: number, alpha = 0): State {
-  let s = apply1(basis(2, 0), RY(gateAngle(p)), 0, 2);
-  s = cnot(s, 0, 1, 2);
+  const w = clamp01(p);
+  // The exact action of the preparation gates (no artificial cos(pi/2) residue).
+  const s = [c(Math.sqrt(1 - w)), c(0), c(0), c(Math.sqrt(w))];
+  if (alpha === Math.PI) return [c(0), c(-s[3].re), s[0], c(0)];
   return alpha === 0 ? s : apply1(s, RY(alpha), 0, 2);
 }
 
@@ -76,21 +82,37 @@ export const concurrence = (s: State): number => 2 * abs(add(mul(s[0], s[3]), mu
 
 /** The two Schmidt weights from C: (1 ± sqrt(1 - C^2))/2. The small one is written to stay exact when C is tiny. */
 export function weightsFromConcurrence(C: number): Pair {
-  const k = Math.sqrt(Math.max(0, 1 - C * C));
-  return [(1 + k) / 2, (C * C) / (2 * (1 + k))];
+  if (!Number.isFinite(C) || C < 0 || C > 1 + WEQ) throw new RangeError('concurrence must be in [0,1]');
+  const value = Math.min(1, C), k = Math.sqrt((1 - value) * (1 + value));
+  return [(1 + k) / 2, (value * value) / (2 * (1 + k))];
 }
 
 /** The Schmidt weights of a pure two-qubit state, biggest first. The same list is the spectrum of rho_A and of rho_B. */
-export const schmidtWeights = (s: State): Pair => weightsFromConcurrence(concurrence(s) / norm2(s));
+function marginalWeights(s: State, r: Matrix): Pair {
+  // The large weight from the Bloch-vector length avoids loss near Bell states.
+  // The small weight from |det M|² avoids subtracting almost equal terms near product states.
+  const n = norm2(s);
+  if (s.length !== 4 || !Number.isFinite(n) || n === 0) throw new RangeError('expected nonzero two-qubit state');
+  const gap = Math.hypot(r[0][0].re - r[1][1].re, 2 * r[0][1].re, 2 * r[0][1].im) / n;
+  if (gap < WEQ) return [0.5, 0.5];
+  const hi = Math.min(1, (1 + gap) / 2);
+  const det = concurrence(s) / (2 * n);
+  return [hi, Math.min(hi, det * det / hi)];
+}
+
+export const schmidtWeights = (s: State): Pair => marginalWeights(s, reducedA(s));
 
 /** Entanglement entropy: S(rho_A), the entropy of A's eigenvalues. */
-export const entropyA = (s: State): number => entropy(eigenvalues(reducedA(s)));
+export const entropyA = (s: State): number => entropy(marginalWeights(s, reducedA(s)));
 /** S(rho_B). Equal to S(rho_A) for every pure pair. */
-export const entropyB = (s: State): number => entropy(eigenvalues(reducedB(s)));
+export const entropyB = (s: State): number => entropy(marginalWeights(s, reducedB(s)));
 /** E from the Schmidt weights (the closed form): the same number as entropyA. */
-export const entanglementEntropy = (s: State): number => entropy(schmidtWeights(s));
+export const entanglementEntropy = (s: State): number => entropy(weightsFromConcurrence(concurrence(s) / norm2(s)));
 /** The pair as a whole: a pure state has one eigenvalue, norm^2 = 1, so its entropy is 0. */
-export const wholeEntropy = (s: State): number => entropy([norm2(s)]);
+export const wholeEntropy = (s: State): number => {
+  if (s.length !== 4 || Math.abs(norm2(s) - 1) > 1e-12 || !Number.isFinite(norm2(s))) throw new RangeError('expected normalized pure pair');
+  return 0;
+};
 
 // ---- Measuring A alone in a real basis
 
@@ -111,7 +133,7 @@ export const spread = (rho: Matrix, phi: number): number => binaryEntropy(chance
 /** The angle in [0, 180) degrees where the spread is lowest: A's own basis (the eigenvectors of rho_A). Any angle if rho_A = I/2. */
 export function lowestAngle(rho: Matrix): number {
   const x = 2 * rho[0][1].re, z = rho[0][0].re - rho[1][1].re;
-  if (Math.hypot(x, z) < DUST) return 0;
+  if (Math.hypot(x, z) < WEQ) return 0;
   const d = deg(Math.atan2(x, z));
   return ((Math.round(d * 1e9) / 1e9) % 180 + 180) % 180;
 }
@@ -136,8 +158,8 @@ export const bitsWord = (x: number): string => `${bits(x)} ${bits(x) === '1' ? '
 
 /** Entropy for a readout: "0", "1", "0.94", never "0.00" or "1.00" for a value that is not exactly that. */
 export function bits(x: number): string {
-  if (Math.abs(x) < DUST) return '0';
-  if (Math.abs(1 - x) < DUST) return '1';
+  if (x === 0) return '0';
+  if (x === 1 || x > 1 && x < 1 + WEQ) return '1';
   const t = x.toFixed(2);
   if (t === '0.00') return 'under 0.01';
   if (t === '1.00') return 'over 0.99';
@@ -146,8 +168,8 @@ export function bits(x: number): string {
 
 /** A chance as a whole percent. A real chance never shows as 0% or 100%. */
 export function percent(p: number): string {
-  if (p <= DUST) return '0%';
-  if (p >= 1 - DUST) return '100%';
+  if (p <= 0) return '0%';
+  if (p >= 1) return '100%';
   // The gaps keep float dust (0.99 computed as 1 - 0.01) from turning 1% into "under 1%" or 99% into "over 99%".
   if (p < 0.01 - DUST) return 'under 1%';
   if (p > 0.99 + DUST) return 'over 99%';
@@ -180,7 +202,7 @@ export function startText(p: number, alpha: number): string {
 /** What the two weights say about A alone. */
 export function weightsText(s: State): string {
   const [w1, w2] = schmidtWeights(s), E = entropyA(s);
-  if (w2 < DUST) return `One weight is 100%, so the pair is a product: A is in a pure state, and the entanglement entropy is 0.`;
+  if (w2 === 0) return `One weight is 100%, so the pair is a product: A is in a pure state, and the entanglement entropy is 0.`;
   if (Math.abs(w1 - w2) < WEQ) return `The two weights are 50% and 50%, so the entanglement entropy is 1 bit, one ebit, the most that two qubits can have.`;
   return `The two Schmidt weights are ${percent(w1)} and ${percent(w2)}, so the entanglement entropy is ${bitsWord(E)}.`;
 }
@@ -192,11 +214,20 @@ export const shotsText = (n0: number, n1: number): string =>
 /** The whole readout: names the start state, gives S, then what this measuring angle gives. */
 export function readout(p: number, alpha: number, phi: number, n0: number, n1: number): string {
   const s = pairState(p, alpha), rho = reducedA(s), E = entropyA(s), H = spread(rho, phi);
-  const flat = Math.abs(schmidtWeights(s)[0] - schmidtWeights(s)[1]) < WEQ, at = `At ${Math.round(deg(phi))}°`;
+  const flat = Math.abs(schmidtWeights(s)[0] - schmidtWeights(s)[1]) < WEQ,
+    aligned = Math.abs(Math.sin(phi - alpha)) < 1e-12, at = `At ${Math.round(deg(phi))}°`;
   const here = flat
     ? `${at} A's results give 1 bit of average surprise per shot, at every angle: A alone is the mixed state I/2, a fair coin in every basis.`
-    : Math.abs(H - E) < 1e-9
+    : aligned
       ? `${at} A's results give ${bitsWord(H)} of average surprise per shot, equal to the entanglement entropy: this is the basis of A's Schmidt terms.`
       : `${at} A's results give ${bitsWord(H)} of average surprise per shot, above the entanglement entropy of ${bitsWord(E)}. No angle goes below it.`;
   return `${startText(p, alpha)} ${weightsText(s)} B alone has the same entropy, and the pair as a whole, a pure state, has 0. ${here} ${shotsText(n0, n1)}`;
 }
+
+
+export const guess = makeGuess({
+  question: 'Set p to 50% to make a Bell pair. What is the least ideal average surprise when measuring A alone?',
+  choices: ['0 bits', '0.5 bits', '1 bit'],
+  answer: [0, 0.5, 1].findIndex(x => Math.abs(x - entropyA(pairState(0.5))) < 1e-12),
+  why: 'At p = 50%, A is fully mixed, so every basis gives a fair coin. The Shannon entropy is always one bit.',
+});

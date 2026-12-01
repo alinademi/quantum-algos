@@ -331,10 +331,10 @@ test('the pile grid fits the cell and holds every dot', () => {
 test('state text names the start state', () => {
   assert.equal(pv.stateText(0), '|0⟩');
   assert.equal(pv.stateText(90), '|1⟩');
-  assert.equal(pv.stateText(45), '0.71|0⟩ + 0.71|1⟩, which is |+⟩');
-  assert.equal(pv.stateText(135), '−0.71|0⟩ + 0.71|1⟩, the same state as |−⟩');
+  assert.equal(pv.stateText(45), '|+⟩ = (|0⟩ + |1⟩)/√2');
+  assert.equal(pv.stateText(135), '(−|0⟩ + |1⟩)/√2, the same state as |−⟩');
   assert.equal(pv.stateText(180), '−|0⟩, the same state as |0⟩');
-  assert.equal(pv.stateText(30), '0.87|0⟩ + 0.50|1⟩');
+  assert.equal(pv.stateText(30), 'approximately 0.87|0⟩ + 0.50|1⟩');
 });
 
 test('chance texts never show a real chance as 0% or 100%, and show exact zero as 0%', () => {
@@ -357,7 +357,7 @@ test('every readout names the start state and the measurement', () => {
   assert.ok(pv.describe('trine', 150, null).includes('Outcome C never happens'));
   assert.ok(!pv.describe('trine', 45, null).includes('never happens'));
   assert.ok(pv.describe('bigger', 0, null).includes('(0.82, −0.41, −0.41)'));
-  assert.ok(pv.describe('trine', 0, null).includes('67% is the most'));
+  assert.ok(pv.describe('trine', 0, null).includes('2/3 (about 67%) is the most'));
 });
 
 test('the batch line lists counts for the outcomes the mode has', () => {
@@ -366,8 +366,8 @@ test('the batch line lists counts for the outcomes the mode has', () => {
 });
 
 test('slider text gives the angle and the state', () => {
-  assert.equal(pv.valueText(45), '45 degrees, state 0.71|0⟩ + 0.71|1⟩, which is |+⟩');
-  assert.equal(pv.valueText(1), '1 degree, state 0.9998|0⟩ + 0.02|1⟩');
+  assert.equal(pv.valueText(45), '45 degrees, state |+⟩ = (|0⟩ + |1⟩)/√2');
+  assert.equal(pv.valueText(1), '1 degree, state approximately 0.9998|0⟩ + 0.02|1⟩');
 });
 
 test('zero effects have zero square roots and can appear anywhere in a Naimark dilation', () => {
@@ -384,4 +384,24 @@ test('zero effects have zero square roots and can appear anywhere in a Naimark d
   // Do not discard legitimate nonzero effects just because they are small.
   const tiny = pv.proj(q.fromBloch(1.1, 0.8), 1e-16);
   matClose(q.matMul(pv.sqrtPsd2(tiny), pv.sqrtPsd2(tiny)), tiny, 1e-23);
+});
+
+test('Guess: a 45° amplitude ray has equal standard probabilities', () => {
+  assert.equal(pv.guess.choices[pv.guess.answer], '50%');
+});
+
+test('a tiny real deviation from |0> or an orthogonal trine ray is not probability zero', () => {
+  const angle = 1e-7;
+  const expected = (angle*Math.PI/180)**2;
+  assert.ok(Math.abs(pv.chances('standard', angle)[1]/expected-1) < 1e-12);
+  assert.ok(pv.chances('trine', 90+angle)[0] > 0);
+  assert.equal(pv.chanceTexts([expected])[0], '<0.1%');
+  assert.equal(pv.chances('trine', 90)[0], 0);
+  assert.deepEqual(pv.chances('trine', 45), pv.chances('bigger', 45));
+});
+
+test('empty POVM, non-Hermitian idempotent, rectangular isometry are rejected by exact-type predicates', () => {
+  assert.equal(pv.isPovm([]), false);
+  assert.equal(pv.isProjector([[q.c(1),q.c(1)],[q.c(0),q.c(0)]]), false);
+  assert.equal(pv.isUnitary([[q.c(1)],[q.c(0)]]), false);
 });

@@ -1,6 +1,7 @@
 // Shared controls and state-vector readouts for the circuit-region labs.
 // Each stop supplies its own experiment. All operations use qubit 0 as the leftmost bit.
-import { c, abs, abs2, add, mul, scale, conj, sub, expi, basis, fromBloch, tensor, matVec, matMul, dagger, probs, inner, label, X, Y, Z, I, H, S, T, P, RX, RY, RZ, type C, type State, type Matrix } from '../quantum.ts';
+import { pct } from '../draw.ts';
+import { c, abs, abs2, add, mul, scale, conj, sub, expi, basis, plus, minus, tensor, matVec, matMul, dagger, probs, inner, label, X, Y, Z, I, H, S, T, P, RX, RY, RZ, type C, type State, type Matrix } from '../quantum.ts';
 
 export type Values = Record<string, string>;
 export type Control = { key: string; label: string; options: { value: string; label: string }[]; active?: (v: Values) => boolean };
@@ -15,8 +16,13 @@ export const choice = (key: string, label: string, options: readonly (string | [
 export const defaults = (lab: Lab): Values => Object.fromEntries(lab.controls.map(x => [x.key, x.options[0].value]));
 export const deg = (x: string | number) => Number(x) * Math.PI / 180;
 export const angles = ['0', '30', '45', '60', '90', '120', '180', '270', '360'];
-// Finite-angle examples: hide roundoff-scale probabilities in the display, never in the sampler.
+// Finite-angle examples: round near-endpoint values for meters only, never in the sampler.
+// Text must mark any rounded (rather than exactly represented) endpoint as approximate.
 export const displayProbability=(p:number)=>p<1e-15?0:p>1-1e-15?1:p;
+export const idealProbabilityText = (p:number) => {
+  const shown = displayProbability(p);
+  return (shown !== p ? '≈' : '') + pct(shown);
+};
 export const num = (x: number) => Math.abs(x) < 1e-12 ? '0' : Number(x.toPrecision(6)).toString();
 export function complex(a: C): string {
   if (Math.abs(a.im) < 1e-12) return num(a.re);
@@ -35,10 +41,11 @@ const named = (state:State, name:string):State => { names.set(state,name);return
 export const ket = (name: string): State => named(ketVector(name),'|'+name+'⟩');
 const ketVector = (name: string): State => {
   if (name === '0' || name === '1') return basis(1, +name);
-  if (name === '+') return fromBloch(Math.PI / 2, 0);
-  if (name === '−') return fromBloch(Math.PI / 2, Math.PI);
-  if (name === '+i') return fromBloch(Math.PI / 2, Math.PI / 2);
-  if (name === '−i') return fromBloch(Math.PI / 2, -Math.PI / 2);
+  // Named basis states have mathematically exact zero components and balanced amplitudes.
+  if (name === '+') return plus();
+  if (name === '−') return minus();
+  if (name === '+i') return [c(Math.SQRT1_2), c(0, Math.SQRT1_2)];
+  if (name === '−i') return [c(Math.SQRT1_2), c(0, -Math.SQRT1_2)];
   throw Error('unknown ket: ' + name);
 };
 export const kets = ['0', '1', '+', '−', '+i', '−i'];
@@ -68,7 +75,19 @@ export const ccx = (a: number, b: number, t: number) => op('Toffoli', control(X,
 export const swap = (a: number, b: number) => op('SWAP', SWAP, a, b);
 export const G: Record<string, Matrix> = { I, X, Y, Z, H, S, T, 'S†': dagger(S), 'T†': dagger(T), SX: matMul(H, matMul(S, H)) };
 export const gate = (name: string, wire = 0) => op(name, G[name], wire);
-export const rotation = (axis: string, degrees: string | number, wire = 0) => op('R' + axis + '(' + degrees + '°)', ({ X: RX, Y: RY, Z: RZ })[axis]!(deg(degrees)), wire);
+export const rotation = (axis: string, degrees: string | number, wire = 0) => {
+  const turns = Number(degrees);
+  // Analytic half-angle values for exact multiples of 180°, retaining the 720° spinor period.
+  const quarter = ((turns / 180 % 4) + 4) % 4;
+  let matrix: Matrix;
+  if (Number.isFinite(turns) && turns % 180 === 0 && ['X','Y','Z'].includes(axis)) {
+    const co = [1,0,-1,0][quarter], si = [0,1,0,-1][quarter];
+    matrix = axis === 'X' ? [[c(co),c(0,-si)],[c(0,-si),c(co)]]
+      : axis === 'Y' ? [[c(co),c(-si)],[c(si),c(co)]]
+      : [[c(co,-si),c(0)],[c(0),c(co,si)]];
+  } else matrix = ({ X: RX, Y: RY, Z: RZ })[axis]!(deg(degrees));
+  return op('R' + axis + '(' + degrees + '°)', matrix, wire);
+};
 export function apply(state: State, o: Op): State {
   const n = Math.log2(state.length), k = o.wires.length, d = 2 ** k;
   if (!Number.isInteger(n) || new Set(o.wires).size !== k || o.wires.some(w => !Number.isInteger(w) || w < 0 || w >= n) || o.matrix.length !== d || o.matrix.some(r => r.length !== d)) throw Error('invalid gate wires or matrix');

@@ -1,3 +1,4 @@
+import { makeGuess } from '../guess.ts';
 // Testing for entanglement: the pure math behind the PptLab tool. No DOM.
 // Sources: Peres, "Separability criterion for density matrices", PRL 77, 1413 (1996): a separable state is a mix of
 // product states, rho = sum_k w_k rho'_k ⊗ rho''_k (eq. 1); the partial transpose of such a mix is
@@ -47,7 +48,7 @@ export const WITNESS_LIMIT = 0.5;
 const DEG = Math.PI / 180;
 const S2 = Math.SQRT1_2;
 /** Below this a gap is float dust: cos(90°) is 6e-17, and an eigenvalue that is exactly 0 can come out as 1e-17. */
-const DUST = 1e-9;
+const DUST = 64 * Number.EPSILON;
 const clamp01 = (p: number) => Math.max(0, Math.min(1, p));
 
 /** Float dust to exact values for readouts: 0.5000000000000001 becomes 0.5, -1e-17 becomes 0. */
@@ -113,7 +114,7 @@ function jacobi(a: number[][]): number[] {
         const apq = a[p][q];
         if (apq === 0) continue;
         const theta = (a[q][q] - a[p][p]) / (2 * apq);
-        const t = (theta < 0 ? -1 : 1) / (Math.abs(theta) + Math.sqrt(theta * theta + 1));
+        const t = (theta < 0 ? -1 : 1) / (Math.abs(theta) + Math.hypot(theta, 1));
         const cs = 1 / Math.sqrt(t * t + 1), sn = t * cs;
         for (let k = 0; k < n; k++) { const kp = a[k][p], kq = a[k][q]; a[k][p] = cs * kp - sn * kq; a[k][q] = sn * kp + cs * kq; }
         for (let k = 0; k < n; k++) { const pk = a[p][k], qk = a[q][k]; a[p][k] = cs * pk - sn * qk; a[q][k] = sn * pk + cs * qk; }
@@ -138,7 +139,7 @@ export function eigenvalues(m: Matrix): number[] {
 export const pptEigenvalues = (r: Matrix): number[] => eigenvalues(partialTransposeB(r));
 /** The smallest eigenvalue of rho^Γ. Below 0 means entangled. */
 export const smallestPpt = (r: Matrix): number => pptEigenvalues(r)[0];
-/** True when rho^Γ has no negative eigenvalue: the state passes the PPT test. */
+/** Numerical PPT test: eigenvalues within 64 machine epsilons of zero are treated as zero. Not a proof near the boundary. */
 export const isPpt = (r: Matrix): boolean => smallestPpt(r) >= -DUST;
 
 // ---- The witness and the three settings
@@ -192,8 +193,7 @@ export const tally = (shots: readonly Pair[]): Tally => ({ pairs: shots.length, 
 /** The measured <σ ⊗ σ>: +1 for each pair with equal results, -1 for each with different results, averaged. */
 export const measuredCorr = (t: Tally): number => (2 * t.agree - t.pairs) / t.pairs;
 
-/** The witness from the shots so far, and an approximate error bar (one standard deviation, a normal approximation from the
- *  true Born rule correlations, which only a simulation knows): sqrt(sum (1 - c^2)/n)/4. Null until every setting has a pair. */
+/** The witness from the shots so far, and the standard deviation (from true Born rule correlations, which only a simulation knows): sqrt(sum (1 - c^2)/n)/4. Null until every setting has a pair. */
 export function estimate(r: Matrix, t: Record<Basis, Tally>): { value: number; wobble: number } | null {
   if (BASES.some((b) => t[b].pairs === 0)) return null;
   const value = witnessFrom(measuredCorr(t.x), measuredCorr(t.y), measuredCorr(t.z));
@@ -215,16 +215,17 @@ const KET_NAME: Record<Basis, [string, string]> = { z: ['0', '1'], x: ['+', '−
  *  (1 - 3x)/4 each; |00> and |11> are in both lists, so each shows once with chance (1 - x)/4); with coin noise only
  *  x = 0 is (00 or 11). beta turns every B state, since the gate is on B alone. */
 export function recipe(noise: Noise, x: number, beta: number): Product[] | null {
+  if (!Number.isFinite(x) || x < 0 || x > 1) throw new RangeError('invalid mixture weight');
   const g = RY(beta * DEG), label = (n: string) => (beta === 0 ? `|${n}⟩` : `RY(${beta}°)|${n}⟩`);
   const make = (w: number, a: State, b: State, an: string, bn: string): Product => ({ w, a, b: matVec(g, b), aName: `|${an}⟩`, bName: label(bn) });
   const out: Product[] = [];
-  if (noise === 'white' && x <= 1 / 3 + DUST) {
+  if (noise === 'white' && x <= 1 / 3) {
     for (const [s, i] of SIX) {
       const a = kets(s)[i], j = s === 'y' ? 1 - i : i;
       out.push(make(x / 2, a, kets(s)[j], KET_NAME[s][i], KET_NAME[s][j]));
     }
     for (const j of [0, 1] as Bit[]) for (const k of [0, 1] as Bit[]) out.push(make(Math.max(0, 1 - 3 * x) / 4, kets('z')[j], kets('z')[k], String(j), String(k)));
-  } else if (noise === 'coin' && x <= DUST) {
+  } else if (noise === 'coin' && x === 0) {
     for (const j of [0, 1] as Bit[]) out.push(make(0.5, kets('z')[j], kets('z')[j], String(j), String(j)));
   } else return null;
   // A pair that is in the list twice shows once, with the two chances added.
@@ -233,7 +234,7 @@ export function recipe(noise: Noise, x: number, beta: number): Product[] | null 
     const same = merged.find((m) => m.aName === p.aName && m.bName === p.bName);
     if (same) same.w += p.w; else merged.push({ ...p });
   }
-  return merged.filter((p) => p.w > DUST);
+  return merged.filter((p) => p.w > 0);
 }
 
 /** The state a recipe makes: the weighted sum of |a><a| ⊗ |b><b|. */
@@ -297,8 +298,8 @@ export function measuredText(r: Matrix, shots: Record<Basis, readonly Pair[]>): 
   const e = estimate(r, t);
   if (!e) return `${total} ${total === 1 ? 'pair' : 'pairs'} measured so far. The witness needs all three settings: measure more pairs.`;
   const head = `From ${total} measured pairs the witness reads ${val(e.value)}, with an approximate error bar of about ${e.wobble.toFixed(2)} either way (simulation only: the tool computes it from the true correlations, which a real experiment does not know).`;
-  if (e.value + 2 * e.wobble < 0) return `${head} That is below 0 by more than two error bars. In a normal approximation, luck alone does that about 1 time in 40, so the shots point to entangled; this is a rough guide, not a proof.`;
-  if (e.value < 0) return `${head} That is below 0 by less than two error bars: luck could do this, so measure more pairs.`;
+  if (e.value + 2 * e.wobble < 0) return `${head} That is below 0 by more than two error bars. The shots point to entangled, but this is a rough guide, not a proof or a calibrated significance test.`;
+  if (e.value < 0) return `${head} That is below 0 by at most two error bars: luck could do this, so measure more pairs.`;
   return `${head} That is not below 0: the shots do not show entanglement.`;
 }
 
@@ -329,3 +330,14 @@ export const recipeLines = (rec: readonly Product[]): string[] => {
   const shown = shownChances(rec);
   return rec.map((p, i) => `${shown[i] === 0 ? '<0.1' : shown[i]}%  ${p.aName} ⊗ ${p.bName}`);
 };
+
+
+export const guess = makeGuess({
+  question: 'Choose white noise and x = 40%. Which test still detects entanglement after a 180° turn on B?',
+  choices: ['Both tests', 'Only PPT', 'Neither test'],
+  answer: (() => {
+    const r = rho('white', 0.4, 180);
+    return [!isPpt(r) && witness(r) < -DUST, !isPpt(r) && witness(r) >= -DUST, isPpt(r) && witness(r) >= -DUST].findIndex(Boolean);
+  })(),
+  why: 'Rotating B leaves the PPT eigenvalues unchanged: the smallest is −0.05. The fixed Bell witness is positive, so it misses the entanglement.',
+});

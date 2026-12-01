@@ -436,7 +436,7 @@ test('percent never shows a real chance as 0% or 100%', () => {
   assert.equal(s.percent(0.64), '64%'); assert.equal(s.percent(0.625), '63%');
   assert.equal(s.percent(0.0003), 'under 0.1%'); assert.equal(s.percent(0.9999), 'over 99.9%');
   assert.equal(s.percent(0.004), '0.4%'); assert.equal(s.percent(0.995), '99.5%');
-  assert.equal(s.percent(1e-30), '0%');
+  assert.equal(s.percent(1e-30), 'under 0.1%');
 });
 
 test('amp: 2 decimals, a real minus sign, no -0.00', () => {
@@ -535,4 +535,30 @@ test('lambdaText: two numbers, or just 1 for a product state', () => {
   assert.equal(s.lambdaText(s.schmidt(s.lopsidedState())), '0.80, 0.60');
   assert.equal(s.lambdaText(s.schmidt(s.productState())), '1');
   assert.equal(s.lambdaText(s.schmidt(BELL)), '0.71, 0.71');
+});
+
+
+test('audit: a genuine tiny coefficient and a tiny noncancelled probability survive absolute thresholds', () => {
+  const t = 1e-14, state = [q.c(1), q.c(0), q.c(0), q.c(0,t)];
+  const sd = s.schmidt(state);
+  assert.equal(sd.rank, 2);
+  assert.ok(Math.abs(sd.lambda[1] / t - 1) < 1e-12);
+  closeS(s.rebuild(sd), state, 1e-15);
+  const ch = s.jointChances(state, s.turnedBasis(0), s.turnedBasis(0));
+  assert.ok(ch[3] > 0 && Math.abs(ch[3] / (t*t) - 1) < 1e-12);
+  assert.ok(s.turnedBasis(t)[0][1].re > 0);
+});
+
+test('audit: almost-degenerate non-diagonal state retains orthogonality and reconstruction', () => {
+  // A known SVD with Schmidt vectors |+>, |-> and nonzero gap 2e-13.
+  const u = Math.sqrt(0.5 + 1e-13), v = Math.sqrt(0.5 - 1e-13);
+  const x = [q.c(u/Math.SQRT2), q.c(v/Math.SQRT2), q.c(u/Math.SQRT2), q.c(-v/Math.SQRT2)];
+  const got = s.schmidt(x);
+  closeS(s.rebuild(got), x, 1e-15);
+  closeC(q.inner(got.b[0], got.b[1]), q.c(0), 1e-15);
+  assert.ok(Math.abs(q.inner(got.a[0], q.plus()).re) > 0.999);
+});
+
+test('audit: Guess independently follows 0.8|0+> + 0.6|1->', () => {
+  assert.equal(s.guess.choices[s.guess.answer], 'A: 0°, B: 45°');
 });

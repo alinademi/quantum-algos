@@ -477,3 +477,26 @@ test('one four-outcome tetrahedral POVM does tomography alone: p_k = (1 + n_k·r
     closeVec([0, 1, 2].map((k) => 3 * p.reduce((a, x, i) => a + x * n[i][k], 0)), r);
   }
 });
+
+test('near-degenerate Hermitian eigenvectors form an orthonormal basis even when eigenvalues round together', () => {
+  const rho: q.Matrix = [[q.c(.5),q.c(0,1e-18)],[q.c(0,-1e-18),q.c(.5)]];
+  const [top,bottom]=t.hermEigen2(rho);
+  close(q.inner(top.vec,bottom.vec).re,0,1e-14);
+  close(q.inner(top.vec,bottom.vec).im,0,1e-14);
+  const rebuilt=t.clipRound(rho);
+  close(rebuilt[0][0].re,.5,1e-14);
+  close(rebuilt[1][1].re,.5,1e-14);
+  assert.throws(() => t.clipRound([[q.c(-1),q.c(0)],[q.c(0),q.c(0)]]), RangeError);
+});
+
+test('no shots give the zero estimate, and its squared error is the squared source length', () => {
+  close(t.expectedSqError([1,0,0], [0,0,0], ALL), 1);
+  close(t.expectedSqError([.3,.4,0], [0,0,0], ALL), .25);
+});
+
+test('Z-only Guess: plus and minus have equal Born chances from independent H and ZH preparation', () => {
+  assert.equal(t.guess.choices[t.guess.answer], 'No');
+  const plus=q.matVec(q.H,q.ket0()), minus=q.matVec(q.Z,plus);
+  for(const psi of [plus,minus]) close(q.abs2(q.inner(q.ket0(),psi)), 1/2, 1e-12);
+  assert.match(t.describe(t.PRESETS[0].t,[false,false,false],t.emptyTally()), /whole ball is possible/);
+});

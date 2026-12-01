@@ -39,7 +39,7 @@ const presets = [[0, 'a product pair, nothing shared'], [10, 'weights 90% and 10
   </div>
 
   <div class="state">
-    <p><code data-ket>|ψ⟩ = {pairKet(p0, rad(A0))}</code></p>
+    <p><code data-ket>|ψ⟩ ≈ {pairKet(p0, rad(A0))}</code></p>
     <table>
       <caption>Amplitudes: A's bit by row, B's bit by column</caption>
       <thead><tr><td></td><th scope="col">B = 0</th><th scope="col">B = 1</th></tr></thead>
@@ -76,7 +76,7 @@ const presets = [[0, 'a product pair, nothing shared'], [10, 'weights 90% and 10
   <p class="key"><span class="k0">first result</span><span class="k1">second result</span></p>
 
   <p class="tool-readout" aria-live="polite">{`Started as 00. ${weightsText(s0)}`}</p>
-  <p class="note">A simulation of an ideal, noise-free pair. Every shot is a Born rule draw from your browser's random numbers. The average surprise per shot is the Shannon entropy of the results the Born rule allows at this angle, an exact number, not a count from the shots. The tool makes only pairs with real amplitudes, and A is measured in real bases, one great circle of the Bloch sphere. The first result at angle φ is cos(φ/2)|0⟩ + sin(φ/2)|1⟩. Changing any control clears the shots.</p>
+  <p class="note">A simulation of an ideal, noise-free pair. Every shot is a Born rule draw from your browser's random numbers. The average surprise per shot is the Shannon entropy of the results the Born rule allows at this angle, an ideal-model calculation, not a count from the shots. Displayed numbers are rounded. Eigenvalue degeneracy is tested within 64 machine epsilons of zero gap. The tool makes only pairs with real amplitudes, and A is measured in real bases, one great circle of the Bloch sphere. The first result at angle φ is cos(φ/2)|0⟩ + sin(φ/2)|1⟩. Changing any control clears the shots.</p>
 </qce-half-entropy>
 
 <script>
@@ -177,7 +177,7 @@ const presets = [[0, 'a product pair, nothing shared'], [10, 'weights 90% and 10
         sa.setAttribute('aria-valuetext', `${alpha} degrees`);
         sf.setAttribute('aria-valuetext', `${phi} degrees`);
         picks.forEach((b) => b.setAttribute('aria-pressed', String(fromPercent(+b.dataset.p!) === p)));
-        $('[data-ket]').textContent = `|ψ⟩ = ${pairKet(p, rad(alpha))}`;
+        $('[data-ket]').textContent = `|ψ⟩ ≈ ${pairKet(p, rad(alpha))}`;
         cells.forEach((td) => { td.textContent = amp(s[+td.dataset.amp!].re); });
         $('[data-start]').textContent = startText(p, rad(alpha));
         $('[data-weights]').textContent = weightsText(s);
@@ -186,7 +186,7 @@ const presets = [[0, 'a product pair, nothing shared'], [10, 'weights 90% and 10
         $('[data-m="w"]').textContent = bits(wholeEntropy(s));
         const H = spread(rho, rad(phi)), E = entropyA(s);
         $('[data-m="h"]').textContent = bits(H);
-        $('[data-note]').textContent = Math.abs(H - E) < 1e-9 ? 'bits, equal to S(A)' : 'bits, above S(A)';
+        $('[data-note]').textContent = Math.abs(H - E) < 1e-12 ? 'bits, equal to S(A) within numerical precision' : 'bits, above S(A)';
         paintCurve();
       }
 

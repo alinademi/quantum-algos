@@ -1,8 +1,7 @@
 ---
 // An accessible step-by-step lab shared by circuit stops: each stop supplies its own math and controls.
 import { defaults, complex, stepDistribution, alternateReadout, stepAmplitude, readoutLabel, type Lab } from '../../lib/sims/gate-lab.ts';
-import { pct } from '../../lib/draw.ts';
-import { displayProbability } from '../../lib/sims/gate-lab.ts';
+import { idealProbabilityText } from '../../lib/sims/gate-lab.ts';
 interface Props { id: string; lab: Lab }
 const { id, lab } = Astro.props;
 const initialValues = defaults(lab);
@@ -39,10 +38,10 @@ const d = stepDistribution(first);
     <div data-distribution hidden={!d}>
       <label data-readout-mode hidden={!alternateReadout(first)}>Readout <select data-readout><option value="measured">Circuit measurement wires</option><option value="all">Hypothetical all-wire readout</option></select></label>
       <p class="label" data-readout-label>{readoutLabel(first)}</p>
-      <p class="label">Outcome · amplitude (if shown) · ideal probability</p>
+      <p class="label">Outcome · amplitude (if shown) · ideal probability (rounded)</p>
       <div class="outcomes" data-outcomes tabindex="0" role="region" aria-label="Outcome amplitudes and probabilities">
         {d?.labels.map((name, i) => <div class="outcome">
-          <span>{name}</span><span>{stepAmplitude(first,i) ? complex(stepAmplitude(first,i)!) : ''}</span><span>{pct(displayProbability(d.p[i]))}</span>
+          <span>{name}</span><span>{stepAmplitude(first,i) ? complex(stepAmplitude(first,i)!) : ''}</span><span>{idealProbabilityText(d.p[i])}</span>
           <div class="meter" aria-hidden="true"><i style={`width: ${d.p[i] * 100}%`}></i></div>
         </div>)}
       </div>
@@ -56,12 +55,12 @@ const d = stepDistribution(first);
     <canvas data-piles aria-hidden="true" hidden></canvas>
     <p data-pile-key class="note" hidden>Each dot is one measured fresh copy, grouped by its outcome; the counts below each label are observed, not exact probabilities.</p>
   </div>
-  <p class="note" data-quantum-note hidden={!initial.some(s=>s.state||s.distribution)}>This is an ideal mathematical model, not a quantum device. Shots at a state step simulate standard-basis measurements of the selected wires at that step, not extra measurements in the circuit. When the measured wires are a subset or in a different order, the default follows that list; the hypothetical standard-order all-wire readout is separate. At a measurement step shots sample only the listed outcomes. Each shot uses a fresh preparation; conditional steps count only runs with the specified earlier result. Change a setting or step to clear old counts.</p>
+  <p class="note" data-quantum-note hidden={!initial.some(s=>s.state||s.distribution)}>This is an ideal mathematical model, not a quantum device. Most decimal details and amplitudes use up to six significant digits; very small components (magnitude below 10⁻¹²) are displayed as 0. Probabilities near endpoints (within 10⁻¹⁵) are marked as approximate if rounded; sampling uses unrounded model weights. Shots at a state step simulate standard-basis measurements of the selected wires at that step, not extra measurements in the circuit. When the measured wires are a subset or in a different order, the default follows that list; the hypothetical standard-order all-wire readout is separate. At a measurement step shots sample only the listed outcomes. Each shot uses a fresh preparation; conditional steps count only runs with the specified earlier result. Change a setting or step to clear old counts.</p>
   <p data-status class="tool-readout" aria-live="polite"></p>
 </qce-gate-lab>
 
 <script>
-  import { complex, stepDistribution, alternateReadout, stepAmplitude, stepEstimate, readoutLabel, describeState, estimateShots, num, displayProbability, shotDescription, type Lab, type Values, type Step, type Diagram } from '../../lib/sims/gate-lab.ts';
+  import { complex, stepDistribution, alternateReadout, stepAmplitude, stepEstimate, readoutLabel, describeState, estimateShots, num, displayProbability, idealProbabilityText, shotDescription, type Lab, type Values, type Step, type Diagram } from '../../lib/sims/gate-lab.ts';
   import { sample } from '../../lib/quantum.ts';
   import { pct, fit, palette, dot, onResize, onTheme, onSeen } from '../../lib/draw.ts';
   // Lazy imports: only the current lab is loaded into the browser.
@@ -208,8 +207,8 @@ const d = stepDistribution(first);
       const speak = () => {
         const s=steps[index];
         const d=stepDistribution(s,allWires());
-        const summary=d?d.labels.length<=4?d.labels.map((v,i)=>v+' '+pct(displayProbability(d.p[i]))).join(', '):d.labels.length+' possible outcomes':s.note;
-        status.textContent='Start or preparation: '+startLabel()+'. Step '+(index+1)+' of '+steps.length+': '+s.title+'. '+summary+'.'+(s.condition?' Conditional on '+s.condition.outcome+'; branch probability '+pct(displayProbability(s.condition.p))+'. Only accepted shots are counted.':'');
+        const summary=d?d.labels.length<=4?'Ideal probabilities (rounded): '+d.labels.map((v,i)=>v+' '+idealProbabilityText(d.p[i])).join(', '):d.labels.length+' possible outcomes':s.note;
+        status.textContent='Start or preparation: '+startLabel()+'. Step '+(index+1)+' of '+steps.length+': '+s.title+'. '+summary+'.'+(s.condition?' Conditional on '+s.condition.outcome+'; branch probability '+idealProbabilityText(s.condition.p)+'. Only accepted shots are counted.':'');
       };
       const values = (): Values => Object.fromEntries(inputs.map(el => [el.dataset.control!, el.value]));
       const el = (tag: string, text?: string, cls?: string) => {
@@ -290,14 +289,14 @@ const d = stepDistribution(first);
         $('[data-run]').textContent=s.condition?'Run conditional shots':'Run shots';
         const condition=$<HTMLElement>('[data-shot-condition]');
         condition.hidden=!s.condition;
-        condition.textContent=s.condition?'Samples only runs with '+s.condition.outcome+' (branch probability '+pct(displayProbability(s.condition.p))+'). Rejected runs are not counted.':'';
+        condition.textContent=s.condition?'Samples only runs with '+s.condition.outcome+' (branch probability '+idealProbabilityText(s.condition.p)+'). Rejected runs are not counted.':'';
         key.textContent=s.condition?'Each dot is one accepted shot, grouped by its outcome; rejected runs are not shown. The counts are observed, not exact probabilities.':'Each dot is one measured fresh copy, grouped by its outcome; the counts below each label are observed, not exact probabilities.';
         $<HTMLElement>('[data-quantum-note]').hidden=!steps.some(s=>s.state||s.distribution);
         outcomes.replaceChildren(...(d?.labels ?? []).map((name, i) => {
           const p = displayProbability(d!.p[i]);
           const item = el('div', undefined, 'outcome'), meter = el('div', undefined, 'meter'), bar = el('i');
           meter.setAttribute('aria-hidden', 'true'); bar.style.width = p * 100 + '%'; meter.append(bar);
-          item.append(el('span', name), el('span', stepAmplitude(s,i,allWires()) ? complex(stepAmplitude(s,i,allWires())!) : ''), el('span', pct(p)), meter); return item;
+          item.append(el('span', name), el('span', stepAmplitude(s,i,allWires()) ? complex(stepAmplitude(s,i,allWires())!) : ''), el('span', idealProbabilityText(d!.p[i])), meter); return item;
         }));
       };
       const update = (announce=true) => {

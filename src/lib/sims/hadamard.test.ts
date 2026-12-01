@@ -294,7 +294,7 @@ test('ket text: true minus sign, two decimals, and the states match the amplitud
 test('slider text names the state', () => {
   assert.equal(s.sliderText(90), '90 degrees, the state |+⟩');
   assert.equal(s.sliderText(-90), '-90 degrees, the state |−⟩');
-  assert.equal(s.sliderText(60), '60 degrees, the state 0.87|0⟩ + 0.50|1⟩');
+  assert.equal(s.sliderText(60), '60 degrees, the state approximately 0.87|0⟩ + 0.50|1⟩');
 });
 
 test('odds in words: always, or both chances; never a false 0% or 100%', () => {
@@ -312,13 +312,13 @@ test('readout: names the start state, gives all four odds, and the way back', ()
   const counts = { zBefore: 100, xBefore: 47, zAfter: 52, xAfter: 100 };
   const r = s.readout(0, counts);
   assert.ok(r.startsWith('Start state |0⟩.'));
-  assert.ok(r.includes('Before the gate: Z measurement, always 0. X measurement, + with chance 50%, − with chance 50%.'));
-  assert.ok(r.includes('After one H: Z measurement, 0 with chance 50%, 1 with chance 50%. X measurement, always +.'));
+  assert.ok(r.includes('Ideal odds before the gate: Z measurement, always 0. X measurement, + with chance 50%, − with chance 50%.'));
+  assert.ok(r.includes('Ideal odds after one H: Z measurement, 0 with chance 50%, 1 with chance 50%. X measurement, always +.'));
   assert.ok(r.includes('H swapped the odds of the two measurements.'));
-  assert.ok(r.includes('A second H takes the qubit back to the start state.'));
+  assert.ok(r.includes('A second H, without an intervening measurement, takes the qubit back to the start state.'));
   assert.ok(r.includes('Before: Z 100 zeros and 0 ones, X 47 pluses and 53 minuses. After: Z 52 zeros and 48 ones, X 100 pluses and 0 minuses.'));
   assert.ok(s.readout(-90, counts).startsWith('Start state |−⟩.'));
-  assert.ok(s.readout(37, counts).startsWith(`Start state ${s.ketText(37)}, a state with real amplitudes.`));
+  assert.ok(s.readout(37, counts).startsWith(`Start state approximately ${s.ketText(37)}, a state with real amplitudes.`));
 });
 
 test('readout: on the mirror line it says H leaves the state as it is, and never claims a swap', () => {
@@ -348,4 +348,35 @@ test('guess: |+> then H always reads 0 in Z, checked against H built by hand', (
   const after = [r * plus[0] + r * plus[1], r * plus[0] - r * plus[1]];
   assert.ok(Math.abs(after[0] ** 2 - 1) < 1e-12 && Math.abs(after[1]) < 1e-12);
   assert.equal(s.guess.choices[s.guess.answer], 'Always 0');
+});
+
+test('independent trigonometric ideal probabilities for all slider degrees and all four piles',()=>{
+  for(const t of angles){
+    const z=(1+Math.cos(t*Math.PI/180))/2, x=(1+Math.sin(t*Math.PI/180))/2;
+    const want={zBefore:z,xBefore:x,zAfter:x,xAfter:z}, got=s.view(t).odds;
+    for(const k of s.CELLS){close(got[k][0],want[k]);close(got[k][1],1-want[k]);}
+  }
+});
+test('no rounding to zero of small but real Born weights and no false certainty label',()=>{
+  for(const e of [1e-7,1e-10,1e-15]){
+    const p=s.oddsZ([q.c(Math.sqrt(1-e*e)),q.c(e)]);
+    assert.ok(p[1]>0);
+    assert.ok(Math.abs(p[1]/(e*e)-1)<1e-12);
+    assert.match(s.oddsText(p,'0','1'),/1 with chance <0.1%/);
+    assert.doesNotMatch(s.oddsText(p,'0','1'),/always|100%/);
+  }
+  const d=1e-8, a=(1+d)/Math.sqrt(2*(1+d*d)), b=(1-d)/Math.sqrt(2*(1+d*d));
+  assert.ok(s.oddsX([q.c(a),q.c(b)])[1]>0);
+});
+test('all cardinal presets, every deterministic pile and both extreme valid draws',()=>{
+ for(const t of [0,90,180,-90])for(const p of Object.values(s.view(t).odds)){
+   if(p[0]===0)assert.equal(s.zeros([0,1-2**-53],p[0]),0);
+   if(p[1]===0)assert.equal(s.zeros([0,1-2**-53],p[0]),2);
+ }
+});
+test('small plotting areas still contain the declared dot grid',()=>{
+  for(const [w,h] of [[.1,1],[1,.1],[.1,.1],[2.3,.25]]){
+    const g=s.pileGrid(w,h,100);
+    assert.ok(g.pitch>0&&g.cols*g.pitch<=w+1e-12&&g.rows*g.pitch<=h+1e-12&&g.cols*g.rows>=100);
+  }
 });

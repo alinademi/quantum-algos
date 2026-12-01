@@ -8,13 +8,14 @@ myth:
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/gates.ts';
+import Guess from '../../components/stop/Guess.astro';
+import { lab, guess } from '../../lib/sims/gates.ts';
 
 <Depth level="kid">
 
-Imagine two waves on a pond. They can meet and make a bigger wave, or cancel each other. Now imagine a device that changes their shapes according to a fixed rule. It redistributes their combined strength without losing any. Its rule also has a reverse, so you can get the original waves back.
+Imagine two waves on a pond. They can meet and make a bigger wave, or cancel each other. Now imagine a device that changes their shapes according to a fixed rule. Suppose that rule preserves the total strength of the two waves and has a reverse, so you can get the original waves back.
 
-A qubit also carries numbers called amplitudes. A quantum gate changes those numbers without losing information. Try a gate, then run its exact reverse, and you get the original qubit back. The picture breaks because qubit amplitudes are complex numbers, not physical ripples of water; the strength here means total probability.
+A qubit also carries numbers called amplitudes. An ideal quantum gate changes those numbers without losing information. Its rule is written as a table of numbers called a matrix. Try an ideal gate, then run its exact reverse without measuring in between, and you get the original qubit back. The picture breaks because qubit amplitudes are complex numbers, not physical ripples of water; the total probability is the sum of their squared sizes, not the height of the combined waves.
 
 </Depth>
 
@@ -22,16 +23,17 @@ A qubit also carries numbers called amplitudes. A quantum gate changes those num
 
 An ideal [qubit](/learn/qubit/) has two amplitudes. A one-qubit gate multiplies that pair by a two-by-two matrix. X exchanges the amplitudes, H gives their sum and difference over √2, and Z changes the sign of the amplitude for 1. Every ideal gate preserves the sum of the squared sizes of the amplitudes, which is always 1.
 
-A gate has an inverse: use the inverse after the gate and the entire state returns, not just its 0/1 odds. In the lab choose H and compare the [superpositions](/learn/superposition/) |+⟩ and |−⟩. They start with identical 0/1 odds but after H and measurement give opposite results. Then undo the gate. Measurement is different: it can leave a record and change the state.
+A gate has an inverse: use the inverse after the gate, without measuring in between, and the entire state returns, not just its 0/1 odds. In the lab choose H and compare the [superpositions](/learn/superposition/) |+⟩ and |−⟩. They start with identical 0/1 odds but after H and measurement give opposite results. In a separate run without measurement, undo the gate. Measurement is different: it can leave a record and change the state.
 
 </Depth>
 
 <Depth level="engineer">
 
-A gate on $n$ qubits is a $2^n$ by $2^n$ matrix $U$ satisfying $U^\dagger U=I$. This preserves inner products and hence normalization. The inverse is $U^\dagger$. For example H has rows $(1,1)/\sqrt2$ and $(1,-1)/\sqrt2$. It sends $(1,1)^T/\sqrt2$ to $(1,0)^T$ and $(1,-1)^T/\sqrt2$ to $(0,1)^T$. These inputs have identical Z-basis odds but H followed by measurement distinguishes them; the measured odds alone were not the state. For a circuit applying $U$ then $V$, the resulting matrix is $VU$. A general physical operation can be a channel rather than a unitary, but the ideal gates here are unitaries.
+A gate on $n$ qubits is a $2^n$ by $2^n$ matrix $U$ satisfying $U^\dagger U=I$. For states $\psi,\phi$, $(U\psi)^\dagger U\phi=\psi^\dagger\phi$, so normalization is preserved. The inverse is $U^\dagger$ because a square matrix with a left inverse is invertible. For example H has rows $(1,1)/\sqrt2$ and $(1,-1)/\sqrt2$. It sends $(1,1)^T/\sqrt2$ to $(1,0)^T$ and $(1,-1)^T/\sqrt2$ to $(0,1)^T$. These inputs have identical Z-basis odds but H followed by measurement distinguishes them; the measured odds alone were not the state. For a circuit applying $U$ then $V$, the resulting matrix is $VU$. A general physical operation can be a channel rather than a unitary, but the ideal gates here are unitaries.
 
 </Depth>
 
 <Lab title="Apply and undo a gate" intro="Compare the input, the transformed amplitudes, the unitarity error and the inverse." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <GateLab id="gates" lab={lab} />
 </Lab>

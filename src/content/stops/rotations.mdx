@@ -3,25 +3,27 @@ description: "Choose an axis and angle to turn an ideal qubit, then reverse the 
 answer: "Rotation gates turn the Bloch vector around X, Y or Z by a chosen angle."
 myth:
   claim: "An angle of 360 degrees always gives the identity matrix."
-  truth: "A full Bloch rotation gives −I on the state vector. This global phase is normally unobservable."
+  truth: "For RX, RY and RZ, a full Bloch rotation gives −I on the state vector. This global phase is unobservable when the gate acts unconditionally."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/rotations.ts';
 import BlochGateStudy from '../../components/tools/BlochGateStudy.astro';
 
 <Depth level="kid">
 
 Imagine an arrow fixed to a ball. You can spin the ball about a left-right line, a front-back line, or a vertical line. Choose how far you turn it. A quarter turn is different from a half turn. You can also turn backwards by exactly the same amount and put the arrow back where it started.
 
-If the arrow starts on the vertical line, spinning around that line does not move it. Turning around either horizontal line does. The picture breaks because an ideal qubit is described by complex amplitudes; a full turn of the picture returns its arrow but may multiply all amplitudes by the same invisible sign.
+If the arrow starts on the vertical line, spinning around that line does not move it. A quarter turn around either horizontal line does move it. The picture breaks because an ideal qubit is described by complex amplitudes; a full turn of the picture returns its arrow but multiplies all amplitudes by −1. For a turn applied to the whole state, that common sign makes no measurement difference. Two full turns restore the amplitudes.
 
 </Depth>
 
 <Depth level="student">
 
-A rotation gate turns the [Bloch arrow](/learn/bloch/) by θ around a chosen axis. RX uses x, RY uses y, and RZ uses z. Use any angle, positive or negative. A rotation by 180° has the same Bloch effect as the corresponding [Pauli](/learn/pauli/) gate.
+A rotation gate turns the [Bloch arrow](/learn/bloch/) by θ around a chosen axis. RX uses x, RY uses y, and RZ uses z. Use any angle, positive or negative, with the right-hand rule for positive angles. A rotation by 180° has the same Bloch effect as the corresponding [Pauli](/learn/pauli/) gate.
 
-Start in |0⟩. A 90° rotation about X or Y gives amplitudes of equal size, so a 0/1 measurement gives either result with equal chance. The two states have different phases. A Z rotation on |0⟩ changes only global phase. The negative angle undoes the gate. A 360° turn returns the arrow but gives −I on amplitudes; 720° gives I.
+Start in |0⟩. A 90° rotation about X gives (|0⟩ − i|1⟩)/√2, while about Y it gives (|0⟩ + |1⟩)/√2. Both give equal odds in a 0/1 measurement, although the relative phases and Bloch arrows differ. A Z rotation on |0⟩ changes only global phase. The negative angle undoes the gate. A 360° turn returns the arrow but gives −I on amplitudes; 720° gives I.
 
 </Depth>
 
@@ -29,10 +31,15 @@ Start in |0⟩. A 90° rotation about X or Y gives amplitudes of equal size, so 
 
 For a Pauli $P$, $R_P(\theta)=e^{-i\theta P/2}$, so $R_P(\theta)=\cos(\theta/2)I-i\sin(\theta/2)P$ as $P^2=I$. These are right-handed active rotations of the Bloch vector. The inverse is $R_P(-\theta)$. At $\theta=\pi$, $R_P(\pi)=-iP$; $R_P(2\pi)=-I$ and $R_P(4\pi)=I$. A global phase is unobservable in an unconditional gate, but may matter in a controlled gate.
 
-For example $R_Y(\theta)|0\rangle=\cos(\theta/2)|0\rangle+\sin(\theta/2)|1\rangle$. The 1 odds are therefore $\sin^2(\theta/2)$. The displayed Bloch coordinates follow the same rotation of the input's vector.
+For example $R_Y(\theta)|0\rangle=\cos(\theta/2)|0\rangle+\sin(\theta/2)|1\rangle$. The 1 odds are therefore $\sin^2(\theta/2)$. Writing $\rho=(I+\mathbf r\cdot\boldsymbol\sigma)/2$ and $P=\mathbf n\cdot\boldsymbol\sigma$ for a coordinate unit vector, multiplication using $\sigma_j\sigma_k=\delta_{jk}I+i\sum_l\varepsilon_{jkl}\sigma_l$ yields the right-handed rotation
+$$
+\mathbf r'=\cos\theta\,\mathbf r+\sin\theta\,(\mathbf n\times\mathbf r)+(1-\cos\theta)\mathbf n(\mathbf n\cdot\mathbf r).
+$$
+In particular, rotating $|0\rangle$ about Y by $\pi/2$ gives the +X arrow, whereas X by $\pi/2$ gives −Y. The lab lets you vary integer-degree angles from −720° to 720°.
 
 </Depth>
 
 <Lab title="Turn a qubit" intro="Select an axis and angle. Compare the state and Bloch coordinates, then undo the turn." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <BlochGateStudy />
 </Lab>

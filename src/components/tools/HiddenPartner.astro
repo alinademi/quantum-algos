@@ -44,7 +44,7 @@ const l0 = fromPercent(ODDS.start), psi0 = turned(l0, turnRad(TURN.start)), [b0,
   </div>
 
   <p class="tool-readout" aria-live="polite">{describe(ODDS.start, TURN.start)}</p>
-  <p class="note">A simulation of ideal, noise-free qubits. This tool keeps A's odds along 0/1 and turns the partner by real gates only, so every point is on one circle of the Bloch sphere: other gates on the partner, with phases, would also reach points off this slice. Numbers are rounded to two decimals. Each pair is measured once, A in the 0/1 test and the partner in 0/1 after the gate, with chances from the exact pair state and your browser's random numbers. A pair keeps its random draws when you move a slider, so A's row does not change when you turn the partner.</p>
+  <p class="note">A simulation of ideal, noise-free qubits. This tool keeps A's odds along 0/1 and turns the partner by real gates only, so every point is on one circle of the Bloch sphere: other gates on the partner, with phases, would also reach points off this slice. Amplitudes are rounded to two decimals and terms smaller than 0.005 are omitted only from the display. The calculations retain them. Each pair is measured once, A in the 0/1 test and the partner in 0/1 after the gate, with chances from the exact pair state and your browser's random numbers. A pair keeps its random draws when you move a slider, so A's row does not change when you turn the partner.</p>
 </qce-hidden-partner>
 
 <script>

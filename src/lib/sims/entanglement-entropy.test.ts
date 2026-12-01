@@ -294,7 +294,7 @@ test('shoot: a Born rule draw. The thresholds sit at the chance, and 20000 seede
 // ---- Words and numbers
 
 test('bits never shows a real entropy as 0 or 1, and shows exact ones plainly', () => {
-  assert.equal(e.bits(0), '0'); assert.equal(e.bits(1), '1'); assert.equal(e.bits(1 - 1e-12), '1'); assert.equal(e.bits(1e-12), '0');
+  assert.equal(e.bits(0), '0'); assert.equal(e.bits(1), '1'); assert.equal(e.bits(1 - 1e-12), 'over 0.99'); assert.equal(e.bits(1e-12), 'under 0.01');
   assert.equal(e.bits(0.9427), '0.94'); assert.equal(e.bits(0.5), '0.50');
   assert.equal(e.bits(0.003), 'under 0.01'); assert.equal(e.bits(0.9991), 'over 0.99');
   assert.equal(e.bits(e.entropyA(e.pairState(0.01))), '0.08');
@@ -369,4 +369,21 @@ test('fromPercent rounds and clamps; startText names the start state', () => {
   assert.equal(e.fromPercent(64), 0.64); assert.equal(e.fromPercent(-3), 0); assert.equal(e.fromPercent(120), 1); assert.equal(e.fromPercent(49.6), 0.5);
   assert.match(e.startText(0.25, 0), /^Started as 00/);
   assert.match(e.startText(0.25, e.rad(35)), /turned by 35°/);
+});
+
+
+test('audit: stable rare Schmidt weight after complex local changes, and exact endpoints', () => {
+  const t = 1e-12, x = [q.c(Math.sqrt(1-t*t)),q.c(0),q.c(0),q.c(0,t)];
+  for (const u of [q.H, q.RY(0.7), q.S]) {
+    const moved = q.apply1(x,u,0,2);
+    // det stays imaginary up to phase; |det| = t sqrt(1-t²), p=t².
+    const expected = -t*t*Math.log2(t*t) -(1-t*t)*Math.log1p(-t*t)/Math.LN2;
+    assert.ok(e.entropyA(moved) > 0);
+    assert.ok(Math.abs(e.entropyA(moved)/expected - 1) < 0.02);
+    assert.ok(Math.abs(e.entropyB(moved)/expected - 1) < 0.02);
+    assert.equal(e.wholeEntropy(moved),0);
+  }
+  assert.deepEqual(e.pairState(1), q.basis(2,3));
+  assert.throws(() => e.weightsFromConcurrence(1.1), RangeError);
+  assert.equal(e.guess.choices[e.guess.answer], '1 bit');
 });

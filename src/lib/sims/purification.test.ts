@@ -4,7 +4,7 @@ import * as q from '../quantum.ts';
 import {
   ODDS, TURN, PAIRS, fromPercent, turnRad, purify, turned, fromEnsemble, reducedA, reducedR, purity, aChance0, partnerChances,
   branches, average, slice, rhoHeight, conditionalR0, shot, shots, draws, tally, unitaryBetween, isUnitary,
-  stateText, oddsValueText, turnValueText, describe, batchText, rhoText, pairPurity, branchLine, fixed,
+  guess, stateText, oddsValueText, turnValueText, describe, batchText, rhoText, pairPurity, branchLine, fixed,
 } from './purification.ts';
 
 const close = (a: number, b: number, eps = 1e-12) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -258,7 +258,8 @@ test('shots follow the Born rule: A’s result flips exactly at its chance, the 
       const pa = a === 0 ? l0 : 1 - l0, r0 = conditionalR0(s, a);
       close(r0, q.abs2(s[2 * a]) / pa, 1e-12);
       const u1 = a === 0 ? l0 / 2 : l0 + (1 - l0) / 2;
-      assert.equal(shot(s, { u1, u2: r0 - e }).r, 0);
+      if (r0 > e) assert.equal(shot(s, { u1, u2: r0 - e }).r, 0);
+      else assert.equal(shot(s, { u1, u2: 0 }).r, 1);
       if (r0 < 1 - 1e-6) assert.equal(shot(s, { u1, u2: r0 + e }).r, 1);
     }
   }
@@ -290,7 +291,7 @@ test('A’s results do not depend on the partner’s gate: the same draws give t
 test('a pair where A is certain: the partner’s result needs no chance from A (no divide by zero)', () => {
   const s = turned(1, 0);
   assert.equal(shot(s, { u1: 0.999, u2: 0.5 }).a, 0);
-  assert.ok(Number.isFinite(conditionalR0(s, 1)));
+  assert.throws(() => conditionalR0(s, 1), RangeError);
 });
 
 test('draws and tally: PAIRS pairs, every draw in [0, 1), and the counts are of the shots made', () => {
@@ -394,4 +395,28 @@ test('the student\u2019s Hadamard example: odds 80/20, a Hadamard gate on the pa
   // Student text: the 0/1 test gives 80/20, the +/- test gives 50/50.
   const r = reducedA(s);
   close(r[0][0].re, 0.8); close(0.5 * (r[0][0].re + r[1][1].re) + r[0][1].re, 0.5);
+});
+
+
+test('audit: rare but possible partner result retains its exact conditional state and mixture', () => {
+  const t = 1e-6, x = [q.c(Math.sqrt(1-t*t)), q.c(0), q.c(0), q.c(t)];
+  const br = branches(x);
+  assert.ok(br[1].p > 0);
+  assert.ok(Math.abs(br[1].p/(t*t)-1) < 1e-12);
+  assert.deepEqual(br[1].state, q.ket1());
+  assert.equal(conditionalR0(x,1),0);
+  assert.deepEqual(shot(x, {u1:1-t*t/2, u2:0.5}), {a:1,r:1});
+  assert.ok(Math.abs(average(br)[1][1].re/(t*t)-1) < 1e-12);
+  const tiny = [q.c(1), q.c(0), q.c(0), q.c(1e-14)];
+  const u = unitaryBetween(tiny, q.apply1(tiny,q.X,1,2))!;
+  assert.ok(u && isUnitary(u));
+  assert.equal(unitaryBetween(purify(0.8), purify(0.7)), null);
+});
+
+test('audit: reject invalid ensemble size, weight and state', () => {
+  assert.throws(() => fromEnsemble([]), RangeError);
+  assert.throws(() => fromEnsemble(Array.from({length:3},()=>({p:1/3,state:q.ket0()}))), RangeError);
+  assert.throws(() => fromEnsemble([{p:-1,state:q.ket0()}]), RangeError);
+  assert.throws(() => fromEnsemble([{p:1,state:[q.c(2),q.c(0)]}]), RangeError);
+  assert.equal(guess.choices[guess.answer], '80%'); // marginal |sqrt(.8)|² in the prepared diagonal mixture
 });

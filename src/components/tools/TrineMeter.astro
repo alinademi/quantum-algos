@@ -30,7 +30,7 @@ const presets = [
     <div class="angle">
       <div class="row"><label for={`${uid}-g`}>State: angle from |0⟩ toward |1⟩</label><output for={`${uid}-g`}>{ANGLE.start}°</output></div>
       <input id={`${uid}-g`} type="range" min={ANGLE.min} max={ANGLE.max} step="1" value={ANGLE.start} aria-valuetext={valueText(ANGLE.start)} />
-      <p class="hint" data-state>|ψ⟩ = {stateText(ANGLE.start)}</p>
+      <p class="hint" data-state>State: {stateText(ANGLE.start)}</p>
       <div class="presets" role="group" aria-label="Set the angle">
         {presets.map(({ deg, said }) => (
           <button type="button" data-g={deg} aria-pressed={String(deg === ANGLE.start)}>{deg}°<span class="visually-hidden">, {said}</span></button>
@@ -92,7 +92,7 @@ const presets = [
         range.value = String(deg);
         out.textContent = `${deg}°`;
         range.setAttribute('aria-valuetext', valueText(deg));
-        hint.textContent = `|ψ⟩ = ${stateText(deg)}`;
+        hint.textContent = `State: ${stateText(deg)}`;
         presets.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.g! === deg)));
         partsEl.textContent = partsText(mode);
         const names = OUTCOMES[mode], t = chanceTexts(p()), n = counts(), amps = mode === 'bigger' ? qutritAmps(deg) : null;

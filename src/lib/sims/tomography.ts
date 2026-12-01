@@ -3,9 +3,10 @@
 // vector r = (x, y, z) = (tr Xρ, tr Yρ, tr Zρ). Measuring a fresh copy in the X, Y or Z basis gives +1 with chance
 // ½(1 + r_k) (Born rule), so the average of many such results estimates r_k. Three averages rebuild ρ̃ = ½(I + αxX + αyY + αzZ)
 // (Watrous, Understanding Quantum Information and Computation, Quantum state tomography: Qubit tomography using Pauli
-// measurements; N&C 8.4.2; James, Kwiat, Munro, White, PRA 64, 052312, 2001). With noise ρ̃ can fail to be positive: its
+// measurements; James, Kwiat, Munro, White, PRA 64, 052312, 2001). With noise ρ̃ can fail to be positive: its
 // eigenvalues are ½(1 ± |α|), so it is a state only when |α| ≤ 1. Watrous's fix: set negative eigenvalues to 0, renormalize.
 // Angles are whole degrees at the edges, radians inside.
+import { makeGuess } from '../guess.ts';
 import { c, add, mul, scale, conj, inner, matMul, matVec, ket0, ket1, plus, minus, I, X, Y, Z, type C, type Matrix, type State } from '../quantum.ts';
 
 export type Vec3 = [number, number, number];
@@ -95,7 +96,7 @@ export const estimate = (t: Tally): Vec3 => [0, 1, 2].map((k) => (t.total[k] > 0
 /** Eigenvalues of ρ̃ = ½(I + α·σ), larger first. They sum to 1; the smaller is negative when |α| > 1. */
 export const eigenvalues = (a: Vec3): [number, number] => [(1 + len(a)) / 2, (1 - len(a)) / 2];
 
-/** True when the rebuilt matrix is a state: no negative eigenvalue, so |α| ≤ 1. */
+/** True within 1e-12 numerical length tolerance for the unit ball. */
 export const isState = (a: Vec3): boolean => len(a) <= 1 + DUST;
 
 /** Round to a state: set the negative eigenvalue to 0 and renormalize. For a qubit that moves α straight onto the surface, at α/|α|. */
@@ -107,28 +108,30 @@ export function roundVec(a: Vec3): Vec3 {
 /** Eigenvalues and unit eigenvectors of a 2x2 Hermitian matrix, larger eigenvalue first. */
 export function hermEigen2(m: Matrix): { value: number; vec: State }[] {
   const a = m[0][0].re, d = m[1][1].re, b = m[0][1];
-  const mid = (a + d) / 2, s = Math.sqrt(((a - d) / 2) ** 2 + b.re * b.re + b.im * b.im);
-  return [mid + s, mid - s].map((value, i) => {
-    // (b, λ − a) solves the eigen-equation when b ≠ 0. With b = 0 the matrix is diagonal and the larger entry's basis vector comes first.
-    let vec: State;
-    if (b.re === 0 && b.im === 0) vec = (a >= d) === (i === 0) ? [c(1), c(0)] : [c(0), c(1)];
-    else vec = [b, c(value - a)];
-    const k = Math.sqrt(vec.reduce((t, z) => t + z.re * z.re + z.im * z.im, 0));
-    return { value, vec: vec.map((z) => scale(z, 1 / k)) };
-  });
+  const mid = a / 2 + d / 2, z = a / 2 - d / 2, mag = Math.hypot(b.re, b.im), s = Math.hypot(z, mag);
+  // Diagonalize in the real plane after removing the phase of b. Half-angle avoids λ-a cancellation;
+  // the two eigenvectors remain orthogonal even if the floating-point eigenvalues coincide.
+  const theta = Math.atan2(mag, z) / 2;
+  const co = Math.cos(theta), si = Math.sin(theta);
+  const phase = mag === 0 ? c(1) : c(b.re / mag, b.im / mag);
+  return [
+    { value: mid + s, vec: [scale(phase, co), c(si)] },
+    { value: mid - s, vec: [scale(phase, -si), c(co)] },
+  ];
 }
 
 /** Watrous's rounding on a matrix: spectral decomposition, negative eigenvalues to 0, divide by the trace. */
 export function clipRound(m: Matrix): Matrix {
   const parts = hermEigen2(m).map((e) => ({ w: Math.max(0, e.value), vec: e.vec }));
   const total = parts.reduce((t, p) => t + p.w, 0);
+  if (!(total > 0)) throw new RangeError('Cannot renormalize a matrix with no positive eigenvalue');
   const out: Matrix = [[c(0), c(0)], [c(0), c(0)]];
   for (const p of parts) for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) out[i][j] = add(out[i][j], scale(mul(p.vec[i], conj(p.vec[j])), p.w / total));
   return out;
 }
 
 /** The states that match the measured numbers exactly: fix each measured coordinate at its α, let the others range over the ball.
- *  One basis missing: a segment. Two missing: a disc. None missing: the one point. No basis measured, or numbers no state can have: nothing. */
+ *  One basis missing: a segment. Two missing: a disc. None missing: the one point. No basis measured: the entire ball fits, so no extra points are drawn. Inconsistent data: nothing. */
 export function consistentSet(a: Vec3, chosen: Chosen, count: number): Vec3[] {
   const free = [0, 1, 2].filter((k) => !chosen[k]);
   if (free.length === 3) return [];
@@ -147,12 +150,12 @@ export function consistentSet(a: Vec3, chosen: Chosen, count: number): Vec3[] {
 
 // ---- How close
 
-/** Trace distance ½·tr|ρ − σ| between two Bloch vectors: ρ − σ = ½ (Δr)·σ has eigenvalues ±½|Δr|, so D = ½|Δr|. Also right when a vector is outside the ball. */
+/** Half trace-norm error ½·tr|ρ − σ| between two Bloch vectors (trace distance if both are states): ρ − σ = ½ (Δr)·σ has eigenvalues ±½|Δr|, so D = ½|Δr|. Also right when a vector is outside the ball. */
 export const traceDistance = (a: Vec3, b: Vec3): number => len([a[0] - b[0], a[1] - b[1], a[2] - b[2]]) / 2;
 
 /** Mean squared distance E|α − r|² when basis k gets n_k shots: (1 − r_k²)/n_k for a measured basis, r_k² for one never measured (taken as 0). */
 export const expectedSqError = (v: Vec3, n: Vec3, chosen: Chosen): number =>
-  [0, 1, 2].reduce((t, k) => t + (chosen[k] ? (1 - v[k] * v[k]) / n[k] : v[k] * v[k]), 0);
+  [0, 1, 2].reduce((t, k) => t + (chosen[k] && n[k] > 0 ? Math.max(0, 1 - v[k] * v[k]) / n[k] : v[k] * v[k]), 0);
 
 /** Chart and readout labels. The raw matrix may have a negative eigenvalue, so ½tr|ρ̃ − ρ| for it is a half trace-norm error,
  *  not an operational trace distance; the rounded rebuild is a state, so there it is the trace distance. */
@@ -248,17 +251,17 @@ export function chosenText(chosen: Chosen): string {
 export function describe(t: Truth, chosen: Chosen, tally: Tally): string {
   const name = stateName(t), shots = tally.total.reduce((a, b) => a + b, 0);
   const made = `Each fresh copy is made as ${name}.`;
-  if (!chosen.some(Boolean)) return `${made} Pick at least one basis to measure in.`;
+  if (!chosen.some(Boolean)) return `${made} Pick at least one basis to measure in. With no data, the whole ball is possible.`;
   if (shots === 0) return `${made} Press Run: every copy is measured once, in one of ${chosenText(chosen)}, and the counts rebuild the state.`;
   const v = truthVec(t), a = estimate(tally), l = len(a), n = Math.max(...tally.total);
   const parts = [`${made} ${n} shots in ${chosen.filter(Boolean).length > 1 ? 'each of ' : ''}${chosenText(chosen)} (${shots} copies in all).`, `Rebuilt Bloch vector ${vecText(a)}, length ${num(l)}.`];
-  if (isState(a)) parts.push('That is a state, inside the ball.');
+  if (isState(a)) parts.push('That is a state, inside the ball or on its surface (numerical tolerance 10⁻¹²).');
   else parts.push(`The length is above 1, so the rebuilt matrix is not a state: it has a negative eigenvalue (${eigText(eigenvalues(a)[1])}), a negative chance for some measurement. Rounded to the nearest state, on the surface at ${vecText(roundVec(a))}.`);
   const missing = AXES.filter((_, k) => !chosen[k]);
   if (missing.length) {
     const some = consistentSet(a, chosen, 1).length > 0;
     parts.push(some
-      ? `${missing.join(' and ')} not measured: counted as 0 here, but any value that stays in the ball matches the data equally well.`
+      ? `${missing.join(' and ')} not measured: counted as 0 here, but any value that stays in the ball matches the measured frequencies exactly (within numerical tolerance).`
       : `${missing.join(' and ')} not measured. Even with the missing ${missing.length > 1 ? 'values' : 'value'} at 0 the point is outside the ball, so no state matches these numbers exactly.`);
   }
   const raw = isState(a)
@@ -267,3 +270,10 @@ export function describe(t: Truth, chosen: Chosen, tally: Tally): string {
   parts.push(`True Bloch vector ${vecText(v)}. ${raw}`);
   return parts.join(' ');
 }
+
+export const guess = makeGuess({
+  question: 'Can measuring only in the Z basis tell apart the states |+⟩ and |−⟩, even with many copies?',
+  choices: ['No', 'Yes, with enough copies'],
+  answer: Number(Math.abs(chancePlus(truthVec(PRESETS[1].t), 2) - chancePlus(truthVec({theta: 90, phi: 180, r: 100}), 2)) > 1e-12),
+  why: 'Choose |+⟩ and leave only Z checked. Both |+⟩ and |−⟩ have the same ideal Z odds (50% each) so those shots cannot tell the two states apart.',
+});

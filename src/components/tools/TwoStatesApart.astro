@@ -4,11 +4,11 @@
 // once, with Born-rule odds. Every number comes from sims/distance-measures.ts, which checks the closed forms against the
 // matrix definitions and the best guess ½ + ½T against every axis. Ideal qubits, no noise.
 import {
-  ANGLE, LEN, SHOTS, PRESETS, START, vecOf, bestAxis, traceDistance, fidelity, gap, guessChance, describe, num, pct, nameOf, angleText, lenText,
+  ANGLE, LEN, SHOTS, PRESETS, START, vecOf, bestStateAxis, stateMetrics, stateGap, stateGuessChance, describe, num, pct, nameOf, angleText, lenText,
 } from '../../lib/sims/distance-measures.ts';
 const uid = 'tsa-' + Math.random().toString(36).slice(2, 8);
-const u0 = vecOf(START.a), v0 = vecOf(START.b), mu0 = bestAxis(u0, v0);
-const t0 = traceDistance(u0, v0), f0 = fidelity(u0, v0);
+const mu0 = bestStateAxis(START.a, START.b);
+const {t: t0, f: f0} = stateMetrics(START.a, START.b);
 const states = [
   { k: 'a', name: 'A', look: 'filled dot', s: START.a },
   { k: 'b', name: 'B', look: 'ring', s: START.b },
@@ -59,8 +59,8 @@ const states = [
       <dl class="views">
         <div><dt class="label">Trace distance T</dt><dd><code data-v="t">{num(t0)}</code></dd></div>
         <div><dt class="label">Squared fidelity F = (tr√(√ρ σ √ρ))²</dt><dd><code data-v="f">{num(f0)}</code></dd></div>
-        <div><dt class="label">Gap in the chance of +</dt><dd><code data-v="gap">{num(gap(u0, v0, mu0))}</code></dd></div>
-        <div><dt class="label">Right guess</dt><dd><code data-v="guess">{pct(guessChance(u0, v0, mu0))}</code></dd></div>
+        <div><dt class="label">Ideal gap in the chance of +</dt><dd><code data-v="gap">{num(stateGap(START.a, START.b, mu0))}</code></dd></div>
+        <div><dt class="label">Ideal right-guess chance</dt><dd><code data-v="guess">{pct(stateGuessChance(START.a, START.b, mu0))}</code></dd></div>
       </dl>
 
       <button type="button" class="btn btn-sm btn-line again">Send {SHOTS} + {SHOTS} new copies</button>
@@ -68,12 +68,12 @@ const states = [
   </div>
 
   <p class="tool-readout" aria-live="polite">{describe(START.a, START.b, mu0, true)}</p>
-  <p class="note">The tool reaches only the real states, one slice of the ball: that is why the angle goes around one circle. T and F follow the same formulas on the whole ball. Length 100% is a pure state; at length 0% the angle makes no difference. Here F = (tr √(√ρ σ √ρ))², or |⟨ψ|φ⟩|² for pure states. A guess uses one measurement, sees one copy, and is right half the time at worst because A and B are sent equally often. Ideal qubits, no noise.</p>
+  <p class="note">The tool reaches only the real states, one slice of the ball: that is why the angle goes around one circle. T and F follow the same formulas on the whole ball. Length 100% is a pure state; at length 0% the angle makes no difference. Here F = (tr √(√ρ σ √ρ))², or |⟨ψ|φ⟩|² for pure states. The ideal success chance of the better guessing rule is at least 50% when A and B are equally likely. A batch of 100 guesses can do worse or better than that ideal chance. Ideal qubits, no noise; numbers are evaluated in floating point.</p>
 </qce-two-states-apart>
 
 <script>
   import {
-    SHOTS, PRESETS, START, vecOf, bestAxis, axisVec, traceDistance, fidelity, boundsOnT, plusChance, gap, guessChance, saysAOnPlus,
+    SHOTS, PRESETS, START, vecOf, bestStateAxis, axisVec, stateMetrics, boundsOnT, stateChance, stateGap, stateGuessChance, stateSaysAOnPlus,
     results, countRight, describe, num, pct, nameOf, angleText, lenText, type St,
   } from '../../lib/sims/distance-measures.ts';
   import { fit, palette, token, reduceMotion, onResize, onTheme, onSeen, dot } from '../../lib/draw.ts';
@@ -93,15 +93,15 @@ const states = [
       const presetBtns = [...this.querySelectorAll<HTMLButtonElement>('[data-preset]')];
 
       let ctx: CanvasRenderingContext2D | null = null, w = 0, h = 0, col = palette();
-      let a: St = { ...START.a }, b: St = { ...START.b }, best = true, own = Math.round(bestAxis(vecOf(a), vecOf(b)));
+      let a: St = { ...START.a }, b: St = { ...START.b }, best = true, own = Math.round(bestStateAxis(a,b));
       // One fixed uniform draw per copy, so a batch stays the same batch while the settings move.
       const fresh = () => Array.from({ length: SHOTS }, () => Math.random());
       let usA = fresh(), usB = fresh();
       let shotsA: boolean[] = [], shotsB: boolean[] = [];
       let shown = SHOTS, seen = false, anim = 0, pending = 0;
 
-      const mu = () => (best ? bestAxis(vecOf(a), vecOf(b)) : own);
-      const right = () => countRight(shotsA, shotsB, saysAOnPlus(vecOf(a), vecOf(b), mu()));
+      const mu = () => (best ? bestStateAxis(a,b) : own);
+      const right = () => countRight(shotsA, shotsB, stateSaysAOnPlus(a,b,mu()));
 
       function draw() {
         if (!ctx || !w) return;
@@ -152,7 +152,7 @@ const states = [
         tag('A', u, -0.5, col.signal); tag('B', v, 0.5, col.hot);
 
         // The band: T on a line from 0 to 1, with the range F allows.
-        const t = traceDistance(u, v), f = fidelity(u, v), [lo, hi] = boundsOnT(f);
+        const {t,f} = stateMetrics(a,b), [lo, hi] = boundsOnT(f);
         const y0 = cy + R + 40, x0 = PAD + 12, span = w - 2 * PAD - 24, X = (p: number) => x0 + p * span, ty = y0 + 34;
         g.font = `500 ${Math.max(11, fs - 1)}px ${token('--mono')}`;
         label(`T = ${num(t)}, F allows ${num(lo)} to ${num(hi)}`, PAD, y0 + 6, col.ink2, 'left');
@@ -184,7 +184,7 @@ const states = [
       const show = () => {
         stop();
         const u = vecOf(a), v = vecOf(b), m = mu();
-        shotsA = results(usA, plusChance(u, m)); shotsB = results(usB, plusChance(v, m));
+        shotsA = results(usA, stateChance(a,m)); shotsB = results(usB, stateChance(b,m));
         const set = (key: keyof typeof ins, value: number, text: string, spoken: string) => {
           ins[key].value = String(value); out(key).textContent = text; ins[key].setAttribute('aria-valuetext', spoken);
         };
@@ -193,8 +193,8 @@ const states = [
         const axis = Math.round(m) % 360;
         set('axis', axis, `${axis}°`, angleText(axis));
         $('[data-name="a"]').textContent = `A is ${nameOf(a)}`; $('[data-name="b"]').textContent = `B is ${nameOf(b)}`;
-        vals.t.textContent = num(traceDistance(u, v)); vals.f.textContent = num(fidelity(u, v));
-        vals.gap.textContent = num(gap(u, v, m)); vals.guess.textContent = pct(guessChance(u, v, m));
+        vals.t.textContent = num(stateMetrics(a,b).t); vals.f.textContent = num(stateMetrics(a,b).f);
+        vals.gap.textContent = num(stateGap(a,b,m)); vals.guess.textContent = pct(stateGuessChance(a,b,m));
         modes.forEach((r) => { r.checked = (r.value === 'best') === best; });
         presetBtns.forEach((btn, i) => {
           const p = PRESETS[i];
@@ -208,7 +208,7 @@ const states = [
         stop();
         usA = fresh(); usB = fresh();
         const u = vecOf(a), v = vecOf(b), m = mu();
-        shotsA = results(usA, plusChance(u, m)); shotsB = results(usB, plusChance(v, m));
+        shotsA = results(usA, stateChance(a,m)); shotsB = results(usB, stateChance(b,m));
         if (reduceMotion() || !seen) { draw(); say(); return; }
         shown = 0;
         const t0 = performance.now();
@@ -233,7 +233,7 @@ const states = [
       ins.axis.addEventListener('change', say);
       modes.forEach((r) => r.addEventListener('change', () => {
         if (!r.checked) return;
-        if (r.value === 'own' && best) own = Math.round(bestAxis(vecOf(a), vecOf(b))) % 360;
+        if (r.value === 'own' && best) own = Math.round(bestStateAxis(a,b)) % 360;
         best = r.value === 'best'; show(); say();
       }));
       presetBtns.forEach((btn, i) => btn.addEventListener('click', () => {

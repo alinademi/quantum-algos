@@ -104,8 +104,28 @@ test('observed estimators preserve sample fluctuations and use the ideal varianc
  close(g.estimateShots([1,0],[100,0],[1,-1]).standardError,0);
 });
 
-test('display hides roundoff-scale probability but preserves small real probabilities',()=>{assert.equal(g.displayProbability(1e-32),0);assert.equal(g.displayProbability(1e-16),0);assert.equal(g.displayProbability(1-4e-16),1);assert.equal(g.displayProbability(1e-8),1e-8);assert.equal(g.displayProbability(1+1e-15),1);});
+test('meters round near-endpoint probabilities without asserting those are all roundoff',()=>{assert.equal(g.displayProbability(1e-32),0);assert.equal(g.displayProbability(1e-16),0);assert.equal(g.displayProbability(1-4e-16),1);assert.equal(g.displayProbability(1e-8),1e-8);assert.equal(g.displayProbability(1+1e-15),1);});
 
 test('integer rows never round exact counts to six significant digits',()=>{assert.equal(g.row('count',1118481).value,'1118481');assert.equal(g.row('slots',1125899906842624).value,'1125899906842624');});
 
 test('protocol diagrams can mark only the actually measured wires',()=>{const s=g.sequence(g.product('0','0'),[g.gate('H')],'',undefined,[0]);assert.deepEqual(s[1].diagram!.measureWires,[0]);});
+
+test('text distinguishes exact endpoints from rounded near-endpoint model probabilities',()=>{
+  assert.equal(g.idealProbabilityText(0),'0%');
+  assert.equal(g.idealProbabilityText(1),'100%');
+  assert.equal(g.idealProbabilityText(1e-16),'≈0%');
+  assert.equal(g.idealProbabilityText(1-4e-16),'≈100%');
+  assert.equal(g.idealProbabilityText(1e-8),'<0.1%');
+});
+
+test('cardinal shared rotations use analytic zero components, preserving the sign at 360°',()=>{
+  for(const axis of ['X','Y','Z'])for(const degrees of [-720,-540,-360,-180,0,180,360,540,720]){
+    const f=g.apply(g.ket('0'),g.rotation(axis,degrees));
+    const k=((degrees/180%4)+4)%4, co=[1,0,-1,0][k], si=[0,1,0,-1][k];
+    const want=axis==='Z'?[q.c(co,-si),q.c(0)]:axis==='Y'?[q.c(co),q.c(si)]:[q.c(co),q.c(0,-si)];
+    f.forEach((a,i)=>{assert.ok(a.re===want[i].re&&a.im===want[i].im);});
+    const back=g.apply(f,g.rotation(axis,-degrees));
+    assert.equal(q.abs2(back[1]),0);
+    assert.deepEqual(q.sample(q.probs(back),1,()=>1-2**-53),[1,0]);
+  }
+});

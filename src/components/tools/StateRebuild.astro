@@ -10,9 +10,9 @@ const BATCHES = [10, 100, 1000];
   <div class="cols">
     <div class="stage">
       <canvas class="ball" aria-hidden="true"></canvas>
-      <p class="key">The faint dots only draw the Bloch ball; they are not measurements. The open ring is the true state of the source. You set it, so you can check the rebuild; a real experiment has no answer key. The large dot is the rebuilt state from your counts, with a line from the center to it. It is blue inside the ball and red outside. The square is the rebuild rounded to a state, drawn when it had to move. When a basis is not measured, the small faint dots are the states that match your numbers exactly: the data cannot choose among them. If the measured numbers alone are already outside the ball, no state matches and there are no such dots. Under the ball, each row shows the latest {SHOWN} shots in one basis: a filled dot gave +1, an open dot gave −1. Drag the ball, or use Turn, to turn it.</p>
+      <p class="key">The faint dots only draw the Bloch ball; they are not measurements. The open ring is the true state of the source. You set it, so you can check the rebuild; a real experiment has no answer key. The large dot is the rebuilt state from your counts, with a line from the center to it. It is blue inside the ball or on its surface and red outside (length tolerance 10⁻¹²). The square is the rebuild rounded to a state, drawn when it had to move. When only some bases are measured, the small faint dots are states that match your observed averages (within numerical tolerance). Other states may also have produced the data by chance. If the measured numbers alone are already outside the ball, no state matches and there are no such dots. Under the ball, each row shows the latest {SHOWN} shots in one basis: a filled dot gave +1, an open dot gave −1. Drag the ball, or use Turn, to turn it.</p>
       <canvas class="chart" aria-hidden="true"></canvas>
-      <p class="key">Each press of Run adds one pair of marks. The filled dot is the trace distance from the rounded rebuild (a state) to the true state. The open ring is the half trace-norm error of the raw rebuild matrix, which may not be a state; then it is not a true trace distance; the two sit together when no rounding was needed. The dotted line is the typical error of the raw rebuild for this state, ½√E|α − r|². Both scales are logarithmic. With all three bases, the dotted line is straight: 100 times the shots, a 10 times smaller error.</p>
+      <p class="key">Each press of Run adds one pair of marks. The filled dot is the trace distance from the rounded rebuild (a state) to the true state. The open ring is the half trace-norm error of the raw rebuild matrix, which may not be a state; then it is not a true trace distance; the two sit together when no rounding was needed. The dotted line is the typical error of the raw rebuild for this state, ½√E|α − r|². Both scales are logarithmic. With all three bases, the dotted line is straight: 100 times the shots, a 10 times smaller root mean square error.</p>
     </div>
 
     <div class="tool-controls">
@@ -306,7 +306,7 @@ const BATCHES = [10, 100, 1000];
         if (have) {
           const [hi, lo] = eigenvalues(a), ok = isState(a), rounded = roundVec(a);
           cell('vec').textContent = vecText(a);
-          cell('len').textContent = `${num(len(a))}, ${ok ? 'inside the ball' : 'outside the ball'}`;
+          cell('len').textContent = `${num(len(a))}, ${ok ? 'in the ball (including surface)' : 'outside the ball'}`;
           cell('eig').textContent = `${num(hi)} and ${eigText(lo)}${ok ? '' : ' (negative: not a state)'}`;
           cell('round').textContent = ok ? 'same, no rounding needed' : vecText(rounded);
           cell('dist').textContent = dist(traceDistance(rounded, v));
