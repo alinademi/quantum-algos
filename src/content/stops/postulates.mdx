@@ -3,10 +3,12 @@ description: "The four rules of quantum mechanics: states are unit vectors, chan
 answer: "The postulates are the basic rules of quantum mechanics, in their textbook form for pure states, isolated systems and ideal measurements. A pure state is a ray represented by a unit vector of amplitudes, an isolated system changes by unitary steps, a measurement gives each result with chance |amplitude|² (the Born rule), and systems join by the tensor product."
 myth:
   claim: "In quantum mechanics, anything can happen."
-  truth: "Four exact rules say what can happen. In their textbook form, a closed system's state changes between measurements in a fully predictable way (by a unitary step); only a measurement's result is random, with odds fixed by the Born rule."
+  truth: "Four exact rules say what can happen. In their textbook form, a closed system's state changes between measurements in a fully predictable way (by a unitary step); measurement results may be random, with odds fixed by the Born rule."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/postulates.ts';
 import FourRules from '../../components/tools/FourRules.astro';
 
 <Depth level="kid">
@@ -14,7 +16,7 @@ A board game has a short rule book, and every game follows it. Quantum mechanics
 
 1. **State.** A qubit's state is a list of numbers called amplitudes, one for each result. Take each amplitude's size, times itself: these add up to 1.
 2. **Change.** Between measurements, a well-isolated qubit changes only by steps that can always be undone, like gates.
-3. **Measurement.** You get one result. Its chance is the size of its amplitude, times itself. After a clean measurement, the state is just that result.
+3. **Measurement.** You get one result. Its chance is the size of its amplitude, times itself. After a clean measurement in a basis, the state is the basis state for that result.
 4. **Joining.** Two qubits together have one amplitude for each pair of results: 00, 01, 10 and 11.
 
 The picture breaks here: you can look at a game board any time. You never see a qubit's amplitudes, only results.
@@ -25,27 +27,28 @@ Standard quantum mechanics rests on four rules, called postulates. Books group t
 
 1. **State.** A state is a list of amplitudes, one per result, whose |amplitude|² values add up to 1. Example: 0.6|0⟩ + 0.8|1⟩, since 0.36 + 0.64 = 1.
 2. **Change.** Between measurements, a closed system changes by a unitary step, like a gate: it keeps the total at 1 for every state, and it can be undone.
-3. **Measurement.** You get one result, with chance |amplitude|² (the Born rule). For an ideal measurement, the state is then just that result.
-4. **Joining.** Two systems together have one amplitude per pair of results. For qubits made separately, amplitudes multiply: 0.6|0⟩ + 0.8|1⟩, then |0⟩, make 0.6|00⟩ + 0.8|10⟩. Most joint states cannot be split like this; they are [entangled](/learn/entanglement/).
+3. **Measurement.** You get one result, with chance |amplitude|² (the Born rule). For an ideal measurement in an orthonormal basis, the state is then that basis state.
+4. **Joining.** Two systems together have one amplitude per pair of results. For qubits prepared independently, amplitudes multiply: 0.6|0⟩ + 0.8|1⟩, then |0⟩, make 0.6|00⟩ + 0.8|10⟩. Some joint states cannot be split like this; they are [entangled](/learn/entanglement/).
 
 The rules fit: unitary steps keep the total at 1, so measurement chances always add up to 100%.
 </Depth>
 
 <Depth level="engineer">
-Following Nielsen and Chuang (§2.2), with rule 3 in its projective form. This is the textbook form, for a pure state of a closed system; mixed states and open systems need more, as below.
+This is the finite-dimensional textbook form, for a pure state of a closed system, with rule 3 in its projective form; mixed states and open systems need more, as below.
 
 1. **State.** A pure state is a unit vector $|\psi\rangle$ in the system's state space $V$, a complex vector space with an inner product: $\langle\psi|\psi\rangle = 1$. Vectors that differ by a global phase $e^{i\theta}$ give the same predictions.
 2. **Change.** Between measurements, $|\psi\rangle \mapsto U|\psi\rangle$ with $U^\dagger U = I$. In continuous time $U$ comes from the Schrödinger equation ([Time evolution](/learn/time-evolution/)).
-3. **Measurement.** An ideal Lüders projective measurement is a set of mutually orthogonal projectors $P_m$ with $\sum_m P_m = I$. Outcome $m$ has probability $p(m) = \langle\psi|P_m|\psi\rangle$ and leaves the state $P_m|\psi\rangle/\sqrt{p(m)}$. With $P_j = |j\rangle\langle j|$ this is the Born rule, $|\langle j|\psi\rangle|^2$. A degenerate projector preserves coherence within its subspace under this update; measuring a finer basis and discarding its detail need not. General POVM effects determine outcome probabilities, not the whole measurement instrument or state update.
-4. **Joining.** Systems $A$ and $B$ join in $V_A \otimes V_B$. Prepared separately, they are in $|a\rangle \otimes |b\rangle$, with $\langle xy|(|a\rangle \otimes |b\rangle) = \langle x|a\rangle\langle y|b\rangle$. Any unit vector in $V_A \otimes V_B$ is a joint state, product or not.
+3. **Measurement.** An ideal Lüders projective measurement is a set of mutually orthogonal projectors $P_m$ with $\sum_m P_m = I$. Outcome $m$ has probability $p(m) = \langle\psi|P_m|\psi\rangle$ and, when $p(m)>0$, leaves the state $P_m|\psi\rangle/\sqrt{p(m)}$. With $P_j = |j\rangle\langle j|$ this is the Born rule, $|\langle j|\psi\rangle|^2$. A degenerate projector preserves coherence within its subspace under this update; measuring a finer basis and discarding its detail need not. General POVM effects determine outcome probabilities, not the whole measurement instrument or state update.
+4. **Joining.** Systems $A$ and $B$ join in $V_A \otimes V_B$. Prepared independently, they are in $|a\rangle \otimes |b\rangle$, with $\langle xy|(|a\rangle \otimes |b\rangle) = \langle x|a\rangle\langle y|b\rangle$. Any unit vector in $V_A \otimes V_B$ is a joint state, product or not.
 
-The rules fit. $\sum_m P_m = I$ gives $\sum_m p(m) = 1$; $\lVert U\psi\rVert = \lVert\psi\rVert$ keeps that true; $\lVert a \otimes b\rVert = \lVert a\rVert\,\lVert b\rVert$ makes a product of states a state. A linear map that is not unitary fails: $|0\rangle, |1\rangle \mapsto |0\rangle$ sends $|+\rangle$ to $\sqrt{2}\,|0\rangle$ and $|-\rangle$ to $0$. A physical reset to $|0\rangle$ is not that map. It is not unitary either, but it acts on density matrices and uses an environment: it sends $|+\rangle$ and $|-\rangle$ both to $|0\rangle$, and no amplitudes add (see [channels](/learn/channels/)).
+The rules fit. $\sum_m P_m = I$ gives $\sum_m p(m) = 1$; $\lVert U\psi\rVert = \lVert\psi\rVert$ keeps that true; $\lVert a \otimes b\rVert = \lVert a\rVert\,\lVert b\rVert$ makes a product of states a state. A nonunitary linear map from a finite-dimensional state space to itself cannot preserve every state’s norm. For example, $|0\rangle, |1\rangle \mapsto |0\rangle$ sends $|+\rangle$ to $\sqrt{2}\,|0\rangle$ and $|-\rangle$ to $0$. A physical reset to $|0\rangle$ is not that map. It is not unitary either, but it acts on density matrices and uses an environment: it sends $|+\rangle$ and $|-\rangle$ both to $|0\rangle$, and no amplitudes add (see [channels](/learn/channels/)).
 
-Most joint states are not products. A two-qubit state $\sum_{xy} \alpha_{xy}|xy\rangle$ factors exactly when $\alpha_{00}\alpha_{11} = \alpha_{01}\alpha_{10}$. CNOT takes $|+\rangle|0\rangle$ to $(|00\rangle + |11\rangle)/\sqrt{2}$, which fails this test: it is [entangled](/learn/entanglement/).
+Not all joint states are products. A two-qubit state $\sum_{xy} \alpha_{xy}|xy\rangle$ factors exactly when $\alpha_{00}\alpha_{11} = \alpha_{01}\alpha_{10}$. CNOT takes $|+\rangle|0\rangle$ to $(|00\rangle + |11\rangle)/\sqrt{2}$, which fails this test: it is [entangled](/learn/entanglement/).
 
-Nielsen and Chuang state rule 3 with general measurement operators; any of those can be done by adding an extra system in a fixed start state, applying a unitary to both, then making a projective measurement (N&C §2.2.8). [Observables](/learn/observables/) pack a projective measurement into one Hermitian matrix. Rule 3 does not say which processes count as measurements: that is the [measurement problem](/learn/measurement-problem/).
+More generally, measurement operators $M_m$ obey $\sum_m M_m^\dagger M_m = I$. In finite dimensions any such finite family can be implemented by adding an extra system in a fixed start state, applying a unitary to both, then making a projective measurement on the extra system. [Observables](/learn/observables/) pack a projective measurement into one Hermitian matrix. Rule 3 does not say which processes count as measurements: that is the [measurement problem](/learn/measurement-problem/).
 </Depth>
 
 <Lab title="Run the four rules" intro="Set two qubits, pick a change for the pair, then measure. Check that the |amplitude|² total stays at 100%, and find the one change that breaks it." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <FourRules />
 </Lab>

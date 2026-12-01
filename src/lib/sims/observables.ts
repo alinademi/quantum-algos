@@ -1,3 +1,4 @@
+import { makeGuess } from '../guess.ts';
 // Observables: a measurable quantity is a Hermitian matrix A. Pure math for the ObservableMeter tool. No DOM.
 // Conventions:
 // - The tool's observable is a real symmetric 2x2 matrix with rows (a, b) and (b, d): Hermitian, with real entries.
@@ -8,7 +9,7 @@
 // - Measuring A (N&C 2.2.5; Watrous, "Hermitian matrix observables"; Zwiebach, 8.04 Lecture 9): write A = sum_k lambda_k P_k
 //   with P_k the projector onto the eigenvectors of lambda_k. Result lambda_k comes with chance <psi|P_k|psi>,
 //   and afterwards the state is P_k|psi>, normalized.
-import { c, I, abs, abs2, conj, draw, fromBloch, inner, matVec, mul, normalize, sub, type Matrix, type State } from '../quantum.ts';
+import { c, I, abs, abs2, conj, draw, fromBloch, inner, matVec, mul, sub, type Matrix, type State } from '../quantum.ts';
 
 export type Sym = { a: number; b: number; d: number };
 export type Bit = 0 | 1;
@@ -63,8 +64,8 @@ export const pauliParts = (m: Matrix): Pauli =>
  *  When a = 0, M = a0 I: one eigenvalue, and every vector is an eigenvector. */
 export function eigen2(m: Matrix): { values: [number, number]; vectors: [State, State]; degenerate: boolean } {
   const { a0, ax, ay, az } = pauliParts(m), r = Math.hypot(ax, ay, az);
-  if (r < DUST) return { values: [a0, a0], vectors: [[c(1), c(0)], [c(0), c(1)]], degenerate: true };
-  const th = Math.acos(Math.max(-1, Math.min(1, az / r))), ph = Math.atan2(ay, ax);
+  if (r === 0) return { values: [a0, a0], vectors: [[c(1), c(0)], [c(0), c(1)]], degenerate: true };
+  const th = Math.atan2(Math.hypot(ax, ay), az), ph = Math.atan2(ay, ax);
   return { values: [a0 + r, a0 - r], vectors: [fromBloch(th, ph), fromBloch(Math.PI - th, ph + Math.PI)], degenerate: false };
 }
 
@@ -73,8 +74,13 @@ export function eigen2(m: Matrix): { values: [number, number]; vectors: [State, 
  *  u is in radians, in (-90°, 90°]. */
 export function spectrum(o: Sym): { values: [number, number]; vectors: [State, State]; u: number; degenerate: boolean } {
   const m = (o.a + o.d) / 2, h = (o.a - o.d) / 2, r = Math.hypot(h, o.b);
-  if (r < DUST) return { values: [m, m], vectors: [[c(1), c(0)], [c(0), c(1)]], u: 0, degenerate: true };
-  const u = Math.atan2(o.b + 0, h) / 2, cu = clean(Math.cos(u)), su = clean(Math.sin(u));
+  if (r === 0) return { values: [m, m], vectors: [[c(1), c(0)], [c(0), c(1)]], u: 0, degenerate: true };
+  const u = Math.atan2(o.b + 0, h) / 2;
+  // Stable half-angle formulas; exact canonical axes avoid bogus nonzero orthogonal overlaps.
+  const [cu, su] = o.b === 0 ? (h > 0 ? [1,0] : [0,1])
+    : h === 0 ? [Math.SQRT1_2,Math.sign(o.b)*Math.SQRT1_2]
+    : h > 0 ? [Math.sqrt((1+h/r)/2), (o.b/r)/Math.sqrt(2*(1+h/r))]
+    : [Math.abs(o.b/r)/Math.sqrt(2*(1-h/r)), Math.sign(o.b)*Math.sqrt((1-h/r)/2)];
   // Keep each eigenvector's first nonzero amplitude positive: (cos u, sin u) already is, since cos u >= 0.
   const lo = su > 0 ? [c(su), c(-cu)] : [c(-su), c(cu)];
   return { values: [m + r, m - r], vectors: [[c(cu), c(su)], lo], u, degenerate: false };
@@ -93,7 +99,11 @@ export function projectors(o: Sym): [Matrix, Matrix] {
 // ---- States and the Born rule
 
 /** cos t|0> + sin t|1> for t in degrees. Real amplitudes only: the tool's states lie in one plane. */
-export const stateAt = (deg: number): State => [c(clean(Math.cos(deg * RAD))), c(clean(Math.sin(deg * RAD)))];
+export const stateAt = (deg: number): State => {
+  const named: Record<number,[number,number]> = {0:[1,0],90:[0,1],[-90]:[0,-1],45:[Math.SQRT1_2,Math.SQRT1_2],[-45]:[Math.SQRT1_2,-Math.SQRT1_2]};
+  const [a,b] = named[deg] ?? [Math.cos(deg*RAD), Math.sin(deg*RAD)];
+  return [c(a),c(b)];
+};
 
 /** One amplitude per outcome: <v_hi|psi> and <v_lo|psi>. Real for the tool's real states and vectors. */
 export function amplitudes(o: Sym, s: State): [number, number] {
@@ -105,20 +115,26 @@ export function amplitudes(o: Sym, s: State): [number, number] {
 export function odds(o: Sym, s: State): [number, number] {
   const sp = spectrum(o);
   if (sp.degenerate) return [1, 0];
-  return [clean(abs2(inner(sp.vectors[0], s))), clean(abs2(inner(sp.vectors[1], s)))];
+  return [Math.min(1,abs2(inner(sp.vectors[0], s))), Math.min(1,abs2(inner(sp.vectors[1], s)))];
 }
 
 /** The same chances from the projectors: <psi|P_k|psi>. Used to test odds(). */
 export const oddsByProjector = (o: Sym, s: State): [number, number] =>
-  projectors(o).map((p) => clean(inner(s, matVec(p, s)).re)) as [number, number];
+  projectors(o).map((p) => Math.max(0,Math.min(1,inner(s,matVec(p,s)).re))) as [number, number];
 
 /** The state after outcome k: P_k|psi>, normalized. An eigenvector of A for that result.
  *  With one eigenvalue P = I, so the state is left as it was. */
 export function after(o: Sym, s: State, k: Bit): State {
   const sp = spectrum(o);
-  if (sp.degenerate) return s;
-  const v = matVec(projectors(o)[k], s);
-  return Math.sqrt(abs2(v[0]) + abs2(v[1])) < DUST ? sp.vectors[k] : normalize(v);
+  if (sp.degenerate) {
+    if (k === 1) throw new RangeError('outcome has chance 0');
+    return s;
+  }
+  // A rank-one projection has direction v times the phase of its overlap.
+  // Normalize the overlap directly, not the tiny projected vector or its squared norm.
+  const v=sp.vectors[k], alpha=inner(v,s), size=Math.hypot(alpha.re,alpha.im);
+  if (size === 0) throw new RangeError('outcome has chance 0');
+  return v.map(x=>mul(x,c(alpha.re/size,alpha.im/size)));
 }
 
 // ---- Shots
@@ -181,7 +197,7 @@ export const matrixText = (o: Sym): string => `rows (${num(o.a)},\u00a0${num(o.b
 
 /** Whole-percent odds of hi and lo. They add to 100, and never show a false 0% or 100%. */
 export function pctPair(p0: number): [string, string] {
-  const p = clean(p0);
+  const p = Math.max(0,Math.min(1,p0));
   if (p === 1) return ['100%', '0%'];
   if (p === 0) return ['0%', '100%'];
   if (p >= 0.995) return ['over 99%', 'under 1%'];
@@ -206,7 +222,7 @@ export function describe(deg: number, o: Sym, counts: [number, number]): string 
   const none = 'Press a Measure button to test fresh copies.';
   if (sp.degenerate) {
     const shots = n === 0 ? none : n === 1 ? `1 fresh copy gave ${hi}.` : `All ${n} fresh copies gave ${hi}.`;
-    return `${head} Both eigenvalues are ${hi}, and every vector is an eigenvector. So every copy gives ${hi} and is left as it was. ${shots}${full}`;
+    return `${head} The sole distinct eigenvalue is ${hi}, and every vector is an eigenvector. So every copy gives ${hi} and is left as it was. ${shots}${full}`;
   }
   const [v0, v1] = sp.vectors.map(vecText);
   const diag = o.a === o.d ? `The diagonal entry ${num(o.a)} never shows up.` : `The diagonal entries, ${num(o.a)} and ${num(o.d)}, never show up.`;
@@ -219,3 +235,10 @@ export function describe(deg: number, o: Sym, counts: [number, number]): string 
     : `Of ${n} fresh copies, ${counts[0]} gave ${hi} and ${counts[1]} gave ${lo}. Each was left in the eigenvector for its result.`;
   return `${head} ${eig} Odds: ${t0} for ${hi}, ${t1} for ${lo}. ${shots}${full}`;
 }
+
+export const guess = makeGuess({
+  question: 'For the starting Surprise matrix and |0⟩, what is the chance of seeing 2?',
+  choices: ['20%', '80%', '100%'],
+  answer: [20,80,100].indexOf(Math.round(100*odds({a:1,b:2,d:-2},stateAt(0))[0])),
+  why: 'The normalized eigenvector for 2 is (2,1)/√5, so |0⟩ has squared overlap 4/5, or 80%.'
+});

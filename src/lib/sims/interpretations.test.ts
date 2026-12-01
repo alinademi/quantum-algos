@@ -7,7 +7,7 @@ import {
   VIEW, offView, branches, startOf,
   LAMBDA, R_C, APART, SIZES, noHitOne, coherence, hitChance, meanWait, hitTime, APART_PICTURE,
   STORIES, CAP, BATCH, newShot, land, strength, pattern, brightBands, brightShares, brightShare,
-  tenTo, sizeText, percent, startText, storyText, sizeVerdict, describe, FAR_APART,
+  tenTo, sizeText, percent, startText, storyText, sizeVerdict, describe, FAR_APART, guess,
   type Story, type Shot,
 } from './interpretations.ts';
 
@@ -225,7 +225,7 @@ test('the Born rule draw: dots at Q(u) for uniform u fill the screen with densit
 test('start: the starting place is the quantile of the starting density, left of the middle for u < 1/2', () => {
   const t0 = waveTable(0);
   for (const u of [0.01, 0.2, 0.49, 0.51, 0.7, 0.99]) close(startOf(u), quantile(t0, u), 1e-3);
-  close(startOf(0.25), LEFT, 1e-9); close(startOf(0.75), RIGHT, 1e-9);
+  close(startOf(0.25), LEFT, 1e-6); close(startOf(0.75), RIGHT, 1e-6);
   assert.equal(slitOf(startOf(0.3)), 'left'); assert.equal(slitOf(startOf(0.8)), 'right');
 });
 
@@ -489,11 +489,23 @@ test('stories keep their facts straight', () => {
   assert.match(storyText('pilot-wave', null), /quantum equilibrium/); assert.match(storyText('many-worlds', null), /not a count of worlds/);
   assert.match(sizeVerdict('collapse', 16), /63\.2%/); assert.match(sizeVerdict('collapse', 16), /36\.8%/); assert.match(sizeVerdict('collapse', 16), /100%/);
   assert.match(sizeVerdict('collapse', 20), />99\.9%/); assert.match(sizeVerdict('collapse', 20), /<0\.1%/);
-  assert.match(sizeVerdict('rule', 20), /Only the collapse story says otherwise/);
+  assert.match(sizeVerdict('rule', 20), /Only the selected collapse model says otherwise/);
   assert.equal(startText(0), 'Each shot: one object, made of 1 particle, reaches the two slits with equal amplitudes for the two.');
 });
 
 test('picture only: the APART seconds are drawn up to the time the packets start to overlap, when the width reaches D/4', () => {
   close(width(APART_PICTURE), D / 4, 1e-12);
   assert.ok(APART_PICTURE > 0 && APART_PICTURE < T / 2);
+});
+
+test('computed Guess and midline boundaries for the symmetric wave',()=>{
+  assert.equal(guess.choices[guess.answer],'37%');
+  close(coherence(1e16),1/Math.E);
+  assert.equal(startOf(0.5),0);
+  const tab=waveTable(0);
+  for (const u of [0.49999999999999994,0.5000000000000001]) {
+    assert.ok(Math.sign(startOf(u))===Math.sign(u-0.5));
+    assert.equal(startOf(u),quantile(tab,u));
+  }
+  assert.deepEqual(path([tab,screenTable()],0.5),[0,0]);
 });

@@ -1,19 +1,21 @@
 ---
 description: "Learn why measuring one half of an entangled pair cannot change the other half’s marginal statistics."
-answer: "No-signaling, also called the no-communication theorem, says that whatever Alice does to her half of an entangled pair, Bob's own odds for any measurement on his half stay the same, as long as nobody sorts his results by what Alice found. So entanglement alone cannot send a message, faster than light or at any speed."
+answer: "No-signaling, also called the no-communication theorem, says that any physical local action Alice performs on her half of an entangled pair leaves Bob's own odds unchanged when all outcomes are included and no signal or system is sent to Bob. So entanglement alone cannot send a message, faster than light or at any speed."
 myth:
   claim: "Entanglement lets you send messages faster than light."
-  truth: "Whatever Alice does to her half, Bob's own odds stay the same. The link shows only when both sides compare results, and that takes an ordinary signal, no faster than light."
+  truth: "Any local action on Alice’s half leaves Bob's own odds unchanged across all outcomes, with no signal or system sent to Bob. The link shows only when both sides compare results, and that takes an ordinary signal, no faster than light."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/no-signaling.ts';
 import NoSignal from '../../components/tools/NoSignal.astro';
 
 <Depth level="kid">
 
-Alice and Bob share pairs of entangled qubits. Alice keeps one qubit from each pair, Bob keeps the other, and they move far apart. When both measure their qubits as 0 or 1, their results always match. Yet Bob's results on their own look like fair coin flips: 0 or 1, at random.
+Alice and Bob share Bell pairs in the state where matching 0/1 measurements give equal bits. Alice keeps one qubit from each pair, Bob keeps the other, and they move far apart. When both measure their qubits as 0 or 1, their results always match. Yet Bob's results on their own look like fair coin flips: 0 or 1, at random.
 
-Can Alice use this link to send Bob a message faster than light? Quantum theory says no. Whatever Alice does to her qubits, measuring them one way, another way, or not at all, Bob's results on their own still look like fair coin flips. The match shows only when Alice tells Bob her results, say by phone, and a phone call is not faster than light.
+Can Alice use this link to send Bob a message faster than light? Quantum theory says no. If Alice acts only on her qubits, measuring them one way, another way, or not at all, and Bob keeps all his results, Bob's results on their own still look like fair coin flips. The match shows only when Alice tells Bob her results, say by phone, and a phone call is not faster than light.
 
 Picture two friends with matching lists of coin flips. The picture breaks in one place: with qubits, how well their results match depends on how both of them measure. Bob's list alone still looks the same.
 
@@ -31,13 +33,13 @@ The link shows only when Alice sends Bob her results by an ordinary signal, at l
 
 <Depth level="engineer">
 
-Alice holds qubit A and Bob holds qubit B of a shared state $\rho_{AB}$. The odds of any measurement $\{M_b\}$ that Bob makes are set by his reduced state ([partial trace](/learn/partial-trace/)):
+Alice holds qubit A and Bob holds qubit B of a shared state $\rho_{AB}$. The odds of any POVM (measurement described by positive operators $\{M_b\}$ summing to $I$) that Bob makes are set by his reduced state ([partial trace](/learn/partial-trace/)):
 
 $$
 p(b) = \operatorname{tr}(M_b\,\rho_B), \qquad \rho_B = \operatorname{tr}_A \rho_{AB}.
 $$
 
-Any local trace-preserving action of Alice's on A can be written with operators $K_a$ that satisfy $\sum_a K_a^\dagger K_a = I$. Write $\tilde K_a = K_a \otimes I$. Averaged over all her outcomes (no post-selection), Bob's state becomes
+Any physical local action of Alice's on A, averaged over every outcome, is a completely positive trace-preserving (CPTP) map and can be written with operators $K_a$ that satisfy $\sum_a K_a^\dagger K_a = I$. Write $\tilde K_a = K_a \otimes I$. Averaged over all her outcomes (no post-selection), Bob's state becomes
 
 $$
 \rho_B' = \sum_a \operatorname{tr}_A\big(\tilde K_a\,\rho_{AB}\,\tilde K_a^\dagger\big)
@@ -47,14 +49,15 @@ $$
 = \operatorname{tr}_A\big(\textstyle\sum_a \tilde K_a^\dagger \tilde K_a\,\rho_{AB}\big) = \rho_B,
 $$
 
-since operators on A can be cycled inside $\operatorname{tr}_A$. No choice of Alice's changes any $p(b)$. This is the no-communication theorem. Keeping only one of her results can change Bob's state, but she cannot choose which one occurs.
+since operators on A can be cycled inside $\operatorname{tr}_A$. No choice among Alice's local CPTP maps changes any $p(b)$, provided she sends no signal or system to Bob. This is the no-communication theorem. Keeping only one of her results can change Bob's conditional state, but this requires selecting events by Alice’s record, not changing Bob’s unconditioned state.
 
 Take the pair started as $|00\rangle$, then $H$ on A and a CNOT: $|\Phi^+\rangle = (|00\rangle + |11\rangle)/\sqrt2$, with $\rho_B = I/2$. If Alice measures in an orthonormal basis $\{|u_0\rangle, |u_1\rangle\}$, B is left in the complex conjugate $|\bar u_0\rangle$ or $|\bar u_1\rangle$, each with probability $\tfrac12$, and $\tfrac12(|\bar u_0\rangle\langle\bar u_0| + |\bar u_1\rangle\langle\bar u_1|) = I/2$. So 0/1 and +/− give different [mixtures](/learn/mixed-states/) with the same $\rho_B$.
 
-Conditioned on Alice's result $a$, Bob's state is $|\bar u_a\rangle$, but only someone who knows $a$ can use that, just as with classically linked coins. The correlations depend on both choices: for this $|\Phi^+\rangle$, $Z$ on both sides or $X$ on both always matches ($Y$ on both gives opposite results), while 0/1 against +/− gives Bob 50/50 whatever Alice read. Seeing this needs her record, sent over an ordinary channel. Alice's and Bob's operators commute, so the joint odds do not depend on who measures first. Correlations that break [Bell inequalities](/learn/bell-test/) still send no signal, and [teleportation](/learn/teleportation/) needs two classical bits.
+Conditioned on Alice's result $a$, Bob's state is $|\bar u_a\rangle$, but only someone who knows $a$ can use that, just as with classically linked coins. The correlations depend on both choices: for this $|\Phi^+\rangle$, $Z$ on both sides or $X$ on both always matches ($Y$ on both gives opposite results), while 0/1 against +/− gives Bob 50/50 whatever Alice read. Seeing this needs her record, sent over an ordinary channel. Alice's and Bob's operators commute, so the joint odds do not depend on who measures first. Correlations that break [Bell inequalities](/learn/bell-test/) still send no signal, and standard qubit [teleportation](/learn/teleportation/) sends two classical bits.
 
 </Depth>
 
 <Lab title="Try to signal with a Bell pair" intro="Pick what Alice does to her half and send pairs. Check whether Bob's piles change, then let Alice phone her results and see the link." model="Sampled from ideal model">
+  <Guess {...guess} />
   <NoSignal />
 </Lab>

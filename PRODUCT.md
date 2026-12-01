@@ -22,6 +22,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Batch 04 science audit follow-up: scoped entanglement classes and nonlocal games, exact finite-dimensional measurement and channel rules, interference and collapse-model limits, independent mathematical proofs, original free references, Guess activities, and independent regression tests. See docs/audits/batch-04.md for the pinned ledger and verification.
+
 - Batch 03 science audit follow-up: ideal measurement and coherence assumptions, exact impossible-outcome handling, Stern–Gerlach filtering, global-phase invariance, scoped CHSH limits, original experimental sources, prediction activities and independent regressions. See docs/audits/batch-03.md for the pinned ledger, remediation, and remaining limits.
 
 - Batch 02 science audit follow-up: exact time input boundaries, stable SU(2) axis/spherical inverse calculations, independent complex and trace-distance tests, scoped Fourier/group/continued-fraction claims, and precise reading links. See docs/audits/batch-02.md for verification and remaining limits.

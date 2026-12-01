@@ -357,14 +357,14 @@ test('verdicts: each named case gets the right words', () => {
 
 test('readout: known values, in words, naming the start state', () => {
   assert.equal(u.readout({ tilt: 0, turn: 0 }, 100, 100, 52),
-    'Started as |0⟩. Exact: ΔZ = 0 and ΔX = 1, so ΔZ × ΔX = 0, and Robertson\'s bound |⟨Y⟩| is 0. ' +
+    'Started as |0⟩. Ideal values (rounded): ΔZ = 0 and ΔX = 1, so ΔZ × ΔX = 0, and Robertson\'s bound |⟨Y⟩| is 0. ' +
     'Of 100 copies measured in Z, 100 gave +1 and 0 gave −1 (spread 0). Of 100 other copies measured in X, 52 gave +1 and 48 gave −1 (spread ≈1). ' +
     'Z is sharp here, so X is fully spread: ΔX = 1. No state makes both sharp.');
   assert.equal(u.readout({ tilt: 90, turn: 90 }, 10, 7, 5),
-    'Started as |+i⟩. Exact: ΔZ = 1 and ΔX = 1, so ΔZ × ΔX = 1, and Robertson\'s bound |⟨Y⟩| is 1. ' +
+    'Started as |+i⟩. Ideal values (rounded): ΔZ = 1 and ΔX = 1, so ΔZ × ΔX = 1, and Robertson\'s bound |⟨Y⟩| is 1. ' +
     'Of 10 copies measured in Z, 7 gave +1 and 3 gave −1 (spread 0.92). Of 10 other copies measured in X, 5 gave +1 and 5 gave −1 (spread 1). ' +
     'The product equals the bound: for this state, Robertson\'s relation allows nothing smaller. ' +
-    'Here the product from these 10 copies is below the bound: a batch only estimates the spreads, and more copies come closer to the exact ones. ' +
+    'Here the product from these 10 copies is below the bound: a batch only estimates the spreads, and larger independent batches tend to estimate the exact ones more closely. ' +
     'At |+i⟩ a batch can never land above the bound: both exact spreads are already 1, the most a ±1 result can have.');
   assert.match(u.verdict({ tilt: 60, turn: 45 }), /only requires that the product is not below it/);
   assert.match(u.readout({ tilt: 0, turn: 0 }, 10, 10, 8), /lands inside the quarter circle, where no state can be/);

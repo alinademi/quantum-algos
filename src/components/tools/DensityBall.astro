@@ -56,7 +56,7 @@ const bases = Object.entries(BASES) as [Basis, (typeof BASES)[Basis]][];
             ))}
           </tbody>
         </table>
-        <p class="hint">The diagonal holds the odds of 0 and 1 and adds to 1. The other two entries are where superposition of 0 and 1 shows, with its relative phase; a plain mix of 0 and 1 has 0 there, but 0 there does not mean no superposition went in: half |+⟩, half |−⟩ also has 0 there. Numbers are rounded to two decimals; a 0 or 1 with no decimals is exact.</p>
+        <p class="hint">The diagonal holds the odds of 0 and 1 and adds to 1. The other two entries describe coherence between 0 and 1, including its phase; a plain mix of 0 and 1 has 0 there, but 0 there does not mean no superposition went in: half |+⟩, half |−⟩ also has 0 there. Numbers are rounded to two decimals; values within 10⁻¹² of 0 or ±1 show without decimals.</p>
         <dl>
           <div><dt class="label">Point (x, y, z)</dt><dd data-v="vec">{vecText(v0)}</dd></div>
           <div><dt class="label">Length</dt><dd data-v="len">{num(len(v0))}</dd></div>
@@ -241,11 +241,12 @@ const bases = Object.entries(BASES) as [Basis, (typeof BASES)[Basis]][];
         const name = presetAt(rec);
         presets.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.preset === name)));
         if (shown === COPIES) tally.textContent = batchText(firsts(shots), basis);
+        else tally.textContent = `Measuring ${COPIES} fresh copies in the ${BASES[basis].name} basis.`;
         draw();
       }
 
       /** The live sentence: spoken on release of a slider, on choices and on button presses only. */
-      const say = () => { readout.textContent = describe(rec, basis, firsts(shots)); };
+      const say = () => { readout.textContent = describe(rec, basis, shown === COPIES ? firsts(shots) : undefined); };
 
       const stop = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; } };
       // Off screen, a batch still filling in is shown whole at once.
@@ -255,7 +256,7 @@ const bases = Object.entries(BASES) as [Basis, (typeof BASES)[Basis]][];
       function measure() {
         stop();
         us = us.map(() => Math.random());
-        if (still || !seen) { show(); say(); return; }
+        if (still || !seen) { shown = COPIES; show(); say(); return; }
         shown = 0; show();
         tally.textContent = `Measuring ${COPIES} fresh copies in the ${BASES[basis].name} basis.`;
         const t0 = performance.now();

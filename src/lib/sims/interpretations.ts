@@ -1,3 +1,4 @@
+import { makeGuess } from '../guess.ts';
 // Interpretations: one two-slit run, told five ways. The pure math behind the tool. No DOM.
 // Conventions:
 // - Model units with hbar = m = 1, so the picture is not to scale. x runs across the screen; time t runs from the
@@ -7,15 +8,15 @@
 //   overlap, the two contributions to the amplitude add or cancel, and stripes form.
 // - Born rule: a dot lands at x with density |psi(x, T)|^2. A shot is one uniform number u in (0, 1), and the dot
 //   lands at x = Q_T(u), where Q_t is the quantile function (inverse CDF) of |psi(x, t)|^2. This is inverse-CDF sampling:
-//   exact up to the step of the CDF table (screenTable: 8000 steps, CDF error below 1e-4).
+//   numerical approximation using a CDF table (screenTable: 8000 steps).
 // - Copenhagen-style views, many worlds, the pilot wave and QBism all keep the standard rules, so they use the same
 //   rule for the same u: the same dot. They differ only in the story told about it. (Reading one number the same way is
 //   how the tool shows that the odds agree. It is not a claim that a hidden number sits behind a Copenhagen-style dot.)
 // - Pilot wave (de Broglie-Bohm): the object has a place at all times and moves by dx/dt = Im(psi_x / psi).
-//   In one dimension the continuity equation keeps the CDF fixed along a path, F_t(x(t)) = u, so the path that starts
+//   In one dimension, for this wave and with vanishing boundary current, the continuity equation keeps the CDF fixed along a path, F_t(x(t)) = u, so the path that starts
 //   at quantile u is x(t) = Q_t(u). Starting with |psi|^2 odds, it stays with |psi|^2 odds (equivariance).
 // - Collapse (GRW): each particle is hit at random times, LAMBDA per second, and its wave is multiplied by a Gaussian of
-//   width R_C. N particles moved together on two paths far more than R_C apart: any hit picks one path, so a hit comes
+//   width R_C. N particles moved together on two paths far more than R_C apart: the far-apart approximation treats any hit as selecting one path, so a hit comes
 //   at rate N LAMBDA. The tool imagines the paths kept apart for APART seconds. With no hit (chance e^{-N LAMBDA APART})
 //   the wave reaches the screen whole. After a hit the object is on one path (chance 1/2 each) and shows that path's
 //   broad band alone. Values: SEP "Collapse Theories", section 5 (f = 1e-16 per second, d = 1e-5 cm).
@@ -87,7 +88,7 @@ export const bright = (x: number): boolean => Math.cos(fringeK(T) * x) > 0;
 
 /** A density sampled on n equal steps of [lo, hi]. F is its CDF (trapezoid rule), scaled to end at 1; total is the
  *  integral before scaling. */
-export type Table = { lo: number; hi: number; n: number; h: number; F: Float64Array; total: number };
+export type Table = { lo: number; hi: number; n: number; h: number; F: Float64Array; total: number; symmetric?: boolean };
 
 export function cdfTable(f: (x: number) => number, lo: number, hi: number, n = 2000): Table {
   const h = (hi - lo) / n, F = new Float64Array(n + 1);
@@ -104,7 +105,11 @@ export function cdfTable(f: (x: number) => number, lo: number, hi: number, n = 2
 
 /** Q(u): the x where the CDF reaches u, by bisection and a straight line between grid points. */
 export function quantile(tab: Table, u: number): number {
-  let a = 0, b = tab.n;
+  // The wave is even. Constrain inversion to the correct side of its
+  // median (where a near-empty gap can otherwise amplify CDF roundoff).
+  if (tab.symmetric && u === 0.5) return 0;
+  if (tab.symmetric && u > 0.5) return -quantile(tab, 1-u);
+  let a = 0, b = tab.symmetric ? tab.n / 2 : tab.n;
   while (b - a > 1) {
     const m = (a + b) >> 1;
     if (tab.F[m] <= u) a = m; else b = m;
@@ -122,8 +127,19 @@ export function cdfAt(tab: Table, x: number): number {
 }
 
 /** Table of |psi(x, t)|^2, wide enough (8 packet widths past each centre) that the tails left out are below 1e-14. */
-export const waveTable = (t: number, n = 2000): Table =>
-  cdfTable((x) => density(x, t), LEFT - 8 * width(t), RIGHT + 8 * width(t), n);
+export const waveTable = (t: number, n = 2000): Table => {
+  const tab = cdfTable((x) => density(x, t), LEFT - 8 * width(t), RIGHT + 8 * width(t), n);
+  if (n % 2 === 0) {
+    const mid = n / 2, scale = 0.5 / tab.F[mid];
+    for (let i = 0; i < mid; i++) {
+      tab.F[i] = Math.min(0.5, tab.F[i] * scale);
+      tab.F[n-i] = 1-tab.F[i];
+    }
+    tab.F[mid] = 0.5;
+    tab.symmetric = true;
+  }
+  return tab;
+};
 
 /** The screen's table, finer than the rows: the dots, the predicted shares and the pilot-wave landing places all read it. */
 export const SCREEN_N = 8000;
@@ -149,9 +165,10 @@ export const offView = (screen: Table): number => 1 - (cdfAt(screen, VIEW) - cdf
 export const branches = (screen: Table, u: number, k = 6): number[] =>
   Array.from({ length: k }, (_, j) => quantile(screen, (u + j / k) % 1));
 
-/** Where a pilot-wave object starts: the quantile of the starting density. The two packets do not overlap (overlap
- *  1e-22), so u < 1/2 is the left packet and u >= 1/2 the right one. */
-export const startOf = (u: number): number => (u < 0.5 ? packetQuantile(2 * u, 0, LEFT) : packetQuantile(2 * u - 1, 0, RIGHT));
+/** Initial quantile from the same numerical starting wave used for paths.
+ * The packets have overlap exp(-50), not exactly zero. */
+const START_TABLE = waveTable(0);
+export const startOf = (u: number): number => quantile(START_TABLE,u);
 
 /** Time rows for pictures and pilot-wave paths: t_j = T j / ROWS, j = 0..ROWS. */
 export const ROWS = 120;
@@ -166,7 +183,7 @@ export const rowTables = (n = 2000, last?: Table): Table[] =>
 export const path = (tables: Table[], u: number): number[] => tables.map((tab) => quantile(tab, u));
 
 /** The slit a path came through: the left one if it starts left of the middle. */
-export const slitOf = (x0: number): 'left' | 'right' => (x0 < 0 ? 'left' : 'right');
+export const slitOf = (x0: number): 'left' | 'right' | 'middle' => (x0 < 0 ? 'left' : x0 > 0 ? 'right' : 'middle');
 
 // ---- Collapse model (GRW), in real units
 
@@ -187,7 +204,7 @@ export const noHitOne = (t: number): number => Math.exp(-LAMBDA * t);
 /** Coherence left between two paths of N particles, each moved by sep meters, after t seconds.
  *  One hit on one particle multiplies the cross term by e^{-sep^2 / (4 R_C^2)} on average (the overlap of the two
  *  shifted Gaussians), and hits come at rate N lambda, so it decays as e^{-N lambda t (1 - e^{-sep^2 / (4 R_C^2)})}.
- *  For sep much larger than R_C, this is e^{-N lambda t}: the chance of no hit at all. */
+ *  In the infinite-separation limit this is e^{-N lambda t}: the chance of no hit at all. */
 export function coherence(n: number, t = APART, sep = Infinity): number {
   const pick = sep === Infinity ? 1 : -Math.expm1(-(sep * sep) / (4 * R_C * R_C));
   return Math.exp(-n * LAMBDA * t * pick);
@@ -307,13 +324,13 @@ export function storyText(story: Story, last: { x0: number; landing: Landing } |
     case 'copenhagen':
       return 'Copenhagen-style story: the wave is a tool for working out the odds, not a picture of a path. The screen is described in everyday terms, and it shows one result. Views of this kind differ in the details.';
     case 'many-worlds':
-      return 'Many-worlds story: the wave never collapses, which gives up one result per run. The screen and you join the superposition, so every possible spot gets a dot, each in its own branch. The filled dot is this branch; the rings stand for a few of the others, drawn as equal slices of the weight, a picture and not a count of worlds. Each branch has weight |amplitude|²; Everettians derive why that weight acts as a chance; critics doubt it.';
+      return 'Many-worlds story: the wave never collapses, which gives up one result per run. The screen and you join the superposition, with different recorded spots in different decohered branches. The filled dot is this branch; the rings stand for a few of the others, drawn as equal slices of the weight, a picture and not a count of worlds. Each recorded alternative has weight given by its squared norm; Everettians argue that the weight acts as a chance, but critics doubt it.';
     case 'pilot-wave':
-      return `Pilot-wave story: the object always has a place, steered by the wave, which went through both slits.${last ? ` This one came through the ${slitOf(last.x0)} slit.` : ''} The theory takes its starting place to be random with |ψ|² odds (quantum equilibrium), so the dots follow the Born rule. In this mirror-image setup no path crosses the middle line.`;
+      return `Pilot-wave story: the object always has a place, steered by the wave, which went through both slits.${last ? (slitOf(last.x0) === 'middle' ? ' This numerical trajectory lies on the symmetry line.' : ` This one came through the ${slitOf(last.x0)} slit.`) : ''} The theory takes its starting place to be random with |ψ|² odds (quantum equilibrium), so the dots follow the Born rule. In this mirror-image setup no path crosses the middle line.`;
     case 'collapse':
       return last?.landing.hit
         ? `Collapse story (GRW): the wave really collapses, at random moments. This object was hit while the paths were apart, which left it on the ${last.landing.hit.side} path, so this dot belongs to that path's own broad band, with no stripes.`
-        : `Collapse story (GRW): the wave really collapses, at random moments. ${last ? 'This object got no hit on the way, so its whole wave reached the screen. ' : ''}The detector's record moves a huge number of particles, so a hit comes almost at once and picks one spot.`;
+        : `Collapse story (GRW): the wave really collapses, at random moments. ${last ? 'This object got no hit on the way, so its whole wave reached the screen. ' : ''}The detector's record moves a huge number of particles, so the idealized far-apart GRW model can amplify localization of the record.`;
     case 'qbism':
       return 'QBism story: the wave is one agent\'s belief, the odds that agent holds for what comes next. The dot is that agent\'s experience, and the belief is updated. QBism treats the state as a guide for an agent, not as a thing out there.';
   }
@@ -323,8 +340,8 @@ export function storyText(story: Story, last: { x0: number; landing: Landing } |
 export function sizeVerdict(story: Story, k: number): string {
   const n = 10 ** k, v = coherence(n);
   if (story !== 'collapse')
-    return `Standard quantum mechanics predicts full stripes at any size, if the object is perfectly cut off from its surroundings.${story === 'rule' ? '' : ' This story agrees.'} Only the collapse story says otherwise.`;
-  return `GRW: with ${tenTo(k)} particles on paths kept far apart (much more than 10⁻⁷ m) for ${APART} second, a hit comes first in ${percent(hitChance(n), true)} of shots, so the stripes keep ${percent(v, true)} of their strength. Standard quantum mechanics predicts 100%.`;
+    return `For this prepared model with no retained path record, standard quantum mechanics preserves the modeled coherence at any size.${story === 'rule' ? '' : ' This story agrees.'} Only the selected collapse model says otherwise.`;
+  return `GRW: with ${tenTo(k)} particles on paths kept far apart (much more than 10⁻⁷ m) for ${APART} second, at least one hit occurs in ${percent(hitChance(n), true)} of shots, so this far-apart approximation retains ${percent(v, true)} of the ideal coherence. Standard quantum mechanics predicts a 100% multiplier in this prepared model.`;
 }
 
 /** The whole readout. counts: dots so far and how many landed in the bright bands. */
@@ -339,3 +356,5 @@ export function describe(
     : ` This story predicts ${percent(pred)} of the dots in the bright bands (with no stripes: ${percent(shares.p0)}). Fire some shots.`;
   return `${startText(k)} ${storyText(story, last)}${where}${tally} ${sizeVerdict(story, k)}`;
 }
+
+export const guess = makeGuess({question:'Choose Collapse: 10¹⁶ particles, paths far apart for 1 second. About how much of the original coherence remains in this model?',choices:['0%','37%','100%'],answer:coherence(1e16)<0.01?0:coherence(1e16)>0.99?2:1,why:'Select Collapse and move the size slider to 10¹⁶ particles. The chance of no hit during the assumed second is e⁻¹, about 37%, so that is the remaining coherence multiplier.'});

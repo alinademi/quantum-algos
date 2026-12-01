@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
 import {
-  BUMPS, STRENGTH, PHASES, PER, SHOTS, AXIS, PAD, TOP, BOTTOM,
+  guess, BUMPS, STRENGTH, PHASES, PER, SHOTS, AXIS, PAD, TOP, BOTTOM,
   turn, perBump, overlap, bumpsPerE, shownOverlap, particleStates, joint, atEnd, zeroChance, reduced, reducedFormula,
-  blochOf, purity, eigen, chance0, distinguish, bestGuess, draws, result, zeros, order, rate,
+  blochOf, purity, eigen, chance0, distinguish, bestGuess, bestGuessError, draws, result, zeros, order, rate,
   percent, particles, stripesText, recordText, setup, verdict, report, bumpsValueText, strengthValueText,
   layout, xOf, ySlot, yCount,
 } from './decoherence.ts';
@@ -398,4 +398,20 @@ test('layout: 25 columns fit inside the canvas from 240 px up, dots fit their sl
     // Column c sits at phase 15c.
     PHASES.forEach((phi, c) => close(xOf(L, phi), L.x0 + (c + 0.5) * L.colW));
   }
+});
+
+test('positive overlap is never advertised as a full which-path record, even at the legal extreme', () => {
+  const r = overlap(60, 175);
+  assert.ok(r > 0 && r < 1e-80);
+  // In exact arithmetic r²/4 <= error <= r²/2, even when success itself rounds to one.
+  const err = bestGuessError(r);
+  assert.ok(err > 0 && err >= r * r / 4 && err <= r * r / 2);
+  assert.equal(recordText(r), 'best guess right over 99.9%');
+  assert.match(verdict(60, 175, false), /over 99\.9% of the time/);
+});
+
+test('computed Guess agrees with independent half-angle identity', () => {
+  const r = ((2 + Math.SQRT2) / 4) ** 5; // cos^10(pi/8)
+  assert.ok(r > 0.44 && r < 0.46);
+  assert.equal(guess.choices[guess.answer], 'About 45%');
 });

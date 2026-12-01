@@ -112,7 +112,7 @@ const checks = {
   <p class="last" data-last></p>
   <p class="tool-readout" aria-live="polite"></p>
 
-  <p class="note">The referee picks each row and column at random. Fixed sheets have no randomness: the same ask always gets the same answers. A plan that uses shared random bits only mixes pairs of sheets, so it cannot beat the best pair. Quantum rounds use ideal qubits and start from two fresh pairs each time; every answer is a random draw that follows the Born rule, and each player measures only their own two qubits.</p>
+  <p class="note">The referee picks each row and column independently and uniformly, independently of the sheets and qubits. Fixed sheets have no randomness: the same ask always gets the same answers. A plan that uses shared random bits only mixes pairs of sheets, so it cannot beat the best pair. Quantum rounds use ideal qubits and start from two fresh pairs each time; the answers follow the Born rule; the first two signs of each line determine its third, and each player measures only their own two qubits.</p>
 </qce-magic-square>
 
 <script>

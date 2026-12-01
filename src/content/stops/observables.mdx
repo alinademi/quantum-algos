@@ -1,12 +1,14 @@
 ---
 description: "Learn how Hermitian matrices describe observables and how their eigenvalues give ideal projective measurement outcomes."
-answer: "An observable is a quantity you can measure, like the spin of an atom along one axis, written as a Hermitian matrix. An ideal measurement gives one of the matrix's eigenvalues, with odds set by the Born rule along its eigenvectors."
+answer: "An observable is a quantity you can measure, like the spin of an atom along one axis, written as a Hermitian matrix. An ideal measurement gives one of the matrix's eigenvalues, with odds set by the Born rule on its eigenspaces."
 myth:
   claim: "Measuring an observable means multiplying the state by its matrix."
-  truth: "Multiplying gives a new vector, not a result. An ideal measurement gives one eigenvalue at random and leaves the state in an eigenvector for that value."
+  truth: "Multiplying gives a new vector, not a result. An ideal projective measurement gives an eigenvalue with Born-rule odds and projects the state into its eigenspace."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/observables.ts';
 import ObservableMeter from '../../components/tools/ObservableMeter.astro';
 
 <Depth level="kid">
@@ -16,17 +18,17 @@ An observable is a quantity you can measure, like the spin of an atom along one 
 
 For a qubit, quantum theory writes each observable as a small grid of numbers, called a matrix. Its results are special numbers worked out from the grid, called eigenvalues. They are not just the numbers on the grid's diagonal: in the lab below, the diagonal holds 1 and −2, yet every result is 2 or −3.
 
-Each result has its own state. A qubit in that state gives that result every time. Other states give one of the results at random.
+Each result has one or more states that give that result every time. A superposition of states for different results gives one of those results at random.
 
-Where the dial picture breaks: a real dial just reads a thing. Measuring a qubit can change it. After a clean measurement, it sits in the state for the result it gave.
+Where the dial picture breaks: a real dial just reads a thing. Measuring a qubit can change it. After a clean projective measurement, it belongs to the space of states for the result it gave.
 </Depth>
 
 <Depth level="student">
 An observable is a quantity you can measure, written as a Hermitian matrix $A$, one equal to its own conjugate transpose. The rules:
 
 - The results are the eigenvalues of $A$: the numbers $\lambda$ with $Av = \lambda v$ for an eigenvector $v$. They are always real.
-- A result's chance is |amplitude|², where the amplitude is the state's part along that result's eigenvector. The eigenvectors are at right angles, so the chances add up to 100%.
-- After an ideal measurement, the state is that eigenvector (when no two eigenvalues are equal), so measuring $A$ again right away gives the same result.
+- Choose an orthonormal eigenbasis. A result's chance is the sum of |amplitude|² over the basis vectors with that eigenvalue, so all result chances add up to 100%.
+- After an ideal projective measurement, the state is the normalized projection into that result’s eigenspace, so measuring $A$ again right away gives the same result.
 
 $Z$, with rows (1, 0) and (0, −1), is the usual measurement with new names for the results: |0⟩ has eigenvalue 1 and |1⟩ has −1.
 
@@ -34,13 +36,13 @@ Now take $A$ with rows (1, 2) and (2, −2). Its eigenvalues are 2 and −3, w
 </Depth>
 
 <Depth level="engineer">
-An observable is a Hermitian operator, $A = A^\dagger$. By the [spectral theorem](/learn/spectral-theorem/),
+In finite dimensions, an observable is a Hermitian operator, $A = A^\dagger$. By the [spectral theorem](/learn/spectral-theorem/),
 
 $$
 A = \sum_k \lambda_k \Pi_k, \qquad \sum_k \Pi_k = I,
 $$
 
-with distinct real eigenvalues $\lambda_k$ and orthogonal projectors $\Pi_k$ onto the eigenspaces. An ideal (Lüders) measurement of $A$ is the projective measurement $\{\Pi_k\}$ with outcomes labeled $\lambda_k$. Outcome $\lambda_k$ has probability $p_k = \langle\psi|\Pi_k|\psi\rangle$, which is $|\langle v_k|\psi\rangle|^2$ when $\Pi_k = |v_k\rangle\langle v_k|$, and leaves the state
+with distinct real eigenvalues $\lambda_k$ and orthogonal projectors $\Pi_k$ onto the eigenspaces. An ideal (Lüders) measurement of $A$ is the projective measurement $\{\Pi_k\}$ with outcomes labeled $\lambda_k$. Outcome $\lambda_k$ has probability $p_k = \langle\psi|\Pi_k|\psi\rangle$, which is $|\langle v_k|\psi\rangle|^2$ when $\Pi_k = |v_k\rangle\langle v_k|$, and, for $p_k > 0$, leaves the state
 
 $$
 \frac{\Pi_k|\psi\rangle}{\sqrt{p_k}}.
@@ -48,13 +50,14 @@ $$
 
 Hermiticity makes this a measurement: real eigenvalues, and an orthonormal eigenbasis, so the $p_k$ sum to 1. The non-Hermitian matrix with rows $(1, 1)$ and $(0, 2)$ has eigenvectors $|0\rangle$ and $|{+}\rangle$, not at right angles; for $|0\rangle$ the would-be odds $|\langle v_k|0\rangle|^2$ sum to $3/2$, not 1.
 
-The eigenvalues are labels; the projectors are the measurement. $Z$, $|1\rangle\langle 1| = (I - Z)/2$ and the spin-½ observable $S_z = \tfrac{\hbar}{2} Z$ are one measurement: $|0\rangle$ reads $1$, $0$ or $+\hbar/2$, and $|1\rangle$ reads $-1$, $1$ or $-\hbar/2$. A repeated eigenvalue has a projector of rank above 1, and the state lands at $\Pi_k|\psi\rangle/\sqrt{p_k}$ in that eigenspace, not at an eigenvector fixed in advance: $Z \otimes Z$ reads only the parity of two qubits, so $a|00\rangle + b|11\rangle$ reads $+1$ and is left unchanged, coherence kept. A real instrument can disturb the state differently; this update is the ideal one.
+The eigenvalues are labels; the projectors are the measurement. $Z$, $|1\rangle\langle 1| = (I - Z)/2$ and the spin-½ observable $S_z = \tfrac{\hbar}{2} Z$ are one measurement: $|0\rangle$ reads $1$, $0$ or $+\hbar/2$, and $|1\rangle$ reads $-1$, $1$ or $-\hbar/2$. A repeated eigenvalue has a projector of rank above 1, and the state lands at $\Pi_k|\psi\rangle/\sqrt{p_k}$ in that eigenspace, not at an eigenvector fixed in advance: $Z \otimes Z$ reads only the parity of two qubits, so $a|00\rangle + b|11\rangle$ reads $+1$ and is left unchanged, coherence kept (assuming $|a|^2+|b|^2=1$). A real instrument can disturb the state differently; this update is the ideal one.
 
-Every one-qubit observable is $a_0 I + \vec a \cdot \vec\sigma$, with $\vec\sigma = (X, Y, Z)$ and real $a_0$, $\vec a$. For $\vec a \neq 0$ its eigenvalues are $a_0 \pm |\vec a|$, with eigenvectors at the Bloch points $\pm\hat a$: measuring it is [measuring in the basis](/learn/bases/) along $\hat a$, then relabeling. The lab's Surprise matrix has $a_0 = -\tfrac12$ and $\vec a = (2, 0, \tfrac32)$, so $\lambda = -\tfrac12 \pm \tfrac52$.
+Every one-qubit observable is $a_0 I + \vec a \cdot \vec\sigma$, with $\vec\sigma = (X, Y, Z)$ and real $a_0$, $\vec a$. For $\vec a \neq 0$ its eigenvalues are $a_0 \pm |\vec a|$, with eigenvectors at the Bloch points $\pm\hat a$: measuring it is [measuring in the basis](/learn/bases/) along $\hat a$, then relabeling. If $\vec a = 0$, every vector is an eigenvector of the sole eigenvalue $a_0$. The lab's Surprise matrix has $a_0 = -\tfrac12$ and $\vec a = (2, 0, \tfrac32)$, so $\lambda = -\tfrac12 \pm \tfrac52$.
 
 $A|0\rangle = (1, 2)^T$ is no result, not even a unit vector. But $\langle 0|A|0\rangle = 1 = \tfrac45 \cdot 2 + \tfrac15 \cdot (-3)$ is the [average result](/learn/expectation-values/).
 </Depth>
 
 <Lab title="Find the only results" intro="Start with the Surprise matrix and measure fresh copies: every dot lands on an eigenvalue, 2 or −3, never on 1 or −2 from the diagonal; then change the matrix or the start state." model="Sampled from ideal model">
+  <Guess {...guess} />
   <ObservableMeter />
 </Lab>

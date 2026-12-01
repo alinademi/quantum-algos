@@ -4,8 +4,9 @@
 // - The pair starts as |00>; a Hadamard gate on Alice's qubit, then a CNOT, makes the Bell pair (|00> + |11>)/sqrt2.
 // - A measurement basis is two orthonormal kets; result 0 is the first. 'z' is {|0>, |1>}, 'x' is {|+>, |->}.
 // - Alice does nothing ('none') or measures in 'z' or 'x'. Bob always measures, in 'z' or 'x'.
-// - No-signaling (no-communication theorem): nothing Alice does to her qubit changes Bob's reduced state
+// - No-signaling (no-communication theorem): every local CPTP map on Alice's qubit leaves Bob's reduced state unchanged
 //   rho_B = tr_A |psi><psi|, so it changes none of Bob's odds (Aaronson, Intro to QIS lecture notes, 6.1.3).
+import { makeGuess } from '../guess.ts';
 import { c, add, mul, conj, abs2, scale, inner, tensor, ket0, ket1, plus, minus, H, apply1, cnot, basis, draw, type State, type Matrix } from '../quantum.ts';
 
 export type Basis = 'z' | 'x';
@@ -87,10 +88,12 @@ export function bobOdds(s: State, alice: Choice | Pair, bob: Basis | Pair): [num
 }
 
 /** For i = 0 and 1: the chance that Bob reads result i, given that Alice read result i, p(i, i) / p_Alice(i).
- *  Bell pair, same basis on both sides: 1 and 1. One on 'z', the other on 'x': 1/2 and 1/2. */
+ *  Defined only when both Alice outcomes have positive probability. Bell pair, same Z or X basis: 1 and 1. One on Z, the other on X: 1/2 and 1/2. */
 export function sameGiven(s: State, alice: Basis | Pair, bob: Basis | Pair): [number, number] {
   const p = joint(s, alice, bob);
-  return [p[0][0] / (p[0][0] + p[0][1]), p[1][1] / (p[1][0] + p[1][1])];
+  const p0 = p[0][0] + p[0][1], p1 = p[1][0] + p[1][1];
+  if (!(p0 > 0 && p1 > 0)) throw new RangeError("sameGiven: cannot condition on an impossible outcome");
+  return [p[0][0] / p0, p[1][1] / p1];
 }
 
 // ---- Shots
@@ -130,3 +133,10 @@ export function pileGrid(w: number, h: number, n: number, max = 9): { pitch: num
   while (p > 1 && Math.floor(w / p) * Math.floor(h / p) < n) p -= 0.25;
   return { pitch: p, cols: Math.max(1, Math.floor(w / p)) };
 }
+
+export const guess = makeGuess({
+  question: 'On a Bell pair, Alice changes from 0/1 to +/− while Bob measures 0/1. What happens to Bob’s own odds?',
+  choices: ['Now mostly 0', 'Now mostly 1', 'Still 50/50'],
+  answer: [1, 0, 0.5].findIndex(p => Math.abs(bobOdds(bellPair(), 'x', 'z')[0] - p) < 1e-9),
+  why: 'Send pairs with Alice doing nothing, measuring 0/1, or measuring +/−. Bob’s ideal 0/1 odds stay 50/50 in every setting.',
+});

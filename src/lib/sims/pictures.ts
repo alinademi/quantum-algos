@@ -7,6 +7,7 @@
 // The two are computed separately below, with matrices, and agree for every t (Zwiebach, 8.05 Quantum Dynamics
 // notes, eq. 3.15; Sakurai and Napolitano 2.2). For A = m·σ, U†AU = (R_n(−ωt) m)·σ: the measurement axis turns
 // the other way. Bloch vectors: +z is |0⟩, +x is |+⟩, +y is |+i⟩.
+import { makeGuess } from '../guess.ts';
 import { c, add, mul, abs2, inner, matVec, matMul, dagger, bloch, ket0, I, X, Y, Z, type C, type Matrix, type State } from '../quantum.ts';
 
 export type Vec = [number, number, number];
@@ -237,11 +238,19 @@ export function readout(d: Drive, m: Meas, deg: number, plus?: number, n = COPIE
     parts.push(`Schrödinger picture: the ${m} axis stays put and the state turns ${deg}° about the drive axis, to ${where(stateVec(d, deg))}.`);
     parts.push(conserved(d, m)
       ? `Heisenberg picture: the state stays |0⟩, and ${m} stays ${m}: it lies on the drive axis and commutes with the drive, so it is conserved.`
-      : `Heisenberg picture: the state stays |0⟩ and the measurement turns ${deg}° the other way, to ${opText(axisVec(d, m, deg))}.`);
+      : `Heisenberg picture: the state stays |0⟩ and the measurement turns ${deg}° the other way, to approximately ${opText(axisVec(d, m, deg))}.`);
   }
-  parts.push(`Both pictures put the state ${gap}° from the ${up} end of the measurement axis, so P(${up}) = ${percent(p)}.`);
+  parts.push(`Both pictures put the state about ${gap}° from the ${up} end of the measurement axis, so P(${up}) = ${percent(p)}.`);
   if (d === 'h' && deg === 180) parts.push('At 180° this drive is a Hadamard gate times −i, a global phase that no measurement can see.');
   if (deg === 360) parts.push('A full turn multiplies the state by −1, a global phase, so every result has its starting odds.');
   if (plus !== undefined) parts.push(`Of ${n} fresh copies, ${tally(plus, n, up, down)}.`);
   return parts.join(' ');
 }
+
+export const guess = makeGuess({
+  question: 'With the x drive, Z measurement and a 60° turn, what is P(0) in the two pictures?',
+  choices: ['75% in both', '75% only in Schrödinger', '50% in both'],
+  answer: Math.abs(schrodingerP('x', 'Z', 60) - .75) < 1e-9
+    ? Math.abs(heisenbergP('x', 'Z', 60) - .75) < 1e-9 ? 0 : 1 : 2,
+  why: 'Choose the x drive, Z measurement and 60°: both pictures compute P(0) = 3/4.',
+});

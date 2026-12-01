@@ -1,6 +1,6 @@
 ---
 description: "What is the uncertainty principle? Some pairs of quantities never both have sharp values. Measure many qubit copies and test Robertson's bound."
-answer: "The uncertainty principle says some pairs of quantities, like position and momentum or a qubit's Z and X, never both give the same result every time, in any quantum state. In Robertson's form, for many copies of one state, the spread of A's results times the spread of B's results is at least half the absolute value of ⟨ψ|(AB − BA)|ψ⟩."
+answer: "The uncertainty principle says some pairs of quantities, like position and momentum or a qubit's Z and X, never both give the same result every time, in any quantum state. For finite-dimensional observables, Robertson's relation says that the spread of A's results times the spread of B's results is at least half the absolute value of ⟨ψ|(AB − BA)|ψ⟩."
 myth:
   claim: "The uncertainty principle means that measuring one thing disturbs the other."
   truth: "Robertson's relation is about how results spread over many copies of one state, each copy measured once, for one quantity. Measurement can disturb a system, but that trade-off is a separate set of results."
@@ -13,7 +13,7 @@ import { guess } from '../../lib/sims/uncertainty.ts';
 
 <Depth level="kid">
 
-A short clap happens at one clear moment, but it has no clear pitch. A long whistle has a clear pitch, but no single moment. No sound has both.
+A short clap happens at one clear moment, but it has no clear pitch. A long whistle has a clear pitch, but no single moment. A nonzero sound cannot be perfectly localized in time and have a single exact frequency.
 
 A qubit has a trade like that. Make many copies of a qubit, all started as 0. Ask some copies "up or down?" and others "left or right?". Each copy answers one question, once. "Up or down?" gets "up" every time. "Left or right?" gets left or right at random, about half each. Change the start: if one question gets nearly sure answers, the other one's answers must scatter. Quantum theory says no qubit state gives sure answers to both of these two questions.
 
@@ -35,7 +35,7 @@ Each copy is measured once, so this is not one measurement disturbing the next. 
 
 <Depth level="engineer">
 
-For an observable $A$ and a state $|\psi\rangle,$ the average is $\langle A\rangle = \langle\psi|A|\psi\rangle,$ and the uncertainty is the standard deviation of the results over many identically prepared copies:
+For a Hermitian matrix $A$ and a normalized state $|\psi\rangle,$ the average is $\langle A\rangle = \langle\psi|A|\psi\rangle,$ and the uncertainty is the standard deviation of the results over many identically prepared copies:
 
 $$
 \Delta A = \sqrt{\langle A^2\rangle - \langle A\rangle^2}
@@ -53,9 +53,9 @@ $$
 \Delta Z\,\Delta X \ge |r_y|
 $$
 
-The bound depends on the state: 0 for $|0\rangle$ (where $\Delta Z = 0,$ $\Delta X = 1$), 1 for $|{+i}\rangle.$ Since $|\vec r| \le 1,$ every qubit state has $(\Delta Z)^2 + (\Delta X)^2 \ge 1.$ For position and momentum, $[x, p] = i\hbar$ gives $\Delta x\,\Delta p \ge \hbar/2$ in every state with finite spreads.
+The bound depends on the state: 0 for $|0\rangle$ (where $\Delta Z = 0,$ $\Delta X = 1$), 1 for $|{+i}\rangle.$ Since $|\vec r| \le 1,$ every qubit state has $(\Delta Z)^2 + (\Delta X)^2 \ge 1.$ For a particle on the real line, $\Delta x\,\Delta p \ge \hbar/2$ also holds for normalized wavefunctions with finite position and momentum spreads. The operators $x$ and $p=-i\hbar\,d/dx$ are unbounded: $[x,p]=i\hbar I$ holds on a common suitable domain (such as smooth compactly supported wavefunctions), and the bound extends to all finite-spread states by the quadratic-form version of Cauchy–Schwarz and integration by parts. Finite spreads alone need not make both operator products $xp$ and $px$ defined.
 
-The meaning is statistical: measure $A$ on some copies and $B$ on others, each copy once. It does not say that measuring $A$ on a copy disturbs $B$ for that copy. That disturbance is real: measuring $Z$ on $|{+}\rangle$ leaves $|0\rangle$ or $|1\rangle,$ so a later $X$ result is random. But it is a different claim. Does error times disturbance have a floor of $\hbar/2$? It depends on the definitions. With Ozawa's ([arXiv:quant-ph/0207121](https://arxiv.org/abs/quant-ph/0207121)), no: a position measurement can have zero error and finite momentum disturbance, so the product is 0. With Busch, Lahti and Werner's ([arXiv:1306.1565](https://arxiv.org/abs/1306.1565)), yes. Which fits Heisenberg's idea is still [debated](https://plato.stanford.edu/entries/qt-uncertainty/#ReceDebaErroDistRela). Either way, these are separate results from Robertson's.
+The meaning is statistical: measure $A$ on some copies and $B$ on others, each copy once. It does not say that measuring $A$ on a copy disturbs $B$ for that copy. That disturbance is real: measuring $Z$ on $|{+}\rangle$ leaves $|0\rangle$ or $|1\rangle,$ so a later $X$ result is random. But it is a different claim. Does error times disturbance have a floor of $\hbar/2$? It depends on the definitions. With Ozawa's state-dependent rms definitions ([arXiv:quant-ph/0207121](https://arxiv.org/abs/quant-ph/0207121)), no: his theoretical model measures one quadrature with zero error and finite conjugate-quadrature disturbance for finite-spread inputs, giving product 0. With Busch, Lahti and Werner's worst-case device-error definitions ([arXiv:1306.1565](https://arxiv.org/abs/1306.1565)), yes: when both calibration errors are finite, the product of the position and momentum device errors (calibrated over all suitable inputs) is at least ħ/2. These are different definitions, not contradictory results. Which fits Heisenberg's idea is still [debated](https://plato.stanford.edu/entries/qt-uncertainty/#ReceDebaErroDistRela). Either way, these are separate results from Robertson's.
 
 </Depth>
 

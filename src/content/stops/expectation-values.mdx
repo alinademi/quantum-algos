@@ -1,19 +1,21 @@
 ---
 description: "Learn how an observable’s expectation value relates to the average of repeated measurements, and compute ⟨ψ|A|ψ⟩ for a pure state."
-answer: "An expectation value is the average result you get when you measure an observable on many fresh copies of the same state. It equals ⟨ψ|A|ψ⟩: each possible result times its chance, added up. The average of N independent shots lands near it, with a typical spread that shrinks like 1/√N."
+answer: "An expectation value is the theoretical mean of measurements on identically prepared copies of a state. It equals ⟨ψ|A|ψ⟩: each possible result times its chance, added up. The sample average has a standard deviation that shrinks like 1/√N for independent shots."
 myth:
   claim: "The expectation value is the result you should expect from one measurement."
-  truth: "It is an average over many runs, not a result. Measuring Z gives only +1 or −1, yet ⟨Z⟩ can be 0, a value no single shot ever shows."
+  truth: "It is a mean, which need not be a possible single result. Measuring Z gives only +1 or −1, yet ⟨Z⟩ can be 0, a value no single shot ever shows."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import ShotAverage from '../../components/tools/ShotAverage.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/expectation-values.ts';
 
 <Depth level="kid">
 
-Roll a die many times. Add up the points and divide by the number of rolls. You get close to 3.5, though no face shows 3.5. That number is the average.
+Roll a fair die many independent times. Add up the points and divide by the number of rolls. The sample average tends toward 3.5, though no face shows 3.5. The theoretical mean is 3.5.
 
-A qubit can play the same game. Measure it, and call result 0 "+1" and result 1 "−1". One try gives +1 or −1, nothing in between. Now make many qubits the same way: start each at 0, then turn it with the same gate. Measure each one once. The average of all those tries settles near one number, called the expectation value. More tries, usually closer.
+A qubit can play the same game. Measure it, and call result 0 "+1" and result 1 "−1". One try gives +1 or −1, nothing in between. Now make many qubits the same way: start each at 0, then turn it with the same gate. Measure each one once. The average of all those tries settles near one number, called the expectation value. More tries reduce the spread of the average, but do not guarantee a closer result.
 
 Where the die picture breaks: a die's chances are plain chances. A qubit's chances come from its amplitudes, and qubits made the same way give a different average when you ask them a different question.
 
@@ -27,7 +29,7 @@ Take a qubit that started as 0, then went through a rotation gate, RY(60°). Its
 
 ⟨Z⟩ = (+1)(3/4) + (−1)(1/4) = 1/2
 
-No single shot gives 1/2. Each gives +1 or −1. Measure many fresh copies and average the results: the average lands near 1/2. For this state and Z, the average's typical spread (one standard deviation, for independent shots) is about 0.09 after 100 shots and 0.009 after 10,000. So 100 times more shots make the spread 10 times smaller.
+No single shot gives 1/2. Each gives +1 or −1. Measure many fresh copies and average the results: the average tends toward 1/2. For this state and Z, the average's typical spread (one standard deviation, for independent shots) is about 0.09 after 100 shots and 0.009 after 10,000. So 100 times more shots make the spread 10 times smaller.
 
 Measure X instead, and the same qubit has a different average: ⟨X⟩ = √3/2 ≈ 0.87.
 
@@ -35,13 +37,13 @@ Measure X instead, and the same qubit has a different average: ⟨X⟩ = √3/2 
 
 <Depth level="engineer">
 
-An [observable](/learn/observables/) is a Hermitian $A = \sum_k a_k |a_k\rangle\langle a_k|$. Measuring it on $|\psi\rangle$ gives $a_k$ with probability $p_k = |\langle a_k|\psi\rangle|^2$, so the mean result is
+In finite dimensions, write an [observable](/learn/observables/) as $A = \sum_k a_k |a_k\rangle\langle a_k|$ in an orthonormal eigenbasis. For a normalized $|\psi\rangle$, each eigenbasis label has weight $p_k = |\langle a_k|\psi\rangle|^2$; if eigenvalues repeat, add their weights to obtain the probability of that eigenvalue. The mean result is
 
 $$
 \langle A\rangle = \sum_k a_k\,p_k = \langle\psi|A|\psi\rangle .
 $$
 
-A global phase cancels in $\langle\psi|A|\psi\rangle$. For a mixed state it is $\mathrm{tr}(A\rho)$ ([density matrix](/learn/density-matrix/)). A projector gives $\langle\Pi_k\rangle = p_k$, so every probability is an expectation value. Started as $|0\rangle$, then $R_Y(\theta)$, the state is $\cos\tfrac{\theta}{2}|0\rangle + \sin\tfrac{\theta}{2}|1\rangle$, and
+A global phase cancels in $\langle\psi|A|\psi\rangle$. For a mixed state it is $\mathrm{tr}(A\rho)$ ([density matrix](/learn/density-matrix/)). Each spectral projector $\Pi_a$ gives the probability of its outcome $a$ as $\langle\Pi_a\rangle$. Started as $|0\rangle$, then $R_Y(\theta)$, the state is $\cos\tfrac{\theta}{2}|0\rangle + \sin\tfrac{\theta}{2}|1\rangle$, and
 
 $$
 \langle Z\rangle = \cos\theta, \qquad \langle X\rangle = \sin\theta .
@@ -49,14 +51,15 @@ $$
 
 For any qubit with [Bloch vector](/learn/bloch/) $\vec r$, $\langle \hat n\cdot\vec\sigma\rangle = \hat n\cdot\vec r$.
 
-One shot's result has standard deviation $\Delta A$, where $(\Delta A)^2 = \langle A^2\rangle - \langle A\rangle^2$. A Pauli observable has $A^2 = I$, so $\Delta A = \sqrt{1 - \langle A\rangle^2}$. It is zero only for eigenstates of $A$. This $\Delta A$ is the one in the [uncertainty principle](/learn/uncertainty/).
+One shot's result has standard deviation $\Delta A$, where $(\Delta A)^2 = \langle A^2\rangle - \langle A\rangle^2$. A Pauli observable has $A^2 = I$, so $\Delta A = \sqrt{1 - \langle A\rangle^2}$. In a pure state it is zero exactly for an eigenstate of $A$; in a mixed state, exactly when its support lies in one eigenspace. This $\Delta A$ is the one in the [uncertainty principle](/learn/uncertainty/).
 
-$N$ shots on fresh, identically prepared copies are independent, so their average has mean $\langle A\rangle$ and standard deviation $\Delta A/\sqrt{N}$. This needs independent shots: drift or links between runs break it, and one extra shot can still move a particular average farther away. A standard deviation of at most $\epsilon$ takes $N = \lceil(\Delta A/\epsilon)^2\rceil$ shots, but a single run can still miss by more than $\epsilon$. For $\pm 1$ results, $N \ge 2\ln(2/\delta)/\epsilon^2$ makes the chance of missing by more than $\epsilon$ at most $\delta$ (Hoeffding).
+$N\ge 1$ independent shots on identically prepared copies have a common distribution, so their average has mean $\langle A\rangle$ and standard deviation $\Delta A/\sqrt{N}$. This needs independent shots: drift or links between runs break it, and one extra shot can still move a particular average farther away. A standard deviation of at most $\epsilon>0$ takes at least $N = \max(1,\lceil(\Delta A/\epsilon)^2\rceil)$ shots, but a single run can still miss by more than $\epsilon$. For independent $\pm 1$ results and $0<\delta<1$, $N \ge 2\ln(2/\delta)/\epsilon^2$ makes the chance of missing by more than $\epsilon$ at most $\delta$ (Hoeffding).
 
-Expectation values are linear: $\langle \alpha A + \beta B\rangle = \alpha\langle A\rangle + \beta\langle B\rangle$. So a Hamiltonian written as a sum of Pauli strings, $H = \sum_j c_j P_j$, is estimated term by term. Noncommuting Pauli strings anticommute, so they cannot both be sharp in any state (general noncommuting observables can share eigenstates), so the usual method measures them in separate settings (joint but unsharp measurements exist; they are a different method). Commuting terms can share one: directly when they commute qubit by qubit, like $Z\otimes Z$ and $Z\otimes I$, otherwise with an extra circuit before measuring. One tool example: Qiskit's [Estimator primitive](https://quantum.cloud.ibm.com/docs/en/guides/primitives) estimates such expectation values for states prepared by circuits. [VQE](/learn/vqe/) minimizes such an energy.
+Expectation values are linear: $\langle \alpha A + \beta B\rangle = \alpha\langle A\rangle + \beta\langle B\rangle$. So a Hamiltonian written as a sum of Pauli strings, $H = \sum_j c_j P_j$, is estimated term by term. Noncommuting Pauli strings anticommute, so they cannot both be sharp in any state (general noncommuting observables can share eigenstates), so the usual method measures them in separate settings (joint but unsharp measurements exist; they are a different method). Commuting terms can share one: directly when they commute qubit by qubit, like $Z\otimes Z$ and $Z\otimes I$, otherwise with an extra circuit before measuring. One tool example: Qiskit Aer's [EstimatorV2 primitive](https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.primitives.EstimatorV2.html#qiskit_aer.primitives.EstimatorV2.run) estimates such expectation values for states prepared by circuits. [VQE](/learn/vqe/) minimizes such an energy.
 
 </Depth>
 
-<Lab title="Average many shots" intro="Pick a start state and an observable, then run shots. Each shot gives +1 or −1, yet their average closes in on the exact ⟨A⟩. The shaded band, ⟨A⟩ ± ΔA/√N (one standard error), narrows like 1/√N. Most averages land inside it, about 2 in 3 for many shots, so landing outside is normal." model="Sampled from ideal model">
+<Lab title="Average many shots" intro="Pick a start state and an observable, then run shots. Each shot gives +1 or −1. The spread of the sample average shrinks as you add independent shots. The shaded band, ⟨A⟩ ± ΔA/√N (one standard error), narrows like 1/√N. The band is not a confidence guarantee: its coverage depends on the state and number of shots." model="Sampled from ideal model">
+  <Guess {...guess} />
   <ShotAverage />
 </Lab>

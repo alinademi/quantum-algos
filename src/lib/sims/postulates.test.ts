@@ -325,3 +325,10 @@ test('Readout after shots: counts against the Born prediction, with the start st
   assert.match(po.shotsText(0, 0, 'none', [0]), /^Started as A = \|0⟩ and B = \|0⟩, with no change: 1 copy measured\./);
   assert.match(po.shotsText(0, 0, 'none', new Array(po.CAP).fill(0)), /The plot is full\. Press Clear to start again\.$/);
 });
+
+test('first Guess: merge of the independent +,0 pair gives total 2, not valid probabilities', () => {
+  // The vector is (1/√2+1/√2,0,0,0), so its squared norm is exactly 2.
+  assert.equal(po.guess.choices[po.guess.answer], '200%');
+  assert.throws(()=>po.shot([2,0,0,0],()=>0.5),/invalid probability distribution/);
+  assert.equal(po.isUnitary([[q.c(1)],[q.c(0)]]),false); // rectangular norm-preserving isometry
+});

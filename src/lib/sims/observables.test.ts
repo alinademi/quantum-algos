@@ -364,7 +364,7 @@ test('readout: names the start state, the matrix, the eigenvalues, the odds and 
   assert.match(o.describe(45, { a: 0, b: 1, d: 0 }, [0, 0]), /^Started as \|\+⟩\. .* The diagonal entry 0 never shows up\. Odds: 100% for 1, 0% for −1\./);
   assert.match(o.describe(0, { a: 1, b: 0, d: -1 }, [0, 0]), /A is diagonal, so its eigenvalues are its diagonal entries: 1, with eigenvector \|0⟩, and −1, with eigenvector \|1⟩\. Odds: 100% for 1, 0% for −1\./);
   assert.match(o.describe(90, { a: 0, b: 0, d: 1 }, [0, 0]), /eigenvalues are its diagonal entries: 1, with eigenvector \|1⟩, and 0, with eigenvector \|0⟩\. Odds: 100% for 1, 0% for 0\./);
-  assert.equal(o.describe(30, { a: 1, b: 0, d: 1 }, [7, 0]).endsWith('Both eigenvalues are 1, and every vector is an eigenvector. So every copy gives 1 and is left as it was. All 7 fresh copies gave 1.'), true);
+  assert.equal(o.describe(30, { a: 1, b: 0, d: 1 }, [7, 0]).endsWith('The sole distinct eigenvalue is 1, and every vector is an eigenvector. So every copy gives 1 and is left as it was. All 7 fresh copies gave 1.'), true);
   for (const s of GRID) for (const deg of [0, 90, -45, 30]) assert.ok(o.describe(deg, s, [0, 0]).startsWith(`Started as ${o.ketText(deg)}. A has ${o.matrixText(s)}.`));
 });
 
@@ -372,4 +372,22 @@ test('amplitude line: one amplitude per result', () => {
   assert.equal(o.calcText(0, o.PRESETS[3].o), 'Amplitude for result 2: 0.89. Amplitude for result −3: 0.45. Each chance is |amplitude|².');
   assert.equal(o.calcText(45, { a: 1, b: 0, d: -1 }), 'Amplitude for result 1: 0.71. Amplitude for result −1: 0.71. Each chance is |amplitude|².');
   assert.match(o.calcText(0, { a: -1, b: 0, d: -1 }), /only result is −1, with chance 100%/);
+});
+
+test('impossible outcomes have no conditional state and tiny nonzero gaps are not degeneracy', () => {
+  assert.throws(()=>o.after({a:1,b:0,d:-1},[q.c(1),q.c(0)],1),/chance 0/);
+  assert.throws(()=>o.after({a:1,b:0,d:1},[q.c(1),q.c(0)],1),/chance 0/);
+  const near = {a:1,b:0,d:-1}, st = [q.c(Math.sqrt(1-1e-14)),q.c(0,1e-7)];
+  assert.ok(Math.abs(o.odds(near,st)[1]-1e-14)<1e-27);
+  assert.ok(Math.abs(o.oddsByProjector(near,st)[1]-1e-14)<1e-27);
+  closeV(o.after(near,st,1),[q.c(0),q.c(0,1)]);
+
+  const tiny=o.eigen2([[q.c(1e-13),q.c(0)],[q.c(0),q.c(-1e-13)]]);
+  assert.equal(tiny.degenerate,false);
+  assert.deepEqual(tiny.values,[1e-13,-1e-13]);
+  assert.equal(o.spectrum({a:1e-13,b:0,d:-1e-13}).degenerate,false);
+});
+test('first Guess agrees with independent characteristic roots and normalized eigenvector', () => {
+  // det(A-λI)=(λ-2)(λ+3); v=(2,1)/√5 so Born probability 4/5.
+  assert.equal(o.guess.choices[o.guess.answer], '80%');
 });

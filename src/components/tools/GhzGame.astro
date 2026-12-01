@@ -73,7 +73,7 @@ const lost = QUESTIONS.filter((_, k) => !won[k]).map(trio);
   </dl>
 
   <p class="tool-readout" aria-live="polite">Your plan wins {w} of the 4 questions; it loses {lost.join(', ')}. Press Play to let the referee ask.</p>
-  <p class="note">A simulation of ideal, noise-free qubits. Each quantum round draws the three answers from the Born rule odds of the GHZ state, using your browser's random numbers. One computer plays all three quantum players here, so it sees every question; real players would each hold one qubit, far apart, and no message would pass between them. The quantum team always starts from this one GHZ state and measures only in the X or Y basis; you cannot change those here. Changing the plan replays the same questions with the new plan.</p>
+  <p class="note">A simulation of ideal, noise-free qubits. Each quantum round draws the three answers from the Born rule odds of the GHZ state, using your browser's random numbers. One computer plays all three quantum players here, so it sees every question; real players would each hold one qubit, far apart, and no message would pass between them. The quantum team always starts from this one GHZ state and measures only in the X or Y basis; you cannot change those here. The exact 3-of-4 bound assumes fresh, equally likely questions independent of the plan. Changing the plan retrospectively rescores the same recorded questions; those observed counts do not prove the bound.</p>
 </qce-ghz-game>
 
 <script>

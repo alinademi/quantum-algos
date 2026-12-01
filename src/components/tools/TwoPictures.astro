@@ -53,13 +53,13 @@ const gap0 = angles(D0, M0, T0);
   <dl class="sums">
     <div>
       <dt>Schrödinger: move the state</dt>
-      <dd><code>|ψ(t)⟩ = U|0⟩ = <span data-ket>{ketText(stateAt(D0, T0))}</span></code></dd>
-      <dd><code>P(<span data-up>{up0}</span>) = |⟨<span data-up>{up0}</span>|ψ(t)⟩|² = <b data-ps>{fixed(schrodingerP(D0, M0, T0))}</b></code></dd>
+      <dd><code>|ψ(t)⟩ = U|0⟩ ≈ <span data-ket>{ketText(stateAt(D0, T0))}</span></code></dd>
+      <dd><code>P(<span data-up>{up0}</span>) = |⟨<span data-up>{up0}</span>|ψ(t)⟩|² ≈ <b data-ps>{fixed(schrodingerP(D0, M0, T0))}</b></code></dd>
     </div>
     <div>
       <dt>Heisenberg: move the measurement</dt>
-      <dd><code><span data-m>{M0}</span><sub>H</sub>(t) = U†<span data-m>{M0}</span>U = <span data-op>{opText(axisVec(D0, M0, T0))}</span></code></dd>
-      <dd><code>P(<span data-up>{up0}</span>) = (1 + ⟨0|<span data-m>{M0}</span><sub>H</sub>(t)|0⟩)/2 = <b data-ph>{fixed(heisenbergP(D0, M0, T0))}</b></code></dd>
+      <dd><code><span data-m>{M0}</span><sub>H</sub>(t) = U†<span data-m>{M0}</span>U ≈ <span data-op>{opText(axisVec(D0, M0, T0))}</span></code></dd>
+      <dd><code>P(<span data-up>{up0}</span>) = (1 + ⟨0|<span data-m>{M0}</span><sub>H</sub>(t)|0⟩)/2 ≈ <b data-ph>{fixed(heisenbergP(D0, M0, T0))}</b></code></dd>
     </div>
   </dl>
 
@@ -74,7 +74,7 @@ const gap0 = angles(D0, M0, T0);
 
   <p class="tool-readout" aria-live="polite">{readout(D0, M0, T0)}</p>
   <p class="key">On each sphere, faint dots only draw the sphere: up is |0⟩, right is |+i⟩, and |+⟩ points toward you. The blue arrow with a big filled dot is the state. The red line through the middle is the measurement axis: its ring marks the end for the first result (0, + or +i), and labels name both ends. The faint dark line is the drive axis. Small dots trace where the moving part has been since time 0. Below, blue dots (left pile) gave the first result and grey dots (right pile) gave the second. The dashed line on each pile is the Born rule prediction, the same in both pictures.</p>
-  <p class="note">A simulation of an ideal qubit, started as 0, under a steady drive H = (ħω/2) n·σ, where n is the drive axis, so U = e<sup>−iHt/ħ</sup>. Time is shown as the turn angle ωt. Driven about x, the state only reaches one great circle, through |0⟩, |−i⟩, |1⟩ and |+i⟩. Driven about the tilted axis, it only reaches one smaller circle, through |0⟩ and |+⟩. The spheres and arrows are pictures of the math, not things you can measure. Kets show U|0⟩ as computed, global phase included. Each dot is one fresh copy measured once, with Born rule odds and your browser's random numbers. Both pictures give the same odds, so one batch serves both. Each copy keeps its own random draw, so a dot moves only when the odds pass it.</p>
+  <p class="note">A simulation of an ideal qubit, started as 0, under a steady drive H = (ħω/2) n·σ, where n is the drive axis, so U = e<sup>−iHt/ħ</sup>. Time is shown as the turn angle ωt. Driven about x, the state only reaches one great circle, through |0⟩, |−i⟩, |1⟩ and |+i⟩. Driven about the tilted axis, it only reaches one smaller circle, through |0⟩ and |+⟩. The spheres and arrows are pictures of the math, not things you can measure. Kets show U|0⟩, global phase included. The displayed coefficients and odds are rounded to two decimal places. Each dot is one fresh copy measured once, with Born rule odds and your browser's random numbers. Both pictures give the same odds, so one batch serves both. Each copy keeps its own random draw, so a dot moves only when the odds pass it.</p>
 </qce-two-pictures>
 
 <script>

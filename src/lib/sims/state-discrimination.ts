@@ -1,3 +1,4 @@
+import { makeGuess } from '../guess.ts';
 // Telling states apart: guess which of two known qubit states was sent, from one measurement.
 // Pure math for the TellApart tool. No DOM.
 // Conventions:
@@ -61,7 +62,7 @@ const minus = (a: Matrix, b: Matrix): Matrix => a.map((r, i) => r.map((x, j) => 
 export function eig2(m: Matrix): { hi: number; lo: number; deg: number | null } {
   const a = m[0][0].re, b = m[0][1].re, d = m[1][1].re;
   const mean = (a + d) / 2, r = Math.hypot((a - d) / 2, b);
-  return { hi: mean + r, lo: mean - r, deg: r < DUST ? null : Math.atan2(2 * b, a - d) / 2 / RAD };
+  return { hi: mean + r, lo: mean - r, deg: r === 0 ? null : Math.atan2(2 * b, a - d) / 2 / RAD };
 }
 
 // ---- The three measurements
@@ -276,7 +277,7 @@ export function psi1Text(gamma: number): string {
 /** One line on how a circuit does this measurement. */
 export function recipeText(s: Strategy, gamma: number): string {
   if (s === 'plain') return 'In a circuit: no gate, just the standard measurement. 0 means say |ψ₀⟩, 1 means say |ψ₁⟩.';
-  if (s === 'sure') return 'This measurement has three outcomes, so it is not a measurement in a basis: it is a POVM. A circuit builds it with one helper qubit, a gate on both qubits, then a measurement of both.';
+  if (s === 'sure') return gamma === 90 ? 'Here the measurement reduces to the ordinary 0/1 measurement, and “not sure” has chance zero.' : 'This POVM uses three possible answer labels, including “not sure”. A circuit builds it with one helper qubit, a gate on both qubits, then a measurement of both.';
   const g = bestGate(gamma);
   if (gamma === 0) return 'In a circuit: here every measurement does equally well. The tool uses an RY(90°) gate, then the standard measurement. 0 means say |ψ₀⟩, 1 means say |ψ₁⟩.';
   return g === 0
@@ -299,7 +300,7 @@ export function strategyText(s: Strategy, gamma: number): string {
   }
   if (k === 1) return `Plain 0 or 1: both states give 0 every time, so it always says |ψ₀⟩. Right ${t.right}, wrong ${t.wrong}.`;
   if (k === 0) return `Plain 0 or 1: here it is the best measurement. Right ${t.right}.`;
-  return `Plain 0 or 1: right ${t.right}, wrong ${t.wrong}. A 1 comes only from |ψ₁⟩, so it is never wrong, but a 0 can come from either state. The best guess is right ${split(rates('best', gamma).right)[0]}.`;
+  return `Plain 0 or 1: right ${t.right}, wrong ${t.wrong}. A 1 comes only from |ψ₁⟩, so that answer is never wrong, but a 0 can come from either state. The best guess is right ${split(rates('best', gamma).right)[0]}.`;
 }
 
 /** The readout: the start states, the odds, and the batch so far. */
@@ -313,3 +314,10 @@ export function describe(s: Strategy, gamma: number, counts: number[][] | null):
 
 /** Slider value text: the angle and the overlap. */
 export const valueText = (gamma: number): string => `${gamma} ${gamma === 1 ? 'degree' : 'degrees'}, overlap ${num(overlap(gamma))}`;
+
+export const guess = makeGuess({
+  question: 'At the starting 45° angle, approximately how often is Best guess right?',
+  choices: ['75%', '85%', '100%'],
+  answer: [75,85,100].indexOf(Math.round(100*rates('best',45).right)),
+  why: 'The best basis gives (1 + 1/√2)/2, about 85%. The plain 0/1 basis gives 75%.'
+});

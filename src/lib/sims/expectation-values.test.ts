@@ -354,7 +354,7 @@ test('every readout names the start state and the observable, and states only tr
       if (t.n === 1) assert.ok(text.includes(sd === 0 ? 'eigenstate' : `never ⟨${o}⟩ itself`), text);
       if (t.n >= 2 && sd > 0) {
         const inside = Math.abs(ev.average(t.plus, t.n) - e) <= ev.miss(sd, t.n);
-        assert.ok(text.includes(inside ? 'so this one is inside the band.' : 'so this one is outside the band. That is normal: for many shots, about 1 in 3 averages land outside.'), text);
+        assert.ok(text.includes(inside ? 'so this one is inside the band.' : 'so this one is outside the band. This can happen: the band is not a confidence guarantee.'), text);
         assert.ok(text.includes(`Realized error here: ${ev.errText(Math.abs(ev.average(t.plus, t.n) - e))},`), text);
         if (inside) assert.ok(!text.includes('That is normal'), text);
       }
@@ -381,10 +381,10 @@ test('display glue changes only spaces into no-break joins, so the text reads th
   }
 });
 
-test('an average outside the band is called normal, with the 1 in 3 rate', () => {
+test('an average outside the band is not called a confidence failure', () => {
   // Started as 0, then RY(60°), measuring Z: 100 shots with 90 giving +1 average 0.8, far outside 0.5 ± 0.087.
   assert.equal(ev.describe(60, 'Z', { n: 100, plus: 90 }),
-    'Started as 0, then RY(60°). Measuring Z: +1 (result 0) has chance 0.75 and −1 (result 1) has chance 0.25, so ⟨Z⟩ is 0.5. 100 shots: 90 gave +1 and 10 gave −1, so their average is 0.8. Typical error of an average of 100 shots: about 0.087 (one standard deviation, the shaded band). Realized error here: 0.3, so this one is outside the band. That is normal: for many shots, about 1 in 3 averages land outside.');
+    'Started as 0, then RY(60°). Measuring Z: +1 (result 0) has chance 0.75 and −1 (result 1) has chance 0.25, so ⟨Z⟩ is 0.5. 100 shots: 90 gave +1 and 10 gave −1, so their average is 0.8. Typical error of an average of 100 shots: about 0.087 (one standard deviation, the shaded band). Realized error here: 0.3, so this one is outside the band. This can happen: the band is not a confidence guarantee.');
 });
 
 test('realized error is 0 when the average equals ⟨Z⟩ despite float dust: 75 of 100 shots at RY(60°)', () => {
@@ -424,4 +424,9 @@ test('shots needed: round up; a standard-error target is not a guarantee, and Ho
     const exactMiss = averageLaw(p, N).filter((x) => Math.abs(x.value - mean) > eps2 + 1e-9).reduce((t, x) => t + x.weight, 0);
     assert.ok(exactMiss <= delta, `${delta} ${eps2} ${p}: ${exactMiss}`);
   }
+});
+
+// Independent answer: 3/4 - 1/4 = 1/2.
+test('computed lab guess has the independently derived answer', () => {
+  assert.equal(ev.guess.choices[ev.guess.answer], '0.5');
 });

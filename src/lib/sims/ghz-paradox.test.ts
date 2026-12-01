@@ -224,3 +224,26 @@ test('readout text', () => {
   assert.equal(about(150), '150');
   assert.equal(about(100 / 3), '33.3');
 });
+
+test('independent closed-form quantum odds, all joint answers including forbidden strings', () => {
+  const inputs: Trio[] = [[0,0,0],[0,1,1],[1,0,1],[1,1,0]];
+  for (const t of inputs) {
+    const k=t[0]+t[1]+t[2];
+    const expected=Array.from({length:8},(_,i) => {
+      const parity=(Math.floor(i/4)+Math.floor(i/2)%2+i%2)%2;
+      return (1+(-1)**(parity+k/2))**2/16;
+    });
+    odds(t).forEach((p,i)=>close(p,expected[i]));
+    for(const u of [0,Number.EPSILON,0.25,0.5,0.75,1-Number.EPSILON]) {
+      const [a,b,c]=quantumRound(t,()=>u);
+      assert.ok(expected[4*a+2*b+c]>0);
+    }
+  }
+});
+
+test('Guess and counterexample to a distribution-free classical bound', async () => {
+  const {guess}=await import('./ghz-paradox.ts');
+  assert.equal(guess.choices[guess.answer],'3 in 4');
+  // If the referee always asks 000, even the all-zero plan wins every time.
+  assert.deepEqual(answers([[0,0],[0,0],[0,0]], [0,0,0]), [0,0,0]);
+});

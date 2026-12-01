@@ -38,7 +38,7 @@ const valueText = (p: number) => `${pct(p)} chance of 1 on A in the 0/1 test: RY
     <button type="button" class="btn btn-sm" data-test="y">+i/−i test, {BATCH} pairs</button>
     <button type="button" class="btn btn-sm btn-line" data-clear>Clear</button>
   </div>
-  <p class="hint">Each pair is fresh. A is measured and B is left alone. The dots are results: a solid dot is the first result of the test, a ring is the second. The two percents above each test are the Born rule odds from A's 2 by 2 matrix. Most pairs a test holds: {CAP}.</p>
+  <p class="hint">Each pair is fresh. A is measured and B is left alone. Changing a setting reuses the random draws for a different preparation, not a second measurement of the same pair. Matrix and ket entries are rounded. The dots are results: a solid dot is the first result of the test, a ring is the second. The two percents above each test are the Born rule odds from A's 2 by 2 matrix. Most pairs a test holds: {CAP}.</p>
 
   <canvas data-piles aria-hidden="true"></canvas>
 

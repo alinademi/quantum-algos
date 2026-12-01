@@ -311,7 +311,7 @@ test('layout: rings and piles fit the width at every d, piles hold every shot, n
 
 test('words: the readout names the start state, the gates, the odds and the counts, with no em dash', () => {
   const r = s.readout(3, 120, true, [0, 120, 0]);
-  assert.match(r, /^A qutrit, d = 3\. Started as 0, a Fourier gate gives 3 equal amplitudes of size 0\.58\./);
+  assert.match(r, /^A qutrit, d = 3\. Started as 0, a Fourier gate gives 3 equal amplitudes of size about 0\.58\./);
   assert.match(r, /the clock gate Z/);
   assert.match(r, /gives 1 every time/);
   assert.match(r, /For 0 and 2, the 3 contributions add head to tail back to 0 and cancel\./);
@@ -320,12 +320,12 @@ test('words: the readout names the start state, the gates, the odds and the coun
   assert.match(s.readout(2, 30, false), /both results have the same chance, 50%/);
   // d = 4 and d = 6: start state, equal amplitudes, the certain result and the cancelling results.
   const r4 = s.readout(4, 180, true, [0, 0, 120, 0]);
-  assert.match(r4, /^A qudit with 4 levels, d = 4\. Started as 0, a Fourier gate gives 4 equal amplitudes of size 0\.50\./);
+  assert.match(r4, /^A qudit with 4 levels, d = 4\. Started as 0, a Fourier gate gives 4 equal amplitudes of size about 0\.50\./);
   assert.match(r4, /gives 2 every time: the 4 contributions to the amplitude for 2 line up\./);
   assert.match(r4, /For 0, 1 and 3, the 4 contributions add head to tail back to 0 and cancel\./);
   assert.match(r4, /This batch of 120 copies: 0 gave 0, 0 gave 1, 120 gave 2, 0 gave 3\.$/);
   const r6 = s.readout(6, 300, true);
-  assert.match(r6, /^A qudit with 6 levels, d = 6\. Started as 0, a Fourier gate gives 6 equal amplitudes of size 0\.41\./);
+  assert.match(r6, /^A qudit with 6 levels, d = 6\. Started as 0, a Fourier gate gives 6 equal amplitudes of size about 0\.41\./);
   assert.match(r6, /gives 5 every time/);
   assert.match(r6, /For 0, 1, 2, 3 and 4, the 6 contributions add head to tail back to 0 and cancel\./);
   assert.match(s.readout(6, 25, false), /all 6 results have the same chance, 17%, whatever the step/);
@@ -355,4 +355,18 @@ test('words: names of systems and gates', () => {
   assert.equal(s.valueText(4, 10, false), '10 degrees. Measured right away: each result 25%.');
   assert.deepEqual(s.likeliest([0.2, 0.4, 0.4]), [1, 2]);
   assert.match(s.circuitText(120, false), /phase step of 120°, then measure/);
+});
+
+test('computed Guess and exact qutrit phase discrimination (orthogonal clock states)',()=>{
+  assert.equal(s.guess.choices[s.guess.answer],'1 every time');
+  assert.deepEqual(s.odds(3,120,true),[0,1,0]);
+  assert.deepEqual(s.odds(3,120,false),[1/3,1/3,1/3]);
+  for(const d of LEVELS) for(let deg=0;deg<=360;deg++){
+    const p=s.odds(d,deg,true);
+    for(let k=0;k<d;k++){
+      let r=0,i=0;
+      for(let j=0;j<d;j++){const x=2*Math.PI*j*(deg/360-k/d);r+=Math.cos(x);i+=Math.sin(x);}
+      close(p[k],(r*r+i*i)/(d*d),1e-13);
+    }
+  }
 });

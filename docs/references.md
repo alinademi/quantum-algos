@@ -220,7 +220,7 @@ Rules:
 | cirq-docs | Google Quantum AI | - | Cirq documentation | Official docs | Docs | Intro | - | - | https://quantumai.google/cirq | - |
 | clerk-2010-noise | Clerk et al. | 2010 | Introduction to quantum noise, measurement, and amplification | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.82.1155 | arXiv:0810.4729 | - | - |
 | cleve-1999-sharing | Cleve, Gottesman and Lo | 1999 | How to Share a Quantum Secret | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.83.648 | arXiv:quant-ph/9901025 | - | - |
-| coffman-2000-distributed | Coffman, Kundu and Wootters | 2000 | Distributed entanglement | Physical Review A | Paper | Research | 10.1103/PhysRevA.61.052306 | arXiv:quant-ph/9907047 | - | - |
+| coffman-2000-distributed | Coffman, Kundu and Wootters | 2000 | Distributed entanglement | Physical Review A | Paper | Research | 10.1103/PhysRevA.61.052306 | arXiv:quant-ph/9907047 | https://arxiv.org/abs/quant-ph/9907047v2 | Three-tangle residual, p8 |
 | coles-2017-entropic | Coles et al. | 2017 | Entropic uncertainty relations and their applications | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.89.015002 | arXiv:1511.04857 | - | - |
 | complexity-zoo | Aaronson et al. | - | Complexity Zoo | complexityzoo.net | Encyclopedia | University | - | - | https://complexityzoo.net/Complexity_Zoo | - |
 | cong-2019-qcnn | Cong, Choi and Lukin | 2019 | Quantum convolutional neural networks | Nature Physics | Paper | Research | 10.1038/s41567-019-0648-8 | arXiv:1810.03787 | https://arxiv.org/abs/1810.03787 | - |
@@ -787,6 +787,34 @@ Rules:
 | bohm-1957-epr | Bohm and Aharonov | 1957 | Discussion of experimental proof for the paradox of Einstein, Rosen, and Podolsky | Physical Review | Paper | Research | 10.1103/PhysRev.108.1070 | - | https://www.informationphilosopher.com/solutions/scientists/bohm/Bohm_Aharonov.pdf#page=1 | Section I and footnote 2 cite 1951 spin formulation |
 | vijayadharan-2026-bell | Vijayadharan et al. | 2026 | Postselection-loophole-free Bell test under strict spacetime constraints | arXiv | Preprint | Research | - | arXiv:2608.28190 | https://arxiv.org/abs/2608.28190v1 | PDF p3 detection limitation and distance; p7 CHSH estimate |
 | parfenyev-2026-zeno | Parfenyev and Belan | 2026 | Bounds and sufficient conditions in quantum Zeno effect | arXiv | Preprint | Research | - | arXiv:2611.01679 | https://arxiv.org/abs/2611.01679v1 | Sections V and VIII; theoretical bounds and numerical illustration |
+| kumar-2025-contextuality | Kumar et al. | 2025 | Quantum-Classical Separation in Bounded-Resource Tasks Arising from Measurement Contextuality | arXiv | Preprint | Research | - | arXiv:2512.02284 | https://arxiv.org/abs/2512.02284v1 | Fig. 1D and experimental magic-square results; same quantum processor |
+| zeng-2026-collapse | Zeng et al. | 2026 | Precision tests of nonlinear and stochastic modifications of quantum mechanics with a 1D quantum gas | arXiv | Preprint | Research | - | arXiv:2609.07195 | https://arxiv.org/abs/2609.07195v1 | PDF p3–4, calibration and proposed sensitivity, not a new collapse observation |
+| brassard-2004-ghz | Brassard, Broadbent and Tapp | 2004 | Recasting Mermin's multi-player game into the framework of pseudo-telepathy | arXiv | Paper | Research | - | arXiv:quant-ph/0408052 | https://arxiv.org/abs/quant-ph/0408052v1 | Game and classical bound |
+| gottesman-1998-heisenberg | Gottesman | 1998 | The Heisenberg Representation of Quantum Computers | arXiv | Paper | Graduate | - | arXiv:quant-ph/9807006 | https://arxiv.org/abs/quant-ph/9807006 | Section 8 |
+| qiskit-aer-estimator-v2 | Qiskit Aer | - | EstimatorV2 | Qiskit Aer | Official docs | Intermediate | - | - | https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.primitives.EstimatorV2.html#qiskit_aer.primitives.EstimatorV2.run | run method |
+| wootters-1982-cloning | Wootters and Zurek | 1982 | A single quantum cannot be cloned | Nature | Paper | Research | 10.1038/299802a0 | - | https://www.kth.se/social/files/6632727f51b1775ccc015ca6/quantum-photonics-lecture-notes.pdf#page=54 | Original pp. 802–803, reproduced in KTH lecture notes |
+| clarke-2001-idp | Clarke, Chefles, Barnett and Riis | 2001 | Experimental demonstration of optimal unambiguous state discrimination | Physical Review A | Paper | Research | 10.1103/PhysRevA.63.040305 | arXiv:quant-ph/0007063 | https://arxiv.org/abs/quant-ph/0007063v1 | Equations 1–2, experiment |
+| schwindt-1999-duality | Schwindt, Kwiat and Englert | 1999 | Quantitative wave-particle duality and non-erasing quantum erasure | Physical Review A | Paper | Research | - | arXiv:quant-ph/9908072 | https://arxiv.org/abs/quant-ph/9908072v1 | Equation 1 and experimental test |
+| schlosshauer-2005-measurement | Schlosshauer | 2005 | Decoherence, the measurement problem, and interpretations of quantum mechanics | Reviews of Modern Physics | Review | Research | - | arXiv:quant-ph/0312059 | https://arxiv.org/abs/quant-ph/0312059 | Measurement model and interpretation |
+| kochen-1967-problem | Kochen and Specker | 1967 | The problem of hidden variables in quantum mechanics | Journal of Mathematics and Mechanics | Paper | Research | - | - | https://www.iumj.indiana.edu/IUMJ/FTDLOAD/1968/17/17004/pdf#page=11 | Theorem 1, pp. 69–70 (original scan) |
+| mermin-1990-simple | Mermin | 1990 | Simple unified form for the major no-hidden-variables theorems | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.65.3373 | - | https://cpb-us-e1.wpmucdn.com/blog.umd.edu/dist/0/196/files/2015/10/Mermin1990-2jvtdbh.pdf#page=2 | Magic square and GHZ |
+| durr-2004-observables | Dürr, Goldstein and Zanghì | 2004 | Quantum equilibrium and the role of operators as observables in quantum theory | Journal of Statistical Physics | Paper | Research | - | arXiv:quant-ph/0308038 | https://arxiv.org/abs/quant-ph/0308038v2 | Sections 2.6 and 8.3 |
+| lanyon-2009-qudits | Lanyon et al. | 2008 | Simplifying quantum logic using higher-dimensional Hilbert spaces | Nature Physics | Paper | Research | 10.1038/nphys1150 | arXiv:0804.0272 | https://arxiv.org/abs/0804.0272v1 | arXiv title: "Quantum computing using shortcuts through higher dimensions"; published online 2008, volume 2009; Figure 1 |
+| fein-2019-superposition | Fein et al. | 2019 | Quantum superposition of molecules beyond 25 kDa | Nature Physics | Paper | Research | 10.1038/s41567-019-0663-9 | - | https://pub.math.leidenuniv.nl/~gillrd/Peking/Files/two-slit_expt.pdf#page=3 | Figure 2 |
+| pedalino-2026-interferometry | Pedalino et al. | 2026 | Probing quantum mechanics with nanoparticle matter-wave interferometry | Nature | Paper | Research | 10.1038/s41586-025-09917-9 | arXiv:2507.21211 | https://arxiv.org/abs/2507.21211v1 | arXiv title: "Probing quantum mechanics using nanoparticle Schrödinger cats"; Figure 2 |
+| bassi-2003-dynamical | Bassi and Ghirardi | 2003 | Dynamical reduction models | Physics Reports | Review | Research | 10.1016/S0370-1573(03)00103-0 | arXiv:quant-ph/0302164 | https://arxiv.org/abs/quant-ph/0302164v2 | Section 6, GRW localization |
+| barnett-2008-discrimination | Barnett and Croke | 2008 | Quantum state discrimination | arXiv | Review | Graduate | - | arXiv:0810.1970 | https://arxiv.org/abs/0810.1970 | Equations 37–40; published review 2009 |
+| sun-2026-complementarity | Sun et al. | 2026 | Trace-distance-based complementarity relations in a multipath interferometer | arXiv | Preprint | Research | - | arXiv:2609.24074 | https://arxiv.org/abs/2609.24074v1 | §I, two-path case p. 11, §IV |
+| strzalka-2026-dephasing | Strzałka et al. | 2026 | Qubit-environment entanglement in pure dephasing dynamics for mixed initial states | arXiv | Preprint | Research | - | arXiv:2610.36936 | https://arxiv.org/abs/2610.36936v1 | Sections III–IV and VI |
+| zurek-2003-decoherence | Zurek | 2003 | Decoherence, einselection, and the quantum origins of the classical | Reviews of Modern Physics | Review | Graduate | - | arXiv:quant-ph/0105127 | https://arxiv.org/abs/quant-ph/0105127 | Review of decoherence |
+| fuchs-2014-qbism | Fuchs, Mermin and Schack | 2014 | An Introduction to QBism with an Application to the Locality of Quantum Mechanics | American Journal of Physics | Paper | Research | - | arXiv:1311.5253 | https://arxiv.org/abs/1311.5253v1 | QBism authors’ own formulation pp. 1–2 |
+| dvorak-2025-uncertainty | Dvorak et al. | 2025 | Tight qubit uncertainty relations studied through weak values in neutron interferometry | Physical Review Research | Paper | Research | - | arXiv:2505.22221 | https://arxiv.org/abs/2505.22221 | §III, neutron interferometry and separate error definitions |
+| everett-1957-relative | Everett | 1957 | Relative State Formulation of Quantum Mechanics | Reviews of Modern Physics | Paper | Research | - | - | https://www.informationphilosopher.com/solutions/scientists/everett/Relative_State.pdf#page=7 | Original scan, relative records and squared-amplitude measure |
+| hoeffding-1963-bounds | Hoeffding | 1963 | Probability inequalities for sums of bounded random variables | Journal of the American Statistical Association | Paper | Research | - | - | https://www.cs.rpi.edu/academics/courses/spring06/random/hoefding.pdf#page=4 | Independent bounded-variable tail bound |
+| nist-2022-codata | CODATA | 2022 | Recommended values of the fundamental physical constants | NIST | Reference | University | - | - | https://physics.nist.gov/cuu/pdf/all.pdf#page=2 | Electron moment p. 2; proton moment p. 3 (signed) |
+| pan-2000-ghz | Pan et al. | 2000 | Experimental test of quantum nonlocality in three-photon Greenberger–Horne–Zeilinger entanglement | Nature | Paper | Research | - | - | https://web.physics.ucsb.edu/~quopt/ghz.pdf#page=4 | Postselected fourfold experiment, measured visibility and limitations |
+| bohm-1952-hidden | Bohm | 1952 | A suggested interpretation of the quantum theory in terms of hidden variables. I | Physical Review | Paper | Research | - | - | https://cqi.inf.usi.ch/qic/bohm1.pdf#page=5 | Eq. 5, 7 and explicit assumptions for empirical equivalence |
+| greenberger-1990-bell | Greenberger, Horne, Shimony and Zeilinger | 1990 | Bell’s theorem without inequalities | American Journal of Physics | Paper | Research | - | - | https://isy.gitlab-pages.liu.se/icg/phd-courses/quantum_foundations/assignments/Greenberger1990.pdf#page=6 | Original scanned article, PDF pp. 4–7 |
 
 ## Learn more
 
@@ -949,60 +977,63 @@ Rules:
 | bell-test | dewolf-notes | Section 17.2, CHSH: Clauser-Horne-Shimony-Holt | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=159 |
 | bell-test | hensen-2015-loophole | Experimental setup and results | https://arxiv.org/abs/1508.05949 |
 | bell-test | shalm-2015-bell | Experimental design and results | https://arxiv.org/abs/1511.03189 |
-| ghz-w | watrous-2025-understanding | Multiple systems: GHZ and W states | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information#ghz-and-w-states |
+| ghz-w | watrous-2025-understanding | GHZ and W states | https://arxiv.org/pdf/2507.11536v1#page=54 |
 | ghz-w | aaronson-2018-qclec | Section 10.1.2, The GHZ State and Monogamy of Entanglement | https://www.scottaaronson.com/qclec.pdf#page=73 |
 | ghz-w | dur-2000-three | Full paper | https://arxiv.org/abs/quant-ph/0005115 |
-| ghz-paradox | myrvold-2024-bell | Section 6, Variants of Bell's Theorem and of Bell inequalities experiments (GHZ) | https://plato.stanford.edu/entries/bell-theorem/#SomeVariBellTheo |
+| ghz-paradox | brassard-2004-ghz | Sections 2–4, game and classical bound (PDF pp. 3–7) | https://arxiv.org/abs/quant-ph/0408052v1 |
 | ghz-paradox | brassard-2004-telepathy | Section 3, Parity Games | https://arxiv.org/abs/quant-ph/0407221 |
 | contextuality | held-2022-kochenspecker | Section 1, Introduction | https://plato.stanford.edu/entries/kochen-specker/#intro |
 | contextuality | dewolf-notes | Section 17.3, Magic square game | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=160 |
-| contextuality | aaronson-2018-qclec | Section 14.3, The Magic Square Game | https://www.scottaaronson.com/qclec.pdf#page=114 |
+| contextuality | mermin-1990-simple | Six constraints on the values assigned | https://cpb-us-e1.wpmucdn.com/blog.umd.edu/dist/0/196/files/2015/10/Mermin1990-2jvtdbh.pdf#page=2 |
 | no-signaling | aaronson-2018-qclec | Section 6.1.3, Partial Trace and Reduced Density Matrices (no-communication) | https://www.scottaaronson.com/qclec.pdf#page=48 |
-| no-cloning | watrous-2025-understanding | Limitations on quantum information: No-cloning theorem | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/limitations-on-quantum-information#no-cloning-theorem |
-| no-cloning | aaronson-2018-qclec | Section 7.2, The No-Cloning Theorem | https://www.scottaaronson.com/qclec.pdf#page=55 |
-| no-cloning | duan-1998-probabilistic-cloning | Exact probabilistic cloning of linearly independent states | https://arxiv.org/abs/quant-ph/9804064 |
-| state-discrimination | watrous-2025-understanding | State discrimination and tomography: Discriminating between two states | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/general-measurements/discrimination-and-tomography#discriminating-between-two-states |
-| state-discrimination | watrous-2025-understanding | Limitations on quantum information: Non-orthogonal states cannot be perfectly discriminated | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/limitations-on-quantum-information#non-orthogonal-states-cannot-be-perfectly-discriminated |
-| state-discrimination | watrous-tqi | Section 3.1.1, Discriminating between pairs of quantum states | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=133 |
+| no-signaling | watrous-2025-understanding | Kraus representation of channels | https://arxiv.org/pdf/2507.11536v1#page=317 |
+| no-cloning | watrous-2025-understanding | No-cloning theorem | https://arxiv.org/pdf/2507.11536v1#page=93 |
+| no-cloning | wootters-1982-cloning | Original paper, pp. 802–803 | https://www.kth.se/social/files/6632727f51b1775ccc015ca6/quantum-photonics-lecture-notes.pdf#page=54 |
+| no-cloning | duan-1998-probabilistic-cloning | Theorem 1, exact probabilistic cloning (PDF pp. 3–6) | https://arxiv.org/abs/quant-ph/9804064v1 |
+| state-discrimination | watrous-2025-understanding | Discriminating between two states | https://arxiv.org/pdf/2507.11536v1#page=347 |
+| state-discrimination | watrous-2025-understanding | Non-orthogonal states cannot be perfectly discriminated | https://arxiv.org/pdf/2507.11536v1#page=95 |
+| state-discrimination | watrous-tqi | Theorem 3.4, Holevo–Helstrom | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=136 |
 | postulates | dewolf-notes | Section 1.2, Quantum mechanics | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=15 |
 | postulates | vazirani-2009-cs294 | Lecture 1, Section 0.2, Basic Quantum Mechanics | https://people.eecs.berkeley.edu/~vazirani/s09quantum/notes/lecture1.pdf#page=2 |
 | postulates | ismael-2025-qm | Section 3, Quantum Mechanics | https://plato.stanford.edu/entries/qm/#QuanMech |
-| observables | watrous-2025-understanding | Pauli operations and observables: Hermitian matrix observables | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/pauli-operations-and-observables#hermitian-matrix-observables |
+| observables | watrous-2025-understanding | Hermitian matrix observables | https://arxiv.org/pdf/2507.11536v1#page=410 |
 | observables | zwiebach-2016-804 | Lecture 9, Section 1, Observables and Hermitian operators | https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/be7c26e13550f3b3cc7f3f7a87f00d44_MIT8_04S16_LecNotes9.pdf#page=1 |
-| expectation-values | wilde-qit | Section 3.4.1, Probability, Expectation, and Variance of an Operator | https://arxiv.org/abs/1106.1445 |
+| expectation-values | wilde-qit | Section 3.4.1, Probability, Expectation, and Variance of an Operator | https://arxiv.org/pdf/1106.1445v8#page=87 |
 | expectation-values | aaronson-2018-qclec | Section 25.2.2, Energy (expectation value of H) | https://www.scottaaronson.com/qclec.pdf#page=212 |
 | expectation-values | zwiebach-2016-804 | Lecture 8, Section 2, Expectation Values of Operators | https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/72de1b688f3f40e1c42b26b3da29585a_MIT8_04S16_LecNotes8.pdf#page=4 |
 | uncertainty | zwiebach-2013-805 | Uncertainty notes, Section 2, The Uncertainty Principle | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/005979fa741c3ea2e0430456b70caf93_MIT8_05F13_Chap_05.pdf#page=3 |
 | uncertainty | hilgevoord-2016-uncertainty | Section 2.5, Mathematical elaboration | https://plato.stanford.edu/entries/qt-uncertainty/#MathElab |
-| uncertainty | wilde-qit | Section 3.4.2, The Uncertainty Principle | https://arxiv.org/abs/1106.1445 |
+| uncertainty | wilde-qit | Section 3.4.2, The Uncertainty Principle | https://arxiv.org/pdf/1106.1445v8#page=89 |
 | time-evolution | zwiebach-2013-805 | Quantum Dynamics notes, Section 2.1, Unitary time evolution | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/79a8091ef4f18d8e3ff76a097e8db33c_MIT8_05F13_Chap_06.pdf#page=10 |
 | time-evolution | zwiebach-2013-805 | Two State Systems notes, Section 2, Spin precession in a magnetic field | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/7c376a3b5b27e5ea586a7e37b85a05d3_MIT8_05F13_Chap_07.pdf#page=2 |
 | time-evolution | aaronson-2018-qclec | Section 25.2, Hamiltonians | https://www.scottaaronson.com/qclec.pdf#page=208 |
 | pictures | zwiebach-2013-805 | Quantum Dynamics notes, Section 3, Heisenberg dynamics | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/79a8091ef4f18d8e3ff76a097e8db33c_MIT8_05F13_Chap_06.pdf#page=18 |
-| pictures | wilde-qit | Section 4.4.5, Unital Maps and Adjoints of Quantum Channels (Heisenberg picture) | https://arxiv.org/abs/1106.1445 |
+| pictures | wilde-qit | Section 4.4.5, Unital Maps and Adjoints of Quantum Channels (Heisenberg picture) | https://arxiv.org/pdf/1106.1445v8#page=157 |
+| pictures | gottesman-1998-heisenberg | Section 8, classical simulation (PDF p. 17) | https://arxiv.org/abs/quant-ph/9807006 |
 | mixed-states | aaronson-2018-qclec | Section 6.1, Mixed States | https://www.scottaaronson.com/qclec.pdf#page=43 |
-| mixed-states | watrous-2025-understanding | Convex combinations: Probabilistic selections of density matrices | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/convex-combinations#probabilistic-selections-of-density-matrices |
+| mixed-states | watrous-2025-understanding | Probabilistic selections of density matrices | https://arxiv.org/pdf/2507.11536v1#page=268 |
 | mixed-states | dewolf-notes | Section 15.1, Mixed states and general measurements | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=139 |
-| density-matrix | watrous-2025-understanding | Density matrices: Density matrix basics | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/density-matrix-basics |
-| density-matrix | watrous-2025-understanding | Density matrices: Bloch sphere, convex combinations of points | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/bloch-sphere#convex-combinations-of-points |
+| density-matrix | watrous-2025-understanding | Density matrix basics | https://arxiv.org/pdf/2507.11536v1#page=262 |
+| density-matrix | watrous-2025-understanding | Convex combinations of points | https://arxiv.org/pdf/2507.11536v1#page=280 |
 | density-matrix | aaronson-2018-qclec | Section 6.1.1, Density Matrices | https://www.scottaaronson.com/qclec.pdf#page=44 |
-| noise-channels | watrous-2025-understanding | Quantum channel basics: Examples of qubit channels | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/quantum-channels/quantum-channel-basics#examples-of-qubit-channels |
-| noise-channels | wilde-qit | Section 4.7, Examples of Quantum Channels | https://arxiv.org/abs/1106.1445 |
-| noise-channels | wilde-qit | Section 4.7.5, Amplitude Damping Channels | https://arxiv.org/abs/1106.1445 |
-| decoherence | bacciagaluppi-2025-decoherence | Section 1.1, Environmental decoherence | https://plato.stanford.edu/entries/qm-decoherence/#DynDec |
-| decoherence | schlosshauer-2019-decoherence | Full review | https://arxiv.org/abs/1911.06282 |
-| decoherence | roszak-2021-spin-echo | Reversing dephasing from qubit-environment entanglement | https://arxiv.org/abs/2007.02656 |
-| qudits | watrous-2025-understanding | Single systems: Quantum states of other systems | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information#quantum-states-of-other-systems |
-| qudits | wilde-qit | Section 3.7.1, Qudits | https://arxiv.org/abs/1106.1445 |
+| noise-channels | watrous-2025-understanding | Examples of qubit channels | https://arxiv.org/pdf/2507.11536v1#page=299 |
+| noise-channels | wilde-qit | Section 4.7, Examples of Quantum Channels | https://arxiv.org/pdf/1106.1445v8#page=172 |
+| noise-channels | wilde-qit | Section 4.7.5, Amplitude Damping Channels | https://arxiv.org/pdf/1106.1445v8#page=176 |
+| decoherence | schwindt-1999-duality | Equation 1, wave-particle duality (PDF p. 1) | https://arxiv.org/abs/quant-ph/9908072v1 |
+| decoherence | schlosshauer-2019-decoherence | Section 2, reduced state and interference (PDF pp. 5–7) | https://arxiv.org/abs/1911.06282 |
+| decoherence | roszak-2021-spin-echo | Sections II–III, reversing dephasing (PDF p. 2 onward) | https://arxiv.org/abs/2007.02656v2 |
+| qudits | watrous-2025-understanding | Quantum states of other systems | https://arxiv.org/pdf/2507.11536v1#page=21 |
+| qudits | wilde-qit | Section 3.7.1, Qudits | https://arxiv.org/pdf/1106.1445v8#page=110 |
+| qudits | lanyon-2009-qudits | Figure 1, qudit circuit (PDF p. 2) | https://arxiv.org/abs/0804.0272v1 |
 | measurement-problem | myrvold-2022-issues | Section 4.1, The measurement problem formulated | https://plato.stanford.edu/entries/qt-issues/#MeasProbForm |
 | measurement-problem | bacciagaluppi-2025-decoherence | Section 2.1, Solving the measurement problem? | https://plato.stanford.edu/entries/qm-decoherence/#SolMeaPro |
-| measurement-problem | aaronson-2018-qclec | Section 12.2, Schrödinger's Cat and Wigner's Friend | https://www.scottaaronson.com/qclec.pdf#page=85 |
+| measurement-problem | schlosshauer-2019-decoherence | Section 7.1, measurement problem (PDF p. 58) | https://arxiv.org/abs/1911.06282v1 |
 | interpretations | aaronson-2018-qclec | Lecture 12, Interpretations of Quantum Mechanics | https://www.scottaaronson.com/qclec.pdf#page=83 |
 | interpretations | myrvold-2022-issues | Section 4.2, Approaches to the measurement problem | https://plato.stanford.edu/entries/qt-issues/#ApprMeasProb |
-| interpretations | myrvold-2022-issues | Section 4.5, Comparison of approaches to the measurement problem | https://plato.stanford.edu/entries/qt-issues/#CompApprMeasProb |
-| partial-trace | watrous-2025-understanding | Multiple systems and reduced states: Reduced states and the partial trace | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/multiple-systems#reduced-states-and-the-partial-trace |
+| interpretations | bassi-2003-dynamical | Section 6, GRW localization (PDF pp. 41–52) | https://arxiv.org/abs/quant-ph/0302164v2 |
+| partial-trace | watrous-2025-understanding | Reduced states and the partial trace | https://arxiv.org/pdf/2507.11536v1#page=285 |
 | partial-trace | aaronson-2018-qclec | Section 6.1.3, Partial Trace and Reduced Density Matrices | https://www.scottaaronson.com/qclec.pdf#page=48 |
-| partial-trace | wilde-qit | Section 4.3.3, Local Density Operators and Partial Trace | https://arxiv.org/abs/1106.1445 |
+| partial-trace | wilde-qit | Section 4.3.3, Local Density Operators and Partial Trace | https://arxiv.org/pdf/1106.1445v8#page=139 |
 | schmidt | watrous-2025-understanding | Purifications: Schmidt decompositions | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/purifications-and-fidelity/purifications#schmidt-decompositions |
 | schmidt | aaronson-2018-qclec | Section 11.1, Schmidt Decomposition | https://www.scottaaronson.com/qclec.pdf#page=77 |
 | schmidt | dewolf-notes | Section 18.3, Reduced density matrices and the Schmidt decomposition | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=170 |

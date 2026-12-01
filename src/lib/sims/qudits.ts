@@ -1,3 +1,4 @@
+import { makeGuess } from '../guess.ts';
 // Qudits: the pure math behind the Qudit steps tool. No DOM.
 // A qudit has d levels, |0⟩ to |d−1⟩, and one complex amplitude per level. Born rule: p(k) = |amplitude_k|².
 // With ω = e^{2πi/d} (Wilde 3.7.2, Wang et al. 2020 eqs. 13 and 19):
@@ -5,7 +6,7 @@
 // For d = 2 these are the Pauli X, the Pauli Z and the Hadamard gate.
 // The tool: started as 0, a Fourier gate, then a phase step D(t) = diag(1, e^{it}, e^{2it}, ...) that turns
 // level j by j·t, then either the inverse Fourier gate F† or nothing, then a measurement.
-// D(m·360°/d) = Z^m, and F† Z^m F = X^m, so that circuit gives m every time.
+// D(m·360°/d) = Z^m, and F† Z^m F = X^m, so that circuit gives m mod d every time.
 // Angles are in degrees, as on the slider. The readout sentences use pct from ../draw.ts; it touches no DOM.
 import { c, add, mul, scale, expi, matVec, matMul, dagger, probs, type C, type State, type Matrix } from '../quantum.ts';
 import { pct } from '../draw.ts';
@@ -21,9 +22,8 @@ export const START = { d: 3, deg: 120, undo: true } as const;
 
 const TAU = 2 * Math.PI;
 const mod = (a: number, n: number): number => ((a % n) + n) % n;
-// Float dust: odds like 1e-33 instead of 0. Odds are rounded to 12 places, so dust can never move a dot.
+// Tie tolerance for the displayed most-likely outcomes.
 const DUST = 1e-12;
-const tidy = (p: number): number => Math.round(p * 1e12) / 1e12;
 
 // ---- Numbers on the unit circle
 
@@ -82,16 +82,25 @@ export function final(d: number, deg: number, undo: boolean): State {
   return undo ? matVec(dagger(fourier(d)), s) : s;
 }
 
-/** Born rule odds, one per result. Rounded to 12 places, so a result that cannot happen has chance exactly 0. */
-export const odds = (d: number, deg: number, undo: boolean): number[] => probs(final(d, deg, undo)).map(tidy);
+/** Born rule odds on the slider grid (d=2..6, integer degrees). Use analytic
+ * zeros and ones at clock steps, not rounding that can erase legitimate odds.
+ * Otherwise normalize the floating-point squared amplitudes. */
+export function odds(d: number, deg: number, undo: boolean): number[] {
+  if (!undo) return Array.from({length:d}, () => 1 / d);
+  const m = clockPower(d, deg);
+  if (m !== null) return Array.from({length:d}, (_, k) => k === m ? 1 : 0);
+  const p = probs(final(d, deg, undo)), total = p.reduce((a,b) => a+b, 0);
+  return p.map(x => x/total);
+}
 
 /**
  * Closed form of the odds after the inverse Fourier gate. With x = t − 360°·k/d,
  * p(k) = |(1/d) Σ_j e^{ijx}|² = sin²(d·x/2) / (d² sin²(x/2)), and 1 when x is a whole number of turns.
  */
 export function oddsFormula(d: number, deg: number, k: number): number {
+  const m = clockPower(d, deg);
+  if (m !== null) return k === m ? 1 : 0;
   const x = ((deg - (360 * k) / d) * Math.PI) / 180, s = Math.sin(x / 2);
-  if (Math.abs(s) < 1e-9) return 1;
   return Math.sin((d * x) / 2) ** 2 / (d * d * s * s);
 }
 
@@ -116,8 +125,7 @@ export function clockPower(d: number, deg: number): number | null {
 
 /** The result the circuit gives every time, if one does: m for the step m·360°/d after the inverse Fourier gate. */
 export function certain(d: number, deg: number, undo: boolean): number | null {
-  const p = odds(d, deg, undo), k = p.indexOf(1);
-  return k < 0 ? null : k;
+  return undo ? clockPower(d, deg) : null;
 }
 
 /** Steps for the preset buttons: 0, 360°/d, 2·360°/d, ... Whole degrees for every d the tool offers. */
@@ -136,7 +144,7 @@ export function carryStep(dOld: number, dNew: number, deg: number): number {
  * So result k takes a share p(k) of all u (Born rule). It never gives a result with chance 0, even with float dust.
  */
 export function pick(p: readonly number[], u: number): number {
-  let r = u, last = 0;
+  let r = u * p.reduce((a,b) => a+b, 0), last = 0;
   for (let k = 0; k < p.length; k++) {
     if (p[k] <= 0) continue;
     last = k; r -= p[k];
@@ -243,7 +251,7 @@ export function readout(d: number, deg: number, undo: boolean, counts?: readonly
   const gate = gateName(d, deg), p = odds(d, deg, undo), size = Math.sqrt(1 / d).toFixed(2);
   const parts = [
     `A ${kind(d)}, d = ${d}.`,
-    `Started as 0, a Fourier gate gives ${d} equal amplitudes of size ${size}${d === 2 ? ' (for a qubit, the Fourier gate and its inverse are both the Hadamard gate)' : ''}.`,
+    `Started as 0, a Fourier gate gives ${d} equal amplitudes of size about ${size}${d === 2 ? ' (for a qubit, the Fourier gate and its inverse are both the Hadamard gate)' : ''}.`,
     `The phase step of ${deg}° turns the amplitude of level j by j × ${deg}°${gate ? `: ${gate}` : ''}.`,
   ];
   if (!undo) {
@@ -261,3 +269,5 @@ export function readout(d: number, deg: number, undo: boolean, counts?: readonly
   if (counts) parts.push(`This batch of ${counts.reduce((a, b) => a + b, 0)} copies: ${counts.map((x, k) => `${x} gave ${k}`).join(', ')}.`);
   return parts.join(' ');
 }
+
+export const guess = makeGuess({question:'For a qutrit, start at 0, use a Fourier gate, turn the phases by 120°, then apply the inverse Fourier gate. What will the measurement give?',choices:['0 every time','1 every time','2 every time','All three equally likely'],answer: certain(3,120,true) ?? 3,why:'Set d = 3, the phase step to 120°, and use the inverse Fourier gate. The three contributions add to 1 for result 1 and cancel for the other results.'});

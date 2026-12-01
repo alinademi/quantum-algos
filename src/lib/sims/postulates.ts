@@ -1,9 +1,10 @@
+import { makeGuess } from '../guess.ts';
 // Pure math for the Postulates stop: the four rules on two qubits, A and B. No DOM.
 // State: each qubit is a unit vector. Joining: the pair is A ⊗ B (A is qubit 0, written on the left, as in quantum.ts).
 // Change: a 4x4 matrix acts on the pair; the rules allow only unitary ones in a closed system.
 // Measurement: each string 00, 01, 10, 11 comes up with chance |amplitude|^2 (the Born rule), and the state becomes that string.
 // Amplitudes here are real. The rules allow complex ones too; the tool says so.
-import { c, abs, sub, mul, tensor, norm2, probs, matVec, matMul, dagger, kron, inner, I, H, type C, type State, type Matrix } from '../quantum.ts';
+import { draw, c, abs, sub, mul, tensor, norm2, probs, matVec, matMul, dagger, kron, inner, I, H, type C, type State, type Matrix } from '../quantum.ts';
 import { pct } from '../draw.ts';
 
 /** The changes the tool offers. 'merge' sends A's 0 and 1 both to 0: linear, but not unitary, so the rules forbid it. */
@@ -73,6 +74,7 @@ export const change = (k: Change, s: State): State => clean(matVec(matrix(k), s)
 
 /** U†U = I, entry by entry, within eps. */
 export function isUnitary(m: Matrix, eps = 1e-12): boolean {
+  if (!m.length || m.some(row => row.length !== m.length)) return false;
   const p = matMul(dagger(m), m);
   return p.every((row, i) => row.every((x, j) => abs(sub(x, c(i === j ? 1 : 0))) < eps));
 }
@@ -98,14 +100,7 @@ export const born = (s: State): number[] => probs(clean(s));
 
 /** One shot: draw a string with the Born odds. Never returns a string whose chance is 0, even with float error. */
 export function shot(p: readonly number[], rand: () => number): number {
-  let r = rand(), last = 0;
-  for (let i = 0; i < p.length; i++) {
-    if (p[i] <= 0) continue;
-    last = i;
-    r -= p[i];
-    if (r < 0) return i;
-  }
-  return last;
+  return draw([...p], rand);
 }
 
 /** Shots per string. */
@@ -226,3 +221,10 @@ export function shotsText(bA: number, bB: number, k: Change, shots: readonly num
   const full = n >= CAP ? ' The plot is full. Press Clear to start again.' : '';
   return `${head}${seen}. The Born rule predicts about ${pred}.${full}`;
 }
+
+export const guess = makeGuess({
+  question: 'Set A to |+⟩, B to |0⟩ and choose Merge. What is the total squared-amplitude weight?',
+  choices: ['0%', '100%', '200%'],
+  answer: [0,100,200].indexOf(Math.round(100*total(change('merge',join(qubit(Math.SQRT1_2),qubit(0)))))),
+  why: 'Merge adds both 1/√2 amplitudes, leaving √2 in |00⟩. Its square is 2, not 1, so this is not a physical gate or a probability distribution.'
+});

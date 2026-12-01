@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
 import {
-  COPIES, STRENGTH, YAW, TILT, STARTS, CHANNELS,
+  guess, COPIES, STRENGTH, YAW, TILT, STARTS, CHANNELS,
   outer, rhoOf, blochOf, length, purity, kraus, applyKraus, after, affine, shape, ket, startPoint, keepChance, results, kept,
   num, vecText, lenText, percents, strength, shapeText, valueText, describe, camera, project, spherePoints, wrap,
   type Channel, type Vec,
@@ -154,7 +154,7 @@ test('phase flip: off-diagonal entries scale by 1 - 2p at every slider stop; p =
   closeV(blochOf(minus), startPoint(3));
   closeM(applyKraus(kraus('phase', 1), minus), plus);
   // The lab says so on screen.
-  assert.match(CHANNELS.phase.what, /never learn whether it hit/); assert.match(CHANNELS.phase.what, /known Z gate/);
+  assert.match(CHANNELS.phase.what, /Coherence fades up to p = 0\.5/); assert.match(CHANNELS.phase.what, /known Z gate/);
 });
 
 test('bit flip at p = 1/2 squashes the ball onto the x axis; phase flip onto the z axis', () => {
@@ -219,7 +219,7 @@ test('the Pauli twirl: (rho + X rho X + Y rho Y + Z rho Z)/4 = I/2 (Wilde 4.345)
   }
 });
 
-test('phase damping {|0><0| + sqrt(1-l)|1><1|, sqrt(l)|1><1|} is the phase flip with 1 - 2p = sqrt(1 - l) (N&C 8.3.6)', () => {
+test('phase damping {|0><0| + sqrt(1-l)|1><1|, sqrt(l)|1><1|} is the phase flip with 1 - 2p = sqrt(1 - l) (Watrous, partially dephasing channel with ε = 1 − sqrt(1 − λ))', () => {
   for (const l of SOME_PS) {
     const K0: q.Matrix = [[q.c(1), q.c(0)], [q.c(0), q.c(Math.sqrt(1 - l))]], K1: q.Matrix = [[q.c(0), q.c(0)], [q.c(0), q.c(Math.sqrt(l))]];
     const p = (1 - Math.sqrt(1 - l)) / 2;
@@ -383,7 +383,7 @@ test('every readout names the start state and the noise, and its numbers come fr
   for (const ch of CH) for (const p of SOME_PS) STARTS.forEach((s, i) => {
     const t = describe(ch, p, i, 37);
     assert.ok(t.startsWith(`Started as ${s.name}, then ${CHANNELS[ch].phrase} with ${CHANNELS[ch].sym} = ${strength(p)}.`), t);
-    assert.ok(t.includes(`Measured in the ${s.basis} basis`), t);
+    assert.ok(t.includes(`In the ${s.basis} basis`), t);
     assert.ok(t.includes(vecText(after(ch, p, startPoint(i)))), t);
     assert.ok(t.endsWith(`Of ${COPIES} fresh copies, 37 gave ${s.name} and ${COPIES - 37} gave ${s.other}.`), t);
     assert.ok(!t.includes('—'));
@@ -391,11 +391,11 @@ test('every readout names the start state and the noise, and its numbers come fr
   assert.equal(describe('bit', 0.2, 0),
     'Started as |0⟩, then a bit flip with p = 0.20. The ball is squeezed into a cigar along the x axis: y and z shrink to 0.60. '
     + 'The point moves from (0.00, 0.00, 1.00) to (0.00, 0.00, 0.60), length 0.60. '
-    + 'Measured in the 0/1 basis, a copy gives |0⟩ with chance 80% and |1⟩ with chance 20%.');
-  assert.match(describe('phase', 0.3, 0), /The point stays at \(0\.00, 0\.00, 1\.00\): this noise leaves \|0⟩ alone\. Measured in the 0\/1 basis, every copy gives \|0⟩\./);
-  assert.match(describe('bit', 1, 0, 0), /length 1: the state \|1⟩\. Measured in the 0\/1 basis, every copy gives \|1⟩\. Of 100 fresh copies, all 100 gave \|1⟩\./);
+    + 'In the 0/1 basis, the ideal odds are 80% for |0⟩ and 20% for |1⟩.');
+  assert.match(describe('phase', 0.3, 0), /The point stays at \(0\.00, 0\.00, 1\.00\): this noise leaves \|0⟩ alone\. In the 0\/1 basis, every ideal measurement gives \|0⟩\./);
+  assert.match(describe('bit', 1, 0, 0), /length 1: the state \|1⟩\. In the 0\/1 basis, every ideal measurement gives \|1⟩\. Of 100 fresh copies, all 100 gave \|1⟩\./);
   assert.match(describe('damp', 0.5, 1), /length 0: the center, the fully mixed state I\/2/);
-  assert.match(describe('depol', 0, 2, 100), /No noise: the ball is unchanged\. The point stays at \(1\.00, 0\.00, 0\.00\)\. Measured/);
+  assert.match(describe('depol', 0, 2, 100), /No noise: the ball is unchanged\. The point stays at \(1\.00, 0\.00, 0\.00\)\. In the/);
   assert.match(valueText('damp', 0.2, 2), /^0\.20\. Started as \|\+⟩, a copy gives \|\+⟩ with chance 95%\.$/);
 });
 
@@ -434,4 +434,8 @@ test('spherePoints lie on the unit sphere and balance out', () => {
   for (const v of pts) close(length(v), 1);
   const m = pts.reduce((a, v) => a.map((x, k) => x + v[k] / pts.length), [0, 0, 0]);
   m.forEach((x) => assert.ok(Math.abs(x) < 0.01));
+});
+
+test('computed Guess gives the independent no-phase-flip probability', () => {
+  assert.equal(guess.choices[guess.answer], '80%'); // Z|+> = |->, so only the no-flip event returns +
 });

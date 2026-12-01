@@ -2,11 +2,13 @@
 description: "Learn how the partial trace gives a subsystem’s state, including the fully mixed marginal of a Bell pair."
 answer: "The partial trace turns the density matrix of a pair into one for a single part, ρ_A, which sets the odds of every measurement on that part alone. For half of a Bell pair it gives I/2, the fully mixed state."
 myth:
-  claim: "If you know a whole system exactly, you know each part exactly."
-  truth: "Not always. A Bell pair is one exact pure state, yet each qubit alone is in the mixed state I/2, with no pure state: a test in any basis gives 50/50. What is known exactly is the joint odds of the two parts, not what either part gives."
+  claim: "A pure state of a whole pair means each part is also pure."
+  truth: "Not always. A Bell pair is one exact pure state, yet each qubit alone is in the mixed state I/2, with no pure state: a test in any basis gives 50/50. Both the joint state and the reduced state are known exactly; neither implies a certain local outcome for an arbitrary test."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/partial-trace.ts';
 import HalfPair from '../../components/tools/HalfPair.astro';
 
 <Depth level="kid">
@@ -17,7 +19,7 @@ Now ignore the second qubit and test only the first. Pick any basis to measure i
 
 The rule for ignoring a qubit is the partial trace. It turns the description of the pair into a description of one part.
 
-Where the picture breaks: cut a photo in half and each half still shows something exact. Here the pair is known exactly, yet each half is as unknown as a qubit can be.
+Where the picture breaks: cut a photo in half and each half still shows something exact. Here the pair is known exactly, yet each half has a known state with equal odds in every orthonormal basis.
 
 </Depth>
 
@@ -41,7 +43,7 @@ $$
 \operatorname{tr}_B(M \otimes N) = \operatorname{tr}(N)\, M.
 $$
 
-In the basis $|ab\rangle$, $(\rho_A)_{aa'} = \sum_b \langle ab|\rho_{AB}|a'b\rangle$: cut $\rho_{AB}$ into 2 by 2 blocks, one per $(a, a')$, and take each block's trace. It is the one operator with $\operatorname{tr}[(M \otimes I)\rho_{AB}] = \operatorname{tr}(M\rho_A)$ for every $M$, so $\rho_A$ holds the odds of every measurement on $A$ alone. It is also what $A$ is left with if $B$ is measured in any orthonormal basis and the result is ignored: $\rho_A = \sum_b (I \otimes \langle b|)\,\rho_{AB}\,(I \otimes |b\rangle)$. Nothing done to $B$ alone changes it, as long as $A$'s runs are not sorted by $B$'s results ([no-signaling](/learn/no-signaling/)). Sorted by $B$'s 0/1 result, $A$ of $|\Phi^+\rangle$ is $|0\rangle$ or $|1\rangle$; averaged over $B$'s results it is still $\rho_A$.
+In the basis $|ab\rangle$, $(\rho_A)_{aa'} = \sum_b \langle ab|\rho_{AB}|a'b\rangle$: cut $\rho_{AB}$ into blocks of size $d_B \times d_B$, one per $(a, a')$, and take each block's trace. It is the one operator with $\operatorname{tr}[(M \otimes I)\rho_{AB}] = \operatorname{tr}(M\rho_A)$ for every $M$, so $\rho_A$ holds the odds of every measurement on $A$ alone. It is also what $A$ is left with if $B$ is measured in any orthonormal basis and the result is ignored: $\rho_A = \sum_b (I \otimes \langle b|)\,\rho_{AB}\,(I \otimes |b\rangle)$. A trace-preserving quantum operation on $B$ alone leaves $\rho_A$ unchanged, provided all runs are retained and there is no interaction with $A$ ([no-signaling](/learn/no-signaling/)). Sorted by $B$'s 0/1 result, $A$ of $|\Phi^+\rangle$ is $|0\rangle$ or $|1\rangle$; averaged over $B$'s results it is still $\rho_A$.
 
 Take $|\Phi^+\rangle = (|00\rangle + |11\rangle)/\sqrt2$. Since $\operatorname{tr}_B(|ab\rangle\langle a'b'|) = \delta_{bb'}\,|a\rangle\langle a'|$, the cross terms $|00\rangle\langle 11|$ and $|11\rangle\langle 00|$ vanish and
 
@@ -51,12 +53,13 @@ $$
 
 This is a state of $A$, but not a pure one. Every orthonormal-basis measurement of $A$ gives 50/50, while a three-outcome trine test gives $\tfrac13$ each and a one-outcome test gives 1. The purity is $\operatorname{tr}\rho_A^2 = \tfrac12$, while the pair has purity 1. The pair's state fixes the joint odds for every pair of tests on $A$ and $B$; for $|\Phi^+\rangle$ the 0/1 results always match, but not every pair of tests does.
 
-The tool's pair, started as $|00\rangle$, then $R_Y$ on $A$ with $\sin^2(\theta/2) = p$, then a CNOT, is $\sqrt{1-p}\,|00\rangle + \sqrt p\,|11\rangle$. It gives $\rho_A = \mathrm{diag}(1-p,\, p)$, pure only at $p = 0$ or $1$. Without the CNOT, $\rho_A$ is pure.
+The tool's pair, started as $|00\rangle$, then $R_Y$ on $A$ with $0 \le \theta \le \pi$ and $\sin^2(\theta/2) = p$, then a CNOT, is $\sqrt{1-p}\,|00\rangle + \sqrt p\,|11\rangle$. It gives $\rho_A = \mathrm{diag}(1-p,\, p)$, pure only at $p = 0$ or $1$. Without the CNOT, $\rho_A$ is pure.
 
 For a pure pair, $\rho_A$ is pure exactly when the pair is a product, and $\rho_A$ and $\rho_B$ share their nonzero eigenvalues, the squared coefficients of the [Schmidt decomposition](/learn/schmidt/).
 
 </Depth>
 
-<Lab title="Trace out B" intro="Make a pair and watch the trace turn its 4 by 4 matrix into A's 2 by 2 one. Then test A alone. Compare a pair made with the CNOT and one without." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Trace out B" intro="Make a pair and watch the trace turn its 4 by 4 matrix into A's 2 by 2 one. Then test A alone. Compare a pair made with the CNOT and one without. Ideal odds are tested to a tolerance of 10⁻⁹; displayed matrix entries are rounded." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <HalfPair />
 </Lab>

@@ -7,6 +7,7 @@
 // - Born rule: result a_k has chance p_k = |<a_k|ψ>|^2. The expectation value is <A> = Σ a_k p_k = <ψ|A|ψ>
 //   (Wilde, Quantum Information Theory, 3.4.1; Nielsen and Chuang 2.2.5). Its spread is ΔA = sqrt(<A²> - <A>²).
 // - N shots on fresh copies are independent, so their average has mean <A> and standard deviation ΔA/√N.
+import { makeGuess } from '../guess.ts';
 import { X, Z, RY, abs2, draw, inner, ket0, ket1, matMul, matVec, minus, plus, type C, type Matrix, type State } from '../quantum.ts';
 
 export type Obs = 'Z' | 'X';
@@ -189,7 +190,7 @@ export function describe(deg: number, o: Obs, t: Tally): string {
   const full = t.n >= CAP ? ' The run is full.' : '';
   if (sd === 0) return `${head} ${counts} ${sure}, so the average is exactly ${A}.${full}`;
   const w = miss(sd, t.n), err = Math.abs(avg - e), inside = err <= w;
-  return `${head} ${counts} Typical error of an average of ${count(t.n)} shots: about ${num(w, 3)} (one standard deviation, the shaded band). Realized error here: ${errText(err)}, so this one is ${inside ? 'inside the band.' : 'outside the band. That is normal: for many shots, about 1 in 3 averages land outside.'}${full}`;
+  return `${head} ${counts} Typical error of an average of ${count(t.n)} shots: about ${num(w, 3)} (one standard deviation, the shaded band). Realized error here: ${errText(err)}, so this one is ${inside ? 'inside the band.' : 'outside the band. This can happen: the band is not a confidence guarantee.'}${full}`;
 }
 
 /** The slider's spoken value: "60 degrees. Exact average of Z: 0.5". */
@@ -204,3 +205,10 @@ export function band(e: number, sd: number, n: number): [number, number] {
   return [Math.max(-1, e - w), Math.min(1, e + w)];
 }
 
+
+export const guess = makeGuess({
+  question: 'Start as 0, then apply RY(60°). What is the ideal average of repeated Z results?',
+  choices: ['0', '0.5', '0.75'],
+  answer: [0, 0.5, 0.75].findIndex((v) => Math.abs(expectation(prepare(60), 'Z') - v) < 1e-9),
+  why: 'Set RY to 60° and measure Z: +1 has chance 3/4, −1 has chance 1/4, giving the mean 1/2.',
+});

@@ -1,5 +1,6 @@
 // Pure math for the GHZ game stop: the rules, every classical plan, and the Born rule odds of the quantum team.
 // No DOM here. Core math comes from ../quantum.ts.
+import { makeGuess } from '../guess.ts';
 import { H, S, apply1, basis, cnot, dagger, draw, probs, type State } from '../quantum.ts';
 
 export type Bit = 0 | 1;
@@ -157,3 +158,10 @@ export const sumText = (t: readonly Bit[]): string => {
 
 /** An expected count: whole numbers as they are, else one decimal ("37.5"). */
 export const about = (x: number): string => String(Math.round(x * 10) / 10);
+
+export const guess = makeGuess({
+  question: 'With four equally likely questions independent of the players’ plan, how often can the best fixed classical plan win?',
+  choices: ['1 in 2', '3 in 4', 'Every time'],
+  answer: [1 / 2, 3 / 4, 1].indexOf(Math.max(...Array.from({length: 64}, (_, k) => planChance(planOf(k))))),
+  why: 'Choose the plan that always answers 1: only question 000 loses. No fixed plan can win all four.',
+});

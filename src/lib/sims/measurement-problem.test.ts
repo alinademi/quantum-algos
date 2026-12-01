@@ -5,7 +5,7 @@ import {
   SHOTS, PER, AIR, STORIES, TESTS, STORY_NAME, COLLAPSE_SCOPE, TEST_NAME, PAD, WIDE,
   turn, overlap, start, record, bump, testGates, project, branches, final, marginal, reduced, rhoSA,
   chances, chanceTexts, gap, shot, rate, rowLabel, sig3, overlapText, percent, gapText, setup, testSteps, predict, verdict, report, valueText,
-  dots, layout, cell, tickX, type Story,
+  dots, layout, cell, tickX, guess, type Story,
 } from './measurement-problem.ts';
 
 const close = (a: number, b: number, eps = 1e-12) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -372,4 +372,11 @@ test('chanceTexts: story A and B never show the same text when their chances dif
   assert.deepEqual(chanceTexts('undo', 44), ['50%', '50.5%']);
   assert.deepEqual(chanceTexts('undo', 60), ['50%', '50.1%']);
   assert.deepEqual(chanceTexts('undo', 2), ['50%', '91%']);
+});
+
+
+test('computed Guess follows exact H-CNOT-CNOT-H cancellation with no air', () => {
+  assert.equal(guess.choices[guess.answer], '100%');
+  // H²=CNOT²=I, hence system starts and ends in |0>.
+  assert.deepEqual(chances('undo','unitary',0), [1,0]);
 });

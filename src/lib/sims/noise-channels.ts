@@ -1,12 +1,12 @@
+import { makeGuess } from '../guess.ts';
 // Common noise channels: the pure math behind the NoiseChannels tool. No DOM.
 // Sources: Wilde, Quantum Information Theory (arXiv:1106.1445), Section 4.7: bit flip (4.330), phase flip (4.332, 4.339),
 // Pauli channels (4.342, 4.343), depolarizing (4.344 to 4.347), amplitude damping (4.350 to 4.356, Exercise 4.7.8).
 // Watrous, Understanding Quantum Information and Computation, Quantum channel basics: Examples of qubit channels.
-// Nielsen and Chuang, Section 8.3.
 // Conventions:
 // - A qubit density matrix is rho = (I + xX + yY + zZ)/2, and (x, y, z) is its Bloch vector: +z is |0>, +x is |+>, +y is |+i>.
 // - A channel acts as rho -> sum_k K rho K^dagger, with sum_k K^dagger K = I (its Kraus operators).
-// - p is the chance that the noise acts. Bit flip: X with chance p (Wilde 4.330; Nielsen and Chuang count 1 - p instead, for the phase flip too).
+// - p is the chance that the noise acts. Bit flip: X with chance p (Wilde 4.330).
 //   Phase flip: Z with chance p (Wilde 4.332). Depolarizing: the qubit is replaced by I/2 with chance p (Wilde 4.344,
 //   Watrous's Omega_eps). Amplitude damping: |1> decays to |0> with chance gamma = p (Wilde 4.350 to 4.354).
 // - The slider runs in hundredths, so p is k/100 for whole k from 0 to 100.
@@ -170,11 +170,11 @@ export const CHANNELS: Record<Channel, { name: string; phrase: string; sym: stri
   },
   phase: {
     name: 'Phase flip', phrase: 'a phase flip', sym: 'p', slider: 'Flip chance p',
-    what: 'Also called dephasing. With chance p, a Z gate hits the qubit: 0 and 1 stay, but the amplitude for 1 changes sign. You never learn whether it hit, so superpositions fade; at p = 1 it always hits, a known Z gate. States on the z axis stay put.',
+    what: 'With chance p, a Z gate hits the qubit: 0 and 1 stay, but the amplitude for 1 changes sign. Coherence fades up to p = 0.5 (complete dephasing), then grows again with the sign reversed; at p = 1 it always hits, a known Z gate. States on the z axis stay put.',
   },
   depol: {
     name: 'Depolarizing', phrase: 'depolarizing noise', sym: 'p', slider: 'Replace chance p',
-    what: 'With chance p, the qubit is swapped for the fully mixed state I/2, which gives plain 50/50 odds in every basis.',
+    what: 'With chance p, the qubit is swapped for the fully mixed state I/2, which gives plain 50/50 odds in every orthonormal basis.',
   },
   damp: {
     name: 'Amplitude damping', phrase: 'amplitude damping', sym: 'γ', slider: 'Decay chance γ',
@@ -223,9 +223,9 @@ export function describe(ch: Channel, p: number, i: number, got?: number, n = CO
   const point = same(v, w)
     ? `The point stays at ${vecText(w)}${p === 0 ? '' : `: this noise leaves ${s.name} alone`}.`
     : `The point moves from ${vecText(v)} to ${vecText(w)}, length ${lenText(w)}${named(w)}.`;
-  const odds = keep === 1 ? `Measured in the ${s.basis} basis, every copy gives ${s.name}.`
-    : keep === 0 ? `Measured in the ${s.basis} basis, every copy gives ${s.other}.`
-    : `Measured in the ${s.basis} basis, a copy gives ${s.name} with chance ${a} and ${s.other} with chance ${b}.`;
+  const odds = keep === 1 ? `In the ${s.basis} basis, every ideal measurement gives ${s.name}.`
+    : keep === 0 ? `In the ${s.basis} basis, every ideal measurement gives ${s.other}.`
+    : `In the ${s.basis} basis, the ideal odds are ${a} for ${s.name} and ${b} for ${s.other}.`;
   let tail = '';
   if (got !== undefined) {
     tail = got === n ? ` Of ${n} fresh copies, all ${n} gave ${s.name}.`
@@ -262,3 +262,10 @@ export function spherePoints(n: number): Vec[] {
 
 /** Any angle in degrees to [0, 360). */
 export const wrap = (deg: number): number => ((deg % 360) + 360) % 360;
+
+export const guess = makeGuess({
+  question: 'Start at |+⟩, with a phase-flip chance of 0.20. What is the ideal chance of getting + in the +/− test?',
+  choices: ['80%', '50%', '100%'],
+  answer: [0.8, 0.5, 1].findIndex((x) => Math.abs(x - keepChance('phase', 0.2, 2)) < 1e-12),
+  why: 'Choose Phase flip and |+⟩ at 0.20. A Z gate sends |+⟩ to |−⟩, so + comes up when the gate does not hit: 80%.',
+});

@@ -425,7 +425,7 @@ test('words: num, degrees, ketText', () => {
 test('made and pairText name the start state and the gates', () => {
   assert.equal(pt.made(0.5, true), 'Started as 00, then RY(90°) on A (on 0 it acts like a Hadamard gate), then a CNOT from A to B');
   assert.equal(pt.made(0.25, false), 'Started as 00, then RY(60°) on A, and no CNOT');
-  assert.equal(pt.pairText(0.5, true), `${pt.made(0.5, true)}: |ψ⟩ = 0.71|00⟩ + 0.71|11⟩.`);
+  assert.equal(pt.pairText(0.5, true), `${pt.made(0.5, true)}: |ψ⟩ ≈ 0.71|00⟩ + 0.71|11⟩.`);
 });
 
 test('sumText and sumsText show the sum each entry of rho_A is made from', () => {
@@ -535,4 +535,26 @@ test('half a Bell pair is I/2: a state, not a pure one; 50/50 for every two-outc
     return [[u0, u0], [u1, u1]].reduce((tot, [a, b]) => tot + q.abs2(q.inner(q.tensor(a, b), s)), 0);
   };
   close(match('z'), 1); close(match('x'), 1); close(match('y'), 0);
+});
+
+test('computed Guess and all whole-percent preparations against independent analytic probabilities', () => {
+  assert.equal(pt.guess.choices[pt.guess.answer], '50%');
+  for (let i=0;i<=100;i++) for (const linked of [false,true]) {
+    const p=i/100, s=pt.pair(p,linked);
+    const a=linked ? 0.5 : 0.5+Math.sqrt(p*(1-p));
+    const odds={z:[1-p,p],x:[a,1-a],y:[0.5,0.5]};
+    for (const t of pt.TESTS) {
+      const observed=pt.oddsPair(s,t);
+      observed.forEach((v,j)=>close(v,odds[t][j]));
+      for (const u of [0,0.9999999999999999]) {
+        assert.notEqual(odds[t][pt.result(observed,u)],0);
+      }
+    }
+  }
+});
+test('literal complex pair independently checks conjugation and trace index order',()=>{
+  // (|00> + i|10>)/sqrt2: A=|+i>, B=|0>.
+  const h=Math.SQRT1_2, rho=pt.density([q.c(h),q.c(0),q.c(0,h),q.c(0)]);
+  closeM(pt.traceB(rho), [[q.c(0.5),q.c(0,-0.5)],[q.c(0,0.5),q.c(0.5)]]);
+  closeM(pt.traceA(rho), [[q.c(1),q.c(0)],[q.c(0),q.c(0)]]);
 });

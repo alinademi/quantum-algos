@@ -4,7 +4,8 @@
 // because (n·σ)² = I, e^{−iHt/ħ} = e^{−i·shift·ωt/2}[cos(ωt/2) I − i sin(ωt/2) n·σ]: a turn of the Bloch sphere by ωt about n.
 // Sources: Zwiebach, MIT 8.05 notes, Quantum Dynamics 2.1 to 2.3 and Two State Systems 2 to 3; Aaronson, QIS notes 25.2.
 // Time is counted in periods T = 2π/ω = h/ΔE, the time for one full turn, so ωt/2 = π·(t/T). Angles at the edges are degrees.
-import { c, add, mul, scale, conj, matVec, bloch, probs, H as HADAMARD, I, type C, type Matrix, type State } from '../quantum.ts';
+import { makeGuess } from '../guess.ts';
+import { c, add, mul, scale, conj, matVec, bloch, I, type C, type Matrix, type State } from '../quantum.ts';
 import { pct } from '../draw.ts';
 
 export type Vec3 = [number, number, number];
@@ -49,9 +50,15 @@ export const nSigma = (n: Vec3): Matrix => [[c(n[2]), c(n[0], -n[1])], [c(n[0], 
 export const hamiltonian = (alpha: number, shift = 0): Matrix =>
   nSigma(axis(alpha)).map((row, i) => row.map((x, j) => (i === j ? add(x, c(shift)) : x)));
 
-/** cos(πx) and sin(πx), exact at whole and half numbers, so U(T/2) and U(T) carry no float dust. */
-const cosPi = (x: number) => clean(Math.cos(Math.PI * x));
-const sinPi = (x: number) => clean(Math.sin(Math.PI * x));
+/** Reduce against the nearest exact zero, not an epsilon: retain tiny real amplitudes during continuous animation. */
+const sinPi = (x: number) => {
+  const k = Math.round(x);
+  return (k % 2 === 0 ? 1 : -1) * Math.sin(Math.PI * (x - k)) + 0;
+};
+const cosPi = (x: number) => {
+  const k = Math.floor(x);
+  return (k % 2 === 0 ? -1 : 1) * Math.sin(Math.PI * (x - k - 0.5)) + 0;
+};
 
 /** U = e^{−iHt/ħ} for t = turns·T, in closed form: e^{−iπ·shift·turns}[cos(π turns) I − i sin(π turns) n·σ]. */
 export function evolution(alpha: number, turns: number, shift = 0): Matrix {
@@ -61,16 +68,35 @@ export function evolution(alpha: number, turns: number, shift = 0): Matrix {
 
 /** The state at time t = turns·T, from the start state: U(t)|ψ(0)⟩. */
 export const evolve = (id: StartId, alpha: number, turns: number, shift = 0): State =>
-  matVec(evolution(alpha, turns, shift), startState(id)).map((a) => c(clean(a.re), clean(a.im)));
+  matVec(evolution(alpha, turns, shift), startState(id));
 
 /** The Bloch point of the state at time t, from its amplitudes: (2 Re a*b, 2 Im a*b, |a|² − |b|²). */
 export const pointAt = (id: StartId, alpha: number, turns: number): Vec3 => bloch(evolve(id, alpha, turns)).map(clean) as Vec3;
 
-/** Born rule odds [P(0), P(1)] at time t. Basis X puts a Hadamard gate before the 0/1 measurement. */
-export function oddsAt(id: StartId, alpha: number, turns: number, basis: Basis, shift = 0): [number, number] {
-  const s = evolve(id, alpha, turns, shift);
-  const [p0, p1] = probs(basis === 'Z' ? s : matVec(HADAMARD, s)).map(round12);
-  return [p0, p1];
+/** Born-rule squared overlaps [P(0), P(1)] at time t, expanded in the Z or X eigenbasis. */
+export function oddsAt(id: StartId, alpha: number, turns: number, basis: Basis, _shift = 0): [number, number] {
+  // The shift contributes only a global phase. The start and measured Pauli axes are X or Z.
+  // Expanding the squared overlaps gives stable small probabilities without subtracting them from 1.
+  // Round ordinary floating-point dust as before, but never round a positive small probability down to 0.
+  const [x, , z] = axis(alpha);
+  const startAxis = id === '0' || id === '1' ? 'Z' : 'X';
+  const sign = id === '0' || id === '+' ? 1 : -1;
+  const si2 = sinPi(turns) ** 2;
+  const co2 = cosPi(turns) ** 2;
+  const tidy = (p: number) => {
+    const r = round12(p);
+    return r === 0 && p > 0 ? p : r;
+  };
+  if (basis === startAxis) {
+    const flip = (basis === 'Z' ? x : z) ** 2 * si2;
+    const stay = co2 + (basis === 'Z' ? z : x) ** 2 * si2;
+    return sign === 1 ? [tidy(stay), tidy(flip)] : [tidy(flip), tidy(stay)];
+  }
+  // Opposite Pauli basis: exact half-tilt values avoid cancellation at 45° and 135°.
+  const sx = alpha === 45 || alpha === 135 ? S2 : x;
+  const sz = alpha === 45 ? S2 : alpha === 135 ? -S2 : z;
+  return [tidy((co2 + (sz + sign * sx) ** 2 * si2) / 2),
+    tidy((co2 + (sz - sign * sx) ** 2 * si2) / 2)];
 }
 
 /** ⟨ψ|M|ψ⟩ for a 2x2 matrix M (real when M is Hermitian). */
@@ -150,7 +176,7 @@ export function amp(z: C): string {
 /** "|ψ(t)⟩ = 0.71|0⟩ − 0.71i|1⟩". A zero amplitude is left out, and a size-1 one is written bare: "−i|1⟩". */
 export function ketText(s: State): string {
   const terms = s.map((a, i) => ({ t: amp(a), k: `|${i}⟩` })).filter((x) => x.t !== '0.00');
-  return '|ψ(t)⟩ = ' + terms.map((x, i) => {
+  return '|ψ(t)⟩ ≈ ' + terms.map((x, i) => {
     const neg = x.t.startsWith(MINUS), body = neg ? x.t.slice(1) : x.t;
     const coef = body === '1.00' ? '' : body === '1.00i' ? 'i' : body;
     return i === 0 ? `${neg ? MINUS : ''}${coef}${x.k}` : ` ${neg ? MINUS : '+'} ${coef}${x.k}`;
@@ -176,7 +202,7 @@ export function hText(alpha: number): string {
   const [x, , z] = axis(alpha);
   if (x === 0) return `H = ${z < 0 ? MINUS : ''}½ħω Z`;
   if (z === 0) return 'H = ½ħω X';
-  return `H = ½ħω (${num(z)} Z + ${num(x)} X)`;
+  return `H ≈ ½ħω (${num(z)} Z + ${num(x)} X)`;
 }
 
 /** The energy ⟨H⟩ as text, in units of ħω/2: "0.71 × ħω/2". */
@@ -199,14 +225,15 @@ export function describe(id: StartId, alpha: number, turns: number, basis: Basis
   } else if (turns === 0) {
     parts.push(`At t = 0 the point is at the start, ${pointText(pointAt(id, alpha, 0))}.`);
   } else {
-    parts.push(`At t = ${timeText(turns)} the point has turned ${turnedDeg(turns)}° around that axis, to ${pointText(pointAt(id, alpha, turns))}.`);
+    parts.push(`At t = ${timeText(turns)} the point has turned about ${turnedDeg(turns)}° around that axis, to approximately ${pointText(pointAt(id, alpha, turns))}.`);
   }
   if (turns === 1) parts.push('After one full turn the state is −1 times the start state: a global phase, which no measurement can see.');
   if (turns === 2) parts.push('After two full turns the state is exactly the start state again.');
-  const p1 = oddsAt(id, alpha, turns, basis)[1], [lo, hi] = range(id, alpha, basis);
+  const [p0, p1] = oddsAt(id, alpha, turns, basis), [lo, hi] = range(id, alpha, basis);
+  const now = p0 > 0 && p1 === 1 ? '>99.9%' : pct(p1);
   parts.push(lo === hi
-    ? `${basisWords(basis)}, the chance to read 1 is ${pct(p1)} at every time.`
-    : `${basisWords(basis)}, the chance to read 1 is ${pct(p1)} now, and over time it goes between ${pct(lo)} and ${pct(hi)}.`);
+    ? `${basisWords(basis)}, the chance to read 1 is ${now} at every time.`
+    : `${basisWords(basis)}, the chance to read 1 is ${now} now, and over time it goes between ${pct(lo)} and ${pct(hi)}.`);
   if (lo === hi && basis === 'Z' && !isEigen(id, alpha)) parts.push('Only the relative phase turns. A Hadamard gate before the measurement shows it.');
   if (shots) {
     const n = shots.columns * COPIES, last = columnTurns(shots.columns - 1);
@@ -239,3 +266,10 @@ export function spherePoints(n: number): Vec3[] {
 export const NAMED: readonly [string, Vec3][] = [
   ['|0⟩', [0, 0, 1]], ['|1⟩', [0, 0, -1]], ['|+⟩', [1, 0, 0]], ['|−⟩', [-1, 0, 0]], ['|+i⟩', [0, 1, 0]], ['|−i⟩', [0, -1, 0]],
 ];
+
+export const guess = makeGuess({
+  question: 'Start as 0 with the Hamiltonian along X. At half a period, what is the chance to read 1 in Z?',
+  choices: ['0%', '50%', '100%'],
+  answer: [0, .5, 1].findIndex((p) => Math.abs(oddsAt('0', 90, .5, 'Z')[1] - p) < 1e-9),
+  why: 'Set H along X, Z measurement and t = 0.50 T: the state has turned to |1⟩ up to a global phase.',
+});

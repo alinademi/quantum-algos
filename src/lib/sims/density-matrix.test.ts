@@ -368,10 +368,10 @@ test('recipeText names the recipe, its chance and both states', () => {
 
 test('describe: the start recipe, where its point is, the odds in the basis, and the batch', () => {
   assert.equal(d.describe(d.START, 'z'),
-    'Recipe: |0⟩ with chance 50%, else |+⟩. The point is 0.71 from the center, inside the ball: a mixed state, with purity 0.75. Measured in the 0/1 basis, the odds are 75% for 0 and 25% for 1, the diagonal of ρ.');
+    'Recipe: |0⟩ with chance 50%, else |+⟩. The point is 0.71 from the center, inside the ball: a mixed state, with purity 0.75. In the 0/1 basis, the ideal odds are 75% for 0 and 25% for 1, the diagonal of ρ.');
   assert.equal(d.describe(d.START, 'x', 70),
-    'Recipe: |0⟩ with chance 50%, else |+⟩. The point is 0.71 from the center, inside the ball: a mixed state, with purity 0.75. Measured in the +/− basis, the odds are 75% for + and 25% for −. Of 100 fresh copies, each measured once, 70 gave + and 30 gave −.');
-  assert.match(d.describe(preset('|+⟩ or |−⟩'), 'y', 100), /^Recipe: \|\+⟩ with chance 50%, else \|−⟩\. The point is at the center: the completely mixed state I\/2, with purity 0\.50\. Every basis gives 50\/50 here\..* all 100 gave \+i\.$/);
+    'Recipe: |0⟩ with chance 50%, else |+⟩. The point is 0.71 from the center, inside the ball: a mixed state, with purity 0.75. In the +/− basis, the ideal odds are 75% for + and 25% for −. Of 100 fresh copies, each measured once, 70 gave + and 30 gave −.');
+  assert.match(d.describe(preset('|+⟩ or |−⟩'), 'y', 100), /^Recipe: \|\+⟩ with chance 50%, else \|−⟩\. The point is at the center: the completely mixed state I\/2, with purity 0\.50\. Every orthonormal basis gives 50\/50 here\..* all 100 gave \+i\.$/);
   assert.match(d.describe(preset('Just |+⟩'), 'x', 100), /on the surface of the ball: a pure state.*100% for \+ and 0% for −\..*all 100 gave \+\.$/);
   assert.match(d.describe({ a: { theta: 1, phi: 0 }, b: { theta: 1, phi: 1 }, p: 1 }, 'z'), /just under 1 from the center.*purity just under 1/);
   assert.match(d.describe({ a: { theta: 20, phi: 0 }, b: { theta: 160, phi: 180 }, p: 49 }, 'z'), /0\.02 from the center.*purity just over 0\.50\./);
@@ -418,4 +418,16 @@ test('same rho on one qubit, different joint state on two: independent coins giv
   // But the joint states differ: in the 0/1 test the two results agree with chance 1/2 (independent) or 1 (shared).
   close(indep[0][0].re + indep[3][3].re, 0.5);
   close(shared[0][0].re + shared[3][3].re, 1);
+});
+
+test('computed Guess uses the independent coin-weighted 0 chance', () => {
+  assert.equal(d.guess.choices[d.guess.answer], '75%'); // (1 + 1/2)/2
+});
+test('smallest angular separation near a pole still produces a genuinely mixed and noncentral state', () => {
+  const r = {a: {theta: 1, phi: 0}, b: {theta: 1, phi: 1}, p: 1};
+  assert.equal(d.kindOf(d.rhoOf(r)), 'mixed');
+  // determinant = w(1−w) sin²(theta) sin²(delta phi/2) for equal polar angles.
+  const determinant = 0.01 * 0.99 * Math.sin(Math.PI / 180) ** 2 * Math.sin(Math.PI / 360) ** 2;
+  assert.ok(determinant > 1e-12);
+  close(d.eigenvalues(d.rhoOf(r))[1], determinant, 1e-12);
 });

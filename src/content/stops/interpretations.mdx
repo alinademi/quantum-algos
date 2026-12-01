@@ -1,54 +1,57 @@
 ---
 description: "Copenhagen, many worlds, pilot wave, collapse models and QBism tell one double-slit run five ways. See where they agree and where collapse differs."
-answer: "Interpretations are different stories about what a quantum experiment means, such as one double-slit shot. Copenhagen-style views, many worlds, pilot-wave theory in quantum equilibrium and QBism give standard quantum predictions in their shared domain; collapse models change the theory, so they differ for large, well-isolated objects."
+answer: "Interpretations are different stories about what a quantum experiment means, such as one double-slit shot. Copenhagen-style views, many worlds, pilot-wave theory in quantum equilibrium and QBism give standard quantum predictions in their shared domain; collapse models change the theory, so their predictions can differ for large, well-isolated objects."
 myth:
   claim: "Each interpretation predicts something different, so an experiment will soon pick the right one."
-  truth: "Copenhagen-style views, many worlds, pilot-wave theory (with its usual starting odds) and QBism give the same predictions as standard quantum mechanics. Collapse models change the theory, so they can be tested, most clearly with large objects kept isolated. Interference tests are still far from that size: a 2019 test (Fein et al.) used molecules about 25,000 times as heavy as a hydrogen atom."
+  truth: "Copenhagen-style views, many worlds, pilot-wave theory in quantum equilibrium and QBism agree on the modeled experiment's standard quantum predictions. Collapse models change the dynamics and can instead alter interference depending on the mass, separation, time and model parameters."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/interpretations.ts';
 import FiveStories from '../../components/tools/FiveStories.astro';
 
 <Depth level="kid">
 
 Picture one magic trick and five friends who each explain it. The trick is the double slit. One tiny particle flies at a wall with two slits and lands as one dot. After many particles, the dots make stripes. Four friends agree exactly on the stripes and the odds for each dot; the collapse story gives almost the same odds for a single tiny particle.
 
-They disagree about what happens in between. One says the wave is only a tool for the odds. One says every possible dot happens, each in its own branch. One says the particle always has a place and a wave steers it. One says the wave really collapses at random moments. One says the wave is your bet on what you will see.
+They disagree about what happens in between. One says the wave is only a tool for the odds. One says the detector joins the wave, with different records in different branches. One says the particle always has a place and a wave steers it. One says the wave really collapses at random moments. One says the wave is your bet on what you will see.
 
-The trick picture breaks here: nobody can check the stories against these stripes. The collapse friend is the exception. In that friend's story, a big enough object, kept isolated, would stop making stripes. Real tests so far, like one with big molecules in 2019, use far smaller things.
+The trick picture breaks here: these stripes do not choose between the four standard stories. The collapse story is different. For an object made of many particles, with its two possible paths far apart for long enough, it predicts weaker stripes even without environmental records. Real experiments use interference to test such modified rules.
 
 </Depth>
 
 <Depth level="student">
 
-Start: one object flies at two slits, with equal amplitudes for the two. Standard quantum mechanics gives each dot's odds: |amplitude|². In the tool, about 80 of 100 dots land in the bright bands. With no stripes, it would be 50.
+Start: one object flies at two slits, with equal amplitudes for the two. Standard quantum mechanics gives the probability density |amplitude|². Add it across a small region to get the chance that a dot lands there. In the tool, about 80 of 100 dots land in the bright bands. With no stripes, it would be 50.
 
-Four stories keep this rule, so their odds agree. Copenhagen-style: the wave is a tool for the odds. Many worlds: no collapse, each result in its own branch. Pilot wave: the particle always has a place, with Born-rule starting odds, steered by a wave through both slits. QBism: the wave is one agent's belief.
+Four stories keep this rule, so their odds agree. Copenhagen-style: the wave is a tool for the odds. Many worlds: no collapse, with different decohered records in relative branches. Pilot wave: the particle always has a place, with Born-rule starting odds, steered by a wave through both slits. QBism: the wave is one agent's belief.
 
-Collapse models, such as GRW, change the theory, so they can be tested. Each particle is hit at random, alone about once in 300 million years. Imagine a speck of 10¹⁶ particles on two paths for 1 second, far apart (much farther than 10⁻⁷ m): it is hit in 63 tries out of 100. A hit picks one path and the stripes fade. Standard quantum mechanics says they stay, if nothing records the path. Interference tests are far below this size: in 2019, molecules of over 25,000 nucleons (Fein et al.). Why one result happens: the [measurement problem](/learn/measurement-problem/).
+Collapse models, such as GRW, change the theory, so they can be tested. Each particle is hit at random, alone about once in 300 million years. Imagine a speck of 10¹⁶ particles on two paths for 1 second, far apart (much farther than 10⁻⁷ m): the probability of at least one hit is about 63%. In the far-apart limit, a hit leaves effectively one path and the stripes fade across many runs. Standard quantum dynamics would preserve the modeled coherence if no other degrees of freedom retain a path record. In 2019, Fein et al. observed interference of molecules beyond 25 kDa. Pedalino et al. (2026) observed interference with sodium nanoparticles beyond 170 kDa. Neither experiment directly realizes the 10¹⁶-particle thought experiment. Why one result happens: the [measurement problem](/learn/measurement-problem/).
 
 </Depth>
 
 <Depth level="engineer">
 
-The tool's wave: two Gaussian packets at $\pm D/2$, width $\sigma$, in free flight ($\hbar = m = 1$). With $\tau = t/(2\sigma^2)$, each spreads to width $\sigma\sqrt{1+\tau^2}$, and
+The tool's wave: two Gaussian packets at $\pm D/2$, initial probability standard deviation $\sigma$, in free flight ($\hbar = m = 1$). With $\tau = t/(2\sigma^2)$, each spreads to width $\sigma\sqrt{1+\tau^2}$, and
 
 $$
-|\psi|^2 \approx \tfrac12\left(|g_L|^2 + |g_R|^2\right) + |g_L||g_R|\cos kx,
+|\psi|^2 = \frac{|g_L|^2 + |g_R|^2 + 2|g_L||g_R|\cos kx}{2(1+e^{-D^2/(8\sigma^2)})},
 $$
 
-with $k = D\tau/\big(2\sigma^2(1+\tau^2)\big)$. The four stories that keep standard quantum mechanics (pilot wave in quantum equilibrium) give $p(x) = |\psi(x)|^2$ for this one-particle wave. GRW gives almost the same odds, not exactly: the probability of a hit on one particle during the flight is tiny but nonzero.
+with $k = D\tau/\big(2\sigma^2(1+\tau^2)\big)$. The initial packet overlap is $e^{-D^2/(8\sigma^2)}$, negligible but nonzero for the lab ($D=20$, $\sigma=1$). The four accounts of standard quantum mechanics (pilot wave in quantum equilibrium) give the probability density $p(x) = |\psi(x)|^2$ for this one-particle wave. GRW gives almost the same odds, not exactly: the probability of a hit on one particle during the modeled one-second separation is tiny but nonzero.
 
-Not everything (Bell: the wave function is not everything, or not right). Copenhagen-style views and QBism treat the state as a tool for the odds, not a picture of a physical thing. Pilot-wave theory adds positions with $\dot x = \hbar\,\mathrm{Im}(\psi'/\psi)/m$. Then $\partial_t|\psi|^2 + \partial_x(|\psi|^2\dot x) = 0$, so starting places with $|\psi|^2$ odds keep them (equivariance). That starting rule is quantum equilibrium; without it, the dots need not follow the Born rule. In one dimension, the path from quantile $u$ stays at quantile $u$. The theory is nonlocal, as the [Bell test](/learn/bell-test/) shows it must be: one particle's speed depends at once on where the others are. It still sends no signal.
+Not everything (Bell: the wave function is not everything, or not right). Copenhagen-style views vary; many emphasize experimental predictions. QBism treats probabilities as an agent's personal expectations. For a spinless particle in one dimension, pilot-wave theory adds a position with $\dot x = \hbar\,\mathrm{Im}(\psi'/\psi)/m$ where $\psi \ne 0$. Then $\partial_t|\psi|^2 + \partial_x(|\psi|^2\dot x) = 0$, so starting places with $|\psi|^2$ odds keep them (equivariance). That starting rule is quantum equilibrium; without it, the dots need not follow the Born rule. In one dimension with vanishing current at infinity, the path from quantile $u$ stays at quantile $u$ wherever the flow is defined. For an entangled many-particle state the guidance law can depend on distant particle positions. This is nonlocal, consistent with the violation of Bell-local models under Bell-test assumptions. Quantum equilibrium gives standard no-signaling measurement statistics.
 
-Not right. GRW is a testable change to the theory. It multiplies one particle's wave by a Gaussian of width $r_C = 10^{-7}$ m at rate $\lambda = 10^{-16}\,\mathrm{s}^{-1}$ (Stanford Encyclopedia). For $N$ particles on two paths a distance $D$ apart, each hit, averaged over where it lands, scales the coherence by the overlap of two shifted Gaussians, so the stripes keep visibility $\exp\!\big[-N\lambda t\,(1 - e^{-D^2/(4r_C^2)})\big]$. Only for $D \gg r_C$ is this $e^{-N\lambda t}$, where a hit picks a path. Standard quantum mechanics gives 1. For $N = 10^{16}$, $t = 1$ s: $D = r_C$ gives $\approx 80\%$, and $D \gg r_C$ gives $e^{-1} \approx 37\%$.
+Not right. GRW is a testable change to the theory. It multiplies one particle's wave by a normalized Gaussian localization operator proportional to $e^{-(q-z)^2/(2r_C^2)}$, with $r_C = 10^{-7}$ m, at rate $\lambda = 10^{-16}\,\mathrm{s}^{-1}$ (Bassi and Ghirardi 2003, [equations 6.54–55 (PDF p. 52)](https://arxiv.org/abs/quant-ph/0302164v2)). For $N$ particles whose two narrow configurations have each particle displaced by $D$, held apart and otherwise fixed for time $t$, independent GRW hits averaged over their centers multiply the coherence by the overlap of two shifted Gaussians. The coherence multiplier is $\exp\!\big[-N\lambda t\,(1 - e^{-D^2/(4r_C^2)})\big]$. In the far-apart limit $D/r_C \to \infty$ it tends to $e^{-N\lambda t}$, where a hit effectively selects a path. In the isolated standard model with no path records the corresponding multiplier is 1. This factor is not a universal formula for measured fringe visibility. For $N = 10^{16}$, $t = 1$ s: $D = r_C$ gives $\approx 80\%$, and $D \gg r_C$ gives $e^{-1} \approx 37\%$.
 
-Neither. Many worlds keeps unitary change only, with branches weighted by $|\psi|^2$, and gives up one result per run. Everettians derive why the weight acts as a chance; critics doubt it.
+Many worlds keeps unitary change only, with decohered record subspaces weighted by their squared norms. The interpretation of those weights as experienced probabilities remains disputed.
 
-For the modeled interference experiment the four standard accounts agree (pilot wave in quantum equilibrium); the tool does not select an interpretation. GRW is a modified theory with different predictions. Fein et al. (2019) saw interference with molecules beyond 25 kDa, about 25,000 nucleons: far too small to test GRW's rate, and later experiments have gone further, so check current results. Heating and X-ray emission tests rule out rates above about $10^{-13}\,\mathrm{s}^{-1}$ at $r_C = 10^{-7}$ m, but not GRW's original one (Stanford Encyclopedia, "Collapse Theories", section 7, revised 2025). Related: [decoherence](/learn/decoherence/).
+For the modeled interference experiment the four standard accounts agree (pilot wave in quantum equilibrium); the tool does not select an interpretation. GRW is a modified theory with different predictions. Fein et al. (2019, [Figure 2](https://pub.math.leidenuniv.nl/~gillrd/Peking/Files/two-slit_expt.pdf#page=3)) measured interference of molecules beyond 25 kDa, and Pedalino et al. (2026, [Figure 2 of the author preprint (PDF p. 3)](https://arxiv.org/abs/2507.21211v1)) measured interference of sodium nanoparticles beyond 170 kDa. These are experimental observations, not demonstrations of the model's 10¹⁶-particle case. Experimental collapse-model bounds depend on the localization dynamics, rate convention, particle species, path separation and duration; no universal rate limit follows from these mass figures alone. Related: [decoherence](/learn/decoherence/).
 
 </Depth>
 
-<Lab title="Fire shots, then switch the story" intro="Fire a few hundred shots, then switch between the four standard stories: the dots stay put, because their odds agree. Then pick Collapse and slide the size up." model={["Sampled from ideal model", "Classical demo"]} notShown="An experiment distinguishing standard interpretations; shared Born draws and the selected illustrative collapse model are not real data.">
+<Lab title="Fire shots, then switch the story" intro="Fire a few hundred shots, then switch between the four standard stories: the dots stay put, because their odds agree. Then pick Collapse and slide the size up. The numerical bright-band probabilities are tested to within 0.0001." model={["Sampled from ideal model", "Classical demo"]} notShown="A full dynamical GRW calculation or an experiment distinguishing standard interpretations; the Gaussian flight, shared Born draws and far-apart collapse approximation are not real data.">
+  <Guess {...guess} />
   <FiveStories />
 </Lab>

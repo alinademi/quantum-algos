@@ -322,8 +322,8 @@ test('every recipe text names the start state, and the readout names the gate or
 
 test('verdicts follow the odds', () => {
   const v = m.verdict(0.5);
-  assert.match(v, /The \+\/− test \(a Hadamard gate, then a measurement\) tells \|\+⟩ from both coins: \+ comes up with chance 100% against 50%\./);
-  assert.match(v, /The 0\/1 and \+i\/−i tests cannot\./);
+  assert.match(v, /The \+\/− test \(a Hadamard gate, then a measurement\) has different ideal odds for \|\+⟩ and both coins: \+ comes up with chance 100% against 50%\./);
+  assert.match(v, /The 0\/1 and \+i\/−i tests give the same ideal odds\./);
   assert.match(v, /no measurement on the qubits tells the two coins apart, when each qubit has its own coin flip/);
   assert.match(m.verdict(0.25), /chance 93% against 50%/);
   assert.equal(m.verdict(0), 'At p = 0% all three recipes make |0⟩, so no test tells them apart.');
@@ -376,4 +376,9 @@ test('half a Bell pair is I/2, as is a fair 0/1 coin: the same rho from a coin (
   // The pair itself is pure: purity 1, against 1/2 for the half.
   close(q.abs2(q.inner(bell, bell)), 1);
   close(rho.reduce((t, row) => t + row.reduce((u, x) => u + q.abs2(x), 0), 0), 0.5);
+});
+
+test('computed Guess agrees with the independent equiprobable sign recipe', () => {
+  assert.equal(m.guess.choices[m.guess.answer], '50%');
+  assert.equal(m.sameIn('super', 'sign', 1e-26, 'x'), false); // sqrt(p(1-p)) > 0 even when the odds differ by less than dust
 });

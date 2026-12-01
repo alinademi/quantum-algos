@@ -430,3 +430,10 @@ test('the never-wrong measurement as a circuit: a 4x4 unitary on |ψ>|0>, then a
   const p = q.probs(q.matVec(sd.dilation(45), q.tensor(q.plus(), q.ket0())));
   close(p[1], 1 - S2, 1e-9); close(p[0], 0, 1e-12);
 });
+
+test('first Guess agrees with independent exact Helstrom value at 45 degrees', () => {
+  const optimum = (1 + 1/Math.sqrt(2))/2;
+  assert.equal(sd.guess.choices[sd.guess.answer], String(Math.round(100*optimum))+'%');
+  assert.equal(sd.guess.choices[sd.guess.answer], '85%');
+  assert.equal(sd.eig2([[q.c(1e-13),q.c(0)],[q.c(0),q.c(-1e-13)]]).deg,0);
+});

@@ -1,6 +1,7 @@
+import { makeGuess } from '../guess.ts';
 // Density matrices stop: the pure math behind the DensityBall tool. No DOM.
 // A recipe makes the pure state A with chance p, else the pure state B. Its density matrix is
-// ρ = p|A⟩⟨A| + (1 − p)|B⟩⟨B|, and the Born rule reads p(v) = ⟨v|ρ|v⟩ (N&C 2.4.1; Watrous, Understanding Quantum
+// ρ = p|A⟩⟨A| + (1 − p)|B⟩⟨B|, and the Born rule reads p(v) = ⟨v|ρ|v⟩ (Watrous, Understanding Quantum
 // Information and Computation, Density matrices; Aaronson, Lecture notes 6.1.1). For one qubit ρ = ½(I + xX + yY + zZ),
 // with Bloch vector (x, y, z) = (tr Xρ, tr Yρ, tr Zρ): length 1 for a pure state, less for a mix (Watrous, Bloch sphere).
 // Angles and chances are whole numbers at the edges (degrees, percent), radians and fractions inside.
@@ -216,7 +217,7 @@ export function whereText(rho: Matrix): string {
   // A mixed state's purity is above ½, even when it rounds to 0.50.
   const pur = num(P) === '0.50' ? 'just over 0.50' : amount(P);
   if (k === 'pure') return 'The point is on the surface of the ball: a pure state, ρ = |ψ⟩⟨ψ|, with purity 1.';
-  if (k === 'center') return `The point is at the center: the completely mixed state I/2, with purity ${num(P)}. Every basis gives 50/50 here.`;
+  if (k === 'center') return `The point is at the center: the completely mixed state I/2, with purity ${num(P)}. Every orthonormal basis gives 50/50 here.`;
   return `The point is ${amount(len(blochOf(rho)))} from the center, inside the ball: a mixed state, with purity ${pur}.`;
 }
 
@@ -235,7 +236,7 @@ export function batchText(zeros: number, basis: Basis, n = COPIES): string {
 /** The readout: the recipe, where its point sits, the odds in the chosen basis, and one batch's counts. */
 export function describe(r: Recipe, basis: Basis, zeros?: number, n = COPIES): string {
   const rho = rhoOf(r), [o0, o1] = BASES[basis].outcomes, [p0, p1] = percents(odds(rho, basis)[0]);
-  let s = `Recipe: ${recipeText(r)}. ${whereText(rho)} Measured in the ${BASES[basis].name} basis, the odds are ${p0} for ${o0} and ${p1} for ${o1}`;
+  let s = `Recipe: ${recipeText(r)}. ${whereText(rho)} In the ${BASES[basis].name} basis, the ideal odds are ${p0} for ${o0} and ${p1} for ${o1}`;
   s += basis === 'z' ? ', the diagonal of ρ.' : '.';
   if (zeros !== undefined) s += ` Of ${n} fresh copies, each measured once, ${tallyText(zeros, basis, n)}.`;
   return s;
@@ -277,3 +278,10 @@ export function spherePoints(n: number): Vec3[] {
 /** k + 1 evenly spaced points on the straight line from a to b. */
 export const segment = (a: Vec3, b: Vec3, k: number): Vec3[] =>
   Array.from({ length: k + 1 }, (_, i) => [0, 1, 2].map((j) => a[j] + ((b[j] - a[j]) * i) / k) as Vec3);
+
+export const guess = makeGuess({
+  question: 'At 50% |0⟩ and 50% |+⟩, what is the chance of 0 in a 0/1 test?',
+  choices: ['75%', '50%', '25%'],
+  answer: [0.75, 0.5, 0.25].findIndex((x) => Math.abs(x - odds(rhoOf(START), 'z')[0]) < 1e-12),
+  why: 'Select |0⟩ or |+⟩. The two preparations give 0 with chances 1 and ½, so their average is ¾.',
+});

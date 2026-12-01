@@ -13,7 +13,7 @@ const closeState = (s: q.State, t: q.State, eps = 1e-12) => {
 const DEGS = Array.from({ length: 361 }, (_, k) => k - 180);
 const MACHINES: Machine[] = ['z', 'x'];
 const CHECKS: Check[] = ['read', 'undo'];
-const ab = (deg: number) => { const s = nc.prepare(deg); return [s[0].re, s[1].re]; };
+const ab = (deg: number) => [Math.cos(deg * Math.PI / 360), Math.sin(deg * Math.PI / 360)];
 const S = Math.SQRT1_2;
 
 test('the input is RY(θ) applied to a qubit started as 0: a real unit vector', () => {
@@ -271,7 +271,7 @@ test('text: amplitudes, kets, angles and rough counts', () => {
 });
 
 test('readouts name the start state and give the right numbers', () => {
-  assert.equal(nc.startText(90), 'Input: started as 0, turned 90°: |+⟩ = 0.707|0⟩ + 0.707|1⟩.');
+  assert.equal(nc.startText(90), 'Input: started as 0, turned 90°: |+⟩ ≈ 0.707|0⟩ + 0.707|1⟩.');
   assert.equal(nc.startText(90, true), 'Input: started as 0, turned 90°: |+⟩.');
   assert.equal(nc.startText(0), 'Input: started as 0, turned 0°: |0⟩.');
   assert.equal(nc.startText(60), 'Input: started as 0, turned 60°: 0.866|0⟩ + 0.500|1⟩.');
@@ -299,4 +299,19 @@ test('one run of the undo check reads naturally: "every time", never "all once"'
   assert.equal(t, '1 run. Input: started as 0, turned 90°: |+⟩. 0/1 copier, undo, then read. 00 came up once; 01, 10, 11: 0, 0, 0. Two true copies would read 00 every time. This machine\'s squared overlap, 50%, predicts 00 about 0.5 times.');
   assert.ok(!t.includes('all once'));
   assert.ok(nc.reportText(90, 'z', 'undo', [0, 0, 0, 2]).includes('would read 00 all 2 times'));
+});
+
+test('independent undo probability oracle over the whole angle grid', () => {
+  for (const d of DEGS) {
+    const [a,b] = ab(d);
+    const M = [[a,b,0,0],[-b,a,0,0],[0,0,a,b],[0,0,-b,a]];
+    const N = [[a,0,b,0],[0,a,0,b],[-b,0,a,0],[0,-b,0,a]];
+    for (const mode of MACHINES) {
+      const out = mode === 'z' ? [a,0,0,b] : [a,b,b,a].map(x=>x/Math.sqrt(2));
+      const t = M.map(row=>row.reduce((z,x,j)=>z+x*out[j],0));
+      const u = N.map(row=>row.reduce((z,x,j)=>z+x*t[j],0));
+      nc.predict(d,mode,'undo').pOut.forEach((x,k)=>close(x,u[k]**2));
+    }
+  }
+  assert.equal(nc.guess.choices[nc.guess.answer], 'No');
 });

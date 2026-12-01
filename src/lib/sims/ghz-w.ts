@@ -5,6 +5,7 @@
 // The tool: Carol measures her qubit in the 0/1 basis or the +/− basis and tells the others her result.
 // Then Alice and Bob both measure in one basis and check if their results match.
 // A +/− measurement is a Hadamard gate, then a 0/1 measurement: result 0 reads as +, result 1 as −.
+import { makeGuess } from '../guess.ts';
 import { c, H, abs, abs2, add, apply1, basis, cnot, conj, measureQubit, mul, probs, scale, sub, type C, type Matrix, type State } from '../quantum.ts';
 
 export type Kind = 'ghz' | 'w';
@@ -222,3 +223,13 @@ export function readout(k: Kind, b: Basis, runs: readonly Run[]): string {
   if (runs.length >= MAX) out.push('The boxes are full. Press Clear to start again.');
   return out.join(' ');
 }
+
+export const guess = makeGuess({
+  question: 'Carol measures a W state in 0/1. How often is Alice and Bob’s remaining pair a Bell pair?',
+  choices: ['1 in 3', '2 in 3', 'Every time'],
+  answer: [1 / 3, 2 / 3, 1].findIndex(p => Math.abs(p - ([0,1] as Bit[]).reduce((t, r) => {
+    const {p, pair} = afterCarol('w', 'Z', r);
+    return t + (link(pair) === 'bell' ? p : 0);
+  }, 0)) < 1e-9),
+  why: 'Select W and measure Carol in 0/1. Outcome 0 leaves a Bell pair, and has probability 2/3.',
+});

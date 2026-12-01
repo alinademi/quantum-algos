@@ -59,7 +59,7 @@ const rows = [
 
   <table>
     <caption class="label">The numbers</caption>
-    <thead><tr><th scope="col"><span class="visually-hidden">Quantity</span></th><th scope="col">Exact</th><th scope="col">From copies</th></tr></thead>
+    <thead><tr><th scope="col"><span class="visually-hidden">Quantity</span></th><th scope="col">Ideal (rounded)</th><th scope="col">From copies (rounded)</th></tr></thead>
     <tbody>
       {rows.map((r) => <tr><th scope="row">{r.name}</th><td data-e={r.key}>{r.exact}</td><td data-m={r.key}></td></tr>)}
       <tr><th scope="row">Bound <span class="ket">|⟨Y⟩|</span></th><td data-e="bound">{fmt(e.bound)}</td><td class="na">not measured</td></tr>

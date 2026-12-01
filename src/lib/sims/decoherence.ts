@@ -1,7 +1,7 @@
 import { makeGuess } from '../guess.ts';
 // Decoherence: the pure math behind the FadingStripes tool. No DOM. Core math comes from ../quantum.ts.
 // Sources: Schlosshauer, Phys. Rep. 831, 1 (2019), arXiv:1911.06282: eqs. (1), (4), (5) and (7), Secs. 2.3, 2.6 and 4.4;
-// Bacciagaluppi, SEP "The Role of Decoherence in Quantum Mechanics" (2025), Sec. 1.
+// Schlosshauer, Rev. Mod. Phys. 76, 1267 (2005), arXiv:quant-ph/0312059, Sec. II.B.
 //
 // The model, a toy version of Zurek's spin model (Schlosshauer Sec. 4.4), with no energy exchange:
 // - The qubit is qubit 0. It starts as |0>, then a Hadamard gate: |+> = (|0> + |1>)/sqrt2.
@@ -32,6 +32,7 @@ export const SHOTS = PHASES.length * PER;
 export type Bit = 0 | 1;
 
 // Float dust: cos(pi/2) is 6e-17, not 0. A chance this close to 0 or 1 is exactly that.
+// This endpoint cleanup is only used for exact trigonometric zeros on the lab's discrete control grid.
 const DUST = 1e-12;
 const clean = (p: number): number => (Math.abs(p) < DUST ? 0 : Math.abs(1 - p) < DUST ? 1 : p);
 
@@ -41,7 +42,7 @@ export const turn = (deg: number): number => deg * RAD;
 /** The overlap one bump leaves between the particle's two states, <0|RY(theta)|0> = cos(theta/2). 180 degrees gives exactly 0. */
 export const perBump = (deg: number): number => (deg >= 180 ? 0 : clean(Math.cos(turn(Math.max(0, deg)) / 2)));
 
-/** The overlap r = <E0|E1> = cos^n(theta/2) after n bumps. No bump: 1. It falls as e^{-n/nd}, Schlosshauer eq. (7) with t in bumps. */
+/** The overlap r = <E0|E1> = cos^n(theta/2) after n bumps. No bump: 1. At 0 < deg < 180 it falls as e^{-n/nd}, Schlosshauer eq. (7) with t in bumps. */
 export const overlap = (n: number, deg: number): number => (n <= 0 ? 1 : perBump(deg) ** n);
 
 /** Bumps that cut the overlap by a factor e: nd = -1/ln cos(theta/2). Infinite for no turn, 0 for a full record. */
@@ -108,10 +109,13 @@ export const eigen = (r: number): [number, number] => [(1 + r) / 2, (1 - r) / 2]
 export const chance0 = (phiDeg: number, r: number): number => clean((1 + r * Math.cos(phiDeg * RAD)) / 2);
 
 /** How far the particles can tell |E0> from |E1>: D = sqrt(1 - r^2), the trace distance of two pure states. */
-export const distinguish = (r: number): number => clean(Math.sqrt(Math.max(0, 1 - r * r)));
+export const distinguish = (r: number): number => Math.sqrt(Math.max(0, (1 - r) * (1 + r)));
 
 /** Best chance that a guess of 0 or 1, made from the particles alone, matches a 0/1 measurement of the qubit made right after the bumps, in place of the phase and second Hadamard: (1 + D)/2 (Helstrom). */
-export const bestGuess = (r: number): number => clean((1 + distinguish(r)) / 2);
+export const bestGuess = (r: number): number => 1 - bestGuessError(r);
+
+/** Stable Helstrom error: rationalize (1 - sqrt(1-r²))/2 to avoid rounding a positive error to zero. */
+export const bestGuessError = (r: number): number => (r * r) / (2 * (1 + distinguish(r)));
 
 // ---- Shots. Each shot keeps one uniform draw u, so changing a setting flips dots instead of re-rolling them.
 
@@ -157,7 +161,9 @@ export const particles = (n: number): string => (n === 0 ? 'no particles' : `${n
 export const stripesText = (r: number): string => percent(r);
 
 /** The particles' record, for the stats line. */
-export const recordText = (r: number): string => (r >= 1 ? 'none (a blind guess, 50%)' : `best guess right ${percent(bestGuess(r))}`);
+const guessPercent = (r: number): string => r > 0 && bestGuessError(r) < 0.0005 ? 'over 99.9%' : percent(bestGuess(r));
+
+export const recordText = (r: number): string => (r >= 1 ? 'none (a blind guess, 50%)' : `best guess right ${guessPercent(r)}`);
 
 /** What was done to the qubit, naming the start state. */
 export function setup(n: number, deg: number, undo: boolean): string {
@@ -174,7 +180,7 @@ export function verdict(n: number, deg: number, undo: boolean): string {
     + 'This works because the qubit and the particles stayed in one quantum state. It needs every particle back, which is hopeless in practice for real surroundings.';
   if (r === 0) return 'The particles hold a full record: a guess made from them alone always matches a 0/1 measurement of the qubit made right after the bumps, in place of the phase and second Hadamard. '
     + 'No stripes are left: at every phase the qubit gives 0 or 1 with equal chance, exactly like a plain coin flip.';
-  return `Stripes left: ${percent(r)}. A best guess of 0 or 1 made from the particles alone would match a 0/1 measurement of the qubit made right after the bumps, in place of the phase and second Hadamard, ${percent(bestGuess(r))} of the time.`
+  return `Stripes left: ${percent(r)}. A best guess of 0 or 1 made from the particles alone would match a 0/1 measurement of the qubit made right after the bumps, in place of the phase and second Hadamard, ${guessPercent(r)} of the time.`
     + (r < 0.01 ? ' The qubit alone now looks almost exactly like a plain coin flip.' : '');
 }
 

@@ -272,3 +272,31 @@ test('Guess and weighted-question counterexample to a distribution-free 8/9 boun
   const index = pairs.indexOf(true);
   assert.equal(ms.sheetRound(ms.BEST_ALICE, ms.BEST_BOB, Math.floor(index / 3), index % 3).won, true);
 });
+
+test('independent projector-overlap oracle: every consistent joint answer has exactly 1/8 probability', () => {
+  // Under two singlets, (A⊗B)-basis joint probabilities equal Tr(P_row P_col)/4.
+  // Orthogonal Pauli products mean only I and the shared cell contribute to the trace.
+  // Enumerate all 64 answer pairs without using wins, product, cellMatrix or shared quantum helpers.
+  for (let x=0;x<3;x++) for(let y=0;y<3;y++) {
+    const wanted=new Map<string,number>();
+    for (let bits=0;bits<64;bits++) {
+      const v=Array.from({length:6},(_,i)=>(bits>>i)&1?-1:1);
+      if (v[0]*v[1]*v[2]===1 && v[3]*v[4]*v[5]===-1 && v[y]===v[3+x]) wanted.set(v.join(','),1/8);
+    }
+    assert.equal(wanted.size,8);
+    const got=ms.quantumBranches(x,y);
+    assert.equal(got.length,8);
+    for (const b of got) {
+      assert.ok(wanted.has(b.values.join(',')));
+      assert.ok(Math.abs(b.p-wanted.get(b.values.join(','))!)<1e-12);
+      wanted.delete(b.values.join(','));
+    }
+    assert.equal(wanted.size,0);
+    for(const u of [0,Number.EPSILON,0.5,1-Number.EPSILON]) {
+      const r=ms.quantumRound(x,y,()=>u);
+      assert.equal(r.alice[0]*r.alice[1]*r.alice[2],1);
+      assert.equal(r.bob[0]*r.bob[1]*r.bob[2],-1);
+      assert.equal(r.alice[y],r.bob[x]);
+    }
+  }
+});

@@ -260,3 +260,18 @@ test('tidy removes float dust only', () => {
   assert.ok(Object.is(ns.tidy(-1e-17), 0));
   assert.equal(ns.tidy(0.123456), 0.123456);
 });
+
+test('Guess and exact Bell joint distribution table; impossible conditionals explicitly rejected', () => {
+  assert.equal(ns.guess.choices[ns.guess.answer],'Still 50/50');
+  const bell=ns.bellPair();
+  for(const a of ['z','x'] as const) for(const b of ['z','x'] as const) {
+    const expected=a===b?[[0.5,0],[0,0.5]]:[[0.25,0.25],[0.25,0.25]];
+    const got=ns.joint(bell,a,b);
+    got.forEach((row,i)=>row.forEach((p,j)=>assert.ok(Math.abs(p-expected[i][j])<1e-12)));
+    for(const u of [0,Number.EPSILON,0.25,0.5,0.75,1-Number.EPSILON]) {
+      const s=ns.shot(bell,a,b,()=>u);
+      assert.ok(expected[s.a!][s.b]>0);
+    }
+  }
+  assert.throws(()=>ns.sameGiven(q.basis(2,0),'z','z'),/impossible outcome/);
+});

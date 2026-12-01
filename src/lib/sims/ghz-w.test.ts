@@ -428,3 +428,34 @@ test('readout: odds before runs; counts, expectations and the lesson after; full
   const many = Array.from({ length: MAX }, (_, i) => run('ghz', 'X', abBasisFor(i), q.rng(i + 1)));
   assert.match(readout('ghz', 'X', many), /The boxes are full/);
 });
+
+test('independent conditional distribution table, including all four outcomes for every state and basis', () => {
+  // Analytic H⊗H on branch amplitude vectors gives these squared amplitudes.
+  const table: [Kind, Basis, Bit, number, number[], number[]][] = [
+    ['ghz','Z',0,1/2,[1,0,0,0],[1/4,1/4,1/4,1/4]],
+    ['ghz','Z',1,1/2,[0,0,0,1],[1/4,1/4,1/4,1/4]],
+    ['ghz','X',0,1/2,[1/2,0,0,1/2],[1/2,0,0,1/2]],
+    ['ghz','X',1,1/2,[1/2,0,0,1/2],[0,1/2,1/2,0]],
+    ['w','Z',0,2/3,[0,1/2,1/2,0],[1/2,0,0,1/2]],
+    ['w','Z',1,1/3,[1,0,0,0],[1/4,1/4,1/4,1/4]],
+    ['w','X',0,1/2,[1/3,1/3,1/3,0],[3/4,1/12,1/12,1/12]],
+    ['w','X',1,1/2,[1/3,1/3,1/3,0],[1/12,1/12,1/12,3/4]],
+  ];
+  for (const [k, cb, r, p, z, x] of table) {
+    const got = afterCarol(k, cb, r);
+    close(got.p,p);
+    for (const [ab,oracle] of [['Z',z],['X',x]] as const) {
+      pairChances(got.pair,ab).forEach((q,i) => close(q,oracle[i]));
+      for (const u of [0, Number.EPSILON, 0.5, 1-Number.EPSILON]) {
+        const result=run(k,cb,ab,()=>u);
+        const row=table.find(([kk,bb,rr]) => kk===k && bb===cb && rr===result.carol)!;
+        assert.ok((ab==='Z'?row[4]:row[5])[2*result.alice+result.bob]>0);
+      }
+    }
+  }
+});
+
+test('Guess uses independently calculated Bell fraction 2/3', async () => {
+  const { guess } = await import('./ghz-w.ts');
+  assert.equal(guess.choices[guess.answer],'2 in 3');
+});

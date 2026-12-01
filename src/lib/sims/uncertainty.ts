@@ -199,13 +199,13 @@ export function noiseText(a: Angles, n: number, kZ: number, kX: number): string 
     : 1 - (sz * sz + sx * sx) > 0.02 ? `the pair from these ${n} copies lands inside the quarter circle, where no state can be`
     : '';
   const why = e.bound === 1 ? ` At ${stateName(a)} a batch can never land above the bound: both exact spreads are already 1, the most a ±1 result can have.` : '';
-  return where ? ` Here ${where}: a batch only estimates the spreads, and more copies come closer to the exact ones.${why}` : '';
+  return where ? ` Here ${where}: a batch only estimates the spreads, and larger independent batches tend to estimate the exact ones more closely.${why}` : '';
 }
 
 /** The exact part of the readout: start state, both spreads, their product and the bound. */
 export function headText(a: Angles): string {
   const e = exact(a);
-  return `${startText(a)}. Exact: ΔZ = ${fmt(e.dZ)} and ΔX = ${fmt(e.dX)}, so ΔZ × ΔX = ${fmt(e.product)}, and Robertson's bound |⟨Y⟩| is ${fmt(e.bound)}.`;
+  return `${startText(a)}. Ideal values (rounded): ΔZ = ${fmt(e.dZ)} and ΔX = ${fmt(e.dX)}, so ΔZ × ΔX = ${fmt(e.product)}, and Robertson's bound |⟨Y⟩| is ${fmt(e.bound)}.`;
 }
 
 /** The readout: what the pictures show, in words. Exact values come from the state; measured ones from the copies. */

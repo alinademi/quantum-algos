@@ -276,16 +276,16 @@ test('shots: a copy gives 1 when its draw is below P(1), so a draw u gives 1 wit
 test('number and ket text', () => {
   assert.equal(te.num(-0.001), '0.00'); assert.equal(te.num(-0.5), '−0.50');
   assert.equal(te.amp(q.c(0.5, -0.5)), '(0.50 − 0.50i)'); assert.equal(te.amp(q.c(0, -0.71)), '−0.71i');
-  assert.equal(te.ketText(te.evolve('0', 90, 0)), '|ψ(t)⟩ = |0⟩');
-  assert.equal(te.ketText(te.evolve('0', 90, 0.5)), '|ψ(t)⟩ = −i|1⟩');
-  assert.equal(te.ketText(te.evolve('0', 0, 1)), '|ψ(t)⟩ = −|0⟩');
-  assert.equal(te.ketText(te.evolve('0', 90, 0.25)), '|ψ(t)⟩ = 0.71|0⟩ − 0.71i|1⟩');
-  assert.equal(te.ketText(te.evolve('+', 0, 0.25)), '|ψ(t)⟩ = (0.50 − 0.50i)|0⟩ + (0.50 + 0.50i)|1⟩');
+  assert.equal(te.ketText(te.evolve('0', 90, 0)), '|ψ(t)⟩ ≈ |0⟩');
+  assert.equal(te.ketText(te.evolve('0', 90, 0.5)), '|ψ(t)⟩ ≈ −i|1⟩');
+  assert.equal(te.ketText(te.evolve('0', 0, 1)), '|ψ(t)⟩ ≈ −|0⟩');
+  assert.equal(te.ketText(te.evolve('0', 90, 0.25)), '|ψ(t)⟩ ≈ 0.71|0⟩ − 0.71i|1⟩');
+  assert.equal(te.ketText(te.evolve('+', 0, 0.25)), '|ψ(t)⟩ ≈ (0.50 − 0.50i)|0⟩ + (0.50 + 0.50i)|1⟩');
 });
 
 test('H, axis, time and energy text', () => {
   assert.equal(te.hText(0), 'H = ½ħω Z'); assert.equal(te.hText(90), 'H = ½ħω X'); assert.equal(te.hText(180), 'H = −½ħω Z');
-  assert.equal(te.hText(45), 'H = ½ħω (0.71 Z + 0.71 X)'); assert.equal(te.hText(120), 'H = ½ħω (−0.50 Z + 0.87 X)');
+  assert.equal(te.hText(45), 'H ≈ ½ħω (0.71 Z + 0.71 X)'); assert.equal(te.hText(120), 'H ≈ ½ħω (−0.50 Z + 0.87 X)');
   assert.equal(te.axisText(37), '37° from Z toward X');
   assert.equal(te.timeText(0.5), '0.50 T'); assert.equal(te.turnedDeg(1.37), 493);
   assert.equal(te.energyText(te.energy('0', 45)), '0.71 × ħω/2'); assert.equal(te.energyText(te.energy('0', 90)), '0');
@@ -293,7 +293,7 @@ test('H, axis, time and energy text', () => {
 
 test('readout: point, odds and shot counts match the sim', () => {
   const s = te.describe('0', 45, 0.5, 'Z', { ones: 40, columns: te.columnsUpTo(0.5) });
-  assert.ok(s.includes('turned 180° around that axis, to (1.00, 0.00, 0.00)'));
+  assert.ok(s.includes('turned about 180° around that axis, to approximately (1.00, 0.00, 0.00)'));
   assert.ok(s.includes('the chance to read 1 is 50% now, and over time it goes between 0% and 50%'));
   assert.ok(s.includes('Of 132 fresh copies (12 at each of 11 times from 0 to 0.50 T), 40 gave 1.'));
   assert.ok(te.describe('0', 90, 1, 'Z').includes('−1 times the start state'));
@@ -309,4 +309,23 @@ test('view is a rotation (lengths and right-handedness kept); sphere points lie 
   const [a, b, c] = v; // det = +1: x × y = z on screen too
   close(a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]), 1);
   for (const p of te.spherePoints(300)) close(Math.hypot(...p), 1);
+});
+
+// Independent answer: exp(-iπX/2)|0⟩ = -i|1⟩.
+test('computed lab guess has the independently derived answer', () => {
+  assert.equal(te.guess.choices[te.guess.answer], '100%');
+});
+
+
+test('continuous clock: nonzero probabilities below the former dust cutoff survive', () => {
+  const t = 1e-8, p = Math.sin(Math.PI * t) ** 2;
+  const tiny = te.evolve('0', 90, 1e-14)[1].im;
+  assert.ok(tiny < 0 && Math.abs(tiny / (-Math.PI * 1e-14) - 1) < 1e-12);
+  for (const near of [t, 0.5 - t, 1 + t]) {
+    const [p0,p1] = te.oddsAt('0', 90, near, 'Z');
+    const small = near === 0.5 - t ? p0 : p1;
+    assert.ok(small > 0, 'a nonzero branch was erased');
+    assert.ok(Math.abs(small / p - 1) < 1e-7);
+  }
+  assert.deepEqual(te.oddsAt('0', 90, 0.5, 'Z'), [0,1]);
 });

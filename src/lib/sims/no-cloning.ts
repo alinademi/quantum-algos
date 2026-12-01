@@ -49,7 +49,7 @@ export function prepare(deg: number): State {
 /** The angle in radians of the RY gate that makes the input. */
 export const radians = (deg: number): number => (deg * Math.PI) / 180;
 
-/** Run a copy machine on any two-qubit state. Both machines are unitary: a CNOT, or H⊗H · CNOT · H⊗I. */
+/** Run a copy machine on the tool’s two-qubit states (whole-degree input grid). Both machines are unitary: a CNOT, or H⊗H · CNOT · H⊗I. */
 export function machine(m: Machine, s: State): State {
   if (m === 'z') return clean(cnot(s, 0, 1, 2));
   const t = cnot(apply1(s, H, 0, 2), 0, 1, 2);
@@ -159,14 +159,14 @@ export const about = (x: number): string => (x >= 10 ? String(Math.round(x)) : S
 
 export const MACHINE_NAMES: Record<Machine, string> = { z: '0/1 copier', x: '+/− copier' };
 
-/** The input as text: "|+⟩ = 0.707|0⟩ + 0.707|1⟩", "|0⟩", or just the ket when it has no name. */
+/** The input as text: "|+⟩ ≈ 0.707|0⟩ + 0.707|1⟩", "|0⟩", or just the ket when it has no name. */
 export function inputText(deg: number, short = false): string {
   const k = ket(prepare(deg)), n = nameOf(deg);
   if (!n || n === k) return k;
-  return short ? n : `${n} = ${k}`;
+  return short ? n : `${n} ≈ ${k}`;
 }
 
-/** "Input: started as 0, turned 90°: |+⟩ = 0.707|0⟩ + 0.707|1⟩." */
+/** "Input: started as 0, turned 90°: |+⟩ ≈ 0.707|0⟩ + 0.707|1⟩." */
 export const startText = (deg: number, short = false): string => `Input: started as 0, turned ${degrees(deg)}: ${inputText(deg, short)}.`;
 
 /** What the machine gives for this input, next to two true copies, and the match. */

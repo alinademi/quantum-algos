@@ -1,3 +1,4 @@
+import { makeGuess } from '../guess.ts';
 // Mixed states: plain odds over quantum states, next to a superposition. Pure math for the ThreeRecipes tool. No DOM.
 // Sources: Aaronson, Introduction to Quantum Information Science, Lecture 6.1 (mixed states, density matrices, and the
 // even mixes of {|0>, |1>} and {|+>, |->} giving the same I/2); Watrous, Understanding Quantum Information and
@@ -115,9 +116,13 @@ export function chanceAlong(r: Recipe, p: number, theta: number, phi: number): n
 }
 
 /** True when recipes a and b give the same odds in test t. */
-export const sameIn = (a: Recipe, b: Recipe, p: number, t: Test): boolean => Math.abs(chance0(a, p, t) - chance0(b, p, t)) < DUST;
+export const sameIn = (a: Recipe, b: Recipe, p: number, t: Test): boolean => {
+  const q = clamp01(p);
+  // Exact equality follows from the three closed forms, including p = 0 or 1.
+  return a === b || t !== 'x' || q === 0 || q === 1 || (a !== 'super' && b !== 'super');
+};
 
-/** Tests whose odds differ for a and b: each one, a gate and then a measurement, can tell them apart given enough shots. */
+/** Tests whose odds differ for a and b: each one, a gate and then a measurement, can statistically distinguish them with increasing confidence using independent shots. */
 export const tellApart = (a: Recipe, b: Recipe, p: number): Test[] => TESTS.filter((t) => !sameIn(a, b, p, t));
 
 /**
@@ -171,7 +176,7 @@ export const TEST_HOW: Record<Test, string> = {
 /** Each test in a few words, for verdicts. */
 const DONE_BY: Record<Test, string> = { z: 'a measurement alone', x: 'a Hadamard gate, then a measurement', y: 'an S† gate and a Hadamard gate, then a measurement' };
 
-/** A chance as a whole percent. A real chance never shows as 0% or 100%: it says "under 1%" or "over 99%". */
+/** A chance as a whole percent on the tool's integer-percent control grid. A real chance never shows as 0% or 100%: it says "under 1%" or "over 99%". */
 export function percent(x: number): string {
   if (x <= DUST) return '0%';
   if (x >= 1 - DUST) return '100%';
@@ -212,7 +217,7 @@ export function recipeText(r: Recipe, p: number): string {
     if (q < DUST) return 'Started as 0, with no gate: |0⟩. At this p it is not a superposition.';
     if (q > 1 - DUST) return `Started as 0, then ${g}: |1⟩. At this p it is not a superposition.`;
     if (isHalf(q)) return `Started as 0, then ${g}: |+⟩ = (|0⟩ + |1⟩)/√2, equal amplitudes for 0 and 1.`;
-    return `Started as 0, then ${g}: ${psiKet(q)}, amplitude ${amp(Math.sqrt(1 - q))} for 0 and ${amp(Math.sqrt(q))} for 1.`;
+    return `Started as 0, then ${g}: ${psiKet(q)}, rounded amplitudes ${amp(Math.sqrt(1 - q))} for 0 and ${amp(Math.sqrt(q))} for 1.`;
   }
   if (r === 'coin01') {
     if (q < DUST) return 'Started as 0, and the coin never calls for the X gate: |0⟩ every time.';
@@ -246,10 +251,10 @@ export function verdict(p: number): string {
   if (!vsA.length && !vsB.length && alike('coin01', 'sign', q)) return `At p = ${percent(q)} all three recipes make ${psiKet(q)}, so no test tells them apart.`;
   for (const t of vsA.filter((t) => vsB.includes(t))) {
     const a = chance0('super', q, t), b = chance0('coin01', q, t);
-    out.push(`The ${TEST_NAME[t]} (${DONE_BY[t]}) tells ${psiKet(q)} from both coins: ${ZERO[t]} comes up with chance ${percent(a)} against ${percent(b)}.`);
+    out.push(`The ${TEST_NAME[t]} (${DONE_BY[t]}) has different ideal odds for ${psiKet(q)} and both coins: ${ZERO[t]} comes up with chance ${percent(a)} against ${percent(b)}.`);
   }
   const blind = TESTS.filter((t) => !vsA.includes(t) && !vsB.includes(t));
-  if (blind.length) out.push(`The ${blind.map((t) => TEST_NAME[t].replace(' test', '')).join(' and ')} test${blind.length > 1 ? 's' : ''} cannot.`);
+  if (blind.length) out.push(`The ${blind.map((t) => TEST_NAME[t].replace(' test', '')).join(' and ')} test${blind.length > 1 ? 's' : ''} give the same ideal odds.`);
   if (alike('coin01', 'sign', q)) out.push('The two coins give the same odds in all three tests, and for one qubit these three fix the odds of every test: no measurement on the qubits tells the two coins apart, when each qubit has its own coin flip.');
   return out.join(' ');
 }
@@ -275,3 +280,10 @@ export function readout(p: number, x: Tally): string {
 
 /** The slider's spoken value. */
 export const valueText = (p: number): string => `${percent(clamp01(p))} chance of 1 in the 0/1 test`;
+
+export const guess = makeGuess({
+  question: 'At p = 50%, what is the chance of + in the +/− test for the coin over the sign?',
+  choices: ['50%', '100%', '0%'],
+  answer: [0.5, 1, 0].findIndex((x) => Math.abs(x - chance0('sign', 0.5, 'x')) < 1e-12),
+  why: 'Set p to 50% and run the +/− test. The coin chooses |+⟩ or |−⟩ with equal chance, so its ideal + chance is 50%.',
+});

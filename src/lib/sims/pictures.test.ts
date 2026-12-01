@@ -296,9 +296,14 @@ test('every readout and slider text names the start state and gives the shared o
   }, some);
   assert.ok(s.readout('x', 'Z', 90, 100).includes('all 100 gave 0'));
   assert.ok(s.readout('x', 'Z', 90, 0).includes('all 100 gave 1'));
-  assert.ok(s.readout('x', 'Z', 90).includes('to |−i⟩') && s.readout('x', 'Z', 90).includes('the other way, to Y'));
+  assert.ok(s.readout('x', 'Z', 90).includes('to |−i⟩') && s.readout('x', 'Z', 90).includes('the other way, to approximately Y'));
   assert.ok(s.readout('x', 'X', 90).includes('conserved'));
   assert.ok(s.readout('h', 'Z', 180).includes('Hadamard gate times −i'));
   assert.ok(s.readout('x', 'Z', 360).includes('global phase'));
   assert.ok(s.readout('x', 'Z', 0).includes('No time has passed'));
+});
+
+// Independent answer: |cos(π/6)|² = 3/4.
+test('computed lab guess has the independently derived answer', () => {
+  assert.equal(s.guess.choices[s.guess.answer], '75% in both');
 });
