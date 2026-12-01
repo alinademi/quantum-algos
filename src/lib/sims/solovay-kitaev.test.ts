@@ -28,3 +28,32 @@ test('phase-normalized BFS agrees with independent exhaustive matrices to length
  walk(I,0);
  for(const [i,target] of targets.entries()){const actual=search(target,11);assert.ok(Math.abs(actual.error-best[i].error)<1e-9);assert.equal(actual.word.length,best[i].length);}
 });
+
+import { c } from '../quantum.ts';
+import { guess } from './solovay-kitaev.ts';
+test('reject invalid shape, data and nonunitary targets before numerical search',()=>{
+ assert.throws(()=>distance([[c(1)]],[[c(1),c(0)]]),/shape/);
+ assert.throws(()=>distance([[c(NaN)]],[[c(1)]]),/finite/);
+ assert.throws(()=>search([[c(1),c(0)],[c(0),c(0)]],4),/unitary/);
+ assert.throws(()=>search([[c(1)]],4),/2×2/);
+ assert.throws(()=>search(I,29),/budget/);
+ assert.throws(()=>convergence(I,5),/offered/);
+});
+test('all 56 menu points match a separate complex-matrix calculation',()=>{
+ type Complex=[number,number];type Mat=Complex[][];
+ const cp=(a:Complex,b:Complex):Complex=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+ const cm=(a:Mat,b:Mat):Mat=>a.map(r=>b[0].map((_,j)=>r.reduce<Complex>((s,x,k)=>{const z=cp(x,b[k][j]);return [s[0]+z[0],s[1]+z[1]]},[0,0])));
+ const h:Mat=[[[Math.SQRT1_2,0],[Math.SQRT1_2,0]],[[Math.SQRT1_2,0],[-Math.SQRT1_2,0]]],t=(s:number):Mat=>[[[1,0],[0,0]],[[0,0],[Math.SQRT1_2,s*Math.SQRT1_2]]],id:Mat=[[[1,0],[0,0]],[[0,0],[1,0]]];
+ for(const axis of ['Y','Z'])for(const angle of [30,60,17,100]){
+  const r=angle*Math.PI/360,co=Math.cos(r),si=Math.sin(r);
+  const target:Mat=axis==='Y'?[[[co,0],[-si,0]],[[si,0],[co,0]]]:[[[co,-si],[0,0]],[[0,0],[co,si]]];
+  let prev=Infinity;
+  for(const x of convergence((axis==='Y'?RY:RZ)(2*r))){
+   const m=x.word.reduce((u,g)=>cm(g==='H'?h:t(g==='T'?1:-1),u),id);
+   const z=m.flat().reduce<Complex>((s,a,i)=>{const p=cp([a[0],-a[1]],target.flat()[i]);return [s[0]+p[0],s[1]+p[1]]},[0,0]);
+   assert.ok(Math.abs(Math.sqrt(Math.max(0,4-2*Math.hypot(...z)))-x.error)<1e-9);
+   assert.ok(x.error<=prev+1e-12);prev=x.error;
+  }
+ }
+ assert.equal(guess.answer,1);
+});

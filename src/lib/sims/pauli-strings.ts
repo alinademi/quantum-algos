@@ -1,7 +1,9 @@
+import { makeGuess } from '../guess.ts';
 import { kron,matMul,scale } from '../quantum.ts';
 import { G,choice,product,sequence,op,row,matrixGap,matrixRows, fidelity, runOps, type Lab } from './gate-lab.ts';
-export const pauli=(s:string)=>[...s].map(x=>G[x]).reduce(kron);
-export const antiCount=(a:string,b:string)=>[...a].filter((x,i)=>x!=='I'&&b[i]!=='I'&&x!==b[i]).length;
+export function validatePauli(s:string){if(!/^[IXYZ]+$/.test(s))throw Error('Expected a nonempty IXYZ Pauli string');}
+export const pauli=(s:string)=>{validatePauli(s);return [...s].map(x=>G[x]).reduce(kron);};
+export const antiCount=(a:string,b:string)=>{validatePauli(a);validatePauli(b);if(a.length!==b.length)throw Error('Pauli lengths must match');return [...a].filter((x,i)=>x!=='I'&&b[i]!=='I'&&x!==b[i]).length;};
 export const lab:Lab={
  controls:[choice('a','String P',['XZI','XXI','XYZ','ZII','YYI','IZZ','ZZI','III']),choice('b','String Q',['ZXI','ZZI','ZII','XXI','YYI','III','XYI','XYZ'])],
  run:v=>{
@@ -11,3 +13,6 @@ export const lab:Lab={
   return s;
  }
 };
+
+const count=lab.run({a:'XZI',b:'ZXI'}).at(-1)!.rows!.find(r=>r.label==='Anticommuting site count')!.value;
+export const guess=makeGuess({question:'How many local minus signs occur for XZI and ZXI?',choices:['0','1','2'],answer:['0','1','2'].indexOf(count),why:'The X/Z and Z/X sites each contribute a minus sign; the two signs cancel.'});

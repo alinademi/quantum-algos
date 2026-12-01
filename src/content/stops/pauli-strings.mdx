@@ -6,28 +6,30 @@ myth:
   truth: "Count sites where both letters are nonidentity and different. The strings anticommute only when that count is odd."
 ---
 import Depth from '../../components/stop/Depth.astro';
+import Guess from '../../components/stop/Guess.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/pauli-strings.ts';
+import { lab, guess } from '../../lib/sims/pauli-strings.ts';
 
 <Depth level="kid">
 
-Imagine a row of three arrows. Each instruction has a mark above each arrow telling you to leave it alone or turn it half a circle around one of three axes. Two rows of instructions can be performed in either order. In this quantum version, when two different active marks meet at a place, reversing their order produces a minus sign. Two such signs cancel, while a single sign remains. Count the mismatched active marks to decide whether the rows commute. The picture breaks because plain arrows do not track quantum signs; these instructions change a wave that can describe linked wires together.
+Imagine a row of three arrows. Each instruction has a mark above each arrow telling you to leave it alone or turn it half a circle around one of three axes. The corresponding single-qubit rotations differ from Pauli matrices by a global phase. Two rows of instructions can be performed in either order. In this quantum version, when two different active marks meet at a place, reversing their order produces a minus sign. Two such signs cancel, while a single sign remains. Count the mismatched active marks to decide whether the rows commute. The picture breaks because plain arrows do not track quantum signs; these instructions change a wave that can describe linked wires together. Weighted sums of these instruction matrices also describe operators beyond individual instructions.
 
 </Depth>
 
 <Depth level="student">
 
-A [Pauli](/learn/pauli/) string assigns one of I, X, Y or Z to every qubit. XZI means X on the first, Z on the second, and identity on the third. This is a [tensor product](/learn/tensor-product/). To swap the order of two strings, count sites having two different letters, neither I. Each gives a minus sign because those local matrices anticommute. Even count: the strings [commute](/learn/commutators/). Odd count: they anticommute. For example XZ and ZX commute because both sites give a sign change; XZ and ZZ anticommute because only the first site gives one. Even when the order gives a minus sign, the two output states differ only by global phase, invisible to measurement alone. Compare both matrix products.
+A [Pauli](/learn/pauli/) string assigns one of I, X, Y or Z to every qubit. XZI means X on the first, Z on the second, and identity on the third. This is a [tensor product](/learn/tensor-product/). To swap the order of two strings, count sites having two different letters, neither I. Each gives a minus sign because those local matrices anticommute. Even count: the strings [commute](/learn/commutators/). Odd count: they anticommute. For example $X\otimes Z$ and $Z\otimes X$ commute because both sites give a sign change; $X\otimes Z$ and $Z\otimes Z$ anticommute because only the first site gives one. Even when the order gives a minus sign, the two output states differ only by global phase, invisible to measurement alone. Compare both matrix products.
 
 </Depth>
 
 <Depth level="engineer">
 
-The $4^n$ strings in $\{I,X,Y,Z\}^{\otimes n}$ satisfy $\operatorname{Tr}(PQ)=2^n\delta_{P,Q}$ and span the complex matrix space. For two strings, $PQ=(-1)^k QP$ with k the number of sites having different nonidentity letters. Each string is Hermitian, unitary and squares to identity. Anticommuting P and Q give outputs differing by global phase −1, so standalone measurement cannot distinguish their order. The distinction matters for commutators and if one product is applied conditionally. Hermitian matrices have real expansion coefficients in this basis.
+The $4^n$ strings in $\{I,X,Y,Z\}^{\otimes n}$ satisfy $\operatorname{Tr}(PQ)=2^n\delta_{P,Q}$ and span the complex matrix space. For two strings, $PQ=(-1)^k QP$ with k the number of sites having different nonidentity letters. Each string is Hermitian, unitary and squares to identity. Anticommuting P and Q give outputs differing by global phase −1, so standalone measurement cannot distinguish their order. The distinction matters for commutators and if one product is applied conditionally. Every operator A has coefficients $\operatorname{Tr}(PA)/2^n$ in this basis; Hermitian A has real coefficients.
 
 </Depth>
 
 <Lab title="Count the sign changes" intro="Choose two strings. Compare their actual matrix products and check the commutation rule." model={["Exact simulation", "Sampled from ideal model"]}>
+  <Guess {...guess} />
   <GateLab id="pauli-strings" lab={lab} />
 </Lab>

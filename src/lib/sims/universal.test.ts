@@ -10,7 +10,9 @@ test('each live decomposition matches the independent target with its stated pha
   const phi=target==='Hadamard'?Math.PI/2:target==='CZ'?0:Math.PI/8;
   for(const a of ['+','0','1','+i'])for(const b of ['0','1','+']){
    const step=last('universal',{target,a,b});state(step.state!.map(z=>q.mul(q.expi(phi),z)),q.matVec(u,g.product(a,b)));
-   assert.equal(step.rows!.find(r=>r.label==='Global phase applied')!.value,phi===0?'1':phi===Math.PI/2?'exp(iπ/2)':'exp(iπ/8)');
+   assert.equal(step.rows!.find(r=>r.label==='Comparison phase (multiplied into built matrix)')!.value,phi===0?'1':phi===Math.PI/2?'exp(iπ/2)':'exp(iπ/8)');
   }
  }
 });
+
+test('guess predicts the independently derived Hadamard probability',async()=>{const {guess}=await import('./universal.ts');assert.equal(guess.choices[guess.answer],'50%');});

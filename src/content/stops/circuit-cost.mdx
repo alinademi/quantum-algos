@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/circuit-cost.ts';
 import CircuitSchedule from '../../components/tools/CircuitSchedule.astro';
 
 <Depth level="kid">
@@ -23,10 +25,11 @@ The width of a [circuit](/learn/circuits/) is the number of qubit wires allocate
 
 <Depth level="engineer">
 
-Width counts all allocated wires, including helpers. Gate count is the number of operations in the chosen basis. CNOT count tracks two-qubit gates, which are often noisier than single-qubit gates; T count and T depth measure expensive magic-state resources in many fault-tolerant architectures. T depth counts sequential layers requiring T or T†, and optimization can reduce it. For a fixed ordered list of nonempty wire sets, assign each gate the earliest layer later than the last layer on any of its wires. The maximum assigned layer is the depth for that dependency ordering and unit-duration model, independent of a deliberately serial schedule. A serial schedule may contain more layers. Commutation-based rewrites can change this value. Hardware duration, connectivity, measurement, classical latency and error are separate costs.
+Width counts all allocated wires, including helpers. Gate count is the number of operations in the chosen basis. CNOT count counts CNOT gates, a proxy for the two-qubit gate count only in a CNOT-based basis. Whether two-qubit gates have higher error depends on the hardware; T count and T depth measure expensive magic-state resources in many fault-tolerant architectures. The T-layer count is the number of layers containing T or T† in a specified schedule; optimized T depth minimizes this over the allowed schedules and rewrites. Earliest-layer scheduling minimizes total depth for the fixed dependency order, not necessarily T-layer count. For a fixed ordered list of nonempty wire sets, assign each gate the earliest layer later than the last layer on any of its wires. The maximum assigned layer (zero for an empty circuit) is the depth for that dependency ordering and unit-duration model, independent of a deliberately serial schedule. A serial schedule may contain more layers. Commutation-based rewrites can change this value. Hardware duration, connectivity, measurement, classical latency and error are separate costs.
 
 </Depth>
 
 <Lab title="Schedule a circuit" intro="Compare a disjoint-wire schedule with a serial schedule and inspect width, depth and gate counts." model="Classical demo" notShown="Physical pulse duration, hardware scheduling constraints or noise; the diagram counts logical gates and ideal layers.">
+  <Guess {...guess} />
   <CircuitSchedule />
 </Lab>

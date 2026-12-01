@@ -18,3 +18,14 @@ test('memory labels retain exact byte counts and use binary units',()=>{
  assert.equal(formatBytes(3200n),'3.125 KiB (3,200 bytes)');
  assert.equal(formatBytes(632n),'632 bytes');
 });
+
+test('all memory menus match independent crossing count and reject invalid requests',async()=>{
+ const {memory,shapes,bondDimension,sampleState}=await import('./classical-simulation.ts');
+ for(const n of [10,20,30,40,50])for(const shape of shapes){
+  const pairs=shape==='Crossed Bell pairs'?Array.from({length:n/2},(_,i)=>[i,i+n/2]):shape==='Neighbor Bell pairs'?Array.from({length:n/2},(_,i)=>[2*i,2*i+1]):[];
+  const ranks=Array.from({length:n+1},(_,k)=>shape==='GHZ'&&k>0&&k<n?2n:2n**BigInt(pairs.filter(([a,b])=>a<k&&b>=k).length));
+  assert.equal(memory(n,shape).mps,Array.from({length:n},(_,k)=>32n*ranks[k]*ranks[k+1]).reduce((a,b)=>a+b,0n));
+  assert.equal(memory(n,shape).bond,Number(ranks[n/2]));
+ }
+ assert.throws(()=>bondDimension(3,1,'Crossed Bell pairs'));assert.throws(()=>bondDimension(4,5,'GHZ'));assert.throws(()=>memory(4,'Unknown'));assert.throws(()=>sampleState('GHZ','Y'));
+});

@@ -26,3 +26,22 @@ test('the three-valued Pauli expectation rule does not extend to arbitrary binar
  const observable=pauli('X').map((r,i)=>r.map((x,j)=>scale(add(x,pauli('Z')[i][j]),1/Math.SQRT2)));
  assert.ok(Math.abs(inner(psi,matVec(observable,psi)).re-1/Math.SQRT2)<1e-12);
 });
+
+import { guess } from './gottesman-knill.ts';
+test('invalid generator sets or observables cannot masquerade as valid stabilizers',()=>{
+ assert.throws(()=>expect([{sign:-1,p:'I'}],'I'),/independent/);
+ assert.throws(()=>expect([{sign:1,p:'Z'}],'XZ'),/Expected/);
+ assert.throws(()=>expect([{sign:1,p:'XI'},{sign:1,p:'ZI'}],'II'),/commute/);
+ assert.throws(()=>expect([{sign:1,p:'ZZ'},{sign:-1,p:'ZZ'}],'II'),/independent/);
+ assert.throws(()=>expect([{sign:0,p:'Z'}],'Z'),/Expected/);
+ assert.throws(()=>expect([{sign:1,p:'Z'}],'A'),/Expected/);
+});
+test('all 48 offered settings agree with analytically known Pauli expectations',()=>{
+ const cases={'GHZ':[0,0,1,1],'Product plus':[0,1,0,1],'Signed example':[-1,0,0,0]};
+ for(const n of [8,16,32,64])for(const [state,expected] of Object.entries(cases))for(const [i,query] of ['Z on first','X on first','Z on first two','All X'].entries()){
+  const steps=lab.run({n:String(n),state,query});const e=expected[i];
+  assert.deepEqual(steps.at(-1)!.distribution!.p,[(1+e)/2,(1-e)/2]);
+  assert.equal(steps[0].rows!.find(r=>r.label==='Generators shown')!.value,'First 8 of '+n);
+ }
+ assert.equal(guess.answer,2);
+});

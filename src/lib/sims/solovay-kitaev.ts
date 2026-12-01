@@ -1,9 +1,11 @@
-import { c, add, mul, conj, abs, sub, scale, expi, type Matrix } from '../quantum.ts';
+import { makeGuess } from '../guess.ts';
+import { RZ, matMul, dagger, c, add, mul, conj, abs, sub, scale, expi, type Matrix } from '../quantum.ts';
 
 
 // Stable phase-insensitive Frobenius distance. Align the global phase before
 // subtracting, rather than subtracting two nearly equal squared norms.
 export function distance(a: Matrix, b: Matrix): number {
+  if(!a.length||!a[0].length||a.length!==b.length||a.some(r=>r.length!==a[0].length)||b.some(r=>r.length!==a[0].length)||[...a.flat(),...b.flat()].some(z=>!Number.isFinite(z.re)||!Number.isFinite(z.im)))throw Error('Expected finite matrices of the same rectangular shape.');
   const af = a.flat(), bf = b.flat();
   const overlap = af.reduce((s,x,i) => add(s,mul(conj(x),bf[i])),c(0));
   const phase = abs(overlap) ? scale(conj(overlap),1/abs(overlap)) : c(1);
@@ -39,6 +41,9 @@ function extend(limit:number) {
   }
 }
 function rotor(target:Matrix):Rotor {
+  if(target.length!==2||target.some(r=>r.length!==2||r.some(z=>!Number.isFinite(z.re)||!Number.isFinite(z.im))))throw Error('Expected a finite 2×2 unitary target.');
+  const check=matMul(dagger(target),target);
+  if(check.some((r,i)=>r.some((z,j)=>abs(sub(z,c(+(i===j))))>1e-10)))throw Error('Expected a unitary target (within 1e−10).');
   const det=sub(mul(target[0][0],target[1][1]),mul(target[0][1],target[1][0]));
   const lift=expi(-Math.atan2(det.im,det.re)/2);
   const a=mul(lift,target[0][0]),b=mul(lift,target[0][1]);
@@ -52,8 +57,8 @@ function rotorDistance(a:Rotor,b:Rotor):number {
 export const budgets=[4,8,12,16,20,24,28];
 export function search(target:Matrix,limit:number){
   if(!Number.isInteger(limit)||limit<0||limit>28) throw new Error('Search budget must be an integer from 0 to 28.');
-  extend(limit);
   const targetQ=rotor(target);
+  extend(limit);
   let index=0,error=rotorDistance(nodes[0].q,targetQ);
   for(let i=1;i<nodes.length&&nodes[i].length<=limit;i++){
     const e=rotorDistance(nodes[i].q,targetQ);
@@ -64,5 +69,8 @@ export function search(target:Matrix,limit:number){
   return {word,error};
 }
 export function convergence(target:Matrix,limit=28) {
+  if(!budgets.includes(limit))throw Error('Convergence limit must be an offered gate budget.');
   return budgets.filter(n=>n<=limit).map(length=>({length,...search(target,length)}));
 }
+
+export const guess=makeGuess({question:'For the RZ(30°) target, which offered budget finds a smaller error?',choices:['4 gates','28 gates','Same error'],answer:(()=>{const target=RZ(Math.PI/6),a=search(target,4).error,b=search(target,28).error;return Math.abs(a-b)<=1e-12?2:a<b?0:1;})(),why:'Choose the Z axis and 30°. The larger budget includes the shorter words and finds a closer approximation in this finite search.'});

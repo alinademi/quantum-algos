@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/gate-teleportation.ts';
+import { lab, guess } from '../../lib/sims/gate-teleportation.ts';
 
 <Depth level="kid">
 
@@ -18,16 +19,17 @@ Imagine a machine that struggles to perform one special instruction on your data
 
 <Depth level="student">
 
-In many error-correcting architectures, [Clifford gates](/learn/clifford-group/) are relatively cheap while T is expensive. Prepare the magic state T|+⟩ offline, often purifying noisy copies by magic-state distillation. Apply CNOT from the data to this helper and measure the helper. Outcome 0 leaves T on the data; outcome 1 leaves T† up to global phase, so apply S to correct it. Both occur with probability 1/2. This is a form of [teleportation](/learn/teleportation/), transferring a desired operation using a resource state and classical feed-forward. It supplies a non-Clifford operation for [universality](/learn/universal/), but does not remove the cost of preparing the resource.
+In many error-correcting architectures, [Clifford gates](/learn/clifford-group/) are relatively cheap while T is expensive. Prepare the magic state T|+⟩ offline, often purifying noisy copies by magic-state distillation. Apply CNOT from the data to this helper and measure the helper. Outcome 0 leaves T on the data; outcome 1 leaves T† up to global phase, so apply S to correct it. Both occur with probability 1/2. This is a form of [teleportation](/learn/teleportation/), transferring a desired operation using a resource state and classical feed-forward. It supplies a non-Clifford operation for [universality](/learn/universal/), but does not remove the cost of preparing the resource. For example, input |+⟩ and result 1 without S give squared fidelity 1/2 to T|+⟩; with S the fidelity is 1. The lab assumes perfect input and helper states and does not model distillation or hardware noise.
 
 </Depth>
 
 <Depth level="engineer">
 
-Write $|\psi\rangle=a|0\rangle+b|1\rangle$ and $\omega=e^{i\pi/4}$. After CNOT, projecting the magic qubit onto 0 gives $(a|0\rangle+\omega b|1\rangle)/\sqrt2$; outcome 1 gives $(\omega a|0\rangle+b|1\rangle)/\sqrt2$. Each has probability 1/2. Since $ST^\dagger=T$, feed-forward yields the target T gate in both branches, up to phase. The resource state is not created by Clifford gates alone. In architectures where logical Clifford operations are relatively cheap, T injection moves the non-Clifford cost into offline preparation and magic-state distillation, as in [Bravyi and Kitaev](https://arxiv.org/abs/quant-ph/0403025). See [Gottesman and Chuang](https://arxiv.org/abs/quant-ph/9908010).
+Write $|\psi\rangle=a|0\rangle+b|1\rangle$ and $\omega=e^{i\pi/4}$. After CNOT, projecting the magic qubit onto 0 gives $(a|0\rangle+\omega b|1\rangle)/\sqrt2$; outcome 1 gives $(\omega a|0\rangle+b|1\rangle)/\sqrt2$. Each has probability 1/2. Since $ST^\dagger=T$, feed-forward yields the target T gate in both branches, up to phase. Starting from stabilizer states, Clifford gates alone cannot create this resource: its Bloch vector (1/√2, 1/√2, 0) is not a pure stabilizer direction. In architectures where logical Clifford operations are relatively cheap, T injection moves the non-Clifford cost into offline preparation and magic-state distillation, when distillation is used, as in [Bravyi and Kitaev](https://arxiv.org/abs/quant-ph/0403025). See the broader gate-teleportation construction of [Gottesman and Chuang](https://arxiv.org/abs/quant-ph/9908010).
 
 </Depth>
 
 <Lab title="Inject a T gate" intro="Toggle the conditional S correction and inspect the squared fidelity |⟨ψ|φ⟩|² of each branch to the desired output." model={["Exact simulation", "Sampled from ideal model"]} notShown="Fault-tolerant resource-state preparation; postselected branch fidelity is squared overlap and branch probabilities are separate.">
+  <Guess {...guess} />
   <GateLab id="gate-teleportation" lab={lab} />
 </Lab>

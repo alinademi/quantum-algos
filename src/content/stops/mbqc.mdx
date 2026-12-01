@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/mbqc.ts';
+import { lab, guess } from '../../lib/sims/mbqc.ts';
 
 <Depth level="kid">
 
@@ -18,18 +19,19 @@ Imagine preparing a big group of linked quantum pieces before the calculation st
 
 <Depth level="student">
 
-Prepare an entangled cluster from |+⟩ states and CZ edges. Measuring the input in an angled basis transfers its rotated state to the next qubit, with a known X byproduct if the result m is 1. Call the first measurement angle α and the intended second angle β. For a second step, an earlier X flips the next angle: use β or −β according to m. Track the final byproducts in a classical record; they need not be physically applied. This [feed-forward](/learn/mid-circuit/) is essential for general non-Clifford angles. A one-dimensional chain implements single-qubit gates, while a universal cluster construction uses a two-dimensional pattern to connect logical wires. [Stabilizers](/learn/stabilizer-states/) describe the ideal cluster resource.
+Prepare an entangled cluster from |+⟩ states and CZ edges. Measuring the input in an equatorial angled basis transfers its rotated state to the next qubit, with a known X byproduct if the result m is 1. Call the first measurement angle α and the intended second angle β. For a second step, an earlier X flips the next angle: use β or −β according to m. Track the final byproducts in a classical record; they need not be physically applied. This [feed-forward](/learn/mid-circuit/) is essential for general non-Clifford angles. For input |0⟩, α=0° and β=45°, with first result 1, using +45° without adaptation leaves fidelity 1/2 after removing the nominal Pauli factors; using −45° yields fidelity 1. A one-dimensional chain implements single-qubit gates, while a universal cluster construction uses a two-dimensional pattern to connect logical wires. [Stabilizers](/learn/stabilizer-states/) describe the ideal cluster resource.
 
 </Depth>
 
 <Depth level="engineer">
 
-For $|\pm_\alpha\rangle=(|0\rangle\pm e^{i\alpha}|1\rangle)/\sqrt2$, the two-site cluster yields $X^m H R_Z(-\alpha)|\psi\rangle$ up to global phase, with equiprobable m. Implement measurement by $R_Z(-\alpha)$, H and Z readout. In a two-step chain with intended angles α and β, choose the second angle $(-1)^m\beta$; then the output is $X^{m_2}Z^m H R_Z(-\beta)H R_Z(-\alpha)|\psi\rangle$ up to phase. Keep these known Pauli byproducts in a classical frame and adjust later measurement angles or final interpretation. The lab removes them mathematically to compare the logical state; physical correction is not necessary. At Clifford angles a wrong sign contributes only a known Pauli, which can also be tracked. Linear chains implement one-qubit gates; universal cluster computation uses a two-dimensional resource with entangling patterns.
+For $|\pm_\alpha\rangle=(|0\rangle\pm e^{i\alpha}|1\rangle)/\sqrt2$, the two-site cluster yields $X^m H R_Z(-\alpha)|\psi\rangle$ up to global phase, with equiprobable m. Implement measurement by $R_Z(-\alpha)$, H and Z readout. In a two-step chain with intended angles α and β, choose the second angle $(-1)^m\beta$; then the output is $X^{m_2}Z^m H R_Z(-\beta)H R_Z(-\alpha)|\psi\rangle$ up to phase. Keep these known Pauli byproducts in a classical frame and adjust later measurement angles or final interpretation. The lab removes the tracked Pauli factors mathematically to compare the resulting state with the target; physical correction is not necessary. Without adaptation at general angles the remaining operation can differ from the target by a non-Pauli rotation, which the nominal frame does not repair. At Clifford angles a wrong sign contributes only a known Pauli, which can also be tracked. Linear chains implement one-qubit gates; universal cluster computation uses a two-dimensional resource with entangling patterns, as in [Raussendorf and Briegel](https://arxiv.org/abs/quant-ph/0010033), Fig. 2.
 
-The resource uses [entanglement](/learn/entanglement/) from CZ bonds, equivalent to a [CNOT](/learn/cnot/) conjugated by H on its target. Each [measurement](/learn/measurement/) removes a site from the useful resource but transfers logical information to its neighbor.
+The resource uses [entanglement](/learn/entanglement/) from CZ bonds, equivalent to a [CNOT](/learn/cnot/) conjugated by H on its target. Each equatorial [measurement](/learn/measurement/) in the chain removes a site while transferring logical information to its neighbor; a computational-basis measurement generally does not transfer an arbitrary input.
 
 </Depth>
 
-<Lab title="Compute by measuring" intro="Choose the input, angles and feed-forward, then compare the logical output in every measurement branch." model={["Exact simulation", "Sampled from ideal model"]} notShown="Resource-state preparation at scale, hardware or fault-tolerant adaptation; conditional branches have their own probabilities and squared fidelity.">
+<Lab title="Compute by measuring" intro="Choose the input, angles and feed-forward, then compare each output with the intended logical state in every measurement branch." model={["Exact simulation", "Sampled from ideal model"]} notShown="Resource-state preparation at scale, two-dimensional entangling patterns, hardware or fault-tolerant adaptation; conditional branches have their own probabilities and squared fidelity.">
+  <Guess {...guess} />
   <GateLab id="mbqc" lab={lab} />
 </Lab>

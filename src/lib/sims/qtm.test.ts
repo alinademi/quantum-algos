@@ -24,3 +24,22 @@ test('head shots remain valid at every position, coin and step count, including 
   p.forEach((x,i)=>{if(x===0)assert.equal(shots[i],0);if(x===1)assert.equal(shots[i],100)});
  }
 });
+
+test('every walk state agrees with integer numerator recurrence, including intermediate coin states',()=>{
+ for(const pos of ['0','1','2','3'])for(const coin of ['0','+','1'])for(const steps of ['1','2','3','4']){
+  let v=Array(8).fill(0),den=coin==='+'?Math.SQRT2:1;
+  if(coin!=='1')v[+pos]=1;if(coin!=='0')v[4+ +pos]=1;
+  const out=lab.run({pos,coin,steps});
+  for(let k=0;k<+steps;k++){
+   const h=v.map((_,i)=>i<4?v[i]+v[i+4]:v[i-4]-v[i]);
+   den*=Math.SQRT2;
+   const shifted=h.map((_,i)=>h[(i&4)|(((i&3)+(i&4?3:1))%4)]);
+   for(const [s,expected] of [[out[2*k+1].state!,h],[out[2*k+2].state!,shifted]] as const){
+    state(s,expected.map(x=>q.c(x/den)));expected.forEach((x,i)=>{if(x===0)assert.equal(q.abs2(s[i]),0);});
+   }
+   v=shifted;
+  }
+ }
+});
+
+test('Guess answer matches the independent derivation',async()=>{const {guess}=await import('./qtm.ts');const assert=(await import('node:assert/strict')).default;assert.equal(guess.answer,3);});

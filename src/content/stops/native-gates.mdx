@@ -7,18 +7,19 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/native-gates.ts';
+import { lab, guess } from '../../lib/sims/native-gates.ts';
 
 <Depth level="kid">
 
-Imagine two workshops with different tools. One can connect pieces by pressing them together, while the other uses a different kind of connection. You give both workshops the same finished-shape instructions, but each must translate them into its own available actions. Two short turns may replace one larger turn, and a connection plus a few local turns may replace a different kind of connection. Both workshops can make the same final transformation even though their lists of tasks differ. The picture breaks because quantum gates change amplitudes and their overall phase may differ without changing the observed results. Real workshops also differ in speed and accuracy.
+Imagine two workshops with different tools. One can connect pieces by pressing them together, while the other uses a different kind of connection. You give both workshops the same finished-shape instructions, but each must translate them into its own available actions. Two short turns may replace one larger turn, and a connection plus a few local turns may replace a different kind of connection. In this lab one workshop uses RZ, SX and CZ quantum gates; the other uses RZ, SX, X and ECR. Both workshops can make the same final transformation even though their lists of tasks differ. The picture breaks because quantum gates change amplitudes and their overall phase may differ without changing the observed results. Real workshops also differ in speed and accuracy.
 
 </Depth>
 
 <Depth level="student">
 
-A device has a set of native gates it can execute directly using calibrated [pulses](/learn/qubit-control/). In one example basis RZ, SX and CZ are available, while another offers RZ, SX, X and ECR. Two SX gates make X; RZ(90°), SX, RZ(90°) make H up to global phase. H on the target around CZ implements [CNOT](/learn/cnot/). ECR, with different local gates, can implement the same CNOT. Try both bases and compare gate counts and matrix error. Any one-qubit gate can be built with Z turns and two SX gates, so either basis plus its entangling gate is universal. These are mathematical illustrations of [two-qubit gate families](/learn/two-qubit-gates/), not calibrated schedules. A [universal](/learn/universal/) native basis can implement other gates exactly or approximately; a compiler uses the particular device's instructions and topology.
+A device has a set of native gates it can execute directly using its control system. Some gates use calibrated [pulses](/learn/qubit-control/); others, such as a virtual Z rotation, can update the drive phase without an added physical pulse. In one example basis RZ, SX and CZ are available, while another offers RZ, SX, X and ECR. Two SX gates make X; RZ(90°), SX, RZ(90°) make H up to global phase. H on the target around CZ implements [CNOT](/learn/cnot/). ECR, with different local gates, can implement the same CNOT. Try both bases and compare gate counts and numerical matrix error after correcting the common global phase. Any one-qubit unitary can be built up to global phase with Z turns and two SX gates, so either basis plus its entangling gate is universal. These are mathematical illustrations of [two-qubit gate families](/learn/two-qubit-gates/), not calibrated schedules. A [universal](/learn/universal/) native basis can implement other gates exactly or approximately; a compiler uses the particular device's instructions and topology.
 
 </Depth>
 
@@ -29,5 +30,6 @@ Here $SX=HSH$, so $SX^2=X$. $R_Z(\pi/2)SX R_Z(\pi/2)=e^{-i\pi/4}H$. Conjugating 
 </Depth>
 
 <Lab title="Translate into a native basis" intro="Choose CNOT or a general one-qubit U; compare native counts and the phase-adjusted matrix error." model={["Exact simulation", "Sampled from ideal model"]} notShown="Live device calibration, noise, pulse timing or hardware-specific routing.">
+  <Guess {...guess} />
   <GateLab id="native-gates" lab={lab} />
 </Lab>

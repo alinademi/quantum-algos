@@ -10,7 +10,7 @@ import { lab } from '../../lib/sims/qubit-routing.ts';
   <canvas aria-hidden="true"></canvas>
   <p data-cost></p>
   <p class="tool-readout" aria-live="polite"></p>
-  <p class="note">This map is a diagram of physical sites and logical wire labels, not measurements or a model of physical movement. Adjacent sites can interact in both directions. The readout gives the exact marginal probability of 1 at each physical site and the matrix check of the full route. No measurement is performed by the routing gates.</p>
+  <p class="note">This map is a diagram of physical sites and logical wire labels, not measurements or a model of physical movement. Adjacent sites can interact in both directions. The readout gives the rounded ideal marginal probability of 1 at each physical site and the matrix check of the full route. No measurement is performed by the routing gates.</p>
 </qce-routing-map>
 <script>
   import { lab,placements,layoutTrace } from '../../lib/sims/qubit-routing.ts';
@@ -36,8 +36,8 @@ import { lab } from '../../lib/sims/qubit-routing.ts';
       };
       const report=(announce:boolean)=>{const rows=trace(),i=+step.value,r=rows[i];$('[data-position]').textContent=i+' / '+(rows.length-1);step.setAttribute('aria-valuetext',i===0?'Initial layout':'Step '+i+': '+r.name);
         const v=values(),initial=[v.start,v.q1,v.q2,v.q3],operation=r.name==='CNOT'?'CNOT from control site '+r.wires[0]+' to target site '+r.wires[1]:r.name+' on sites '+r.wires.join(' and ');
-        if(announce)$('.tool-readout').textContent='Started with logical inputs '+initial.map((x,j)=>'q'+j+' = |'+x+'⟩').join(', ')+', placement '+rows[0].sites.join(', ')+'. '+(i?'After '+operation+': ':'Initial layout: ')+r.sites.map((q,j)=>'site '+j+' holds q'+q+', P(1) '+pct(probability(steps[i].state!,j))).join('; ')+'.';
-        $('[data-cost]').textContent=steps.at(-1)!.rows!.map(x=>x.label+': '+x.value).join(' · ');
+        if(announce)$('.tool-readout').textContent='Started with logical inputs '+initial.map((x,j)=>'q'+j+' = |'+x+'⟩').join(', ')+', placement '+rows[0].sites.join(', ')+'. '+(i?'After '+operation+': ':'Initial layout: ')+r.sites.map((q,j)=>'site '+j+' has logical wire q'+q+', P(1) '+pct(probability(steps[i].state!,j))).join('; ')+'.';
+        $('[data-cost]').textContent='Total route: '+steps.at(-1)!.rows!.map(x=>x.label+': '+x.value).join(' · ');
         draw();
       };
       const reset=()=>{steps=lab.run(values());step.max=String(trace().length-1);step.value='0';report(true);};

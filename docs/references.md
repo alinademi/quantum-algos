@@ -140,6 +140,11 @@ Rules:
 | sheldon-2016-cr | Sheldon et al. | 2016 | Procedure for systematically tuning up cross-talk in the cross-resonance gate | Physical Review A | Paper | Research | 10.1103/PhysRevA.93.060302 | arXiv:1603.04821 | https://arxiv.org/abs/1603.04821 | Fig. 1 |
 | ibm-ecr-convention | IBM | - | ECRGate | Qiskit API reference | Documentation | University | - | - | https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.ECRGate | Matrix convention only |
 | bipm-si-constants | BIPM | - | SI defining constants | BIPM | Standard | University | - | - | https://www.bipm.org/en/measurement-units/si-defining-constants | Exact Boltzmann constant |
+| deutsch-1985-universal | Deutsch | 1985 | Quantum theory, the Church-Turing principle and the universal quantum computer | Proceedings of the Royal Society of London A | Paper | Research | 10.1098/rspa.1985.0070 | - | https://s2.smu.edu/~mitch/class/5383/papers/Deutsch-85-quantum_theory.pdf#page=3 | 1999 typeset copy of 1985 original |
+| shende-2006-synthesis | Shende, Bullock and Markov | 2006 | Synthesis of quantum-logic circuits | IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems | Paper | Research | 10.1109/TCAD.2005.855930 | arXiv:quant-ph/0406176 | https://arxiv.org/abs/quant-ph/0406176 | - |
+| coecke-2011-zx | Coecke and Duncan | 2011 | Interacting quantum observables: categorical algebra and diagrammatics | New Journal of Physics | Paper | Research | 10.1088/1367-2630/13/4/043016 | arXiv:0906.4725 | https://arxiv.org/abs/0906.4725 | - |
+| benioff-1980-computer | Benioff | 1980 | The computer as a physical system: A microscopic quantum mechanical Hamiltonian model of computers as represented by Turing machines | Journal of Statistical Physics | Paper | Research | 10.1007/BF01011339 | - | https://www.researchgate.net/profile/Paul-Benioff/publication/226754042_The_computer_as_a_physical_system_A_microscopic_quantum_mechanical_Hamiltonian_model_of_computers_as_represented_by_Turing_machines/links/55c2360708aeb975673e3dce/The-computer-as-a-physical-system-A-microscopic-quantum-mechanical-Hamiltonian-model-of-computers-as-represented-by-Turing-machines.pdf#page=1 | Sections 5–6, finite classical computations modeled quantum mechanically |
+| mckay-2017-virtual-z | McKay et al. | 2017 | Efficient Z gates for quantum computing | Physical Review A | Paper | Research | 10.1103/PhysRevA.96.022330 | arXiv:1612.00858 | https://arxiv.org/abs/1612.00858 | Section I, Eqs. 10–19 |
 | barenco-1995-elementary | Barenco et al. | 1995 | Elementary gates for quantum computation | Physical Review A | Paper | Research | 10.1103/PhysRevA.52.3457 | arXiv:quant-ph/9503016 | - | - |
 | barker-2025-cswp39 | Barker et al. | 2025 | Considerations for Achieving Crypto Agility: Strategies and Practices | National Institute of Standards and Technology | Standard | University | 10.6028/NIST.CSWP.39 | - | https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.39.pdf | - |
 | barry-2020-nv | Barry et al. | 2020 | Sensitivity optimization for NV-diamond magnetometry | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.92.015004 | arXiv:1903.08176 | - | - |
@@ -402,7 +407,7 @@ Rules:
 | krinner-2019-cryogenic | Krinner et al. | 2019 | Engineering cryogenic setups for 100-qubit scale superconducting circuit systems | EPJ Quantum Technology | Paper | University | 10.1140/epjqt/s40507-019-0072-0 | arXiv:1806.07862 | - | - |
 | kubica-2023-erasure | Kubica et al. | 2023 | Erasure Qubits: Overcoming the T1 Limit in Superconducting Circuits | Physical Review X | Paper | Research | 10.1103/PhysRevX.13.041022 | arXiv:2208.05461 | - | - |
 | kuperberg-2005-dihedral | Kuperberg | 2005 | A Subexponential-Time Quantum Algorithm for the Dihedral Hidden Subgroup Problem | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539703436345 | arXiv:quant-ph/0302112 | https://arxiv.org/abs/quant-ph/0302112 | - |
-| kuperberg-2023-solovay | Kuperberg | 2023 | Breaking the cubic barrier in the Solovay-Kitaev algorithm | arXiv | Paper | Research | - | arXiv:2306.13158 | https://arxiv.org/abs/2306.13158 | - |
+| kuperberg-2023-solovay | Kuperberg | 2023 | Breaking the cubic barrier in the Solovay-Kitaev algorithm | arXiv | Preprint | Research | - | arXiv:2306.13158 | https://arxiv.org/abs/2306.13158v2 | 2023 preprint, 2025 revision |
 | kwiatkowski-2026-rfc10024 | Kwiatkowski et al. | 2026 | Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3 | RFC Editor | Standard | Graduate | 10.17487/RFC10024 | - | https://www.rfc-editor.org/rfc/rfc10024.html | - |
 | lanes-2025-framework | Lanes et al. | 2025 | A Framework for Quantum Advantage | arXiv | Paper | Research | - | arXiv:2506.20658 | https://arxiv.org/abs/2506.20658 | - |
 | larocca-2025-barren | Larocca et al. | 2025 | Barren plateaus in variational quantum computing | Nature Reviews Physics | Review | Graduate | 10.1038/s42254-025-00813-9 | arXiv:2405.00781 | https://arxiv.org/abs/2405.00781 | - |
@@ -1169,33 +1174,36 @@ Rules:
 | quantum-arithmetic | cuccaro-2004-adder | Section 2, Figs. 1–4 | https://arxiv.org/abs/quant-ph/0410184 |
 | quantum-arithmetic | draper-2000-adder | Sections 3 and 5, Fourier-based addition | https://arxiv.org/abs/quant-ph/0008033 |
 | universal | dewolf-notes | Section 2.2, Universality of various sets of elementary gates | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=28 |
-| universal | aaronson-2018-qclec | Section 16.2.2, Quantum Universality | https://www.scottaaronson.com/qclec.pdf#page=128 |
-| universal | childs-notes | Section 1.3, Universal gate sets | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=10 |
+| universal | barenco-1995-elementary | Section VIII, exact synthesis | https://arxiv.org/abs/quant-ph/9503016 |
+| universal | boykin-1999-universal | Section 3 and Appendix B, density of H and T | https://arxiv.org/abs/quant-ph/9906054 |
 | pauli-strings | watrous-2025-understanding | Pauli operations: Pauli operations on multiple qubits | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/pauli-operations-and-observables#pauli-operations-on-multiple-qubits |
 | pauli-strings | dewolf-notes | Section 20.1, Stabilizer states | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=185 |
 | pauli-rotations | whitfield-2011-simulation | Section 4.2, Quantum circuit primitives | https://arxiv.org/abs/1001.3855 |
 | clifford-group | dewolf-notes | Section 20.2, Clifford circuits | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=186 |
 | clifford-group | watrous-2025-understanding | Stabilizer codes: Clifford operations | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes#clifford-operations |
-| clifford-group | aaronson-2018-qclec | Lecture 28, The Stabilizer Formalism | https://www.scottaaronson.com/qclec.pdf#page=249 |
-| clifford-t | dewolf-notes | Section 20.4, T-gates and magic states | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=188 |
+| clifford-group | gottesman-1998-heisenberg | Sections 2–3, Pauli conjugation | https://arxiv.org/abs/quant-ph/9807006 |
+| clifford-t | bravyi-2016-clifford | Section I, equations (2)–(4), task-specific simulation bounds | https://arxiv.org/abs/1601.07601 |
 | clifford-t | childs-notes | Chapter 3, Quantum circuit synthesis over Clifford+T | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=19 |
 | clifford-t | boykin-1999-universal | Proof of universality of Hadamard, T and CNOT | https://arxiv.org/abs/quant-ph/9906054 |
 | circuit-cost | watrous-2025-understanding | Measuring computational cost: Circuit size and depth | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/measuring-computational-cost#circuit-size-and-depth |
 | circuit-cost | watrous-2025-understanding | Measuring computational cost: Assigning costs to different gates | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/measuring-computational-cost#assigning-costs-to-different-gates |
-| native-gates | qiskit-docs | QPU information: Supported instructions | https://quantum.cloud.ibm.com/docs/en/guides/qpu-information#supported-instructions |
-| native-gates | krantz-2019-guide | Section IV.B, Quantum logic gates used in quantum computers | https://arxiv.org/abs/1904.06560 |
+| native-gates | qiskit-docs | QPU information: Supported instructions | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/qpu-information#supported-instructions |
+| native-gates | krantz-2019-guide | Section IV.B and IV.D.2, microwave gates | https://arxiv.org/abs/1904.06560 |
+| native-gates | mckay-2017-virtual-z | Section I, virtual Z frame updates | https://arxiv.org/abs/1612.00858 |
 | transpilation | qiskit-docs | Transpiler stages | https://quantum.cloud.ibm.com/docs/en/guides/transpiler-stages |
-| transpilation | javadiabhari-2024-qiskit | Section III.C, Retargetable transpilation | https://arxiv.org/abs/2405.08810 |
-| circuit-languages | cross-2022-openqasm | Full paper, OpenQASM 3 language and real-time classical control | https://arxiv.org/abs/2104.14722 |
-| circuit-languages | qiskit-docs | Construct circuits | https://quantum.cloud.ibm.com/docs/en/guides/construct-circuits |
+| transpilation | li-2019-sabre | Section IV.B, Algorithm 1, routing heuristic | https://arxiv.org/abs/1809.02573 |
+| transpilation | sivarajah-2020-tket | Compiler architecture and passes | https://arxiv.org/abs/2003.10611 |
+| circuit-languages | cross-2022-openqasm | Sections 4–5, OpenQASM 3 language and control | https://arxiv.org/abs/2104.14722 |
+| circuit-languages | qdk-docs | Introduction to Q# | https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview |
 | circuit-languages | cirq-docs | Circuits | https://quantumai.google/cirq/build/circuits |
-| classical-simulation | dewolf-notes | Section 20.5, Efficient simulation of circuits with few T-gates | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=189 |
-| classical-simulation | markov-2008-tensor | Full paper | https://arxiv.org/abs/quant-ph/0511069 |
-| classical-simulation | aaronson-2004-stabilizer | Full paper | https://arxiv.org/abs/quant-ph/0406196 |
+| classical-simulation | bravyi-2016-clifford | Section I, equations (2)–(4), simulation with T gates | https://arxiv.org/abs/1601.07601 |
+| classical-simulation | markov-2008-tensor | Theorem 4.6, bounded-arity circuit tensor contraction | https://arxiv.org/abs/quant-ph/0511069 |
+| classical-simulation | aaronson-2004-stabilizer | Section III, tableau algorithm | https://arxiv.org/abs/quant-ph/0406196 |
 | decomposition | aaronson-2018-qclec | Section 16.1, Complexity of General Unitaries: Counting Argument | https://www.scottaaronson.com/qclec.pdf#page=124 |
-| decomposition | dewolf-notes | Section 13.1, Most functions need exponentially many gates | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=121 |
-| two-qubit-synthesis | vatan-2004-optimal | Full paper | https://arxiv.org/abs/quant-ph/0308006 |
-| two-qubit-synthesis | vidal-2004-universal | Full paper | https://arxiv.org/abs/quant-ph/0307177 |
+| decomposition | shende-2006-synthesis | Section 1 and appendix A, gate-count bounds | https://arxiv.org/abs/quant-ph/0406176 |
+| decomposition | barenco-1995-elementary | Section VIII, two-level unitary decomposition | https://arxiv.org/abs/quant-ph/9503016 |
+| two-qubit-synthesis | vatan-2004-optimal | Theorems 5–6 and Figs. 6–7 | https://arxiv.org/abs/quant-ph/0308006 |
+| two-qubit-synthesis | vidal-2004-universal | Theorems 1–2, three-CNOT synthesis | https://arxiv.org/abs/quant-ph/0307177 |
 | qubit-routing | qiskit-docs | Transpiler stages: Routing stage | https://quantum.cloud.ibm.com/docs/en/guides/transpiler-stages#routing-stage |
 | qubit-routing | li-2019-sabre | Full paper | https://arxiv.org/abs/1809.02573 |
 | stabilizer-states | dewolf-notes | Section 20.1, Stabilizer states | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=185 |
@@ -1205,14 +1213,15 @@ Rules:
 | gottesman-knill | aaronson-2018-qclec | Section 28.1, The Gottesman-Knill Theorem | https://www.scottaaronson.com/qclec.pdf#page=253 |
 | gottesman-knill | aaronson-2004-stabilizer | Full paper | https://arxiv.org/abs/quant-ph/0406196 |
 | solovay-kitaev | childs-notes | Chapter 2, Efficient universality of quantum circuits | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=15 |
-| solovay-kitaev | kuperberg-2023-solovay | Improved length exponent | https://arxiv.org/abs/2306.13158 |
-| solovay-kitaev | dawson-2005-solovay | Full paper | https://arxiv.org/abs/quant-ph/0505030 |
+| solovay-kitaev | kuperberg-2023-solovay | Theorem 1.1, improved length exponent (2025 revision of 2023 preprint) | https://arxiv.org/abs/2306.13158v2 |
+| solovay-kitaev | dawson-2005-solovay | Sections 3–5, recurrence and commutator construction | https://arxiv.org/abs/quant-ph/0505030 |
 | gate-teleportation | watrous-2025-understanding | Controlling error propagation: Implementing gates with magic states | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/fault-tolerant-quantum-computing/controlling-error-propagation#implementing-gates-with-magic-states |
-| gate-teleportation | dewolf-notes | Section 20.4, T-gates and magic states | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=188 |
+| gate-teleportation | bravyi-2005-magic | Section III, magic states and injection | https://arxiv.org/abs/quant-ph/0403025 |
 | gate-teleportation | gottesman-1999-gate | Full paper | https://arxiv.org/abs/quant-ph/9908010 |
 | zx-calculus | vandewetering-2020-zx | Section 4, The ZX-calculus | https://arxiv.org/abs/2012.13966 |
-| qtm | cuffaro-2024-quantcomp | Section 5.5, The Church-Turing Thesis and Deutsch's Principle | https://plato.stanford.edu/entries/qt-quantcomp/#ChurTuriThesDeutPrin |
-| qtm | cuffaro-2024-quantcomp | Section 1.3, Milestones | https://plato.stanford.edu/entries/qt-quantcomp/#Mile |
+| zx-calculus | coecke-2011-zx | Sections 6–7, spider theorem and phases | https://arxiv.org/abs/0906.4725 |
+| qtm | deutsch-1985-universal | Section 2, quantum computer model | https://s2.smu.edu/~mitch/class/5383/papers/Deutsch-85-quantum_theory.pdf#page=3 |
+| qtm | yao-1993-circuit | Theorems 2–3 and section 6, circuit simulation | https://www.cs.miami.edu/home/burt/learning/csc595.251/focs-93-34th-yao-Quantum_circuit_complexity.pdf#page=3 |
 | qtm | bernstein-1997-complexity | Introduction, polynomial simulation overhead and circuit equivalence | https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=3 |
 | mbqc | dewolf-notes | Section 20.6, One-way quantum computing | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=190 |
 | mbqc | briegel-2009-mbqc | Full review | https://arxiv.org/abs/0910.1116 |

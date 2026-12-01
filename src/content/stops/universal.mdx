@@ -6,10 +6,12 @@ myth:
   truth: "There are only countably many finite words, but uncountably many inequivalent unitaries. Approximate universality is enough."
 ---
 import Depth from '../../components/stop/Depth.astro';
+import Guess from '../../components/stop/Guess.astro';
 import Lab from '../../components/stop/Lab.astro';
 import ApproximationSearch from '../../components/tools/ApproximationSearch.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/universal.ts';
+import { guess as searchGuess } from '../../lib/sims/solovay-kitaev.ts';
+import { lab, guess } from '../../lib/sims/universal.ts';
 
 <Depth level="kid">
 
@@ -19,22 +21,24 @@ Imagine building machines from a box of parts. With parts that can turn by any a
 
 <Depth level="student">
 
-Arbitrary [one-qubit rotations](/learn/rotations/) plus [CNOT](/learn/cnot/) build any finite-qubit unitary up to global phase. For example H is a Y rotation after a Z half-turn, and CZ is H on the target before and after CNOT. A finite set like [H](/learn/hadamard/), T and CNOT is approximately universal: for any positive error tolerance it can approximate the target. It cannot exactly represent every possible gate because there are only countably many finite words. Try the approximation ladder below and compare the errors at different budgets. [Solovay-Kitaev](/learn/solovay-kitaev/) explains how a suitable alphabet reaches arbitrarily high precision with polylogarithmic length.
+Arbitrary [one-qubit rotations](/learn/rotations/) plus [CNOT](/learn/cnot/) build any finite-qubit unitary up to global phase. For example H is a quarter-turn about Y after a half-turn about Z, up to global phase, and CZ is H on the target before and after CNOT. A finite set like [H](/learn/hadamard/), T and CNOT is approximately universal: for any positive error tolerance it can approximate the target. It cannot exactly represent every possible gate because there are only countably many finite words. Try the approximation ladder below and compare the errors at different budgets. [Solovay-Kitaev](/learn/solovay-kitaev/) explains how a suitable alphabet reaches arbitrarily high precision with polylogarithmic length.
 
 </Depth>
 
 <Depth level="engineer">
 
-Single-qubit gates plus CNOT can synthesize any finite-dimensional qubit unitary up to global phase ([Barenco et al.](https://arxiv.org/abs/quant-ph/9503016)). H, T and CNOT generate a dense family up to global phase. One example is $R_Y(\pi/2)R_Z(\pi)=-iH$; another is CZ from conjugating CNOT by H on the target. For a circuit of m ideal unitaries, replace each by a unitary within operator-norm error $\epsilon/m$ after aligning its global phase. A telescoping expansion of the product, using unitary norm 1, bounds the total error by ε. [Solovay-Kitaev](/learn/solovay-kitaev/) gives polylogarithmic overhead in inverse precision for a suitable inverse-closed dense set at fixed dimension. Universality does not guarantee short circuits: almost all n-qubit unitaries require exponentially many one- and two-qubit gates for exact synthesis, by the parameter count in [decomposition](/learn/decomposition/).
+Single-qubit gates plus CNOT can synthesize any finite-dimensional qubit unitary up to global phase ([Barenco et al.](https://arxiv.org/abs/quant-ph/9503016)). H, T and CNOT generate a dense family up to global phase ([Boykin et al.](https://arxiv.org/abs/quant-ph/9906054)). One example is $R_Y(\pi/2)R_Z(\pi)=-iH$; another is CZ from conjugating CNOT by H on the target. For a circuit of m ideal unitaries, replace each by a unitary within operator-norm error $\epsilon/m$ after aligning its global phase. A telescoping expansion of the product, using unitary norm 1, bounds the total error by ε. [Solovay-Kitaev](/learn/solovay-kitaev/) gives polylogarithmic overhead in inverse precision for a suitable finite inverse-closed set generating a dense subgroup of SU(d), at fixed dimension (after removal of global phases). Universality does not guarantee short circuits: almost all n-qubit unitaries require exponentially many continuously parameterized one- and two-qubit gates for exact synthesis with arbitrary wire connectivity, no ancillas, by the parameter count in [decomposition](/learn/decomposition/).
 
 The T [phase gate](/learn/phase-gates/) supplies the extra non-Clifford rotation.
 
 </Depth>
 
-<Lab title="Build gates from a small alphabet" intro="Choose a target and check the decomposition on all matrix entries, with the stated global phase." model={["Exact simulation", "Sampled from ideal model"]} notShown="A general synthesis algorithm or hardware; selected exact gate identities only.">
+<Lab title="Build gates from a small alphabet" intro="Choose a target and check the decomposition on all matrix entries, by aligning the stated comparison phase; the displayed circuit state is unadjusted." model={["Exact simulation", "Sampled from ideal model"]} notShown="A general synthesis algorithm or hardware; selected exact gate identities only.">
+  <Guess {...guess} />
   <GateLab id="universal" lab={lab} />
 </Lab>
 
-<Lab title="Approximate with a finite alphabet" intro="Increase the gate budget and compare the best errors." model="Classical demo" notShown="A general finite-gate synthesis algorithm; this is a bounded classical enumeration.">
+<Lab title="Approximate with a finite alphabet" intro="Increase the gate budget and compare the best-found phase-aligned Frobenius errors, not the operator-norm bound above." model="Classical demo" notShown="A general finite-gate synthesis algorithm; this is a bounded classical enumeration.">
+  <Guess {...searchGuess} />
   <ApproximationSearch />
 </Lab>

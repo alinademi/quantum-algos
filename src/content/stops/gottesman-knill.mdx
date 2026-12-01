@@ -1,39 +1,41 @@
 ---
 description: "Learn why some entangled quantum circuits can be simulated using a short list of rules instead of a vast state vector."
-answer: "The Gottesman–Knill theorem provides efficient classical simulation of stabilizer circuits built using stabilizer preparations, Clifford gates, Pauli measurements and appropriate classical feed-forward."
+answer: "The Gottesman–Knill theorem provides efficient classical simulation of stabilizer circuits built using stabilizer preparations, Clifford gates, Pauli measurements and polynomial-time classical feed-forward, in time polynomial in qubits and circuit length."
 myth:
   claim: "Any circuit that creates entanglement is hard for a classical computer to simulate."
   truth: "Clifford circuits can create extensive entanglement while retaining an efficient stabilizer description."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/gottesman-knill.ts';
+import { lab, guess } from '../../lib/sims/gottesman-knill.ts';
 
 <Depth level="kid">
 
 Imagine a long row of light switches. Instead of writing down every possible row, you write rules like "this light and that light always agree". A small list of rules can tell you a great deal about a very large row. Now suppose you can rearrange the switches in ways that turn each rule into another rule of the same kind. You never need the giant list.
 
-Some quantum experiments work like that. A normal computer can predict their answers quickly even when the qubits are linked. The picture breaks because the real rules describe quantum measurements, not hidden values of every switch. Other quantum operations break the useful pattern.
+Some quantum experiments work like that. A normal computer can sample their answers quickly (not know individual random results in advance) even when the qubits are linked. The picture breaks because the real rules describe quantum measurements, not hidden values of every switch. Some allowed measurements change the rules, and their results can guide the next operation. Other quantum operations can break the useful pattern.
 
 </Depth>
 
 <Depth level="student">
 
-A circuit made of Clifford gates and Pauli measurements, starting in a [stabilizer state](/learn/stabilizer-states/), can be sampled efficiently on a normal computer. This is the Gottesman–Knill theorem. Update the short list of signed Pauli rules after each gate. To measure a Hermitian Pauli string Q, check whether +Q or −Q is a rule obtained by multiplying the rules together. The respective expectations are +1 and −1: the answer is certain. Otherwise the expectation is zero, giving each sign with equal chance. This rule is specific to Pauli strings: on |0⟩ the non-Pauli observable (X + Z)/√2 has expectation 1/√2, not zero.
+A circuit made of Clifford gates and Pauli measurements, starting in a pure [stabilizer state](/learn/stabilizer-states/), can be sampled efficiently on a normal computer, with polynomial-time classical feed-forward. This is the Gottesman–Knill theorem. Update the short list of signed Pauli rules after each gate. To measure a Hermitian Pauli string Q, check whether +Q or −Q is a rule obtained by multiplying the rules together. The respective expectations are +1 and −1: the answer is certain. Otherwise the expectation is zero, giving each sign with equal chance. This rule is specific to Pauli strings: on |0⟩ the non-Pauli observable (X + Z)/√2 has expectation 1/√2, not zero.
 
-For 64 qubits, store 64 rules of 128 bits each plus signs rather than 2⁶⁴ complex amplitudes. Adding T supplies a universal set, and the theorem no longer guarantees efficient simulation.
+For 64 qubits, store 64 rules of 128 bits each plus signs rather than 2⁶⁴ complex amplitudes. Adding T to the full Clifford gate set (including entangling gates) supplies an approximately universal set, and the theorem no longer guarantees efficient simulation.
 
 </Depth>
 
 <Depth level="engineer">
 
-A pure stabilizer state has $n$ independent signed Pauli generators, whose products form $S$. Represent them by binary X and Z components and signs. Clifford conjugation updates these in polynomial time, and Pauli measurements update the generators and can feed classical results forward. For Hermitian Pauli Q, the expectation is $+1$ if $Q\in S$, $-1$ if $-Q\in S$, and zero otherwise. The odds of $+1$ and $-1$ are $(1+E)/2$ and $(1-E)/2$.
+A pure stabilizer state has $n$ independent signed Pauli generators, whose products form $S$, excluding −I. Represent them by binary X and Z components and signs. Clifford conjugation updates these in polynomial time, and Pauli measurements update the generators and can feed classical results forward. For Hermitian Pauli Q, the expectation is $+1$ if $Q\in S$, $-1$ if $-Q\in S$, and zero otherwise. The odds of $+1$ and $-1$ are $(1+E)/2$ and $(1-E)/2$. If the result is random, choose one generator that anticommutes with Q, multiply other anticommuting generators by it, then replace the chosen generator by the observed signed Q. The new rules specify the conditional state; a deterministic result leaves them unchanged.
 
 The lab uses binary elimination with sign tracking to test group membership before a single selected measurement. It illustrates the [classical simulation](/learn/classical-simulation/) of stabilizer circuits, not a full dynamic simulator. Adding T to [Clifford gates](/learn/clifford-group/) gives an approximately [universal set](/learn/universal/); Gottesman–Knill no longer covers arbitrary such circuits (some remain easy). See [binary arithmetic](/learn/gf2/) and [Aaronson and Gottesman](https://arxiv.org/abs/quant-ph/0406196).
 
 </Depth>
 
-<Lab title="Measure up to 64 stabilizer qubits" intro="Choose a preparation and Pauli observable; compare signed measurement odds with the dense amplitude count." model={["Exact simulation", "Sampled from ideal model"]} notShown="General non-Clifford simulation or measured speed; the generator storage and dense size comparison assumes stabilizer operations.">
+<Lab title="Measure up to 64 stabilizer qubits" intro="Choose a preparation and Pauli observable; compare signed measurement odds with the dense amplitude count." model={["Exact simulation", "Sampled from ideal model"]} notShown="Sequential measurements, post-measurement updates, classical feed-forward, general non-Clifford simulation or measured speed; the generator storage and dense size comparison assumes stabilizer operations.">
+  <Guess {...guess} />
   <GateLab id="gottesman-knill" lab={lab} />
 </Lab>

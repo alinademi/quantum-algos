@@ -23,3 +23,28 @@ test('literal edited programs parse in each language and produce the same asymme
  assert.throws(()=>parseStatements('Qiskit (Python)','qc.x(2)'));
  assert.throws(()=>parseStatements('Q#',Array(13).fill('H(q[0]);').join('\n')));
 });
+
+test('all short supported programs round-trip with an independent integer-amplitude oracle',async()=>{
+ const {gateStatement,compileStatements,parseStatements,renderCode,programOps}=await import('./circuit-languages.ts');
+ const g=await import('./gate-lab.ts');
+ const choices=[...['H','X','Z'].flatMap(n=>[g.gate(n,0),g.gate(n,1)]),g.cx(0,1),g.cx(1,0)];
+ for(const language of Object.keys(code)){
+  function check(ops:typeof choices){
+   let nums=[1,0,0,0],h=0;
+   for(const {name,wires:[a,b]} of ops){const mask=2>>a;
+    if(name==='H'){h++;nums=nums.map((v,i)=>i&mask?nums[i^mask]-v:v+nums[i^mask]);}
+    else if(name==='X')nums=nums.map((_,i)=>nums[i^mask]);
+    else if(name==='Z')nums=nums.map((v,i)=>i&mask?-v:v);
+    else nums=nums.map((v,i)=>i&mask?nums[i^(2>>b)]:v);
+   }
+   const r=compileStatements(language,ops.map(o=>gateStatement(language,o)).join('\n'));
+   state(r.state,nums.map(v=>q.c(v/Math.pow(Math.SQRT2,h))));
+   assert.deepEqual(r.ops.map(o=>[o.name,o.wires]),ops.map(o=>[o.name,o.wires]));
+   assert.equal(r.code,renderCode(language,ops));if(ops.length<3)for(const o of choices)check([...ops,o]);
+  }check([]);
+ }
+ assert.throws(()=>parseStatements('Unknown',''));
+ assert.throws(()=>programOps('Unknown'));
+ assert.throws(()=>gateStatement('Q#',g.gate('T')));
+ assert.throws(()=>gateStatement('Q#',g.cx(0,0)));
+});

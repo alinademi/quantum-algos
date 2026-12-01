@@ -3,33 +3,35 @@ description: "Conjugate Pauli strings by H, S and CNOT and see why T lies outsid
 answer: "Clifford gates map Pauli strings under conjugation to Pauli strings, possibly with a minus sign."
 myth:
   claim: "Clifford circuits cannot create entanglement."
-  truth: "H and CNOT create Bell states using only Clifford gates, yet stabilizer simulation remains efficient."
+  truth: "H and CNOT create Bell states using only Clifford gates, yet stabilizer circuits remain efficiently simulable on stabilizer inputs with Pauli measurements."
 ---
 import Depth from '../../components/stop/Depth.astro';
+import Guess from '../../components/stop/Guess.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/clifford-group.ts';
+import { lab, guess } from '../../lib/sims/clifford-group.ts';
 
 <Depth level="kid">
 
-Imagine a toolkit that changes a fixed set of direction markings without inventing any new kinds of mark. One tool exchanges two directions; another sends one direction to a different direction with a possible sign change. A tool connecting two pieces can spread a mark across them. By combining these tools you still get only markings of the same kind, even when the pieces become linked. A different tool turns a marking partway between two directions, which breaks that rule. The picture breaks because these marks represent mathematical operations, not just arrows. The limited toolkit is important because its behavior can be tracked efficiently even for linked qubits.
+Imagine a toolkit that changes a fixed set of direction markings without inventing any new kinds of mark. One tool exchanges two directions; another sends one direction to a different direction with a possible sign change. A tool connecting two pieces can spread a mark across them. By combining these tools you still get only markings of the same kind, even when the pieces become linked. A different tool turns a marking partway between two directions, which breaks that rule. The picture breaks because these marks represent mathematical operations, not just arrows. The limited toolkit is important because its behavior can be tracked efficiently even for linked qubits when starting with stabilizer states and measuring Pauli operators.
 
 </Depth>
 
 <Depth level="student">
 
-Clifford gates map [Pauli strings](/learn/pauli-strings/) to signed Pauli strings when conjugating them: apply the gate backward, then the Pauli, then the gate forward. [H](/learn/hadamard/) exchanges X and Z and sends Y to −Y. S sends X to Y and Y to −X. [CNOT](/learn/cnot/) spreads X on the control to XX and Z on the target to ZZ. H, S and CNOT generate all Clifford operations up to global phase. T is outside this set: it sends X halfway between X and Y rather than to one signed Pauli. Although Clifford circuits can entangle qubits into Bell states, the signed-Pauli rule makes an important class of circuits [efficient to simulate](/learn/gottesman-knill/).
+Clifford gates map [Pauli strings](/learn/pauli-strings/) to signed Pauli strings when conjugating them: apply the gate backward, then the Pauli, then the gate forward. [H](/learn/hadamard/) exchanges X and Z and sends Y to −Y. S sends X to Y and Y to −X. [CNOT](/learn/cnot/) spreads X on the control to XX and Z on the target to ZZ. H, S and CNOT generate all Clifford operations up to global phase. T is outside this set: it sends X halfway between X and Y rather than to one signed Pauli. Although Clifford circuits can entangle qubits into Bell states, the signed-Pauli rule makes circuits on stabilizer inputs with Pauli measurements and efficient classical feedback [efficient to simulate](/learn/gottesman-knill/).
 
 </Depth>
 
 <Depth level="engineer">
 
-The Clifford group is the normalizer of the n-qubit Pauli group: $UPU^\dagger$ is Pauli for every Pauli P. H, S and CNOT generate it up to global phase. For example $TXT^\dagger=(X+Y)/\sqrt2$ is not a Pauli. This conjugation closure enables tracking stabilizers without an exponential state vector, but Clifford gates can still create entanglement.
+The Clifford group is the normalizer of the n-qubit Pauli group $\{\pm1,\pm i\}\cdot\{I,X,Y,Z\}^{\otimes n}$: $UPU^\dagger$ is Pauli for every Pauli P. H, S and CNOT generate it up to global phase. For example $TXT^\dagger=(X+Y)/\sqrt2$ is not a Pauli. For Hermitian Pauli strings only a real sign can occur. On stabilizer inputs, conjugation closure enables tracking stabilizers without an exponential state vector, including Pauli measurements and efficient classical feedback, but Clifford gates can still create entanglement.
 
 For the [phase gate](/learn/phase-gates/) S, conjugation maps X to Y, Y to −X and Z to Z. Compare this with H: X maps to Z, Y to −Y and Z to X. These signed [Pauli strings](/learn/pauli-strings/) are what a stabilizer simulator tracks.
 
 </Depth>
 
 <Lab title="Check conjugation" intro="From 00, prepare a Bell pair. Choose T and XI to see the non-Pauli matrix, then inspect the mappings of all 16 strings." model={["Exact simulation", "Sampled from ideal model"]} notShown="A scalable classical stabilizer-tableau simulator or its runtime; the small lab evolves state vectors and checks Pauli conjugation.">
+  <Guess {...guess} />
   <GateLab id="clifford-group" lab={lab} />
 </Lab>

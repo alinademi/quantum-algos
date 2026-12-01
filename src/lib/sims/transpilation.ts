@@ -1,3 +1,4 @@
+import { makeGuess } from '../guess.ts';
 import { choice,product,gate,cx,sequence,swap,fullMatrix,matrixGap,row,details,type Lab,type Op } from './gate-lab.ts';
 import { nativeH,nativeCX } from './native-gates.ts';
 import { layers } from './circuit-cost.ts';
@@ -35,9 +36,12 @@ export const lab:Lab={
     details('Optimize','Cancel identical adjacent CNOTs if requested.',[row('Canceled logical gates',original.length-logical.length),...describe(logical)]),
     details('Place logical qubits','Choose the initial map to physical sites before inserting any routing gates.',placement.map((site,q)=>row('Logical q'+q,'Site '+site))),
     ...routedSteps,
-    details('Translate','The listed wire numbers now denote physical sites. Expand SWAPs into CNOTs, then translate into the example RZ, SX, CZ basis.',describe(native)),
+    details('Translate','The listed wire numbers now denote physical sites. Expand SWAPs into CNOTs, then translate into the example RZ, SX, CZ basis.',native.map((o,i)=>row('Gate '+(i+1),o.name+' on '+o.wires.join(', ')+'; layer '+schedule[i]))),
     details('Schedule and verify','Count ideal layers on disjoint wires. The global phase of the native decomposition is accounted for.',[
-      row('Original logical gates',original.length),row('Inserted SWAPs',routed.filter(o=>o.name==='SWAP').length),row('Routed gates',routed.length),row('CNOTs after SWAP decomposition',cnots),row('Native operations',native.length),row('Native depth',Math.max(...schedule)),row('Routed matrix gap',matrixGap(ref,fullMatrix(3,routed))),row('Native phase-adjusted matrix gap',matrixGap(ref,fullMatrix(3,native).map(r=>r.map(x=>mul(expi(phase),x)))))])
+      row('Original logical gates',original.length),row('Inserted SWAPs',routed.filter(o=>o.name==='SWAP').length),row('Routed gates',routed.length),row('CNOTs after SWAP decomposition',cnots),row('Native operations',native.length),row('Native depth',Math.max(...schedule)),row('Routed matrix gap',matrixGap(ref,fullMatrix(3,routed)).toExponential(2)),row('Native phase-adjusted matrix gap',matrixGap(ref,fullMatrix(3,native).map(r=>r.map(x=>mul(expi(phase),x)))).toExponential(2))])
   ];
  }
 };
+
+const swaps=lab.run({opt:'Yes',placement:'q0 q2 q1',start:'0'}).at(-1)!.rows!.find(r=>r.label==='Inserted SWAPs')!.value;
+export const guess=makeGuess({question:'With cancellation on and placement q0 q2 q1, how many SWAPs are needed?',choices:['0','1','2'],answer:['0','1','2'].indexOf(swaps),why:'Choose Yes and q0 q2 q1. Logical q0 and q2 occupy neighboring sites, so no SWAP is required; straight placement needs two.'});

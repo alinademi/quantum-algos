@@ -7,8 +7,9 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import GateLab from '../../components/tools/GateLab.astro';
-import { lab } from '../../lib/sims/clifford-t.ts';
+import { lab, guess } from '../../lib/sims/clifford-t.ts';
 
 <Depth level="kid">
 
@@ -18,16 +19,17 @@ Imagine drawing shapes with a set of tools that only make quarter turns, togethe
 
 <Depth level="student">
 
-The T gate is a [phase gate](/learn/phase-gates/) of 45°. Two T gates give S, four give Z, and eight give I; T† reverses T. Combining [Clifford gates](/learn/clifford-group/) and T gives an approximately [universal gate set](/learn/universal/), able to approximate any finite-qubit unitary up to global phase. In many fault-tolerant designs T gates need costly resources, so engineers count T and T† separately from Clifford operations. They also count T depth, the number of sequential layers of T gates. Raw T symbols may overstate cost: adjacent powers can be merged into Clifford gates, sometimes removing every T. The lab compares raw and simplified counts.
+The T gate is a [phase gate](/learn/phase-gates/) of 45°. Two T gates give S, four give Z, and eight give I; T† reverses T. Combining [Clifford gates](/learn/clifford-group/) and T gives an approximately [universal gate set](/learn/universal/), able to approximate any finite-qubit unitary up to global phase. In many fault-tolerant designs T gates need costly resources, so engineers count T and T† separately from Clifford operations. They also count T depth, the number of sequential layers containing T or T† in a specified schedule; optimization can reduce that count. Raw T symbols may overstate cost: adjacent powers can be merged into Clifford gates, sometimes removing every T. The lab compares raw and simplified counts.
 
 </Depth>
 
 <Depth level="engineer">
 
-T is $\operatorname{diag}(1,e^{i\pi/4})$ and is non-Clifford: $TXT^\dagger=(X+Y)/\sqrt2$. For fixed n, the Clifford group modulo global phase is finite and its stabilizer circuits are efficiently simulated by [Gottesman-Knill](/learn/gottesman-knill/). Adding T gives access to rotations about distinct axes by angles that are irrational multiples of $2\pi$: for example, the Bloch rotation of THTH has half-angle cosine $\cos^2(\pi/8)$. Together these rotations give a dense single-qubit set ([Boykin et al.](https://arxiv.org/abs/quant-ph/9906054)); adding CNOT gives universality up to global phase. [Solovay-Kitaev](/learn/solovay-kitaev/) explains approximation. For fixed precision, [Bravyi-Gosset](https://arxiv.org/abs/1601.07601) gives simulation algorithms polynomial in circuit size and exponential in T count. Fault-tolerant resource estimates often count T gates and T depth because a logical T can require expensive magic-state resources in common error-correcting architectures. These are architecture-dependent costs, and syntactic T count may overestimate a simplified circuit.
+T is $\operatorname{diag}(1,e^{i\pi/4})$ and is non-Clifford: $TXT^\dagger=(X+Y)/\sqrt2$. For fixed n, the Clifford group modulo global phase is finite and circuits with stabilizer inputs, Clifford gates and Pauli measurements are efficiently simulated by [Gottesman-Knill](/learn/gottesman-knill/). Adding T gives access to rotations about distinct axes by angles that are irrational multiples of $2\pi$: for example, the Bloch rotation of THTH has half-angle cosine $\cos^2(\pi/8)$. Together these rotations give a dense single-qubit set ([Boykin et al.](https://arxiv.org/abs/quant-ph/9906054)); adding CNOT gives universality up to global phase. [Solovay-Kitaev](/learn/solovay-kitaev/) explains approximation. For circuits starting in the all-zero basis state with terminal computational-basis measurements, [Bravyi-Gosset](https://arxiv.org/abs/1601.07601) gives classical algorithms for estimating output probabilities to fixed relative error and failure probability, and for sampling to fixed distribution error. Their upper bounds are polynomial in circuit size and exponential in T count, not a hardness lower bound. Fault-tolerant resource estimates often count T gates and T depth because a logical T can require expensive magic-state resources in common error-correcting architectures. These are architecture-dependent costs, and syntactic T count may overestimate a simplified circuit.
 
 </Depth>
 
 <Lab title="Combine T gates" intro="Start in |+⟩ and apply T to leave the six pure stabilizer states; then compare raw and merged T counts." model={["Exact simulation", "Sampled from ideal model"]} notShown="Fault-tolerant T-state factories, a stabilizer-based classical simulator or runtime data. Counts are logical T gates, not physical cost or a classical hardness proof.">
+  <Guess {...guess} />
   <GateLab id="clifford-t" lab={lab} />
 </Lab>

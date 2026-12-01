@@ -7,32 +7,35 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import ApproximationSearch from '../../components/tools/ApproximationSearch.astro';
+import { guess } from '../../lib/sims/solovay-kitaev.ts';
 
 <Depth level="kid">
 
 Imagine building a clock hand that can turn only in a few fixed ways. You want it to point at a mark that none of those turns reaches exactly. Combine turns, including some backward turns, and the hand can get much closer. For an ordinary clock hand there is no general promise of quickly reaching every mark.
 
-The picture breaks because quantum turns can tilt around different axes, and reversing their order can change the answer. This allows clever combinations of turns that almost cancel, leaving a tiny new turn. Under the right mathematical conditions the list grows much more slowly than the requested precision. The experiment below tries short lists to show how the best error falls.
+The picture breaks because quantum turns can tilt around different axes, and reversing their order can change the answer. This allows clever combinations of turns that almost cancel, leaving a tiny new turn. Under the right mathematical conditions the list length grows at most as a power of the logarithm of the inverse error, for sufficiently small error. The numerical search below tries short lists to show how the best error found falls.
 
 </Depth>
 
 <Depth level="student">
 
-The [Clifford and T](/learn/clifford-t/) gate set can approximate any one-qubit gate up to global phase. Solovay–Kitaev says that a fixed, suitably universal set with inverses needs only a power of the logarithm of the inverse error. For error 1/1000 to 1/10000, the base-ten logarithm grows from 3 to 4. A length bound proportional to its c-th power grows by (4/3)ᶜ, about 3.1 for c = 3.97, rather than tenfold. The theorem gives a bound, not the shortest possible sequence.
+The [Clifford and T](/learn/clifford-t/) gate set can approximate any one-qubit gate up to global phase. Solovay–Kitaev says that a fixed, suitably universal set with inverses needs only a power of the logarithm of the inverse error. For error 1/1000 to 1/10000, the base-ten logarithm grows from 3 to 4. The illustrative log-power expression grows by (4/3)ᶜ, about 3.1 for c = 3.97, rather than tenfold. This compares the expressions, not actual required sequence lengths; the bound is asymptotic and has constants. The theorem gives a bound, not the shortest possible sequence.
 
-The lab searches H, T and T† words without counting equivalent gates twice. Its [matrix distance](/learn/matrix-norms/) measures the error of the whole operation, not one input.
+The lab searches H, T and T† words using a rounded key to try not to count equivalent gates twice. Its [matrix distance](/learn/matrix-norms/) measures the error of the whole operation, not one input.
 
 </Depth>
 
 <Depth level="engineer">
 
-For a fixed dimension and a finite inverse-closed alphabet dense in SU(d), the Solovay–Kitaev algorithm obtains $\epsilon$ accuracy with length $O(\log^c(1/\epsilon))$, with $c\approx3.97$ in [Dawson and Nielsen](https://arxiv.org/abs/quant-ph/0505030). [Kuperberg (2023)](https://arxiv.org/abs/2306.13158) improves the exponent to $1.44042\ldots+\delta$ for any fixed positive $\delta$. Counting words and small balls in SU(d) gives a worst-case lower bound of order $\log(1/\epsilon)$. The recursive construction refines a coarse exhaustive-search base case using group commutators.
+For a fixed dimension d ≥ 2 and a finite inverse-closed alphabet dense in SU(d), the Solovay–Kitaev algorithm obtains operator-norm error at most $\epsilon$ with length $O(\log^c(1/\epsilon))$, with $c\approx3.97$ in [Dawson and Nielsen](https://arxiv.org/abs/quant-ph/0505030). [Kuperberg (first posted 2023; revised 2025)](https://arxiv.org/abs/2306.13158) improves the exponent to $1.44042\ldots+\delta$ for any fixed positive $\delta$. Counting words and small balls in SU(d) gives a worst-case lower bound of order $\log(1/\epsilon)$. The recursive construction refines a coarse exhaustive-search base case using group commutators.
 
-We demonstrate bounded breadth-first search over H, T, T† modulo global phase, with shortest-word ties and a numerical deduplication tolerance. The distance is $\min_\alpha\|U-e^{i\alpha}V\|_F$. For 2 by 2 unitaries its square is $4-2|\operatorname{Tr}(U^\dagger V)|$. The implementation aligns phase before taking differences to avoid cancellation near equality. These finite search results illustrate convergence for chosen targets, not a proof of the asymptotic theorem.
+We demonstrate bounded breadth-first search over H, T, T† modulo global phase, with breadth-first retention of the first word for each key (rotor coordinates rounded to 10⁻⁹, modulo sign). Improvement must exceed 10⁻¹² to replace the best result. This is a numerical search, not an exact optimality certificate. The distance is $\min_\alpha\|U-e^{i\alpha}V\|_F$. For fixed d the operator and Frobenius norms differ by at most a factor √d, so the asymptotic length exponent is unchanged. For 2 by 2 unitaries its square is $4-2|\operatorname{Tr}(U^\dagger V)|$. For general matrix comparison the implementation aligns phase before taking differences; the search uses the equivalent phase-normalized unit-quaternion distance to avoid cancellation near equality. These finite search results illustrate convergence for chosen targets, not a proof of the asymptotic theorem.
 
 </Depth>
 
-<Lab title="Approximate a rotation" intro="Choose a target rotation and budget; compare the best error at successive lengths." model="Classical demo" notShown="The recursive Solovay–Kitaev compiler. This is a bounded classical word search; the theorem concerns approximation length and classical compiling time, not shortest sequences.">
+<Lab title="Approximate a rotation" intro="Choose a target rotation and budget; compare the best error found at successive budgets." model="Classical demo" notShown="The recursive Solovay–Kitaev compiler. This is a bounded classical word search; the theorem concerns approximation length and classical compiling time, not shortest sequences.">
+  <Guess {...guess} />
   <ApproximationSearch />
 </Lab>

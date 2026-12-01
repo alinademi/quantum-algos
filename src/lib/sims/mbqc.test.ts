@@ -25,7 +25,7 @@ test('every displayed MBQC state has its own fidelity to the intended target',()
   for(const step of branches){
    const expected=q.abs2(q.inner(target,step.state!));
    close(value(step,'Fidelity of displayed state |⟨ψ|φ⟩|²'),expected,1e-6);
-   close(value(step,correct==='Yes'?'Fidelity after interpreting Pauli frame |⟨ψ|φ⟩|²':'Fidelity of raw physical state |⟨ψ|φ⟩|²'),expected,1e-6);
+   close(value(step,correct==='Yes'?'Fidelity after removing tracked Pauli factors |⟨ψ|φ⟩|²':'Fidelity of raw physical state |⟨ψ|φ⟩|²'),expected,1e-6);
   }
  }
 });
@@ -49,3 +49,26 @@ test('magic injection and both MBQC modes expose the correct branch probability 
   }
  }
 });
+
+test('complex branch amplitudes agree with two independent component formulas for every legal setting',()=>{
+ const j=(s:q.State,t:number,m:number):q.State=>{
+  const a=q.mul(s[0],q.c(Math.cos(t/2),Math.sin(t/2))),b=q.mul(s[1],q.c(Math.cos(t/2),-Math.sin(t/2)));
+  const v=[q.scale(q.add(a,b),Math.SQRT1_2),q.scale(q.sub(a,b),Math.SQRT1_2)];
+  return m?[v[1],v[0]]:v;
+ };
+ for(const input of ['0','1','+','−','+i'])for(const a of [0,45,90,180])for(const b of [0,45,90,180])for(const adaptive of [true,false]){
+  const bs=chain(g.ket(input),g.deg(a),g.deg(b),adaptive);
+  for(const branch of bs){
+   const raw=j(j(g.ket(input),g.deg(a),branch.m),g.deg(adaptive&&branch.m?-b:b),branch.k);
+   state(branch.raw,raw);close(branch.p,.25);
+   const frame=branch.k^(+(!adaptive&&b===90&&branch.m===1));
+   const v=frame?[raw[1],raw[0]]:raw,corrected=[v[0],q.scale(v[1],branch.m?-1:1)];
+   state(branch.logical,corrected);
+   assert.equal(branch.residual,!adaptive&&branch.m===1&&b===45);
+  }
+ }
+ const near=chain(g.ket('0'),0,Math.PI/2+1e-7,false).find(b=>b.m===1)!;
+ assert.equal(near.residual,true);assert.equal(near.frameK,near.k);
+});
+
+test('Guess answer matches the independent derivation',async()=>{const {guess}=await import('./mbqc.ts');const assert=(await import('node:assert/strict')).default;assert.equal(guess.answer,0);});

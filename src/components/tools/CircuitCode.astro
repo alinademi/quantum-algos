@@ -20,7 +20,7 @@ const first='OpenQASM 3';
 </qce-circuit-code>
 <script>
   import { programOps,gateStatement,compileStatements } from '../../lib/sims/circuit-languages.ts';
-  import { type Op } from '../../lib/sims/gate-lab.ts';
+  import { idealProbabilityText,type Op } from '../../lib/sims/gate-lab.ts';
   import { sample,probs } from '../../lib/quantum.ts';
   import { fit,palette,dot,pct,onResize,onTheme,onSeen } from '../../lib/draw.ts';
   class CircuitCode extends HTMLElement {
@@ -54,7 +54,7 @@ const first='OpenQASM 3';
         try{
           const result=compileStatements(lang.value,source.value);ops=result.ops;const p=probs(result.state);counts=sample(p,100,Math.random);
           source.removeAttribute('aria-invalid');$('[data-code]').textContent=result.code;drawCircuit(ops);
-          readout.textContent='Started as |00⟩. '+ops.length+' gates; 100 shots (q0 first): '+counts.map((n,i)=>i.toString(2).padStart(2,'0')+' '+n+' (ideal '+pct(p[i]<1e-24?0:Math.min(1,p[i]))+')').join('; ')+'. Qiskit bit strings reverse these two displayed bits.';draw();
+          readout.textContent='Started as |00⟩. '+ops.length+' gates; 100 shots (q0 first): '+counts.map((n,i)=>i.toString(2).padStart(2,'0')+' '+n+' (ideal '+idealProbabilityText(p[i])+')').join('; ')+'. Qiskit counts strings use c1c0 for the shown q0→c0, q1→c1 mapping.';draw();
         }catch(e){source.setAttribute('aria-invalid','true');readout.textContent=(e instanceof Error?e.message:'Invalid gate statements.')+' The previous valid circuit is still shown.';}
       };
       const load=()=>{

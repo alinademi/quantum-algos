@@ -24,3 +24,20 @@ test('neighboring phase gates on one wire are merged without changing the full m
  assert.ok(ops.every((o,i)=>i===0||!o.name.startsWith('P(')||!ops[i-1].name.startsWith('P(')||o.wires[0]!==ops[i-1].wires[0]));
  matrix(g.fullMatrix(2,ops),u);
 });
+
+test('finite-menu certified support preserves nonzero weights and exact final states',async()=>{
+ const {lab,elementary}=await import('./decomposition.ts');
+ const reference:Record<string,g.Op[]>={'H, CNOT, RZ':[g.gate('H'),g.cx(0,1),g.rotation('Z',45,1)],'Rotations and CNOT':[g.rotation('Y',60),g.rotation('X',90,1),g.cx(0,1),g.rotation('Z',30)],'SWAP':[g.cx(0,1),g.cx(1,0),g.cx(0,1)]};
+ for(const [example,target] of Object.entries(reference))for(const mode of ['Elementary gates','Two-level factors'])for(const a of ['0','1','+','+i'])for(const b of ['0','1','+']){
+  const steps=lab.run({example,mode,a,b}),factors=twoLevel(g.fullMatrix(2,target));
+  const raw=g.sequence(g.product(a,b),mode==='Elementary gates'?elementary(factors):factors);
+  for(const [i,s] of steps.entries())for(const [j,z] of s.state!.entries()){
+   const p=q.abs2(z);assert.ok(p===0||p>1e-24,'spurious tiny positive');if(p>0)assert.deepEqual(z,raw[i].state![j]);else assert.ok(q.abs(raw[i].state![j])<=1e-12);
+  }
+  const expected=g.runOps(g.product(a,b),target);
+  assert.ok(steps.at(-1)!.state!.every((z,j)=>q.abs(q.sub(z,expected[j]))<1e-10));
+ }
+ const s=lab.run({example:'H, CNOT, RZ',mode:'Elementary gates',a:'1',b:'+'})[21];
+ assert.equal(q.abs2(s.state![0]),0);assert.equal(q.sample(q.probs(s.state!),1,()=>0)[0],0);
+ assert.throws(()=>twoLevel(g.eye(2)));assert.throws(()=>twoLevel(Array.from({length:4},()=>Array(4).fill(q.c(0)))));assert.throws(()=>elementary([]));assert.throws(()=>parameterBound(0));
+});

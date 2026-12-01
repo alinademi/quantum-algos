@@ -7,11 +7,13 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
 import RoutingMap from '../../components/tools/RoutingMap.astro';
+import { guess } from '../../lib/sims/qubit-routing.ts';
 
 <Depth level="kid">
 
-Imagine four desks in a row, each holding a special object. A rule permits only objects on neighboring desks to interact. If two far-apart objects need to interact, exchange an object with its neighbor until it sits beside the other one. Perform the desired action, and exchange the objects back if you need their original positions. Better still, place objects that often interact beside each other from the beginning. The extra exchanges cost time, and planning their order matters. The picture breaks because you cannot copy an unknown quantum object to another desk. A swap exchanges its entire state, including any relationship with other objects.
+Imagine four desks in a row, each holding a special object. A rule permits only objects on neighboring desks to interact. If two far-apart objects need to interact, exchange an object with its neighbor until it sits beside the other one. Perform the desired action, and exchange the objects back if you need their original positions. Better still, place objects that often interact beside each other from the beginning. The extra exchanges add gates and may cost time, and planning their order matters. The picture breaks because you cannot copy an unknown quantum object to another desk. A swap exchanges its entire state, including any relationship with other objects.
 
 </Depth>
 
@@ -23,10 +25,11 @@ A [device's connectivity](/learn/connectivity/) tells us which physical qubits c
 
 <Depth level="engineer">
 
-Placement chooses the initial logical-to-physical bijection for this four-wire example. The coupling graph defines legal multi-qubit interactions; a directed graph may also constrain CNOT direction. A route changes the permutation of logical states across physical sites. For endpoints at distance d on an undirected line, the displayed restore-layout method uses $2(d-1)$ SWAPs plus one neighboring CNOT. Retaining the updated layout or using bridge circuits may reduce cost. [SABRE](/learn/transpilation/) uses a heuristic that scores candidate SWAPs by distances for ready two-qubit gates and a look-ahead set; routing forward and backward improves the initial map ([Li, Ding and Xie](https://arxiv.org/abs/1809.02573)).
+Placement chooses the initial logical-to-physical bijection for this four-wire example. The coupling graph defines legal multi-qubit interactions; a directed graph may also constrain CNOT direction. A route changes the permutation of logical states across physical sites. For endpoints at distance d on an undirected line, the displayed restore-layout method uses $2(d-1)$ SWAPs plus one neighboring CNOT. Retaining the updated layout or using bridge circuits may reduce cost. [SABRE](/learn/transpilation/) uses a heuristic that scores candidate SWAPs by distances for ready two-qubit gates and a look-ahead set; routing forward and backward heuristically seeks a better initial map, without guaranteeing an improvement ([Li, Ding and Xie](https://arxiv.org/abs/1809.02573)).
 
 </Depth>
 
 <Lab title="Route a CNOT" intro="Change the initial placement, then step through the physical route and compare SWAP costs and the full matrix gap." model={["Exact simulation", "Classical demo"]} notShown="Hardware-calibrated SWAP errors or variable final layout; routing uses the example connectivity and logical gate counts.">
+  <Guess {...guess} />
   <RoutingMap />
 </Lab>

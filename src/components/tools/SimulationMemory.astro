@@ -19,6 +19,7 @@ import { lab } from '../../lib/sims/classical-simulation.ts';
 </qce-simulation-memory>
 <script>
   import { memory,sampleState,formatBytes } from '../../lib/sims/classical-simulation.ts';
+  import { idealProbabilityText } from '../../lib/sims/gate-lab.ts';
   import { probs,sample } from '../../lib/quantum.ts';
   import { fit,palette,dot,pct,onResize,onTheme,onSeen } from '../../lib/draw.ts';
   class SimulationMemory extends HTMLElement {
@@ -46,7 +47,7 @@ import { lab } from '../../lib/sims/classical-simulation.ts';
         $<HTMLElement>('[data-generator-track]').hidden=!m.stabilizer;
         $<HTMLElement>('[data-generator-bar]').style.width=Math.log2(m.generatorBytes)/56*100+'%';
         p=probs(sampleState(shape.value,basis.value));counts=sample(p,100,Math.random);
-        $('.tool-readout').textContent='Started as |0000⟩, prepared '+shape.value+'. '+n.value+'-qubit calculated middle bond dimension '+m.bond+'; 100 four-qubit shots in '+basis.value+' (0/1 label the two eigenvalues): '+counts.map((v,i)=>p[i]>1e-12?i.toString(2).padStart(4,'0')+' '+v+' (ideal '+pct(p[i])+')':'').filter(Boolean).join('; ')+'.';
+        $('.tool-readout').textContent='Started as |0000⟩, prepared '+shape.value+'. '+n.value+'-qubit calculated middle bond dimension '+m.bond+'; 100 four-qubit shots in '+basis.value+' (0/1 label +1/−1 eigenvalues): '+counts.map((v,i)=>p[i]>0?i.toString(2).padStart(4,'0')+' '+v+' (ideal '+idealProbabilityText(p[i])+')':'').filter(Boolean).join('; ')+'.';
         draw();
       };
       n.addEventListener('change',update);shape.addEventListener('change',update);basis.addEventListener('change',update);$('[data-run]').addEventListener('click',update);
