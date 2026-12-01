@@ -170,3 +170,5 @@ Batch 11 proof follow-up: specify the SDP dual output and the TDA modeled gate c
 Batch 11 proof follow-up IV: date folded DQI oracle separation and nonoptimal semicircle guarantee, and state the conditional discrete-logarithm kernel example. Distinguish source-verified specialized theorems from independently derived reductions.
 
 Batch 11 proof follow-up V: independently derive a Gibbs trace-estimation construction and exact sparse dual-selection geometry; record browser and reference structural validation; retain citation registry source and cap Learn More picks at three.
+
+Batch 11 proof follow-up VI: establish a gap-free sample-and-query spectral filter and separate dense random-subsampling preference recovery theorem with explicit assumptions; no claim of exact source constants.
