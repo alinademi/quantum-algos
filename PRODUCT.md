@@ -172,3 +172,5 @@ Batch 11 proof follow-up IV: date folded DQI oracle separation and nonoptimal se
 Batch 11 proof follow-up V: independently derive a Gibbs trace-estimation construction and exact sparse dual-selection geometry; record browser and reference structural validation; retain citation registry source and cap Learn More picks at three.
 
 Batch 11 proof follow-up VI: establish a gap-free sample-and-query spectral filter and separate dense random-subsampling preference recovery theorem with explicit assumptions; no claim of exact source constants.
+
+Batch 11 follow-up VII: distinguish projected matrix entry counts from distinct measurements and clarify sample-based subspace accuracy and nested-space monotonicity.
