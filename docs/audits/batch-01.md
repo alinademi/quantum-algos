@@ -476,18 +476,18 @@ Re-audited base: main commit `8373b47f80b4cf948f0e8c2bdaf932b72c170577`, tree `6
 
 | Stop | Registry location | Actual heading / PDF page |
 |---|---|---|
-| binary | `docs/references.md:794` | [The Bernstein-Vazirani problem](https://arxiv.org/pdf/2507.11536v1#page=148) |
-| stochastic-matrices | `docs/references.md:801` | [Probabilistic operations and stochastic matrices](https://arxiv.org/pdf/2507.11536v1#page=16) |
-| dirac-notation | `docs/references.md:817` | [Classical states and probability vectors](https://arxiv.org/pdf/2507.11536v1#page=10) |
-| inner-product | `docs/references.md:820` | [Inner products](https://arxiv.org/pdf/2507.11536v1#page=79) |
-| unitary-matrices | `docs/references.md:836` | [Unitary operations](https://arxiv.org/pdf/2507.11536v1#page=24) |
-| projectors | `docs/references.md:840` | [Projection matrices](https://arxiv.org/pdf/2507.11536v1#page=85) |
+| binary | `docs/references.md:796` | [The Bernstein-Vazirani problem](https://arxiv.org/pdf/2507.11536v1#page=148) |
+| stochastic-matrices | `docs/references.md:803` | [Probabilistic operations and stochastic matrices](https://arxiv.org/pdf/2507.11536v1#page=16) |
+| dirac-notation | `docs/references.md:819` | [Classical states and probability vectors](https://arxiv.org/pdf/2507.11536v1#page=10) |
+| inner-product | `docs/references.md:822` | [Inner products](https://arxiv.org/pdf/2507.11536v1#page=79) |
+| unitary-matrices | `docs/references.md:838` | [Unitary operations](https://arxiv.org/pdf/2507.11536v1#page=24) |
+| projectors | `docs/references.md:842` | [Projection matrices](https://arxiv.org/pdf/2507.11536v1#page=85) |
 
 #### Fresh implementation validation
 
 - `npm test`: 3,054 passed, zero failed. No simulation code changed in this follow-up. The historical independent test oracles still apply.
 - `npx astro build`: 345 pages built successfully, including the final corrected wording and reading links.
-- `python3 -B -m unittest discover -s scripts -p test_check_ref.py`: nine passed. All 768 current source rows and 1,576 lesson links pass the structural, pick and inline registration checks. The 766 previous source rows retain exactly the same DOI/arXiv identifiers, title and year; both newly added source rows' metadata were independently fetched. A fresh full metadata command is in progress; do not claim its process exit result yet.
+- `python3 -B -m unittest discover -s scripts -p test_check_ref.py`: nine passed. All 768 source rows at the first follow-up commit and 1,576 lesson links pass the structural, pick and inline registration checks. The 766 previous source rows retain exactly the same DOI/arXiv identifiers, title and year; both newly added source rows' metadata were independently fetched. Full run of `python3 scripts/check-ref.py docs/references.md` completed with exit 0: 768 sources, 1,576 lesson links, zero problems. Two additional report-only 2026 preprint records were then appended; both returned the exact author/title/year via the arXiv lookup. All 768 prior source metadata fields are byte-identical, and the full structural and inline registration checks on the expanded 770-source registry are clean.
 - Real Chromium with Playwright, widths 320, 390, 768 and 1280 px: 80 page views; 240 reading-level checks; 240 axe WCAG A/AA scans; 51 control actions, eight select actions, 49 invalid-input and recovery checks and 20 guesses; zero issues. Automated accessibility detection and supported interactions are test evidence, not proof of universal WCAG conformance. Final rebuilt-site smoke check loaded all 60 pages, matched all 157 rendered reading hrefs, and checked the three changed lesson texts with zero issues.
 
-**Scoped scientific verdict: PASS.** The historical FIX/HOLD is superseded for the required mathematical proofs and factual/reference verifications of the twenty assigned lessons, under their expressly stated mathematical and physical hypotheses. No unresolved required mathematical claim or restricted scoped reading link was found in this review. This is not an unconditional certification of arbitrary inputs, unrestricted device-independent security, a physical postulate or every runtime. **Full release sign-off: not certified** for the separate manual accessibility/deployed-state evidence above and pending fresh full registry metadata process. Do not rewrite the historical claim verdicts at their pinned earlier revisions.
+**Scoped scientific verdict: PASS.** The historical FIX/HOLD is superseded for the required mathematical proofs and factual/reference verifications of the twenty assigned lessons, under their expressly stated mathematical and physical hypotheses. No unresolved required mathematical claim or restricted scoped reading link was found in this review. This is not an unconditional certification of arbitrary inputs, unrestricted device-independent security, a physical postulate or every runtime. **Full release sign-off: not certified** for the separate manual accessibility/deployed-state evidence above; the full registry verification has completed. Do not rewrite the historical claim verdicts at their pinned earlier revisions.

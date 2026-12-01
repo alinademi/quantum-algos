@@ -553,21 +553,21 @@ Re-audited base: main commit `8373b47f80b4cf948f0e8c2bdaf932b72c170577`, tree `6
 
 | Stop | Registry location | Actual heading / PDF page |
 |---|---|---|
-| spectral-theorem | `docs/references.md:843` | [Spectral theorem](https://arxiv.org/pdf/2507.11536v1#page=191) |
-| trace | `docs/references.md:853` | [The trace of a matrix](https://arxiv.org/pdf/2507.11536v1#page=263) |
-| tensor-product | `docs/references.md:854` | [Tensor products of vectors](https://arxiv.org/pdf/2507.11536v1#page=37) |
-| positive-matrices | `docs/references.md:857` | [Positive semidefinite matrices](https://arxiv.org/pdf/2507.11536v1#page=263) |
-| spherical-coordinates | `docs/references.md:866` | [Qubit states as points on a sphere](https://arxiv.org/pdf/2507.11536v1#page=275) |
-| modular-arithmetic | `docs/references.md:872` | [Some basic number theory](https://arxiv.org/pdf/2507.11536v1#page=222) |
-| gf2 | `docs/references.md:875` | [Classical post-processing](https://arxiv.org/pdf/2507.11536v1#page=158) |
-| big-o | `docs/references.md:884` | [Asymptotic notation](https://arxiv.org/pdf/2507.11536v1#page=177) |
-| big-o | `docs/references.md:885` | [Polynomial versus exponential cost](https://arxiv.org/pdf/2507.11536v1#page=180) |
+| spectral-theorem | `docs/references.md:845` | [Spectral theorem](https://arxiv.org/pdf/2507.11536v1#page=191) |
+| trace | `docs/references.md:855` | [The trace of a matrix](https://arxiv.org/pdf/2507.11536v1#page=263) |
+| tensor-product | `docs/references.md:856` | [Tensor products of vectors](https://arxiv.org/pdf/2507.11536v1#page=37) |
+| positive-matrices | `docs/references.md:859` | [Positive semidefinite matrices](https://arxiv.org/pdf/2507.11536v1#page=263) |
+| spherical-coordinates | `docs/references.md:868` | [Qubit states as points on a sphere](https://arxiv.org/pdf/2507.11536v1#page=275) |
+| modular-arithmetic | `docs/references.md:874` | [Some basic number theory](https://arxiv.org/pdf/2507.11536v1#page=222) |
+| gf2 | `docs/references.md:877` | [Classical post-processing](https://arxiv.org/pdf/2507.11536v1#page=158) |
+| big-o | `docs/references.md:886` | [Asymptotic notation](https://arxiv.org/pdf/2507.11536v1#page=177) |
+| big-o | `docs/references.md:887` | [Polynomial versus exponential cost](https://arxiv.org/pdf/2507.11536v1#page=180) |
 
 #### Fresh implementation validation
 
 - `npm test`: 3,054 passed, zero failed. No simulation code changed in this follow-up. The historical independent test oracles still apply.
 - `npx astro build`: 345 pages built successfully, including the final corrected wording and reading links.
-- `python3 -B -m unittest discover -s scripts -p test_check_ref.py`: nine passed. All 768 current source rows and 1,576 lesson links pass the structural, pick and inline registration checks. The 766 previous source rows retain exactly the same DOI/arXiv identifiers, title and year; both newly added source rows' metadata were independently fetched. A fresh full metadata command is in progress; do not claim its process exit result yet.
+- `python3 -B -m unittest discover -s scripts -p test_check_ref.py`: nine passed. All 768 source rows at the first follow-up commit and 1,576 lesson links pass the structural, pick and inline registration checks. The 766 previous source rows retain exactly the same DOI/arXiv identifiers, title and year; both newly added source rows' metadata were independently fetched. Full run of `python3 scripts/check-ref.py docs/references.md` completed with exit 0: 768 sources, 1,576 lesson links, zero problems. Two additional report-only 2026 preprint records were then appended; both returned the exact author/title/year via the arXiv lookup. All 768 prior source metadata fields are byte-identical, and the full structural and inline registration checks on the expanded 770-source registry are clean.
 - Real Chromium with Playwright, widths 320, 390, 768 and 1280 px: 80 page views; 240 reading-level checks; 240 axe WCAG A/AA scans; 55 control actions, 47 select actions, 49 invalid-input and recovery checks and 20 guesses; zero issues. Automated accessibility detection and supported interactions are test evidence, not proof of universal WCAG conformance. Final rebuilt-site smoke check loaded all 60 pages, matched all 157 rendered reading hrefs, and checked the three changed lesson texts with zero issues.
 
-**Scoped scientific verdict: PASS.** The historical FIX/HOLD is superseded for the required mathematical proofs and factual/reference verifications of the twenty assigned lessons, under their expressly stated mathematical and physical hypotheses. No unresolved required mathematical claim or restricted scoped reading link was found in this review. This is not an unconditional certification of arbitrary inputs, unrestricted device-independent security, a physical postulate or every runtime. **Full release sign-off: not certified** for the separate manual accessibility/deployed-state evidence above and pending fresh full registry metadata process. Do not rewrite the historical claim verdicts at their pinned earlier revisions.
+**Scoped scientific verdict: PASS.** The historical FIX/HOLD is superseded for the required mathematical proofs and factual/reference verifications of the twenty assigned lessons, under their expressly stated mathematical and physical hypotheses. No unresolved required mathematical claim or restricted scoped reading link was found in this review. This is not an unconditional certification of arbitrary inputs, unrestricted device-independent security, a physical postulate or every runtime. **Full release sign-off: not certified** for the separate manual accessibility/deployed-state evidence above; the full registry verification has completed. Do not rewrite the historical claim verdicts at their pinned earlier revisions.

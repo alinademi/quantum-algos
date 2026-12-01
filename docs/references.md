@@ -785,6 +785,8 @@ Rules:
 | giustina-2015-bell | Giustina et al. | 2015 | Significant-loophole-free test of Bell’s theorem with entangled photons | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.115.250401 | arXiv:1511.03190 | https://arxiv.org/abs/1511.03190 | Experimental design, statistical evaluation |
 | shalm-2015-bell | Shalm et al. | 2015 | Strong loophole-free test of local realism | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.115.250402 | arXiv:1511.03189 | https://arxiv.org/abs/1511.03189 | arXiv title: "A strong loophole-free test of local realism"; experimental design and statistical evaluation |
 | bohm-1957-epr | Bohm and Aharonov | 1957 | Discussion of experimental proof for the paradox of Einstein, Rosen, and Podolsky | Physical Review | Paper | Research | 10.1103/PhysRev.108.1070 | - | https://www.informationphilosopher.com/solutions/scientists/bohm/Bohm_Aharonov.pdf#page=1 | Section I and footnote 2 cite 1951 spin formulation |
+| vijayadharan-2026-bell | Vijayadharan et al. | 2026 | Postselection-loophole-free Bell test under strict spacetime constraints | arXiv | Preprint | Research | - | arXiv:2608.28190 | https://arxiv.org/abs/2608.28190v1 | PDF p3 detection limitation and distance; p7 CHSH estimate |
+| parfenyev-2026-zeno | Parfenyev and Belan | 2026 | Bounds and sufficient conditions in quantum Zeno effect | arXiv | Preprint | Research | - | arXiv:2611.01679 | https://arxiv.org/abs/2611.01679v1 | Sections V and VIII; theoretical bounds and numerical illustration |
 
 ## Learn more
 
