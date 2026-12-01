@@ -30,7 +30,7 @@ Read qubit 1. Its probability of 1 is (1−cos x cos θ)/2. If x = 0, the predic
 
 Encode $x$ with $R_Y(x)$ on qubit 0, apply CNOT to qubit 1, then $R_Y(\theta)$ on qubit 1. Its probability of outcome 1 is $(1-\cos x\cos\theta)/2$. Compare predictions against a chosen binary target. This is an exact noiseless forward pass, not evidence of learning advantage.
 
-A training step for p independent single-use Pauli-rotation angles can require 2p shifted expectations plus forward passes, each needing state preparation and sampling. The [Cong–Choi–Lukin QCNN (2019)](https://arxiv.org/abs/1810.03787) alternates local shared-parameter layers and pooling that reduces the number of active qubits (e.g. by half), giving O(log n) independent parameters for n input qubits; no general sample or runtime advantage over classical neural networks is proved.
+A training step for p independent single-use Pauli-rotation angles can require 2p shifted expectations plus forward passes, each needing state preparation and sampling. The [Cong–Choi–Lukin QCNN (2019)](https://arxiv.org/abs/1810.03787) alternates local shared-parameter layers and pooling that reduces the number of active qubits (e.g. by half), giving O(log n) distinct parameters for n input qubits when each scale uses a constant number of shared local gates and pooling removes a constant fraction; no general sample or runtime advantage over classical neural networks is proved.
 
 </Depth>
 

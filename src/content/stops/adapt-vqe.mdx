@@ -30,7 +30,7 @@ The lab starts at |0⟩ and compares X and Y rotations for H = Z + gX. The first
 
 From $|0\rangle$ with $H=Z+gX$, append $R_P(\theta)$ for $P=X$ or $Y$. The derivatives at zero are respectively 0 and $g$. The lab compares the pool and optimizes the selected single rotation analytically when its gradient is nonzero; zero gradients can occur even away from the minimum.
 
-In the original [ADAPT-VQE (Grimsley et al., 2019)](https://arxiv.org/abs/1812.11173), the largest absolute gradient determines the next operator, and the pool gradient norm gives the stopping criterion. For an appended rotation $e^{-i\theta P/2}$, its derivative at zero is $i\langle[P,H]\rangle/2$. Measuring candidate gradients scales with pool size, the Pauli terms needed per gradient and measurement accuracy; the chosen operator adds depth and parameters, followed by reoptimization. No general iteration bound or proven quantum advantage over classical adaptive methods exists.
+In the original [ADAPT-VQE (Grimsley et al., 2019)](https://arxiv.org/abs/1812.11173), the largest absolute gradient determines the next operator, and the numerical studies used the pool gradient L₂ norm as a stopping criterion (algorithm steps 5–9). The pool is not depleted by selection. For an appended rotation $e^{-i\theta P/2}$, its derivative at zero is $i\langle[P,H]\rangle/2$. Measuring candidate gradients scales with pool size, the Pauli terms needed per gradient and measurement accuracy; the chosen operator adds depth and parameters, followed by reoptimization. No general iteration bound or proven quantum advantage over classical adaptive methods exists.
 
 </Depth>
 

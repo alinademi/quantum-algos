@@ -22,7 +22,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
-- Batch 11 audit: independent finite-menu simulator checks and scoped mathematical corrections, including prediction activities, explicit output and precision conditions, and updated density-matrix exponentiation evidence. Full theorem, source and browser review remains open; see docs/audits/batch-11.md.
+- Batch 11 audit: independent finite-menu simulator checks and scoped mathematical corrections, including prediction activities, explicit output and precision conditions, updated density-matrix exponentiation evidence, and follow-up proofs of the quantum-data sample separation, DQI structured approximation and sample-based simulation lower bound. Remaining specialized theorem, source and browser review is tracked in docs/audits/batch-11.md.
 
 - Batch 10 science audit follow-up: bounded polynomial transformations, fermion signs, energy preparation and estimation, chemistry resource assumptions, thermal states, oracle-specific solver bounds, exact interference support and independent regressions. Independent follow-up closes the learning, block/sparse solver and ODE bounds and establishes regulated scattering under explicit preparation and readout assumptions. The original corrected Liu nonnormal query bound is independently refuted by an exponential oracle lower bound; JLP continuum scaling remains conditional on unproved uniform error estimates. See docs/audits/batch-10.md for the pinned ledger, proofs and source limits.
 

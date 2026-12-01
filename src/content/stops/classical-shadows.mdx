@@ -31,7 +31,7 @@ To estimate Z, assign a record of Z with sign +1 the number +3, a Z record with 
 
 For a single qubit, choose X, Y or Z uniformly. For a requested Pauli $P$, the estimator is three times the measured sign when the axis equals $P$, otherwise zero. Its mean is $\langle P\rangle$ and second moment is 3. Independent local Pauli measurements give second moment $3^w$ for a Pauli string of weight $w$.
 
-For M specified observables, shadow estimation needs O(max shadow-norm² · log(M/δ)/ε²) copies at simultaneous failure probability δ using median-of-means. For local Pauli strings of weight at most w this factor is 3^w. This is a sample bound given fresh quantum states; full tomography/reconstruction is a different task and may cost exponentially more.
+For an invertible measurement channel and M specified Hermitian observables, shadow estimation needs O(max shadow-norm² · log(M/δ)/ε²) copies at simultaneous failure probability δ using median-of-means. The shadow norm squared is the maximum, over input states, of the second moment of the single-record estimator (the known identity part can be subtracted). For local Pauli strings of weight at most w this factor is at most 3^w. This is a sample bound given fresh quantum states; full tomography/reconstruction is a different task and may cost exponentially more.
 
 Prerequisites used by this method: [Measurement](/learn/measurement/), [Mixed states](/learn/mixed-states/).
 
