@@ -12,7 +12,8 @@ Usage:
       Checks every lesson link too (known internal stop or valid external URL).
       Requires the project's Node dependencies (npm ci) to parse MDX.
       --links also opens external links: the #anchor must exist, and a PDF #page=N must
-      exist (and must show the Part for a Learn more pick). Free access, relevance and
+      exist (and must show the Part for a Learn more pick). Image-only pages require
+      pdftoppm and tesseract for OCR. Free access, relevance and
       reading level still need human review; a successful request alone cannot prove them.
       Exits 1 on problems.
 
@@ -223,6 +224,27 @@ def check_picks(md, keys, open_links, path_of_md):
     if open_links: problems += check_links(table(md, 'Learn more'))
     return problems
 
+def pdf_page_text(filename, page):
+    """Extract a PDF page, using OCR only when its text layer is empty."""
+    import tempfile
+    result = subprocess.run(['pdftotext', '-f', page, '-l', page, filename, '-'],
+                            capture_output=True, text=True, timeout=60)
+    if result.returncode:
+        raise ValueError(f'PDF has no readable page {page}')
+    if norm(result.stdout).strip():
+        return result.stdout
+    with tempfile.TemporaryDirectory() as tmp:
+        image = str(Path(tmp) / 'page')
+        subprocess.run(['pdftoppm', '-f', page, '-l', page, '-r', '200', '-png',
+                        '-singlefile', filename, image], check=True,
+                       capture_output=True, timeout=60)
+        result = subprocess.run(['tesseract', image + '.png', 'stdout'],
+                                check=True, capture_output=True, text=True, timeout=60)
+    if not norm(result.stdout).strip():
+        raise ValueError(f'PDF page {page} contains no readable OCR text')
+    return result.stdout
+
+
 def check_links(picks):
     import tempfile
     pages, problems = {}, []
@@ -241,11 +263,12 @@ def check_links(picks):
                 problems.append(f'{where}: page fragment points to a non-PDF'); continue
             with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
                 f.write(body); f.flush()
-                result = subprocess.run(['pdftotext', '-f', page[1], '-l', page[1], f.name, '-'], capture_output=True, text=True)
-            if result.returncode:
-                problems.append(f'{where}: PDF has no readable page {page[1]}'); continue
+                try:
+                    page_text = pdf_page_text(f.name, page[1])
+                except (OSError, ValueError, subprocess.SubprocessError) as e:
+                    problems.append(f'{where}: could not verify PDF page {page[1]} ({e})'); continue
             words = norm(p['part'].split(',', 1)[-1]).split()
-            if words and sum(w in norm(result.stdout) for w in words) < 0.6 * len(words): problems.append(f'{where}: page {page[1]} does not show "{p["part"]}"')
+            if words and sum(w in norm(page_text) for w in words) < 0.6 * len(words): problems.append(f'{where}: page {page[1]} does not show "{p["part"]}"')
         elif frag:
             anchor = re.escape(urllib.parse.unquote(frag)).encode()
             if not re.search(rb'\b(?:id|name)\s*=\s*(["\'])' + anchor + rb'\1', body):

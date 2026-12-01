@@ -36,7 +36,7 @@ Rules:
 | maassen-1988-uncertainty | Maassen and Uffink | 1988 | Generalized entropic uncertainty relations | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.60.1103 | - | https://www.math.ru.nl/~maassen/papers/EntrUncert.pdf#page=1 | - |
 | lindblad-1975-entropy | Lindblad | 1975 | Completely positive maps and entropy inequalities | Communications in Mathematical Physics | Paper | Research | 10.1007/BF01609396 | - | - | Monotonicity proof in Watrous §5.2.3 |
 | uhlmann-1977-entropy | Uhlmann | 1977 | Relative entropy and the Wigner-Yanase-Dyson-Lieb concavity in an interpolation theory | Communications in Mathematical Physics | Paper | Research | 10.1007/BF01609834 | - | https://www.physik.uni-leipzig.de/~uhlmann/PDF/Uh77a.pdf#page=1 | - |
-| holevo-1973-bound | Holevo | 1973 | Bounds for the Quantity of Information Transmitted by a Quantum Communication Channel | Problems of Information Transmission | Paper | Research | - | - | https://www.mathnet.ru/eng/ppi/v9/i3/p3 | English bibliographic entry; proof in Watrous §5.3.3 |
+| holevo-1973-bound | Holevo | 1973 | Bounds for the Quantity of Information Transmitted by a Quantum Communication Channel | Problems of Information Transmission | Paper | Research | - | - | https://m.mathnet.ru/php/getFT.phtml?jrnid=ppi&option_lang=eng&paperid=903&what=fullt#page=7 | Russian original, section 3 theorem; English proof in Watrous §5.3.3 |
 | berta-2010-memory | Berta et al. | 2010 | The uncertainty principle in the presence of quantum memory | Nature Physics | Paper | Research | 10.1038/nphys1734 | arXiv:0909.0950 | https://arxiv.org/abs/0909.0950 | - |
 | bennett-1999-upb | Bennett et al. | 1999 | Unextendible Product Bases and Bound Entanglement | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.82.5385 | arXiv:quant-ph/9808030 | https://arxiv.org/abs/quant-ph/9808030 | - |
 | bennett-1996-mixed | Bennett, DiVincenzo, Smolin and Wootters | 1996 | Mixed State Entanglement and Quantum Error Correction | Physical Review A | Paper | Research | 10.1103/PhysRevA.54.3824 | arXiv:quant-ph/9604024 | https://arxiv.org/abs/quant-ph/9604024 | - |
@@ -595,7 +595,7 @@ Rules:
 | wang-2024-rfc9583 | Wang et al. | 2024 | Application Scenarios for the Quantum Internet | RFC Editor | Standard | Graduate | 10.17487/RFC9583 | - | https://www.rfc-editor.org/rfc/rfc9583.html | - |
 | watrous-2006-qcnotes | Watrous | 2006 | Quantum Computation, lecture notes (CPSC 519/619) | University of Calgary | Lecture notes | University | - | - | https://cs.uwaterloo.ca/~watrous/QC-notes/ | - |
 | w3c-2017-webcrypto | W3C | 2017 | Web Cryptography API | W3C Recommendation | Standard | University | - | - | https://www.w3.org/TR/2017/REC-WebCryptoAPI-20170126/ | - |
-| watrous-2025-understanding | Watrous | 2025 | Understanding Quantum Information and Computation | IBM Quantum Learning | Course | Intro | - | arXiv:2507.11536 | https://quantum.cloud.ibm.com/learning/en/courses | - |
+| watrous-2025-understanding | Watrous | 2025 | Understanding Quantum Information and Computation | IBM Quantum Learning | Course | Intro | - | arXiv:2507.11536 | https://arxiv.org/abs/2507.11536v1 | Author’s free Director’s Cut of the course |
 | watrous-tqi | Watrous | 2018 | The Theory of Quantum Information | Cambridge University Press (free PDF from the author) | Textbook (free) | Graduate | 10.1017/9781316848142 | - | https://cs.uwaterloo.ca/~watrous/TQI/ | - |
 | wehner-2008-noisy | Wehner, Schaffner and Terhal | 2008 | Cryptography from Noisy Storage | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.100.220502 | arXiv:0711.2895 | - | - |
 | whitfield-2011-simulation | Whitfield, Biamonte and Aspuru-Guzik | 2011 | Simulation of electronic structure Hamiltonians using quantum computers | Molecular Physics | Paper | Research | 10.1080/00268976.2011.552441 | arXiv:1001.3855 | - | - |
@@ -657,7 +657,9 @@ Rules:
 | hayden-2004-ssa-equality | Hayden, Jozsa, Petz and Winter | 2004 | Structure of states which satisfy strong subadditivity of quantum entropy with equality | Communications in Mathematical Physics | Paper | Research | 10.1007/s00220-004-1049-z | arXiv:quant-ph/0304007 | https://arxiv.org/abs/quant-ph/0304007 | Theorem 6: equality iff the system B splits as a direct sum of tensor products (quantum Markov chain); eq. 6 writes the gap as a relative-entropy difference |
 | shor-2004-additivity | Shor | 2004 | Equivalence of additivity questions in quantum information theory | Communications in Mathematical Physics | Paper | Research | 10.1007/s00220-003-0981-7 | arXiv:quant-ph/0305035 | https://arxiv.org/abs/quant-ph/0305035 | First arXiv version 2003 |
 | smith-2008-symmetric | Smith, Smolin and Winter | 2008 | The quantum capacity with symmetric side channels | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2008.928269 | arXiv:quant-ph/0607039 | https://arxiv.org/abs/quant-ph/0607039 | First arXiv version 2006; assisted capacity Q_A |
-| cirelson-1980-chsh | Cirel'son | 1980 | Quantum generalizations of Bell's inequality | Letters in Mathematical Physics | Paper | Research | 10.1007/BF00417500 | - | - | Operator proof in Brunner et al. §II.C.1 |
+| cirelson-1980-chsh | Cirel'son | 1980 | Quantum generalizations of Bell's inequality | Letters in Mathematical Physics | Paper | Research | 10.1007/BF00417500 | - | https://ma.huji.ac.il/~ohadfeld/Tsirelson/download/qbell80.pdf#page=2 | Theorem 1; operator proof also in Brunner et al. §II.C.1 |
+| storz-2023-bell | Storz et al. | 2023 | Loophole-free Bell inequality violation with superconducting circuits | Nature | Paper | Research | 10.1038/s41586-023-05885-0 | - | https://circuitqedsherbrooke.ca/wp-content/uploads/2024/07/s41586-023-05885-0.pdf#page=5 | Fig. 5, results and statistical analysis |
+| fischer-2001-zeno | Fischer et al. | 2001 | Observation of the Quantum Zeno and Anti-Zeno Effects in an Unstable System | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.87.040402 | arXiv:quant-ph/0104035 | https://arxiv.org/abs/quant-ph/0104035 | Figs. 3–5, measured survival and anti-Zeno |
 | popescu-1994-axiom | Popescu and Rohrlich | 1994 | Quantum nonlocality as an axiom | Foundations of Physics | Paper | Research | 10.1007/BF02058098 | - | - | PR box; see Brunner et al. §II.C.2 |
 | pawlowski-2009-ic | Pawłowski et al. | 2009 | Information causality as a physical principle | Nature | Paper | Research | 10.1038/nature08400 | arXiv:0905.2292 | - | - |
 | navascues-2008-hierarchy | Navascués, Pironio and Acín | 2008 | A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations | New Journal of Physics | Paper | Research | 10.1088/1367-2630/10/7/073013 | arXiv:0803.4290 | - | - |
@@ -789,14 +791,14 @@ Rules:
 | stop | key | Part | Link |
 |---|---|---|---|
 | binary | kirk-2023-contemporary | Section 4.3, Converting with Base Systems | https://openstax.org/books/contemporary-mathematics/pages/4-3-converting-with-base-systems |
-| binary | watrous-2025-understanding | Quantum query algorithms: The Bernstein-Vazirani problem | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm#the-bernstein-vazirani-problem |
+| binary | watrous-2025-understanding | The Bernstein-Vazirani problem | https://arxiv.org/pdf/2507.11536v1#page=148 |
 | powers-and-logs | abramson-2021-precalc | Section 4.3, Logarithmic Functions | https://openstax.org/books/precalculus-2e/pages/4-3-logarithmic-functions |
 | powers-and-logs | abramson-2021-precalc | Section 4.5, Logarithmic Properties | https://openstax.org/books/precalculus-2e/pages/4-5-logarithmic-properties |
 | powers-and-logs | lehman-2015-mcs | Section 14.2, Counting Sequences | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf#page=561 |
 | probability | illowsky-2023-stats | Section 3.1, Terminology | https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology |
 | probability | illowsky-2023-stats | Section 3.2, Independent and Mutually Exclusive Events | https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events |
 | probability | illowsky-2023-stats | Section 4.2, Mean or Expected Value and Standard Deviation | https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation |
-| stochastic-matrices | watrous-2025-understanding | Single systems: Probabilistic operations and stochastic matrices | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/classical-information#probabilistic-operations-and-stochastic-matrices |
+| stochastic-matrices | watrous-2025-understanding | Probabilistic operations and stochastic matrices | https://arxiv.org/pdf/2507.11536v1#page=16 |
 | stochastic-matrices | aaronson-2018-qclec | Section 2.1, Linear Algebra Approach to Probability Theory | https://www.scottaaronson.com/qclec.pdf#page=15 |
 | trigonometry | abramson-2021-precalc | Section 5.1, Angles | https://openstax.org/books/precalculus-2e/pages/5-1-angles |
 | trigonometry | abramson-2021-precalc | Section 5.2, Unit Circle: Sine and Cosine Functions | https://openstax.org/books/precalculus-2e/pages/5-2-unit-circle-sine-and-cosine-functions |
@@ -812,10 +814,10 @@ Rules:
 | vectors | dewolf-notes | Appendix A.1, Vector spaces | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=205 |
 | vector-spaces | zwiebach-2013-805 | Linear Algebra notes, Section 1, Vector spaces and dimensionality | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=1 |
 | vector-spaces | dewolf-notes | Appendix A.1, Vector spaces | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=205 |
-| dirac-notation | watrous-2025-understanding | Single systems: Classical states and probability vectors (Dirac notation) | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/classical-information#classical-states-and-probability-vectors |
+| dirac-notation | watrous-2025-understanding | Classical states and probability vectors | https://arxiv.org/pdf/2507.11536v1#page=10 |
 | dirac-notation | aaronson-2018-qclec | Section 3.1, Quantum States and The Ket Notation | https://www.scottaaronson.com/qclec.pdf#page=19 |
 | dirac-notation | dewolf-notes | Appendix A.10, Dirac notation | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=210 |
-| inner-product | watrous-2025-understanding | Quantum circuits: Inner products | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/inner-products-and-projections#inner-products |
+| inner-product | watrous-2025-understanding | Inner products | https://arxiv.org/pdf/2507.11536v1#page=79 |
 | inner-product | zwiebach-2013-805 | Linear Algebra notes, Section 4, Inner products | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=14 |
 | inner-product | dewolf-notes | Appendix A.3, Inner product and norms for vectors | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=206 |
 | outer-product | zwiebach-2013-805 | Bra-ket notes, Section 2.1, Projection Operators | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/4de6d044fa9d7e5b8998c5f8ca984a42_MIT8_05F13_Chap_04.pdf#page=6 |
@@ -831,14 +833,14 @@ Rules:
 | eigen | zwiebach-2013-805 | Linear Algebra notes, Section 3, Eigenvalues and eigenvectors | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=11 |
 | eigen | dewolf-notes | Appendix A.5, Diagonalization and singular values | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=207 |
 | unitary-matrices | dewolf-notes | Appendix A.4, Unitary matrices | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=206 |
-| unitary-matrices | watrous-2025-understanding | Single systems: Unitary operations | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information#unitary-operations |
+| unitary-matrices | watrous-2025-understanding | Unitary operations | https://arxiv.org/pdf/2507.11536v1#page=24 |
 | unitary-matrices | zwiebach-2013-805 | Linear Algebra notes, Section 7, Hermitian and Unitary operators | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=24 |
 | hermitian-matrices | zwiebach-2013-805 | Linear Algebra notes, Section 7, Hermitian and Unitary operators | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=24 |
 | hermitian-matrices | dewolf-notes | Appendix A.5, Diagonalization and singular values | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=207 |
-| projectors | watrous-2025-understanding | Quantum circuits: Projection matrices | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/inner-products-and-projections#projection-matrices |
+| projectors | watrous-2025-understanding | Projection matrices | https://arxiv.org/pdf/2507.11536v1#page=85 |
 | projectors | zwiebach-2013-805 | Linear Algebra notes, Section 5, Orthonormal basis and orthogonal projectors | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=18 |
 | projectors | zwiebach-2013-805 | Bra-ket notes, Section 2.1, Projection Operators | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/4de6d044fa9d7e5b8998c5f8ca984a42_MIT8_05F13_Chap_04.pdf#page=6 |
-| spectral-theorem | watrous-2025-understanding | Phase estimation and factoring: Spectral theorem | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-problem#spectral-theorem |
+| spectral-theorem | watrous-2025-understanding | Spectral theorem | https://arxiv.org/pdf/2507.11536v1#page=191 |
 | spectral-theorem | zwiebach-2013-805 | Uncertainty notes, Section 6, The Spectral Theorem | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/005979fa741c3ea2e0430456b70caf93_MIT8_05F13_Chap_05.pdf#page=12 |
 | spectral-theorem | dewolf-notes | Appendix A.5, Diagonalization and singular values | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=207 |
 | matrix-functions | aaronson-2018-qclec | Section 25.2.1, Matrix Exponentiation | https://www.scottaaronson.com/qclec.pdf#page=209 |
@@ -848,11 +850,11 @@ Rules:
 | commutators | zwiebach-2013-805 | Uncertainty notes, Section 7, Simultaneous Diagonalization of Hermitian Operators | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/005979fa741c3ea2e0430456b70caf93_MIT8_05F13_Chap_05.pdf#page=16 |
 | trace | dewolf-notes | Appendix A.7, Trace | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=209 |
 | trace | zwiebach-2013-805 | Linear Algebra notes, Section 2, Changing basis (the trace is basis independent) | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/04b0570b349e84d74129eef504498472_MIT8_05F13_Chap_03.pdf#page=9 |
-| trace | watrous-2025-understanding | Density matrices: The trace of a matrix | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/density-matrix-basics#the-trace-of-a-matrix |
-| tensor-product | watrous-2025-understanding | Multiple systems: Tensor products of vectors | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/classical-information#tensor-products-of-vectors |
+| trace | watrous-2025-understanding | The trace of a matrix | https://arxiv.org/pdf/2507.11536v1#page=263 |
+| tensor-product | watrous-2025-understanding | Tensor products of vectors | https://arxiv.org/pdf/2507.11536v1#page=37 |
 | tensor-product | dewolf-notes | Appendix A.6, Tensor products | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=208 |
 | tensor-product | zwiebach-2013-805 | Tensor product notes, Section 1, Introduction to the Tensor Product | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/ffe665c0cba2eae19a83e88dec42925c_MIT8_05F13_Chap_08.pdf#page=1 |
-| positive-matrices | watrous-2025-understanding | Density matrices: Positive semidefinite matrices | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/density-matrix-basics#positive-semidefinite-matrices |
+| positive-matrices | watrous-2025-understanding | Positive semidefinite matrices | https://arxiv.org/pdf/2507.11536v1#page=263 |
 | positive-matrices | watrous-tqi | Section 1.1.2, Positive semidefinite operators | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=25 |
 | svd-polar | watrous-tqi | Section 1.1.3, The singular value theorem | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=36 |
 | svd-polar | watrous-tqi | Section 1.1.3, Polar decompositions | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=38 |
@@ -861,16 +863,16 @@ Rules:
 | matrix-norms | wilde-qit | Section 9.1.1, Trace Norm | https://arxiv.org/pdf/1106.1445v8#page=250 |
 | matrix-norms | wilde-qit | Section 9.1.3, Trace Distance as a Probability Difference | https://arxiv.org/pdf/1106.1445v8#page=254 |
 | spherical-coordinates | strang-2016-calculus | Calculus Volume 3, Section 2.7, Cylindrical and Spherical Coordinates | https://openstax.org/books/calculus-volume-3/pages/2-7-cylindrical-and-spherical-coordinates |
-| spherical-coordinates | watrous-2025-understanding | Density matrices: Qubit states as points on a sphere | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/bloch-sphere#qubit-states-as-points-on-a-sphere |
+| spherical-coordinates | watrous-2025-understanding | Qubit states as points on a sphere | https://arxiv.org/pdf/2507.11536v1#page=275 |
 | su2 | wilde-qit | Section 3.3.5, Rotation Operators | https://arxiv.org/pdf/1106.1445v8#page=83 |
 | su2 | aaronson-2018-qclec | Section 7.1.1, Quantum Gates in the Bloch Sphere Representation | https://www.scottaaronson.com/qclec.pdf#page=54 |
 | su2 | branson-2003-quantum | Derive Spin 1/2 Rotation Matrices | https://quantummechanics.ucsd.edu/ph130a/130_notes/node279.html |
 | modular-arithmetic | lehman-2015-mcs | Section 8.6, Modular Arithmetic | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf#page=272 |
 | modular-arithmetic | lehman-2015-mcs | Section 8.2, The Greatest Common Divisor (Euclid's algorithm) | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf#page=257 |
-| modular-arithmetic | watrous-2025-understanding | Shor's algorithm: Some basic number theory (order mod N) | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/shor-algorithm#some-basic-number-theory |
+| modular-arithmetic | watrous-2025-understanding | Some basic number theory | https://arxiv.org/pdf/2507.11536v1#page=222 |
 | groups | dewolf-notes | Section 6.1.1, Group theory reminder | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=57 |
 | groups | dewolf-notes | Section 20.1, Stabilizer states (Pauli group) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=185 |
-| gf2 | watrous-2025-understanding | Simon's algorithm: Classical post-processing | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm#classical-post-processing |
+| gf2 | watrous-2025-understanding | Classical post-processing | https://arxiv.org/pdf/2507.11536v1#page=158 |
 | gf2 | dewolf-notes | Section 3.2, The quantum algorithm (Simon) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=35 |
 | gf2 | aaronson-2004-stabilizer | Section III, Tableau algorithm (rowsum) | https://arxiv.org/pdf/quant-ph/0406196v5#page=4 |
 | continued-fractions | dewolf-notes | Section 5.4, Continued fractions | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=53 |
@@ -879,8 +881,8 @@ Rules:
 | discrete-fourier | dewolf-notes | Section 4.1, The classical discrete Fourier transform | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=41 |
 | discrete-fourier | dewolf-notes | Section 4.2, The Fast Fourier Transform | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=42 |
 | discrete-fourier | aaronson-2018-qclec | Section 20.1, Quantum Fourier Transform | https://www.scottaaronson.com/qclec.pdf#page=159 |
-| big-o | watrous-2025-understanding | Measuring computational cost: Asymptotic notation | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/measuring-computational-cost#asymptotic-notation |
-| big-o | watrous-2025-understanding | Measuring computational cost: Polynomial versus exponential cost | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/measuring-computational-cost#polynomial-versus-exponential-cost |
+| big-o | watrous-2025-understanding | Asymptotic notation | https://arxiv.org/pdf/2507.11536v1#page=177 |
+| big-o | watrous-2025-understanding | Polynomial versus exponential cost | https://arxiv.org/pdf/2507.11536v1#page=180 |
 | big-o | lehman-2015-mcs | Section 13.7, Asymptotic Notation | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf#page=537 |
 | derivatives | strang-2016-calculus | Calculus Volume 1, Section 3.1, Defining the Derivative | https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative |
 | derivatives | strang-2016-calculus | Calculus Volume 3, Section 4.6, Directional Derivatives and the Gradient | https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient |
@@ -892,54 +894,54 @@ Rules:
 | statistics | illowsky-2023-stats | Section 7.1, The Central Limit Theorem for Sample Means | https://openstax.org/books/introductory-statistics-2e/pages/7-1-the-central-limit-theorem-for-sample-means-averages |
 | statistics | illowsky-2023-stats | Section 8.3, A Population Proportion | https://openstax.org/books/introductory-statistics-2e/pages/8-3-a-population-proportion |
 | statistics | brown-2001-binomial | Section 4.2.1, The Clopper-Pearson interval | https://www.math.kth.se/matstat/gru/sf1901/S/binomial_estimation.pdf#page=13 |
-| probabilistic-bits | watrous-2025-understanding | Single systems: Classical states and probability vectors | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/classical-information#classical-states-and-probability-vectors |
+| probabilistic-bits | watrous-2025-understanding | Classical states and probability vectors | https://arxiv.org/pdf/2507.11536v1#page=10 |
 | probabilistic-bits | aaronson-2018-qclec | Section 2.1, Linear Algebra Approach to Probability Theory | https://www.scottaaronson.com/qclec.pdf#page=15 |
 | double-slit | ling-2016-up3 | Section 4.3, Double-Slit Diffraction, Example 4.4 | https://openstax.org/books/university-physics-volume-3/pages/4-3-double-slit-diffraction |
-| double-slit | tonomura-1989-single | Sections II–III, Fig. 5 | https://kapitza.ras.ru/~glazkov/students/hitachi_experiment.pdf#page=2 |
+| double-slit | tonomura-1989-single | Figure 5, Buildup of the electron interference pattern | https://kapitza.ras.ru/~glazkov/students/hitachi_experiment.pdf#page=5 |
 | double-slit | bach-2013-double | Sections 2–3, Figs. 2–3 | https://moodle2.units.it/pluginfile.php/373507/mod_resource/content/0/DoubleSlits_Paper_2013.pdf#page=3 |
-| qubit | watrous-2025-understanding | Single systems: Quantum state vectors | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information#quantum-state-vectors |
+| qubit | watrous-2025-understanding | Quantum state vectors | https://arxiv.org/pdf/2507.11536v1#page=18 |
 | qubit | dewolf-notes | Section 1.3, Qubits and quantum memory | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=19 |
 | qubit | aaronson-2018-qclec | Section 3.1, Quantum States and The Ket Notation | https://www.scottaaronson.com/qclec.pdf#page=19 |
 | superposition | dewolf-notes | Section 1.2.1, Superposition | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=15 |
-| superposition | watrous-2025-understanding | Single systems: Examples of qubit states | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information#examples-of-qubit-states |
+| superposition | watrous-2025-understanding | Examples of qubit states | https://arxiv.org/pdf/2507.11536v1#page=19 |
 | superposition | aaronson-2018-qclec | Section 3.1, Quantum States and The Ket Notation | https://www.scottaaronson.com/qclec.pdf#page=19 |
-| measurement | watrous-2025-understanding | Single systems: Measuring quantum states | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information#measuring-quantum-states |
+| measurement | watrous-2025-understanding | Measuring quantum states | https://arxiv.org/pdf/2507.11536v1#page=23 |
 | measurement | dewolf-notes | Section 1.2.2, Measurement | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=16 |
 | measurement | vazirani-2009-cs294 | Lecture 1, Section 0.5, Measurement Principle | https://people.eecs.berkeley.edu/~vazirani/s09quantum/notes/lecture1.pdf#page=4 |
 | quantum-random | jennewein-2000-random | Sections II–IV | https://arxiv.org/abs/quant-ph/9912118 |
 | quantum-random | bierhorst-2018-random | Experimental results and security assumptions | https://arxiv.org/abs/1803.06219 |
-| quantum-random | watrous-2025-understanding | Single systems: Measuring quantum states | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information#measuring-quantum-states |
+| quantum-random | watrous-2025-understanding | Measuring quantum states | https://arxiv.org/pdf/2507.11536v1#page=23 |
 | polarization | vazirani-2009-cs294 | Lecture 1, Section 0.7, Examples of Qubits: photon polarization | https://people.eecs.berkeley.edu/~vazirani/s09quantum/notes/lecture1.pdf#page=5 |
 | polarization | ling-2016-up3 | Section 1.7, Polarization | https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization |
 | stern-gerlach | gerlach-1922-quantization | Results, translated original | https://arxiv.org/abs/2301.11343 |
 | stern-gerlach | zwiebach-2013-805 | Spin notes, Section 1, The Stern-Gerlach Experiment | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/a56c316e4ec548d8bd0a554fac9a74e8_MIT8_05F13_Chap_02.pdf#page=1 |
 | stern-gerlach | ling-2016-up3 | Section 8.3, Electron Spin | https://openstax.org/books/university-physics-volume-3/pages/8-3-electron-spin |
-| bloch | watrous-2025-understanding | Density matrices: Bloch sphere | https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/bloch-sphere |
+| bloch | watrous-2025-understanding | Qubit states as points on a sphere | https://arxiv.org/pdf/2507.11536v1#page=275 |
 | bloch | aaronson-2018-qclec | Section 7.1, The Bloch Sphere | https://www.scottaaronson.com/qclec.pdf#page=51 |
 | bloch | zwiebach-2013-805 | Spin notes, Section 4, Spin states in arbitrary direction | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/a56c316e4ec548d8bd0a554fac9a74e8_MIT8_05F13_Chap_02.pdf#page=16 |
-| phase | watrous-2025-understanding | Limitations on quantum information: Irrelevance of global phases | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/limitations-on-quantum-information#irrelevance-of-global-phases |
+| phase | watrous-2025-understanding | Irrelevance of global phases | https://arxiv.org/pdf/2507.11536v1#page=91 |
 | phase | aaronson-2018-qclec | Section 3.3.1, Global and Relative Phase | https://www.scottaaronson.com/qclec.pdf#page=23 |
 | interference | aaronson-2018-qclec | Section 3.3, Quantum Interference | https://www.scottaaronson.com/qclec.pdf#page=22 |
 | interference | vazirani-2009-cs294 | Lecture 1, Section 0.3, The superposition principle | https://people.eecs.berkeley.edu/~vazirani/s09quantum/notes/lecture1.pdf#page=2 |
 | bases | vazirani-2009-cs294 | Lecture 1, Section 0.7.1, Measurement example I | https://people.eecs.berkeley.edu/~vazirani/s09quantum/notes/lecture1.pdf#page=5 |
 | bases | dewolf-notes | Section 1.2.2, Measurement | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=16 |
-| bases | watrous-2025-understanding | Quantum circuits: Projective measurements | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/inner-products-and-projections#projective-measurements |
+| bases | watrous-2025-understanding | Projective measurements | https://arxiv.org/pdf/2507.11536v1#page=87 |
 | mach-zehnder | zwiebach-2016-804 | Chapter 2, Section 1, Mach-Zehder Interferometer | https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/afaef4b8271759d352ac75c4e85eaee6_MIT8_04S16_LecNotes2.pdf#page=1 |
 | bomb-tester | elitzur-1993-bomb | Section 4 | https://arxiv.org/abs/hep-th/9305002 |
 | bomb-tester | kwiat-1995-ifm | Fig. 5 | https://www.if.ufrj.br/~carlos/fismod/seminarios/medidaSemInteracao/IFM_Experiment_KwiatPRL1995.pdf#page=4 |
 | bomb-tester | kwiat-1999-interrogation | Fig. 3 | https://arxiv.org/abs/quant-ph/9909083 |
 | quantum-zeno | misra-1977-zeno | Theorem 1 | https://web2.ph.utexas.edu/~gsudama/pub/1977_005.pdf#page=4 |
-| quantum-zeno | itano-1990-zeno | Table I and experiment | https://tf.nist.gov/general/pdf/858.pdf#page=4 |
+| quantum-zeno | itano-1990-zeno | TABLE I | https://tf.nist.gov/general/pdf/858.pdf#page=4 |
 | quantum-zeno | itano-2006-zeno | Section 4, The IHBW Experiment | https://arxiv.org/abs/quant-ph/0612187 |
-| multi-qubit | watrous-2025-understanding | Multiple systems: Quantum states | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information#quantum-states |
-| multi-qubit | watrous-2025-understanding | Multiple systems: Ordering Cartesian product state sets | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/classical-information#ordering-cartesian-product-state-sets |
+| multi-qubit | watrous-2025-understanding | Quantum states | https://arxiv.org/pdf/2507.11536v1#page=49 |
+| multi-qubit | watrous-2025-understanding | Ordering Cartesian product state sets | https://arxiv.org/pdf/2507.11536v1#page=34 |
 | multi-qubit | aaronson-2018-qclec | Section 5.3, Multi-Qubit States and Operations | https://www.scottaaronson.com/qclec.pdf#page=38 |
-| partial-measurement | watrous-2025-understanding | Multiple systems: Partial measurements | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information#partial-measurements |
+| partial-measurement | watrous-2025-understanding | Partial measurements | https://arxiv.org/pdf/2507.11536v1#page=55 |
 | partial-measurement | aaronson-2018-qclec | Section 5.3, Multi-Qubit States: the Partial Measurement Rule | https://www.scottaaronson.com/qclec.pdf#page=38 |
-| entanglement | watrous-2025-understanding | Multiple systems: Entangled states | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information#entangled-states |
+| entanglement | watrous-2025-understanding | Entangled states | https://arxiv.org/pdf/2507.11536v1#page=52 |
 | entanglement | aaronson-2018-qclec | Section 5.3.2, Entanglement | https://www.scottaaronson.com/qclec.pdf#page=40 |
 | entanglement | zwiebach-2013-805 | Tensor product notes, Section 2, Entangled States | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/ffe665c0cba2eae19a83e88dec42925c_MIT8_05F13_Chap_08.pdf#page=8 |
-| epr | epr-1935 | Original argument, pp. 777–780 | https://s2.smu.edu/~mitch/class/5395/papers/EPR.pdf#page=1 |
+| epr | epr-1935 | Can Quantum-Mechanical Description of Physical Reality Be Considered Complete? | https://s2.smu.edu/~mitch/class/5395/papers/EPR.pdf#page=1 |
 | epr | bohm-1957-epr | Section 1, Introduction | https://www.informationphilosopher.com/solutions/scientists/bohm/Bohm_Aharonov.pdf#page=1 |
 | epr | bell-1964-epr | Section I, Introduction | https://quantum.country/assets4/Bell1964.pdf#page=1 |
 | bell-test | dewolf-notes | Section 17.2, CHSH: Clauser-Horne-Shimony-Holt | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=159 |

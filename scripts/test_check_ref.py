@@ -2,12 +2,43 @@
 import importlib.util
 from pathlib import Path
 import tempfile
+from subprocess import CompletedProcess
 import unittest
 from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location('check_ref', Path(__file__).with_name('check-ref.py'))
 refs = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(refs)
+
+
+class PdfReading(unittest.TestCase):
+    def test_text_layer_does_not_need_ocr(self):
+        with patch.object(refs.subprocess, 'run', return_value=CompletedProcess([], 0, 'Theorem 1', '')) as run:
+            self.assertEqual(refs.pdf_page_text('sample.pdf', '4'), 'Theorem 1')
+            self.assertEqual(run.call_count, 1)
+            self.assertEqual(run.call_args.args[0][:5], ['pdftotext', '-f', '4', '-l', '4'])
+
+    def test_scanned_page_uses_ocr(self):
+        result = [CompletedProcess([], 0, '\f', ''),
+                  CompletedProcess([], 0, b'', b''),
+                  CompletedProcess([], 0, 'TABLE I', '')]
+        with patch.object(refs.subprocess, 'run', side_effect=result) as run:
+            self.assertEqual(refs.pdf_page_text('sample.pdf', '4'), 'TABLE I')
+            self.assertEqual(run.call_args_list[1].args[0][:5], ['pdftoppm', '-f', '4', '-l', '4'])
+            self.assertEqual(run.call_args_list[2].args[0][0], 'tesseract')
+
+    def test_bad_page_fails_and_missing_ocr_is_reported(self):
+        with patch.object(refs.subprocess, 'run', return_value=CompletedProcess([], 1, '', 'bad page')):
+            with self.assertRaisesRegex(ValueError, 'no readable page'):
+                refs.pdf_page_text('sample.pdf', '999')
+        pick = {'link': 'https://example.org/paper.pdf#page=4', 'stop': 'zeno',
+                'key': 'paper', 'part': 'Theorem 1'}
+        with patch.object(refs, 'get', return_value=b'%PDF'), patch.object(
+            refs, 'pdf_page_text', side_effect=FileNotFoundError('tesseract')):
+            self.assertIn('could not verify PDF page 4', refs.check_links([pick])[0])
+        with patch.object(refs, 'get', return_value=b'%PDF'), patch.object(
+            refs, 'pdf_page_text', return_value='Unrelated'):
+            self.assertIn('does not show "Theorem 1"', refs.check_links([pick])[0])
 
 
 class LessonLinks(unittest.TestCase):

@@ -140,7 +140,7 @@ Lesson and post content in `src/content/`. No testimonials, customers, user coun
 ## Product Principles
 
 - Show the idea working before the math.
-- Exact science. Every lab says what it is.
+- Exact science. Every lab says what it is. Reading links are free, require no login and open at the cited part; scanned papers are checked against the page image.
 - One concept graph, many views.
 - Same content for every level; only the telling changes.
 - Small and fast beats clever.
