@@ -269,6 +269,7 @@ Rules:
 | duchi-2023-information | Duchi | 2023 | Lecture Notes on Statistics and Information Theory | Stanford University | Lecture notes | Graduate | - | - | https://web.stanford.edu/class/stats311/lecture-notes.pdf#page=36 | - |
 | dur-2000-three | Dür, Vidal and Cirac | 2000 | Three qubits can be entangled in two inequivalent ways | Physical Review A | Paper | Research | 10.1103/PhysRevA.62.062314 | arXiv:quant-ph/0005115 | - | - |
 | durr-1996-minimum | Durr and Hoyer | 1996 | A Quantum Algorithm for Finding the Minimum | arXiv | Paper | Research | - | arXiv:quant-ph/9607014 | https://arxiv.org/abs/quant-ph/9607014 | - |
+| furrow-2008-panoply | Furrow | 2008 | A Panoply of Quantum Algorithms | Quantum Information and Computation | Paper | Research | 10.26421/QIC8.8-9-11 | arXiv:quant-ph/0606127 | https://arxiv.org/abs/quant-ph/0606127 | Sections 2.4 and 3.6, weighted shortest-path improvement |
 | durr-2006-graph | Dürr et al. | 2006 | Quantum Query Complexity of Some Graph Problems | SIAM Journal on Computing | Paper | Research | 10.1137/050644719 | arXiv:quant-ph/0401091 | https://arxiv.org/abs/quant-ph/0401091 | - |
 | eastin-2009-transversal | Eastin and Knill | 2009 | Restrictions on Transversal Encoded Quantum Gate Sets | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.102.110502 | arXiv:0811.4262 | - | - |
 | eczoo | Albert and Faist (eds.) | - | The Error Correction Zoo | errorcorrectionzoo.org | Encyclopedia | University | - | - | https://errorcorrectionzoo.org/ | - |
@@ -870,7 +871,6 @@ Rules:
 | kutin-2005-collision | Kutin | 2005 | Quantum Lower Bound for the Collision Problem with Small Range | Theory of Computing | Paper | Research | 10.4086/toc.2005.v001a002 | - | https://theoryofcomputing.org/articles/v001a002/v001a002.pdf#page=4 | Theorem 1.1 and Section 3 |
 | carette-2016-triangle | Carette, Laurière and Magniez | 2016 | Extended Learning Graphs for Triangle Finding | arXiv | Paper | Research | - | arXiv:1609.07786 | https://arxiv.org/abs/1609.07786 | Journal version 2020; dense bound O(n^(5/4)) |
 | kintali-2026-triangle | Kintali | 2026 | Quantum Triangle Finding via Triangle-Free Templates and Density-Sensitive Search | Author preprint | Preprint | Research | - | - | https://shivakintali.github.io/papers/Quantum-Triangle.pdf#page=2 | 20 September 2026; subpolynomial improvement, query model |
-| legall-2014-triangle | Le Gall | 2014 | Improved Quantum Algorithm for Triangle Finding via Combinatorial Arguments | FOCS | Paper | Research | - | arXiv:1407.0085 | https://arxiv.org/abs/1407.0085 | Theorem 1.1, combinatorial query bound |
 | berry-2015-taylor | Berry et al. | 2015 | Simulating Hamiltonian dynamics with a truncated Taylor series | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.114.090502 | arXiv:1412.4687 | https://arxiv.org/abs/1412.4687 | Equations 1–15, truncated Taylor series and robust amplitude amplification |
 | farhi-2008-nand | Farhi, Goldstone and Gutmann | 2007 | A Quantum Algorithm for the Hamiltonian NAND Tree | arXiv | Paper | Research | - | arXiv:quant-ph/0702144 | https://arxiv.org/abs/quant-ph/0702144 | Journal version 2008; balanced tree scattering |
 | feynman-1982-simulation | Feynman | 1982 | Simulating Physics with Computers | International Journal of Theoretical Physics | Paper | Research | 10.1007/BF02650179 | - | https://www.ccsl.carleton.ca/~saran/other-papers/Feynman_SimulatingPhysicsWithComputers.pdf#page=8 | Original local quantum simulation proposal |
@@ -1354,6 +1354,7 @@ Rules:
 | nand-tree | childs-notes | Section 24.4, Formulas and games | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=125 |
 | graph-queries | dalzell-2023-survey | Section 4.1, Search algorithms a la Grover (graph problems) | https://arxiv.org/abs/2310.03011 |
 | graph-queries | durr-2006-graph | Full paper: query complexity of graph problems | https://arxiv.org/abs/quant-ph/0401091 |
+| graph-queries | furrow-2008-panoply | Sections 2.4 and 3.6, improved weighted shortest-path query bound | https://arxiv.org/abs/quant-ph/0606127 |
 | simulation | feynman-1982-simulation | Section 5, quantum simulation | https://www.ccsl.carleton.ca/~saran/other-papers/Feynman_SimulatingPhysicsWithComputers.pdf#page=8 |
 | simulation | lloyd-1996-simulation | Local Hamiltonian simulation | https://fab.cba.mit.edu/classes/862.22/notes/computation/Lloyd-1996.pdf#page=1 |
 | simulation | childs-notes | Section 27, Simulating Hamiltonian dynamics | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=141 |
