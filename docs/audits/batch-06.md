@@ -687,3 +687,97 @@ Remaining UNRESOLVED: comprehensive verification of every external link and all 
 No modifications to lesson, simulator, test, component, curriculum or reference files are authorized by this audit request. Exact corrections above are recommendations only. A later repair pass should track each individual finding and have an auditor who did not implement the fixes recheck every corrected claim and regression against a new pinned revision.
 
 Independent final report review: a separate reviewer who authored none of the five specialist sections checked the pinned tree, report-only diff, seven endpoint counterexamples (all reproduced exactly), QFT failure count (13/16), Toffoli density proof, Barenco recursion, original Córcoles experimental conditions and newer MCX source scope. No material error was found in those spot checks. This approves the report, not the audited lessons.
+
+## Remediation follow-up — Batch 06
+
+The original audit above is retained unchanged as evidence against its pinned revision. Repairs are at **`bcf9c75c4ecd7fb94eae05921b010cc379cc5417`** on main (parent audit commit `166710d80ee20688dd5a1e7cad766e8c44610636`). The separate reviewer did not write the repairs. The report itself is committed subsequently; the SHA above identifies the actual corrected code/docs, not this report. All locations/IDs below identify the original findings, not shifted line numbers in the repaired files.
+
+### Individual disposition ledger
+
+“Fixed” means the specified defect was addressed at the repair SHA, not that every scientific proposition in the lesson has been formally verified. For the full independent derivations, hypotheses, counterexamples and original research evidence, see the corresponding pinned findings above. Tests are finite numerical checks, not proofs. The four statuses used for the claims themselves remain PROVEN, SOURCE-VERIFIED, FALSE, and UNRESOLVED.
+
+| Original finding | Disposition at repair SHA; exact correction/evidence |
+|---|---|
+| C06-P1-01, phase-kickback | Fixed: exact modest cardinal/diagonal phase evaluation in `quantum.ts`; P(180°) on target 1 yields only index 3; injected RNG 0 verified independently. |
+| C06-P1-01, hadamard-test H4 | Fixed: exact phase and actual measured marginal; P(180°) real test yields index 3 only. |
+| C06-P1-01, swap-test W5 | Fixed: exact pole/cardinal azimuth, deterministic support index 3 for the audited setting; independent all-menu geometry and phases. |
+| C06-P1-01, controlled-gates | Fixed: finite-menu analytic prefix support (exact RY/RZ branch identities); retain all supported raw amplitudes, reject any unsupported discrepancy larger than 10⁻¹², remove only proven zeros. Independent integer arithmetic in Z[ζ96] over 864 configurations, 8,640 prefixes, and exact draw(0); nearby arbitrary angles retain positive support. |
+| C06-P1-01, multi-controlled | Fixed: accumulate exact integer phase units through actual parity CNOT/phase gates; test all 56 basis columns, coherent inputs, and a genuine 10⁻¹⁸ weight. |
+| C06-P1-01, RXX | Fixed: exact half-turn rotation phase using shared cardinal evaluation; RXX(π)|00⟩ has only index 3, with phase −i. |
+| C06-P1-01, QFT addition | Fixed: final Fourier-shift support certified from nonzero input indices and shift; reject large unexpected unsupported amplitudes; preserve supported complex amplitudes and all intermediate states; all 16 basis pairs and 96 menu settings independently checked. |
+| C06-P1-02 | Fixed: `JunkInterference` now displays rounded *ideal* P(00)=62.5% without cleanup and 100% with cleanup, preserving sampling weights. Formatter test and browser readout checked. |
+| C06-P2-03 | Fixed: split the long ancillas inline tuple into short expressions; rerun 320px layout. |
+| C06-P2-04 | Fixed scoped numerical contract: branch absence only for p=0, guard wire dimension, test p≈10⁻²⁸ branch, explain floating-point display limits in GateLab. No global clipping of positive weights. Full-suite collateral fixes: LCU equal-weight angle exactly π/2 (avoids spurious accepted branch); X/Z variance uses exact identity A²=I rather than rounded state norm. Reviewed large-angle handling: octant specialization limited to |k|≤32, ordinary trig otherwise, with large-angle tests. Broad arbitrary floating arithmetic exactness remains UNRESOLVED. |
+| C06-SOURCE-05 | SOURCE-VERIFIED, original Landauer §4 body, source mapping now points to exact section. |
+| CIRC-01 | Fixed: kid reading explains matching small circuit to matrix/columns as well as order. |
+| CIRC-02 | Fixed: computed Guess + independent circuit prefix/order tests. |
+| BELL-01 | Fixed: kid describes two-operation preparation and inverse. |
+| BELL-02 | Fixed: computed Guess + independent all Bell labels, X/Z signs, and readouts. |
+| BELL-03 | Fixed: clarify analogy does not constitute a Bell theorem. |
+| CTRL-01 | Fixed: kid names controlled Y/Z/phase and open-control examples. |
+| CTRL-02 | Fixed: exact signed half-phase/CNOT sequence, wires, order. |
+| CTRL-03 | Fixed: computed C(−X) Guess and independent control result. |
+| CTRL-04 | Fixed: Barenco Lemma 4.3, radians versus degrees and matrix tolerance; source map. |
+| TOF-01 | Fixed: reversible classical computation scoped to constants/workspace, real-encoded approximation versus unencoded strict universality (Shi, Aharonov). |
+| TOF-02 | Fixed: computed Guess + each actual stage independently checked. |
+| F06-FR-01 | Fixed: computed Fredkin Guess; independent 001/110 outcomes. |
+| F06-FR-02 | Fixed: modern active-high vs original active-low, exact Aaronson page 128 and original Fredkin §2.4. |
+| F06-FR-03 | Fixed: independent superposition amplitudes/readouts plus basis columns. |
+| F06-FR-04 | Fixed: conserved Hamming-weight distribution, not definite value for arbitrary superposition. |
+| F06-MC-01 | Fixed: integer k≥2 construction, separate k=0/1 boundaries, costRows range guard. |
+| F06-MC-02 | Fixed: kid three-control cost comparison. |
+| F06-MC-03 | Fixed: computed helper/count Guess independently checked. |
+| F06-MC-04 | Fixed: clean and no-helper columns independently tested, coherent target/control and reference cases. |
+| F06-MC-05 | Fixed: exact historical arbitrary one-qubit/CNOT upper bound, no optimality/native runtime claim; exact exponential phase parity counts, modern Claudon source. |
+| F06-TQ-01 | Fixed: all named gate families differentiated in kid scope. |
+| F06-TQ-02 | Fixed: computed RZZ Guess with independent concurrence. |
+| F06-TQ-03 | Fixed: IBM ECR convention, ion and CR primary experiment sources registered, fSim equation/figures, proposal versus experiment. |
+| F06-TQ-04 | Fixed: independent signed amplitudes, root branch, fSim and RZZ, exhaustive 896 menu combinations. |
+| F06-TQ-05 | Fixed: MS angle convention and suitable product input. |
+| F06-CI-01 | Fixed: kid named identities and phase caveat. |
+| F06-CI-02 | Fixed: computed Z versus I Guess; independent H readout. |
+| F06-CI-03 | Fixed: independent literal/matrix checks rather than only shared-engine equivalence. |
+| F06-CI-04 | Fixed: a single common global phase across all columns. |
+| Phase-kickback, scope/assumptions (P2/P3) | Fixed: named algorithms instead of “most”, kid use example, normalized eigenvector/unitary and Boolean oracle conditions; finite-menu 10⁻¹² numerical classifier distinguished from exact criterion. |
+| Phase-kickback, semantic coverage and Guess (P2) | Fixed: all 32 settings independent full states/witnesses; simulation-derived Guess. |
+| Mid-circuit, title (P2) | Fixed: preparation with CNOT, not always entangling. |
+| Mid-circuit, projector/reset/latency (P3) | Fixed: complete orthogonal projectors, normalized density, Lüders instrument, reset scope and coherence-relative latency, original experiment figures. |
+| Mid-circuit, coverage and Guess (P2) | Fixed: all 12 settings independent distributions/conditional signs; duplicate test removed; corrected Guess explicitly specifies CNOT, initial q1=0, measurement and feed-forward. |
+| Deferred-measurement, finite dilation (P2) | Fixed: finite dimensions/outcomes/circuit, sufficient retained workspace/outcome/Kraus records, isometry extension and controlled unitaries; no equal-time/cost claim. |
+| Deferred-measurement, dephasing (P3) | Fixed: reduced state vs coherent joint state, trace records. |
+| Deferred-measurement, coverage and Guess (P2) | Fixed: 24 settings independent states, negative signs and reuse witness; computed Guess. |
+| Parity-measurement, scope (P2) | Fixed: all levels acknowledge prior bit knowledge may reveal another; only parity recorded. |
+| Parity-measurement, sources and coverage (P2) | Fixed: accessible exact Watrous lesson, all 32 settings independent branch states and witnesses; computed Guess. |
+| H1–H3, Hadamard test | Fixed: separate helper/controlled access, normalized state/unitary, signed expectation, explicit 90° worked example, independent fresh-trial precision. |
+| Hadamard test H4 (P1) | Fixed, see C06-P1-01. |
+| Hadamard source/Guess/coverage (P2) | Fixed: Childs §16.1 and Cleve original §1 rather than Wikipedia/unrelated source, all 120 signed analytic cases and computed Guess. |
+| W1–W4, SWAP test | Fixed: separate helper, equal-dimensional normalized pure independently prepared states, controlled swap logical gate condition, measured marginal. |
+| SWAP test W5 (P1) | Fixed, see C06-P1-01. |
+| SWAP source/Guess/coverage (P2) | Fixed: Buhrman original §3/figure, independent all 140 geometry cases, orthogonal-state Guess. |
+| R1, reversible scope (P1) | Fixed: ideal closed-system quantum gates only; noisy channels/reset not unitary on system. |
+| R2, Landauer (P1) | Fixed: unbiased independent memory, initially uncorrelated thermal environment, average heat lower bound, exact constant, nonattainability with finite full-rank bath, explicit entropy identity and correlations. |
+| R3–R5, reversible (P2) | Fixed: logical-loss vs theoretical heat, worked 110 input, finite computational embedding and workspace, separate math-calculation label, guard temperature, sources and all 64 cases with independent constants, computed Guess. |
+| O1–O5, oracles (P2) | Fixed: Boolean ideal query versus synthesis cost, logical gate count, full bit/phase worked example, complement/global phase caveat, bounded finite workspace argument, source and independent all 90 signed amplitudes, computed Guess. |
+| O6, oracle API (P1) | Fixed: reject unsupported register width and unknown truth-table names instead of constructing a nonpermutation. |
+| Quantum-parallelism, universal-interference claim (P2) | Fixed: distinguish direct classical-equivalent basis sampling from quantum query advantage; no claim all useful information requires interference. Scope and de Wolf §2.3 corrected; exact Deutsch 1997/1998 attribution, query comparison, Holevo dimension bound. |
+| Quantum-parallelism, test gap and Guess (P2) | Fixed: independent every-menu signed amplitudes/truth table and computed Guess. |
+| Ancillas, sequence/identity qualifications (P3) | Fixed: needs fourth gate in *this* sequence for dirty helper, explicit factorization/phase and restoration of correlations, constructed example rather than unsupported origin claim. |
+| Ancillas, coverage/Guess/layout (P2) | Fixed: all 540 dirty settings exact complex states and both overlaps, computed Guess; see C06-P2-03. Exact historical origin not claimed. |
+| Uncomputation, copy scope and notation (P2) | Fixed: compute classical orthogonal label, copy to disjoint blank result, inverse; worked AND example and explicit partition; not cloning. |
+| Uncomputation, reset and experiment wording (P3) | Fixed: unconditional local reset/discard, ideal model not experiment; numerical correction C06-P1-02. |
+| Uncomputation, source/Guess (P2) | Fixed: Bennett original p526, two computed Guess activities (first child of each lab), independent tests. |
+| Quantum-arithmetic, QFT and coherent example (P3) | Fixed: define Fourier transform, exact ideal rotations, explicit sums and bit/wire order; original VBE, Cuccaro, Draper section/figure detail. |
+| Quantum-arithmetic, test gap (P2) | Fixed: all 96 settings independent complete complex states, named result rows, phase and zero support, including comparator superpositions. |
+
+### Independent review and release verification
+
+- Independent reviewer: all seven original forbidden-outcome witnesses reproduced and corrected; draw at RNG=0 returns the expected support including all 16 QFT basis pairs. Reviewed finite Euler masks against independent integer ring arithmetic, QFT shift guard, phase ladder, precise lesson assumptions, and analytically checked Guess keys. 44/44 targeted tests passed. Follow-up reviewer identified the ambiguous mid-circuit Guess, excessive octant snapping at huge angles and missing Euler runtime guard; all fixed and re-reviewed, 33/33 follow-up tests passed.
+- Final `npm test`: **3,145/3,145 passed**, 0 failed, 0 skipped; `npm run build`: **345 pages built**, exit 0. `git diff --check`: clean. GitHub repair tree hash `e093c9028df546e12bdc572cc75a92659aa2012a` matches locally computed git tree byte-for-byte; remote main fetched and confirmed.
+- Final real Chromium run: all 20 pages, 80 viewports (320/390/768/1280), 240 depth checks, 472 control selections, 1,039 step actions, 98 shot runs, 42 wrong/right Guess interactions; no overflow or KaTeX errors. Prior 320px ancillas overflow absent. Browser text confirms 62.5%/100%. Separate 57 shot-size checks, 20 jump and 40 keyboard checks, zero issues. The only console errors were blocked Google Fonts requests (net::ERR_EMPTY_RESPONSE), not JavaScript exceptions.
+- Automated axe-core WCAG-tag audit on all 20 engineer pages at 320px: zero violations; manual aria-prohibited-attr and color-contrast review and ordinary network remain incomplete. Do not claim complete WCAG certification.
+- Reference rules: final structural checker (the repository script’s own routines) reports 824 sources, 1,593 lesson links, zero structural problems; all newly introduced DOI/arXiv metadata queried directly with the checker and matched. Original pinned full scan passed 816 sources/1,578 links. The final full-catalog metadata replay is still waiting on network requests at publication; it is UNRESOLVED rather than falsely certified. The optional all-link network check is not implied.
+
+
+### Remaining limits
+
+No invented PASS: the original pinned report remains the record of what was false or unresolved. The repaired finite-menu behavior and corrections above are verified by independent reviewer/test evidence. Complete manual WCAG 2.2 AA and ordinary-network font loading, exhaustive source-link availability/modern historical literature, stronger universality/entropy theorems not asserted by these lessons, arbitrary numerical input exactness, and hardware noise or physical-resource validation remain UNRESOLVED. No hardware experiments were run and no new experimental performance claim is made. Existing source-body proofs do not establish the physical postulates. Under the user's strict no-unresolved-PASS rule, do not label any of the 20 lessons PASS solely from this repair and test run.
