@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/ansatz.ts';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/ansatz.ts';
 
@@ -28,10 +30,11 @@ The lab rotates the first qubit and optionally applies [CNOT](/learn/cnot/). Wit
 
 Compare $R_Y(\theta)|0\rangle\otimes|0\rangle$ with the same preparation followed by CNOT. The target is $|\Phi^+\rangle$. The squared fidelity $F=|\langle\psi|\phi\rangle|^2$ of the entangled family is $(\cos(\theta/2)+\sin(\theta/2))^2/2$, attaining 1 at $\theta=\pi/2$. Product states have fidelity at most 1/2 with this target.
 
-With p tunable gates the parameter count is p and each objective evaluation includes their preparation and measurement; expressivity alone says nothing about optimizer convergence. Preparing generic n-qubit states requires exponentially many independent parameters and bounded-size elementary gates, while problem-specific circuit or classical tensor-network representations may be compact. There is no universally best ansatz. Common choices include hardware-efficient layers matching available gates ([Kandala et al., 2017](https://arxiv.org/abs/1704.05018)), chemistry-inspired unitary coupled cluster (UCC), and problem-inspired symmetry-preserving circuits.
+With p independently tuned single-angle gates the parameter count is p and each objective evaluation includes their preparation and measurement; expressivity alone says nothing about optimizer convergence. Preparing generic n-qubit states requires exponentially many independent parameters and bounded-size elementary gates, while problem-specific circuit or classical tensor-network representations may be compact. There is no universally best ansatz. Common choices include hardware-efficient layers matching available gates ([Kandala et al., 2017](https://arxiv.org/abs/1704.05018)), chemistry-inspired unitary coupled cluster (UCC), and problem-inspired symmetry-preserving circuits.
 
 </Depth>
 
 <Lab title="Expressivity tradeoff" intro="Choose the angle and whether to entangle; compare squared target fidelity and gate count." model={["Exact simulation", "Sampled from ideal model"]} notShown="Hardware noise, training or evidence of scalability; the overlap is the squared fidelity to one fixed target.">
+  <Guess {...guess} />
   <GateLab id="ansatz" lab={lab} />
 </Lab>

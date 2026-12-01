@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/tda.ts';
 import TopologyTriangle from '../../components/tools/TopologyTriangle.astro';
 
 <Depth level="kid">
@@ -32,5 +34,6 @@ For a simplicial complex over the reals, $\Delta_k=\partial_k^T\partial_k+\parti
 </Depth>
 
 <Lab title="Edges and faces" intro="Add the last edge and optional face. Inspect boundary ranks and the first Betti number." model="Classical demo" notShown="Quantum simplex-state loading, boundary-operator encoding or spectral estimation. Ranks are calculated classically; speed comparisons assume input access, gaps and relative-error targets.">
+  <Guess {...guess} />
   <TopologyTriangle />
 </Lab>

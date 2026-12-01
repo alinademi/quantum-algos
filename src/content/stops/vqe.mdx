@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/vqe.ts';
 import EnergyLandscape from '../../components/tools/EnergyLandscape.astro';
 
 <Depth level="kid">
@@ -30,5 +32,6 @@ For $H=aX+bZ$, eigenvalues are $\pm\sqrt{a^2+b^2}$. The trial $R_Y(\theta)|0\ran
 </Depth>
 
 <Lab title="Trial energy" intro="Change the interaction and trial angle. Compare with the exact eigenvalue and variational gap." model="Exact simulation" notShown="Shot noise, hardware or an optimizer; exact one-angle energy landscape against the known eigenvalue.">
+  <Guess {...guess} />
   <EnergyLandscape mode="vqe" />
 </Lab>

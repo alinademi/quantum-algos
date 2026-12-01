@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/data-encoding.ts';
 import EncodingComparison from '../../components/tools/EncodingComparison.astro';
 
 <Depth level="kid">
@@ -27,12 +29,13 @@ In the lab, a pair (a,b) becomes two rounded basis bits, two Y rotations with an
 
 For an input pair $(a,b)$ of nonnegative numbers with nonzero norm, amplitude encoding gives $(a|0\rangle+b|1\rangle)/\sqrt{a^2+b^2}$. Overall scale is lost. Angle encoding here uses $R_Y(a)|0\rangle\otimes R_Y(b)|0\rangle$ with angles in radians. Basis encoding here rounds the two coordinates (each from 0 to 1) to bits. These are feature maps from classical vectors to quantum states.
 
-Encoding d independent classical numbers as angles takes O(d) rotations; arbitrary amplitude loading on log₂ d qubits generally takes O(d) gates and reading all d amplitudes requires substantial sampling/tomography. Structured input or efficient coherent data access can reduce preparation cost; a short register alone is not a speedup.
+Encoding d independent classical numbers as angles takes O(d) rotations; arbitrary amplitude loading on ⌈log₂ d⌉ qubits (padding with zeros if needed) generally takes O(d) gates and reading all d amplitudes requires substantial sampling/tomography. Structured input or efficient coherent data access can reduce preparation cost; a short register alone is not a speedup.
 
 Prerequisites used by this method: [Rotation gates](/learn/rotations/).
 
 </Depth>
 
 <Lab title="Three representations" intro="Choose a nonzero pair with entries from 0 to 1; compare normalized states and ideal measurement probabilities, not shot counts." model="Exact simulation" notShown="General data-loading circuits, their memory or gate costs; only two selected entries are encoded.">
+  <Guess {...guess} />
   <EncodingComparison />
 </Lab>

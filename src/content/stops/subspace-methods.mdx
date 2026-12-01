@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/subspace-methods.ts';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/subspace-methods.ts';
 
@@ -26,12 +28,13 @@ The lab uses four basis states of energies 0, 1, 2 and 3. Keep the energy-1 vect
 
 <Depth level="engineer">
 
-For orthonormal trial vectors collected in $V$, diagonalize $V^\dagger HV$. With nonorthogonal states, solve $V^\dagger HVc=E(V^\dagger V)c$; ill-conditioned overlaps matter. Here $H=\operatorname{diag}(0,1,2,3)$; one fixed vector and one rotating vector make an orthonormal two-dimensional trial space.
+For orthonormal trial vectors collected in $V$, diagonalize $V^\dagger HV$. With linearly independent nonorthogonal trial states, solve $V^\dagger HVc=E(V^\dagger V)c$; ill-conditioned overlaps matter; remove dependent directions before solving. Here $H=\operatorname{diag}(0,1,2,3)$; one fixed vector and one rotating vector make an orthonormal two-dimensional trial space.
 
 For a k-vector subspace, estimating all Hamiltonian/overlap entries needs O(k²) matrix elements (with Pauli measurement and state access costs per element). Dense classical diagonalization costs O(k³) arithmetic; large or nearly dependent subspaces can be costly or unstable. Quantum state sampling does not prove a general better eigensolver. [Quantum subspace expansion (QSE)](https://arxiv.org/abs/1603.05681) uses operator-excited trial vectors, [Krylov methods](https://arxiv.org/abs/2109.06868) use related evolution-generated vectors, and [sample-based quantum diagonalization (SQD)](https://arxiv.org/abs/2405.05068) uses sampled configurations to select a classical subspace.
 
 </Depth>
 
 <Lab title="Projected spectrum" intro="Choose how much of the true ground-state direction enters the trial space and compare Ritz energies." model={["Classical demo", "Sampled from ideal model"]} notShown="Trial-state optimization, overlap/Hamiltonian estimation with shots or regularization; the tiny projected eigensystem has exact known entries.">
+  <Guess {...guess} />
   <GateLab id="subspace-methods" lab={lab} />
 </Lab>

@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/quantum-generative.ts';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/quantum-generative.ts';
 
@@ -35,5 +37,6 @@ Prerequisites used by this method: [Measurement](/learn/measurement/). Other mod
 </Depth>
 
 <Lab title="Correlated sampler" intro="Choose a rotation (0 to 180 degrees) and target P(11) (0 to 1). Go to the final CNOT step to compare ideal probabilities and total variation distance; optional shots sample the generated bit strings." model={["Exact simulation", "Sampled from ideal model"]} notShown="Training, generalization or a classical-model benchmark; one parameter yields exact and sampled two-bit distributions.">
+  <Guess {...guess} />
   <GateLab id="quantum-generative" lab={lab} />
 </Lab>

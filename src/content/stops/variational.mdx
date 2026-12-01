@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/variational.ts';
 import EnergyLandscape from '../../components/tools/EnergyLandscape.astro';
 
 <Depth level="kid">
@@ -34,5 +36,6 @@ Prerequisites used by this method: [Rotation gates](/learn/rotations/), [Reading
 </Depth>
 
 <Lab title="Gradient descent steps" intro="Watch the trial angle and energy at every update, including stationary starts." model={["Exact simulation", "Classical demo"]} notShown="Finite-shot gradients, device noise, global convergence or a classical optimizer benchmark; exact one-angle updates only.">
+  <Guess {...guess} />
   <EnergyLandscape mode="variational" />
 </Lab>

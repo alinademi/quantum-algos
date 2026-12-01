@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/imaginary-time.ts';
 import ImaginaryTimeCurve from '../../components/tools/ImaginaryTimeCurve.astro';
 
 <Depth level="kid">
@@ -33,6 +35,7 @@ Prerequisites used by this method: [VQE](/learn/vqe/), [Product formulas (Trotte
 
 </Depth>
 
-<Lab title="Energy filtering" intro="Choose initial ground weight 0–1 and imaginary time 0–4. Follow ideal normalized energy, not a unitary circuit or shot counts." model={["Classical demo", "Ideal probabilities"]} notShown="A physical unitary implementing the nonunitary filter; assumes initial ground overlap, with normalization and success costs omitted.">
+<Lab title="Energy filtering" intro="Choose initial ground weight 0–1 and imaginary time 0–4. Follow ideal normalized energy, not a unitary circuit or shot counts." model={["Classical demo", "Ideal probabilities"]} notShown="A physical unitary implementing the nonunitary filter; includes zero initial ground overlap; physical normalization and success costs are omitted.">
+  <Guess {...guess} />
   <ImaginaryTimeCurve />
 </Lab>

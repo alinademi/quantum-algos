@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/quantum-kernels.ts';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/quantum-kernels.ts';
 
@@ -28,10 +30,11 @@ The lab uses [angle encoding](/learn/data-encoding/) with RY(x) and RY(y). Their
 
 For $|\phi(x)\rangle=R_Y(x)|0\rangle$, $K(x,y)=\cos^2((x-y)/2)$. A SWAP test has ancilla-zero probability $(1+K)/2$. This simple kernel is classically easy; complexity claims need a harder feature map and data model.
 
-For m training examples, explicitly constructing the kernel matrix takes O(m²) pair estimates, each typically O(1/ε²) bounded-shot repetitions at fixed confidence, plus feature preparation. Hard-to-compute kernels may give conditional advantages under special data distributions, but simpler classical kernels and feature maps can be efficient.
+For m training examples, explicitly constructing the kernel matrix takes O(m²) pair estimates, each typically O(1/ε²) bounded-shot repetitions at fixed per-entry confidence (use O(log(m/δ)/ε²) per pair for simultaneous failure probability at most δ), plus feature preparation. Hard-to-compute kernels may give conditional advantages under special data distributions, but simpler classical kernels and feature maps can be efficient.
 
 </Depth>
 
 <Lab title="Overlap kernel" intro="Choose two feature angles and inspect the exact overlap and SWAP-test probabilities." model={["Exact simulation", "Sampled from ideal model"]} notShown="A trained kernel model, general feature loading or end-to-end runtime; this feature map is easy to compute classically.">
+  <Guess {...guess} />
   <GateLab id="quantum-kernels" lab={lab} />
 </Lab>

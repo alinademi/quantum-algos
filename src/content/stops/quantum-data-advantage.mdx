@@ -1,12 +1,14 @@
 ---
 description: "Compare a collective measurement on copies with measuring single copies separately."
-answer: "With quantum memory, joint measurements can learn all n-qubit Pauli expectations at fixed accuracy and confidence from O(n) copies; protocols measuring copies separately can require exponentially many. This is a sample-complexity result, not fast output of all 4ⁿ values."
+answer: "With quantum memory, joint measurements can learn all n-qubit Pauli expectations at sufficiently small fixed additive accuracy and constant success probability from O(n) copies; protocols measuring copies separately can require exponentially many. This is a sample-complexity result, not fast output of all 4ⁿ values."
 myth:
   claim: "Storing quantum data proves an exponential advantage for every learning task."
   truth: "Advantages depend on the task, measurement restrictions, memory and noise."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/quantum-data-advantage.ts';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/quantum-data-advantage.ts';
 
@@ -28,12 +30,13 @@ For a state ρ, a two-copy SWAP observable has expectation Tr(ρ²), the state's
 
 For two identical copies $\rho\otimes\rho$, the SWAP expectation is $\operatorname{Tr}(\rho^2)$. A SWAP test estimates this purity without reconstructing all entries. The diagonal two-level example here is classically easy and is not itself a sample-complexity separation.
 
-[Huang, Kueng and Preskill (2021)](https://arxiv.org/abs/2101.02464) show that learning all n-qubit Pauli expectations to fixed additive error and confidence needs O(n) copies with quantum memory versus 2^Ω(n) with single-copy measurements and classical memory. This is a copy-count advantage, not a claim of polynomial runtime for listing all 4ⁿ values. Pairwise Bell measurements estimate squared expectations; recovering signs requires additional quantum operations. For average-case prediction error under a specified input distribution, their query-complexity comparison does not give such an exponential separation. [Huang et al. (2022)](https://arxiv.org/abs/2112.00778) demonstrated quantum-enhanced learning on up to 40 superconducting qubits (two copies of a 20-qubit system).
+[Huang, Kueng and Preskill (2021)](https://arxiv.org/abs/2101.02464) show that learning all n-qubit Pauli expectations to fixed additive error and confidence needs O(n) copies with quantum memory versus 2^Ω(n) with single-copy measurements and classical memory. This is a copy-count advantage, not a claim of polynomial runtime for listing all 4ⁿ values. Pairwise Bell measurements estimate squared expectations; recovering signs requires additional quantum operations. For average-case prediction error under a specified input distribution, their query-complexity comparison does not give such an exponential separation. [Huang et al. (2022)](https://arxiv.org/abs/2112.00778) reported proof-of-concept learning experiments using up to 40 superconducting qubits on Sycamore (20 system and 20 memory qubits). The unknown states and processes were planted in the processor rather than collected from an external sensor; Supplement A.1–A.2 describes the setup and the random-Pauli baseline.
 
 Prerequisites used by this method: [Entanglement](/learn/entanglement/).
 
 </Depth>
 
 <Lab title="Two-copy purity" intro="Choose a mixture and inspect the collective symmetric/antisymmetric probabilities." model="Sampled from ideal model" notShown="An unknown-state Pauli-learning protocol. The toy has an easy known-eigenbasis classical solution; O(n) counts copies with quantum memory versus separate measurements, not time to output 4ⁿ values.">
+  <Guess {...guess} />
   <GateLab id="quantum-data-advantage" lab={lab} />
 </Lab>

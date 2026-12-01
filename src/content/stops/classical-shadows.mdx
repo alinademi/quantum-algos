@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/classical-shadows.ts';
 import ShadowRecords from '../../components/tools/ShadowRecords.astro';
 
 <Depth level="kid">
@@ -36,5 +38,6 @@ Prerequisites used by this method: [Measurement](/learn/measurement/), [Mixed st
 </Depth>
 
 <Lab title="Random measurement records" intro="Choose the prepared state and target Pauli. View the six possible records and their estimator mean." model="Sampled from ideal model" notShown="Many-qubit shadow estimation, hardware noise or confidence guarantees. Sample complexity counts fresh quantum-state copies with specified observable norms, precision and confidence; full tomography is a different output task.">
+  <Guess {...guess} />
   <ShadowRecords />
 </Lab>

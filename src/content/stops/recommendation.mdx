@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/recommendation.ts';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/recommendation.ts';
 
@@ -35,5 +37,6 @@ Prerequisites used by this method: [Quantum phase estimation](/learn/phase-estim
 </Depth>
 
 <Lab title="Low-rank sampling" intro="Change user preferences and compare signed scores with magnitude-squared sampling weights." model={["Classical demo", "Sampled from ideal model"]} notShown="Quantum state loading or matrix factorization; scores are computed classically, and sample-and-query classical access can match the stated dimension scaling.">
+  <Guess {...guess} />
   <GateLab id="recommendation" lab={lab} />
 </Lab>

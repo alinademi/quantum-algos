@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/adapt-vqe.ts';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/adapt-vqe.ts';
 
@@ -33,5 +35,6 @@ In the original [ADAPT-VQE (Grimsley et al., 2019)](https://arxiv.org/abs/1812.1
 </Depth>
 
 <Lab title="Choose the next operator" intro="Change the coupling, inspect exact candidate derivatives, then step forward to the reoptimized state and optionally sample its ideal measurement odds." model={["Exact simulation", "Sampled from ideal model"]} notShown="Shot-based gradient selection, general operator pool or iterative convergence; one small exact derivative and reoptimization example.">
+  <Guess {...guess} />
   <GateLab id="adapt-vqe" lab={lab} />
 </Lab>

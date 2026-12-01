@@ -27,7 +27,7 @@ const {mode}=Astro.props;
   const xs=Array.from({length:101},(_,i)=>i*3.6),base=xs.map(x=>({x,y:energy(deg(x))})),extra=xs.map(x=>({x,y:mode==='vqe'?-Math.hypot(a,b):objective(deg(x))}));
   let marks,curves=[{points:base},...(mode==='variational'?[]:[{points:extra,dash:true}])],details;
   if(mode==='variational'){
-   let t=+v.theta;const path=steps.map((_,i)=>{const p={x:wrap(t),y:energy(t)};t+=+v.rate*Math.sin(t);return p;});
+   const path=steps.map(st=>({x:wrap(Number(st.rows![0].value)),y:Number(st.rows![1].value)}));
    marks=path;curves.push({points:path,dash:true});details=steps.flatMap((st,i)=>st.rows!.map(r=>row('Iteration '+i+': '+r.label,r.value)));
    select(this,'.algorithm-status').textContent='Start: |0⟩ before trial rotations. After 12 updates: '+end.rows!.map(r=>r.label+' '+r.value).join('; ')+'.';
   }else{const theta=deg(v.theta);marks=[{x:+v.theta,y:mode==='vqd'?objective(theta):energy(theta)}];details=end.rows!;select(this,'.algorithm-status').textContent='Start: |0⟩ before the trial rotation. '+end.rows!.map(r=>r.label+': '+r.value).join('; ')+'.';}
