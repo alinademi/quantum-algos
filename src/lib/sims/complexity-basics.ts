@@ -5,16 +5,16 @@ const MAX_ITEMS=12;
 function parseWeights(input:string):number[] {
   const s=input.trim();
   if(s.length>120 || !/^\d{1,3}(?:\s*,\s*\d{1,3})*$/.test(s))
-    throw new InputError('Enter 1 to 12 comma-separated whole-number weights from 1 to 100.');
+    throw new InputError('Enter 1 to 12 comma-separated weights from 1 to 100 (1 to 3 digits each; at most 120 characters after trimming).');
   const weights=s.split(',').map(Number);
   if(weights.length>MAX_ITEMS || weights.some(w=>w<1 || w>100))
-    throw new InputError('Enter 1 to 12 comma-separated whole-number weights from 1 to 100.');
+    throw new InputError('Enter 1 to 12 comma-separated weights from 1 to 100 (1 to 3 digits each; at most 120 characters after trimming).');
   return weights;
 }
 function parseTarget(input:string):number {
   const s=input.trim();
   if(!/^\d{1,4}$/.test(s) || Number(s)>1200)
-    throw new InputError('Target must be a whole number from 0 to 1200.');
+    throw new InputError('Target must be a whole number from 0 to 1200 (1 to 4 digits).');
   return Number(s);
 }
 function parseWitness(input:string,n:number):string {
@@ -31,8 +31,8 @@ function selectedSum(weights:readonly number[],mask:string):number {
 
 export const mathLab:MathLab={
   controls:[
-    {key:'weights',label:'Item weights',initial:'2,3,5',hint:'1 to 12 whole numbers from 1 to 100, separated by commas.'},
-    {key:'target',label:'Target sum',initial:'8',hint:'Whole number from 0 to 1200.'},
+    {key:'weights',label:'Item weights',initial:'2,3,5',hint:'1 to 12 whole numbers from 1 to 100, separated by commas (1 to 3 digits each; at most 120 characters after trimming).'},
+    {key:'target',label:'Target sum',initial:'8',hint:'Whole number from 0 to 1200 (1 to 4 digits).'},
     {key:'witness',label:'Given selection (bits)',initial:'101',hint:'One bit per item, left to right. 1 means include, 0 means leave out.'},
   ],
   run:({weights:input,target:t,witness:w})=>{

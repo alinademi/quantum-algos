@@ -52,8 +52,8 @@ test('maximum settings, whitespace and all input errors',()=>{
   assert.equal(results(' 2,  3, 5 ',' 8 ',' 011 ')['Given selection valid?'],'Yes');
   const starting=defaults(mathLab);
   for(const [key,bad] of Object.entries({
-    weights:['','1,','1, 2.5','-1,2','0,1','101','1 2','abc','1,'.repeat(12)+'1'],
-    target:['','','-1','1201','2.5','xyz','1000000000000000'],
+    weights:['','1,','1, 2.5','-1,2','0,1','101','1 2','abc','1,'.repeat(12)+'1','1,'+' '.repeat(121)+'2','0001'],
+    target:['','00001','-1','1201','2.5','xyz','1000000000000000'],
     witness:['','1010','1','012','1 01','abc']
   })) for(const value of bad) assert.throws(()=>runMathLab(mathLab,{...starting,[key]:value}),InputError);
   assert.throws(()=>runMathLab(mathLab,{...starting,unexpected:'1'}),InputError);
