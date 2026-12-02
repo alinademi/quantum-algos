@@ -4,17 +4,17 @@
 - Corrective commits on main: `3f7155d483e89e7adf6f92ac565882360d6aa6c1`, `3532d6c8262d5513ee07127f9cf4923eb3e0081a`, `cf511493e012d80e8adde6d5db590afff8d67365`, `57ccad734d42da2b830ce069d62c36fa777b41a9`.
 - Review date: 2026-12-01 (Pacific local date). Source dates and versions are individually identified below.
 - Method: actual AGENTS.md, PRODUCT.md, curriculum rows 246–270 (and neighboring prerequisites), prior audit reports, original lessons, simulator/component/test files. Five independent auditors rederived claims, challenged the original findings, read primary full-text bodies, constructed independent implementations and reviewed corrections. The integrating agent performed fixes, regression tests, document/reference checks and a local Chromium browser audit. No author rule override beyond the owner's express connector-author waiver.
-- **Overall disposition: FIX, corrections committed, no unconditional PASS certification**. A real external assistive-technology read-through remains blocked. Proven implications, source-verified measurements and unresolved conjectures are deliberately distinct. The open conjectures are not defects when stated accurately as open. Never infer a proof from test agreement.
+- **Initial disposition at the original report commit: FIX, corrections committed, no unconditional PASS certification.** The later follow-up below records the subsequent source, repository-wide reference, and native assistive-technology checks and supersedes the initial gates. Proven implications, source-verified measurements and unresolved conjectures are deliberately distinct. The open conjectures are not defects when stated accurately as open. Never infer a proof from test agreement.
 
 ## Claim status and severity
 
 PROVEN = independent derivation given here (subject to explicitly named definitions, axioms and standard mathematical foundations); SOURCE-VERIFIED = examined the cited source body and located the specific result/measurements or historical record; FALSE = counterexample, missing material assumption, misleading wording or implementation discrepancy at the pinned original; UNRESOLVED = unproved conjecture, historical primary text not retrieved, or outstanding verification item. P1 = wrong/misleading; P2 = scope omission, overclaim or lab/test mismatch; P3 = small wording, as defined in AGENTS.md.
 
-Every L/S/T/C shorthand in the independent ledgers maps to the explicitly identified source lesson, simulator, tests or component, at the original commit above. Subsequent line offsets are expected. The ledger preserves original errors rather than retrospectively declaring the original correct. Later closure addenda supersede earlier provisional unresolved proof entries. The committed diffs are the exact corrections; the following index tracks their disposition. All 20 lessons retain FIX pending complete manual assistive-technology certification; this is not a claim that their repaired equations are wrong.
+Every L/S/T/C shorthand in the independent ledgers maps to the explicitly identified source lesson, simulator, tests or component, at the original commit above. Subsequent line offsets are expected. The ledger preserves original errors rather than retrospectively declaring the original correct. Later closure addenda supersede earlier provisional unresolved proof entries. The committed diffs are the exact corrections; the following index tracks their disposition. At the initial report all 20 lessons retained FIX pending complete manual assistive-technology certification; this is not a claim that their repaired equations are wrong. See the final follow-up for the current gates.
 
 ## Disposition by lesson (original locations, exact correction and commit)
 
-| Lesson | Original findings and correction | Final gate |
+| Lesson | Original findings and correction | Initial gate |
 |---|---|---|
 | mc-speedup | L14–36: P2 worked example, assumptions, Guess; exact BHMT constants and error-probability/cost scope. Added independent derivation, contrast of confidence radii, computed prediction. `3f7155d` | FIX |
 | option-pricing | L3,14,20–42: P1/P2 flag probability vs amplitude, risk-neutral/no-arbitrage assumptions, VaR CDF threshold margin, resource date, prediction. Added realistic primary resource comparison without a claim of achieved speed. `3f7155d` | FIX |
@@ -804,3 +804,69 @@ ORIGINAL CHECKER REPLAY False
 All three retries then returned tunnel HTTP 403; their DOI records are unrelated to the amended batch lesson links. Bacon's 2006 title, year and DOI were additionally checked against the primary APS publisher entry (https://journals.aps.org/pra/abstract/10.1103/PhysRevA.73.012340), which does not constitute a successful Crossref request. The two empty Crossref titles within the batch had the actual publisher pages checked as stated above. The new option-pricing QSP paper passed the actual independent reference checker command for both DOI and arXiv. There is **no remaining batch-specific link/metadata mismatch**, but no claim of a successful repository-wide canonical command is made. Unrelated reference rows were not altered to silence external errors. This, manual end-to-end screen-reader verification, and the two original historical article bodies identified above remain explicitly UNRESOLVED verification gates; open complexity conjectures remain open. The full proof ledgers are not a claim to independently settle those conjectures or reinvent every standard foundation.
 
 Certification: 0/20 unconditional PASS, all 20 reviewed individually and all demonstrated scientific/code defects corrected as tracked. No unresolved verification is converted into a PASS.
+
+
+---
+
+## Follow-up: resolve outstanding source, reference and screen-reader gates (2026-12-01 Pacific)
+
+Pinned previous report: `cdff10d6abb34a3a1b3ed644b1f3b0a1eb5cbf6c`. Three subsequent surgical corrections published with the authorized GitHub connector: `550a3a4dee14c1060c0d3cd547951be4a45075fe` (primary theorem and attribution locations), `1b28ee955b76b0ab47215e36f5a867917f7f68c7` (Guess live status and expansion order), `803c263cf6c528ca861eea9301ad40734b8df13a` (single-message status, explicit non-atomic presentation). Corrected tree before this report update: `d5f4e8e4d0c6939e170ab0d58822bca7e924838c`. No independent proof is inferred from a screen-reader test or a reference metadata record.
+
+### Historical sources and proof status
+
+| Location at follow-up commit | Precise claim | Status and exact evidence |
+|---|---|---|
+| `src/content/stops/bqp.mdx:59`, `docs/references.md:69` | BQP ⊆ PP, and attribution to Adleman, DeMarrais and Huang | **PROVEN** by the signed-path rational approximation derivation in the ledger above; **SOURCE-VERIFIED** with the freely available full primary [Fortnow and Rogers, Complexity Limitations on Quantum Computation](https://arxiv.org/pdf/cs/9811023), §3, Theorem 3.1 and Corollary 3.5, which gives the stronger BQP ⊆ AWPP and explicitly credits ADH for BQP ⊆ PP. The original [Quantum Computability, SIAM J. Comput. 26(5), 1524–1540, October 1997; DOI 10.1137/S0097539795293639](https://epubs.siam.org/doi/10.1137/S0097539795293639) publisher record corroborates authors, year, journal and pages. Its original full PDF is paywalled: original-body gate **UNRESOLVED**. Do not mistake the verified independent theorem/proof and attribution for reading the original article. |
+| `src/content/stops/simon-attacks.mdx:33`, `docs/references.md:392,1581` | Even–Mansour coherent attack, approximate promise, attribution | **PROVEN** independently for the exact and approximate-promise models above: f(x)=P(x⊕k)⊕P(x)⊕k₂ has f(x⊕k)=f(x); other shifts can collide, so the exact two-to-one promise is not automatic. **SOURCE-VERIFIED** from full primary [Kaplan, Leurent, Leverrier, Naya-Plasencia, Breaking Symmetric Cryptosystems Using Quantum Period Finding (2016)](https://arxiv.org/pdf/1602.05973), Theorem 1, §§3.2 and 5.1, reference 31. They prove O(n) queries at bounded additional-collision probability and explicitly credit Kuwakado–Morii (2012). Original historical work: Hidenori Kuwakado and Masakatu Morii, Security on the quantum-type Even-Mansour cipher, ISITA 2012, pp. 312–316, [IEEE record 6400943](https://ieeexplore.ieee.org/document/6400943/), corroborated by the author's [Kobe University laboratory publication record, 2012 international conference list](https://www.research.kobe-u.ac.jp/eng-es3/es3-2023/publication.html), lines 407–411. Original 2012 full paper remains unavailable without publisher access, **UNRESOLVED** original-body gate; the distinct 2010 Feistel paper was read in full, as noted above. |
+
+The amended lessons now explicitly attach each mathematical result and attribution to the exact section/theorem of an accessible research paper, with the original chronology honestly distinguished. Both theorem statements are checked, not merely their abstracts. Public searches, publisher links and author's publication records did not yield the two requested original bodies. No attempt was made to bypass a paywall. Their absence is an archival evidence gap, not an unproved taught mathematical claim. All other prior conditional and open conjecture qualifications remain unchanged.
+
+### Three failed DOI lookups: CLOSED
+
+Re-ran the actual checker, without a metadata substitution:
+```
+python3 scripts/check-ref.py 10.1145/146585.146609 10.1103/PhysRevA.73.012340 10.1109/TIT.2004.839515
+OK 10.1145/146585.146609 | 1992 | Shamir | IP = PSPACE | Journal of the ACM
+OK 10.1103/PhysRevA.73.012340 | 2006 | Bacon | Operator quantum error-correcting subsystems for self-correcting quantum memories | Physical Review A
+OK 10.1109/TIT.2004.839515 | 2005 | Devetak | The Private Classical Capacity and Quantum Capacity of a Quantum Channel | IEEE Transactions on Information Theory
+```
+Then replayed the complete current registry with repository `scripts/check-ref.py` unchanged, using the 1,385 live HTTP metadata records retained from prior completed queries and 3 successful newly retrieved records, not an artificial success stub or a fresh uninterrupted all-record network invocation. The checker received the recorded actual metadata: 1,388 unique identifiers, 1,389 matching identifier occurrences, zero metadata errors; **908 sources, 1,691 lesson links, 0 problems; ORIGINAL CHECKER REPLAY True**. Existing links and identifiers in the source follow-up have not changed. All three formerly unrelated 429/tunnel-403 failures are **SOURCE-VERIFIED** and the registry metadata gate is closed.
+
+### Native accessibility audit and real defect
+
+Native desktop Firefox ESR 153.5.1esr with Orca 48.1 and AT-SPI 2.56.2, actual focus events and actual Orca speech-output logs. Previous system session socket and graphical-session limitations were resolved using a private local-only Xvfb display with authenticated localhost TCP, private D-Bus session and AT-SPI registry, in isolated profiles. No external network requests were allowed through the test browser's deny-by-default local proxy; loopback static Astro pages only. No sound hardware: the text actually emitted by Orca's speech generator was inspected (not a claim of listening to audio or testing every commercial screen reader). Access to native controls is distinguished from visual Chromium DOM/AX/axe and from a universal accessibility conformance claim.
+
+For all 20 lessons, verified the actual document title, actual native radio actions and CHECKED state for all 60 depth choices, actual guessed-option CHECKED state, and actual native Check my guess action. 92 named lab controls received native AT-SPI focus (92/92), representative native lab buttons activated in 9 lessons. Prior keyboard pass covered 17/20 exact page titles and control navigation; three address-entry failures were harness failures, not lesson defects, and were retested with verified titles and native control actions. Existing 80 viewport / 240 depth, 240 axe and keyboard/slider/select checks are retained as complementary evidence, not replaced by the screen-reader logs.
+
+**P2, FALSE (shared Guess, pre-fix `src/components/stop/Guess.astro:18,34–35`):** The status was updated at the same instant as `details.open=true`; Orca's duplicate event rate filter sometimes dropped the feedback update. Native RCS, ECT, BQP and other examples revealed silent verdicts. A first correction with a 300 ms separation was checked in RCS and independently reviewed. The stress test revealed a second failure with atomic presentation: Firefox submitted a status text-insert event containing the complete verdict; Orca's `liveregions.py:530–555` sometimes read an empty atomic container rather than the inserted text. Final exact correction `Guess.astro:18,29–39`: persistent `role="status" aria-live="polite" aria-atomic="false"`, immediate single-text-node replacement, reveal after 300 ms only if the answer is closed, clear any pending timer on a new submission or manual summary click. Non-atomic is deliberate: the full message is one changed node, not a fragment. W3C [ARIA 1.2 status](https://www.w3.org/TR/wai-aria-1.2/#status), [aria-atomic](https://www.w3.org/TR/wai-aria-1.2/#aria-atomic) and [ARIA in HTML, p element](https://www.w3.org/TR/html-aria/#el-p) support these semantics; an independent reviewer checked both corrections and the manual-toggle race. No JavaScript fallback change. These empirical timings are not a universal screen-reader guarantee.
+
+Final static build: 345 pages, telemetry disabled. A fresh independent Chromium test of all 20 final pages checked empty visible status, role/live/atomic attributes, correct verdict on submission, eventual answer expansion, and no reopening after the user toggled the summary twice before the deadline. All 20 passed. Native post-fix status results are listed below, using actual Orca SPEECH OUTPUT, not an event or DOM assertion.
+
+Final invalid-submission check and 20 additional axe WCAG A/AA checks on each final 390px page after Guess interaction: 20/20 passed, no violations reported. Full unit suite on this exact final component/source tree: 3,267 tests, 3,267 passed, zero failed. (The earlier all-viewport checks remain valid for unchanged lesson layout and controls.) This is a targeted audit, not universal WCAG certification.
+
+| Lesson | Native lab focus control count | Native verdict actually spoken | Final lesson disposition |
+|---|---:|---|---|
+| mc-speedup | 5 | Not quite. Run the lab and see why. | PASS |
+| option-pricing | 4 | Not quite. Run the lab and see why. | PASS |
+| markov-speedup | 2 | Not quite. Run the lab and see why. | PASS |
+| rcs | 8 | Not quite. Run the lab and see why. | PASS |
+| xeb | 7 | Right. Now run the lab and see it. | PASS |
+| boson-sampling | 3 | Not quite. Run the lab and see why. | PASS |
+| gbs | 4 | Not quite. Run the lab and see why. | PASS |
+| iqp | 8 | Not quite. Run the lab and see why. | PASS |
+| otoc-echoes | 6 | Not quite. Run the lab and see why. | PASS |
+| simon-attacks | 6 | Right. Now run the lab and see it. | FIX (original historical source-body gate) |
+| state-prep | 1 | Not quite. Run the lab and see why. | PASS |
+| qram | 7 | Not quite. Run the lab and see why. | PASS |
+| jones-polynomial | 2 | Not quite. Run the lab and see why. | PASS |
+| complexity-basics | 5 | Not quite. Run the lab and see why. | PASS |
+| speedup-types | 4 | Not quite. Run the lab and see why. | PASS |
+| extended-church-turing | 4 | Not quite. Run the lab and see why. | PASS |
+| limits | 4 | Right. Now run the lab and see it. | PASS |
+| query-model | 4 | Right. Now run the lab and see it. | PASS |
+| bqp | 5 | Not quite. Run the lab and see why. | FIX (original historical source-body gate) |
+| bqp-vs-np | 3 | Not quite. Run the lab and see why. | PASS |
+
+All 20 first-choice submissions matched the independently checked Guess answers and produced the corresponding complete verdict in the native Orca speech generator. This closes the earlier native accessibility execution blocker, for the stated browser/AT combination. The first lesson's log was flushed after the per-action read; the complete Orca log confirms the utterance in the exact lesson's active window. The test used the real native UI/accessibility APIs and reviewed their actual output, not a synthetic speech stub. No silent claim of auditory playback, every-sentence human read-through, or cross-product AT certification.
+
+**Current disposition: 18/20 PASS, 2/20 FIX (historical original-body evidence only).** All demonstrated scientific and implementation defects in the batch have been corrected, and all 20 lesson mathematical, test, build, links/metadata and native control/announcement checks are now covered with the stated proof dependencies and source limitations. The historical-source gate remains UNRESOLVED on bqp (ADH 1997) and simon-attacks (Kuwakado–Morii 2012); actual accessible primary theorem bodies prove/attribute the taught claims, but original paywalled texts have not been read. The requested original full-body evidence requires an authorized copy from a subscription/library/author. No open complexity conjecture has been promoted to a theorem. This final disposition supersedes the initial 0/20 gate while preserving the pinned original findings.
