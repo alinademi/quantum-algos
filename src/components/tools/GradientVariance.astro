@@ -11,14 +11,14 @@ import {lab} from '../../lib/sims/barren-plateaus.ts';
  <p class="note">The plot shows base-2 logarithms of analytic variances over independent uniformly random angles, not the gradient of a particular trained circuit. Negative plotted values are logarithms of positive variances.</p>
 </qce-gradient-variance>
 <script>
- import {lab} from '../../lib/sims/barren-plateaus.ts';
+ import {lab,gradientMoments} from '../../lib/sims/barren-plateaus.ts';
  import {connect,select,linePlot,rows,fmt} from '../../lib/algorithm-ui.ts';
  import {row} from '../../lib/sims/gate-lab.ts';
  class GradientVariance extends HTMLElement{connectedCallback(){const s=select<SVGSVGElement>(this,'svg');connect(this,lab,v=>{
-  const n=+v.n,a=lab.run(v),g=a.map((_,i)=>({x:i+1,y:-(i+1)})),l=g.map(p=>({x:p.x,y:-1}));
+  const n=+v.n,a=lab.run(v),moments=a.map((_,i)=>gradientMoments(i+1)),g=moments.map((m,i)=>({x:i+1,y:Math.log2(m.globalVariance)})),l=moments.map((m,i)=>({x:i+1,y:Math.log2(m.localVariance)})),end=moments.at(-1)!;
   linePlot(s,[{points:g},{points:l,dash:true}],{x0:1,x1:Math.max(2,n),y0:-Math.max(2,n),y1:0},'Qubits','log₂(variance)',[g.at(-1)!]);
-  select(this,'.algorithm-status').textContent='Start: |0⟩ on each qubit; independent uniformly random rotation angles. At '+n+' qubits: global variance '+fmt(2**-n)+', local variance 0.5. Global variance is '+fmt(2**(1-n))+' times local variance.';
-  rows(select(this,'dl'),g.map(p=>row(p.x+' qubits','global '+fmt(2**p.y)+'; local 0.5')));
+  select(this,'.algorithm-status').textContent='Start: |0⟩ on each qubit; independent uniformly random rotation angles. At '+n+' qubits: global variance '+fmt(end.globalVariance)+', local variance '+fmt(end.localVariance)+'. Global variance is '+fmt(end.globalVariance/end.localVariance)+' times local variance.';
+  rows(select(this,'dl'),moments.map((m,i)=>row((i+1)+' qubits','global '+fmt(m.globalVariance)+'; local '+fmt(m.localVariance))));
  });}}
  if(!customElements.get('qce-gradient-variance'))customElements.define('qce-gradient-variance',GradientVariance);
 </script>

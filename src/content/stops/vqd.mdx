@@ -1,6 +1,6 @@
 ---
 description: "Find another eigenstate by penalizing overlap with previously found states."
-answer: "Variational quantum deflation (VQD) finds excited eigenstates with overlap penalties against lower states; subspace-search VQE (SSVQE) instead minimizes weighted energies of orthogonal trial states under one shared circuit."
+answer: "Variational quantum deflation (VQD) seeks excited eigenstates with overlap penalties against lower states; subspace-search VQE (SSVQE) instead minimizes weighted energies of orthogonal trial states under one shared circuit."
 myth:
   claim: "Any positive overlap penalty guarantees the next eigenstate."
   truth: "The penalty must be sufficient relative to energy spacings; approximate previous states complicate the result."
@@ -13,15 +13,13 @@ import EnergyLandscape from '../../components/tools/EnergyLandscape.astro';
 
 <Depth level="kid">
 
-Imagine trying to find the second-lowest floor of a strange building after finding the lowest one. If you minimize height again with the same rule, you will probably return to the lowest floor. Add a fine for staying on that first floor, however, and another floor may become the best choice. VQD adds a fine for looking like a lower energy state it already found. SSVQE instead starts with two waves that do not overlap and turns them together; a weighted energy score can find both levels at once. In the lab, change the size of the penalty. If it is too small, the old ground state still wins. If it is large enough, a higher energy state becomes preferable. Keep the real energy separate from the score including the fine.
+Imagine trying to find the second-lowest floor of a strange building after finding the lowest one. If you minimize height again with the same rule, you will probably return to the lowest floor. Add a fine for staying on that first floor, however, and another floor may become the best choice. VQD adds a fine for looking like a lower energy state it already found. SSVQE instead starts with two waves that do not overlap and turns them together; a weighted energy score can find both levels at once if the circuit can reach them and the best score is found. In the lab, change the size of the penalty. If it is too small, the old ground state still wins. If it is large enough, a higher energy state becomes preferable. Keep the real energy separate from the score including the fine.
 
 </Depth>
 
 <Depth level="student">
 
-Variational quantum deflation modifies the [VQE](/learn/vqe/) objective by adding penalties for overlap with previously estimated eigenstates. If |ψ₀⟩ is a known ground state, the new cost is the trial energy plus β times the squared overlap with |ψ₀⟩.
-
-The lab uses H = −Z with ground energy −1 and excited energy +1. The penalty shifts the ground state's objective to −1 + β but leaves the excited state's objective at +1. For β greater than 2, the excited-state ray becomes the unique minimizer. At exactly 2, all trial states tie in this example. Try intermediate angles and inspect the physical energy separately from the penalized cost. Measuring overlaps via an [overlap test](/learn/swap-test/) adds complexity. SSVQE instead applies one unitary to orthogonal inputs and minimizes their weighted energy sum; larger weights favor lower energies.
+Variational quantum deflation modifies the [VQE](/learn/vqe/) objective by adding a penalty for overlap with each earlier eigenstate. With known ground state |ψ₀⟩, the cost is trial energy plus β times squared overlap. The lab uses H = −Z. Its ground score is −1 + β and excited score +1. For β greater than 2, the excited-state ray is uniquely optimal. At exactly 2, all trial states tie. Measuring overlaps with an [overlap test](/learn/swap-test/) adds cost; approximate previous states complicate optimization. SSVQE instead applies one unitary to orthogonal inputs and minimizes weighted energy; larger weights favor lower energies. For H = −Z and weights 2 and 1, the ordered ground/excited pair scores −1, the reverse +1. Keep physical energy separate from the penalized cost.
 
 </Depth>
 
@@ -29,11 +27,11 @@ The lab uses H = −Z with ground energy −1 and excited energy +1. The penalty
 
 For $H=-Z$ and known ground $|0\rangle$, minimize $\langle H\rangle+\beta|\langle0|\psi\rangle|^2$. The effective energies are $-1+\beta$ and 1. For $\beta>2$ the excited-state ray is uniquely optimal; at equality the objective is flat.
 
-[VQD (2019)](https://arxiv.org/abs/1805.08138) generally minimizes $\langle\psi|H|\psi\rangle+\sum_{j<k}\beta_j|\langle\psi_j|\psi\rangle|^2$; for exact earlier eigenvectors choose $\beta_j>E_k-E_j$. Each deflation objective adds overlap measurements with previously found states to the usual energy evaluations; their state-preparation and estimation cost grows with the number of deflated states. Suitable penalties and reliable lower-state approximations matter. Classical eigensolvers can find excited states directly; no general quantum speedup is proved. In [subspace-search VQE (SSVQE)](https://arxiv.org/abs/1810.09434), minimize $\sum_j w_j\langle j|U^\dagger HU|j\rangle$ with strictly decreasing positive weights and orthogonal inputs. A sufficiently expressive shared unitary maps them to ordered low-lying eigenstates at the global minimum (up to degeneracy).
+[VQD (2019)](https://arxiv.org/abs/1805.08138) generally minimizes $\langle\psi|H|\psi\rangle+\sum_{j<k}\beta_j|\langle\psi_j|\psi\rangle|^2$; for exact, normalized, orthonormal earlier eigenvectors choose $\beta_j>E_k-E_j$. This targets the kth eigenstate at a global minimum if the ansatz can represent it (up to degeneracy). Each deflation objective adds overlap measurements with previously found states to the usual energy evaluations; their state-preparation and estimation cost grows with the number of deflated states. Suitable penalties and reliable lower-state approximations matter. Classical eigensolvers can find excited states directly; no general quantum speedup is proved. In [subspace-search VQE (SSVQE)](https://arxiv.org/abs/1810.09434), minimize $\sum_j w_j\langle j|U^\dagger HU|j\rangle$ with strictly decreasing positive weights and orthogonal inputs. A sufficiently expressive shared unitary maps them to ordered low-lying eigenstates at the global minimum (up to degeneracy).
 
 </Depth>
 
-<Lab title="Energy versus overlap" intro="Change the penalty and trial angle; inspect the physical energy separately from the deflated objective." model="Exact simulation" notShown="Noisy overlap estimation, optimizer or convergence guarantee; exact objective with a supplied lower state.">
+<Lab title="Energy versus overlap" intro="Change the penalty and trial angle; inspect the physical energy separately from the deflated objective." model="Exact simulation" notShown="Noisy overlap estimation, optimizer or convergence guarantee; exact objective with a supplied lower state. SSVQE weighted orthogonal-state optimization is not simulated.">
   <Guess {...guess} />
   <EnergyLandscape mode="vqd" />
 </Lab>

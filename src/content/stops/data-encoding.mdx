@@ -21,17 +21,17 @@ Imagine three ways to tell a machine about a number. Basis encoding sets switche
 
 A feature map is a rule that turns classical data into a quantum state for a learning circuit. Basis encoding assigns classical bits to basis states. Angle encoding uses data as gate angles. Amplitude encoding uses the normalized entries of a vector as amplitudes.
 
-In the lab, a pair (a,b) becomes two rounded basis bits, two Y rotations with angles in radians, or one qubit proportional to a|0⟩ + b|1⟩. The last method loses overall scale: multiplying both positive numbers by the same factor prepares the same state. Its measurement probabilities depend on squared magnitudes, not the original entries directly. These three representations have different geometries. Generic [state preparation](/learn/state-prep/) may be expensive even when a register is small. [Quantum kernels](/learn/quantum-kernels/) use the chosen representation to define similarities.
+In the lab, a pair (a,b) becomes two rounded basis bits, two Y rotations with angles in radians, or one qubit proportional to a|0⟩ + b|1⟩. The last method loses overall scale: multiplying both positive numbers by the same factor prepares the same state. Its measurement probabilities depend on squared magnitudes, not the original entries directly. For (1,1), basis encoding gives 11 with certainty, while the one-qubit amplitude encoding gives outcomes 0 and 1 with probability 0.5 each. These three representations have different geometries. Generic [state preparation](/learn/state-prep/) may be expensive even when a register is small. [Quantum kernels](/learn/quantum-kernels/) use the chosen representation to define similarities.
 
 </Depth>
 
 <Depth level="engineer">
 
-For an input pair $(a,b)$ of nonnegative numbers with nonzero norm, amplitude encoding gives $(a|0\rangle+b|1\rangle)/\sqrt{a^2+b^2}$. Overall scale is lost. Angle encoding here uses $R_Y(a)|0\rangle\otimes R_Y(b)|0\rangle$ with angles in radians. Basis encoding here rounds the two coordinates (each from 0 to 1) to bits. These are feature maps from classical vectors to quantum states.
+For an input pair $(a,b)$ of nonnegative numbers with nonzero norm, amplitude encoding gives $(a|0\rangle+b|1\rangle)/\sqrt{a^2+b^2}$. Overall scale is lost. Angle encoding here uses $R_Y(a)|0\rangle\otimes R_Y(b)|0\rangle$ with angles in radians. Basis encoding here rounds the two coordinates (each from 0 to 1) to bits, with 0.5 rounding up. These are feature maps from classical vectors to quantum states.
 
-Encoding d independent classical numbers as angles takes O(d) rotations; arbitrary amplitude loading on ⌈log₂ d⌉ qubits (padding with zeros if needed) generally takes O(d) gates and reading all d amplitudes requires substantial sampling/tomography. Structured input or efficient coherent data access can reduce preparation cost; a short register alone is not a speedup.
+Encoding d independent classical numbers as angles takes O(d) rotations; arbitrary nonzero d-entry amplitude loading on ⌈log₂ d⌉ qubits (padding with zeros if needed) can use O(d) one-qubit rotations and CNOTs in an all-to-all continuous-gate model; generic exact inputs also need Ω(d) bounded-arity gates ([Möttönen et al.](https://arxiv.org/abs/quant-ph/0407010), Sections III–IV, give the construction). Finite gate sets add synthesis error and cost and reading all d amplitudes requires substantial sampling/tomography. Structured input or efficient coherent data access can reduce preparation cost; a short register alone is not a speedup.
 
-Prerequisites used by this method: [Rotation gates](/learn/rotations/).
+Prerequisites used by this method: [Rotation gates](/learn/rotations/), [State preparation](/learn/state-prep/).
 
 </Depth>
 

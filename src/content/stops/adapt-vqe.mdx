@@ -3,7 +3,7 @@ description: "Grow an ansatz by evaluating candidate operator gradients."
 answer: "ADAPT-VQE grows its energy-minimizing circuit by adding the candidate operator with the largest absolute energy gradient, then reoptimizing its angles."
 myth:
   claim: "The largest initial gradient always produces the globally best circuit."
-  truth: "The greedy selection is local; pool design, noise and optimization matter."
+  truth: "A larger initial slope need not give the lowest optimized energy; pool design, noise and optimization matter."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -22,7 +22,7 @@ Imagine building a recipe one instruction at a time. Rather than choosing a long
 
 ADAPT-VQE grows the [ansatz](/learn/ansatz/) instead of fixing its full shape at the beginning. At each iteration estimate the energy derivative for each candidate operator appended with a zero angle. Pick the operator with the largest absolute gradient, append it, and reoptimize all circuit parameters. Repeat until the whole gradient vector is small.
 
-The lab starts at |0⟩ and compares X and Y rotations for H = Z + gX. The first derivative for the X rotation is zero; for Y it is g. When g is not zero, the selected Y angle is optimized analytically in this tiny example. At g = 0 both gradients vanish at the wrong eigenstate, illustrating a limitation. In real [VQE](/learn/vqe/), gradient measurement cost, pool completeness and local optimization all matter.
+The lab starts at |0⟩ and compares X and Y rotations for H = Z + gX. The first derivative for the X rotation is zero; for Y it is g. When g is not zero, the selected Y angle is optimized analytically in this tiny example. For g = 1 it selects Y and an angle of 225 degrees gives energy −√2. At g = 0 both gradients vanish at the wrong eigenstate, illustrating a limitation. In real [VQE](/learn/vqe/), gradient measurement cost, pool completeness and local optimization all matter.
 
 </Depth>
 
@@ -30,7 +30,7 @@ The lab starts at |0⟩ and compares X and Y rotations for H = Z + gX. The first
 
 From $|0\rangle$ with $H=Z+gX$, append $R_P(\theta)$ for $P=X$ or $Y$. The derivatives at zero are respectively 0 and $g$. The lab compares the pool and optimizes the selected single rotation analytically when its gradient is nonzero; zero gradients can occur even away from the minimum.
 
-In the original [ADAPT-VQE (Grimsley et al., 2019)](https://arxiv.org/abs/1812.11173), the largest absolute gradient determines the next operator, and the numerical studies used the pool gradient L₂ norm as a stopping criterion (algorithm steps 5–9). The pool is not depleted by selection. For an appended rotation $e^{-i\theta P/2}$, its derivative at zero is $i\langle[P,H]\rangle/2$. Measuring candidate gradients scales with pool size, the Pauli terms needed per gradient and measurement accuracy; the chosen operator adds depth and parameters, followed by reoptimization. No general iteration bound or proven quantum advantage over classical adaptive methods exists.
+In the original [ADAPT-VQE (Grimsley et al., 2019)](https://arxiv.org/abs/1812.11173), the largest absolute gradient determines the next operator, and the numerical studies used the pool gradient L₂ norm as a stopping criterion (algorithm steps 5–9). The pool is not depleted by selection. For an appended rotation $e^{-i\theta P/2}$, its derivative at zero is $i\langle[P,H]\rangle/2$. Measuring candidate gradients scales with pool size, the Pauli terms needed per gradient and measurement accuracy; the chosen operator adds a variational parameter and an operator layer before possible circuit simplification, followed by reoptimization. No general iteration bound or proven quantum advantage over classical adaptive methods exists.
 
 </Depth>
 

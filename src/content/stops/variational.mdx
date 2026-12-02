@@ -21,7 +21,7 @@ Imagine a radio with a dial you can turn. You are trying to find the setting wit
 
 A variational algorithm uses a circuit U(θ) with adjustable gate angles. Prepare the state on a quantum chip, estimate an objective from measured results and let a classical optimizer update the angles. For example, apply RY(θ) to |0⟩ and minimize the [expectation value](/learn/expectation-values/) of Z. The exact energy is cos θ, so its derivative is −sin θ.
 
-The lab uses ordinary gradient descent with a chosen learning rate. Starting at θ = 0 gives zero derivative at the maximum, so the basic method does not move. Other starts can approach the minimum at π, with the behavior depending on step size. Real quantum evaluations may be noisy estimates instead of exact numbers. [Parameter shift](/learn/parameter-shift/) is one way to estimate derivatives; [VQE](/learn/vqe/) uses this loop for energy minimization.
+The lab uses ordinary gradient descent with a chosen learning rate. Starting at θ = 0 gives zero derivative at the maximum, so the basic method does not move. From θ = 1 radian with learning rate 0.5, one update gives about 1.421 radians, lowering the energy from about 0.540 to 0.150. Other starts can approach the minimum at π, depending on step size. Real quantum evaluations may be noisy estimates instead of exact numbers. [Parameter shift](/learn/parameter-shift/) is one way to estimate derivatives; [VQE](/learn/vqe/) uses this loop for energy minimization.
 
 </Depth>
 
@@ -29,7 +29,7 @@ The lab uses ordinary gradient descent with a chosen learning rate. Starting at 
 
 Run a parameterized circuit on a quantum chip, measure its objective, and update its gate angles with a classical optimizer. For $R_Y(\theta)|0\rangle$ and $H=Z$, $E(\theta)=\cos\theta$ and $E'(\theta)=-\sin\theta$. The update is $\theta\leftarrow\theta+\eta\sin\theta$. Stationary points include both the minimum and maximum. Tune the learning rate and initialization.
 
-For bounded measurement outcomes, estimating an objective to error ε takes O(1/ε²) independent shots at fixed confidence. Each classical optimization step needs circuit evaluations (often scaling with parameter count); more iterations and hardware overhead add cost. Classical simulation/optimization can be efficient for structured circuits, and no generic variational speedup is proved.
+For independent measurement outcomes bounded in a fixed interval, estimating an objective to error ε takes O(1/ε²) independent shots at fixed confidence. Each classical optimization step needs circuit evaluations (often scaling with parameter count); more iterations and hardware overhead add cost. Classical simulation/optimization can be efficient for structured circuits, and no generic variational speedup is proved.
 
 Prerequisites used by this method: [Rotation gates](/learn/rotations/), [Reading a circuit](/learn/circuits/).
 

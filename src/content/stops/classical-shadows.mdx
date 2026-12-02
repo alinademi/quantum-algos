@@ -1,6 +1,6 @@
 ---
 description: "Estimate many observables from randomized measurement records."
-answer: "Classical shadows record random-basis measurement outcomes and invert the measurement channel to estimate many observables from the same data."
+answer: "Classical shadows record random-basis measurement outcomes and invert the measurement channel for an informationally complete measurement scheme to estimate many observables from the same data."
 myth:
   claim: "A classical shadow reconstructs every observable accurately with a fixed few copies."
   truth: "Required sample counts depend on observables, accuracy and confidence."
@@ -13,25 +13,21 @@ import ShadowRecords from '../../components/tools/ShadowRecords.astro';
 
 <Depth level="kid">
 
-Imagine taking photos of an object from randomly chosen directions. Each photo tells you a little about what the object looks like from that direction. Later you may want to estimate one feature without taking a new set of photos. If you wrote down which direction produced each photo, you can use that information to build an estimate. A classical shadow is a collection of carefully chosen quantum measurement records. In the lab, select a state and one feature to estimate. Some records contribute positive or negative numbers, and others contribute zero. Their average has the correct ideal value. Switch the requested feature without clearing the saved records to estimate something else. A finite list of records may still give a noisy estimate, especially for complicated features.
+Imagine taking photos of an object from randomly chosen directions. Each photo tells you a little about what the object looks like from that direction. Later you may want to estimate one feature without taking a new set of photos. If you wrote down which direction produced each photo, you can use that information to build an estimate. A classical shadow is a collection of carefully chosen quantum measurement records. In the lab, select a state and one feature to estimate. Some records contribute positive or negative numbers, and others contribute zero. Their average is noisy, but its expected value is the exact answer. Switch the requested feature without clearing the saved records to estimate something else. A finite list of records may still give a noisy estimate, especially for complicated features.
 
 </Depth>
 
 <Depth level="student">
 
-Classical shadows use random measurements and classical postprocessing to estimate selected properties of a state. For one qubit, choose X, Y or Z uniformly at random and measure its sign. Save both the axis and result, using a fresh state each time.
-
-To estimate Z, assign a record of Z with sign +1 the number +3, a Z record with sign −1 the number −3, and all X or Y records zero. The expectation of this estimator equals the exact Z [expectation value](/learn/expectation-values/). The factor three compensates for choosing Z only a third of the time. The lab samples the six possible records and compares their average with the exact target; changing P reuses the same records rather than collecting new ones. Sample needs depend on the observable and error tolerance. Unlike full [tomography](/learn/tomography/), it targets selected properties.
-
- Compare [learning from quantum data](/learn/quantum-data-advantage/).
+Classical shadows use random measurements and classical postprocessing to estimate selected state properties. For one qubit choose X, Y or Z uniformly, measure its sign and save both axis and sign, using a fresh state each time. Estimate Z by +3 for Z+, −3 for Z−, and 0 for all X/Y records. The estimator’s mean is the exact Z [expectation value](/learn/expectation-values/); the factor three compensates for choosing Z only one third of the time. For |0⟩ each record has chance 1/3 of contributing +3, giving mean 1. The lab samples the six records and compares their average to the ideal mean. Changing P reuses records. Sample needs depend on the observable and error. Unlike full [tomography](/learn/tomography/), shadows target selected properties. Compare [learning from quantum data](/learn/quantum-data-advantage/).
 
 </Depth>
 
 <Depth level="engineer">
 
-For a single qubit, choose X, Y or Z uniformly. For a requested Pauli $P$, the estimator is three times the measured sign when the axis equals $P$, otherwise zero. Its mean is $\langle P\rangle$ and second moment is 3. Independent local Pauli measurements give second moment $3^w$ for a Pauli string of weight $w$.
+For a single qubit, choose X, Y or Z uniformly. For a requested nonidentity Pauli $P$ (X, Y or Z), the estimator is three times the measured sign when the axis equals $P$, otherwise zero. Its mean is $\langle P\rangle$ and second moment is 3. The identity estimator is exactly 1. Independent local Pauli basis choices give second moment $3^w$ for a Pauli string of weight $w$.
 
-For an invertible measurement channel and M specified Hermitian observables, shadow estimation needs O(max shadow-norm² · log(M/δ)/ε²) copies at simultaneous failure probability δ using median-of-means. The shadow norm squared is the maximum, over input states, of the second moment of the single-record estimator (the known identity part can be subtracted). For local Pauli strings of weight at most w this factor is at most 3^w. This is a sample bound given fresh quantum states; full tomography/reconstruction is a different task and may cost exponentially more.
+For an invertible measurement channel and M specified Hermitian observables, shadow estimation uses $O((1+V/\epsilon^2)\log(2M/\delta))$ independent fresh copies for additive error ε > 0 and simultaneous failure probability δ between 0 and 1, where V is the largest squared shadow norm after removing known identity parts, using median-of-means. The shadow norm squared is the maximum, over input states, of the second moment of the single-record estimator (the known identity part can be subtracted). For local Pauli strings of weight at most w this factor is at most 3^w. This is a sample bound given fresh quantum states; full tomography/reconstruction is a different task and may cost exponentially more.
 
 Prerequisites used by this method: [Measurement](/learn/measurement/), [Mixed states](/learn/mixed-states/).
 

@@ -13,7 +13,7 @@ import ParameterShiftCurve from '../../components/tools/ParameterShiftCurve.astr
 
 <Depth level="kid">
 
-Imagine a smooth hill whose height changes as you turn a dial. You want to know the slope at your current setting. An ordinary method looks just a tiny distance on either side and estimates the slope. If the height readings are noisy, that tiny difference can be hard to trust. The parameter-shift rule for a special kind of quantum rotation uses two circuit settings, a quarter turn away in each direction. Average many runs at each setting. Half the difference gives the exact slope of the ideal average. Try the lab at several dial angles. Compare the two shifted readings with the slope. The rule relies on the shape of the rotation and does not apply unchanged to every dial or every circuit.
+Imagine a smooth hill whose height changes as you turn a dial. You want to know the slope at your current setting. An ordinary method looks just a tiny distance on either side and estimates the slope. If the height readings are noisy, that tiny difference can be hard to trust. The parameter-shift rule for a special kind of quantum rotation uses two circuit settings, a quarter turn away in each direction. Half the difference of the two exact averages gives the ideal slope. A finite number of runs only estimates those averages. Try the lab at several dial angles. Compare the two shifted readings with the slope. The rule relies on the shape of the rotation and does not apply unchanged to every dial or every circuit.
 
 </Depth>
 
@@ -29,7 +29,7 @@ Measure f at θ + π/2 and θ − π/2, then take half their difference. This eq
 
 For differentiable expectation $f$, $f'(\theta)=[f(\theta+\pi/2)-f(\theta-\pi/2)]/2$ for a single gate $e^{-i\theta P/2}$ with Pauli P and all other gate angles held fixed. The lab calculates the ideal expectation of $Z$ after one Y rotation and compares with both analytic differentiation and a small finite difference.
 
-For a single generator with eigenvalues ±r (r > 0), the exact rule instead uses shifts ±π/(4r) and multiplies the difference by r. For p separate Pauli rotation angles, the full gradient uses 2p expectation evaluations, each with O(1/ε²) independent shots for fixed absolute error ε per component at fixed confidence. Exactness refers to the expectation identity, not a finite-shot estimate (Schuld et al., 2019). Shared parameters or other spectra need modified rules; classical differentiation of a tractable simulation may be cheaper.
+For a single generator with eigenvalues ±r (r > 0), the exact rule instead uses shifts ±π/(4r) and multiplies the difference by r. For p separate single-use Pauli rotation angles, the full gradient uses 2p expectation evaluations. For an observable with outcomes in [−1,1], each evaluation needs O(1/ε²) independent shots for absolute error ε per component at fixed per-component confidence. Exactness refers to the expectation identity, not a finite-shot estimate (Schuld et al., 2019). Shared parameters or other spectra need modified rules; classical differentiation of a tractable simulation may be cheaper.
 
 </Depth>
 

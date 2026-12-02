@@ -382,7 +382,7 @@ Rules:
 | eckmann-1976-scattering | Eckmann, Epstein and Fröhlich | 1976 | Asymptotic perturbation expansion for the S-matrix and the definition of time ordered functions in relativistic quantum field models | Annales de l’Institut Henri Poincaré A | Paper | Research | - | - | https://www.numdam.org/item/AIHPA_1976__25_1_1_0.pdf#page=2 | Part I; weakly coupled scattering, not a lattice-spacing rate. |
 | gubinelli-2021-phi4 | Gubinelli and Hofmanová | 2021 | A PDE construction of the Euclidean $\Phi^4_3$ quantum field theory | Communications in Mathematical Physics | Paper | Research | 10.1007/s00220-021-04022-0 | arXiv:1810.01700 | https://arxiv.org/abs/1810.01700 | Theorem 1.1; constructive Euclidean subsequential limits. |
 | jordan-2014-qft-scattering | Jordan, Lee and Preskill | 2014 | Quantum Computation of Scattering in Scalar Quantum Field Theories | Quantum Information and Computation | Paper | Research | - | arXiv:1112.4833 | https://arxiv.org/abs/1112.4833v2 | Expanded version; Sections 4–5 and revised estimates. |
-| go-2025-dme | Go, Kwon, Park, Patel and Wilde | 2025 | Sample-based Hamiltonian and Lindbladian simulation: Non-asymptotic analysis of sample complexity | arXiv | Preprint | Research | - | arXiv:2412.02134 | https://arxiv.org/abs/2412.02134v3 | v3, Theorem 2 and Corollary 3 |
+| go-2025-dme | Go, Kwon, Park, Patel and Wilde | 2025 | Sample-based Hamiltonian and Lindbladian simulation: non-asymptotic analysis of sample complexity | Quantum Science and Technology | Paper | Research | 10.1088/2058-9565/ae075b | arXiv:2412.02134 | https://arxiv.org/abs/2412.02134v3 | v3, Theorem 2 and Corollary 3 |
 | kramer-2026-folded-dqi | Kramer, Gil-Fuster, Jones, Eisert and Schreiber | 2026 | A provable quantum advantage for approximate optimization via decoded quantum interferometry | arXiv | Preprint | Research | - | arXiv:2610.02145 | https://arxiv.org/abs/2610.02145 | v2, 2 October 2026; oracle model. |
 | sun-2026-worst-opi | Sun and Wootters | 2026 | On Worst-Case Optimal Polynomial Intersection | arXiv | Preprint | Research | - | arXiv:2604.09533 | https://arxiv.org/abs/2604.09533 | v2, 27 November 2026; existential results. |
 | horinaga-2026-opi | Horinaga and Yamakawa | 2026 | Worst-Case Quantum Algorithm for Optimal Polynomial Intersection Beyond Decoded Quantum Interferometry | arXiv | Paper | Research | - | arXiv:2607.14650 | https://arxiv.org/abs/2607.14650 | Preprint v2 October 2026 |
@@ -774,32 +774,32 @@ Rules:
 | gambetta-2007-readout | Gambetta et al. | 2007 | Protocols for optimal readout of qubits using a continuous quantum nondemolition measurement | Physical Review A | Paper | Research | 10.1103/PhysRevA.76.012325 | arXiv:cond-mat/0701078 | - | - |
 | sank-2016-mist | Sank et al. | 2016 | Measurement-Induced State Transitions in a Superconducting Qubit: Beyond the Rotating Wave Approximation | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.117.190503 | arXiv:1606.05721 | - | - |
 | kitaev-1995-stabilizer | Kitaev | 1995 | Quantum measurements and the Abelian Stabilizer Problem | arXiv | Paper | Research | - | arXiv:quant-ph/9511026 | https://arxiv.org/abs/quant-ph/9511026 | First arXiv version 1995 |
-| grimsley-2018-adapt | Grimsley et al. | 2018 | An adaptive variational algorithm for exact molecular simulations on a quantum computer | arXiv | Paper | Research | - | arXiv:1812.11173 | https://arxiv.org/abs/1812.11173 | First arXiv version 2018 |
+| grimsley-2018-adapt | Grimsley et al. | 2019 | An adaptive variational algorithm for exact molecular simulations on a quantum computer | Nature Communications | Paper | Research | 10.1038/s41467-019-10988-2 | arXiv:1812.11173 | https://arxiv.org/abs/1812.11173 | First arXiv version 2018 |
 | farhi-2000-adiabatic | Farhi et al. | 2000 | Quantum Computation by Adiabatic Evolution | arXiv | Paper | Research | - | arXiv:quant-ph/0001106 | https://arxiv.org/abs/quant-ph/0001106 | First arXiv version 2000 |
 | bernien-2017-simulator | Bernien et al. | 2017 | Probing many-body dynamics on a 51-atom quantum simulator | arXiv | Paper | Research | - | arXiv:1707.04344 | https://arxiv.org/abs/1707.04344 | First arXiv version 2017 |
 | kandala-2017-vqe | Kandala et al. | 2017 | Hardware-efficient Variational Quantum Eigensolver for Small Molecules and Quantum Magnets | arXiv | Paper | Research | - | arXiv:1704.05018 | https://arxiv.org/abs/1704.05018 | First arXiv version 2017 |
 | montanaro-2015-backtracking | Montanaro | 2015 | Quantum walk speedup of backtracking algorithms | arXiv | Paper | Research | - | arXiv:1509.02374 | https://arxiv.org/abs/1509.02374 | First arXiv version 2015 |
-| mcclean-2018-barren | McClean et al. | 2018 | Barren plateaus in quantum neural network training landscapes | arXiv | Paper | Research | - | arXiv:1803.11173 | https://arxiv.org/abs/1803.11173 | First arXiv version 2018 |
+| mcclean-2018-barren | McClean et al. | 2018 | Barren plateaus in quantum neural network training landscapes | Nature Communications | Paper | Research | 10.1038/s41467-018-07090-4 | arXiv:1803.11173 | https://arxiv.org/abs/1803.11173 | First arXiv version 2018 |
 | kwiat-1999-interrogation | Kwiat et al. | 1999 | High-efficiency quantum interrogation measurements via the quantum Zeno effect | arXiv | Paper | Research | - | arXiv:quant-ph/9909083 | https://arxiv.org/abs/quant-ph/9909083 | First arXiv version 1999 |
 | clifford-2017-boson | Clifford and Clifford | 2017 | The Classical Complexity of Boson Sampling | arXiv | Paper | Research | - | arXiv:1706.01260 | https://arxiv.org/abs/1706.01260 | First arXiv version 2017 |
 | lee-2020-thc | Lee et al. | 2020 | Even more efficient quantum computations of chemistry through tensor hypercontraction | arXiv | Paper | Research | - | arXiv:2011.03494 | https://arxiv.org/abs/2011.03494 | First arXiv version 2020 |
 | roetteler-2008-bent | Roetteler | 2008 | Quantum algorithms for highly non-linear Boolean functions | arXiv | Paper | Research | - | arXiv:0811.3208 | https://arxiv.org/abs/0811.3208 | First arXiv version 2008 |
 | childs-2010-isogenies | Childs, Jao and Soukharev | 2010 | Constructing elliptic curve isogenies in quantum subexponential time | arXiv | Paper | Research | - | arXiv:1012.4019 | https://arxiv.org/abs/1012.4019 | First arXiv version 2010 |
-| mcardle-2018-imaginary | McArdle et al. | 2018 | Variational ansatz-based quantum simulation of imaginary time evolution | arXiv | Paper | Research | - | arXiv:1804.03023 | https://arxiv.org/abs/1804.03023 | First arXiv version 2018 |
+| mcardle-2018-imaginary | McArdle et al. | 2019 | Variational ansatz-based quantum simulation of imaginary time evolution | npj Quantum Information | Paper | Research | 10.1038/s41534-019-0187-2 | arXiv:1804.03023 | https://arxiv.org/abs/1804.03023 | First arXiv version 2018 |
 | cleve-1997-revisited | Cleve et al. | 1997 | Quantum Algorithms Revisited | arXiv | Paper | Research | - | arXiv:quant-ph/9708016 | https://arxiv.org/abs/quant-ph/9708016 | First arXiv version 1997 |
 | wang-2020-qudits | Wang et al. | 2020 | Qudits and high-dimensional quantum computing | arXiv | Paper | Research | - | arXiv:2008.00959 | https://arxiv.org/abs/2008.00959 | First arXiv version 2020 |
 | pilatte-2024-correctness | Pilatte | 2024 | Unconditional correctness of recent quantum algorithms for factoring and computing discrete logarithms | arXiv | Paper | Research | - | arXiv:2404.16450 | https://arxiv.org/abs/2404.16450 | First arXiv version 2024; journal version Forum of Mathematics, Pi 14 (2026), e5 |
 | van-apeldoorn-2019-games | van Apeldoorn and Gilyén | 2019 | Quantum algorithms for zero-sum games | arXiv | Paper | Research | - | arXiv:1904.03180 | https://arxiv.org/abs/1904.03180 | First arXiv version 2019 |
 | cortes-2021-krylov | Cortes and Gray | 2021 | Quantum Krylov subspace algorithms for ground and excited state energy estimation | arXiv | Paper | Research | - | arXiv:2109.06868 | https://arxiv.org/abs/2109.06868 | First arXiv version 2021 |
-| robledo-moreno-2024-chemistry | Robledo-Moreno et al. | 2024 | Chemistry Beyond the Scale of Exact Diagonalization on a Quantum-Centric Supercomputer | arXiv | Paper | Research | - | arXiv:2405.05068 | https://arxiv.org/abs/2405.05068 | First arXiv version 2024 |
+| robledo-moreno-2024-chemistry | Robledo-Moreno et al. | 2025 | Chemistry beyond the scale of exact diagonalization on a quantum-centric supercomputer | Science Advances | Paper | Research | 10.1126/sciadv.adu9991 | arXiv:2405.05068 | https://arxiv.org/abs/2405.05068 | First arXiv version 2024 |
 | reinholdt-2025-qsci | Reinholdt et al. | 2025 | Critical Limitations in Quantum-Selected Configuration Interaction Methods | arXiv | Paper | Research | - | arXiv:2501.07231 | https://arxiv.org/abs/2501.07231 | Numerical comparison, v5 June 2025 |
-| lloyd-2014-tda | Lloyd, Garnerone and Zanardi | 2014 | Quantum algorithms for topological and geometric analysis of big data | arXiv | Paper | Research | - | arXiv:1408.3106 | https://arxiv.org/abs/1408.3106 | First arXiv version 2014 |
-| berry-2022-tda | Berry et al. | 2022 | Analyzing Prospects for Quantum Advantage in Topological Data Analysis | arXiv | Paper | Research | - | arXiv:2209.13581 | https://arxiv.org/abs/2209.13581 | First arXiv version 2022 |
+| lloyd-2014-tda | Lloyd, Garnerone and Zanardi | 2016 | Quantum algorithms for topological and geometric analysis of data | Nature Communications | Paper | Research | 10.1038/ncomms10138 | arXiv:1408.3106 | https://arxiv.org/abs/1408.3106 | arXiv title: "Quantum algorithms for topological and geometric analysis of big data"; First arXiv version 2014 |
+| berry-2022-tda | Berry et al. | 2024 | Analyzing Prospects for Quantum Advantage in Topological Data Analysis | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.5.010319 | arXiv:2209.13581 | https://arxiv.org/abs/2209.13581 | v3, Section IV A and Appendix F |
 | akhalwaya-2025-betti-monte-carlo | Akhalwaya et al. | 2025 | Comparing quantum and classical Monte Carlo algorithms for estimating Betti numbers of clique complexes | Quantum | Paper | Research | 10.22331/q-2025-10-31-1901 | arXiv:2408.16934 | https://arxiv.org/abs/2408.16934 | - |
 | aharonov-2003-toffoli | Aharonov | 2003 | A Simple Proof that Toffoli and Hadamard are Quantum Universal | arXiv | Paper | Research | - | arXiv:quant-ph/0301040 | https://arxiv.org/abs/quant-ph/0301040 | First arXiv version 2003 |
 | ozawa-2002-noise | Ozawa | 2002 | Universally valid reformulation of the Heisenberg uncertainty principle on noise and disturbance in measurement | arXiv | Paper | Research | - | arXiv:quant-ph/0207121 | https://arxiv.org/abs/quant-ph/0207121 | First arXiv version 2002 |
 | busch-2013-disturbance | Busch, Lahti and Werner | 2013 | Proof of Heisenberg's error-disturbance relation | arXiv | Paper | Research | - | arXiv:1306.1565 | https://arxiv.org/abs/1306.1565 | First arXiv version 2013 |
-| nakanishi-2018-subspace | Nakanishi, Mitarai and Fujii | 2018 | Subspace-search variational quantum eigensolver for excited states | arXiv | Paper | Research | - | arXiv:1810.09434 | https://arxiv.org/abs/1810.09434 | First arXiv version 2018 |
+| nakanishi-2018-subspace | Nakanishi, Mitarai and Fujii | 2019 | Subspace-search variational quantum eigensolver for excited states | Physical Review Research | Paper | Research | 10.1103/PhysRevResearch.1.033062 | arXiv:1810.09434 | https://arxiv.org/abs/1810.09434 | First arXiv version 2018 |
 | leditzky-2017-low-noise | Leditzky, Leung and Smith | 2017 | Quantum and private capacities of low-noise channels | arXiv | Paper | Research | - | arXiv:1705.04335 | https://arxiv.org/abs/1705.04335 | First arXiv version 2017 |
 | tonomura-1989-single | Tonomura et al. | 1989 | Demonstration of single-electron buildup of an interference pattern | American Journal of Physics | Paper | Research | 10.1119/1.16104 | - | https://kapitza.ras.ru/~glazkov/students/hitachi_experiment.pdf#page=2 | Electron biprism; sections II–III, Fig. 5 |
 | bach-2013-double | Bach et al. | 2013 | Controlled double-slit electron diffraction | New Journal of Physics | Paper | Research | 10.1088/1367-2630/15/3/033018 | arXiv:1210.6243 | https://moodle2.units.it/pluginfile.php/373507/mod_resource/content/0/DoubleSlits_Paper_2013.pdf#page=3 | Published dimensions differ from preprint |
@@ -904,6 +904,30 @@ Rules:
 | ding-2023-qcels | Ding and Lin | 2023 | Even Shorter Quantum Circuit for Phase Estimation on Early Fault-Tolerant Quantum Computers with Applications to Ground-State Energy Estimation | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.4.020331 | arXiv:2211.11973 | https://arxiv.org/abs/2211.11973 | - |
 | bravyi-2019-symmetry | Bravyi et al. | 2019 | Obstacles to State Preparation and Variational Optimization from Symmetry Protection | arXiv | Paper | Research | - | arXiv:1910.08980 | https://arxiv.org/abs/1910.08980 | - |
 | hadfield-2019-alternating | Hadfield et al. | 2019 | From the Quantum Approximate Optimization Algorithm to a Quantum Alternating Operator Ansatz | Algorithms | Paper | Research | 10.3390/a12020034 | arXiv:1709.03489 | https://arxiv.org/abs/1709.03489 | - |
+
+| peruzzo-2014-vqe | Peruzzo et al. | 2014 | A variational eigenvalue solver on a photonic quantum processor | Nature Communications | Paper | Research | 10.1038/ncomms5213 | arXiv:1304.3061 | https://arxiv.org/abs/1304.3061 | arXiv title: "A variational eigenvalue solver on a quantum processor"; Algorithms 1–2 and Fig. 1 |
+
+| tilly-2022-vqe | Tilly et al. | 2022 | The Variational Quantum Eigensolver: A review of methods and best practices | Physics Reports | Paper | Research | 10.1016/j.physrep.2022.08.003 | arXiv:2111.05176 | https://arxiv.org/abs/2111.05176 | Section 5.1.2 |
+
+| lloyd-2018-qgan | Lloyd and Weedbrook | 2018 | Quantum Generative Adversarial Learning | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.121.040502 | arXiv:1804.09139 | https://arxiv.org/abs/1804.09139 | - |
+
+| amin-2018-qbm | Amin et al. | 2018 | Quantum Boltzmann Machine | Physical Review X | Paper | Research | 10.1103/PhysRevX.8.021050 | arXiv:1601.02036 | https://arxiv.org/abs/1601.02036 | - |
+
+| benedetti-2019-generative | Benedetti et al. | 2019 | A generative modeling approach for benchmarking and training shallow quantum circuits | npj Quantum Information | Paper | Research | 10.1038/s41534-019-0157-8 | arXiv:1801.07686 | https://arxiv.org/abs/1801.07686 | - |
+
+| kerenidis-2017-recommendation | Kerenidis and Prakash | 2017 | Quantum Recommendation Systems | LIPIcs, Volume 67, ITCS 2017 | Paper | Research | 10.4230/LIPIcs.ITCS.2017.49 | arXiv:1603.08675 | https://arxiv.org/abs/1603.08675 | Theorems 5.1–5.3 |
+
+| aaronson-2018-shadow-tomography | Aaronson | 2018 | Shadow tomography of quantum states | Proceedings of the 50th Annual ACM SIGACT Symposium on Theory of Computing | Paper | Research | 10.1145/3188745.3188802 | arXiv:1711.01053 | https://arxiv.org/abs/1711.01053 | - |
+
+| chen-2024-pauli | Chen, Gong and Ye | 2024 | Optimal Tradeoffs for Estimating Pauli Observables | 2024 IEEE 65th Annual Symposium on Foundations of Computer Science (FOCS) | Paper | Research | 10.1109/FOCS61266.2024.00072 | arXiv:2404.19105 | https://arxiv.org/abs/2404.19105 | Theorem 2 and Sections 6.2, 8.2.1 |
+
+| romero-2017-ucc | Romero et al. | 2017 | Strategies for quantum computing molecular energies using the unitary coupled cluster ansatz | arXiv | Paper | Research | - | arXiv:1701.02691 | https://arxiv.org/abs/1701.02691 | Eqs. 20–21 |
+
+| rosmanis-2026-dqi | Rosmanis | 2026 | A nearly linear-time Decoded Quantum Interferometry algorithm for the Optimal Polynomial Intersection problem | arXiv | Preprint | Research | - | arXiv:2601.15171 | https://arxiv.org/abs/2601.15171 | Preprint, Theorem 1.1 and Section 2.1 |
+
+| gao-2023-games | Gao et al. | 2023 | Logarithmic-Regret Quantum Learning Algorithms for Zero-Sum Games | arXiv | Paper | Research | - | arXiv:2304.14197 | https://arxiv.org/abs/2304.14197 | Theorem 1.1 and Corollary 1.2 |
+
+| tang-2021-qpca | Tang | 2021 | Quantum principal component analysis only achieves an exponential speedup because of its state preparation assumptions | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.127.060503 | arXiv:1811.00414 | https://arxiv.org/abs/1811.00414 | - |
 
 ## Learn more
 
@@ -1466,11 +1490,11 @@ Rules:
 | parameter-shift | cerezo-2021-vqa | Section II.C.1, Parameter-shift rule | https://arxiv.org/abs/2012.09265 |
 | parameter-shift | mitarai-2018-learning | Full paper: quantum circuit learning | https://arxiv.org/abs/1803.00745 |
 | vqe | ibm-variational-course | Instances and extensions: Variational Quantum Eigensolver (VQE) | https://quantum.cloud.ibm.com/learning/en/courses/variational-algorithm-design/instances-and-extensions#variational-quantum-eigensolver-vqe |
-| vqe | dewolf-notes | Section 19.4.1, Variational quantum algorithms | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=181 |
-| vqe | cerezo-2021-vqa | Section III.A, Finding ground and excited states | https://arxiv.org/abs/2012.09265 |
+| vqe | peruzzo-2014-vqe | Algorithms 1–2 and Figure 1 | https://arxiv.org/abs/1304.3061 |
+| vqe | tilly-2022-vqe | Section 5, Measurement and optimization | https://arxiv.org/abs/2111.05176 |
 | adapt-vqe | bharti-2022-nisq | ADAPT-VQE (in Resource-aware circuit design) | https://arxiv.org/abs/2101.08448 |
 | vqd | higgott-2019-excited | Full paper: variational quantum deflation | https://quantum-journal.org/papers/q-2019-07-01-156/pdf/ |
-| vqd | ibm-variational-course | Instances and extensions: Variational Quantum Deflation (VQD) | https://quantum.cloud.ibm.com/learning/en/courses/variational-algorithm-design/instances-and-extensions#variational-quantum-deflation-vqd |
+| vqd | nakanishi-2018-subspace | Section II.C, weighted SSVQE | https://arxiv.org/abs/1810.09434 |
 | vqd | ibm-variational-course | Instances and extensions: Subspace Search VQE (SSVQE) | https://quantum.cloud.ibm.com/learning/en/courses/variational-algorithm-design/instances-and-extensions#subspace-search-vqe-ssvqe |
 | imaginary-time | motta-2020-qite | Full paper: quantum imaginary time evolution (QITE) | https://arxiv.org/abs/1901.07653 |
 | subspace-methods | ibm-diagonalization-course | Krylov quantum diagonalization | https://quantum.cloud.ibm.com/learning/en/courses/quantum-diagonalization-algorithms/krylov |
@@ -1492,13 +1516,15 @@ Rules:
 | qpca | dewolf-notes | Section 19.3, Unsupervised learning from quantum data (quantum PCA) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=179 |
 | qpca | lloyd-2014-qpca | Full paper: quantum principal component analysis | https://arxiv.org/abs/1307.0401 |
 | recommendation | tang-2019-recommendation | Full paper: the dequantized recommendation algorithm | https://arxiv.org/abs/1807.04271 |
-| recommendation | dewolf-notes | Section 19.4.2, Some provable quantum speed-ups for optimization (recommendation systems) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=181 |
-| recommendation | dalzell-2023-survey | Section 9.1, Quantum machine learning via quantum linear algebra | https://arxiv.org/abs/2310.03011 |
+| recommendation | dewolf-notes | Section 19.4.2, Some provable quantum speed-ups for optimization (recommendation systems) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=182 |
+| recommendation | kerenidis-2017-recommendation | Theorems 5.1–5.3, recommendation sampling | https://arxiv.org/abs/1603.08675 |
 | tda | dalzell-2023-survey | Section 9.4, Topological data analysis | https://arxiv.org/abs/2310.03011 |
 | classical-shadows | huang-2020-shadows | Full paper: classical shadows | https://arxiv.org/abs/2002.08953 |
 | classical-shadows | dalzell-2023-survey | Section 21, Quantum tomography (classical shadows) | https://arxiv.org/abs/2310.03011 |
+| classical-shadows | aaronson-2018-shadow-tomography | Theorem 2, shadow tomography | https://arxiv.org/abs/1711.01053 |
 | quantum-data-advantage | huang-2021-bounds | Full paper: bounds on quantum advantage in learning | https://arxiv.org/abs/2101.02464 |
 | quantum-data-advantage | huang-2022-experiments | Full paper: quantum advantage in learning from experiments | https://arxiv.org/abs/2112.00778 |
+| quantum-data-advantage | chen-2024-pauli | Theorem 2, two-copy Pauli estimation | https://arxiv.org/abs/2404.19105 |
 | mc-speedup | montanaro-2015-montecarlo | Full paper: quantum speedup of Monte Carlo methods | https://arxiv.org/abs/1504.06987 |
 | mc-speedup | dalzell-2023-survey | Section 8.2, Monte Carlo methods: Option pricing | https://arxiv.org/abs/2310.03011 |
 | option-pricing | dalzell-2023-survey | Section 8.2, Monte Carlo methods: Option pricing | https://arxiv.org/abs/2310.03011 |
@@ -2374,18 +2400,11 @@ These are open access, so the arXiv copy is not allowed, but the host blocked me
 | linear-solvers | Costa et al. 2022, discrete adiabatic linear solver (PRX Quantum) | https://link.aps.org/doi/10.1103/PRXQuantum.3.040303 | APS blocks scripts |
 | differential-equations | Babbush et al. 2023, coupled classical oscillators (PRX) | https://link.aps.org/doi/10.1103/PhysRevX.13.041041 | APS blocks scripts |
 | qaoa-variants | Hadfield et al. 2019, Quantum alternating operator ansatz (Algorithms) | https://www.mdpi.com/1999-4893/12/2/34 | host refused by proxy |
-| vqe | Peruzzo et al. 2014 (Nature Communications) | https://www.nature.com/articles/ncomms5213 | nature.com refused by proxy |
-| vqe | Tilly et al. 2022, VQE review (Physics Reports, CC BY) | https://linkinghub.elsevier.com/retrieve/pii/S0370157322003118 | Elsevier refused by proxy |
-| adapt-vqe | Grimsley et al. 2019 (Nature Communications) | https://www.nature.com/articles/s41467-019-10988-2 | nature.com refused by proxy |
-| vqd | Nakanishi, Mitarai and Fujii 2019, SSVQE (PRR) | https://link.aps.org/doi/10.1103/PhysRevResearch.1.033062 | APS blocks scripts |
-| imaginary-time | McArdle et al. 2019, variational imaginary time (npj QI) | https://www.nature.com/articles/s41534-019-0187-2 | nature.com refused by proxy |
-| subspace-methods | Robledo-Moreno et al. 2025, SQD (Science Advances) | https://www.science.org/doi/10.1126/sciadv.adu9991 | science.org blocks scripts |
-| barren-plateaus | McClean et al. 2018 (Nature Communications) | https://www.nature.com/articles/s41467-018-07090-4 | nature.com refused by proxy |
-| quantum-generative | Benedetti et al. 2019, generative modeling (npj QI) | https://www.nature.com/articles/s41534-019-0157-8 | nature.com refused by proxy |
-| quantum-generative | Amin et al. 2018, Quantum Boltzmann machine (PRX) | https://link.aps.org/doi/10.1103/PhysRevX.8.021050 | APS blocks scripts |
-| recommendation | Kerenidis and Prakash 2017 (ITCS, LIPIcs) | - | LIPIcs host refused by proxy; Crossref gave no URL |
-| tda | Lloyd, Garnerone and Zanardi 2016 (Nature Communications) | https://www.nature.com/articles/ncomms10138 | nature.com refused by proxy |
-| tda | Berry et al. 2024, prospects for advantage in TDA (PRX Quantum) | https://link.aps.org/doi/10.1103/PRXQuantum.5.010319 | APS blocks scripts |
+| adapt-vqe | grimsley-2018-adapt | Section II.B, adaptive algorithm | https://arxiv.org/abs/1812.11173 |
+| imaginary-time | mcardle-2018-imaginary | Equations 1–7, variational imaginary time | https://arxiv.org/abs/1804.03023 |
+| quantum-generative | benedetti-2019-generative | Methods, generative modeling and circuit training | https://arxiv.org/abs/1801.07686 |
+| tda | lloyd-2014-tda | Equations 5–10, Laplacian kernel | https://arxiv.org/abs/1408.3106 |
+| tda | berry-2022-tda | Section IV A and Appendix F, graph family | https://arxiv.org/abs/2209.13581 |
 | boson-sampling | Aaronson and Arkhipov 2013 (Theory of Computing) | https://theoryofcomputing.org/articles/v009a004 | host refused by proxy |
 | boson-sampling | Brod et al. 2019, boson sampling review (Advanced Photonics, CC BY) | https://www.spiedigitallibrary.org/journals/advanced-photonics/volume-1/issue-03/034001/Photonic-implementation-of-boson-sampling-a-review/10.1117/1.AP.1.3.034001.full | host refused by proxy |
 | regev-factoring | Pilatte 2026 (Forum of Mathematics, Pi, CC BY) | https://www.cambridge.org/core/product/identifier/S2050508625100231/type/journal_article | cambridge.org blocks scripts |

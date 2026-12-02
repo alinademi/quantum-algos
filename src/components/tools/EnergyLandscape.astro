@@ -12,7 +12,7 @@ const {mode}=Astro.props;
  <div class="algorithm-legend"><span><i></i>{mode==='vqd'?'Physical energy':'Energy'}</span>{mode==='vqd'?<span><i class="other"></i>Penalized objective</span>:mode==='vqe'?<span><i class="other"></i>Exact lower bound</span>:<span><i class="other"></i>Optimizer path</span>}</div>
  <svg class="algorithm-picture" role="img" aria-label="Objective landscape and trial points over one turn of the rotation"></svg>
  <p class="algorithm-status tool-readout" aria-live="polite"></p>
- <p class="note">This is the exact noiseless one-qubit objective. Angles on the plot are wrapped to one turn. For the variational optimizer, connected markers indicate successive classical updates, not continuous quantum evolution.</p>
+ <p class="note">This is the exact noiseless one-qubit objective. Displayed values and plotted optimizer points are rounded. Angles on the plot are wrapped to one turn. For the variational optimizer, connected markers indicate successive classical updates, not continuous quantum evolution.</p>
  <details><summary>Trial values and objective</summary><dl class="algorithm-data"></dl></details>
 </qce-energy-landscape>
 <script>
