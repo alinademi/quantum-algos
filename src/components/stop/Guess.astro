@@ -15,7 +15,7 @@ const name = 'guess-' + g.question.toLowerCase().replace(/[^a-z0-9]+/g, '-').rep
     </fieldset>
     <button type="submit" class="btn btn-sm">Check my guess</button>
   </form>
-  <p class="verdict" aria-live="polite"></p>
+  <p class="verdict" role="status" aria-live="polite" aria-atomic="true"></p>
   <details>
     <summary>Show the answer</summary>
     <p><strong>Answer:</strong> {g.choices[g.answer]}</p>
@@ -27,12 +27,16 @@ const name = 'guess-' + g.question.toLowerCase().replace(/[^a-z0-9]+/g, '-').rep
   class QceGuess extends HTMLElement {
     connectedCallback() {
       const form = this.querySelector('form')!, verdict = this.querySelector('.verdict')!, details = this.querySelector('details')!;
+      let revealTimer: number | undefined;
+      details.querySelector('summary')!.addEventListener('click', () => window.clearTimeout(revealTimer));
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         const picked = form.querySelector<HTMLInputElement>('input:checked');
         if (!picked) return;
         verdict.textContent = picked.value === this.dataset.answer ? 'Right. Now run the lab and see it.' : 'Not quite. Run the lab and see why.';
-        details.open = true;
+        // Keep the live status update separate from the answer subtree expansion.
+        window.clearTimeout(revealTimer);
+        if (!details.open) revealTimer = window.setTimeout(() => { details.open = true; }, 300);
       });
     }
   }
