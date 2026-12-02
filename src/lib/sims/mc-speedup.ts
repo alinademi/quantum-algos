@@ -1,3 +1,4 @@
+import { makeGuess } from '../guess.ts';
 import { choice,distribution,row,type Lab } from './gate-lab.ts';
 import { range } from './algorithm-fourier.ts';
 import { estimateOdds,decoded } from './algorithm-search.ts';
@@ -18,3 +19,7 @@ export const lab:Lab={controls:[choice('a','First payoff',['0','0.25','0.5','1']
  const quantum=radius(estimates.map(x=>Math.abs(x-p)),odds);
  return [distribution('Classical sampling','Two equiprobable input cases.',['first','second'],[.5,.5],[row('Exact mean',p),row('Classical standard error at M samples',Math.abs(a-b)/(2*Math.sqrt(M))),row('Classical 81% error radius',classical)]),distribution('Amplitude-estimation phase outcomes','Each integer y decodes to sin²(πy/M); identical estimates can come from distinct phase outcomes.',estimates.map((x,y)=>y+': '+x.toFixed(4)),odds,[row('Exact encoded mean',p),row('Controlled Grover calls',M-1),row('Quantum 81% error radius',quantum),...(p===.5?[row('Grid alignment','Mean 0.5 is exactly on this phase grid; generic means do not have zero error.')]:p===0||p===1?[row('Grid alignment','The endpoint mean is exactly on the grid.')]:[])])];
 }};
+
+const outcome = lab.run({a:'0',b:'1',m:'4'});
+const radii = [Number(outcome[0].rows!.find(r=>r.label==='Classical 81% error radius')!.value),Number(outcome[1].rows!.find(r=>r.label==='Quantum 81% error radius')!.value)];
+export const guess = makeGuess({question:'With payoffs 0 and 1, and grid 4, which ideal 81% error radius is zero?',choices:['Classical sampling','Amplitude estimation','Neither'],answer:radii[1]===0&&radii[0]>0?1:radii[0]===0&&radii[1]>0?0:2,why:'Mean 0.5 aligns with this phase grid; the four classical draws still have a nonzero error radius.'});

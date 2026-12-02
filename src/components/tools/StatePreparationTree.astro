@@ -7,22 +7,22 @@ import {lab} from '../../lib/sims/state-prep.ts';
  <svg class="algorithm-picture" role="img" aria-label="Probability tree with conditional splits and four leaf weights" viewBox="0 0 340 255"></svg>
  <p class="algorithm-status tool-readout" aria-live="polite"></p>
  <dl class="algorithm-data"></dl>
- <p class="note">Edge labels are conditional probabilities, not amplitudes. Multiply along a path to get its leaf weight. The actual gate simulator verifies the final state against the square roots of those weights.</p>
+ <p class="note">Edge labels are conditional probabilities, not amplitudes. Multiply along a path to get its leaf weight. The gate simulator verifies the final state against the square roots of those weights. Displayed decimal probabilities are rounded to five significant digits.</p>
 </qce-state-preparation-tree>
 <script>
- import {lab} from '../../lib/sims/state-prep.ts';
+ import {lab,treeWeights} from '../../lib/sims/state-prep.ts';
  import {connect,select,put,textAt,signal,ink,rule,paper,fmt,rows} from '../../lib/algorithm-ui.ts';
  import {probs} from '../../lib/quantum.ts';
  import {row} from '../../lib/sims/gate-lab.ts';
  class StatePreparationTree extends HTMLElement{connectedCallback(){const s=select<SVGSVGElement>(this,'svg');connect(this,lab,v=>{
-  const target=v.p.split(',').map(Number),q=[target[0]+target[1],target[2]+target[3]],end=lab.run(v).at(-1)!,p=probs(end.state!);s.replaceChildren();
+  const target=v.p.split(',').map(Number),{branches:q,conditional}=treeWeights(target),end=lab.run(v).at(-1)!,p=probs(end.state!);s.replaceChildren();
   const root={x:170,y:25},mid=[{x:90,y:109},{x:250,y:109}],leaf=[42,138,202,298].map(x=>({x,y:202}));
   const edge=(a:typeof root,b:typeof root,p:number,label:string)=>{put(s,'line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:p>0?signal:rule,'stroke-width':1+4*p});textAt(s,(a.x+b.x)/2,(a.y+b.y)/2-6,label);};
-  mid.forEach((m,i)=>{edge(root,m,q[i],fmt(q[i]));for(let j=0;j<2;j++){const k=2*i+j,c=q[i]?target[k]/q[i]:0;edge(m,leaf[k],c,q[i]?fmt(c):'unused');}});
+  mid.forEach((m,i)=>{edge(root,m,q[i],fmt(q[i]));for(let j=0;j<2;j++){const k=2*i+j,c=conditional[k]??0;edge(m,leaf[k],c,q[i]?fmt(c):'unused');}});
   for(const [a,label] of [[root,'1'],[mid[0],'0'],[mid[1],'1']] as const){put(s,'circle',{cx:a.x,cy:a.y,r:15,fill:paper,stroke:ink});textAt(s,a.x,a.y+4,label);}
   leaf.forEach((a,i)=>{put(s,'circle',{cx:a.x,cy:a.y,r:15,fill:paper,stroke:ink});textAt(s,a.x,a.y+4,i.toString(2).padStart(2,'0'));textAt(s,a.x,a.y+29,fmt(p[i]));});
   select(this,'.algorithm-status').textContent='Start: |00⟩. Target probabilities '+target.join(', ')+'. Prepared '+p.map(fmt).join(', ')+'. '+end.rows!.map(r=>r.label+': '+r.value).join('; ')+'.';
-  rows(select(this,'dl'),[...p.map((x,i)=>row(i.toString(2).padStart(2,'0'),'target '+fmt(target[i])+'; prepared '+fmt(x))),...end.rows!]);
+  rows(select(this,'dl'),[...p.map((x,i)=>row(i.toString(2).padStart(2,'0'),'target '+fmt(target[i])+'; prepared '+fmt(x))),...q.map((x,i)=>row('First-bit branch '+i,fmt(x))),...conditional.map((x,i)=>row('Conditional leaf '+i.toString(2).padStart(2,'0'),x===null?'Unused (zero-weight branch)':fmt(x))),...end.rows!]);
  });}}
  if(!customElements.get('qce-state-preparation-tree'))customElements.define('qce-state-preparation-tree',StatePreparationTree);
 </script>

@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/qram.ts';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/qram.ts';
 
@@ -20,7 +22,7 @@ Imagine four mailboxes numbered by two bits. Each holds a single yes-or-no answe
 
 An ideal QRAM-style read oracle acts on an address j and a target bit b by mapping them to j and b XOR dⱼ. This is a reversible permutation: applying it twice returns every input, regardless of the starting target.
 
-The lab hard-codes four one-bit cells. Begin with a target at zero and either a basis address or equal address superposition. The first query creates a coherent state of addresses and stored bits. If the addresses have different bits, this state is entangled. Measuring samples one address-data pair. The second query uncomputes the data bit without learning it. Compare [oracles](/learn/oracles/) and [uncomputation](/learn/uncomputation/). The toy demonstrates an interface, not a fast physical QRAM. Loading, routing, storage and error correction can erase a speedup that counts each lookup as cheap; these are essential costs for [data encoding](/learn/data-encoding/).
+The lab hard-codes four bits. Start with target zero and a basis address or equal superposition. The first query creates a coherent state of addresses and stored bits. If populated addresses store different bits, this state is entangled. For memory 0101 and equal addresses, the four pairs 000, 011, 100 and 111 each have probability 1/4. Measuring samples one address-data pair. Before measuring, a second query uncomputes the data bit. Compare [oracles](/learn/oracles/) and [uncomputation](/learn/uncomputation/). The toy demonstrates an interface, not a fast physical QRAM. Loading, routing, storage and error correction can erase a speedup that counts each lookup as cheap; these are essential costs for [data encoding](/learn/data-encoding/).
 
 </Depth>
 
@@ -28,12 +30,13 @@ The lab hard-codes four one-bit cells. Begin with a target at zero and either a 
 
 For four one-bit cells the lab implements the full eight-dimensional permutation on two address qubits plus a data qubit. Uniform addresses give an entangled state if cell values differ. The lab treats data as hard-coded; it does not construct an efficient physical QRAM.
 
-An ideal lookup oracle maps |i⟩|y⟩ to |i⟩|y⊕d_i⟩, not a free classical data structure. Tree-based routing may have O(log N) active-path depth with O(N) memory hardware for N cells. [Jaques–Rattew (2023)](https://arxiv.org/abs/2305.10310) distinguish active QRAM, which needs Ω(N) external interventions per query, from proposed passive architectures. Logarithmic depth does not imply logarithmic total gate or control cost; polylogarithmic algorithmic claims assume sufficiently cheap, ready coherent access. Classical random access can already be fast, so coherent query advantage is conditional.
+An ideal lookup oracle maps |i⟩|y⟩ to |i⟩|y⊕d_i⟩, not a free classical data structure. Tree-based routing may have O(log N) active-path depth with O(N) memory hardware for N cells. [Jaques–Rattew (2025)](https://arxiv.org/abs/2305.10310) define active QRAM in an external-control/energy cost model with at least linear cost per query; passive designs seek to avoid it. [Shen et al. (2026)](https://arxiv.org/abs/2506.16682) demonstrate circuit-based lookups of four and eight classical bits, with error mitigation, not scalable QRAM. [Cesa, Bernien and Pichler (2026)](https://arxiv.org/abs/2503.19172) give an O(log N)-depth online construction consuming an O(N) offline resource and using O(N) measurements. Logarithmic depth does not imply logarithmic total gate or control cost; polylogarithmic algorithmic claims assume sufficiently cheap, ready coherent access. Classical random access can already be fast, so coherent query advantage is conditional.
 
 Prerequisites used by this method: [State preparation](/learn/state-prep/).
 
 </Depth>
 
 <Lab title="Coherent memory read" intro="Choose the stored table and input address. Inspect the output; a second query erases the data bit if it started at zero." model={["Exact simulation", "Sampled from ideal model"]} notShown="Memory construction, latency, noise or fault-tolerant routing; the ideal reversible query assumes the stored table already exists.">
+  <Guess {...guess} />
   <GateLab id="qram" lab={lab} />
 </Lab>

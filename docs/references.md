@@ -98,7 +98,7 @@ Rules:
 | aaronson-2018-qclec | Aaronson | 2018 | Introduction to Quantum Information Science: Lecture Notes | UT Austin | Lecture notes | University | - | - | https://www.scottaaronson.com/qclec.pdf | - |
 | aaronson-2023-certified | Aaronson and Hung | 2023 | Certified Randomness from Quantum Supremacy | Proceedings of the 55th Annual ACM Symposium on Theory of Computing | Paper | Research | 10.1145/3564246.3585145 | arXiv:2303.01625 | - | - |
 | aasi-2013-squeezed | Aasi et al. | 2013 | Enhanced sensitivity of the LIGO gravitational wave detector by using squeezed states of light | Nature Photonics | Paper | Research | 10.1038/nphoton.2013.177 | arXiv:1310.0383 | - | - |
-| abanin-2025-echoes | Abanin et al. | 2025 | Observation of constructive interference at the edge of quantum ergodicity | Nature | Paper | Research | 10.1038/s41586-025-09526-6 | arXiv:2506.10191 | https://arxiv.org/abs/2506.10191 | arXiv title: "Constructive interference at the edge of quantum ergodic dynamics" |
+| abanin-2025-echoes | Google Quantum AI and Collaborators | 2025 | Observation of constructive interference at the edge of quantum ergodicity | Nature | Paper | Research | 10.1038/s41586-025-09526-6 | arXiv:2506.10191 | https://arxiv.org/abs/2506.10191 | arXiv title: "Constructive interference at the edge of quantum ergodic dynamics" |
 | abbas-2024-optimization | Abbas et al. | 2024 | Challenges and opportunities in quantum optimization | Nature Reviews Physics | Review | Graduate | 10.1038/s42254-024-00770-9 | arXiv:2312.02279 | - | - |
 | abramson-2021-precalc | Abramson | 2021 | Precalculus 2e | OpenStax | Textbook (free) | University | - | - | https://openstax.org/details/books/precalculus-2e | - |
 | acin-2016-certified | Acín and Masanes | 2016 | Certified randomness in quantum physics | Nature | Review | Graduate | 10.1038/nature20119 | arXiv:1708.00265 | - | - |
@@ -638,7 +638,7 @@ Rules:
 | zhandry-2019-lightning | Zhandry | 2019 | Quantum Lightning Never Strikes the Same State Twice | Lecture Notes in Computer Science | Paper | Research | 10.1007/978-3-030-17659-4_14 | arXiv:1711.02276 | - | - |
 | zhang-2021-distributed | Zhang and Zhuang | 2021 | Distributed quantum sensing | Quantum Science and Technology | Review | Graduate | 10.1088/2058-9565/abd4c3 | arXiv:2010.14744 | - | - |
 | zhao-2020-software | Zhao | 2020 | Quantum Software Engineering: Landscapes and Horizons | arXiv | Review | Research | - | arXiv:2007.07047 | - | - |
-| zhao-2024-leapfrogging | Zhao et al. | 2024 | Leapfrogging Sycamore: harnessing 1432 GPUs for 7× faster quantum random circuit sampling | National Science Review | Paper | Research | 10.1093/nsr/nwae317 | - | https://pmc.ncbi.nlm.nih.gov/articles/PMC11881702/ | Published online 12 September 2024; 2025 issue. |
+| zhao-2024-leapfrogging | Zhao et al. | 2024 | Leapfrogging Sycamore: harnessing 1432 GPUs for 7× faster quantum random circuit sampling | National Science Review | Paper | Research | 10.1093/nsr/nwae317 | arXiv:2406.18889 | https://pmc.ncbi.nlm.nih.gov/articles/PMC11881702/ | Published online 12 September 2024; 2025 issue. |
 | zhong-2020-jiuzhang | Zhong et al. | 2020 | Quantum computational advantage using photons | Science | Paper | Research | 10.1126/science.abe8770 | arXiv:2012.01625 | https://arxiv.org/abs/2012.01625 | - |
 | zwiebach-2013-805 | Zwiebach | 2013 | 8.05 Quantum Physics II, Fall 2013: Lecture Notes | MIT OpenCourseWare | Lecture notes | University | - | - | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/pages/lecture-notes/ | - |
 | zwiebach-2016-804 | Zwiebach | 2016 | 8.04 Quantum Physics I, Spring 2016: Lecture Notes | MIT OpenCourseWare | Lecture notes | University | - | - | https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/pages/lecture-notes/ | - |
@@ -781,7 +781,7 @@ Rules:
 | montanaro-2015-backtracking | Montanaro | 2015 | Quantum walk speedup of backtracking algorithms | arXiv | Paper | Research | - | arXiv:1509.02374 | https://arxiv.org/abs/1509.02374 | First arXiv version 2015 |
 | mcclean-2018-barren | McClean et al. | 2018 | Barren plateaus in quantum neural network training landscapes | Nature Communications | Paper | Research | 10.1038/s41467-018-07090-4 | arXiv:1803.11173 | https://arxiv.org/abs/1803.11173 | First arXiv version 2018 |
 | kwiat-1999-interrogation | Kwiat et al. | 1999 | High-efficiency quantum interrogation measurements via the quantum Zeno effect | arXiv | Paper | Research | - | arXiv:quant-ph/9909083 | https://arxiv.org/abs/quant-ph/9909083 | First arXiv version 1999 |
-| clifford-2017-boson | Clifford and Clifford | 2017 | The Classical Complexity of Boson Sampling | arXiv | Paper | Research | - | arXiv:1706.01260 | https://arxiv.org/abs/1706.01260 | First arXiv version 2017 |
+| clifford-2017-boson | Clifford and Clifford | 2018 | The Classical Complexity of Boson Sampling | SODA 2018 | Paper | Research | 10.1137/1.9781611975031.10 | arXiv:1706.01260 | https://arxiv.org/abs/1706.01260 | First arXiv version 2017 |
 | lee-2020-thc | Lee et al. | 2020 | Even more efficient quantum computations of chemistry through tensor hypercontraction | arXiv | Paper | Research | - | arXiv:2011.03494 | https://arxiv.org/abs/2011.03494 | First arXiv version 2020 |
 | roetteler-2008-bent | Roetteler | 2008 | Quantum algorithms for highly non-linear Boolean functions | arXiv | Paper | Research | - | arXiv:0811.3208 | https://arxiv.org/abs/0811.3208 | First arXiv version 2008 |
 | childs-2010-isogenies | Childs, Jao and Soukharev | 2010 | Constructing elliptic curve isogenies in quantum subexponential time | arXiv | Paper | Research | - | arXiv:1012.4019 | https://arxiv.org/abs/1012.4019 | First arXiv version 2010 |
@@ -928,6 +928,34 @@ Rules:
 | gao-2023-games | Gao et al. | 2023 | Logarithmic-Regret Quantum Learning Algorithms for Zero-Sum Games | arXiv | Paper | Research | - | arXiv:2304.14197 | https://arxiv.org/abs/2304.14197 | Theorem 1.1 and Corollary 1.2 |
 
 | tang-2021-qpca | Tang | 2021 | Quantum principal component analysis only achieves an exponential speedup because of its state preparation assumptions | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.127.060503 | arXiv:1811.00414 | https://arxiv.org/abs/1811.00414 | - |
+
+| gao-2024-xeb | Gao et al. | 2024 | Limitations of Linear Cross-Entropy as a Measure for Quantum Advantage | PRX Quantum | Paper | Research | 10.1103/PRXQuantum.5.010334 | arXiv:2112.01657 | https://arxiv.org/abs/2112.01657 | - |
+
+| bouland-2026-boson | Bouland et al. | 2026 | Complexity-Theoretic Foundations of BosonSampling with a Linear Number of Modes | Physical Review X | Paper | Research | 10.1103/xc7b-sjm5 | arXiv:2312.00286 | https://arxiv.org/abs/2312.00286 | - |
+
+| rajakumar-2025-iqp | Rajakumar, Watson and Liu | 2025 | Polynomial-Time Classical Simulation of Noisy IQP Circuits with Constant Depth | Proceedings of the 2025 Annual ACM-SIAM Symposium on Discrete Algorithms (SODA) | Paper | Research | 10.1137/1.9781611978322.30 | arXiv:2403.14607 | https://arxiv.org/abs/2403.14607 | - |
+
+| quesada-2018-torontonian | Quesada, Arrazola and Killoran | 2018 | Gaussian boson sampling using threshold detectors | Physical Review A | Paper | Research | 10.1103/PhysRevA.98.062322 | arXiv:1807.01639 | https://arxiv.org/abs/1807.01639 | - |
+
+| clifford-2024-boson | Clifford and Clifford | 2024 | Faster classical boson sampling | Physica Scripta | Paper | Research | 10.1088/1402-4896/ad4688 | arXiv:2005.04214 | https://arxiv.org/abs/2005.04214 | - |
+
+| shen-2026-bucket | Shen et al. | 2026 | A bucket-brigade quantum random access memory | Nature Physics | Paper | Research | 10.1038/s41567-026-03218-2 | arXiv:2506.16682 | https://arxiv.org/abs/2506.16682 | arXiv title: "Experimental realization of the bucket-brigade quantum random access memory" |
+
+| cesa-2026-qram | Cesa, Bernien and Pichler | 2026 | Resource-state quantum RAM for fast and error-correctable queries | Nature Communications | Paper | Research | 10.1038/s41467-026-73275-x | arXiv:2503.19172 | https://arxiv.org/abs/2503.19172 | - |
+
+| fortnow-1999-quantum | Fortnow and Rogers | 1999 | Complexity limitations on quantum computation | Journal of Computer and System Sciences | Paper | Research | 10.1006/jcss.1999.1651 | arXiv:cs/9811023 | https://arxiv.org/abs/cs/9811023 | - |
+
+| woerner-2019-risk | Woerner and Egger | 2019 | Quantum risk analysis | npj Quantum Information | Paper | Research | 10.1038/s41534-019-0130-6 | arXiv:1806.06893 | https://arxiv.org/abs/1806.06893 | - |
+
+| rebentrost-2018-option | Rebentrost, Gupt and Bromley | 2018 | Quantum computational finance: Monte Carlo pricing of financial derivatives | Physical Review A | Paper | Research | 10.1103/PhysRevA.98.022321 | arXiv:1805.00109 | https://arxiv.org/abs/1805.00109 | - |
+
+| montanaro-2016-overview | Montanaro | 2016 | Quantum algorithms: an overview | npj Quantum Information | Paper | Research | 10.1038/npjqi.2015.23 | arXiv:1511.04206 | https://arxiv.org/abs/1511.04206 | - |
+
+| kuperberg-2015-jones | Kuperberg | 2015 | How Hard Is It to Approximate the Jones Polynomial? | Theory of Computing | Paper | Research | 10.4086/toc.2015.v011a006 | arXiv:0908.0512 | https://arxiv.org/abs/0908.0512 | - |
+
+| laakkonen-2026-jones | Laakkonen et al. | 2026 | End-to-End Quantum Algorithms for the Jones Polynomial | PRX Quantum | Paper | Research | 10.1103/jgv8-l3j1 | arXiv:2503.05625 | https://arxiv.org/abs/2503.05625 | First arXiv version 2025; PRX Quantum 7, 020355 (2026) |
+
+| stamatopoulos-2024-qsp | Stamatopoulos and Zeng | 2024 | Derivative Pricing using Quantum Signal Processing | Quantum | Paper | Research | 10.22331/q-2024-04-30-1322 | arXiv:2307.14310 | https://arxiv.org/abs/2307.14310 | Section 6 and Table 1 |
 
 ## Learn more
 
@@ -1559,6 +1587,7 @@ Rules:
 | qram | giovannetti-2008-qram | Full paper: bucket-brigade QRAM | https://arxiv.org/abs/0708.1879 |
 | jones-polynomial | childs-notes | Section 16.2, The Jones polynomial | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=75 |
 | jones-polynomial | aharonov-2009-jones | Full paper: polynomial algorithm for the Jones polynomial | https://arxiv.org/abs/quant-ph/0511096 |
+| jones-polynomial | laakkonen-2026-jones | Section II.C, hardware benchmark and projected crossover | https://arxiv.org/abs/2503.05625 |
 | complexity-basics | aaronson-2018-qclec | Lecture 24.3, Quantum Complexity Theory | https://www.scottaaronson.com/qclec.pdf#page=204 |
 | complexity-basics | watrous-2006-qcnotes | Lecture 22: Promise problems and complexity classes | https://cs.uwaterloo.ca/~watrous/QC-notes/QC-notes.22.pdf#page=1 |
 | complexity-basics | dewolf-notes | Section 13.2, Classical and quantum complexity classes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=122 |
@@ -1568,10 +1597,11 @@ Rules:
 | extended-church-turing | sep-church-turing | Section 6.2, Computational complexity: the Extended Church-Turing thesis | https://plato.stanford.edu/entries/church-turing/#CompCompExteChurTuriThes |
 | limits | aaronson-2018-qclec | Lecture 25.1, Quantum Algorithms for NP-complete Problems | https://www.scottaaronson.com/qclec.pdf#page=207 |
 | limits | dewolf-notes | Section 15.2, Quantum encodings and their limits (Holevo) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=140 |
-| query-model | watrous-2025-understanding | Quantum query algorithms: The query model of computation | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/query-model-of-computation |
-| query-model | dewolf-notes | Section 11.1, Introduction (query lower bounds) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=101 |
+| limits | bennett-1997-strengths | Section 3, black-box search lower bound | https://arxiv.org/abs/quant-ph/9701001 |
 | query-model | childs-notes | Section 21.1, Quantum query complexity | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=105 |
-| bqp | aaronson-2018-qclec | Lecture 24.3, Quantum Complexity Theory | https://www.scottaaronson.com/qclec.pdf#page=204 |
+| query-model | dewolf-notes | Section 11.1, Introduction (query lower bounds) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=101 |
+| query-model | cleve-1997-revisited | Section 3, the one-query parity circuit | https://arxiv.org/abs/quant-ph/9708016 |
+| bqp | fortnow-1999-quantum | Theorem 3.1 and Corollary 3.5, counting-class containment | https://arxiv.org/abs/cs/9811023 |
 | bqp | watrous-2006-qcnotes | Lecture 22: BQP | https://cs.uwaterloo.ca/~watrous/QC-notes/QC-notes.22.pdf#page=4 |
 | bqp | dewolf-notes | Section 13.2, Classical and quantum complexity classes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=122 |
 | bqp-vs-np | aaronson-2018-qclec | Lecture 25.1, Quantum Algorithms for NP-complete Problems | https://www.scottaaronson.com/qclec.pdf#page=207 |

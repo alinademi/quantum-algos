@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/jones-polynomial.ts';
 import BraidEvaluation from '../../components/tools/BraidEvaluation.astro';
 
 <Depth level="kid">
@@ -27,10 +29,11 @@ The lab treats a two-strand positive braid. Each crossing is a combination of an
 
 For a positive two-strand braid crossing $B=A I+A^{-1}e$ with $e^2=\delta e$, $\delta=-A^2-A^{-2}$, write $B^n=uI+ve$. Its trace closure bracket is $\delta u+v$ (one loop normalized to 1). Multiply by $(-A^3)^{-n}$ for writhe correction and set $t=A^{-4}$. This lab evaluates the tiny algebra classically, not the quantum approximation algorithm.
 
-The Aharonov–Jones–Landau algorithm estimates a suitably normalized Jones evaluation at specified roots of unity with polynomial quantum cost in braid length, strand count and inverse additive error (for suitable root parameters). For example, normalized additive approximation at $t=e^{2\pi i/5}$ of a plat closure is BQP-complete; a plat pairs adjacent endpoints, unlike this lab’s trace closure. At that fifth root, suitably normalized trace-closure approximation is [DQC1-complete](https://arxiv.org/abs/0707.2831), while exact evaluation there is #P-hard. A Hadamard test estimates representation amplitudes to additive error ε with O(1/ε²) independent shots at fixed confidence. Exact symbolic output and arbitrary evaluation points are different tasks. Classical exhaustive bracket expansion is exponential in crossings, but no unconditional separation is known.
+The [Aharonov–Jones–Landau algorithm](https://arxiv.org/abs/quant-ph/0511096) estimates a suitably normalized Jones evaluation at specified roots of unity with polynomial quantum cost in braid length, strand count and inverse additive error (for suitable root parameters). For example, inverse-polynomial additive approximation of the Jones value divided by $d^{m/2-1}$ at $t=e^{2\pi i/5}$ for a plat closure of an even $m$-strand braid (with $d=2\cos(\pi/5)$) gives a BQP-complete promise decision problem; a plat pairs adjacent endpoints, unlike this lab’s trace closure. At that fifth root, the corresponding trace-closure promise approximation with scale $d^{m-1}$ is [DQC1-complete](https://arxiv.org/abs/0707.2831), while exact evaluation there is [#P-hard](https://arxiv.org/abs/0908.0512). A Hadamard test estimates representation amplitudes to additive error ε with O(1/ε²) independent shots at fixed confidence. Exact symbolic output and arbitrary evaluation points are different tasks. Classical exhaustive bracket expansion is exponential in crossings, but no unconditional separation is known. [Laakkonen et al. (2026)](https://arxiv.org/abs/2503.05625) tested a 104-crossing braid on H2-2 (16 qubits, 340 two-qubit gates, 4,000 shots per circuit); a practical crossover remains a projection.
 
 </Depth>
 
-<Lab title="Two-strand bracket" intro="Choose one to five positive crossings and the phase of A. See the exact classical trace-closure bracket and writhe-normalized Jones value." model="Classical demo" notShown="An AJL quantum approximation circuit. The bracket is evaluated classically at a selected root; comparisons concern the normalized approximation problem, not exact polynomial output.">
+<Lab title="Two-strand bracket" intro="Choose one to five positive crossings and the phase of A. See the numerical classical trace-closure bracket and writhe-normalized Jones value. Complex readouts round to six significant digits (plot labels to five); floating-point calculation tests use absolute tolerance 10⁻⁹." model="Classical demo" notShown="An AJL quantum approximation circuit. The bracket is evaluated classically at a selected phase; comparisons concern the normalized approximation problem, not exact polynomial output.">
+  <Guess {...guess} />
   <BraidEvaluation />
 </Lab>

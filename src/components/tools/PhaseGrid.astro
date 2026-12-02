@@ -13,7 +13,7 @@ const {mode}=Astro.props;
 <qce-phase-grid class="tool algorithm-tool" data-mode={mode}>
  <AlgorithmControls lab={labs[mode]}/>
  <svg class="algorithm-picture" role="img" aria-label="Ideal probability of each integer phase bin" viewBox="0 0 340 210"></svg>
- <p class="note">Each bar is the chance of one phase-register integer. A larger register has a finer grid, not a guarantee of exact estimation. The decoded value of a bin is listed below.</p>
+ <p class="note">Each bar is the chance of one phase-register integer. A larger register has a finer grid, not a guarantee of exact estimation. The decoded value of a bin is listed below. Monte Carlo means and option values are rounded to four and three decimal places respectively.</p>
  <p class="algorithm-status tool-readout" aria-live="polite"></p>
  <button type="button" class="btn btn-sm" data-measure>Measure one fresh register</button>
  <p aria-live="polite" data-observed>No measurement yet.</p>
@@ -37,7 +37,7 @@ const {mode}=Astro.props;
   connect(this,lab,v=>{
    const steps=lab.run(v),end=steps.at(-1)!;
    p=end.distribution?.p??probs(end.state!);const n=p.length;
-   labels=mode==='qpca'?p.map((_,i)=>'Estimated eigenvalue '+i+'/'+n+' (phase in turns)'):end.distribution?.labels?.map(l=>mode==='option-pricing'?'Decoded option value '+l:mode==='mc-speedup'?'Decoded mean '+l:l)??p.map((_,i)=>'Estimated phase '+i+'/'+n+' turns');
+   labels=mode==='qpca'?p.map((_,i)=>'Estimated eigenvalue '+i+'/'+n+' (phase in turns)'):end.distribution?.labels?.map(l=>mode==='option-pricing'?'Decoded option value '+l.split(': ')[1]:mode==='mc-speedup'?'Decoded mean '+l.split(': ')[1]:l)??p.map((_,i)=>'Estimated phase '+i+'/'+n+' turns');
    s.replaceChildren();const left=40,right=330,top=25,bottom=174,w=(right-left)/n;
    for(const h of [0,.25,.5,.75,1]){const y=bottom-(bottom-top)*h;put(s,'line',{x1:left,y1:y,x2:right,y2:y,stroke:rule});textAt(s,left-4,y+4,fmt(h),'end',10);}
    p.forEach((a,i)=>{const h=a*(bottom-top);put(s,'rect',{x:left+i*w+Math.min(.4,w*.1),y:bottom-h,width:w-Math.min(.8,w*.2),height:h,fill:signal});});

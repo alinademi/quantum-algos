@@ -33,7 +33,7 @@ A quantum circuit can carry out a classical reversible computation and make fair
 
 <Depth level="engineer">
 
-For a language $L\subseteq\{0,1\}^*$, a BQP algorithm is a polynomial-time uniform family of polynomial-size quantum circuits $C_n$, where $n=|x|$. A deterministic classical machine generates the circuit description from $1^n$ in polynomial time. Fix the finite universal gate set H, T and CNOT and polynomially many zero-initialized ancillas. There is an output qubit whose standard basis measurement obeys
+For a language $L\subseteq\{0,1\}^*$, a BQP algorithm is a polynomial-time uniform family of polynomial-size quantum circuits $C_n$, where $n=|x|$. A deterministic classical machine generates the circuit description from $1^n$ in polynomial time. Fix the finite approximately universal gate set H, T and CNOT (up to global phase) and polynomially many zero-initialized ancillas. There is an output qubit whose standard basis measurement obeys
 
 $$
 x\in L\implies \Pr(C_n(x)=1)\ge 2/3,\qquad
@@ -56,7 +56,7 @@ $$
 P\subseteq BPP\subseteq BQP\subseteq PP\subseteq PSPACE.
 $$
 
-The BPP inclusion comes from reversible classical simulation with quantum-generated fair bits. Adleman, DeMarrais and Huang (1997) proved that BQP is contained in PP. One way to see the containment is by counting contributions to quantum circuit amplitudes with signs, which permits a classical accepting probability on the correct side of a majority cut, possibly with a very small gap (Watrous, Lecture 22, “BQP”). PP consists of languages where a polynomial-time random algorithm accepts yes inputs with probability greater than 1/2 and no inputs with probability at most 1/2; enumerate its polynomial-length random strings and tally acceptance in polynomial space to obtain $PP\subseteq PSPACE$.
+The BPP inclusion comes from reversible classical simulation with quantum-generated fair bits. Adleman, DeMarrais and Huang (1997) proved that BQP is contained in PP; [Fortnow–Rogers (1999), Theorem 3.1 and Corollary 3.5](https://arxiv.org/abs/cs/9811023) prove a stronger counting-class containment. One way to see the containment is by counting contributions to quantum circuit amplitudes with signs, which permits a classical accepting probability on the correct side of a majority cut, possibly with a very small gap (Watrous, Lecture 22, “BQP”). PP consists of languages where a polynomial-time random algorithm accepts yes inputs with probability greater than 1/2 and no inputs with probability at most 1/2; enumerate its polynomial-length random strings and tally acceptance in polynomial space to obtain $PP\subseteq PSPACE$.
 
 Whether BQP strictly exceeds BPP, whether $NP\subseteq BQP$, and whether $BQP\subseteq NP$ are unresolved for languages without oracles. If any NP-complete language were in BQP, polynomial-time classical reductions would imply $NP\subseteq BQP$. That is not established; quantum computers are not known to decide NP-complete problems in polynomial time. The ideal class assumes uniform circuits with well-controlled gates, not particular noisy hardware or an experiment at a fixed input size.
 

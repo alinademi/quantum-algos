@@ -7,6 +7,8 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/xeb.ts';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/xeb.ts';
 
@@ -18,22 +20,23 @@ Imagine a chip that claims to produce results from a random quantum circuit, lik
 
 <Depth level="student">
 
-Linear XEB scores experimental samples against ideal probabilities in random circuit sampling (RCS). Let q be the actual distribution and p the ideal distribution over D bit strings. Give a sampled string z the score Dp(z)−1, then average the scores. Uniform sampling has mean zero; ideal sampling has mean D times the sum of squared ideal probabilities minus one.
+Linear XEB scores samples from a distribution q against ideal circuit probabilities p over D strings. A sampled string z scores Dp(z)−1; average those scores. Uniform sampling has mean zero. Ideal sampling has mean D times the sum of squared probabilities minus one.
 
-The lab obtains p from a small [random circuit](/learn/rcs/) and constructs q by mixing p with uniform probabilities. With mixture weight f, the expected score is f times the ideal mean. For nonzero f, it equals f only when D times the squared-probability sum is two. Try different seeds: small circuits can have very different ideal scores. A finite-shot score fluctuates, like an [expectation value](/learn/expectation-values/), and does not universally equal quantum-state fidelity. This interpretation assumes the stated mixture model.
+For D=4 and p=(1/2,1/2,0,0), mix equal parts ideal and uniform. Then q=(3/8,3/8,1/8,1/8). Two outcomes score 1 and two score −1, so the mean is 1/2. The lab mixes a small [random circuit](/learn/rcs/) distribution with uniform noise; the mean equals the mixture weight only when D times the squared-probability sum is two. A finite-shot [expectation value](/learn/expectation-values/) fluctuates. XEB measures output correlation, not universal state fidelity.
 
 </Depth>
 
 <Depth level="engineer">
 
-For sampled n-bit strings, use $\widehat F_{XEB}=\frac{1}{m}\sum_{j=1}^m (2^n p(z_j)-1)$. The sample score was used to benchmark random circuit sampling in [Arute et al. (2019)](https://arxiv.org/abs/1910.11333). For an assumed mixture $q=f p+(1-f)/D$, its mean is $f(D\sum_z p(z)^2-1)$. For nonzero f, it equals $f$ only when the ideal collision factor is 2, approximately the Porter-Thomas regime of deep random circuits. The 2019 experiment measured linear XEB of about 0.00224 on 30 million strings from 53-qubit, 20-cycle elided circuits; patch circuits and an error model agree, while full-circuit fidelity is inferred (supplement, Sec. VIII.F–G). This toy computes the exact population mean for a small circuit, not a universal fidelity estimator.
+For sampled n-bit strings, use $\widehat F_{XEB}=\frac{1}{m}\sum_{j=1}^m (2^n p(z_j)-1)$. The sample score was used to benchmark random circuit sampling in [Arute et al. (2019)](https://arxiv.org/abs/1910.11333). For an assumed mixture $q=f p+(1-f)/D$, its mean is $f(D\sum_z p(z)^2-1)$. For nonzero f, it equals $f$ only when the ideal collision factor is 2, approximately the Porter-Thomas regime of deep random circuits. The Haar-random pure-state mean collision factor is 2D/(D+1), not exactly 2. Even a globally depolarized ideal pure state has squared fidelity f+(1−f)/D, not f. The 2019 experiment measured linear XEB of (2.24 ± 0.18 statistical ± 0.10 systematic) × 10⁻³ on ten 53-qubit, 20-cycle elided circuits (3 million strings each); patch circuits and an error model agree, while full-circuit fidelity is inferred (supplement, Sec. VIII.F–G). This toy computes the exact population mean for a small circuit, not a universal fidelity estimator.
 
-Estimating a sample average of Dp(z)−1 needs enough shots for its variance and computing the ideal probabilities at the sampled strings; estimating all 2^n amplitudes is not required but exact probabilities may be expensive. XEB can be spoofed or distorted by non-depolarizing noise and is not alone proof of advantage.
+Estimating a sample average of Dp(z)−1 needs enough shots for its variance and computing the ideal probabilities at the sampled strings; estimating all 2^n amplitudes is not required but exact probabilities may be expensive. XEB can be [spoofed](https://arxiv.org/abs/2112.01657) or distorted by non-depolarizing noise and is not alone proof of advantage.
 
 Prerequisites used by this method: [Reading a circuit](/learn/circuits/).
 
 </Depth>
 
 <Lab title="Cross-entropy score" intro="Change Ideal circuit seed and Ideal-distribution mixture weight. Go to the next step, inspect the expected score and ideal collision factor, then Run shots for a sample score." model={["Exact simulation", "Sampled from ideal model"]} notShown="Hardware samples or non-depolarizing noise; the mixture is ideal plus uniform. Scoring needs ideal probabilities, which get costly at scale.">
+  <Guess {...guess} />
   <GateLab id="xeb" lab={lab} />
 </Lab>

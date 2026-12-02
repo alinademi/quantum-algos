@@ -7,32 +7,35 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/state-prep.ts';
 import StatePreparationTree from '../../components/tools/StatePreparationTree.astro';
 
 <Depth level="kid">
 
-Imagine a tree of cups where you must divide one cup of water among four leaves. First decide how much goes to each of the two large branches. Then divide the water inside each branch between its two leaves. A quantum circuit can build a wave using a similar splitting idea, with probabilities deciding how large each rotation should be. If one branch gets no water, there is no need to split that branch further. This is state preparation: loading a list into the sizes of the wave. In the lab, choose four probabilities and follow the branch splits. The measured outcomes match those weights in the ideal example. Each extra qubit doubles the length of a general list, which also includes wave directions called phases. Lists with simple patterns may take far fewer gates.
+Imagine a tree of cups where you must divide one cup of water among four leaves. First decide how much goes to each of the two large branches. Then divide the water inside each branch between its two leaves. A quantum circuit can build a wave using a similar splitting idea, with probabilities deciding how large each rotation should be. If one branch gets no water, there is no need to split that branch further. This is state preparation: loading a list into the sizes of the wave. In the lab, choose four probabilities and follow the branch splits. The ideal outcome probabilities match those weights. Each extra qubit doubles the length of a general list, which also includes wave directions called phases. Lists with simple patterns may take far fewer gates.
 
 </Depth>
 
 <Depth level="student">
 
-For a two-qubit state with real nonnegative amplitudes, specify four probabilities summing to one. Their square roots are amplitudes. First rotate qubit 0 so its probability of 1 equals the sum of the last two probabilities. Then condition rotations of qubit 1 on the first bit.
+For a two-qubit state with nonnegative amplitudes, specify four probabilities summing to one. Take their square roots. First rotate qubit 0 so its probability of 1 equals the sum of the last two probabilities. Then condition rotations of qubit 1 on the first bit.
 
-On each branch, the RY rotation angle is twice the arcsine of the square root of its conditional 1-probability. Divide each 1 leaf by its branch total. If the total is zero, choose the identity; no amplitude reaches it. The lab implements the [controlled rotations](/learn/controlled-gates/) and reports squared fidelity |⟨ψ|φ⟩|². This tree loads only nonnegative real amplitudes; for example, a phase gate P(π/2) after H prepares (|0⟩ + i|1⟩)/√2 instead of (|0⟩ + |1⟩)/√2 with the same probabilities. Arbitrary n-qubit data and generic preparation cost are exponential, but structured [data encodings](/learn/data-encoding/) may avoid such costs.
+On each branch, the RY rotation angle is twice the arcsine of the square root of its conditional 1-probability. For weights (0.1,0.2,0.3,0.4), branch 0 has weight 0.3 and conditional 1 probability 2/3. If the total is zero, choose the identity; no amplitude reaches it. The lab implements the [controlled rotations](/learn/controlled-gates/) and reports squared fidelity |⟨ψ|φ⟩|². This tree loads only nonnegative real amplitudes; for example, a phase gate P(π/2) after H prepares (|0⟩ + i|1⟩)/√2 instead of (|0⟩ + |1⟩)/√2 with the same probabilities. Arbitrary n-qubit data and generic preparation cost are exponential, but structured [data encodings](/learn/data-encoding/) may avoid such costs.
 
 </Depth>
 
 <Depth level="engineer">
 
-For probabilities $p_{00},p_{01},p_{10},p_{11}$, rotate qubit 0 so its one-probability is $p_{10}+p_{11}$. On each first-bit branch, rotate qubit 1 with squared sine equal to the fraction assigned to its one-child. A zero-weight branch needs no rotation. General complex states also require phases.
+For probabilities $p_{00},p_{01},p_{10},p_{11}$, rotate qubit 0 so its one-probability is $p_{10}+p_{11}$. On each first-bit branch, rotate qubit 1 by $\theta=2\arcsin\sqrt{p_{b1}/(p_{b0}+p_{b1})}$ on branch $b$, when its total weight is positive. A zero-weight branch needs no rotation. General complex states also require phases.
 
-An arbitrary n-qubit pure state has 2^(n+1)−2 real parameters after normalization and global phase, so generic exact state preparation needs Ω(2^n) constant-arity parameterized gates; known constructions use O(2^n) up to synthesis details. Structured states may be much cheaper. An explicit classical vector already has 2^n entries.
+An arbitrary n-qubit pure state has 2^(n+1)−2 real parameters after normalization and global phase, so generic exact state preparation needs Ω(2^n) constant-arity parameterized gates; known uniformly controlled rotation constructions use O(2^n) arbitrary-angle one- and two-qubit gates ([Möttönen et al.](https://arxiv.org/abs/quant-ph/0407010), [Shende et al.](https://arxiv.org/abs/quant-ph/0406176)); a fixed finite gate set additionally needs approximate synthesis. For structured efficiently integrable distributions, [Grover–Rudolph](https://arxiv.org/abs/quant-ph/0208112) exploit efficient conditional weights. Structured states may be much cheaper. An explicit classical vector already has 2^n entries.
 
 Prerequisites used by this method: [Rotation gates](/learn/rotations/), [CNOT](/learn/cnot/), [Multi-controlled gates](/learn/multi-controlled/).
 
 </Depth>
 
 <Lab title="Probability-tree preparation" intro="Choose a target probability vector and inspect the conditional probability tree and verified output probabilities." model="Exact simulation" notShown="Complex or negative phases, arbitrary data access or fault-tolerant synthesis; the RY tree prepares only nonnegative real amplitudes.">
+  <Guess {...guess} />
   <StatePreparationTree />
 </Lab>

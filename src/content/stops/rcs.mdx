@@ -14,15 +14,15 @@ import { guess } from '../../lib/sims/rcs.ts';
 
 <Depth level="kid">
 
-Imagine rolling a set of unusual dice after following a recipe of random mixing and connecting operations. The recipe is written down, so you can repeat it many times with fresh dice. Each run gives a string of results. Different recipes make different results more likely. A quantum version of this sampling game can become hard for classical machines to reproduce when the circuit is large and complicated. In the lab, change the seed and number of circuit layers. Watch how the exact distribution changes, then collect samples. A four-qubit example is easy for an ordinary computer to check. Demonstrating a real sampling advantage requires much larger careful experiments and comparison with strong classical methods.
+Imagine unusual dice mixed together by a written recipe. Each fresh run gives a string; different recipes make different strings likely. Large quantum versions may be hard for ordinary computers to copy. Google's Sycamore in 2019 and Willow in 2024 ran this sampling test. Their speed comparisons depend on estimates for ordinary computers; later methods improved them. In the lab, choose a recipe seed and the number of mixing layers, then collect samples. A four-qubit example is easy to check with ordinary maths. The dice picture breaks because the quantum mixing uses waves that can cancel. A real speed comparison requires much bigger circuits, comparable output quality and strong classical methods.
 
 </Depth>
 
 <Depth level="student">
 
-Random circuit sampling specifies a family of quantum circuits using randomly chosen operations, often layers of single-qubit rotations and entanglers. The task is to produce strings from the output distribution, not to find the highest-probability string or solve an optimization problem.
+Random circuit sampling specifies circuits with randomly chosen operations, often single-qubit rotations and entanglers. The task is to produce strings from their output distribution, not find the most likely string.
 
-The lab generates a small circuit from a deterministic pseudorandom seed. Apply its gates to four qubits started at zero, then measure. Each bit string has exact probability equal to the squared magnitude of its final amplitude. Change the seed or depth and sample the circuit. At this size, direct [classical simulation](/learn/classical-simulation/) is easy. Larger random circuits are used to study sampling advantage under specified complexity and experimental assumptions. [Cross-entropy benchmarking](/learn/xeb/) compares actual outputs with ideal probabilities, but does not prove hardness by itself.
+The lab generates a four-qubit circuit from a fixed seed. Each exact output probability is the squared magnitude of its final amplitude. For seed 1 and one layer, two strings have probabilities about 0.463 each, while some are impossible. Change seed or depth and collect samples. [Classical simulation](/learn/classical-simulation/) is easy at this size. Google used this task on Sycamore in 2019 and Willow in 2024. Those speed comparisons depend on classical methods and error assumptions. [Cross-entropy benchmarking](/learn/xeb/) scores outputs against ideal probabilities but does not itself prove hardness.
 
 </Depth>
 
@@ -32,7 +32,7 @@ Exact probabilities are $p_U(z)=|\langle z|U|0\rangle|^2$. This lab uses four qu
 
 For n qubits and circuit depth d, one ideal sample uses roughly O(nd) local gates before measurement in a regular layout. Exact classical state-vector simulation scales with 2^n amplitudes; tensor-network and approximate samplers may improve greatly for particular layouts/noise. Hardness results depend on complexity assumptions and distribution quality, not a proven wall-clock lower bound.
 
-Google’s 2019 Sycamore experiment used 53 qubits and 20 cycles; the 2024 [Willow processor](https://quantumai.google/static/site-assets/downloads/willow-spec-sheet.pdf#page=1) has 105 qubits and was benchmarked with RCS. [Pan, Chen and Zhang (2022)](https://arxiv.org/abs/2111.03011) later generated a million approximately sampled 53-qubit, 20-cycle Sycamore outputs using tensor networks, with approximate pure-state squared fidelity 0.0037.
+Google’s [2019 Sycamore experiment](https://arxiv.org/abs/1910.11333) used 53 qubits and 20 cycles. The 2024 [Willow specification](https://quantumai.google/static/site-assets/downloads/willow-spec-sheet.pdf#page=1) reports a 103-qubit depth-40 circuit on a 105-qubit chip: XEB 0.1%, five minutes, versus an estimated 10²⁵ years on a classical supercomputer. [Morvan et al. (2024)](https://arxiv.org/abs/2304.11119) studied 67-qubit, 32-cycle Sycamore circuits, not Willow. [Pan, Chen and Zhang (2022)](https://arxiv.org/abs/2111.03011) produced 2²⁰ approximate Sycamore samples in about 15 hours on 512 GPUs; their estimated squared state overlap was 0.0037, not a directly measured fidelity. [Zhao et al. (2024 online; 2025 issue)](https://arxiv.org/abs/2406.18889) report 3 million outputs at XEB 0.002 in 86.4 seconds using 1,432 A100 GPUs, versus 600 seconds for that Sycamore sample count. Matching XEB is not certified matching of total-variation distance.
 
 Prerequisites used by this method: [Reading a circuit](/learn/circuits/), [NISQ era](/learn/nisq/), [Quantum advantage](/learn/advantage/).
 

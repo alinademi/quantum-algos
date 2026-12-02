@@ -7,12 +7,14 @@ myth:
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/iqp.ts';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab } from '../../lib/sims/iqp.ts';
 
 <Depth level="kid">
 
-Imagine stamping symbols onto a sheet using several stamps. The order of stamping does not matter because each stamp changes only its own color pattern in a consistent way. Yet if you mix the colors together afterward, the final picture can look quite complicated. IQP is a circuit that first mixes waves with Hadamard gates, then turns their directions without changing their sizes. These phase steps commute: their order does not matter. The final Hadamards mix the waves again to set the measurement chances. In the lab, switch the order of the phase operations and compare the final wave. The odds match even though intermediate pictures may differ. If a regular computer could quickly draw matching samples for all these circuits, a whole tower of hard problem classes (the polynomial hierarchy) would collapse.
+Imagine several people adding turns to the direction of a wave arrow. The order of turns does not matter, even if several turns affect the same arrow. Yet mixing many arrows together afterward can produce a complicated pattern. IQP is a circuit that first mixes waves with Hadamard gates, then turns their directions without changing their sizes. These phase steps commute: their order does not matter. The final Hadamards mix the waves again to set the measurement chances. In the lab, switch the order of the phase operations and compare the final wave. The odds match even though intermediate pictures may differ. If a regular computer could quickly draw exactly matching samples for all these circuits, a whole tower of hard problem classes (the polynomial hierarchy) would collapse.
 
 </Depth>
 
@@ -20,7 +22,7 @@ Imagine stamping symbols onto a sheet using several stamps. The order of stampin
 
 IQP stands for instantaneous quantum polynomial time. One presentation starts with Hadamards on all qubits, applies a family of mutually commuting gates diagonal in the computational basis, then applies Hadamards again and measures.
 
-Diagonal phase gates change amplitude directions but not their magnitudes in that basis. The last [Hadamard](/learn/hadamard/) layer combines those directions, creating interference in the output distribution. The lab uses single-wire Z and two-wire ZZ phase rotations. Switch the order of the diagonal operations; their full product is unchanged, so final states agree. This commutation is not a general efficient sampling method. Efficient classical exact sampling for every IQP circuit would collapse the polynomial hierarchy (a tower of complexity classes); approximate sampling requires additional assumptions depending on the error measure. [Random circuit sampling](/learn/rcs/) uses another family, often with noncommuting operations.
+Diagonal phase gates change amplitude directions but not their magnitudes in that basis. The last [Hadamard](/learn/hadamard/) layer combines those directions, creating interference in the output distribution. The lab uses single-wire Z and two-wire ZZ phase rotations. For Z phase π/2 and ZZ phase zero, the final output is 100 with certainty. Reverse the diagonal operations; their product is unchanged, so final states agree. This commutation is not a general efficient sampling method. Efficient classical exact sampling for every IQP circuit would collapse the polynomial hierarchy (a tower of complexity classes); approximate sampling requires additional assumptions depending on the error measure. [Random circuit sampling](/learn/rcs/) uses another family, often with noncommuting operations.
 
 </Depth>
 
@@ -28,12 +30,13 @@ Diagonal phase gates change amplitude directions but not their magnitudes in tha
 
 For a diagonal $D$, $U=H^{\otimes n}DH^{\otimes n}$. The lab uses rotations $e^{-iaZ}$ and $e^{-ibZZ}$, changes their order, and compares final states. It is an exact small simulation, not a demonstration of hardness.
 
-The quantum circuit uses Hadamards and polynomially many commuting diagonal gates when specified succinctly. [Bremner, Jozsa and Shepherd](https://arxiv.org/abs/1005.1407) show that polynomial-time classical sampling for all uniform IQP circuit families, exactly or with multiplicative factor $c<\sqrt2$, would collapse the polynomial hierarchy to its third level. [Bremner–Montanaro–Shepherd (2016)](https://arxiv.org/abs/1504.07999) give conditional hardness at constant additive sampling error using average-case conjectures. Their [2017 work](https://arxiv.org/abs/1610.01808) also gives an efficient classical sampler for sufficiently anti-concentrated IQP distributions with fixed independent output noise per qubit; specially error-corrected circuits can evade that conclusion.
+The quantum circuit uses Hadamards and polynomially many commuting diagonal gates when specified succinctly. [Bremner, Jozsa and Shepherd](https://arxiv.org/abs/1005.1407) show that polynomial-time classical sampling for all uniform IQP circuit families, exactly or with multiplicative factor $c<\sqrt2$, would collapse the polynomial hierarchy to its third level. [Bremner–Montanaro–Shepherd (2016)](https://arxiv.org/abs/1504.07999) give conditional hardness at constant additive sampling error using average-case conjectures. Their [2017 work](https://arxiv.org/abs/1610.01808) also gives an efficient classical sampler for IQP distributions with bounded ideal collision factor, fixed independent depolarizing output noise per qubit and fixed accuracy; specially error-corrected circuits can evade that conclusion. [Rajakumar, Watson and Liu (2025)](https://arxiv.org/abs/2403.14607) remove the anticoncentration condition in a different sufficiently deep k-local IQP model with independent Pauli noise each layer ($p_I\ge 1/2$ and $p_Z+\min(p_X,p_Y)>0$ fixed); this is not a noiseless simulation theorem.
 
 Prerequisites used by this method: [Phase gates](/learn/phase-gates/).
 
 </Depth>
 
 <Lab title="Commuting phase layers" intro="Choose Z and ZZ phase angles from 0 to π/2 and either gate order. Compare ideal output states and simulated measurements." model={["Exact simulation", "Sampled from ideal model"]} notShown="Noisy sampling or complexity tests; the small ideal circuit is classically simulated. Hardness concerns specified approximate-sampling assumptions, not universal classical runtime.">
+  <Guess {...guess} />
   <GateLab id="iqp" lab={lab} />
 </Lab>

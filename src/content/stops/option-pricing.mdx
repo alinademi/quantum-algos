@@ -1,25 +1,27 @@
 ---
-description: "Encode a toy risk-neutral option payoff as a bounded amplitude."
-answer: "Quantum option pricing encodes a model price distribution and scaled payoff into a flag amplitude, then uses amplitude estimation: additive error ε costs O(1/ε) coherent queries versus Θ(1/ε²) independent bounded-payoff samples in the worst case."
+description: "Encode a toy risk-neutral option payoff as a bounded flag probability."
+answer: "Quantum option pricing encodes a model price distribution and scaled payoff into a flag probability, then uses amplitude estimation: additive error ε costs O(1/ε) coherent queries versus Θ(1/ε²) independent bounded-payoff samples in the worst case."
 myth:
   claim: "A quantum pricing algorithm predicts the actual future stock price."
   truth: "Model assumptions, market inputs and implementation determine price accuracy."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Guess from '../../components/stop/Guess.astro';
+import { guess } from '../../lib/sims/option-pricing.ts';
 import PhaseGrid from '../../components/tools/PhaseGrid.astro';
 
 <Depth level="kid">
 
-Imagine a contract that pays tomorrow only if a price is higher than an agreed number. To study its value in a small imaginary market, suppose the price will either rise to 120 or fall to 80, and the model has a particular rule for weighting the two cases. Change the agreed number and the possible payment changes. The value in this model is the weighted average of those payments, with a discount if needed. A quantum algorithm can estimate such an average by putting a scaled payment into a wave. In the lab, compare an ideal two-outcome price calculation with the phase-based estimate. This is not a forecast or a real contract quote.
+Imagine a contract paying tomorrow only if a price rises above an agreed number. In a small imaginary market, it may end at 80 or 120. For an agreed number of 100, the payments are zero or 20. With equal weights and no discount, the value is 10. A quantum procedure can estimate such averages using fewer special calls. A related method counts how often a model loss is below a chosen limit, helping find a loss level exceeded only rarely. One 2021 study estimated thousands of protected qubits for complex contracts; this is a projection, not a demonstrated speedup. The lab uses the two-price model, not a real contract quote or a stock prediction.
 
 </Depth>
 
 <Depth level="student">
 
-A one-period risk-neutral binomial model values a European call using the discounted expected payoff max(S−K,0), where K is its strike. In the lab the starting price is 100, final prices are 80 and 120, and the risk-free rate is zero. The risk-neutral up and down probabilities are both one half.
+A one-period risk-neutral model prices a European call by discounting the expected payoff max(S−K,0), with strike K. Here the price starts at 100 and ends at 80 or 120; zero interest makes the risk-neutral probabilities half each. At K=100 the payoffs are 0 and 20, so the model price is 10. Divide payoffs by 40, use [amplitude estimation](/learn/amplitude-estimation/) on their mean probability, then multiply back by 40.
 
-For strike 100 the two payoffs are 0 and 20, giving model price 10. Scale the payoffs by 40 so the mean defines a probability in the interval from zero to one. Ideal [amplitude estimation](/learn/amplitude-estimation/) gives decoded estimates that can be multiplied back by 40. Compare exact model values in the lab. The approach illustrates a [Monte Carlo speedup](/learn/mc-speedup/) in query scaling, not market prediction. Real distribution preparation and model risk matter.
+Risk quantiles use the estimated chance that loss is below a threshold. Inverting that distribution needs enough accuracy. A 2021 resource estimate projected thousands of logical qubits and tens of millions of sequential T layers for two complex derivatives. The lab illustrates a [Monte Carlo speedup](/learn/mc-speedup/) in queries, not elapsed time, a market forecast or a hardware result.
 
 </Depth>
 
@@ -27,14 +29,15 @@ For strike 100 the two payoffs are 0 and 20, giving model price 10. Scale the pa
 
 Here $S_0=100$, up/down values 120 and 80, zero risk-free rate and equal risk-neutral probabilities. For strike $K$ between 80 and 120, the call pays $120-K$ in the up branch, zero otherwise. Divide payoff by 40 for a flag probability; multiply the estimated mean by 40. This is a toy model, not a market quote.
 
-For a bounded payoff scaled by L, estimating its expectation to additive error ε takes O(L/ε) coherent amplitude-estimation queries versus O(L²/ε²) independent bounded-variance samples in the worst case. Reversible path distribution preparation, payoff arithmetic and error correction can dominate; classical variance reduction and model-specific formulas may be much cheaper.
+For payoffs between zero and L at fixed confidence ([Rebentrost, Gupt and Bromley, 2018](https://arxiv.org/abs/1805.00109)), estimating its expectation to additive error ε takes O(L/ε) coherent amplitude-estimation queries versus O(L²/ε²) independent bounded-variance samples in the worst case. Reversible path distribution preparation, payoff arithmetic and error correction can dominate; classical variance reduction and model-specific formulas may be much cheaper.
 
-For value at risk (VaR), estimate the probability of loss at or below a threshold with amplitude estimation and bisect to find a target quantile. In Table 1, [Chakrabarti et al. (2021)](https://arxiv.org/abs/2012.03819) estimate roughly 8,000 logical qubits and T-depth 54 million for an autocallable, and 11,500 qubits and T-depth 82 million for a TARF, with their re-parameterization method at target normalized error 0.002. These are projections, not demonstrated pricing advantage.
+For value at risk (VaR), estimate the probability of loss at or below a threshold with amplitude estimation and bisect to approximate a target quantile, with a CDF error allowance; money-value accuracy requires a CDF separation or slope condition ([Woerner–Egger](https://arxiv.org/abs/1806.06893)). In Table 1, [Chakrabarti et al. (2021)](https://arxiv.org/abs/2012.03819) estimate roughly 8,000 logical qubits and T-depth 54 million for an autocallable, and 11,500 logical qubits and T-depth 82 million for a TARF, with their re-parameterization method at target normalized error 0.002. [Stamatopoulos–Zeng (2024), §6 Table 1](https://arxiv.org/abs/2307.14310) project 4,700 logical qubits and total T-depth 45 million for a different three-asset autocallable at amplitude error 0.001 and 68% confidence. These are different scenarios and projections, not demonstrated pricing advantage.
 
 Prerequisites used by this method: [State preparation](/learn/state-prep/).
 
 </Depth>
 
 <Lab title="Two-outcome call" intro="Change strike and estimation resolution. Compare decoded prices with the exact model value." model={["Ideal probabilities", "Sampled from ideal model"]} notShown="Coherent payoff preparation, model calibration, arithmetic or discounting beyond the toy. Speed comparisons count coherent amplification queries versus independent classical payoff samples.">
+  <Guess {...guess} />
   <PhaseGrid mode="option-pricing" />
 </Lab>

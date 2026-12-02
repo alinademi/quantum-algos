@@ -8,12 +8,12 @@ export const mathLab:MathLab={
 const N=2**(+v.n),k=Math.ceil(2*N/3)-1,theta=Math.asin(1/Math.sqrt(N));
     const prob=(r:number)=>Math.sin((2*r+1)*theta)**2;
     let j=0;while(prob(j)<2/3)j++;
-    return [row('Candidate witnesses',N),row('Classical fixed budget',k),row('Grover phase-query budget',j),row('Classical ideal success',((k+1)/N).toFixed(9)),row('Quantum ideal success',prob(j).toFixed(9)),row('Model','One marked witness; final candidate can be an unverified guess. Not a SAT runtime lower bound.')];
+    return [row('Candidate witnesses',N),row('Classical fixed budget',k),row('Grover phase-query budget',j),row('Classical ideal success',((k+1)/N).toFixed(9)),row('Quantum ideal success',prob(j).toFixed(9)),row('Model','One marked witness; classical uniformly random query order; final candidate can be an unverified guess. Not a SAT runtime lower bound.')];
   },
 };
 const choices=["8", "16", "256"] as const;
 const starting=runMathLab(mathLab,defaults(mathLab));
 export const guess=makeGuess({
-  question:"When eight witness bits are used, how many possible assignments must a generic search consider?",choices,answer:choices.findIndex(x=>x===starting.find(r=>r.label==='Candidate witnesses')?.value),
+  question:"When eight witness bits are used, how many possible assignments are in the search space?",choices,answer:choices.findIndex(x=>x===starting.find(r=>r.label==='Candidate witnesses')?.value),
   why:"Eight independent binary choices give 2⁸ = 256 possible strings; a smaller query exponent still grows exponentially.",
 });
