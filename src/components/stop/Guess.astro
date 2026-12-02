@@ -15,7 +15,7 @@ const name = 'guess-' + g.question.toLowerCase().replace(/[^a-z0-9]+/g, '-').rep
     </fieldset>
     <button type="submit" class="btn btn-sm">Check my guess</button>
   </form>
-  <p class="verdict" role="status" aria-live="polite" aria-atomic="true"></p>
+  <p class="verdict" role="status" aria-live="polite" aria-atomic="false"></p>
   <details>
     <summary>Show the answer</summary>
     <p><strong>Answer:</strong> {g.choices[g.answer]}</p>
