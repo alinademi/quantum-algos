@@ -131,6 +131,7 @@ Files: `src/content/stops/<id>.mdx`, `src/lib/sims/<id>.ts`, a tool in `src/comp
 
 ## Audit
 
+- Follow [the scientific audit and acceptance standard](docs/audits/README.md) for lesson builds, audits, proof follow-ups and verification. Link the pinned evidence and issue.
 - The auditor checks everything above, verifies every claimed fix, and samples fresh lessons when a batch is large.
 - **P1:** wrong or misleading. **P2:** missing Scope fact, overclaim, or a lab or test that does not do what it says. **P3:** small wording.
 - Report per lesson PASS or FIX, each finding with file:line and the exact fix.
