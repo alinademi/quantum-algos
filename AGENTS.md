@@ -14,20 +14,30 @@ This is a quantum computing learning site. It is not a SimpliCity project: skip 
 ## Working
 
 - Ideas before building. Build only when asked.
-- Smallest change that solves it. No over-engineering.
+- Use the `core` and `core-code` skills when available. Read `AGENTS.md`, `PRODUCT.md`, the relevant curriculum and code before work; follow these rules even when the skills are unavailable.
+- Smallest change that solves it. Reuse existing code, test runner and standard libraries. No speculative abstractions, redundant tools, premature infrastructure or unrelated refactors.
 - Ideas live in `docs/brain-dump.md`.
 - `PRODUCT.md` is a living document. When a piece is built or changed, update it in the same change.
 
+## Project management
+
+- GitHub Issues track actionable work; `docs/curriculum.md` remains the source of truth for lessons, and `PRODUCT.md` tracks what is built. Create or reuse a ticket before acting on an actionable owner request. Record scope, acceptance criteria and dependencies. A ticket is ready only when acceptance criteria are clear and dependencies are met. Ideas and discussion alone are not tickets.
+- Each triaged open issue has exactly one label per group: `status:backlog|ready|in-progress|review|blocked`, `priority:p0|p1|p2` (urgent, high, normal), `type:feature|bug|chore|research`. Create missing labels if needed. Remove the status label on closure; no Done label. Use the correct closure reason; not-planned and duplicate issues are not completed work.
+- Read the issue, comments, linked changes and dependencies before starting or resuming. Select the highest-priority ready issue with dependencies satisfied; tie-break oldest first unless the owner directs otherwise. Respect curriculum prerequisites. Assign one builder per issue; claim it with in-progress status and a brief comment naming the builder and branch (or direct-main work), then recheck ownership before editing.
+- Blocked means a real missing dependency, evidence, access, or owner decision prevents completion. Set blocked status, record the reason and the specific next action; continue other owner-approved ready work. Promote issues to ready when dependencies clear. Never call incomplete or unverified work done.
+- Set review status when the candidate is ready for the observer; return to in-progress if fixes are needed. Update the issue at blockers, pause or handoff, review and completion. Include progress, remaining work, relevant commit/PR links, actual check results and independent review findings. Keep updates concise; no duplicate tracking or routine polling.
+- A ticket can have several surgical commits, each referencing its issue number. Use `Refs #N` while incomplete. Use `Closes #N` in a final commit or an owner-requested PR only when all acceptance criteria and review gates pass. Close only after the verified change reaches `main`; opening a PR is not completion. Verify closure and remove the status label.
+
 ## Git
 
-- Commit straight to `main`. No pull requests unless asked.
-- Small, surgical, meaningful commits: one lesson or one fix each. Never overwrite the other agent's work.
+- Commit straight to `main`. No pull requests unless asked. If the owner requests a PR, use an `issue-N-short-name` branch and one ticket per PR; review and verify before merging.
+- Small, surgical, meaningful commits: one lesson or one fix each. Never overwrite the other agent's work. Fetch and recheck the latest `main` before pushing; never force push. If the reviewed candidate changes, rerun affected checks and get observer re-review.
 - No AI author or co-author lines. Author: `alinademi <nademi@gmail.com>`. Unsigned commits (the sandbox key makes GitHub say "invalid").
 
 ## Roles
 
 - The owner decides scope and order.
-- Claude builds and fixes (GPT no longer builds). A separate auditor that did not write the work reviews it before commit. No one signs off their own work.
+- Claude builds and fixes by default; GPT audits. The owner can assign roles differently. A separate observer that did not write the work challenges scope, assumptions, science, security and the test plan before implementation, then reviews the actual changes and checks before commit. Resolve findings or document why they are invalid. No one signs off their own work.
 - An audit finding is a claim to check, not an order. If it is wrong, say why.
 - Read the actual audit file, not a summary. Track every finding individually. When fixing an audit file, report every item: done with its commit, or not done with the reason. If an audit file is missing, say so; never report its fixes as complete.
 
@@ -36,6 +46,16 @@ This is a quantum computing learning site. It is not a SimpliCity project: skip 
 - `docs/curriculum.md` is the source of truth: id, Needs, Level, Scope, Sources.
 - Build prerequisites first. A lesson's Needs should be built, or bridged on the page.
 - Keep notation and definitions the same across lessons. Define a symbol on first use.
+
+## Dependencies
+
+- Add or upgrade a dependency only for a concrete need. Check current official docs, stable releases, release and migration notes, peer and runtime requirements; use the version-specific documented API.
+- Prefer the latest stable compatible version when adding or upgrading. Pin exact versions, commit the lockfile, and explain incompatibilities. Prereleases require owner approval. No unrelated upgrades.
+
+## Security
+
+- Keep credentials and secrets out of Git, logs, URLs and browser bundles. Document required variables with empty values in `.env.example` if needed. Require credentials only for the feature using them.
+- Validate untrusted input, avoid unnecessary permissions, and test relevant failure cases. Never use real private data in tests.
 
 ## A lesson
 
@@ -97,12 +117,14 @@ Files: `src/content/stops/<id>.mdx`, `src/lib/sims/<id>.ts`, a tool in `src/comp
 
 ## Tests
 
+- For behavior changes, write Given/When/Then acceptance scenarios, including failures. Make them executable with the existing runner, observe the intended failure, implement the smallest fix, refactor only if needed, then run focused and broader checks. For new science claims, derive or verify the expected result independently before writing the sim or its test.
 - Compare against an independent construction: matrices built from `src/lib/quantum.ts` gates, a closed form derived separately, or published values. Never the sim's own formula.
 - Check invariants (norm, probabilities sum to 1, unitarity), edge cases and every lab setting.
 - Exact results are exact. Numerical results state their tolerance.
 
 ## Done means
 
+- Report actual test, build, type-check, reference and browser results. List checks not run and why; never claim an unverified check passed. The full checks below apply to lessons and runtime changes. For process-only documentation changes, independent review and a verified diff suffice; do not claim application checks ran.
 - `npm test`, `npx astro build` and `python3 scripts/check-ref.py docs/references.md` pass.
 - In a real browser: every page loads, every control works, no console errors, no overflow at 320, 390, 768 and 1280px, no WCAG 2.2 AA issues.
 - Each lesson is reviewed on its own against this file before it is committed.
