@@ -31,7 +31,7 @@ This is a quantum computing learning site. It is not a SimpliCity project: skip 
 
 ## Git
 
-- One branch per issue, `issue-N-short-name`, pushed to GitHub. Never commit straight to `main`: it gets only reviewed merges. No pull requests unless asked; then one ticket per PR.
+- One branch per issue, `issue-N-short-name`, pushed to GitHub. Never commit straight to `main`: it gets only reviewed merges. No pull requests unless asked; then one ticket per PR, with the same review and gate.
 - Small, surgical, meaningful commits: one lesson or one fix each. Never overwrite another agent's work. Fetch the latest `main` before merging; never force push. If the reviewed candidate changes, including a merge conflict fix, rerun affected checks and get observer re-review.
 - No AI author or co-author lines. Unsigned commits (the sandbox key makes GitHub say "invalid").
 

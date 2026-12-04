@@ -22,7 +22,7 @@ jobs:
           IN_REVIEW: ${{ contains(github.event.issue.labels.*.name, 'status:review') }}
         run: |
           last=$(gh api --paginate "$ISSUE/comments?per_page=100" --jq '.[].body | select(test("^(Unlock|Review):")) | split("\n")[0]' | tail -n 1)
-          if [ "$IN_REVIEW" = true ] && [[ $last == Review:*", PASS"* ]]; then
+          if [ "$IN_REVIEW" = true ] && [[ $last =~ ^Review:\ [^,]+,\ PASS([^[:alnum:]]|$) ]]; then
             gh api -X DELETE "$ISSUE/labels/status:review" > /dev/null
           else
             gh api -X PATCH "$ISSUE" -f state=open > /dev/null
