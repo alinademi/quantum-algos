@@ -47,7 +47,11 @@ def surname(full):
     while i > 0 and w[i - 1].lower() in ('de', 'da', 'das', 'di', 'del', 'della', 'van', 'von', 'der', 'den', 'le', 'la', 'du', 'dos', 'ter'): i -= 1
     return ' '.join(w[i:])
 
+last_crossref = [0.0]
+
 def doi(d):
+    # Crossref public pool: 5 requests/s, 1 at a time (x-rate-limit-*, x-concurrency-limit headers); callers go one by one
+    time.sleep(max(0, last_crossref[0] + 0.2 - time.monotonic())); last_crossref[0] = time.monotonic()
     try:
         m = json.loads(get('https://api.crossref.org/works/' + urllib.parse.quote(d)))['message']
     except urllib.error.HTTPError as exc:
@@ -339,8 +343,7 @@ def check_file(path, open_links=False):
     def safe(d):
         try: return d, doi(d)
         except Exception as e: return d, e
-    with ThreadPoolExecutor(4) as pool:
-        found = dict(pool.map(safe, dois))
+    found = dict(map(safe, dois))
     ax = arxiv([bare(r['arxiv']) for r in rows if r['arxiv'] != '-'])
     problems = []
     for r in rows:
