@@ -1,0 +1,30 @@
+# Only a reviewed issue closes as completed (AGENTS.md, Project management).
+# Reopens an issue closed as completed unless it had status:review and its last
+# Unlock:/Review: comment is "Review: <who>, PASS". Not-planned and duplicate closures pass.
+name: Review gate
+
+on:
+  issues:
+    types: [closed]
+
+permissions:
+  issues: write
+
+jobs:
+  gate:
+    if: github.event.issue.state_reason == 'completed'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reopen unless reviewed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: repos/${{ github.repository }}/issues/${{ github.event.issue.number }}
+          IN_REVIEW: ${{ contains(github.event.issue.labels.*.name, 'status:review') }}
+        run: |
+          last=$(gh api --paginate "$ISSUE/comments?per_page=100" --jq '.[].body | select(test("^(Unlock|Review):")) | split("\n")[0]' | tail -n 1)
+          if [ "$IN_REVIEW" = true ] && [[ $last =~ ^Review:\ [^,]+,\ PASS([^[:alnum:]]|$) ]]; then
+            gh api -X DELETE "$ISSUE/labels/status:review" > /dev/null
+          else
+            gh api -X PATCH "$ISSUE" -f state=open > /dev/null
+            gh api "$ISSUE/comments" -f body='Reopened by the review gate. An issue closes as completed only from `status:review`, with a `Review: <who>, PASS` comment after its last `Unlock:` comment. See AGENTS.md.' > /dev/null
+          fi

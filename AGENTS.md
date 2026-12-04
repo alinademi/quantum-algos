@@ -26,19 +26,19 @@ This is a quantum computing learning site. It is not a SimpliCity project: skip 
 - New-lesson build tickets stay at `priority:p3` while the owner prioritizes scientific audits and corrections of existing lessons. Raise their priority only when the owner changes that order.
 - Read the issue, comments, linked changes and dependencies before starting or resuming. Select the highest-priority ready issue with dependencies satisfied; tie-break oldest first unless the owner directs otherwise. Respect curriculum prerequisites. One writer at a time: before editing, set in-progress and comment `Lock: <agent>` (for example `Lock: GPT`), then recheck the comments; the earliest lock not yet unlocked wins. Comment `Unlock: <agent>, commit <sha>` when done or pausing. A lock covers that agent's sub-agents. Others may read and review a locked issue, never edit it.
 - Blocked means a real missing dependency, evidence, access, or owner decision prevents completion. Set blocked status, record the reason and the specific next action; continue other owner-approved ready work. Promote issues to ready when dependencies clear. Never call incomplete or unverified work done.
-- Set review status when the candidate is ready for the observer; return to in-progress if fixes are needed. Update the issue at blockers, pause or handoff, review and completion. Include progress, remaining work, relevant commit/PR links, actual check results and independent review findings. Keep updates concise; no duplicate tracking or routine polling.
-- A ticket can have several surgical commits, each referencing its issue number. Use `Refs #N` while incomplete. Use `Closes #N` in a final commit or an owner-requested PR only when all acceptance criteria and review gates pass. Close only after the verified change reaches `main`; opening a PR is not completion. Verify closure and remove the status label.
+- Status moves ready → in-progress → review → closed. When the work is pushed to its branch, set review and comment `Unlock: <agent>, commit <sha>`. The observer comments `Review: <who>, PASS` or `Review: <who>, FAIL` with findings. FAIL sends the issue back to in-progress; repeat until PASS. Only a reviewed issue closes as completed: the review-gate workflow reopens any other. Update the issue at blockers, pause or handoff, review and completion. Include progress, remaining work, relevant commit/PR links, actual check results and independent review findings. Keep updates concise; no duplicate tracking or routine polling.
+- A ticket can have several surgical commits, each referencing its issue number. Use `Refs #N` on branch commits. After PASS and green CI on the branch, merge it into `main` with `git merge --no-ff` and a message with `Closes #N`. Opening a PR is not completion. Verify closure; the review gate removes the status label.
 
 ## Git
 
-- Commit straight to `main`. No pull requests unless asked. If the owner requests a PR, use an `issue-N-short-name` branch and one ticket per PR; review and verify before merging.
-- Small, surgical, meaningful commits: one lesson or one fix each. Never overwrite another agent's work. Fetch and recheck the latest `main` before pushing; never force push. If the reviewed candidate changes, rerun affected checks and get observer re-review.
+- One branch per issue, `issue-N-short-name`, pushed to GitHub. Never commit straight to `main`: it gets only reviewed merges. No pull requests unless asked; then one ticket per PR, with the same review and gate.
+- Small, surgical, meaningful commits: one lesson or one fix each. Never overwrite another agent's work. Fetch the latest `main` before merging; never force push. If the reviewed candidate changes, including a merge conflict fix, rerun affected checks and get observer re-review.
 - No AI author or co-author lines. Unsigned commits (the sandbox key makes GitHub say "invalid").
 
 ## Roles
 
 - The owner decides scope and order.
-- Claude builds and fixes by default; GPT audits. The owner can assign roles differently. A separate observer that did not write the work (another agent, a fresh sub-agent or the owner) challenges scope, assumptions, science, security and the test plan before implementation, then reviews the actual changes and checks before commit. The observer names itself in its review comment, for example `Review: GPT sub-agent, PASS`. For P1 science claims, prefer an observer from a different model. Resolve findings or document why they are invalid. No one signs off their own work.
+- Claude builds and fixes by default; GPT audits. The owner can assign roles differently. A separate observer that did not write the work (another agent, a fresh sub-agent or the owner) challenges scope, assumptions, science, security and the test plan before implementation, then reviews the actual changes and checks before merge. The observer names itself in its review comment, for example `Review: GPT sub-agent, PASS`. For P1 science claims, prefer an observer from a different model. Resolve findings or document why they are invalid. No one signs off their own work.
 - An audit finding is a claim to check, not an order. If it is wrong, say why.
 - Read the actual audit file, not a summary. Track every finding individually. When fixing an audit file, report every item: done with its commit, or not done with the reason. If an audit file is missing, say so; never report its fixes as complete.
 
@@ -128,7 +128,7 @@ Files: `src/content/stops/<id>.mdx`, `src/lib/sims/<id>.ts`, a tool in `src/comp
 - Report actual test, build, type-check, reference and browser results. List checks not run and why; never claim an unverified check passed. The full checks below apply to lessons and runtime changes. For process-only documentation changes, independent review and a verified diff suffice; do not claim application checks ran.
 - `npm test`, `npx astro build` and `python3 scripts/check-ref.py docs/references.md` pass.
 - In a real browser: every page loads, every control works, no console errors, no overflow at 320, 390, 768 and 1280px, no WCAG 2.2 AA issues.
-- Each lesson is reviewed on its own against this file before it is committed.
+- Each lesson is reviewed on its own against this file before it is merged.
 
 ## Audit
 
