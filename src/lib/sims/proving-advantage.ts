@@ -12,6 +12,6 @@ const m=+v.m,a=+v.mean,h=20*Math.sqrt(Math.log(40)/(2*m));return [row('Confidenc
 const choices=["Yes", "Not established"] as const;
 const starting=runMathLab(mathLab,defaults(mathLab));
 export const guess=makeGuess({
-  question:"At default mean and count, does the interval establish positive mean savings?",choices,answer:choices.indexOf(starting[3].value),
+  question:"At default mean and count, does the interval establish positive mean savings?",choices,answer:choices.findIndex(choice => choice === starting[3].value),
   why:"The radius is about 6.79 units, so the interval includes zero.",
 });

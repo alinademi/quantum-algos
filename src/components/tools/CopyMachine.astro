@@ -14,7 +14,7 @@ const said: Record<string, string> = { '|0⟩': 'zero', '|+⟩': 'plus', '|−�
     <input id={`${uid}-deg`} type="range" min="-180" max="180" step="1" value={START} aria-valuetext={`${degrees(START)}: input ${inputText(START)}`} />
     <p class="hint">The input starts as 0 and is turned by this angle with an RY gate. The machine is not told the angle.</p>
     <div class="picks" role="group" aria-label="Preset inputs">
-      {PRESETS.map((x) => <button type="button" data-deg={x.deg} aria-pressed={String(x.deg === START)}>{x.name}<span class="visually-hidden">, {said[x.name]}, turned {degrees(x.deg)}</span></button>)}
+      {PRESETS.map((x) => <button type="button" data-deg={x.deg} aria-pressed={x.deg === START ? 'true' : 'false'}>{x.name}<span class="visually-hidden">, {said[x.name]}, turned {degrees(x.deg)}</span></button>)}
     </div>
   </div>
 

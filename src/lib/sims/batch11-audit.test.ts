@@ -1,12 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {probs} from '../quantum.ts';
+import type {Lab, Step} from './gate-lab.ts';
+import type {Guess} from '../guess.ts';
 const ids=["dqi","sdp-solvers","variational","ansatz","parameter-shift","vqe","adapt-vqe","vqd","imaginary-time","subspace-methods","barren-plateaus","data-encoding","quantum-kernels","qnn","quantum-generative","qpca","recommendation","tda","classical-shadows","quantum-data-advantage"];
 const close=(a:number,b:number,t=1e-5)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
-const row=(s:any,label:string)=>Number(s.rows.find((r:any)=>r.label===label).value);
+const row=(s:Step,label:string)=>Number(s.rows!.find(r=>r.label===label)!.value);
 const rad=(x:string)=>Number(x)*Math.PI/180;
 for(const id of ids) test(id+' independent finite-menu oracle',async()=>{
- const {lab,guess}=await import('./'+id+'.ts');
+ const {lab,guess}: {lab: Lab; guess: Guess}=await import('./'+id+'.ts');
  assert.equal(guess.answer,0);
  let settings=[{}] as Record<string,string>[];
  for(const c of lab.controls)settings=settings.flatMap(v=>c.options.map(o=>({...v,[c.key]:o.value})));
@@ -15,7 +17,7 @@ for(const id of ids) test(id+' independent finite-menu oracle',async()=>{
  for(const step of a){const q=step.distribution?.p??(step.state?probs(step.state):null);if(q){assert.ok(q.every(x=>Number.isFinite(x)&&x>=0&&x<=1+1e-12));close(q.reduce((x,y)=>x+y,0),1,1e-12)}}
  switch(id){
  case 'dqi': {const w=Array.from({length:4},(_,x)=>(1+n('a')*[(x&1),(x>>1),(x&1)^(x>>1)].reduce((t,z,i)=>t+(z===+v.b[i]?1:-1),0))**2);p.forEach((x,i)=>close(x,w[i]/w.reduce((a,b)=>a+b,0),1e-12));break}
- case 'sdp-solvers':close(p[1],n('c'));assert.equal(a[0].rows.find((r:any)=>r.label==='Feasible').value,n('p')<=n('c')?'yes':'no');break;
+ case 'sdp-solvers':close(p[1],n('c'));assert.equal(a[0].rows!.find(r=>r.label==='Feasible')!.value,n('p')<=n('c')?'yes':'no');break;
  case 'variational':{let t=n('theta');for(const st of a){close(row(st,'Energy'),Math.cos(t),1e-5);close(row(st,'Gradient'),-Math.sin(t),1e-5);t+=n('rate')*Math.sin(t)}break}
  case 'ansatz':close(row(s,'Bell target fidelity |⟨ψ|φ⟩|²'),v.entangle==='yes'?(1+Math.sin(rad(v.theta)))/2:Math.cos(rad(v.theta)/2)**2/2);break;
  case 'parameter-shift':{const t=rad(v.theta);close(row(a[0],'Expectation'),-Math.sin(t));close(row(a[1],'Expectation'),Math.sin(t));close(row(s,'Parameter-shift derivative'),-Math.sin(t));close(row(s,'Analytic derivative'),-Math.sin(t));close(row(s,'Central finite difference'),-Math.sin(t));break}

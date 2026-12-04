@@ -139,7 +139,7 @@ export function surgery(kind: Kind, input: string, joint: 1 | -1) {
   let g = start, randomChecks = 0, found = false;
   for (let code = 0; code < 1 << m && !found; code++) {
     const w = Array.from({ length: m }, (_, i) => ((code >> i) & 1 ? -1 : 1) as 1 | -1);
-    if (w.reduce((t, v) => t * v, 1) !== followed) continue;
+    if (w.reduce<number>((t, v) => t * v, 1) !== followed) continue;
     let cur = start, count = 0, ok = true;
     for (let i = 0; i < m && ok; i++) {
       const r = measure(cur, measured[i], w[i], n);

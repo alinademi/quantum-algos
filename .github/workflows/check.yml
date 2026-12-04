@@ -1,4 +1,4 @@
-# Checks on every push and pull request: math tests, site build, and the references rules.
+# Checks on every push and pull request: type-check, math tests, site build, and reference rules.
 # Once a week it also opens every Learn more link.
 name: Check
 
@@ -18,6 +18,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Astro and TypeScript type-check
+        run: npm run typecheck
       - name: Math and simulation tests
         run: npm test
       - name: Build the site

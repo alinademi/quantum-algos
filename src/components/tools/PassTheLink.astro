@@ -23,7 +23,7 @@ const presetName: Record<number, string> = { 0: '0° Bob', 45: '45° split', 90:
       <div class="row"><label for={`${uid}-deg`}>Bob and Carol's gate</label><span class="out" data-out aria-hidden="true">{D0}°</span></div>
       <input id={`${uid}-deg`} type="range" min="0" max="90" step="1" value={D0} aria-valuetext={sliderText(D0)} aria-describedby={`${uid}-gate-hint`} />
       <div class="presets" role="group" aria-label="Preset gate angles">
-        {PRESETS.map((d) => <button type="button" class="btn btn-sm btn-line" data-deg={d} aria-pressed={String(d === D0)}>{presetName[d]}</button>)}
+        {PRESETS.map((d) => <button type="button" class="btn btn-sm btn-line" data-deg={d} aria-pressed={d === D0 ? 'true' : 'false'}>{presetName[d]}</button>)}
       </div>
       <p class="hint" id={`${uid}-gate-hint`} data-gate-hint>The gate turns Bob's 1 toward Carol and never touches Alice. At 0° Alice and Bob are a Bell pair. At 90° Alice and Carol are.</p>
     </div>

@@ -174,7 +174,7 @@ test('a Bell pair is locked in both bases: same or opposite results always, in 0
 
 test('no message by measuring: without her result, Alice and Bob see the same odds whichever basis Carol used', () => {
   for (const k of KINDS) for (const ab of BASES) {
-    const mix = (cb: Basis) => [0, 1, 2, 3].map((x) => BITS.reduce((t, r) => {
+    const mix = (cb: Basis) => [0, 1, 2, 3].map((x) => BITS.reduce<number>((t, r) => {
       const { p, pair } = afterCarol(k, cb, r);
       return t + p * pairChances(pair, ab)[x];
     }, 0));

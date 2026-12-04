@@ -24,7 +24,7 @@ const states = [
         <legend class="label">Try a pair</legend>
         <div class="presets">
           {PRESETS.map((p, i) => (
-            <button type="button" data-preset={i} aria-pressed={String(i === 0)}>{p.name}</button>
+            <button type="button" data-preset={i} aria-pressed={i === 0 ? 'true' : 'false'}>{p.name}</button>
           ))}
         </div>
       </fieldset>

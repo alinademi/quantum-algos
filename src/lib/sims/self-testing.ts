@@ -52,7 +52,7 @@ const bits: Bit[] = [0, 1];
 export function prob(d: Device, a: Bit, b: Bit, x: Bit, y: Bit): number {
   return exp(pad(proj(d.alice[x], a), d, 'ab', proj(d.bob[y], b)), state(d));
 }
-export const correlator = (d: Device, x: Bit, y: Bit): number => bits.reduce((t, a) => t + bits.reduce((u, b) => u + (a === b ? 1 : -1) * prob(d, a, b, x, y), 0), 0);
+export const correlator = (d: Device, x: Bit, y: Bit): number => bits.reduce<number>((t, a) => t + bits.reduce<number>((u, b) => u + (a === b ? 1 : -1) * prob(d, a, b, x, y), 0), 0);
 export const chshValue = (d: Device): number => correlator(d, 0, 0) + correlator(d, 0, 1) + correlator(d, 1, 0) - correlator(d, 1, 1);
 export const TSIRELSON = 2 * Math.SQRT2;
 

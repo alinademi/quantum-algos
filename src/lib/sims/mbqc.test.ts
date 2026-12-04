@@ -71,4 +71,4 @@ test('complex branch amplitudes agree with two independent component formulas fo
  assert.equal(near.residual,true);assert.equal(near.frameK,near.k);
 });
 
-test('Guess answer matches the independent derivation',async()=>{const {guess}=await import('./mbqc.ts');const assert=(await import('node:assert/strict')).default;assert.equal(guess.answer,0);});
+test('Guess answer matches the independent derivation',async()=>{const {guess}=await import('./mbqc.ts');assert.equal(guess.answer,0);});

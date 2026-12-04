@@ -201,7 +201,7 @@ test('same coefficients means one unitary on A and one on B turn one state into 
   const sx = s.schmidt(x), sy = s.schmidt(y);
   close(sx.lambda[0], sy.lambda[0]); close(sx.lambda[1], sy.lambda[1]);
   // U sends a_i to a'_i, V sends b_i to b'_i: U = sum |a'_i><a_i|.
-  const op = (from: q.Basis, to: q.Basis): q.Matrix => [0, 1].map((r) => [0, 1].map((col) => [0, 1].reduce((t, i) => q.add(t, q.mul(to[i][r], q.conj(from[i][col]))), q.c(0))));
+  const op = (from: s.Basis, to: s.Basis): q.Matrix => [0, 1].map((r) => [0, 1].map((col) => [0, 1].reduce((t, i) => q.add(t, q.mul(to[i][r], q.conj(from[i][col]))), q.c(0))));
   const U = op(sx.a, sy.a), V = op(sx.b, sy.b);
   // U and V are unitary.
   const eye = [q.c(1), q.c(0), q.c(0), q.c(1)];

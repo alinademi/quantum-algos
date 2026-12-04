@@ -9,7 +9,7 @@ const bits=(i:number,n:number):Bit[]=>n===0?[]:i.toString(2).padStart(n,'0').spl
 const text=(v:Bit[])=>v.join('');
 function satisfies(A:Bit[][],b:Bit[],x:Bit[]):boolean{
   // Independently multiply and sum over integers, then reduce modulo 2.
-  return A.every((r,i)=>r.reduce((sum,c,j)=>sum+c*x[j],0)%2===b[i]);
+  return A.every((r,i)=>r.reduce<number>((sum,c,j)=>sum+c*x[j],0)%2===b[i]);
 }
 function verify(A:Bit[][],b:Bit[]){
   const n=A[0].length,m=A.length,result=solveGF2(A,b);

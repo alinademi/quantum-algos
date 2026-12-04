@@ -17,7 +17,7 @@ const entries = [
     <fieldset>
       <legend class="label">Observable A</legend>
       <div class="chips" role="group" aria-label="Preset observables">
-        {PRESETS.map((p) => <button type="button" data-preset={p.id} aria-pressed={String(p.id === 'S')}>{p.name}</button>)}
+        {PRESETS.map((p) => <button type="button" data-preset={p.id} aria-pressed={p.id === 'S' ? 'true' : 'false'}>{p.name}</button>)}
       </div>
       <p class="mat-row">
         <span class="mat-name">A =</span>
@@ -39,7 +39,7 @@ const entries = [
     <fieldset>
       <legend class="label">Start state</legend>
       <div class="chips" role="group" aria-label="Preset start states">
-        {STATES.map((s) => <button type="button" data-deg={s.deg} aria-pressed={String(s.deg === 0)}>{s.name}</button>)}
+        {STATES.map((s) => <button type="button" data-deg={s.deg} aria-pressed={s.deg === 0 ? 'true' : 'false'}>{s.name}</button>)}
       </div>
       <div class="slider">
         <div class="row">

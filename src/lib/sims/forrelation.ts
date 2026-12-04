@@ -14,6 +14,6 @@ const phi=sum/N**1.5;return [row('Forrelation',phi.toFixed(9)),row('Zero probabi
 const choices=["0", "0.5", "1"] as const;
 const starting=runMathLab(mathLab,defaults(mathLab));
 export const guess=makeGuess({
-  question:"What is the aligned two-query zero probability?",choices,answer:choices.indexOf(String(+starting[1].value)),
+  question:"What is the aligned two-query zero probability?",choices,answer:choices.findIndex(choice => choice === String(+starting[1].value)),
   why:"The Fourier signs match: Φ²=1.",
 });

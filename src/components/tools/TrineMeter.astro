@@ -33,7 +33,7 @@ const presets = [
       <p class="hint" data-state>State: {stateText(ANGLE.start)}</p>
       <div class="presets" role="group" aria-label="Set the angle">
         {presets.map(({ deg, said }) => (
-          <button type="button" data-g={deg} aria-pressed={String(deg === ANGLE.start)}>{deg}°<span class="visually-hidden">, {said}</span></button>
+          <button type="button" data-g={deg} aria-pressed={deg === ANGLE.start ? 'true' : 'false'}>{deg}°<span class="visually-hidden">, {said}</span></button>
         ))}
       </div>
     </div>
@@ -78,7 +78,7 @@ const presets = [
       const again = $<HTMLButtonElement>('[data-new]');
       const ctx = canvas.getContext('2d')!;
 
-      let deg = ANGLE.start, mode: Mode = 'standard';
+      let deg: number = ANGLE.start, mode: Mode = 'standard';
       let shots: number[] = batch(Math.random), shown = 0;
       let W = 0, Hh = 0, raf = 0, t0 = 0, seen = false, started = false;
 

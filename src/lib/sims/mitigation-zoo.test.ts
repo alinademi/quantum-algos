@@ -264,7 +264,9 @@ test('lab rows parse and stay finite for every setting', () => {
     assert.equal(o['Ideal ⟨H⟩'], '-1.207107');
     assert.ok(Number.isFinite(Number(o['Mitigated ⟨H⟩'])));
   }
-  assert.equal(out({ method: 'symmetry', noise: 'depol', strength: '0.1' })['Shot overhead 1 / fraction kept'], (1 / zoo('symmetry', 'depol', '0.1').kept!).toFixed(6));
+  const symmetry = zoo('symmetry', 'depol', '0.1');
+  assert.ok('kept' in symmetry);
+  assert.equal(out({ method: 'symmetry', noise: 'depol', strength: '0.1' })['Shot overhead 1 / fraction kept'], (1 / symmetry.kept).toFixed(6));
 });
 
 test('rejects settings outside the listed options', () => {

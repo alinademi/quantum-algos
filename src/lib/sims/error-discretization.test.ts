@@ -80,7 +80,8 @@ test('computed guess; I and X coherent error repaired; Z shares 00 but damages t
 });
 test('malformed settings and input contract',()=>{
   const d=defaults(mathLab);
-  for(const v of [{...d,start:'bad'},{...d,axis:'I'},{...d,angle:'45'},{start:'plus',axis:'X'},{...d,extra:'0'}])
+  const invalidValues: Record<string, string>[] = [{...d,start:'bad'},{...d,axis:'I'},{...d,angle:'45'},{start:'plus',axis:'X'},{...d,extra:'0'}];
+  for (const v of invalidValues)
     assert.throws(()=>runMathLab(mathLab,v),InputError);
   assert.throws(()=>discretize('plus','bad' as Axis,'90'),InputError);
 });

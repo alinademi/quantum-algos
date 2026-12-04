@@ -5,7 +5,7 @@ import { defaults, runMathLab } from './math-lab.ts';
 import { fraction, type Fraction } from './matrices.ts';
 import * as q from '../quantum.ts';
 
-const v=(...a:string[])=>a.map(F);
+const v=(...a:string[])=>a.map(x=>F(x));
 const first=M('3/4,1/2;1/4,1/2'), flip=M('0,1;1,0'),start=v('1','0');
 function sameValue(a:Fraction,num:bigint,den:bigint) { return a.numerator*den===num*a.denominator; }
 
@@ -89,7 +89,8 @@ test('exact rational parser, lab defaults, edge cases and rejected input',()=>{
   assert.throws(()=>runMathLab(mathLab,{...d,n:'1,0'}),/Matrix N/);
   const rows=runMathLab(mathLab,d).map(r=>r.value);
   assert.deepEqual(rows,['1, 1','5/4, 3/4','1, 1','[1, 0]ᵀ','[3/4, 1/4]ᵀ','[11/16, 5/16]ᵀ','[[1/4, 1/2]; [3/4, 1/2]]','[1/4, 3/4]ᵀ','[1/2, 1/2]ᵀ','1']);
-  for(const bad of [{p:'1/3,1/3'}, {m:'2,0;-1,1'}, {n:'1,0;1/2,1/2'}, {p:'0,1,0'}, {p:'a,0'}])
+  const invalidValues: Record<string, string>[] = [{p:'1/3,1/3'}, {m:'2,0;-1,1'}, {n:'1,0;1/2,1/2'}, {p:'0,1,0'}, {p:'a,0'}];
+  for (const bad of invalidValues)
     assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),...bad}));
 });
 

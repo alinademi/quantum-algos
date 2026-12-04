@@ -35,7 +35,7 @@ const sliders = [
         </div>
         <input id={`${uid}-${s.key}`} data-in={s.key} type="range" min="0" max="360" step="1" value="0" aria-valuetext={s.text} />
         <div class="presets" role="group" aria-label={s.group}>
-          {PRESETS.map((d) => <button type="button" data-set={s.key} data-deg={d} aria-pressed={String(d === 0)}>{d}°</button>)}
+          {PRESETS.map((d) => <button type="button" data-set={s.key} data-deg={d} aria-pressed={d === 0 ? 'true' : 'false'}>{d}°</button>)}
         </div>
       </div>
     ))}

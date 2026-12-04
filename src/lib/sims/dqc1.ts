@@ -13,6 +13,6 @@ return [row('Real trace',re.toFixed(9)),row('Imaginary trace',im.toFixed(9)),row
 const choices=["0.25", "0.5", "0.75"] as const;
 const starting=runMathLab(mathLab,defaults(mathLab));
 export const guess=makeGuess({
-  question:"At the starting setting, X=+1 probability is?",choices,answer:choices.indexOf(String(+starting[2].value)),
+  question:"At the starting setting, X=+1 probability is?",choices,answer:choices.findIndex(choice => choice === String(+starting[2].value)),
   why:"Three +1 phases and one −1 give trace 1/2.",
 });

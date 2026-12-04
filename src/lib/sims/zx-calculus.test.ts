@@ -1,4 +1,5 @@
 import test from 'node:test';
+import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
 import * as g from './gate-lab.ts';
 
@@ -25,7 +26,7 @@ test('the raw CNOT spider network needs the displayed global scalar',()=>{
 });
 
 test('coherent red-spider amplitudes including analytic exact zeros over all exposed phases',async()=>{
- const {lab}=await import('./zx-calculus.ts');const assert=(await import('node:assert/strict')).default;
+ const {lab}=await import('./zx-calculus.ts');
  for(const start of ['0','1','+','+i'])for(const a of [0,45,90,180])for(const b of [0,45,90,180]){
   const input=g.ket(start),out=lab.run({start,a:String(a),b:String(b),rule:'Red fusion'});
   for(const [index,angle] of [[1,a],[2,a+b],[4,a+b]]){
@@ -39,4 +40,4 @@ test('coherent red-spider amplitudes including analytic exact zeros over all exp
  }
 });
 
-test('Guess answer matches the independent derivation',async()=>{const {guess}=await import('./zx-calculus.ts');const assert=(await import('node:assert/strict')).default;assert.equal(guess.answer,2);});
+test('Guess answer matches the independent derivation',async()=>{const {guess}=await import('./zx-calculus.ts');assert.equal(guess.answer,2);});

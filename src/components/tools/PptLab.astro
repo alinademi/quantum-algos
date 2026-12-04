@@ -5,7 +5,7 @@
 // going blind while the PPT eigenvalues do not move.
 import { rho, partialTransposeB, moves, entry, madeText, eigenText, pptText, witnessText, measuredText, smallestPpt, isPpt, witness, val, fromPercent, recipe, recipeLines, SETTING, BASES } from '../../lib/sims/separability.ts';
 const uid = 'ppt-' + Math.random().toString(36).slice(2, 8);
-const N0 = 'white', X0 = 60, B0 = 0;
+const N0 = 'white', X0: number = 60, B0 = 0;
 const r0 = rho(N0, fromPercent(X0), B0), t0 = partialTransposeB(r0);
 const names = ['00', '01', '10', '11'];
 const nonzero = (v: number) => Math.abs(v) > 1e-9;
@@ -27,7 +27,7 @@ const bPicks = [[0, 'no gate: the Bell pair'], [90, ''], [180, 'the singlet']] a
     <input id={`${uid}-x`} type="range" min="0" max="100" step="1" value={X0} data-x aria-valuetext={`${X0}%`} />
     <div class="picks" role="group" aria-label="Set x to">
       {xPicks.map(([n, said]) => (
-        <button type="button" class="pick" data-xset={n} aria-pressed={String(n === X0)}>{n}%{said && <span class="visually-hidden">: {said}</span>}</button>
+        <button type="button" class="pick" data-xset={n} aria-pressed={n === X0 ? 'true' : 'false'}>{n}%{said && <span class="visually-hidden">: {said}</span>}</button>
       ))}
     </div>
   </div>
@@ -40,7 +40,7 @@ const bPicks = [[0, 'no gate: the Bell pair'], [90, ''], [180, 'the singlet']] a
     <input id={`${uid}-b`} type="range" min="0" max="180" step="1" value={B0} data-b aria-valuetext={`${B0} degrees`} />
     <div class="picks" role="group" aria-label="Set β to">
       {bPicks.map(([n, said]) => (
-        <button type="button" class="pick" data-bset={n} aria-pressed={String(n === B0)}>{n}°{said && <span class="visually-hidden">: {said}</span>}</button>
+        <button type="button" class="pick" data-bset={n} aria-pressed={n === B0 ? 'true' : 'false'}>{n}°{said && <span class="visually-hidden">: {said}</span>}</button>
       ))}
     </div>
   </div>

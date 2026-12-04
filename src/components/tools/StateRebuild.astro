@@ -22,7 +22,7 @@ const BATCHES = [10, 100, 1000];
           <span class="label" id={`${uid}-n`}>Sources to try</span>
           <div class="presets" role="group" aria-labelledby={`${uid}-n`}>
             {PRESETS.map((p) => (
-              <button type="button" data-preset={p.name} aria-pressed={String(presetAt(t0) === p.name)}>{p.name}<span class="visually-hidden">: {p.said}</span></button>
+              <button type="button" data-preset={p.name} aria-pressed={presetAt(t0) === p.name ? 'true' : 'false'}>{p.name}<span class="visually-hidden">: {p.said}</span></button>
             ))}
           </div>
         </div>
@@ -133,7 +133,7 @@ const BATCHES = [10, 100, 1000];
       const boxes = [...this.querySelectorAll<HTMLInputElement>('input[data-axis]')];
       const batches = [...this.querySelectorAll<HTMLInputElement>('input[data-batch]')];
       const presets = [...this.querySelectorAll<HTMLButtonElement>('[data-preset]')];
-      const run = $<HTMLButtonElement>('.run'), again = $<HTMLButtonElement>('.again'), cap = $('[data-cap]');
+      const run = $<HTMLButtonElement>('.run'), again = $<HTMLButtonElement>('.again'), cap = $<HTMLParagraphElement>('[data-cap]');
       const still = reduceMotion();
 
       const readTruth = (): Truth => ({ theta: +sliders.theta.value, phi: +sliders.phi.value, r: +sliders.r.value });

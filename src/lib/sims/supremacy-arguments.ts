@@ -12,6 +12,6 @@ return [row('Linear XEB',xeb.toFixed(9)),row('Total variation distance',tv.toFix
 const choices=["0", "0.2", "0.5"] as const;
 const starting=runMathLab(mathLab,defaults(mathLab));
 export const guess=makeGuess({
-  question:"What is the default score-matching sampler’s total variation distance?",choices,answer:choices.indexOf(String(+starting[1].value)),
+  question:"What is the default score-matching sampler’s total variation distance?",choices,answer:choices.findIndex(choice => choice === String(+starting[1].value)),
   why:"It matches the ideal XEB score but moves 0.2 probability mass.",
 });

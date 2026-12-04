@@ -13,6 +13,6 @@ return [row('Acceptance probability',p.toFixed(9)),row('Maximum over witnesses',
 const choices=["Yes", "No"] as const;
 const starting=runMathLab(mathLab,defaults(mathLab));
 export const guess=makeGuess({
-  question:"Does the default Bell witness pass the completeness threshold?",choices,answer:choices.indexOf(starting[2].value),
+  question:"Does the default Bell witness pass the completeness threshold?",choices,answer:choices.findIndex(choice => choice === starting[2].value),
   why:"The inverse Bell circuit accepts this witness with probability 1.",
 });

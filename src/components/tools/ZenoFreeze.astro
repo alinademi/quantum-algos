@@ -17,7 +17,7 @@ const presets = [1, 4, 16, 64];
     <div class="tool-controls">
       <div class="picks" role="group" aria-label="Preset numbers of checks">
         {presets.map((n) => (
-          <button type="button" class="pick" data-n={n} aria-pressed={String(n === N0)}>{n}<span class="visually-hidden"> {n === 1 ? 'check' : 'checks'}</span></button>
+          <button type="button" class="pick" data-n={n} aria-pressed={n === N0 ? 'true' : 'false'}>{n}<span class="visually-hidden"> {n === 1 ? 'check' : 'checks'}</span></button>
         ))}
       </div>
       <button type="button" class="btn btn-sm" data-run>Run {QUBITS} new qubits</button>

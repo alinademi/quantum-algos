@@ -34,7 +34,7 @@ const rows = [
         </div>
         <input id={`${uid}-t`} data-in type="range" min={MIN} max={MAX} step="1" value="0" aria-valuetext={sliderText(0)} />
         <div class="presets" role="group" aria-label="Preset start states">
-          {PRESETS.map((p) => <button type="button" data-set={p.angle} aria-pressed={String(p.angle === 0)}>{p.name}</button>)}
+          {PRESETS.map((p) => <button type="button" data-set={p.angle} aria-pressed={p.angle === 0 ? 'true' : 'false'}>{p.name}</button>)}
         </div>
       </div>
       <button type="button" class="btn btn-sm" data-new>New batch of shots</button>

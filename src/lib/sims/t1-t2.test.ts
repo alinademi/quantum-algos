@@ -93,7 +93,8 @@ test('zero pure dephasing saturates T2 = 2 T1, static offsets alone shorten Rams
 test('guess and malformed reader inputs', () => {
   assert.equal(guess.choices[guess.answer], 'Echo');
   const start = defaults(mathLab);
-  for (const bad of [{...start, time:'-1'}, {...start, rate:'NaN'}, {...start, sigma:'Infinity'}, {...start, extra:'0'}, {time:'1', rate:'0'}])
+  const invalidValues: Record<string, string>[] = [{...start, time:'-1'}, {...start, rate:'NaN'}, {...start, sigma:'Infinity'}, {...start, extra:'0'}, {time:'1', rate:'0'}];
+  for (const bad of invalidValues)
     assert.throws(() => runMathLab(mathLab, bad), InputError);
   assert.throws(() => mathLab.run({...start, sigma:'-1'}), InputError);
   assert.throws(() => decayModel(-1,0,0), InputError);

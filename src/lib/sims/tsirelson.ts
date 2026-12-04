@@ -56,10 +56,10 @@ export function chsh({ delta, v }: Setting): Chsh {
 // ---- The PR box: P(a, b | x, y) = 1/2 when a XOR b = x AND y, else 0.
 export const prBox = (a: Bit, b: Bit, x: Bit, y: Bit): number => ((a ^ b) === (x & y) ? 0.5 : 0);
 const bits: Bit[] = [0, 1];
-export const prCorrelator = (x: Bit, y: Bit): number => bits.reduce((t, a) => t + bits.reduce((u, b) => u + (a === b ? 1 : -1) * prBox(a, b, x, y), 0), 0);
+export const prCorrelator = (x: Bit, y: Bit): number => bits.reduce<number>((t, a) => t + bits.reduce<number>((u, b) => u + (a === b ? 1 : -1) * prBox(a, b, x, y), 0), 0);
 export const prValue = (): number => prCorrelator(0, 0) + prCorrelator(0, 1) + prCorrelator(1, 0) - prCorrelator(1, 1);
 /** P(Alice answers 0 | x, y): the same for both y means Bob's question tells Alice nothing. */
-export const prAliceMarginal = (x: Bit, y: Bit): number => bits.reduce((t, b) => t + prBox(0, b, x, y), 0);
+export const prAliceMarginal = (x: Bit, y: Bit): number => bits.reduce<number>((t, b) => t + prBox(0, b, x, y), 0);
 
 export const TSIRELSON = 2 * Math.SQRT2;
 

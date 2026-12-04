@@ -34,7 +34,7 @@ const rows = [
     <fieldset>
       <legend class="label">State</legend>
       <div class="chips" role="group" aria-label="Preset states">
-        {PRESETS.map((p, i) => <button type="button" data-tilt={p.angles.tilt} data-turn={p.angles.turn} data-name={p.label} aria-pressed={String(i === 0)}>{p.label}</button>)}
+        {PRESETS.map((p, i) => <button type="button" data-tilt={p.angles.tilt} data-turn={p.angles.turn} data-name={p.label} aria-pressed={i === 0 ? 'true' : 'false'}>{p.label}</button>)}
       </div>
       <div class="row">
         <label for={`${uid}-tilt`}>Tilt the state from <span class="ket">|0⟩</span></label>

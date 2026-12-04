@@ -432,7 +432,7 @@ test('spherePoints lie on the unit sphere and balance out', () => {
   const pts = spherePoints(640);
   assert.equal(pts.length, 640);
   for (const v of pts) close(length(v), 1);
-  const m = pts.reduce((a, v) => a.map((x, k) => x + v[k] / pts.length), [0, 0, 0]);
+  const m = pts.reduce<number[]>((a, v) => a.map((x, k) => x + v[k] / pts.length), [0, 0, 0]);
   m.forEach((x) => assert.ok(Math.abs(x) < 0.01));
 });
 

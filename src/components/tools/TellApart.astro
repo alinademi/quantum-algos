@@ -34,7 +34,7 @@ const kinds = [
       <p class="hint" data-overlap>Overlap |⟨ψ₀|ψ₁⟩| = {num(overlap(GAMMA.start))}</p>
       <div class="presets" role="group" aria-label="Set the angle">
         {presets.map(({ deg, said }) => (
-          <button type="button" data-g={deg} aria-pressed={String(deg === GAMMA.start)}>{deg}°<span class="visually-hidden">, {said}</span></button>
+          <button type="button" data-g={deg} aria-pressed={deg === GAMMA.start ? 'true' : 'false'}>{deg}°<span class="visually-hidden">, {said}</span></button>
         ))}
       </div>
     </div>

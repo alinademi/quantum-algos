@@ -40,7 +40,7 @@ const bases = Object.entries(BASES) as [Basis, (typeof BASES)[Basis]][];
           <span class="label" id={`${uid}-n`}>Recipes to try, half and half unless marked</span>
           <div class="presets" role="group" aria-labelledby={`${uid}-n`}>
             {RECIPES.map((r) => (
-              <button type="button" data-preset={r.name} aria-pressed={String(presetAt(r0) === r.name)}>{r.name}<span class="visually-hidden">: {r.said}</span></button>
+              <button type="button" data-preset={r.name} aria-pressed={presetAt(r0) === r.name ? 'true' : 'false'}>{r.name}<span class="visually-hidden">: {r.said}</span></button>
             ))}
           </div>
         </div>

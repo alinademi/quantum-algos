@@ -1,4 +1,5 @@
 import test from 'node:test';
+import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
 import * as g from './gate-lab.ts';
 import { addOps, compareGate, compareOps, qftOps, fourierAddOps } from './quantum-arithmetic.ts';
@@ -17,7 +18,6 @@ test('the lab preserves coherent arithmetic outputs for all three adder choices'
 
 test('every arithmetic control setting has the correct coherent state and interpreted marginal rows',async()=>{
  const {lab,guess}=await import('./quantum-arithmetic.ts');
- const assert=(await import('node:assert/strict')).default;
  for(const a of ['00','01','10','11','+1','0+'])for(const b of ['00','01','10','11'])
  for(const mode of ['Add with Cuccaro','Add with carry','Add with QFT','Compare A < B']){
   const v={a,b,mode}, steps=lab.run(v), last=steps.at(-1)!;

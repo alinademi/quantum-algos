@@ -449,7 +449,7 @@ test('budgetText and lesson say what the numbers show', () => {
 test('lesson only says "every time" when the chance is exactly 1 in both tests', () => {
   for (const d of ANGLES) {
     const says = /^(Bob|Carol) matches Alice every time/.test(lesson('pass', d));
-    const exact = [BOB, CAROL].some((w) => matchChance('pass', d, 'Z', w) === 1 && matchChance('pass', d, 'X', w) === 1);
+    const exact = ([BOB, CAROL] as const).some((w) => matchChance('pass', d, 'Z', w) === 1 && matchChance('pass', d, 'X', w) === 1);
     assert.equal(says, exact, `${d}`);
   }
 });

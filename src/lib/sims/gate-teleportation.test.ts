@@ -27,4 +27,4 @@ test('all injection branches agree with scalar amplitude derivation',async()=>{
  }
 });
 
-test('Guess answer matches the independent derivation',async()=>{const {guess}=await import('./gate-teleportation.ts');const assert=(await import('node:assert/strict')).default;assert.equal(guess.answer,1);});
+test('Guess answer matches the independent derivation',async()=>{const {guess}=await import('./gate-teleportation.ts');assert.equal(guess.answer,1);});

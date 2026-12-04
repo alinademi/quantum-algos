@@ -25,7 +25,7 @@ const presets = [[0, 'Quantum pair |00⟩, or a coin that always picks |00⟩'],
     <input id={`${uid}-p`} type="range" min="0" max="100" step="1" value={P0} aria-valuetext={`${percent(p)}. ${sourceText('quantum', p)}`} />
     <div class="picks" role="group" aria-label="Set p to">
       {presets.map(([n, said]) => (
-        <button type="button" class="pick" data-p={n} aria-pressed={String(n === P0)}>{n}%<span class="visually-hidden">: {said}</span></button>
+        <button type="button" class="pick" data-p={n} aria-pressed={n === P0 ? 'true' : 'false'}>{n}%<span class="visually-hidden">: {said}</span></button>
       ))}
     </div>
   </div>

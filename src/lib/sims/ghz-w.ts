@@ -227,7 +227,7 @@ export function readout(k: Kind, b: Basis, runs: readonly Run[]): string {
 export const guess = makeGuess({
   question: 'Carol measures a W state in 0/1. How often is Alice and Bob’s remaining pair a Bell pair?',
   choices: ['1 in 3', '2 in 3', 'Every time'],
-  answer: [1 / 3, 2 / 3, 1].findIndex(p => Math.abs(p - ([0,1] as Bit[]).reduce((t, r) => {
+  answer: [1 / 3, 2 / 3, 1].findIndex(p => Math.abs(p - ([0,1] as Bit[]).reduce<number>((t, r) => {
     const {p, pair} = afterCarol('w', 'Z', r);
     return t + (link(pair) === 'bell' ? p : 0);
   }, 0)) < 1e-9),

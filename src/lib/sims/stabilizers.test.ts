@@ -96,6 +96,7 @@ test('GHZ dimension guess and invalid inputs',()=>{
   assert.throws(()=>inspectStabilizer(3,['ZZI'],'III'),InputError);
   assert.throws(()=>inspectStabilizer(2,['+ZZ'],'Z'),InputError);
   assert.throws(()=>inspectStabilizer(4,[],'IIII'),InputError);
-  for(const v of [{preset:'bad',error:'I'},{preset:'bell',error:'X3'},{preset:'bell'},{...defaults(mathLab),extra:'0'}])
+  const invalidValues: Record<string, string>[] = [{preset:'bad',error:'I'},{preset:'bell',error:'X3'},{preset:'bell'},{...defaults(mathLab),extra:'0'}];
+  for (const v of invalidValues)
     assert.throws(()=>runMathLab(mathLab,v),InputError);
 });

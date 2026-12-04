@@ -4,7 +4,7 @@ import {readdirSync,readFileSync} from 'node:fs';
 import {validLabModels} from './lab-model.ts';
 
 test('every MDX Lab declares an allowed model',()=>{
-  const files=readdirSync('src',{recursive:true}).filter(f=>f.endsWith('.mdx'));
+  const files=readdirSync('src',{recursive:true,encoding:'utf8'}).filter(f=>f.endsWith('.mdx'));
   let labs=0;
   for(const f of files){
     const source=readFileSync('src/'+f,'utf8');

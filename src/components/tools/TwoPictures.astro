@@ -18,7 +18,7 @@ const gap0 = angles(D0, M0, T0);
     </div>
     <input id={`${uid}-t`} type="range" min="0" max="360" step="1" value={T0} aria-valuetext={valueText(D0, M0, T0)} />
     <div class="chips" role="group" aria-label="Preset times">
-      {presets.map((d) => <button type="button" data-deg={d} aria-pressed={String(d === T0)}>{d}°</button>)}
+      {presets.map((d) => <button type="button" data-deg={d} aria-pressed={d === T0 ? 'true' : 'false'}>{d}°</button>)}
     </div>
   </div>
 

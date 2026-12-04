@@ -14,6 +14,6 @@ return [row('Classical cost',c),row('Quantum cost',total),row('Quantum call prox
 const choices=["Quantum", "Classical", "Equal"] as const;
 const starting=runMathLab(mathLab,defaults(mathLab));
 export const guess=makeGuess({
-  question:"Which modeled cost is lower at the default setup?",choices,answer:choices.indexOf(starting[3].value),
+  question:"Which modeled cost is lower at the default setup?",choices,answer:choices.findIndex(choice => choice === starting[3].value),
   why:"Quantum costs 100+320+1, versus 256+1.",
 });

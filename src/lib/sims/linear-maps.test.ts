@@ -88,7 +88,8 @@ test('singular map is allowed, zero vector, rational outputs and all lab default
   assert.deepEqual(basisChange(identity,Q,Q,[1n,1n]).xNew,[[F(1n)],[F(1n,2n)]]);
   const rows=runMathLab(mathLab,defaults(mathLab)).map(r=>r.value);
   assert.deepEqual(rows,['[1, 2]ᵀ','[3, 2]ᵀ','[6, 2]ᵀ','[[2, 1]; [0, 1]]','[4, 2]ᵀ','[4, 2]ᵀ','[[2, 2]; [0, 1/2]]','[6, 1]ᵀ','[6, 1]ᵀ','[6, 2]ᵀ']);
-  for(const bad of [{p:'1,2;0,0'}, {q:'1,2;0,0'}, {x:'2'}, {x:'1.2,3'}, {a:'1,2,3;0,0,0'}])
+  const invalidValues: Record<string, string>[] = [{p:'1,2;0,0'}, {q:'1,2;0,0'}, {x:'2'}, {x:'1.2,3'}, {a:'1,2,3;0,0,0'}];
+  for (const bad of invalidValues)
     assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),...bad}));
 });
 

@@ -52,7 +52,7 @@ const phi = PHASE.start, [p0, p1] = percents(phi);
       <div class="row"><label for={uid}>Phase φ on the way through 1</label><output for={uid}>{phi}°</output></div>
       <input id={uid} type="range" min={PHASE.min} max={PHASE.max} step={PHASE.step} value={phi} aria-valuetext={valueText(phi)} />
       <div class="presets" role="group" aria-label="Set the phase to">
-        {PRESETS.map((d) => <button type="button" data-phi={d} aria-pressed={String(d === phi)}>{d}°</button>)}
+        {PRESETS.map((d) => <button type="button" data-phi={d} aria-pressed={d === phi ? 'true' : 'false'}>{d}°</button>)}
       </div>
     </div>
     <button type="button" class="btn btn-sm fire">Run {SHOTS} new shots</button>

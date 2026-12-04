@@ -13,6 +13,6 @@ return [row('XOR',x.toString(2).padStart(4,'0')),row('Expected parity',p%2)];
 const choices=["0", "1"] as const;
 const starting=runMathLab(mathLab,defaults(mathLab));
 export const guess=makeGuess({
-  question:"For the default pair and returned string d, what parity bit is checked?",choices,answer:choices.indexOf(starting[1].value),
+  question:"For the default pair and returned string d, what parity bit is checked?",choices,answer:choices.findIndex(choice => choice === starting[1].value),
   why:"The returned d selects the first bit of XOR 1001.",
 });

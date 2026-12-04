@@ -12,6 +12,6 @@ const n=+v.n,r=+v.r,p=2**(-n),a=p*r;return [row('Flag probability',p.toFixed(12)
 const choices=["8", "16", "256"] as const;
 const starting=runMathLab(mathLab,defaults(mathLab));
 export const guess=makeGuess({
-  question:"At the default flag rarity, how many ordinary runs are needed on average for one flag?",choices,answer:choices.indexOf(starting[3].value),
+  question:"At the default flag rarity, how many ordinary runs are needed on average for one flag?",choices,answer:choices.findIndex(choice => choice === starting[3].value),
   why:"A flag occurs with probability 1/256.",
 });

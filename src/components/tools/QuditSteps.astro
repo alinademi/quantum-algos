@@ -35,7 +35,7 @@ const uid = 'qd-' + Math.random().toString(36).slice(2, 8);
     <input id={`${uid}-step`} type="range" min={STEP.min} max={STEP.max} step={STEP.step} value={START.deg} aria-valuetext={valueText(START.d, START.deg, START.undo)} />
     {LEVELS.map((d) => (
       <div class="presets" role="group" aria-label={`Clock steps for d = ${d}: multiples of 360°/${d}`} data-for={d} hidden={d !== START.d}>
-        {presets(d).map((deg) => <button type="button" data-deg={deg} aria-pressed={String(d === START.d && deg === START.deg)}>{deg}°</button>)}
+        {presets(d).map((deg) => <button type="button" data-deg={deg} aria-pressed={d === START.d && deg === START.deg ? 'true' : 'false'}>{deg}°</button>)}
       </div>
     ))}
   </div>

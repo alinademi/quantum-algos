@@ -12,6 +12,6 @@ return [row('Acceptance probability',p.toFixed(9)),row('Promise',''+(p>=2/3?'Yes
 const choices=["Yes", "No", "Outside promise"] as const;
 const starting=runMathLab(mathLab,defaults(mathLab));
 export const guess=makeGuess({
-  question:"What is the default circuit promise side?",choices,answer:choices.indexOf(starting[1].value),
+  question:"What is the default circuit promise side?",choices,answer:choices.findIndex(choice => choice === starting[1].value),
   why:"At 120°, acceptance is 3/4.",
 });

@@ -11,6 +11,6 @@ const k=+v.k,r=k%4,a=r*Math.PI/2,p=Math.cos(a)**2;return [row('Reduced time in u
 const choices=["0", "0.5", "1"] as const;
 const starting=runMathLab(mathLab,defaults(mathLab));
 export const guess=makeGuess({
-  question:"For the starting evolution time, what is P(X=+1)?",choices,answer:choices.indexOf(String(+starting[1].value)),
+  question:"For the starting evolution time, what is P(X=+1)?",choices,answer:choices.findIndex(choice => choice === String(+starting[1].value)),
   why:"5π/2 differs from π/2 by a full period.",
 });

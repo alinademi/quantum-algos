@@ -1,4 +1,5 @@
 import test from 'node:test';
+import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
 import * as g from './gate-lab.ts';
 import { nativeH, nativeCX,ecrCX } from './native-gates.ts';
@@ -18,7 +19,6 @@ test('X needs two SX in CZ example but is native in ECR example',async()=>{const
 test('arbitrary U uses two SX gates and three Z turns with the correct phase',async()=>{const {nativeU}=await import('./native-gates.ts');for(const t of [0,17,90,180])for(const p of [-40,0,55])for(const l of [0,76,180]){const [a,b,d]=[t,p,l].map(g.deg),expected=q.matMul(q.RZ(b),q.matMul(q.RY(a),q.RZ(d)));matrix(phase(g.fullMatrix(1,nativeU(t,p,l)),Math.PI/2),expected);}});
 
 test('every legal native menu agrees with literal one-qubit formula or CNOT permutation including phase',async()=>{
- const assert=(await import('node:assert/strict')).default;
  const {lab,guess}=await import('./native-gates.ts');
  type C=readonly [number,number];
  const r=1/Math.sqrt(2);

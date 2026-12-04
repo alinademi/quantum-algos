@@ -181,7 +181,7 @@ const presets = [['|0⟩', 0, 'amplitude of 1 is 0'], ['|+⟩', Math.SQRT1_2, 'a
 
       function setMode(m: Mode) {
         mode = m;
-        $('[data-key-line]').hidden = m !== 'same';
+        $<HTMLSpanElement>('[data-key-line]').hidden = m !== 'same';
         $('[data-legend]').textContent = m === 'same'
           ? 'Each column is one run: a new qubit in this state, measured three times, top to bottom. The line joins measurements of that one qubit.'
           : 'Each column is one run: three new qubits in this state, each measured once, top to bottom.';

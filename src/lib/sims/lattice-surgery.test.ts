@@ -170,7 +170,7 @@ function viaStateVector(kind: Kind, input: string, joint: 1 | -1) {
   let merged: SV | null = null;
   for (let code = 0; code < 1 << m && !merged; code++) {
     const w = Array.from({ length: m }, (_, i) => ((code >> i) & 1 ? -1 : 1) as 1 | -1);
-    if (w.reduce((t, v) => t * v, 1) !== followed) continue;
+    if (w.reduce<number>((t, v) => t * v, 1) !== followed) continue;
     let cur = sv, ok = true;
     for (let i = 0; i < m && ok; i++) { const nx = project(cur, newChecks[i], w[i]); if (normSq(nx) < 1e-9 * normSq(cur)) ok = false; else cur = normalizeSV(nx); }
     if (ok) merged = cur;

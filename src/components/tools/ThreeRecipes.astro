@@ -14,7 +14,7 @@ const PICKS = [25, 50, 75];
     </div>
     <input id={`${uid}-p`} type="range" min="0" max="100" step="1" value={P0} aria-valuetext={valueText(p)} />
     <div class="picks" role="group" aria-label="Set p to">
-      {PICKS.map((n) => <button type="button" class="pick" data-p={n} aria-pressed={String(n === P0)}>{n}%</button>)}
+      {PICKS.map((n) => <button type="button" class="pick" data-p={n} aria-pressed={n === P0 ? 'true' : 'false'}>{n}%</button>)}
     </div>
   </div>
 

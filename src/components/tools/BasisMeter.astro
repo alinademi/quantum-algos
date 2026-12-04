@@ -20,7 +20,7 @@ const bases = ['Z', 'X', 'Y'] as const;
     <fieldset>
       <legend class="label">Measure in</legend>
       <div class="chips" role="group" aria-label="Named bases">
-        {bases.map((n) => <button type="button" data-basis={n} aria-pressed={String(n === 'Z')}>{n} basis</button>)}
+        {bases.map((n) => <button type="button" data-basis={n} aria-pressed={n === 'Z' ? 'true' : 'false'}>{n} basis</button>)}
       </div>
       <div class="row">
         <label for={`${uid}-tilt`}>Tilt the axis from |0⟩</label>

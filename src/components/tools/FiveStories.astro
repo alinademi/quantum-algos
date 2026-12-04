@@ -80,7 +80,7 @@ const story0 = STORIES[0].id, shares0 = brightShares(screenTable()), v0 = streng
   class FiveStories extends HTMLElement {
     connectedCallback() {
       const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
-      const canvas = $<HTMLCanvasElement>('canvas'), readout = $('.tool-readout'), extra = $('[data-extra]');
+      const canvas = $<HTMLCanvasElement>('canvas'), readout = $('.tool-readout'), extra = $<HTMLSpanElement>('[data-extra]');
       const radios = [...this.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
       const sizeIn = $<HTMLInputElement>('[data-size]'), sizeOut = $('[data-size-out]');
       const countOut = $('[data-count]'), gotOut = $('[data-got]'), predOut = $('[data-pred]'), keepOut = $('[data-keep]');

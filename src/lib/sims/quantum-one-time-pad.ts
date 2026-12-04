@@ -13,6 +13,6 @@ return [row('Input Bloch vector',r.join(', ')),row('Encrypted Bloch vector',e.jo
 const choices=["0, 0, 0", "1, 0, 0", "-1, 0, 0"] as const;
 const starting=runMathLab(mathLab,defaults(mathLab));
 export const guess=makeGuess({
-  question:"What Bloch vector does the default encrypted qubit have without the key?",choices,answer:choices.indexOf(starting[2].value),
+  question:"What Bloch vector does the default encrypted qubit have without the key?",choices,answer:choices.findIndex(choice => choice === starting[2].value),
   why:"Averaging all four equally likely keys cancels every axis.",
 });

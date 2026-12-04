@@ -79,7 +79,8 @@ test('resonant pulse area equivalence, phase axes, Rabi oscillation and detuned 
 test('guess and malformed reader inputs', () => {
   assert.equal(guess.choices[guess.answer],'1/2');
   const start=defaults(mathLab);
-  for (const bad of [{...start,shape:'constructor'},{...start,length:'-0.5'},{...start,phase:'NaN'},{...start,detuning:'Infinity'},{...start,extra:'0'},{shape:'flat',length:'1'}])
+  const invalidValues: Record<string, string>[] = [{...start,shape:'constructor'},{...start,length:'-0.5'},{...start,phase:'NaN'},{...start,detuning:'Infinity'},{...start,extra:'0'},{shape:'flat',length:'1'}];
+  for (const bad of invalidValues)
     assert.throws(()=>runMathLab(mathLab,bad),InputError);
   assert.throws(()=>mathLab.run({...start,length:''}),InputError);
   assert.throws(()=>drivePulse('invalid' as Shape,1,0,0),InputError);

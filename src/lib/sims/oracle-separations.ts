@@ -15,6 +15,6 @@ return [row('Full rank probability',rank.toFixed(9)),row('Collision probability'
 const choices=["7", "8", "16"] as const;
 const starting=runMathLab(mathLab,defaults(mathLab));
 export const guess=makeGuess({
-  question:"For eight address bits, how many independent equations are needed?",choices,answer:choices.indexOf(starting[2].value),
+  question:"For eight address bits, how many independent equations are needed?",choices,answer:choices.findIndex(choice => choice === starting[2].value),
   why:"The orthogonal space has dimension seven.",
 });

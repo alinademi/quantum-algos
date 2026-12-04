@@ -92,6 +92,7 @@ test('lab defaults, all options and invalid inputs', () => {
   for (const flips of ['','0,1','1,1','8','-1','1.5','a','1,','1 2','100']) {
     assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),flips}),InputError);
   }
-  for (const values of [{...defaults(mathLab),scheme:'unknown'}, {scheme:'hamming',message:'1100'}])
+  const invalidValues: Record<string, string>[] = [{...defaults(mathLab),scheme:'unknown'}, {scheme:'hamming',message:'1100'}];
+  for (const values of invalidValues)
     assert.throws(()=>runMathLab(mathLab, values),InputError);
 });

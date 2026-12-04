@@ -13,6 +13,6 @@ return [row('Mean energy',(1-zz)/2+l*(1-xx)/2),row('Ground energy',0),row('Gap',
 const choices=["0", "0.5", "2"] as const;
 const starting=runMathLab(mathLab,defaults(mathLab));
 export const guess=makeGuess({
-  question:"Starting Φ+ has what energy?",choices,answer:choices.indexOf(starting[0].value),
+  question:"Starting Φ+ has what energy?",choices,answer:choices.findIndex(choice => choice === starting[0].value),
   why:"Both Pauli products have eigenvalue +1, so both penalties vanish.",
 });

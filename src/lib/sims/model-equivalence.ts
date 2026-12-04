@@ -14,6 +14,6 @@ return [row('Branch probability','0.500000000'),row('Raw zero probability',(z*z)
 const choices=["0", "0.5", "1"] as const;
 const starting=runMathLab(mathLab,defaults(mathLab));
 export const guess=makeGuess({
-  question:"For the default |+⟩ input and outcome 1, corrected zero probability is?",choices,answer:choices.indexOf(String(+starting[2].value)),
+  question:"For the default |+⟩ input and outcome 1, corrected zero probability is?",choices,answer:choices.findIndex(choice => choice === String(+starting[2].value)),
   why:"The X correction gives H|+⟩=|0⟩.",
 });

@@ -15,7 +15,7 @@ const presets = [['|0⟩', 0], ['|+⟩', 90], ['|1⟩', 180]] as const;
     <input id={`${uid}-ry`} aria-describedby={`${uid}-hint`} type="range" min="0" max="180" step="1" value="90" aria-valuetext={`90 degrees. ${words(p0)}`} />
     <div class="tool-controls" role="group" aria-label="Preset states">
       {presets.map(([name, deg]) => (
-        <button type="button" data-deg={deg} aria-pressed={String(deg === 90)}>{name}<span class="visually-hidden">, {deg} degrees</span></button>
+        <button type="button" data-deg={deg} aria-pressed={deg === 90 ? 'true' : 'false'}>{name}<span class="visually-hidden">, {deg} degrees</span></button>
       ))}
     </div>
   </div>

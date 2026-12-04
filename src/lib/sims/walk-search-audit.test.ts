@@ -51,7 +51,7 @@ test('all 28 welded settings vs full alternating cycle and shuffled tree graph',
 test('all 25 Szegedy settings and prefixes exact support via integer edge-reflection recurrence',()=>{
  for(const stay of [0,.25,.5,.75,1]){
   const P8=Array.from({length:4},(_,x)=>Array.from({length:4},(_,y)=>x===y?stay*8:(x+y)%2===1?(1-stay)*4:0));
-  let s=Array.from({length:16},(_,k)=>Math.floor(k/4)===0?1:0),den=1;
+  let s: number[]=Array.from({length:16},(_,k)=>Math.floor(k/4)===0?1:0),den=1;
   const direct=edgeWalk(stay),cols=Array.from({length:16},(_,i)=>direct.step(Array.from({length:16},(_,j)=>c(+(i===j)))));
   cols.forEach((x,i)=>cols.forEach((y,j)=>{close(inner(x,y).re,+(i===j));close(inner(x,y).im,0);}));
   const expected=[] as number[][];

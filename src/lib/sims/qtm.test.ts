@@ -42,4 +42,4 @@ test('every walk state agrees with integer numerator recurrence, including inter
  }
 });
 
-test('Guess answer matches the independent derivation',async()=>{const {guess}=await import('./qtm.ts');const assert=(await import('node:assert/strict')).default;assert.equal(guess.answer,3);});
+test('Guess answer matches the independent derivation',async()=>{const {guess}=await import('./qtm.ts');assert.equal(guess.answer,3);});

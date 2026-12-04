@@ -19,7 +19,7 @@ const presets = [
       <input id={uid} type="range" min="0" max="100" step="1" value={START} aria-valuetext={`${START}% chance of 1, ${100 - START}% chance of 0`} />
     </div>
     <div class="presets" role="group" aria-label="Example coins">
-      {presets.map((p) => <button type="button" data-k={p.k} aria-pressed={String(p.k === START)}>{p.text}</button>)}
+      {presets.map((p) => <button type="button" data-k={p.k} aria-pressed={p.k === START ? 'true' : 'false'}>{p.text}</button>)}
     </div>
   </div>
 

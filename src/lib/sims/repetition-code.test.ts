@@ -83,6 +83,7 @@ test('independently known Z1 repair and validation',()=>{
   assert.equal(rows.find(r=>r.label==='Ideal syndrome')?.value,'11');
   assert.equal(rows.find(r=>r.label==='Physical correction')?.value,'Z on q1');
   assert.equal(guess.choices[guess.answer],'Z on q1');
-  for(const input of [{...defaults(mathLab),mode:'all'},{...defaults(mathLab),start:'unknown'},{...defaults(mathLab),fault:'Y9'},{start:'0',mode:'bit'},{...defaults(mathLab),extra:'0'}])
+  const invalidValues: Record<string, string>[] = [{...defaults(mathLab),mode:'all'},{...defaults(mathLab),start:'unknown'},{...defaults(mathLab),fault:'Y9'},{start:'0',mode:'bit'},{...defaults(mathLab),extra:'0'}];
+  for (const input of invalidValues)
     assert.throws(()=>runMathLab(mathLab,input),InputError);
 });

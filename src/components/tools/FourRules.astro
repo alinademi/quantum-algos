@@ -24,7 +24,7 @@ const changes = [['none', 'No change'], ['h', 'Hadamard gate on A'], ['cnot', 'C
         <input id={`${uid}-${q}`} type="range" min="-1" max="1" step="0.01" value={Math.round(b * 100) / 100} aria-valuetext={`${amp(b)}. Qubit ${q} is ${ket(qubit(b))}.`} />
         <div class="picks" role="group" aria-label={`Preset states for qubit ${q}`}>
           {presets.map(([n, v, said]) => (
-            <button type="button" class="pick" data-b={v} aria-pressed={String(v === b)}>{n}<span class="visually-hidden">, {said}</span></button>
+            <button type="button" class="pick" data-b={v} aria-pressed={v === b ? 'true' : 'false'}>{n}<span class="visually-hidden">, {said}</span></button>
           ))}
         </div>
         <p><code data-ket>{q} = {ket(qubit(b))}</code></p>

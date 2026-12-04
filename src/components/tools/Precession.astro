@@ -24,7 +24,7 @@ const measures = [{ v: 'Z', name: '0/1' }, { v: 'X', name: 'X basis (Hadamard, t
         <div class="row"><label for={`${uid}-tilt`}>Tilt from Z toward X</label><output for={`${uid}-tilt`} data-out="tilt">{A0}°</output></div>
         <input id={`${uid}-tilt`} name="tilt" type="range" min="0" max="180" step="1" value={A0} aria-valuetext={`${A0} degrees, H along X`} />
         <div class="chips" role="group" aria-label="Named axes">
-          {presets.map((p) => <button type="button" data-tilt={p.a} aria-pressed={String(p.a === A0)}>{p.name}<span class="visually-hidden">: {p.words}</span></button>)}
+          {presets.map((p) => <button type="button" data-tilt={p.a} aria-pressed={p.a === A0 ? 'true' : 'false'}>{p.name}<span class="visually-hidden">: {p.words}</span></button>)}
         </div>
       </fieldset>
 

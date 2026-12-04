@@ -248,9 +248,9 @@ test('no signalling: not told the result, the rest shows the same odds as before
       // Without measuring qubit k: the chance of each rest string j, summed over qubit k's bit.
       const before = q.probs(Array.from({ length: N }, (_, i) => i).filter((i) => i !== k).reduce((u, i) => q.apply1(u, q.H, i, N), s));
       for (let j = 0; j < 2 ** (N - 1); j++) {
-        const want = R.reduce((t, r) => t + before[insertBit(j, k, r, N)], 0);
+        const want = R.reduce<number>((t, r) => t + before[insertBit(j, k, r, N)], 0);
         // After measuring qubit k: average over its result of the leftover's X-basis odds.
-        const got = R.reduce((t, r) => {
+        const got = R.reduce<number>((t, r) => {
           const p = branchChance(s, k, r);
           return p > 0 ? t + p * q.probs(hRest(leftover(s, k, r), N - 1))[j] : t;
         }, 0);

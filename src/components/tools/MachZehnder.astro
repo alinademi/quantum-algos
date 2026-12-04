@@ -22,7 +22,7 @@ const uid = 'mz-' + Math.random().toString(36).slice(2, 8);
     </div>
     <input id={`${uid}-phi`} type="range" min={PHASE.min} max={PHASE.max} step={PHASE.step} value={PHASE.start} aria-valuetext={valueText(PHASE.start, false)} />
     <div class="tool-controls presets" role="group" aria-label="Preset phases">
-      {PRESETS.map((d) => <button type="button" data-deg={d} aria-pressed={String(d === PHASE.start)}>{d}°</button>)}
+      {PRESETS.map((d) => <button type="button" data-deg={d} aria-pressed={d === PHASE.start ? 'true' : 'false'}>{d}°</button>)}
     </div>
   </div>
 

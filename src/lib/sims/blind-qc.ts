@@ -14,6 +14,6 @@ return [row('Sent angle (degrees)',delta),row('Compatible rotations',possible.jo
 const choices=["90", "135", "315"] as const;
 const starting=runMathLab(mathLab,defaults(mathLab));
 export const guess=makeGuess({
-  question:"What angle is sent at the default setting?",choices,answer:choices.indexOf(starting[0].value),
+  question:"What angle is sent at the default setting?",choices,answer:choices.findIndex(choice => choice === starting[0].value),
   why:"90° + 45° + 180° = 315°.",
 });

@@ -108,11 +108,11 @@ test('local bound: all 16 deterministic plans give |S| <= 2', () => {
 
 test('PR box: normalized, no signaling, CHSH value 4 (the largest any four correlators in [-1, 1] can give)', () => {
   for (const x of bits) for (const y of bits) {
-    const total = bits.reduce((t, a) => t + bits.reduce((u, b) => u + prBox(a, b, x, y), 0), 0);
+    const total = bits.reduce<number>((t, a) => t + bits.reduce<number>((u, b) => u + prBox(a, b, x, y), 0), 0);
     assert.equal(total, 1);
     // each side's answer is a fair coin, whatever the other side is asked
-    for (const a of bits) assert.equal(bits.reduce((t, b) => t + prBox(a, b, x, y), 0), 0.5);
-    for (const b of bits) assert.equal(bits.reduce((t, a) => t + prBox(a, b, x, y), 0), 0.5);
+    for (const a of bits) assert.equal(bits.reduce<number>((t, b) => t + prBox(a, b, x, y), 0), 0.5);
+    for (const b of bits) assert.equal(bits.reduce<number>((t, a) => t + prBox(a, b, x, y), 0), 0.5);
     assert.equal(prAliceMarginal(x, y), 0.5);
     // it wins every CHSH round: a XOR b = x AND y whenever its probability is positive
     for (const a of bits) for (const b of bits) if (prBox(a, b, x, y) > 0) assert.equal(a ^ b, x & y);
