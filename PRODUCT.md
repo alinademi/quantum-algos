@@ -146,7 +146,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 - Free. No accounts or backend yet. Only the chosen reading level is saved, in localStorage.
 - Stack: Astro + MDX. Labs are plain web components with TypeScript math, no React.
-- CI installs the locked dependencies with `npm ci`, then runs `npm run typecheck` (Astro and TypeScript, including tests), math tests, the build and the reference check. No deploy workflow in the repo yet. Run `npm ci && npm run typecheck` locally before shipping source changes.
+- CI installs locked dependencies with `npm ci`, then runs `npm run typecheck` (Astro and TypeScript, including tests), math tests, the site build, Chromium browser/accessibility checks at four widths and all reading levels (docs/browser-checks.md), scientific audit coverage/freshness, and the reference checks. Automated accessibility does not replace manual or native screen-reader review. Run `npm ci && npm run typecheck` locally before shipping source changes. No deploy workflow in the repo yet.
 - Mobile first. SEO, AEO and GEO matter: all reading levels stay in the HTML.
 - The home page will later become a company page; courses become secondary. Sections stay self-contained.
 
