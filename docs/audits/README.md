@@ -175,3 +175,94 @@ Additional starting evidence: [older adversarial audit](../adversarial-science-a
 Consult the latest explicit follow-up in each file; do not treat old FIX,
 HOLD or PASS headings as current without identifying the affected snapshot.
 Use issue links for live status rather than rewriting this history.
+
+## Machine-readable coverage and freshness guard (#328)
+
+[coverage.json](coverage.json) records one entry per **built** stop (actual MDX
+file with a curriculum ID). Planned stops do not need records. Its initial
+inventory is at `51bb730fb68588d5b4d268667ccbdcfc6d05e6f9`: 240 historical
+batch assignments, 100 existing individual audit issue links, no newly
+reviewed records. The historical assignments come from the pinned ranges
+above, not a guess based on which files mention an ID. Each queued link was
+matched against its existing per-stop GitHub issue at setup. This is an
+evidence inventory; GitHub Issues alone track assignment, priority, closure
+and live findings.
+
+The fingerprint is SHA-256 over the sorted input path-to-SHA-256 map. Both
+path changes and file content changes are visible. It includes:
+
+- each stop's MDX, corresponding simulator (when present), static relative
+  imports and re-exports (including literal dynamic imports), and the shared
+  scientific stop-display components declared in the checker;
+- transitive local kernels, tools and shared dependencies from those inputs,
+  associated own and grouped tests (named/imported stops), generic kernel
+  tests, declared loader/region/UI test associations and test helpers;
+- only the stop's curriculum row, its Learn more rows, corresponding source
+  metadata rows and stop-specific reference gap rows, so an unrelated planned
+  stop or source does not invalidate every stop;
+- the cited local report itself for historical/reviewed entries, and any
+  explicitly declared `extra_files` for other repo-local proof/test artifacts.
+
+Run `python3 -B scripts/check_audit_evidence.py` from the repository. CI reports
+the inventory and every changed fingerprint by kind:
+
+| Kind | Meaning | Changed inputs |
+|---|---|---|
+| `historical` | Original batch report, including its actual revision-specific findings/limits; fingerprint is the **tracking baseline**, not an assertion the report reviewed that revision. | Review-needed warning; original historical evidence remains. |
+| `queued` | Existing per-stop audit/build issue, not a review verdict. Fingerprint is a tracking baseline. | Review-needed warning; work can proceed in the existing issue. |
+| `reviewed` | Independently reviewed, pinned current evidence record. The actual report, not this marker, specifies claims, status and unresolved gates. | Review-needed CI error until an independently reviewed refresh or explicit linked handoff. |
+
+Missing, duplicate or unknown stop IDs, invalid local report links, malformed
+or duplicate queued issue URLs, inconsistent historical assignments, malformed
+revisions/fingerprints or missing tracked dependencies are CI errors. Local
+report links must identify an existing stop-related Markdown evidence file.
+Queued URLs are checked offline for shape/repository and uniqueness, **not**
+live existence, title, state or correctness of the audit. The immutable
+historical assignment index and the baseline revision describe setup
+provenance; leave them intact as records evolve.
+
+### Refresh only after review
+
+1. Read the existing evidence, pin the actual revision and identify affected
+   claims and dependencies as in the standard above. Link the relevant issue.
+   Use the checker to identify impacted stops; it does not figure out which
+   claims are false or which proofs are missing.
+2. Preserve the original report and publish a scoped, pinned follow-up
+   (normally `docs/audits/stops/<id>.md`) detailing checked claims, derivations,
+   actual tests and outstanding gates. The independent observer must review
+   the evidence **and** the candidate. Do not promote legacy evidence or
+   update a stale hash merely to turn CI green.
+3. Inspect the current inputs, e.g.
+   `python3 -B scripts/check_audit_evidence.py --snapshot cnot --report docs/audits/stops/cnot.md`.
+   This prints exact paths, individual digests and the aggregate fingerprint;
+   it never writes the manifest. Include `--extra-file path/to/artifact`
+   (repeatable) for relevant non-discovered dependencies.
+4. After review, manually update that stop's manifest entry to
+   `kind: reviewed`, `report`, full reviewed `revision` also written in the
+   report, `fingerprint`, and an optional sorted `extra_files` array. Remove the
+   old queued URL only from the record; keep the issue and evidence history.
+   For a necessary change when review cannot yet be completed, explicitly
+   record the handoff in an existing or linked scoped issue, keep the previous
+   report in the repository and use a queued record with that issue URL. Do
+   not erase a legacy assignment. Add a record for a newly built stop with its
+   actual reviewed report or existing assigned issue; do not list planned stops.
+5. Rerun the checker and `python3 -B -m unittest discover -s scripts -p test_check_audit_evidence.py`,
+   other applicable checks, and report actual results to the issue.
+
+Limitations: fingerprinting is deterministic change detection, not a proof,
+source-body verifier, release or accessibility certification. The simple
+import/test discovery covers current repository conventions; it is not a
+complete JS module parser or a proof dependency graph. Dynamic imports,
+computed references, external datasets, cross-stop scientific assumptions
+and other artifacts may need explicit dependencies. Source row hashes track
+registry changes, not later changes at remote URLs. Conservative shared-file
+and grouped-test invalidations are intentional; unrelated docs/site edits
+are not tracked. Historical and queued warnings do not block scoped work
+because the inventory is not a universal-proof requirement.
+
+Independent observer (2026-12-04, #328): confirmed the 340-record baseline,
+240 historical assignments and 100 existing queued issue links. Independently
+ran all 14 mutation tests and the actual inventory. The real pinned-tree
+claim edit marked one stop stale, shared quantum kernel edit marked 283
+dependent stops stale, and unrelated PRODUCT edit marked none. Approved
+the guard; no scientific certification.
