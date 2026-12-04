@@ -1744,7 +1744,7 @@ Rules:
 | magic | veitch-2014-magic | Full paper: resource theory of stabilizer computation | https://arxiv.org/abs/1307.7171v1 |
 | quantum-thermo | goold-2016-thermo | Section III, Example 3: Landauer's principle | https://arxiv.org/pdf/1505.07835v3#page=16 |
 | quantum-thermo | goold-2016-thermo | Section VI, Quantum thermal machines | https://arxiv.org/pdf/1505.07835v3#page=24 |
-| quantum-thermo | reeb-2014-landauer | Full paper: Landauer's principle with finite-size corrections | https://arxiv.org/abs/1306.4352 |
+| quantum-thermo | reeb-2014-landauer | Theorem 3: heat and entropy identity | https://arxiv.org/pdf/1306.4352v3#page=9 |
 | process-tomography | nielsen-2021-gst | Section 2.2, State, Process, and Measurement Tomography | https://quantum-journal.org/papers/q-2021-10-05-557/pdf/#page=9 |
 | process-tomography | greenbaum-2015-gst | Section 3.2, Quantum process tomography | https://arxiv.org/pdf/1509.02921v1#page=19 |
 | process-tomography | poyatos-1997-qpt | Full paper: two-qubit gate process tomography | https://arxiv.org/abs/quant-ph/9611013 |

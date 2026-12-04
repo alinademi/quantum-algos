@@ -16,6 +16,6 @@ const choices=["81% of the fair-bit cost", "75% of the fair-bit cost", "The same
 const biased=Object.fromEntries(runMathLab(mathLab,{T:'300',p:'0.75',n:'1'}).map(r=>[r.label,r.value]));
 const pct=Math.round(100*+biased['Heat lower bound (J)']/+biased['Fair one-bit scale kBT ln 2 (J)']);
 export const guess=makeGuess({
-  question:"A bit is 0 with chance 3/4 and the bias is known. How does its minimum reset heat compare with a fair bit at the same temperature?",choices,answer:choices.findIndex(c=>c.startsWith(pct+'%')),
-  why:"Set the initial probability of 0 to 0.75. The cost follows the entropy h₂(3/4)≈0.811, not the probability 0.75.",
+  question:"A bit is 0 with chance 3/4 and the bias is known, but there is no saved copy. How does its ideal reset heat bound compare with a fair bit at the same temperature?",choices,answer:choices.findIndex(c=>c.startsWith(pct+'%')),
+  why:"Set the initial probability of 0 to 0.75. The ideal bound follows the entropy h₂(3/4)≈0.811, not the probability 0.75.",
 });

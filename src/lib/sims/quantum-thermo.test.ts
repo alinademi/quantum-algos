@@ -21,6 +21,13 @@ test('entropy loss with natural logarithms, known SI Boltzmann constant and scal
  const h=-(.75*Math.log(.75)+.25*Math.log(.25))/Math.LN2;assert.equal(Math.round(100*h),81);
  assert.equal(guess.choices[guess.answer],'81% of the fair-bit cost');
 });
+test('already certain independent bits have exactly zero ideal heat bound at every temperature and count',()=>{
+ for(const v of all().filter(v=>v.p==='0'||v.p==='1')){
+  const r=out(v);
+  assert.equal(+r['Initial entropy (bits)'],0);
+  assert.equal(+r['Heat lower bound (J)'],0);
+ }
+});
 test('rejects settings outside the listed options',()=>{
   for(const c of mathLab.controls)assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),[c.key]:'invalid'}),InputError);
 });
