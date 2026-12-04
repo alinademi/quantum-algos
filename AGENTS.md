@@ -33,7 +33,7 @@ This is a quantum computing learning site. It is not a SimpliCity project: skip 
 
 - Commit straight to `main`. No pull requests unless asked. If the owner requests a PR, use an `issue-N-short-name` branch and one ticket per PR; review and verify before merging.
 - Small, surgical, meaningful commits: one lesson or one fix each. Never overwrite the other agent's work. Fetch and recheck the latest `main` before pushing; never force push. If the reviewed candidate changes, rerun affected checks and get observer re-review.
-- No AI author or co-author lines. Author: `alinademi <nademi@gmail.com>`. Unsigned commits (the sandbox key makes GitHub say "invalid").
+- No AI author or co-author lines. Unsigned commits (the sandbox key makes GitHub say "invalid").
 
 ## Roles
 
