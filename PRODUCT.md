@@ -97,6 +97,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 - Leftovers round: Corrected the Simon oracle claim, the scope of the random-circuit hardness theorem, and the threshold’s classical-computation assumption. Removed the questionable book download and replaced the Shor APS link with the free university copy; the reference guard rejects the APS text-mining host.
 - Leftovers round: Improved the benchmark, annealing, BQP-completeness, adversary, oracle search, model equivalence, quantumness proof, crossover and fast-forwarding explanations and source anchors. Added the missing primary-paper bibliography entries and kept the relevant reading lists within three picks.
 - Leftovers round: The limits lab computes and reports every basis probability; the XEB lab calculates every sampler score. Regression tests independently check search budgets, transfer probabilities, formatted TeX text groups, bare Greek commands and Unicode range errors.
+- Batch 13 parity (#426): bounded-error parity uses approximate degree equal to exact degree; removed an optional cheat-sheet overclaim outside lesson Scope.
 - Tail audit: Restored the free link for Reichardt’s tight adversary bound and aligned the citation with SODA 2011.
 - Tail audit: Restored Childs’s Jones polynomial section and supplemented Feynman’s Hamiltonian computer citation with Nagaj’s free local-dynamics construction.
 - Tail audit: Linked directly to de Wolf’s proof of QMA-completeness in §14.3.
