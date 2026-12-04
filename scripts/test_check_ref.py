@@ -2,6 +2,8 @@
 import importlib.util
 from pathlib import Path
 import tempfile
+import threading
+import time
 from subprocess import CompletedProcess
 import unittest
 from unittest.mock import patch
@@ -32,6 +34,30 @@ class ArxivFallback(unittest.TestCase):
         with patch.object(refs, 'get', return_value=page):
             with self.assertRaisesRegex(LookupError, 'different identifier'):
                 refs.arxiv_abstract('2001.00550')
+
+
+class CrossrefLimits(unittest.TestCase):
+    def test_doi_lookups_one_at_a_time_and_paced(self):
+        # Given several DOIs and Crossref's public pool: 5 requests/s, 1 at a time
+        md = '\n## Sources\n\n| key | year | title | doi | arxiv |\n|---|---|---|---|---|\n' + ''.join(
+            f'| k{i} | 2020 | T{i} | 10.1/{i} | - |\n' for i in range(4))
+        lock, active, peak, starts = threading.Lock(), [0], [0], []
+        def get(url):
+            with lock:
+                active[0] += 1; peak[0] = max(peak[0], active[0]); starts.append(time.monotonic())
+            time.sleep(0.02)
+            with lock: active[0] -= 1
+            return b'{"message":{"title":["T%s"],"issued":{"date-parts":[[2020]]}}}' % url[-1:].encode()
+        with tempfile.TemporaryDirectory() as d, patch.object(refs, 'get', side_effect=get), \
+                patch.object(refs, 'check_picks', return_value=[]), patch.object(refs, 'lesson_link_rows', return_value=[]), \
+                patch.object(refs, 'check_lesson_links', return_value=[]), patch.object(refs, 'check_inline_arxiv_sources', return_value=[]):
+            path = Path(d, 'references.md'); path.write_text(md)
+            # When the file is checked
+            ok = refs.check_file(str(path))
+        # Then every DOI passes, requests never overlap and start at least 0.2 s apart
+        self.assertTrue(ok)
+        self.assertEqual(peak[0], 1)
+        self.assertGreaterEqual(min(b - a for a, b in zip(starts, starts[1:])), 0.199)
 
 
 class PdfReading(unittest.TestCase):
