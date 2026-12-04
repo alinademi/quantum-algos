@@ -266,3 +266,7 @@ ran all 14 mutation tests and the actual inventory. The real pinned-tree
 claim edit marked one stop stale, shared quantum kernel edit marked 283
 dependent stops stale, and unrelated PRODUCT edit marked none. Approved
 the guard; no scientific certification.
+
+## Batch 13 candidate evidence
+
+[Batch 13: pinned reports and shared checks](batch-13.md) (#409). Awaiting independent review; coverage remains queued.
