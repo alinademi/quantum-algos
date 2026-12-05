@@ -116,6 +116,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 - Theory audit follow-up: Clarified speedup growth, oracle limitations, NP evidence, exact versus approximate degree, adversary weights and polynomial total-function limits; corrected budget and probability readouts and independent tests. Added exact historical credits and the corrected general Forrelation simulation result.
 - Batch 13 DQC1 (#428): the lab and prediction distinguish raw trace from dimension-normalized trace; both output labels and independent tests reflect the normalization.
 - Batch 01 review (#445): the complex-numbers kid level now says where the arrow picture breaks.
+- Batch 02 review (#448): the continued-fractions kid level now says where the length picture breaks.
 - Theory audit follow-up: Corrected model equivalence, BQP-completeness, DQC1, QMA, guided local Hamiltonian precision, and postselection consequences; strengthened independent gate and spectrum tests.
 - Theory audit follow-up: Qualified PH collapse and average-case sampling hardness, added dated classical algorithms, corrected the prover’s Hadamard response and adaptive hardcore bit, clarified quantum pad key costs, blind computation and verification assumptions; fixed score and lab labels.
 - Theory audit follow-up: Fixed dequantization ties and length-square Guess; qualified linear-system hardness and sampling complexity; specified noisy computation models, fast-forwarding theorem, dated fault-tolerant cost estimates and advantage validation. Corrected Hoeffding independence.
