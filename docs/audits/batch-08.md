@@ -1016,8 +1016,13 @@ Stops: adiabatic, topological-model, cv-model, deutsch, deutsch-jozsa, bernstein
 - Found two gaps, fixed on this branch:
   - P2 `simon.mdx:17`: the Scope calls Simon the seed of Shor, but the kid level did not say so, and it never said where the lock-box picture breaks. It now says "This clue idea later grew into Shor's method for factoring." and where the picture breaks, trimmed to stay within the 150-word kid limit that `algorithms-coverage.test.ts` checks.
   - P3 `hidden-shift.mdx:17`: the kid level did not say where the sliding-picture breaks. It now says so, with the rest tightened to stay within the 150-word limit.
+- Fable observer found four more this review missed; fixed on this branch:
+  - P2 `cv-model.mdx:16`: the Scope includes finite-energy limits, but the kid level never said so. It now adds "Real light has limited energy, so no squeeze is perfect".
+  - P3 `deutsch-jozsa.mdx:17`: no explicit picture break. It now says "The picture breaks here: a real machine answers one press at a time."
+  - P3 `qft.mdx:17`: the break was only implied. The last sentence now reads "The music picture breaks at the end: you hear every note, but measuring gives only one sample, not every frequency."
+  - P3 `AdiabaticPath.astro:21`: the readout said "smallest sampled probability" for a plotted ideal value, not drawn shots. It now says "smallest plotted probability".
 - Every kid level now gives a picture and says where it breaks.
 - All 11 Guess answers match their questions (adiabatic has two labs).
 - `node --test` on the lesson test files (adiabatic, topological-model, cv-model, deutsch, algorithms-fourier, algorithms-round3-b3) and the shared gate-lab-basic tests: 100 passed, 0 failed. No em dashes in the 10 lessons.
-- After the fixes: `npm test` 3,269 passed, 0 failed (including the 150-word kid limit in `algorithms-coverage.test.ts`); `npx astro build` 345 pages; both built pages show the new sentences.
+- After all fixes: `npm test` 3,269 passed, 0 failed (including the 150-word kid limit in `algorithms-coverage.test.ts`); `npx astro build` 345 pages; the built pages show the new text.
 - Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
