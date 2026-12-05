@@ -112,6 +112,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 - Gap audit follow-up: Crypto basics explains Shannon’s perfectly secret cipher key-size bound and the assumptions behind fresh pads.
 - Gap audit follow-up: Error correction names Shor’s nine-qubit construction and the Pauli-span argument at all levels.
 - Gap audit follow-up: Corrected NISQ, neutral atoms, photonics, code and entropy wording, measurement instructions, pulse and teleportation links, lower-bound credits, and computed analog and sampling Guess questions and DQI distribution. Verified Hamming, Bennett, Shor, Duchi and Shannon reading PDFs; replaced the blocked NISQ paper link with its arXiv copy.
+- Batch 13 Forrelation (#435): specify combined oracle access, repeated one-query test, and fixed-accuracy acceptance-probability estimation, not full-state simulation.
 - Theory audit follow-up: Clarified speedup growth, oracle limitations, NP evidence, exact versus approximate degree, adversary weights and polynomial total-function limits; corrected budget and probability readouts and independent tests. Added exact historical credits and the corrected general Forrelation simulation result.
 - Batch 13 DQC1 (#428): the lab and prediction distinguish raw trace from dimension-normalized trace; both output labels and independent tests reflect the normalization.
 - Theory audit follow-up: Corrected model equivalence, BQP-completeness, DQC1, QMA, guided local Hamiltonian precision, and postselection consequences; strengthened independent gate and spectrum tests.
