@@ -582,4 +582,15 @@ Stops: spectral-theorem, matrix-functions, commutators, trace, tensor-product, p
 - All 10 Guess answers match their questions.
 - `node --test` on the 10 lesson test files: 73 passed, 0 failed. No em dashes in the 10 lessons.
 - Fixed here (P3): the commutators kid level only implied where its board picture breaks (AGENTS.md asks for it). It now says the picture cannot show Y.
+
+## Independent review, part 2 of 2 (#448), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `2525980`, not the commits pinned above.
+
+Stops: modular-arithmetic, groups, gf2, continued-fractions, discrete-fourier, big-o, derivatives, calculus-odes, numerical-optimization, statistics.
+
+- Read every level, myth and answer of the 10 current lessons and rechecked each worked value and counterexample: −2 mod 5 = 3, Euclid on 48 and 18, powers of 2 mod 21 with order 6, powers of 2 mod 4, the pigeonhole order bound; Z₆ and ⟨2⟩, Z₈× = {1, 3, 5, 7} not cyclic, the 16-element Pauli group, ⟨iX⟩ and XY = iZ, YX = −iZ; the GF(2) elimination, solutions 010 and 101, null space 111; 7/3 = [2;3], −7/3 = [−3;1,2], 171/1024 = [0;5,1,84,2] with convergents 0/1, 1/5, 1/6, 85/509, 171/1024 and error 1/3072, 2/7 against 1/2, the Legendre boundary case 1/2, the 1/72 bound and 2³ mod 21 = 8; F₄ on (1, −1, 1, −1), the unnormalized counterexample and 16 against 4 multiplications; 3n + 5 ≤ 8n, the 2ⁿ/nᵏ ratio and nⁿ ≥ 2ⁿ; the x² quotient 9/2, ∇F(2,1) = (4,4), G(t,t) = 1/2; y = t² + 1, e^(−itX)|0⟩, and the e^(−it²X/2) time-dependent case; gradient steps to 1 and −6, the L-Lipschitz bound, (1 − 2η)x, D′ = 12x(x − 1)(x − 3) with D(3) = −27, the noisy-slope step to −1/4; 1/1024, L = (1/40)^(1/10) ≈ 0.6915, p-value 1/512, SE 1/√40 and the copied-bit miss on both outcomes.
+- All 10 Guess answers match their questions, including the 1/126 separation argument for continued fractions.
+- `node --test` on the 10 lesson test files: 53 passed, 0 failed. No em dashes in the 10 lessons.
+- Fixed here (P3): the continued-fractions kid level did not say where its length picture breaks (AGENTS.md asks for it). It now names negative numbers.
 - Verdict: PASS for the scoped mathematics of these 10 stops. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
