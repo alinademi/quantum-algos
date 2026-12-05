@@ -24,17 +24,29 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 - Scientific audit coverage (docs/audits/coverage.json) inventories each built stop against historical evidence or its assigned issue. CI detects invalid coverage and changed tracked inputs; historical and queued changes require review, and reviewed evidence must be refreshed after independent review or explicitly handed off. Fingerprints are not scientific or release certification.
 
+- dequantization science correction (#438): Require normalized low-rank system and a right-hand side in its column space before the efficient sampling bound. Distinguish zero solutions and input access.
+
 - Math lab announcements (#524): after Calculate or Reset, screen readers hear one plain sentence with every result label and value ("Result: label, value. …"). Nothing is announced when the page loads, and the visible result table no longer acts as a live region.
 
 - Quantum thermodynamics (#398): all reading levels and the lab distinguish an ideal reset heat bound from finite-bath erasure, and state when a retained copy changes the bound. The existing independent-bit calculator is unchanged. Exact heat-entropy identity, counterexample and source follow-up are in docs/audits/seams-information.md.
 
+- local-hamiltonian science correction (#442): State normalized guided promise, overlap and precision requirements; a guide is sufficient in the stated model, not a universal requirement.
+
 - Batch 12 scientific audit: independently derived sampling and estimation laws, optical and circuit benchmarks, oracle lower bounds and class containments with stated assumptions. Added ten computed predictions, exact forbidden-outcome handling in the RCS and optical simulators, expanded mask inputs, updated primary sources, and repaired lab readouts. Guess verdicts use a single-message status region before the answer expands. See docs/audits/batch-12.md for claim-level proofs, fixes, follow-up reference and native screen-reader verification, and certification limits.
+
+- proofs-of-quantumness science correction (#439): Distinguish individual preimages from finding a claw, idealized parity from noisy functions, and the single-challenge classical bound.
 
 - Batch 11 audit: independent finite-menu simulator checks and scoped mathematical corrections, including prediction activities, explicit output and precision conditions, updated density-matrix exponentiation evidence, and follow-up proofs of the quantum-data sample separation, DQI structured approximation and sample-based simulation lower bound. Exhaustive follow-up covers each reading level, source and curriculum claim, replaces the non-reproducible TDA gate estimate with proved graph invariants, dates the two-copy Pauli learning improvement, and repairs accessible lab readouts and Guess announcements. Evidence and certification limits are tracked in docs/audits/batch-11.md.
 
+- supremacy-arguments science correction (#444): Separate XEB score, state fidelity and total variation; clarify the assumptions of truncated ensemble hardness.
+
 - Batch 10 science audit follow-up: bounded polynomial transformations, fermion signs, energy preparation and estimation, chemistry resource assumptions, thermal states, oracle-specific solver bounds, exact interference support and independent regressions. Independent follow-up closes the learning, block/sparse solver and ODE bounds and establishes regulated scattering under explicit preparation and readout assumptions. The original corrected Liu nonnormal query bound is independently refuted by an exponential oracle lower bound; JLP continuum scaling remains conditional on unproved uniform error estimates. See docs/audits/batch-10.md for the pinned ledger, proofs and source limits.
 
+- noise-limits science correction (#443): Specify noisy random-circuit anticoncentration, fixed noise and noisy search query model; explain optimization signal and readout rounding.
+
 - Batch 09 science audit follow-up: scoped search and walk query models, exact interference support, graph lower bounds, averaged-channel simulation, original experiments and independent regressions. See docs/audits/batch-09.md for the pinned ledger and remaining dependencies.
+
+- no-fast-forwarding science correction (#440): Specify scaled query lower bound and a zero count for whole-period identity evolution; calculate exact X probabilities.
 
 - Batch 08 science audit follow-up: model-equivalence proofs, oracle and Fourier algorithms, exact measurement support, number-field and relation-lattice assumptions, current primary sources, prediction activities, and independent regressions. See docs/audits/batch-08.md for the pinned claim ledger, proofs, repairs, and explicitly unresolved dependencies.
 

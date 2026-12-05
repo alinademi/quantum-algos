@@ -1640,7 +1640,7 @@ Rules:
 | qma | dewolf-notes | Section 14.1, Quantum Merlin-Arthur (QMA) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=127 |
 | qma | watrous-2006-qcnotes | Lecture 22: Quantum proofs: QMA | https://cs.uwaterloo.ca/~watrous/QC-notes/QC-notes.22.pdf#page=6 |
 | qma | complexity-zoo | QMA: Quantum MA | https://complexityzoo.net/Complexity_Zoo:Q#qma |
-| local-hamiltonian | dewolf-notes | Section 14.3, Local Hamiltonian is QMA-complete | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=130 |
+| local-hamiltonian | dewolf-notes | Section 14.3, Local Hamiltonian is QMA-complete | https://arxiv.org/pdf/1907.09415v6#page=130 |
 | local-hamiltonian | kempe-2006-local | Full paper: complexity of the local Hamiltonian problem | https://arxiv.org/abs/quant-ph/0406180 |
 | local-hamiltonian | gharibian-2022-guided | Full paper: guided local Hamiltonian is BQP-complete | https://arxiv.org/abs/2111.09079 |
 | postbqp | aaronson-2005-postselection | Full paper: PostBQP = PP | https://arxiv.org/abs/quant-ph/0412187 |
@@ -1655,7 +1655,7 @@ Rules:
 | verification | fitzsimons-2012-verifiable | Full paper: Trap-based verification | https://arxiv.org/abs/1203.5217 |
 | dequantization | tang-2019-recommendation | Full paper: quantum-inspired recommendation algorithm | https://arxiv.org/abs/1807.04271 |
 | dequantization | chia-2022-dequantizing | Full paper: sampling framework for dequantizing QML | https://arxiv.org/abs/1910.06151 |
-| dequantization | dewolf-notes | Section 19.4.2, Some provable quantum speed-ups for optimization (dequantization) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=181 |
+| dequantization | dewolf-notes | Section 19.4.2, Some provable quantum speed-ups for optimization (dequantization) | https://arxiv.org/pdf/1907.09415v6#page=181 |
 | noise-limits | stilckfranca-2021-limitations | Full paper: limits of optimization on noisy devices | https://arxiv.org/abs/2009.05532 |
 | noise-limits | aharonov-2022-noisyrcs | Full paper: Classical noisy circuit sampling | https://arxiv.org/abs/2211.03999 |
 | noise-limits | chen-2022-nisq | Full paper: NISQ complexity under explicit noise assumptions | https://arxiv.org/abs/2210.07234 |
