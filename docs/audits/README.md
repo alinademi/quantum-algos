@@ -167,6 +167,8 @@ Ranges below refer to the pinned curriculum, not future shifted line numbers.
 | [Batch 11](batch-11.md) | 226–245 | Full current-lesson claim inventory and corrections complete; native/manual AT and canonical online-command limitations recorded; removed TDA estimate not a current theorem |
 | [Batch 12](batch-12.md) | 246–258, 264–270 | 18/20 PASS, two historical original-body access gates remain; full registry replay and native Orca scope passed |
 
+Pending independent review (not a coverage promotion): [Batch 15](batch-15.md), curriculum rows 296–305, pinned per-stop reports, repair branches and release gates.
+
 Additional starting evidence: [older adversarial audit](../adversarial-science-audit-2026-11-30.md),
 [core independent proof audit](../independent-proof-audit.md),
 [gates verification](../research/gates-verification.md),
