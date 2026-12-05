@@ -90,6 +90,26 @@ class PdfReading(unittest.TestCase):
             self.assertIn('does not show "Theorem 1"', refs.check_links([pick])[0])
 
 
+    def test_header_only_text_layer_falls_back_to_ocr(self):
+        # Given a scanned reprint whose text layer holds only its running header,
+        # when the Part is missing from that layer but shown by OCR, then the link passes.
+        pick = {'link': 'https://example.org/scan.pdf#page=5', 'stop': 'reversible',
+                'key': 'scan', 'part': 'Section 4, logical irreversibility and entropy generation'}
+        text = lambda f, page, ocr=False: 'IBM J. RES. DEVELOP.' + (' 4. Logical irreversibility and entropy generation' if ocr else '')
+        with patch.object(refs, 'get', return_value=b'%PDF'), patch.object(refs, 'pdf_page_text', side_effect=text):
+            self.assertEqual(refs.check_links([pick]), [])
+        # Given OCR does not show the Part either, then the mismatch is still reported.
+        with patch.object(refs, 'get', return_value=b'%PDF'), patch.object(
+                refs, 'pdf_page_text', side_effect=lambda f, page, ocr=False: 'IBM J. RES. DEVELOP.'):
+            self.assertIn('does not show', refs.check_links([pick])[0])
+
+    def test_forced_ocr_keeps_the_text_layer(self):
+        result = [CompletedProcess([], 0, 'HEADER', ''),
+                  CompletedProcess([], 0, b'', b''),
+                  CompletedProcess([], 0, 'Body text', '')]
+        with patch.object(refs.subprocess, 'run', side_effect=result):
+            self.assertEqual(refs.pdf_page_text('sample.pdf', '5', ocr=True), 'HEADER\nBody text')
+
 class LessonLinks(unittest.TestCase):
     def test_mdx_syntax(self):
         with tempfile.TemporaryDirectory() as tmp:
