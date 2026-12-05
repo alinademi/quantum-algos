@@ -10,3 +10,7 @@ Original `9900a05529e32cf134fd66b57f45181ec5eb1f60` (2026-12-04 Pacific); repair
 Independently enumerated all flip masks d=1,3,5,7,9 and 7 rates, 35 rational values compared exactly via cross multiplication (including p=0,.5,1); monotonic proof separate. Guess "Falls" proved. All levels and lab distinguish finite, classical majority model and real threshold. No approval: TH3 and common release gates.
 
 **Error metric:** the union bound controls the probability of at least one bad logical location. For an output distribution, the total variation distance is at most that probability and the L1 distance is at most twice that probability. For an L1 target delta use 2N p_k ≤ delta; this changes no asymptotic scaling.
+
+## 2026-12-05 proof and source follow-up
+
+[Independent proof reconstruction and remaining obligations](https://github.com/alinademi/quantum-algos/blob/e70dda085fdb34d2232638e2ae961e865c890ace/docs/audits/batch-21-proof-followup.md). Exact repaired candidate [82f5e83](https://github.com/alinademi/quantum-algos/commit/82f5e839171e778e3b55075a9a00212376bca694). H1 restores and checks both full official Kitaev editions, and P1 supplies a constructive universal distance-three threshold, recursive truncation and joint local-stochastic witness bound under the stated assumptions. Exact optimized counts and applicable common gates remain separate. The original ledger remains as historical evidence. No approval while any required gate is unresolved.
