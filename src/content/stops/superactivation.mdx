@@ -19,7 +19,7 @@ Two broken bridges each carry nothing across a river. Put them side by side and,
 
 <Depth level="student">
 
-The quantum capacity Q of a channel is the number of qubits per use it can carry with vanishing error. For ordinary channels capacities add: two channels used side by side carry the sum. Smith and Yard found, in 2008, that quantum capacity does not add. They found two channels with Q = 0 whose pair has Q above 0. This is called superactivation.
+The quantum capacity Q of a channel is the number of qubits per use it can carry with vanishing error. For independent memoryless classical stochastic channels, capacities add: two channels used side by side carry the sum. Classical capacity of quantum channels need not have this property, as Hastings showed. Smith and Yard found, in 2008, that quantum capacity does not add. They found two channels with Q = 0 whose pair has Q above 0. This is called superactivation.
 
 The two channels fail in different ways. A_e is the 50% erasure channel on four levels: the input arrives half of the time, and otherwise Bob gets a flag saying "erased". What Bob gets and what the environment gets play symmetric roles, so any capacity would let both of them hold a copy of the same quantum state. No-cloning forbids that, so Q = 0. N_H is a four-level "private Horodecki" channel. Any entanglement it leaves between the receiver and a reference is PPT, so it cannot be distilled into Bell pairs, so Q = 0, although it can send secret bits.
 
