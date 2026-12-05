@@ -1,6 +1,6 @@
 ---
 description: "Learn how joining and splitting surface-code patches measures a joint logical Pauli operator with only nearby checks, and builds logical gates."
-answer: "Lattice surgery merges two surface-code patches along an edge to measure a joint logical Pauli operator (X̄X̄ or Z̄Z̄), then splits them again. A merge or split takes about d rounds of checks for code distance d. A CNOT is built from two such joint measurements, a Z̄ measurement of an ancilla patch, and Pauli corrections. Horsman, Fowler, Devitt and Van Meter (2012) introduced it so that planar patches can interact without transversal gates and without braiding defects."
+answer: "Lattice surgery merges two surface-code patches along an edge to measure a joint logical Pauli operator (X̄X̄ or Z̄Z̄), then splits them again. In the separated layout described here, allow about d rounds of checks for each merge or split at code distance d. A CNOT is built from two such joint measurements, a Z̄ measurement of an ancilla patch, and Pauli corrections. Horsman, Fowler, Devitt and Van Meter (2012) introduced it so that planar patches can interact without transversal gates and without braiding defects."
 myth:
   claim: "Merging two patches is a two-qubit gate that keeps both logical qubits."
   truth: "A merge measures a joint operator, so it is not unitary: two logical qubits go in and one comes out. The outcome can be random. In the lab, two patches in logical |0⟩ give a random X̄X̄ outcome, and after the split they form an entangled pair."
@@ -19,7 +19,7 @@ So you lay a strip of fresh tiles between them and let the guards check across t
 
 Doing this a few times in the right order makes a gate. It uses only neighbors, and it needs no moving of floors. Older plans either ran wires between far-apart floors or slid special holes around a big floor like dancing partners. Joining and cutting replaced both.
 
-The picture breaks in three places. The guards across the strip each give a random answer, and only the combined answer means something. Each step must be repeated about as many times as the floor is wide, because guards can slip. And joining two floors makes one secret out of two, so a join alone is not a gate. It only becomes one together with the cut and the corrections that are kept in software.
+The picture breaks in three places. The guards across the strip each give a random answer, and only the combined answer means something. In this layout, allow about as many repeat checks per step as the floor is wide, because guards can slip. And joining two floors makes one secret out of two, so a join alone is not a gate. It only becomes one together with the cut and the corrections that are kept in software.
 
 </Depth>
 
