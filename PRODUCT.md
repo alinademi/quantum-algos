@@ -36,6 +36,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 - Scientific audit coverage (docs/audits/coverage.json) inventories each built stop against historical evidence or its assigned issue. CI detects invalid coverage and changed tracked inputs; historical and queued changes require review, and reviewed evidence must be refreshed after independent review or explicitly handed off. Fingerprints are not scientific or release certification.
 
+- Batch 14 observer findings (#530): local-hamiltonian and proving-advantage cover every Scope item at the kid level; postbqp, supremacy-arguments, proofs-of-quantumness and fine-print get precision fixes (PP strength in plain words, the 1 − δ fraction in Aharonov et al., an informal theorem, the lab's cost model).
+
 - Readable modular math (#529): `\bmod` and `\pmod` render "mod" as math text, so screen readers say "mod" (Orca skipped it before).
 
 - Batch 14 citation precision (#528): dequantization cites Chia–Lin–Wang as a 2018 preprint without its general theorems; verification names the LWE noise regime of Mahadev's protocol.
