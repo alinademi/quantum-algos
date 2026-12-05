@@ -44,3 +44,39 @@ Artifacts: [baseline math results](batch-14-evidence/independent-results.txt), [
 
 Review must verify actual proofs, precise theorem statements, repaired branches, full reader access and native/manual checks; invoke existing CI, not a replacement workflow. No self sign-off.
 
+
+## Re-verification under #519 and #526 (Claude, 2026-12-05)
+
+Candidate: `main` at `02db55b`. Every lesson was checked again on this revision. The ledgers above stay as history; each stop report has a dated follow-up.
+
+| Issue | Stop | Follow-up | Repairs merged | Verdict |
+|---|---|---|---|---|
+| #29 | postbqp | [follow-up](stops/postbqp.md) (branch commit `0574592`) | none | PASS, subject to the observer |
+| #31 | local-hamiltonian | [follow-up](stops/local-hamiltonian.md) (branch commit `28923da`) | #442, #527 | PASS, subject to the observer |
+| #33 | supremacy-arguments | [follow-up](stops/supremacy-arguments.md) (branch commit `8f8903f`) | #444, #527 | PASS, subject to the observer |
+| #34 | proofs-of-quantumness | [follow-up](stops/proofs-of-quantumness.md) (branch commit `41627ed`) | #439 | PASS, subject to the observer |
+| #32 | verification | [follow-up](stops/verification.md) (branch commit `dc9daf3`) | #527, #528 | PASS, subject to the observer |
+| #37 | dequantization | [follow-up](stops/dequantization.md) (branch commit `fa84d56`) | #438, #527, #528 | PASS, subject to the observer |
+| #36 | noise-limits | [follow-up](stops/noise-limits.md) (branch commit `8b9b3e1`) | #443, #527 | PASS, subject to the observer |
+| #35 | no-fast-forwarding | [follow-up](stops/no-fast-forwarding.md) (branch commit `2167650`) | #440 | PASS, subject to the observer |
+| #38 | fine-print | [follow-up](stops/fine-print.md) (branch commit `1d84850`) | none | PASS, subject to the observer |
+| #40 | proving-advantage | [follow-up](stops/proving-advantage.md) (branch commit `c367ab3`) | none | PASS, subject to the observer |
+
+**Repairs and follow-ups merged:** #438–#444 (science corrections), #527 (theorem locations of reported results), #528 (Chia–Lin–Wang as a preprint; Mahadev's LWE regime), #529 (screen readers say "mod"; found by #441), #437 ([residual results](batch-14-residuals.md): each deep result reported under the #526 rule and source-verified, the lessons' own steps proved), #523 (registry links).
+
+**Sources:** [batch 14 source manifest](batch-14-sources.md): 31 references, all fetched logged out with HTTP 200, with version, SHA-256, license and the locations checked; three CC-licensed bodies committed under [sources/410](sources/410/). Full `--links` replay: [#523 record](reference-links-523.md); its 5 environment-blocked links are not used by batch 14.
+
+**Gates on `02db55b`:**
+
+| Gate | Result |
+|---|---|
+| npm test | 3276 pass, 0 fail |
+| Build | 345 pages |
+| Type-check (`npm run typecheck`, branch CI) | pass (CI `check` job on `02db55b`) |
+| Offline reference check | 911 sources, 1693 lesson links, 0 problems |
+| Full `--links` replay | recorded under #523: 5 environment-blocked links, none used by batch 14; all 31 batch 14 bodies fetched with HTTP 200 ([manifest](batch-14-sources.md)) |
+| Independent checks (`batch-14-check-candidate.mjs`) | 157 lab settings, 86 invalid inputs, 10 Guess keys: all pass |
+| Browser (`batch-14-browser.mjs`, Chromium 158.0.8127.88, axe 4.14.1) | 80 visits, 240 depth levels, 416 controls, 157 setting combinations: 0 axe violations, 0 console errors, 0 problems ([results](batch-14-evidence/browser-final.jsonl)) |
+| Native screen reader and manual WCAG (#441) | [record](batch-14-accessibility.md): 0 problems after #529 |
+
+**Not covered:** see the [#441 record](batch-14-accessibility.md) for the accessibility limits (other screen readers and platforms, rules that need a person's judgement). No scientific claim in batch 14 is UNRESOLVED.

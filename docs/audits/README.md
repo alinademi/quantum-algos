@@ -201,7 +201,8 @@ These need re-verification before they count as complete under the new rule:
 | Every audit before 2026-12-05 | No source manifest with local bodies and checksums, and no recorded full `--links` replay on its candidate. |
 | Batches 01–12 (reviews #445–#468 closed) | Certification tickets #330, #332–#339 and #341–#343 are still blocked on recorded gates (manual and native accessibility, historical source bodies and others). |
 | Batch 13 (#409 closed; #512 closed) | #429 and #432 closed (native and manual checks recorded in batch-13.md). Closed proof follow-ups with UNRESOLVED parts: #430 (Raz–Tal Theorem 7.4 source body not obtained, no follow-up ticket yet) and #434 (#520, #521). |
-| Batches 14–18 (#410–#414, in review, no observer verdict yet) | Open linked gates, including #437, #441 (14); #475, #476 (15); #485, #487 (16); #496 (17); #502 (18). Do not close them until every lesson passes. |
+| Batch 14 (#410) | Re-verified under #519 and #526 on 2026-12-05 and closed: see [batch-14.md](batch-14.md). |
+| Batches 15–18 (#411–#414, in review, no observer verdict yet) | Open linked gates, including #475, #476 (15); #485, #487 (16); #496 (17); #502 (18). Do not close them until every lesson passes. |
 | Batches 19–20 (#415, #416, observer scoped PASS) | Open linked gates, including #510 (19) and #513–#518 (20). Do not close them until every lesson passes. |
 | Batch 21 (#417) | Reviewed FAIL; blocked. |
 | Batch 22 (#418) | Not started; the new rule applies from the start. |
@@ -230,7 +231,7 @@ Ranges below refer to the pinned curriculum, not future shifted line numbers.
 | [Batch 11](batch-11.md) | 226–245 | Full current-lesson claim inventory and corrections complete; native/manual AT and canonical online-command limitations recorded; removed TDA estimate not a current theorem |
 | [Batch 12](batch-12.md) | 246–258, 264–270 | 18/20 PASS, two historical original-body access gates remain; full registry replay and native Orca scope passed |
 | [Batch 13](batch-13.md) | 271–280 | 10 stop reports independently reviewed (#409); repairs #426, #427, #428, #431, #435; gates #429, #430, #432, #433, #434 closed (#430 and #434 with UNRESOLVED parts, see the re-verification table) |
-| [Batch 14](batch-14.md) | 281–290 | Review-only evidence; ten ledgers and six correction candidates, open proof/source/native gates; not reviewed coverage |
+| [Batch 14](batch-14.md) | 281–290 | 10 stop reports re-verified under #519 and #526 (#410); repairs #438–#444, #527, #528, #529; gates #437, #441, #523 closed |
 
 Additional starting evidence: [older adversarial audit](../adversarial-science-audit-2026-11-30.md),
 [core independent proof audit](../independent-proof-audit.md),
