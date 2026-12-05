@@ -1,0 +1,52 @@
+Replay date: 2026-12-05 Pacific. Baseline repair candidate: 82f5e839171e778e3b55075a9a00212376bca694 plus two scoped text qualifications.
+2D coordinates rank/orthogonality/boundary PASS m=1..14
+2D strip exhaustive PASS m=1..3
+BCC n=1 N=15 ranks=4,10 weights={4: 18}
+BCC n=2 N=65 ranks=16,48 weights={4: 60, 6: 20}
+BCC n=3 N=175 ranks=40,134 weights={6: 76, 4: 138}
+BCC n=4 N=369 ranks=80,288 weights={4: 264, 6: 184}
+BCC n=5 N=671 ranks=140,530 weights={4: 450, 6: 360}
+BCC finite local star representatives PASS n=1..5
+2D simulator incidence isomorphism PASS d=3
+2D simulator incidence isomorphism PASS d=5
+2D simulator incidence isomorphism PASS d=7
+Surgery geometry and ranks PASS d=3,5,...,15
+X,Z,union 19035 19035 35235
+[64]
+[624, 630]
+[160, 468, 96]
+[160, 468, 0, 96]
+[192, 546, 0, 288, 168]
+[192, 546, 288, 0, 0, 168]
+[2560, 5924, 1888, 1888, 2288, 2288, 13245]
+AGP Eq.31: MATCH
+Bacon replay gate-only
+Contracted coefficients (0..3 CNOTs): 0 0 0 2554190 
+Location triples scanned 16649480; malignant 2554190
+Bacon replay --contracted
+Contracted coefficients (0..3 CNOTs): 287460 1899918 3911460 2554190 
+Location triples scanned 58152160; malignant 8653028
+Bacon replay --full
+Contracted coefficients (0..3 CNOTs): 287460 1899918 3911460 2554190 
+Location triples scanned 276632720; malignant 16625488
+npm test: exit 0
+npx astro build: exit 0
+09:45:48 [build] ✓ Completed in 28.77s.
+09:45:48 [build] 345 page(s) built in 31.32s
+09:45:48 [build] Complete!
+npx astro check: exit 0
+Result (805 files): 
+- 0 errors
+- 0 warnings
+- 181 hints
+
+Independent existing menu/scenario checks: exit 0
+Passed 267 numeric menu rows, 128 decoder patterns, 32768 Hamming words, 2077 CSS pairs, 32 CNOT basis/branch pairs; all 10 Guess keys
+Candidate local body replay and live scoped canonical links: exit 0
+Candidate local body replay: 30 Learn more, 91 external occurrences; 121 verified source bodies; problems: []
+Candidate local body replay: 30 Learn more, 91 external occurrences; 121 verified source bodies; problems: []
+Scoped browser replay: exit 0
+Layout rows 80
+TOTAL problems 0
+Not a complete release pass: full registry live replay previously timed out; manual contrast, native assistive technology and other manual review remain pending.
+Independent reviewer /root/observer21: scientific PASS for P2a, P2b reconstructed numerical model, P4 stated circuit model, P7a and P7b ideal family; reran all counts independently. Lesson qualifications PASS. Release FAIL/HOLD; no approval.
