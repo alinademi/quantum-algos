@@ -65,3 +65,6 @@ Corrected candidate [c24869c](https://github.com/alinademi/quantum-algos/commit/
 - [Exact candidate numerical log](batch-22-numeric-followup.log): 664 menu settings plus 10 Guess checks, exit 0. Exact tree npm test exit 0 (3273 pass, 0 fail). Final build/typecheck and global reference check pending at this snapshot; earlier run results above are historical. No main changes, no coverage promotion.
 - Manual contrast/native AT deferred explicitly by owner for this follow-up. Prior automated browser results above are not asserted to be an exact-tree manual check. Independent observer passed the previously outstanding Q1b/Q1c/Q8a proof steps, conditional on the reported deep arithmetic input. Full independent final review and canonical global reference checker remain explicit gates; no self-approval or merge.
 
+### Final exact-tree independent review and gates
+
+See [observer follow-up and gate outputs](batch-22-review-followup.md): independent scientific proof/scoped source **PASS**, exact tests/build/typecheck pass, both full-network canonical checks exit 124 on the final revision (no completed output). Issue #418 and remediation #525 remain **blocked for release**. Author did not self-approve or merge. The deep arithmetic input is explicitly source-reported under #526; manual accessibility is owner-deferred.
