@@ -117,6 +117,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 - Batch 13 DQC1 (#428): the lab and prediction distinguish raw trace from dimension-normalized trace; both output labels and independent tests reflect the normalization.
 - Batch 01 review (#445): the complex-numbers kid level now says where the arrow picture breaks.
 - Batch 01 review (#446): clearer wording of the non-basis example in the linear-maps engineer level; the matrices kid level now says where its picture breaks.
+- Batch 02 review (#447): the commutators kid level now says where the board picture breaks.
 - Theory audit follow-up: Corrected model equivalence, BQP-completeness, DQC1, QMA, guided local Hamiltonian precision, and postselection consequences; strengthened independent gate and spectrum tests.
 - Theory audit follow-up: Qualified PH collapse and average-case sampling hardness, added dated classical algorithms, corrected the prover’s Hadamard response and adaptive hardcore bit, clarified quantum pad key costs, blind computation and verification assumptions; fixed score and lab labels.
 - Theory audit follow-up: Fixed dequantization ties and length-square Guess; qualified linear-system hardness and sampling complexity; specified noisy computation models, fast-forwarding theorem, dated fault-tolerant cost estimates and advantage validation. Corrected Hoeffding independence.
