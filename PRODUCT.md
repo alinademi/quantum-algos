@@ -22,6 +22,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- One-shot entropy (#473): states the compression role of smooth max-entropy with its two-sided bound (Renes and Renner 2012, Theorem 1) instead of a generic recovery promise, and separates smoothing from total protocol error.
+
 - Quantum hypothesis testing (#469): specifies finite-dimensional independent identical copies and support-projector endpoint powers in the Chernoff exponent.
 
 - One-shot entropy (#471): places the long generalized-fidelity formula in a scrollable display equation instead of overflowing the page at 320px.
