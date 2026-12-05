@@ -502,4 +502,5 @@ Stops: dirac-notation, inner-product, outer-product, matrices, linear-maps, conj
 - All 10 Guess answers match their questions.
 - `node --test` on the 10 lesson test files: 56 passed, 0 failed. No em dashes in the 10 lessons.
 - Fixed here (P3 wording): linear-maps engineer level said "give (2,0)ᵀ multiple coordinate vectors"; it now says the vector (2,0)ᵀ gets more than one coordinate vector. The mathematics was already right.
+- Observer finding, fixed here: the matrices kid level said where its picture works but not where it breaks. It now says a table cannot square a number or add a fixed amount.
 - Verdict: PASS for the scoped mathematics of these 10 stops. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
