@@ -18,3 +18,15 @@ Random Haar unitary on A=A1A2, dim d1 d2 yields E||ω_A1R−π_A1⊗ω_R||1≤sq
 Bell plus white noise eigenvalues (1+3p)/4 and (1−p)/4 triple by rank-one projector; both marginals I/2. D forward 2−S, conditional S−1, I=2−S; reverse Σ¼log₂((1/4)/λ), infinite at p=1. Partial transpose |Bell><Bell|^Γ=swap/2, antisym eigenvalue −1/2 hence mixed (1−3p)/4 and triple (1+p)/4. At .5 negative −.125 but S≈1.548795, conditional ≈.548795>0. Independent script verifies all 5 menus and invariants, exact divergent state, 9-decimal rows, invalid inputs and Guess −1.
 ## Sources/gates
 Watrous §5.2.1 PDF p273; Wilde 1106.1445v8 §11.4.2 p330; Horodecki/Oppenheim/Winter Partial Quantum Information quant-ph/0505062v1 (Nature 2005), merging definition/result; full Quantum State Merging and Negative Information quant-ph/0512247v1, theorem2 and lemma6; R. and M. Horodecki quant-ph/9607007v1 (1996) theorem1. Bodies checked, rows1676–1678 HTTP200. No P1/P2/P3 found. Browser baseline all depth/width/theme visits passed automated. #411 logs; #7/#9/#475 pending. Scientific scope supported; release HOLD, independent review required.
+
+
+## Follow-up under #519 and #526 (Claude, 2026-12-05)
+
+Candidate: `main` at `c93452b`. Lesson changes since the audited main `0c3830f`: none. Verdict: **PASS**, subject to the observer.
+
+Every ledger row above was read again against the candidate lesson, simulator and test:
+- All five rows stand; the lesson, simulator and test are unchanged since the audited main. Horodecki and Horodecki Theorem 1 (p. 6) for separable states and Horodecki, Oppenheim and Winter for the merging cost match the lesson.
+
+**Sources.** All references this lesson uses are in the [batch 15 source manifest](../batch-15-sources.md) (watrous-tqi, wilde-qit, horodecki-2005-partial, horodecki-1996-inseparability): fetched logged out, HTTP 200, version, SHA-256, license and the locations checked. The full `--links` replay is recorded under [#523](../reference-links-523.md); none of its 5 environment-blocked links is used by this lesson.
+
+**Gates on the candidate** (details in the [batch 15 index](../batch-15.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#475).
