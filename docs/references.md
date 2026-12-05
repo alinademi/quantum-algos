@@ -963,6 +963,9 @@ Rules:
 | laakkonen-2026-jones | Laakkonen et al. | 2026 | End-to-End Quantum Algorithms for the Jones Polynomial | PRX Quantum | Paper | Research | 10.1103/jgv8-l3j1 | arXiv:2503.05625 | https://arxiv.org/abs/2503.05625 | First arXiv version 2025; PRX Quantum 7, 020355 (2026) |
 
 | stamatopoulos-2024-qsp | Stamatopoulos and Zeng | 2024 | Derivative Pricing using Quantum Signal Processing | Quantum | Paper | Research | 10.22331/q-2024-04-30-1322 | arXiv:2307.14310 | https://arxiv.org/abs/2307.14310 | Section 6 and Table 1 |
+| lubotzky-1988-ramanujan | Lubotzky, Phillips and Sarnak | 1988 | Ramanujan graphs | Combinatorica | Paper | Research | 10.1007/BF02126799 | - | https://math.huji.ac.il/~alexlub/PAPERS/ramanujan%20graphs/ramanujanGraphs.pdf#page=9 | Theorem 4.1 and Eq. (1.5), proof dependency for qLDPC |
+| cleve-2016-design | Cleve et al. | 2015 | Near-linear constructions of exact unitary 2-designs | arXiv | Paper | Research | - | arXiv:1501.04592 | https://arxiv.org/abs/1501.04592v3 | QIC 16 (2016), Secs. 4 and 6, proof dependency for mitigation limits |
+
 
 ## Learn more
 
