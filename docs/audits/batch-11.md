@@ -873,3 +873,19 @@ Stops: dqi, sdp-solvers, variational, ansatz, parameter-shift, vqe, adapt-vqe, v
 - All 10 Guess answers match their questions.
 - After the fixes: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; every built page shows its new sentence. No em dashes in the 10 lessons.
 - Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+
+## Independent review, part 2 of 2 (#466), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `db6961e`, not the commits pinned above.
+
+Stops: barren-plateaus, data-encoding, quantum-kernels, qnn, quantum-generative, qpca, recommendation, tda, classical-shadows, quantum-data-advantage.
+
+- Read every level, myth and answer of the 10 current lessons, checked the kid and student levels against each Scope, and rechecked each worked value and argument: the global derivative variance 2⁻ⁿ (1/16 at n = 4) against ½ for a local Z; (1, 1) giving 11 in basis encoding and ½, ½ in one-qubit amplitude encoding; K = cos²((x − y)/2) with helper-zero chance (1 + K)/2, ½ at angles 0 and 180°; P(q1 = 1) = (1 − cos x cos θ)/2, ½ at x = 90°; P(11) = sin²(θ/2) = ¼ at 60°; eigenphases ¼ and ¾ resolved exactly by two bits at p = ¼; scores 1, 0, 1, 1 for user (1, 0) with chances ⅓ each; the unfilled triangle's zero-mode fraction ⅓ and Betti numbers 1 and 0 before and after filling; the shadow estimator mean ⅓ · 3 = 1 for Z on |0⟩; purity ½ and antisymmetric probability ¼ at p = ½.
+- Found gaps, fixed on this branch:
+  - P3, all 10 kid levels: none said explicitly where its picture breaks. Each now has one sentence saying so, within the 150-word limit; data-encoding's is limited to angle and amplitude encoding, since basis-encoded bits can be read back.
+- Fable observer found two of this review's new sentences too absolute; fixed on this branch:
+  - P3 `quantum-data-advantage.mdx:17` (kid): "cannot be copied or looked at without changing it" now reads "an unknown quantum state cannot be copied, and measuring it usually changes it."
+  - P3 `data-encoding.mdx:16` (kid): "you cannot read the numbers back out" now reads "one measurement cannot read the numbers back out; it shows only one result."
+- All 10 Guess answers match their questions.
+- After the fixes: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; every built page shows its new sentence. No em dashes in the 10 lessons.
+- Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
