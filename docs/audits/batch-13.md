@@ -40,3 +40,14 @@ Reproduce on a temporary checkout of the pinned revision: copy only the exact ch
 Offline reference structural validation on the combined candidate: 908 sources, 1692 lesson links, zero issues. Full remote metadata checker has no completed result and the four direct access failures remain (#7/#9); no reference PASS. Native AT and manual contrast remain blocked (#432); historical KSV original access is blocked (#429). IP=PSPACE is reconstructed in #23 and awaits review; #430 retains RFS and Tal Fourier-growth proof. #433 retains pointer tightness, #434 retains AQC, scattering, braid and Jones/LHES/PES proof details. No unproved theorem is certified. The optional ABK claim was removed rather than widened or passed on.
 
 Owner requested review before closure. All 10 reports and five concrete repairs are separate candidates. Batch bookkeeping is ready for review of this evidence, not its closing acceptance criterion; child tickets remain open awaiting independent review. No coverage record promoted, no main merge or PR.
+
+## Independent review, 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Verdicts are on each issue.
+
+- All 10 stop reports: PASS. Key derivations were rechecked independently (BBBV hybrid bound, parity coefficients, adversary progress bound, D = O(Q⁴) via block sensitivity and spectral sensitivity, Simon rank and collision counts, Forrelation one-query test and E Φ ≥ 2/π, DQC1 reflection trace, clock transfer, Marriott–Watrous matching probability).
+- Reproduced `node docs/audits/batch-13-check.mjs` on this branch: 108 settings, 82 invalid inputs, 10 Guess keys.
+- Repairs: #426, #428, #431, #435 PASS. #427 failed review on three wording points, was fixed by Claude and passed.
+- Not rechecked by the reviewer: the browser and link result files. They remain GPT's recorded evidence.
+- Non-blocking: the reports label their proofs P1 to P6, which reuses the severity names P1 to P3 from AGENTS.md.
+- Still open: #429, #430, #432, #433, #434. Entries in `coverage.json` stay queued; promoting them to reviewed is separate work.
