@@ -1,0 +1,11 @@
+gate-set-tomography 15 cases; Guess and malformed/missing/extra inputs verified
+randomized-benchmarking 48 cases; Guess and malformed/missing/extra inputs verified
+certification 5 cases; Guess and malformed/missing/extra inputs verified
+crypto-basics 4804 cases; Guess and malformed/missing/extra inputs verified
+teleportation 24 cases; Guess and malformed/missing/extra inputs verified
+superdense 24 cases; Guess and malformed/missing/extra inputs verified
+quantum-one-time-pad 12 cases; Guess and malformed/missing/extra inputs verified
+blind-qc 64 cases; Guess and malformed/missing/extra inputs verified
+grover-symmetric 210 cases; Guess and malformed/missing/extra inputs verified
+t1-t2 72 cases; Guess and malformed/missing/extra inputs verified
+TOTAL 5278 cases
