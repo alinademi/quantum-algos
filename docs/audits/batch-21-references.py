@@ -23,7 +23,7 @@ def job(u):
  else:
   if frag:meta='anchor='+str(bool(re.search(rb'\b(?:id|name)=["\']'+re.escape(urllib.parse.unquote(frag).encode())+rb'["\']',data)))
   title=re.search(rb'<title[^>]*>(.*?)</title>',data,re.S|re.I);meta+=' title='+ (title.group(1).decode(errors='replace').strip()[:120] if title else '')
- return {'url':u,'status':status,'returncode':p.returncode,'bytes':len(data),'file':key,'detail':meta,'stderr':p.stderr[:200]}
+ return {'url':u,'status':status,'returncode':p.returncode,'bytes':len(data),'file':key,'detail':meta,'stderr':p.stderr[:200],'sha256':hashlib.sha256(data).hexdigest()}
 with concurrent.futures.ThreadPoolExecutor(12) as pool:
  results=[]
  for r in pool.map(job,sorted(urls)):
