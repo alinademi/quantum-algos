@@ -252,7 +252,7 @@ for g in two:
 # also: SU(2)-normalized generator has nonzero trace (eigenvalues A^-1, -A^3 with A^4 != 1)
 check('normalized generator trace nonzero: A^-1 - A^3 != 0', sub(Ainv, zp(3)) != Z0)
 
-# 6. FLW B6 inputs: dims 5 and 8, multiplicities, irreducibility (commutant dim 1), infinite image.
+# 6. FLW B6 inputs: dims 5 and 8, multiplicities, irreducibility (commutant dim 1).
 def commutant_dim(Ms):
     mm_ = len(Ms[0]); nv = 4 * mm_ * mm_
     rows = []

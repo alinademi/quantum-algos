@@ -1,7 +1,8 @@
 # Exact identity check of Childs' widget coefficients via exact Gaussian-rational arithmetic.
-# Each side is a rational function of z = e^{ik} of degree <= 40 in numerator after clearing denominators
-# (Cramer's rule: n+m <= 13 equations, entries of degree <= 2 after multiplying by z). Exact equality at 80
-# distinct rational z (avoiding poles) therefore proves the identity for all z.
+# Cramer's rule: at most 14 unknowns (<= 10 vertex rows of degree <= 2 in z after multiplying by z, constant
+# channel rows), so each coefficient is a ratio of polynomials of degree <= 20. The paper's formulas are ratios of
+# Laurent polynomials with exponents in [-5, 5], so each identity clears to a polynomial identity of degree <= 32.
+# Exact equality at 80 distinct rational z (avoiding poles) therefore proves the identity for all z.
 from fractions import Fraction as F
 class G:
     __slots__=('a','b')
@@ -66,3 +67,40 @@ for q in range(2,200):
     res['27']+= (ce[1]/z2-G(1)/(G(1)+I*(cos(z,1)+cos(z,3))/den27)).iszero()
     if npts>=80: break
 print('points',npts,res)
+
+# Floating-point values at the operating momenta (the identities above are exact; these are numbers read off them).
+import cmath, math
+def csolve(V,E,terms,inc,k):
+    z=cmath.exp(1j*k); idx={v:i for i,v in enumerate(V)}; n=len(V); m=len(terms); N=n+m
+    M=[[0j]*(N+1) for _ in range(N)]; En=z+1/z
+    for a,b in E: M[idx[a]][idx[b]]+=1; M[idx[b]][idx[a]]+=1
+    for v in V: M[idx[v]][idx[v]]-=En
+    for j,t in enumerate(terms):
+        i=idx[t]; M[i][n+j]+=z
+        if j==inc: M[i][N]-=1/z
+        M[n+j][i]=1; M[n+j][n+j]=-1; M[n+j][N]=1 if j==inc else 0
+    for c in range(N):
+        p=max(range(c,N),key=lambda r:abs(M[r][c])); M[c],M[p]=M[p],M[c]
+        for r in range(N):
+            if r!=c and M[r][c]!=0:
+                f=M[r][c]/M[c][c]; M[r]=[x-f*y for x,y in zip(M[r],M[c])]
+    x=[M[i][N]/M[i][i] for i in range(N)]
+    return [c/z**2 for c in x[n:]]   # remove the e^{2ik} from attaching one edge further out
+def length(f,k,h=1e-6): return (cmath.phase(f(k+h)/f(k-h)))/(2*h)   # effective length d(arg T)/dk
+k0=-math.pi/4; k1=-3*math.pi/4; r2=math.sqrt(2); ok=True
+def chk(name,val,want,tol=1e-6):
+    global ok
+    good=abs(val-want)<tol; ok=ok and good; print(('PASS ' if good else 'FAIL ')+f'{name}: {val:.9f} (want {want:.9f})')
+T15=lambda k: csolve(Vb,Eb,['in','out'],0,k)[1]
+chk('(15) T at -pi/4', T15(k0), 1); chk('(15) length', length(T15,k0), 1)
+Tc=lambda j: (lambda k: csolve(Vc,Ec,['0i','1i','0o','1o'],0,k)[j])
+chk('(17) T00 at -pi/4', Tc(2)(k0), -1j/r2); chk('(18) T01 at -pi/4', Tc(3)(k0), -1/r2)
+chk('(19) R00', Tc(0)(k0), 0); chk('(19) R01', Tc(1)(k0), 0)
+chk('(17) length', length(Tc(2),k0), 2); chk('(18) length', length(Tc(3),k0), 2)
+Td=lambda k: csolve(Vd,Ed,['in','out','u1'],0,k)[1]
+for kk,nm in ((k0,'-pi/4'),(k1,'-3pi/4')):
+    chk(f'(26) filter |T| at {nm}', abs(Td(kk)), 1); chk(f'(26) filter length at {nm}', length(Td,kk), 2)
+T27=lambda k: csolve(Ve,Ee,['in','out'],0,k)[1]
+chk('(27) |T| at -pi/4', abs(T27(k0)), 1); chk('(27) length at -pi/4', length(T27,k0), 4*(3-2*r2))
+chk('(27) |T| at -3pi/4', abs(T27(k1)), 1); chk('(27) length at -3pi/4', length(T27,k1), 4*(3+2*r2))
+print('ALL PASS' if ok else 'SOME FAILED')
