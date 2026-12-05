@@ -1,0 +1,24 @@
+n=72 predicted k=12 ranks=30,30
+lower bound radius=5 searched nodes=171
+ witness weight 6: 0 2 18 19 22 23
+distance=6 PASS (upper witness found in 6 nodes)
+n=90 predicted k=8 ranks=41,41
+lower bound radius=9 searched nodes=29393
+ witness weight 10: 0 2 19 27 28 29 46 61 76 82
+distance=10 PASS (upper witness found in 42 nodes)
+n=108 predicted k=8 ranks=50,50
+lower bound radius=9 searched nodes=24102
+ witness weight 10: 0 1 15 22 31 39 57 80 95 96
+distance=10 PASS (upper witness found in 13279 nodes)
+n=144 predicted k=12 ranks=66,66
+lower bound radius=11 searched nodes=267229
+ witness weight 12: 0 22 23 38 39 40 105 111 114 117 120 129
+distance=12 PASS (upper witness found in 2879 nodes)
+n=288 predicted k=12 ranks=138,138
+lower bound radius=17 searched nodes=407905695
+ witness weight 18: 0 8 37 41 42 46 76 78 80 82 109 110 111 112 114 116 117 119
+distance=18 PASS (upper witness found in 18 nodes)
+n=72 predicted k=2 ranks=35,35
+lower bound radius=5 searched nodes=120
+ witness weight 6: 0 6 12 18 24 30
+distance=6 PASS (upper witness found in 6 nodes)

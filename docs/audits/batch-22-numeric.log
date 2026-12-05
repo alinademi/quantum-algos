@@ -1,0 +1,11 @@
+qldpc 6 all menus and Guess PASS
+logical-qubits 135 all menus and Guess PASS
+error-suppression 63 all menus and Guess PASS
+zne 144 all menus and Guess PASS
+pec 120 all menus and Guess PASS
+twirling 56 all menus and Guess PASS
+mitigation-limits 48 all menus and Guess PASS
+ft-algorithm-demos 20 all menus and Guess PASS
+advantage 24 all menus and Guess PASS
+mitigation-zoo 48 all menus and Guess PASS
+TOTAL 664 menus

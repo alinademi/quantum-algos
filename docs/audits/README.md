@@ -195,7 +195,7 @@ These need re-verification before they count as complete under the new rule:
 | Batches 14–18 (#410–#414, in review, no observer verdict yet) | Open linked gates, including #437, #441 (14); #475, #476 (15); #485, #487 (16); #496 (17); #502 (18). Do not close them until every lesson passes. |
 | Batches 19–20 (#415, #416, observer scoped PASS) | Open linked gates, including #510 (19) and #513–#518 (20). Do not close them until every lesson passes. |
 | Batch 21 (#417) | Reviewed FAIL; blocked. |
-| Batch 22 (#418) | Not started; the new rule applies from the start. |
+| [Batch 22](batch-22.md) (#418) | Independent FAIL; corrected candidate and detailed proof/source evidence available; blocked on unresolved construction/circuit proofs, full reference verification, manual accessibility and per-claim ledger. |
 
 ## Historical coverage index
 

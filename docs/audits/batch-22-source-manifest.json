@@ -1,0 +1,3276 @@
+{
+  "date": "2026-12-05",
+  "disposition": "Scoped HTTP retrieval and body-location ledger; not a global reference pass. Further metadata/claim-by-claim corroboration required where audit report marks unresolved. No unauthorized paper copies committed.",
+  "registry": [
+    {
+      "key": "abanin-2025-echoes",
+      "authors": "Google Quantum AI and Collaborators",
+      "year": "2025",
+      "title": "Observation of constructive interference at the edge of quantum ergodicity",
+      "venue": "Nature",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1038/s41586-025-09526-6",
+      "arxiv": "arXiv:2506.10191",
+      "url": "https://arxiv.org/abs/2506.10191",
+      "note": "arXiv title: \"Constructive interference at the edge of quantum ergodic dynamics\"",
+      "body_locations": "Introduction and experimental figures: 103-qubit second-order OTOC; tested classical methods, not complexity lower bound.",
+      "version": "v1",
+      "reader_urls": [
+        "https://arxiv.org/abs/2506.10191",
+        "https://arxiv.org/pdf/2506.10191"
+      ]
+    },
+    {
+      "key": "arute-2019-sycamore",
+      "authors": "Arute et al.",
+      "year": "2019",
+      "title": "Quantum supremacy using a programmable superconducting processor",
+      "venue": "Nature",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1038/s41586-019-1666-5",
+      "arxiv": "-",
+      "url": "https://research.google/pubs/quantum-supremacy-using-a-programmable-superconducting-processor/",
+      "note": "-",
+      "body_locations": "Primary Nature paper PDF, p. 505 and benchmark body/Fig. 4: 53 qubits, 1M samples about 200 s; classical runtime estimated.",
+      "version": "10.1038/s41586-019-1666-5",
+      "reader_urls": [
+        "https://research.google/pubs/quantum-supremacy-using-a-programmable-superconducting-processor/"
+      ]
+    },
+    {
+      "key": "bluvstein-2023-logical",
+      "authors": "Bluvstein et al.",
+      "year": "2023",
+      "title": "Logical quantum processor based on reconfigurable atom arrays",
+      "venue": "Nature",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1038/s41586-023-06927-3",
+      "arxiv": "arXiv:2312.03982",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Introduction and Fig. 5: 280 atoms, 48 logical, 228 two-qubit and 48 CCZ; detection not general correction.",
+      "version": "v1",
+      "reader_urls": [
+        "https://arxiv.org/abs/2312.03982",
+        "https://arxiv.org/pdf/2312.03982"
+      ]
+    },
+    {
+      "key": "bravyi-2024-gross",
+      "authors": "Bravyi et al.",
+      "year": "2024",
+      "title": "High-threshold and low-overhead fault-tolerant quantum memory",
+      "venue": "Nature",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1038/s41586-024-07107-7",
+      "arxiv": "arXiv:2308.07915",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Table 1 and Fig. 2: gross code and simulation; Sec. 4 Lemmas 1\u20132; Sec. 5/Table 5 check schedule; circuit-distance numerical witness remains unresolved.",
+      "version": "v2",
+      "reader_urls": [
+        "https://arxiv.org/abs/2308.07915",
+        "https://arxiv.org/pdf/2308.07915"
+      ]
+    },
+    {
+      "key": "breuckmann-2021-ldpc",
+      "authors": "Breuckmann and Eberhardt",
+      "year": "2021",
+      "title": "Quantum Low-Density Parity-Check Codes",
+      "venue": "PRX Quantum",
+      "type": "Review",
+      "level": "Graduate",
+      "doi": "10.1103/PRXQuantum.2.040101",
+      "arxiv": "arXiv:2103.06309",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Code definitions and asymptotic rate/distance review. Mathematical reconstruction Q1.",
+      "version": "v2",
+      "reader_urls": [
+        "https://arxiv.org/abs/2103.06309",
+        "https://arxiv.org/pdf/2103.06309"
+      ]
+    },
+    {
+      "key": "cai-2023-mitigation",
+      "authors": "Cai et al.",
+      "year": "2023",
+      "title": "Quantum error mitigation",
+      "venue": "Reviews of Modern Physics",
+      "type": "Review",
+      "level": "Graduate",
+      "doi": "10.1103/RevModPhys.95.045005",
+      "arxiv": "arXiv:2210.00921",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Secs. II D, III A/B/D/E/H, Appendix A2: mitigation overview and assumptions; individual theorem reconstruction Q4\u2013Q8.",
+      "version": "v3",
+      "reader_urls": [
+        "https://arxiv.org/abs/2210.00921",
+        "https://arxiv.org/pdf/2210.00921"
+      ]
+    },
+    {
+      "key": "czarnik-2021-cdr",
+      "authors": "Czarnik et al.",
+      "year": "2021",
+      "title": "Error mitigation with Clifford quantum-circuit data",
+      "venue": "Quantum",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.22331/q-2021-11-26-592",
+      "arxiv": "arXiv:2005.10189",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Appendix A and Fig. 2: affine special model; training protocol and finite shots.",
+      "version": "v3",
+      "reader_urls": [
+        "https://arxiv.org/abs/2005.10189",
+        "https://arxiv.org/pdf/2005.10189",
+        "https://quantum-journal.org/papers/q-2021-11-26-592/pdf/"
+      ]
+    },
+    {
+      "key": "dewolf-notes",
+      "authors": "de Wolf",
+      "year": "2019",
+      "title": "Quantum Computing: Lecture Notes",
+      "venue": "QuSoft, CWI and University of Amsterdam",
+      "type": "Lecture notes",
+      "level": "University",
+      "doi": "-",
+      "arxiv": "arXiv:1907.09415",
+      "url": "https://homepages.cwi.nl/~rdewolf/qcnotes.pdf",
+      "note": "-",
+      "body_locations": "arXiv v6, \u00a7\u00a77.1\u20137.2 and 11.3: Grover and query lower bound. Q9; CWI free notes copy also retrieved.",
+      "version": "v6",
+      "reader_urls": [
+        "https://arxiv.org/abs/1907.09415v6",
+        "https://arxiv.org/pdf/1907.09415v6",
+        "https://homepages.cwi.nl/~rdewolf/qcnotes.pdf"
+      ]
+    },
+    {
+      "key": "google-2024-threshold",
+      "authors": "Google Quantum AI and Collaborators et al.",
+      "year": "2024",
+      "title": "Quantum error correction below the surface code threshold",
+      "venue": "Nature",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1038/s41586-024-08449-y",
+      "arxiv": "arXiv:2408.13687",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Memory results Fig. 2: 101 physical, neural decoder p_L = 0.143 \u00b1 0.003%, \u039b = 2.14 \u00b1 0.02.",
+      "version": "v1",
+      "reader_urls": [
+        "https://arxiv.org/abs/2408.13687",
+        "https://arxiv.org/pdf/2408.13687"
+      ]
+    },
+    {
+      "key": "google-2024-willow-spec",
+      "authors": "Google Quantum AI",
+      "year": "2024",
+      "title": "Willow Spec Sheet",
+      "venue": "Google Quantum AI",
+      "type": "Report",
+      "level": "University",
+      "doi": "-",
+      "arxiv": "-",
+      "url": "https://quantumai.google/static/site-assets/downloads/willow-spec-sheet.pdf#page=1",
+      "note": "Hardware metrics, December 9, 2024.",
+      "body_locations": "PDF p. 1, benchmark row: 103 qubits, depth 40, 0.1% XEB, not a runtime lower bound.",
+      "version": "Exact publication/URL",
+      "reader_urls": [
+        "https://quantumai.google/static/site-assets/downloads/willow-spec-sheet.pdf#page=1"
+      ]
+    },
+    {
+      "key": "harrow-2017-supremacy",
+      "authors": "Harrow and Montanaro",
+      "year": "2017",
+      "title": "Quantum computational supremacy",
+      "venue": "Nature",
+      "type": "Review",
+      "level": "University",
+      "doi": "10.1038/nature23458",
+      "arxiv": "arXiv:1809.07442",
+      "url": "https://arxiv.org/abs/1809.07442",
+      "note": "-",
+      "body_locations": "Introduction: precise experimental advantage, complexity assumption distinction.",
+      "version": "v1",
+      "reader_urls": [
+        "https://arxiv.org/abs/1809.07442",
+        "https://arxiv.org/pdf/1809.07442"
+      ]
+    },
+    {
+      "key": "huggins-2021-virtual",
+      "authors": "Huggins et al.",
+      "year": "2021",
+      "title": "Virtual Distillation for Quantum Error Mitigation",
+      "venue": "Physical Review X",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1103/PhysRevX.11.041036",
+      "arxiv": "arXiv:2011.07064",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Eq. 3 and Eqs. 31\u201332: cyclic-swap expectation, ratio, finite shots.",
+      "version": "v3",
+      "reader_urls": [
+        "https://arxiv.org/abs/2011.07064",
+        "https://arxiv.org/pdf/2011.07064"
+      ]
+    },
+    {
+      "key": "kim-2023-utility",
+      "authors": "Kim et al.",
+      "year": "2023",
+      "title": "Evidence for the utility of quantum computing before fault tolerance",
+      "venue": "Nature",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1038/s41586-023-06096-3",
+      "arxiv": "-",
+      "url": "https://www.nature.com/articles/s41586-023-06096-3.pdf",
+      "note": "Open full text.",
+      "body_locations": "CC BY Nature PDF, introduction and benchmark figures: 127 Eagle, approximate classical comparison; not proved advantage.",
+      "version": "10.1038/s41586-023-06096-3",
+      "reader_urls": [
+        "https://www.nature.com/articles/s41586-023-06096-3.pdf"
+      ]
+    },
+    {
+      "key": "krantz-2019-guide",
+      "authors": "Krantz et al.",
+      "year": "2019",
+      "title": "A quantum engineer's guide to superconducting qubits",
+      "venue": "Applied Physics Reviews",
+      "type": "Review",
+      "level": "Graduate",
+      "doi": "10.1063/1.5089550",
+      "arxiv": "arXiv:1904.06560",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Sec. III E 3: transmon control and leakage.",
+      "version": "v5",
+      "reader_urls": [
+        "https://arxiv.org/abs/1904.06560",
+        "https://arxiv.org/pdf/1904.06560"
+      ]
+    },
+    {
+      "key": "larose-2024-history",
+      "authors": "LaRose",
+      "year": "2024",
+      "title": "A brief history of quantum vs classical computational advantage",
+      "venue": "arXiv",
+      "type": "Review",
+      "level": "University",
+      "doi": "-",
+      "arxiv": "arXiv:2412.14703",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Sec. 2.1: supremacy/advantage terminology and history.",
+      "version": "v3",
+      "reader_urls": [
+        "https://arxiv.org/abs/2412.14703",
+        "https://arxiv.org/pdf/2412.14703"
+      ]
+    },
+    {
+      "key": "morvan-2024-rcs",
+      "authors": "Morvan et al.",
+      "year": "2024",
+      "title": "Phase transitions in random circuit sampling",
+      "venue": "Nature",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1038/s41586-024-07998-6",
+      "arxiv": "arXiv:2304.11119",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Benchmark/phase transitions body: 67 qubits, 32 cycles; estimated simulation difficulty, noise.",
+      "version": "v2",
+      "reader_urls": [
+        "https://arxiv.org/abs/2304.11119",
+        "https://arxiv.org/pdf/2304.11119"
+      ]
+    },
+    {
+      "key": "pan-2022-sycamore",
+      "authors": "Pan, Chen and Zhang",
+      "year": "2022",
+      "title": "Solving the Sampling Problem of the Sycamore Quantum Circuits",
+      "venue": "Physical Review Letters",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1103/PhysRevLett.129.090502",
+      "arxiv": "arXiv:2111.03011",
+      "url": "https://arxiv.org/abs/2111.03011",
+      "note": "-",
+      "body_locations": "Body: 53 qubits, 20 cycles; 1M uncorrelated outputs; simulated fidelity 0.0037.",
+      "version": "v2",
+      "reader_urls": [
+        "https://arxiv.org/abs/2111.03011",
+        "https://arxiv.org/pdf/2111.03011"
+      ]
+    },
+    {
+      "key": "preskill-2012-crossroads",
+      "authors": "Preskill",
+      "year": "2012",
+      "title": "Quantum computing and the entanglement frontier",
+      "venue": "arXiv",
+      "type": "Paper",
+      "level": "University",
+      "doi": "-",
+      "arxiv": "arXiv:1203.5813",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Supremacy discussion: benchmark task distinction.",
+      "version": "v3",
+      "reader_urls": [
+        "https://arxiv.org/abs/1203.5813",
+        "https://arxiv.org/pdf/1203.5813"
+      ]
+    },
+    {
+      "key": "quek-2024-limits",
+      "authors": "Quek et al.",
+      "year": "2024",
+      "title": "Exponentially tighter bounds on limitations of quantum error mitigation",
+      "venue": "Nature Physics",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1038/s41567-024-02536-7",
+      "arxiv": "arXiv:2210.11505",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Main Theorem 1, Supplement III Theorem 4 and extensions: sample lower bound; elementary design/routing proof incomplete (Q8).",
+      "version": "v3",
+      "reader_urls": [
+        "https://arxiv.org/abs/2210.11505",
+        "https://arxiv.org/pdf/2210.11505"
+      ]
+    },
+    {
+      "key": "sedrakyan-2026-rcs",
+      "authors": "Sedrakyan et al.",
+      "year": "2026",
+      "title": "Quantum computational advantage in random-circuit sampling on IBM superconducting quantum computers",
+      "venue": "arXiv",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "-",
+      "arxiv": "arXiv:2609.28657",
+      "url": "https://arxiv.org/abs/2609.28657v3",
+      "note": "Preprint, 23 September 2026; v3 submitted 27 November 2026, manuscript dated 1 December 2026.",
+      "body_locations": "v3 received 27 Nov 2026, manuscript dated Dec 1; intro, Sec. III and Table I: 78/40, 22 s/million, proxy XEB 1.8e-4, model-specific 2.7M and 1200 year estimates.",
+      "version": "v3",
+      "reader_urls": [
+        "https://arxiv.org/abs/2609.28657v3",
+        "https://arxiv.org/pdf/2609.28657v3"
+      ]
+    },
+    {
+      "key": "takagi-2022-limits",
+      "authors": "Takagi et al.",
+      "year": "2022",
+      "title": "Fundamental limits of quantum error mitigation",
+      "venue": "npj Quantum Information",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1038/s41534-022-00618-z",
+      "arxiv": "arXiv:2109.04457",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Theorems 2\u20133 and Supplement 1: local independent noise, Q,K, bias/spread, dephasing optimum; Q8.",
+      "version": "v5",
+      "reader_urls": [
+        "https://arxiv.org/abs/2109.04457",
+        "https://arxiv.org/pdf/2109.04457"
+      ]
+    },
+    {
+      "key": "temme-2017-mitigation",
+      "authors": "Temme, Bravyi and Gambetta",
+      "year": "2017",
+      "title": "Error Mitigation for Short-Depth Quantum Circuits",
+      "venue": "Physical Review Letters",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1103/PhysRevLett.119.180509",
+      "arxiv": "arXiv:1612.02058",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Noise scale/Richardson equations and signed mixtures; Q4, Q5.",
+      "version": "v3",
+      "reader_urls": [
+        "https://arxiv.org/abs/1612.02058",
+        "https://arxiv.org/pdf/1612.02058"
+      ]
+    },
+    {
+      "key": "tindall-2024-kicked",
+      "authors": "Tindall et al.",
+      "year": "2024",
+      "title": "Efficient Tensor Network Simulation of IBM\u2019s Eagle Kicked Ising Experiment",
+      "venue": "PRX Quantum",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1103/PRXQuantum.5.010308",
+      "arxiv": "arXiv:2306.14887",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Numerical classical tensor-network results for Eagle observables, comparison precision/accuracy.",
+      "version": "v3",
+      "reader_urls": [
+        "https://arxiv.org/abs/2306.14887",
+        "https://arxiv.org/pdf/2306.14887"
+      ]
+    },
+    {
+      "key": "vandenberg-2023-pec",
+      "authors": "van den Berg et al.",
+      "year": "2023",
+      "title": "Probabilistic error cancellation with sparse Pauli\u2013Lindblad models on noisy quantum processors",
+      "venue": "Nature Physics",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1038/s41567-023-02042-2",
+      "arxiv": "arXiv:2201.09866",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Eq. 1, Supplement Eqs. S9, S22\u201323 and Figs. 2\u20134; learned sparse Pauli Lindblad inverse.",
+      "version": "v2",
+      "reader_urls": [
+        "https://arxiv.org/abs/2201.09866",
+        "https://arxiv.org/pdf/2201.09866"
+      ]
+    },
+    {
+      "key": "viola-1999-decoupling",
+      "authors": "Viola, Knill and Lloyd",
+      "year": "1999",
+      "title": "Dynamical Decoupling of Open Quantum Systems",
+      "venue": "Physical Review Letters",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1103/PhysRevLett.82.2417",
+      "arxiv": "arXiv:quant-ph/9809071",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Eqs. 3\u20135, average Hamiltonian group symmetrization.",
+      "version": "v2",
+      "reader_urls": [
+        "https://arxiv.org/abs/quant-ph/9809071",
+        "https://arxiv.org/pdf/quant-ph/9809071"
+      ]
+    },
+    {
+      "key": "wallman-2016-twirling",
+      "authors": "Wallman and Emerson",
+      "year": "2016",
+      "title": "Noise tailoring for scalable quantum computation via randomized compiling",
+      "venue": "Physical Review A",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1103/PhysRevA.94.052325",
+      "arxiv": "arXiv:1512.01098",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Eq. 3, Theorems 1\u20132: easy/hard, normalizer, gate-independent easy noise and worst-case error.",
+      "version": "v3",
+      "reader_urls": [
+        "https://arxiv.org/abs/1512.01098",
+        "https://arxiv.org/pdf/1512.01098"
+      ]
+    },
+    {
+      "key": "zhao-2024-leapfrogging",
+      "authors": "Zhao et al.",
+      "year": "2024",
+      "title": "Leapfrogging Sycamore: harnessing 1432 GPUs for 7\u00d7 faster quantum random circuit sampling",
+      "venue": "National Science Review",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1093/nsr/nwae317",
+      "arxiv": "arXiv:2406.18889",
+      "url": "https://arxiv.org/abs/2406.18889",
+      "note": "Published online 12 September 2024; 2025 issue.",
+      "body_locations": "Table 1: 3M outputs, 86.4 s, 1432 GPUs, XEB about 0.002; comparison assumptions.",
+      "version": "v1",
+      "reader_urls": [
+        "https://arxiv.org/abs/2406.18889",
+        "https://arxiv.org/pdf/2406.18889"
+      ]
+    },
+    {
+      "key": "dasu-2026-logical",
+      "authors": "Dasu et al.",
+      "year": "2026",
+      "title": "Computing with many encoded logical qubits beyond break-even",
+      "venue": "arXiv",
+      "type": "Preprint",
+      "level": "Research",
+      "doi": "-",
+      "arxiv": "arXiv:2602.22211",
+      "url": "https://arxiv.org/abs/2602.22211",
+      "note": "-",
+      "body_locations": "Fig. 4, J80,48,4, 98 physical including ancilla; conditional acceptance 0.62\u00b1.02, other QED benchmark distinct.",
+      "version": "v1",
+      "reader_urls": [
+        "https://arxiv.org/abs/2602.22211",
+        "https://arxiv.org/pdf/2602.22211"
+      ]
+    },
+    {
+      "key": "lavasani-2026-color",
+      "authors": "Lavasani et al.",
+      "year": "2026",
+      "title": "Quantum error correction well below the color code threshold",
+      "venue": "arXiv",
+      "type": "Preprint",
+      "level": "Research",
+      "doi": "-",
+      "arxiv": "arXiv:2610.24077",
+      "url": "https://arxiv.org/abs/2610.24077",
+      "note": "-",
+      "body_locations": "Table I: d=7 memory 5_{-2}^{+4}e-6; \u039b~12; d=5 two-qubit Clifford error distinction.",
+      "version": "v1",
+      "reader_urls": [
+        "https://arxiv.org/abs/2610.24077",
+        "https://arxiv.org/pdf/2610.24077"
+      ]
+    },
+    {
+      "key": "paetznick-2024-logical",
+      "authors": "Paetznick et al.",
+      "year": "2024",
+      "title": "Demonstration of logical qubits and repeated error correction with better-than-physical error rates",
+      "venue": "arXiv",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "-",
+      "arxiv": "arXiv:2404.02280",
+      "url": "https://arxiv.org/abs/2404.02280",
+      "note": "-",
+      "body_locations": "Secs. III.B.1\u20132: 30=24+6 physical, four logical, rejection-dependent 4.7\u2013800 reduction.",
+      "version": "v3",
+      "reader_urls": [
+        "https://arxiv.org/abs/2404.02280",
+        "https://arxiv.org/pdf/2404.02280"
+      ]
+    },
+    {
+      "key": "reichardt-2024-neutral",
+      "authors": "Reichardt et al.",
+      "year": "2024",
+      "title": "Fault-tolerant quantum computation with a neutral atom processor",
+      "venue": "arXiv",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "-",
+      "arxiv": "arXiv:2411.11822",
+      "url": "https://arxiv.org/abs/2411.11822",
+      "note": "-",
+      "body_locations": "Figs. 3\u20134, Table III, Appendix C: 24 entangled / 28 BV; accepted vs all-run comparison.",
+      "version": "v3",
+      "reader_urls": [
+        "https://arxiv.org/abs/2411.11822",
+        "https://arxiv.org/pdf/2411.11822"
+      ]
+    },
+    {
+      "key": "quantinuum-2026-skinny",
+      "authors": "Quantinuum",
+      "year": "2026",
+      "title": "Skinny Logic: Quantum Codes Go on a Diet",
+      "venue": "Quantinuum",
+      "type": "Report",
+      "level": "Intro",
+      "doi": "-",
+      "arxiv": "-",
+      "url": "https://www.quantinuum.com/blog/skinny-logic-quantum-codes-go-on-a-diet",
+      "note": "March 4 announcement",
+      "body_locations": "Announcement date/wording; primary Dasu paper controls technical claims.",
+      "version": "Exact publication/URL",
+      "reader_urls": [
+        "https://www.quantinuum.com/blog/skinny-logic-quantum-codes-go-on-a-diet"
+      ]
+    },
+    {
+      "key": "li-2017-zne",
+      "authors": "Li and Benjamin",
+      "year": "2017",
+      "title": "Efficient Variational Quantum Simulator Incorporating Active Error Minimization",
+      "venue": "Physical Review X",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1103/PhysRevX.7.021050",
+      "arxiv": "arXiv:1611.09301",
+      "url": "-",
+      "note": "arXiv title: \"Efficient variational quantum simulator incorporating active error minimisation\"",
+      "body_locations": "Noise stretching and active mitigation body; model assumptions.",
+      "version": "v5",
+      "reader_urls": [
+        "https://arxiv.org/abs/1611.09301",
+        "https://arxiv.org/pdf/1611.09301"
+      ]
+    },
+    {
+      "key": "motzoi-2009-drag",
+      "authors": "Motzoi et al.",
+      "year": "2009",
+      "title": "Simple Pulses for Elimination of Leakage in Weakly Nonlinear Qubits",
+      "venue": "Physical Review Letters",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1103/PhysRevLett.103.110501",
+      "arxiv": "arXiv:0901.0534",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Eqs. 4\u20136: derivative quadrature, detuning and perturbative conditions; Q3.",
+      "version": "v3",
+      "reader_urls": [
+        "https://arxiv.org/abs/0901.0534",
+        "https://arxiv.org/pdf/0901.0534"
+      ]
+    },
+    {
+      "key": "cywinski-2008-filter",
+      "authors": "Cywi\u0144ski et al.",
+      "year": "2008",
+      "title": "How to enhance dephasing time in superconducting qubits",
+      "venue": "Physical Review B",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1103/PhysRevB.77.174509",
+      "arxiv": "arXiv:0712.2225",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Secs. III\u2013IV: switching functions/filter function for stationary Gaussian noise.",
+      "version": "v2",
+      "reader_urls": [
+        "https://arxiv.org/abs/0712.2225",
+        "https://arxiv.org/pdf/0712.2225"
+      ]
+    },
+    {
+      "key": "ezzell-2023-dd",
+      "authors": "Ezzell et al.",
+      "year": "2023",
+      "title": "Dynamical decoupling for superconducting qubits: A performance survey",
+      "venue": "Physical Review Applied",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1103/PhysRevApplied.20.064027",
+      "arxiv": "arXiv:2207.03670",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Benchmark protocol/results: 60 sequences, ten families, three devices; UR/QDD and tuning.",
+      "version": "v3",
+      "reader_urls": [
+        "https://arxiv.org/abs/2207.03670",
+        "https://arxiv.org/pdf/2207.03670"
+      ]
+    },
+    {
+      "key": "postler-2022-ft",
+      "authors": "Postler et al.",
+      "year": "2022",
+      "title": "Demonstration of fault-tolerant universal quantum gate operations",
+      "venue": "Nature",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1038/s41586-022-04721-1",
+      "arxiv": "arXiv:2111.12654",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Figs. 2\u20133: logical CNOT and magic-state/T operations; not an end-to-end speedup.",
+      "version": "v3",
+      "reader_urls": [
+        "https://arxiv.org/abs/2111.12654",
+        "https://arxiv.org/pdf/2111.12654"
+      ]
+    },
+    {
+      "key": "hahn-1950-echoes",
+      "authors": "Hahn",
+      "year": "1950",
+      "title": "Spin Echoes",
+      "venue": "Physical Review",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1103/PhysRev.80.580",
+      "arxiv": "-",
+      "url": "https://www.physics.rutgers.edu/~eandrei/389/Hahn_PR80.pdf#page=2",
+      "note": "Free university-hosted original, p. 581, Sec. I.B.",
+      "body_locations": "Original scanned journal p. 581 (PDF p. 2), two RF pulses/echo. Scanned page visually inspected.",
+      "version": "10.1103/PhysRev.80.580",
+      "reader_urls": [
+        "https://www.physics.rutgers.edu/~eandrei/389/Hahn_PR80.pdf#page=2"
+      ]
+    },
+    {
+      "key": "carr-1954-purcell",
+      "authors": "Carr and Purcell",
+      "year": "1954",
+      "title": "Effects of Diffusion on Free Precession in Nuclear Magnetic Resonance Experiments",
+      "venue": "Physical Review",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1103/PhysRev.94.630",
+      "arxiv": "-",
+      "url": "https://mriquestions.com/uploads/3/4/5/7/34572113/carr_purcell_diffusion_1954_physrev.94.630.pdf#page=3",
+      "note": "Free original scan, p. 632 and Fig. 3.",
+      "body_locations": "Original journal, PDF p. 3, multiple pulse/echo treatment; scanned body, Fig. 3.",
+      "version": "10.1103/PhysRev.94.630",
+      "reader_urls": [
+        "https://mriquestions.com/uploads/3/4/5/7/34572113/carr_purcell_diffusion_1954_physrev.94.630.pdf#page=3"
+      ]
+    },
+    {
+      "key": "endo-2018-practical",
+      "authors": "Endo, Benjamin and Li",
+      "year": "2018",
+      "title": "Practical Quantum Error Mitigation for Near-Future Applications",
+      "venue": "Physical Review X",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1103/PhysRevX.8.031027",
+      "arxiv": "arXiv:1712.09271",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Exponential extrapolation and PEC method body; population mean vs finite shots.",
+      "version": "v2",
+      "reader_urls": [
+        "https://arxiv.org/abs/1712.09271",
+        "https://arxiv.org/pdf/1712.09271"
+      ]
+    },
+    {
+      "key": "kandala-2019-mitigation",
+      "authors": "Kandala et al.",
+      "year": "2019",
+      "title": "Error mitigation extends the computational reach of a noisy quantum processor",
+      "venue": "Nature",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1038/s41586-019-1040-7",
+      "arxiv": "arXiv:1805.04492",
+      "url": "-",
+      "note": "arXiv title: \"Extending the computational reach of a noisy superconducting quantum processor\"",
+      "body_locations": "Pulse-scaling and readout mitigation experiment methods; not ideal exact extrapolation.",
+      "version": "v1",
+      "reader_urls": [
+        "https://arxiv.org/abs/1805.04492",
+        "https://arxiv.org/pdf/1805.04492"
+      ]
+    },
+    {
+      "key": "giurgica-tiron-2020-zne",
+      "authors": "Giurgica-Tiron et al.",
+      "year": "2020",
+      "title": "Digital zero noise extrapolation for quantum error mitigation",
+      "venue": "2020 IEEE International Conference on Quantum Computing and Engineering (QCE)",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1109/QCE49297.2020.00045",
+      "arxiv": "arXiv:2005.10921",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Sec. II.A, digital unitary folding.",
+      "version": "v2",
+      "reader_urls": [
+        "https://arxiv.org/abs/2005.10921",
+        "https://arxiv.org/pdf/2005.10921"
+      ]
+    },
+    {
+      "key": "dankert-2009-twirl",
+      "authors": "Dankert et al.",
+      "year": "2009",
+      "title": "Exact and approximate unitary 2-designs and their application to fidelity estimation",
+      "venue": "Physical Review A",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1103/PhysRevA.80.012304",
+      "arxiv": "arXiv:quant-ph/0606161",
+      "url": "-",
+      "note": "arXiv title: \"Exact and Approximate Unitary 2-Designs: Constructions and Applications\"",
+      "body_locations": "Unitary designs/twirl body and Pauli character orthogonality derivation Q6.",
+      "version": "v2",
+      "reader_urls": [
+        "https://arxiv.org/abs/quant-ph/0606161",
+        "https://arxiv.org/pdf/quant-ph/0606161"
+      ]
+    },
+    {
+      "key": "hashim-2021-rc",
+      "authors": "Hashim et al.",
+      "year": "2021",
+      "title": "Randomized Compiling for Scalable Quantum Computing on a Noisy Superconducting Quantum Processor",
+      "venue": "Physical Review X",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1103/PhysRevX.11.041039",
+      "arxiv": "arXiv:2010.00215",
+      "url": "-",
+      "note": "arXiv title: \"Randomized compiling for scalable quantum computing on a noisy superconducting quantum processor\"",
+      "body_locations": "Secs. IV\u2013V: QFT benchmark and randomized compiling.",
+      "version": "v2",
+      "reader_urls": [
+        "https://arxiv.org/abs/2010.00215",
+        "https://arxiv.org/pdf/2010.00215"
+      ]
+    },
+    {
+      "key": "mcardle-2019-sv",
+      "authors": "McArdle, Yuan and Benjamin",
+      "year": "2019",
+      "title": "Error-Mitigated Digital Quantum Simulation",
+      "venue": "Physical Review Letters",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1103/PhysRevLett.122.180501",
+      "arxiv": "arXiv:1807.02467",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Symmetry verification and projection; not arbitrary error detection.",
+      "version": "v5",
+      "reader_urls": [
+        "https://arxiv.org/abs/1807.02467",
+        "https://arxiv.org/pdf/1807.02467"
+      ]
+    },
+    {
+      "key": "bonet-monroig-2018-sv",
+      "authors": "Bonet-Monroig et al.",
+      "year": "2018",
+      "title": "Low-cost error mitigation by symmetry verification",
+      "venue": "Physical Review A",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1103/PhysRevA.98.062339",
+      "arxiv": "arXiv:1807.10050",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Symmetry verification/postselection body, projector and assumptions.",
+      "version": "v3",
+      "reader_urls": [
+        "https://arxiv.org/abs/1807.10050",
+        "https://arxiv.org/pdf/1807.10050"
+      ]
+    },
+    {
+      "key": "koczor-2021-esd",
+      "authors": "Koczor",
+      "year": "2021",
+      "title": "Exponential Error Suppression for Near-Term Quantum Devices",
+      "venue": "Physical Review X",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1103/PhysRevX.11.031057",
+      "arxiv": "arXiv:2011.05942",
+      "url": "-",
+      "note": "-",
+      "body_locations": "Dominant eigenvector/suppression model; does not guarantee ideal eigenvector.",
+      "version": "v4",
+      "reader_urls": [
+        "https://arxiv.org/abs/2011.05942",
+        "https://arxiv.org/pdf/2011.05942"
+      ]
+    },
+    {
+      "key": "ghosh-2012-surface",
+      "authors": "Ghosh, Fowler and Geller",
+      "year": "2012",
+      "title": "Surface code with decoherence: An analysis of three superconducting architectures",
+      "venue": "Physical Review A",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1103/PhysRevA.86.062318",
+      "arxiv": "arXiv:1210.5799",
+      "url": "https://arxiv.org/abs/1210.5799",
+      "note": "Lesson cites Sec. II.C, Eq. 10 (twirled amplitude and phase damping)",
+      "body_locations": "Eq. 10, coherent errors and surface-code context.",
+      "version": "v2",
+      "reader_urls": [
+        "https://arxiv.org/abs/1210.5799",
+        "https://arxiv.org/pdf/1210.5799"
+      ]
+    },
+    {
+      "key": "bravyi-2010-tradeoffs",
+      "authors": "Bravyi, Poulin and Terhal",
+      "year": "2010",
+      "title": "Tradeoffs for Reliable Quantum Information Storage in 2D Systems",
+      "venue": "Physical Review Letters",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1103/PhysRevLett.104.050503",
+      "arxiv": "arXiv:0909.5200",
+      "url": "https://arxiv.org/abs/0909.5200",
+      "note": "Abstract: k d^2 = O(n) for local 2D codes",
+      "body_locations": "Theorem 1, cleaning/expansion proof Q1.",
+      "version": "v1",
+      "reader_urls": [
+        "https://arxiv.org/abs/0909.5200",
+        "https://arxiv.org/pdf/0909.5200"
+      ]
+    },
+    {
+      "key": "tillich-2014-hgp",
+      "authors": "Tillich and Zemor",
+      "year": "2014",
+      "title": "Quantum LDPC Codes With Positive Rate and Minimum Distance Proportional to the Square Root of the Blocklength",
+      "venue": "IEEE Transactions on Information Theory",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1109/TIT.2013.2292061",
+      "arxiv": "arXiv:0903.0566",
+      "url": "https://arxiv.org/abs/0903.0566",
+      "note": "arXiv title: \"Quantum LDPC codes with positive rate and minimum distance proportional to n^{1/2}\"",
+      "body_locations": "Theorem 1 and product construction; Q1 independently reconstructs full-rank special case.",
+      "version": "v2",
+      "reader_urls": [
+        "https://arxiv.org/abs/0903.0566",
+        "https://arxiv.org/pdf/0903.0566"
+      ]
+    },
+    {
+      "key": "rowshan-2026-bb-distance",
+      "authors": "Rowshan and Devitt",
+      "year": "2026",
+      "title": "Logical Operator Decomposition for Distance Analysis of Bivariate Bicycle Codes",
+      "venue": "arXiv",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "-",
+      "arxiv": "arXiv:2609.39395",
+      "url": "https://arxiv.org/abs/2609.39395v2",
+      "note": "Preprint v2, exact distance search.",
+      "body_locations": "arXiv v2, distance tables and logical decomposition; Q1 separate exact enumeration.",
+      "version": "v2",
+      "reader_urls": [
+        "https://arxiv.org/abs/2609.39395v2",
+        "https://arxiv.org/pdf/2609.39395v2"
+      ]
+    },
+    {
+      "key": "wang-2025-low-overhead",
+      "authors": "Wang et al.",
+      "year": "2025",
+      "title": "Demonstration of low-overhead quantum error correction codes",
+      "venue": "arXiv",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "-",
+      "arxiv": "arXiv:2505.09684",
+      "url": "https://arxiv.org/abs/2505.09684",
+      "note": "Hardware demonstration; preprint.",
+      "body_locations": "Figs. 1\u20133: distance-4 BB hardware; not gross code demonstration.",
+      "version": "v1",
+      "reader_urls": [
+        "https://arxiv.org/abs/2505.09684",
+        "https://arxiv.org/pdf/2505.09684"
+      ]
+    },
+    {
+      "key": "panteleev-2022-good",
+      "authors": "Panteleev and Kalachev",
+      "year": "2022",
+      "title": "Asymptotically good Quantum and locally testable classical LDPC codes",
+      "venue": "Proceedings of the 54th Annual ACM SIGACT Symposium on Theory of Computing",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1145/3519935.3520017",
+      "arxiv": "arXiv:2111.03654",
+      "url": "https://arxiv.org/abs/2111.03654",
+      "note": "arXiv title: \"Asymptotically Good Quantum and Locally Testable Classical LDPC Codes\"",
+      "body_locations": "Theorem 2, Proposition 1 and Lemmas 8\u201316; Q1/Q1a reconstruction except imported LPS theorem.",
+      "version": "v2",
+      "reader_urls": [
+        "https://arxiv.org/abs/2111.03654",
+        "https://arxiv.org/pdf/2111.03654"
+      ]
+    },
+    {
+      "key": "perlin-2026-ft",
+      "authors": "Perlin et al.",
+      "year": "2026",
+      "title": "Fault-Tolerant Execution of Error-Corrected Quantum Algorithms",
+      "venue": "Physical Review X",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1103/gnq3-c2df",
+      "arxiv": "arXiv:2603.04584",
+      "url": "https://arxiv.org/abs/2603.04584",
+      "note": "Phys. Rev. X 16, 041048 (19 November 2026), open access (CC BY). arXiv title: \"Fault-tolerant execution of error-corrected quantum algorithms\"",
+      "body_locations": "Body and Appendix A: 97 physical / 12 logical, 16-T inferred error, QAOA/HHL toy and four-point HHL comparison.",
+      "version": "v2",
+      "reader_urls": [
+        "https://arxiv.org/abs/2603.04584",
+        "https://arxiv.org/pdf/2603.04584"
+      ]
+    },
+    {
+      "key": "he-2025-iceberg",
+      "authors": "He et al.",
+      "year": "2025",
+      "title": "Performance of quantum approximate optimization with quantum error detection",
+      "venue": "Communications Physics",
+      "type": "Paper",
+      "level": "Research",
+      "doi": "10.1038/s42005-025-02136-8",
+      "arxiv": "arXiv:2409.12104",
+      "url": "https://arxiv.org/abs/2409.12104",
+      "note": "arXiv title: \"Performance of Quantum Approximate Optimization with Quantum Error Detection\"",
+      "body_locations": "Fig. 2 and extrapolation discussion: up to 20 logical QAOA and detection.",
+      "version": "v3",
+      "reader_urls": [
+        "https://arxiv.org/abs/2409.12104",
+        "https://arxiv.org/pdf/2409.12104"
+      ]
+    },
+    {
+      "key": "yoder-2025-gross",
+      "authors": "Yoder et al.",
+      "year": "2025",
+      "title": "Tour de gross: A modular quantum computer based on bivariate bicycle codes",
+      "venue": "arXiv (preprint)",
+      "type": "Preprint",
+      "level": "Research",
+      "doi": "-",
+      "arxiv": "arXiv:2506.03094",
+      "url": "https://arxiv.org/abs/2506.03094",
+      "note": "Fault-tolerant logical instruction set for the gross and two-gross codes, circuit-noise simulation only; v1 3 Jun 2025",
+      "body_locations": "Abstract and resource table: logical instruction set estimates/simulations, not experimental gross-code run.",
+      "version": "v1",
+      "reader_urls": [
+        "https://arxiv.org/abs/2506.03094",
+        "https://arxiv.org/pdf/2506.03094"
+      ]
+    }
+  ],
+  "urls": [
+    {
+      "url": "https://arxiv.org/abs/0712.2225",
+      "status": "200 https://arxiv.org/abs/0712.2225",
+      "returncode": 0,
+      "bytes": 42601,
+      "file": "c4ea49e88730db",
+      "detail": " title=[0712.2225] How to Enhance Dephasing Time in Superconducting Qubits",
+      "stderr": "",
+      "sha256": "90afd107c823d9ca5fef61bacf8d9e0ad85f46343ad7bb94a8bef8617be3abbf",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/c4ea49e88730db",
+      "registry_keys": [
+        "cywinski-2008-filter"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Secs. III\u2013IV: switching functions/filter function for stationary Gaussian noise."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/0901.0534",
+      "status": "200 https://arxiv.org/abs/0901.0534",
+      "returncode": 0,
+      "bytes": 42664,
+      "file": "e020b409406d11",
+      "detail": " title=[0901.0534] Simple pulses for elimination of leakage in weakly nonlinear qubits",
+      "stderr": "",
+      "sha256": "3a59c87478a47da72dbb21ff2c59a2a0f510ee9014dc60ade87d730d6245ea10",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/e020b409406d11",
+      "registry_keys": [
+        "motzoi-2009-drag"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Eqs. 4\u20136: derivative quadrature, detuning and perturbative conditions; Q3."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/0903.0566",
+      "status": "200 https://arxiv.org/abs/0903.0566",
+      "returncode": 0,
+      "bytes": 41407,
+      "file": "542a1b6ac97bee",
+      "detail": " title=[0903.0566] Quantum LDPC codes with positive rate and minimum distance proportional to n^{1/2}",
+      "stderr": "",
+      "sha256": "a1e94b05ffc27e18ce3a47a2332c002120f595c3bcc8e847c145a7b082b10902",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/542a1b6ac97bee",
+      "registry_keys": [
+        "tillich-2014-hgp"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Theorem 1 and product construction; Q1 independently reconstructs full-rank special case."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/0909.5200",
+      "status": "200 https://arxiv.org/abs/0909.5200",
+      "returncode": 0,
+      "bytes": 40737,
+      "file": "a68e7037c148f9",
+      "detail": " title=[0909.5200] Tradeoffs for reliable quantum information storage in 2D systems",
+      "stderr": "",
+      "sha256": "c4d19a07b23e33fabfc44aac0f5b9bbcb40a0d0995ee432969dac35a1ef4b0ca",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/a68e7037c148f9",
+      "registry_keys": [
+        "bravyi-2010-tradeoffs"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v1",
+      "checked_locations": [
+        "Theorem 1, cleaning/expansion proof Q1."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/1203.5813",
+      "status": "200 https://arxiv.org/abs/1203.5813",
+      "returncode": 0,
+      "bytes": 41117,
+      "file": "35b2c4c3d30282",
+      "detail": " title=[1203.5813] Quantum computing and the entanglement frontier",
+      "stderr": "",
+      "sha256": "594c1f06780dc51528bc87b0fd4c7b92037c5d2c1c05db20a85415078d252565",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/35b2c4c3d30282",
+      "registry_keys": [
+        "preskill-2012-crossroads"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Supremacy discussion: benchmark task distinction."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/1210.5799",
+      "status": "200 https://arxiv.org/abs/1210.5799",
+      "returncode": 0,
+      "bytes": 42597,
+      "file": "c047e64d131bb0",
+      "detail": " title=[1210.5799] Surface code with decoherence: An analysis of three superconducting architectures",
+      "stderr": "",
+      "sha256": "8476b078a20a97871f24b44a567f5bff431b8866c5f28db55561e940523bb5d2",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/c047e64d131bb0",
+      "registry_keys": [
+        "ghosh-2012-surface"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Eq. 10, coherent errors and surface-code context."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/1512.01098",
+      "status": "200 https://arxiv.org/abs/1512.01098",
+      "returncode": 0,
+      "bytes": 43722,
+      "file": "019bf73183e06c",
+      "detail": " title=[1512.01098] Noise tailoring for scalable quantum computation via randomized compiling",
+      "stderr": "",
+      "sha256": "06dfed0e0df464e097f8f1b23104a0aa906517b8568117fbe329eebdaa25da86",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/019bf73183e06c",
+      "registry_keys": [
+        "wallman-2016-twirling"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Eq. 3, Theorems 1\u20132: easy/hard, normalizer, gate-independent easy noise and worst-case error."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/1611.09301",
+      "status": "200 https://arxiv.org/abs/1611.09301",
+      "returncode": 0,
+      "bytes": 41607,
+      "file": "48b1b3f93db9ee",
+      "detail": " title=[1611.09301] Efficient variational quantum simulator incorporating active error minimisation",
+      "stderr": "",
+      "sha256": "d0cf69db56126e8b6b0e8a9dca6d8db322b0a26610c32350160803c2d9d99dd9",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/48b1b3f93db9ee",
+      "registry_keys": [
+        "li-2017-zne"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v5",
+      "checked_locations": [
+        "Noise stretching and active mitigation body; model assumptions."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/1612.02058",
+      "status": "200 https://arxiv.org/abs/1612.02058",
+      "returncode": 0,
+      "bytes": 43423,
+      "file": "932b8a9502d74f",
+      "detail": " title=[1612.02058] Error mitigation for short-depth quantum circuits",
+      "stderr": "",
+      "sha256": "a75443186e22b8531926b139fdb88ec93af29f1a3c5153548ffe0977196ab4aa",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/932b8a9502d74f",
+      "registry_keys": [
+        "temme-2017-mitigation"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Noise scale/Richardson equations and signed mixtures; Q4, Q5."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/1712.09271",
+      "status": "200 https://arxiv.org/abs/1712.09271",
+      "returncode": 0,
+      "bytes": 43013,
+      "file": "897a780e2fbdc3",
+      "detail": " title=[1712.09271] Practical Quantum Error Mitigation for Near-Future Applications",
+      "stderr": "",
+      "sha256": "25ffd6c977d92c4d33e4cf081697337a8d763505c00bb5d5bbdc801dd960ba0b",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/897a780e2fbdc3",
+      "registry_keys": [
+        "endo-2018-practical"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Exponential extrapolation and PEC method body; population mean vs finite shots."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/1805.04492",
+      "status": "200 https://arxiv.org/abs/1805.04492",
+      "returncode": 0,
+      "bytes": 44651,
+      "file": "baa76d9eb99f23",
+      "detail": " title=[1805.04492] Extending the computational reach of a noisy superconducting quantum processor",
+      "stderr": "",
+      "sha256": "39f2a0a0b2d454e68c72b2dd253d293a4bb9243f0a0eaab74f69b3be196cf0c2",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/baa76d9eb99f23",
+      "registry_keys": [
+        "kandala-2019-mitigation"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v1",
+      "checked_locations": [
+        "Pulse-scaling and readout mitigation experiment methods; not ideal exact extrapolation."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/1807.02467",
+      "status": "200 https://arxiv.org/abs/1807.02467",
+      "returncode": 0,
+      "bytes": 40473,
+      "file": "1413ef0226368a",
+      "detail": " title=[1807.02467] Error-mitigated digital quantum simulation",
+      "stderr": "",
+      "sha256": "85b34d8558499899e252644623de19a7d39401877d86b1528067573c2a749a79",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/1413ef0226368a",
+      "registry_keys": [
+        "mcardle-2019-sv"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v5",
+      "checked_locations": [
+        "Symmetry verification and projection; not arbitrary error detection."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/1807.10050",
+      "status": "200 https://arxiv.org/abs/1807.10050",
+      "returncode": 0,
+      "bytes": 41790,
+      "file": "b92c545b3c936e",
+      "detail": " title=[1807.10050] Low-cost error mitigation by symmetry verification",
+      "stderr": "",
+      "sha256": "f7fbcb4c074aa64c0ccc01a200fd29f3af924729469aa7b81c9526ac88a43e26",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/b92c545b3c936e",
+      "registry_keys": [
+        "bonet-monroig-2018-sv"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Symmetry verification/postselection body, projector and assumptions."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/1809.07442",
+      "status": "200 https://arxiv.org/abs/1809.07442",
+      "returncode": 0,
+      "bytes": 40064,
+      "file": "16e8c173b62369",
+      "detail": " title=[1809.07442] Quantum Computational Supremacy",
+      "stderr": "",
+      "sha256": "c4a211b91da02423a9dd5c96d3486723d7de20944ef7f4d9b93ad44c2f84db5f",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/16e8c173b62369",
+      "registry_keys": [
+        "harrow-2017-supremacy"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v1",
+      "checked_locations": [
+        "Introduction: precise experimental advantage, complexity assumption distinction."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/1904.06560",
+      "status": "200 https://arxiv.org/abs/1904.06560",
+      "returncode": 0,
+      "bytes": 42471,
+      "file": "d176866d2f5559",
+      "detail": " title=[1904.06560] A Quantum Engineer&#39;s Guide to Superconducting Qubits",
+      "stderr": "",
+      "sha256": "a4ec4413bae2289b84a4e97c9c7c1d83e0bd7e78d4ed979925981771ff022a2e",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/d176866d2f5559",
+      "registry_keys": [
+        "krantz-2019-guide"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v5",
+      "checked_locations": [
+        "Sec. III E 3: transmon control and leakage."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/1907.09415v6",
+      "status": "200 https://arxiv.org/abs/1907.09415v6",
+      "returncode": 0,
+      "bytes": 41059,
+      "file": "3b7213c776a99e",
+      "detail": " title=[1907.09415v6] Quantum Computing: Lecture Notes",
+      "stderr": "",
+      "sha256": "6a4fb8a4d22c2c2f3a68e8d82fa48e760bc653796f37998a11d6c565ece4c9cd",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/3b7213c776a99e",
+      "registry_keys": [
+        "dewolf-notes"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v6",
+      "checked_locations": [
+        "arXiv v6, \u00a7\u00a77.1\u20137.2 and 11.3: Grover and query lower bound. Q9; CWI free notes copy also retrieved."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2005.10189",
+      "status": "200 https://arxiv.org/abs/2005.10189",
+      "returncode": 0,
+      "bytes": 41848,
+      "file": "5c92ff3d0dfd27",
+      "detail": " title=[2005.10189] Error mitigation with Clifford quantum-circuit data",
+      "stderr": "",
+      "sha256": "8b72b3319b80d6b4fef35d9e8e7f64be4b38a08b4b87f060606390199831290d",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/5c92ff3d0dfd27",
+      "registry_keys": [
+        "czarnik-2021-cdr"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Appendix A and Fig. 2: affine special model; training protocol and finite shots."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2005.10921",
+      "status": "200 https://arxiv.org/abs/2005.10921",
+      "returncode": 0,
+      "bytes": 41808,
+      "file": "358a3b946df0ea",
+      "detail": " title=[2005.10921] Digital zero noise extrapolation for quantum error mitigation",
+      "stderr": "",
+      "sha256": "394b0e453517a2a2bb1a07c03706ba7a9508a63da60df10e9972c135425f3c11",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/358a3b946df0ea",
+      "registry_keys": [
+        "giurgica-tiron-2020-zne"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Sec. II.A, digital unitary folding."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2010.00215",
+      "status": "200 https://arxiv.org/abs/2010.00215",
+      "returncode": 0,
+      "bytes": 45772,
+      "file": "76ac3204847570",
+      "detail": " title=[2010.00215] Randomized compiling for scalable quantum computing on a noisy superconducting quantum processor",
+      "stderr": "",
+      "sha256": "5cf0af94f0754b26bb5b1e9aac1ef0054e66cfefe9f5f6899c50d71f55b4f426",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/76ac3204847570",
+      "registry_keys": [
+        "hashim-2021-rc"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Secs. IV\u2013V: QFT benchmark and randomized compiling."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2011.05942",
+      "status": "200 https://arxiv.org/abs/2011.05942",
+      "returncode": 0,
+      "bytes": 44137,
+      "file": "22f8b1c301ebbb",
+      "detail": " title=[2011.05942] Exponential Error Suppression for Near-Term Quantum Devices",
+      "stderr": "",
+      "sha256": "b916a55c607e7951b63a3c50b09933c6cd84fc34f538ba14367a26674543a65d",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/22f8b1c301ebbb",
+      "registry_keys": [
+        "koczor-2021-esd"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v4",
+      "checked_locations": [
+        "Dominant eigenvector/suppression model; does not guarantee ideal eigenvector."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2011.07064",
+      "status": "200 https://arxiv.org/abs/2011.07064",
+      "returncode": 0,
+      "bytes": 43415,
+      "file": "56416214146fd7",
+      "detail": " title=[2011.07064] Virtual Distillation for Quantum Error Mitigation",
+      "stderr": "",
+      "sha256": "65a0d99cb6e38dc1f30e511c612da258cf99bf7bd411c4cc7a11f3492afadaee",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/56416214146fd7",
+      "registry_keys": [
+        "huggins-2021-virtual"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Eq. 3 and Eqs. 31\u201332: cyclic-swap expectation, ratio, finite shots."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2103.06309",
+      "status": "200 https://arxiv.org/abs/2103.06309",
+      "returncode": 0,
+      "bytes": 40051,
+      "file": "f0d4f722287bbe",
+      "detail": " title=[2103.06309] Quantum Low-Density Parity-Check Codes",
+      "stderr": "",
+      "sha256": "9d16533a4f1dad56aafeb9b4dc0a0a9df1eeb81a81e2336ededcf2a3c1d020c6",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/f0d4f722287bbe",
+      "registry_keys": [
+        "breuckmann-2021-ldpc"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Code definitions and asymptotic rate/distance review. Mathematical reconstruction Q1."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2109.04457",
+      "status": "200 https://arxiv.org/abs/2109.04457",
+      "returncode": 0,
+      "bytes": 42979,
+      "file": "08154358fc0f2a",
+      "detail": " title=[2109.04457] Fundamental limits of quantum error mitigation",
+      "stderr": "",
+      "sha256": "848bef76ad2bcd77f5e102e3a1bb4b6f79d9349d2e9d8d33edc849793fc9f967",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/08154358fc0f2a",
+      "registry_keys": [
+        "takagi-2022-limits"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v5",
+      "checked_locations": [
+        "Theorems 2\u20133 and Supplement 1: local independent noise, Q,K, bias/spread, dephasing optimum; Q8."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2111.03011",
+      "status": "200 https://arxiv.org/abs/2111.03011",
+      "returncode": 0,
+      "bytes": 44263,
+      "file": "ea15dc69f3dd59",
+      "detail": " title=[2111.03011] Solving the sampling problem of the Sycamore quantum circuits",
+      "stderr": "",
+      "sha256": "b914ab148417de9034fa11e82879300dfba6cdf02cbd4389a47d73c6459b0cf2",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/ea15dc69f3dd59",
+      "registry_keys": [
+        "pan-2022-sycamore"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Body: 53 qubits, 20 cycles; 1M uncorrelated outputs; simulated fidelity 0.0037."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2111.03654",
+      "status": "200 https://arxiv.org/abs/2111.03654",
+      "returncode": 0,
+      "bytes": 40836,
+      "file": "4a0763f84c4b21",
+      "detail": " title=[2111.03654] Asymptotically Good Quantum and Locally Testable Classical LDPC Codes",
+      "stderr": "",
+      "sha256": "ea5e0b676b57ac80e8f1c8d5a869a0b7cb6b7710a8066f77a24331718fdc530d",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/4a0763f84c4b21",
+      "registry_keys": [
+        "panteleev-2022-good"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Theorem 2, Proposition 1 and Lemmas 8\u201316; Q1/Q1a reconstruction except imported LPS theorem."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2111.12654",
+      "status": "200 https://arxiv.org/abs/2111.12654",
+      "returncode": 0,
+      "bytes": 44606,
+      "file": "b6213e7b05bc0a",
+      "detail": " title=[2111.12654] Demonstration of fault-tolerant universal quantum gate operations",
+      "stderr": "",
+      "sha256": "24a438cc148ab8af2f2a6820dddb9b649a7870d16da40c14dcaccb49c80dc39c",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/b6213e7b05bc0a",
+      "registry_keys": [
+        "postler-2022-ft"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Figs. 2\u20133: logical CNOT and magic-state/T operations; not an end-to-end speedup."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2201.09866",
+      "status": "200 https://arxiv.org/abs/2201.09866",
+      "returncode": 0,
+      "bytes": 41285,
+      "file": "4cb2990c769684",
+      "detail": " title=[2201.09866] Probabilistic error cancellation with sparse Pauli-Lindblad models on noisy quantum processors",
+      "stderr": "",
+      "sha256": "f314b3a7b793194282487e330a3f750128fe30576a5279d1296055f10d43af98",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/4cb2990c769684",
+      "registry_keys": [
+        "vandenberg-2023-pec"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Eq. 1, Supplement Eqs. S9, S22\u201323 and Figs. 2\u20134; learned sparse Pauli Lindblad inverse."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2207.03670",
+      "status": "200 https://arxiv.org/abs/2207.03670",
+      "returncode": 0,
+      "bytes": 43769,
+      "file": "791f42b570c4b1",
+      "detail": " title=[2207.03670] Dynamical decoupling for superconducting qubits: a performance survey",
+      "stderr": "",
+      "sha256": "ccd4c6a2020cbe4683a351abd4796b53a87d5e97c3fc8ba1a0d5fb3b3494ee5f",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/791f42b570c4b1",
+      "registry_keys": [
+        "ezzell-2023-dd"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Benchmark protocol/results: 60 sequences, ten families, three devices; UR/QDD and tuning."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2210.00921",
+      "status": "200 https://arxiv.org/abs/2210.00921",
+      "returncode": 0,
+      "bytes": 41717,
+      "file": "92dc64cdce40d9",
+      "detail": " title=[2210.00921] Quantum Error Mitigation",
+      "stderr": "",
+      "sha256": "ae57cd294616d8e794a87db03ca098f0c661bcc76299da77cafd220dcca7fe78",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/92dc64cdce40d9",
+      "registry_keys": [
+        "cai-2023-mitigation"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Secs. II D, III A/B/D/E/H, Appendix A2: mitigation overview and assumptions; individual theorem reconstruction Q4\u2013Q8."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2210.11505",
+      "status": "200 https://arxiv.org/abs/2210.11505",
+      "returncode": 0,
+      "bytes": 43781,
+      "file": "c918a368fe5b95",
+      "detail": " title=[2210.11505] Exponentially tighter bounds on limitations of quantum error mitigation",
+      "stderr": "",
+      "sha256": "db495d5b51f0b4f402e41eff76fbc90e0849123af2b0bd51b798567ea7d1a276",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/c918a368fe5b95",
+      "registry_keys": [
+        "quek-2024-limits"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Main Theorem 1, Supplement III Theorem 4 and extensions: sample lower bound; elementary design/routing proof incomplete (Q8)."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2304.11119",
+      "status": "200 https://arxiv.org/abs/2304.11119",
+      "returncode": 0,
+      "bytes": 75609,
+      "file": "3c643532263a61",
+      "detail": " title=[2304.11119] Phase transition in Random Circuit Sampling",
+      "stderr": "",
+      "sha256": "f8c1f7a9763a4f1df1a982f13c06c74efdfc585a9d7c00aff5a3fee644a9bf94",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/3c643532263a61",
+      "registry_keys": [
+        "morvan-2024-rcs"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Benchmark/phase transitions body: 67 qubits, 32 cycles; estimated simulation difficulty, noise."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2306.14887",
+      "status": "200 https://arxiv.org/abs/2306.14887",
+      "returncode": 0,
+      "bytes": 43763,
+      "file": "6b2503850e027d",
+      "detail": " title=[2306.14887] Efficient tensor network simulation of IBM&#39;s Eagle kicked Ising experiment",
+      "stderr": "",
+      "sha256": "344817727bd222175bbf1cae51d2c261891ca2fd98d78c09eb7c4224565684bc",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/6b2503850e027d",
+      "registry_keys": [
+        "tindall-2024-kicked"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Numerical classical tensor-network results for Eagle observables, comparison precision/accuracy."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2308.07915",
+      "status": "200 https://arxiv.org/abs/2308.07915",
+      "returncode": 0,
+      "bytes": 44557,
+      "file": "f7b1fd71cc5ac4",
+      "detail": " title=[2308.07915] High-threshold and low-overhead fault-tolerant quantum memory",
+      "stderr": "",
+      "sha256": "2e959f44e6317f903cc39f1a5cf382a30c119eacf7c4f04d26cc9fc87a852838",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/f7b1fd71cc5ac4",
+      "registry_keys": [
+        "bravyi-2024-gross"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Table 1 and Fig. 2: gross code and simulation; Sec. 4 Lemmas 1\u20132; Sec. 5/Table 5 check schedule; circuit-distance numerical witness remains unresolved."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2312.03982",
+      "status": "200 https://arxiv.org/abs/2312.03982",
+      "returncode": 0,
+      "bytes": 50993,
+      "file": "8ea0a903f4cad3",
+      "detail": " title=[2312.03982] Logical quantum processor based on reconfigurable atom arrays",
+      "stderr": "",
+      "sha256": "fb5061b051263d42b45292a55db7046453241032b03436c0ae126b355f3aa3ef",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/8ea0a903f4cad3",
+      "registry_keys": [
+        "bluvstein-2023-logical"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v1",
+      "checked_locations": [
+        "Introduction and Fig. 5: 280 atoms, 48 logical, 228 two-qubit and 48 CCZ; detection not general correction."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2404.02280",
+      "status": "200 https://arxiv.org/abs/2404.02280",
+      "returncode": 0,
+      "bytes": 48464,
+      "file": "678be14d4303ad",
+      "detail": " title=[2404.02280] Demonstration of logical qubits and repeated error correction with better-than-physical error rates",
+      "stderr": "",
+      "sha256": "6937123177014e692207bdf43b85e90124fb0300098ac53544fa8a3f952eb7ec",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/678be14d4303ad",
+      "registry_keys": [
+        "paetznick-2024-logical"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Secs. III.B.1\u20132: 30=24+6 physical, four logical, rejection-dependent 4.7\u2013800 reduction."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2406.18889",
+      "status": "200 https://arxiv.org/abs/2406.18889",
+      "returncode": 0,
+      "bytes": 42495,
+      "file": "d4359838fa9d13",
+      "detail": " title=[2406.18889] Leapfrogging Sycamore: Harnessing 1432 GPUs for 7$\\times$ Faster Quantum Random Circuit Sampling",
+      "stderr": "",
+      "sha256": "917f20d657430ae5d514cf67bf0be1c660f24b59a1e3750b027185960e734118",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/d4359838fa9d13",
+      "registry_keys": [
+        "zhao-2024-leapfrogging"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v1",
+      "checked_locations": [
+        "Table 1: 3M outputs, 86.4 s, 1432 GPUs, XEB about 0.002; comparison assumptions."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2408.13687",
+      "status": "200 https://arxiv.org/abs/2408.13687",
+      "returncode": 0,
+      "bytes": 88750,
+      "file": "278ac81f69dd9e",
+      "detail": " title=[2408.13687] Quantum error correction below the surface code threshold",
+      "stderr": "",
+      "sha256": "d78c6031bc043e00d777d8eeb3cfb888dd90411c904cd6deeb2b9c4e12686dd2",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/278ac81f69dd9e",
+      "registry_keys": [
+        "google-2024-threshold"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v1",
+      "checked_locations": [
+        "Memory results Fig. 2: 101 physical, neural decoder p_L = 0.143 \u00b1 0.003%, \u039b = 2.14 \u00b1 0.02."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2409.12104",
+      "status": "200 https://arxiv.org/abs/2409.12104",
+      "returncode": 0,
+      "bytes": 43856,
+      "file": "69c74c39b7496f",
+      "detail": " title=[2409.12104] Performance of Quantum Approximate Optimization with Quantum Error Detection",
+      "stderr": "",
+      "sha256": "9ac8c5302f406959458b06725bf0119d143a7cf248479b876f58d5efccccbae7",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/69c74c39b7496f",
+      "registry_keys": [
+        "he-2025-iceberg"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Fig. 2 and extrapolation discussion: up to 20 logical QAOA and detection."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2411.11822",
+      "status": "200 https://arxiv.org/abs/2411.11822",
+      "returncode": 0,
+      "bytes": 53296,
+      "file": "3b7924e661143b",
+      "detail": " title=[2411.11822] Fault-tolerant quantum computation with a neutral atom processor",
+      "stderr": "",
+      "sha256": "c64bdfb3b24a61a0289ba5d90e7c4ef4f29095abf22195e343edcc59ac29988f",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/3b7924e661143b",
+      "registry_keys": [
+        "reichardt-2024-neutral"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Figs. 3\u20134, Table III, Appendix C: 24 entangled / 28 BV; accepted vs all-run comparison."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2412.14703",
+      "status": "200 https://arxiv.org/abs/2412.14703",
+      "returncode": 0,
+      "bytes": 40782,
+      "file": "6439efad479242",
+      "detail": " title=[2412.14703] A brief history of quantum vs classical computational advantage",
+      "stderr": "",
+      "sha256": "2405e74f21471435b596346199fe903a582234d57a5ed280fd2ca36ee648ed2c",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/6439efad479242",
+      "registry_keys": [
+        "larose-2024-history"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Sec. 2.1: supremacy/advantage terminology and history."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2505.09684",
+      "status": "200 https://arxiv.org/abs/2505.09684",
+      "returncode": 0,
+      "bytes": 48968,
+      "file": "9b3da47bb70f4a",
+      "detail": " title=[2505.09684] Demonstration of low-overhead quantum error correction codes",
+      "stderr": "",
+      "sha256": "4b84d3d2c4db50e9ef077109d5de8224c07537bf1386bdb2d4419420d21448f8",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/9b3da47bb70f4a",
+      "registry_keys": [
+        "wang-2025-low-overhead"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v1",
+      "checked_locations": [
+        "Figs. 1\u20133: distance-4 BB hardware; not gross code demonstration."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2506.03094",
+      "status": "200 https://arxiv.org/abs/2506.03094",
+      "returncode": 0,
+      "bytes": 40127,
+      "file": "ac9af0a6cc4463",
+      "detail": " title=[2506.03094] Tour de gross: A modular quantum computer based on bivariate bicycle codes",
+      "stderr": "",
+      "sha256": "cad23c97df6d35cd0555b07e218370dabb517cb6bc025e454cb9b0b6167ec5d3",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/ac9af0a6cc4463",
+      "registry_keys": [
+        "yoder-2025-gross"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v1",
+      "checked_locations": [
+        "Abstract and resource table: logical instruction set estimates/simulations, not experimental gross-code run."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2506.10191",
+      "status": "200 https://arxiv.org/abs/2506.10191",
+      "returncode": 0,
+      "bytes": 90651,
+      "file": "75430b29015412",
+      "detail": " title=[2506.10191] Constructive interference at the edge of quantum ergodic dynamics",
+      "stderr": "",
+      "sha256": "64a8ec12c43f1b70f9eab98437e89a58d131e30db7a0b138ba821e445eb39a56",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/75430b29015412",
+      "registry_keys": [
+        "abanin-2025-echoes"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v1",
+      "checked_locations": [
+        "Introduction and experimental figures: 103-qubit second-order OTOC; tested classical methods, not complexity lower bound."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2602.22211",
+      "status": "200 https://arxiv.org/abs/2602.22211",
+      "returncode": 0,
+      "bytes": 48713,
+      "file": "3287c981a2ea4d",
+      "detail": " title=[2602.22211] Computing with many encoded logical qubits beyond break-even",
+      "stderr": "",
+      "sha256": "f90eab9530bf53dbd04f5a3b2ab16fb52d0389227c6d73676eb6fba54700ebc5",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/3287c981a2ea4d",
+      "registry_keys": [
+        "dasu-2026-logical"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v1",
+      "checked_locations": [
+        "Fig. 4, J80,48,4, 98 physical including ancilla; conditional acceptance 0.62\u00b1.02, other QED benchmark distinct."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2603.04584",
+      "status": "200 https://arxiv.org/abs/2603.04584",
+      "returncode": 0,
+      "bytes": 45294,
+      "file": "02ec665d868c87",
+      "detail": " title=[2603.04584] Fault-tolerant execution of error-corrected quantum algorithms",
+      "stderr": "",
+      "sha256": "94fa0cfe05c27cb487c3942dc75f0df34de8164a6813f0521e73ed76f41d3f4c",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/02ec665d868c87",
+      "registry_keys": [
+        "perlin-2026-ft"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Body and Appendix A: 97 physical / 12 logical, 16-T inferred error, QAOA/HHL toy and four-point HHL comparison."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.28657v3",
+      "status": "200 https://arxiv.org/abs/2609.28657v3",
+      "returncode": 0,
+      "bytes": 42042,
+      "file": "120e8484090e32",
+      "detail": " title=[2609.28657v3] Quantum computational advantage in random-circuit sampling on IBM superconducting quantum computers",
+      "stderr": "",
+      "sha256": "93c2af6a5e8256af8c03af07d42a39a6c2740c50433b6d3d5feaab64365bf24e",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/120e8484090e32",
+      "registry_keys": [
+        "sedrakyan-2026-rcs"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "v3 received 27 Nov 2026, manuscript dated Dec 1; intro, Sec. III and Table I: 78/40, 22 s/million, proxy XEB 1.8e-4, model-specific 2.7M and 1200 year estimates."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.39395v2",
+      "status": "200 https://arxiv.org/abs/2609.39395v2",
+      "returncode": 0,
+      "bytes": 42182,
+      "file": "e222f16501aba1",
+      "detail": " title=[2609.39395v2] Logical Operator Decomposition for Distance Analysis of Bivariate Bicycle Codes",
+      "stderr": "",
+      "sha256": "601bc04abbb07a9dd9b5ef4ef9cac69ed77b11fc206a3e70f49f9c883f89dda4",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/e222f16501aba1",
+      "registry_keys": [
+        "rowshan-2026-bb-distance"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "arXiv v2, distance tables and logical decomposition; Q1 separate exact enumeration."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.24077",
+      "status": "200 https://arxiv.org/abs/2610.24077",
+      "returncode": 0,
+      "bytes": 44571,
+      "file": "001a5579b408f9",
+      "detail": " title=[2610.24077] Quantum error correction well below the color code threshold",
+      "stderr": "",
+      "sha256": "39e39f8013b870258e58ea3701a1769f9852e3bdad390b95e994816548462903",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/001a5579b408f9",
+      "registry_keys": [
+        "lavasani-2026-color"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v1",
+      "checked_locations": [
+        "Table I: d=7 memory 5_{-2}^{+4}e-6; \u039b~12; d=5 two-qubit Clifford error distinction."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/quant-ph/0606161",
+      "status": "200 https://arxiv.org/abs/quant-ph/0606161",
+      "returncode": 0,
+      "bytes": 41005,
+      "file": "243e08521fb6cc",
+      "detail": " title=[quant-ph/0606161] Exact and Approximate Unitary 2-Designs: Constructions and Applications",
+      "stderr": "",
+      "sha256": "ed661faf63a46e6afe7009ff40c53fb58c4fe34f4c669b9c440754af49937876",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/243e08521fb6cc",
+      "registry_keys": [
+        "dankert-2009-twirl"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Unitary designs/twirl body and Pauli character orthogonality derivation Q6."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/quant-ph/9809071",
+      "status": "200 https://arxiv.org/abs/quant-ph/9809071",
+      "returncode": 0,
+      "bytes": 39942,
+      "file": "0ab754b9011d66",
+      "detail": " title=[quant-ph/9809071] Dynamical Decoupling of Open Quantum Systems",
+      "stderr": "",
+      "sha256": "a41626c518dda68f920dfd029117abbfef32280f5c9ae177b907788d37ac2672",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/0ab754b9011d66",
+      "registry_keys": [
+        "viola-1999-decoupling"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Eqs. 3\u20135, average Hamiltonian group symmetrization."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/0712.2225",
+      "status": "200 https://arxiv.org/pdf/0712.2225",
+      "returncode": 0,
+      "bytes": 445481,
+      "file": "b5e2a3a7bb1df4",
+      "detail": "PDF pages=12",
+      "stderr": "",
+      "sha256": "e855ea861258c7372062f8c0ec395b873a84c0fc00b0add8ef5ec65dc362d9b5",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/b5e2a3a7bb1df4",
+      "registry_keys": [
+        "cywinski-2008-filter"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Secs. III\u2013IV: switching functions/filter function for stationary Gaussian noise."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/0901.0534",
+      "status": "200 https://arxiv.org/pdf/0901.0534",
+      "returncode": 0,
+      "bytes": 232513,
+      "file": "15cc7151f02bef",
+      "detail": "PDF pages=4",
+      "stderr": "",
+      "sha256": "9a88f90c4e000e1a7a878ade24c98d47fd7096ecd5c6b6d57d3e444419e9988e",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/15cc7151f02bef",
+      "registry_keys": [
+        "motzoi-2009-drag"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Eqs. 4\u20136: derivative quadrature, detuning and perturbative conditions; Q3."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/0903.0566",
+      "status": "200 https://arxiv.org/pdf/0903.0566",
+      "returncode": 0,
+      "bytes": 585750,
+      "file": "8a047f2c06da2f",
+      "detail": "PDF pages=21",
+      "stderr": "",
+      "sha256": "2b6b9e7541b358420c6d0e5120dea7c5314e4109453da6fa8a16e34c9a7522ea",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/8a047f2c06da2f",
+      "registry_keys": [
+        "tillich-2014-hgp"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Theorem 1 and product construction; Q1 independently reconstructs full-rank special case."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/0909.5200",
+      "status": "200 https://arxiv.org/pdf/0909.5200",
+      "returncode": 0,
+      "bytes": 197905,
+      "file": "d3d852a11ef6b4",
+      "detail": "PDF pages=7",
+      "stderr": "",
+      "sha256": "f160670dfbdb9d78dc3795f788610b24688b06654973998a31478b638c43ce59",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/d3d852a11ef6b4",
+      "registry_keys": [
+        "bravyi-2010-tradeoffs"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v1",
+      "checked_locations": [
+        "Theorem 1, cleaning/expansion proof Q1."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/1203.5813",
+      "status": "200 https://arxiv.org/pdf/1203.5813",
+      "returncode": 0,
+      "bytes": 405174,
+      "file": "53064f2a2f7854",
+      "detail": "PDF pages=18",
+      "stderr": "",
+      "sha256": "cbd353ab0752c0e8464a6313408a49e831c57bad94e63a92e627776d49bedcf5",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/53064f2a2f7854",
+      "registry_keys": [
+        "preskill-2012-crossroads"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Supremacy discussion: benchmark task distinction."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/1210.5799",
+      "status": "200 https://arxiv.org/pdf/1210.5799",
+      "returncode": 0,
+      "bytes": 648264,
+      "file": "3b6d38100f0054",
+      "detail": "PDF pages=14",
+      "stderr": "",
+      "sha256": "9e2a1e1b42982edc865b3dae94909c1b9e07c5491120e1f93915069cee652078",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/3b6d38100f0054",
+      "registry_keys": [
+        "ghosh-2012-surface"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Eq. 10, coherent errors and surface-code context."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/1512.01098",
+      "status": "200 https://arxiv.org/pdf/1512.01098",
+      "returncode": 0,
+      "bytes": 499973,
+      "file": "78f095ce141761",
+      "detail": "PDF pages=10",
+      "stderr": "",
+      "sha256": "3523cd63a507d09ae4c3ef49674b216e2fe5c26f7e4e841b76288e9e8b8509fb",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/78f095ce141761",
+      "registry_keys": [
+        "wallman-2016-twirling"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Eq. 3, Theorems 1\u20132: easy/hard, normalizer, gate-independent easy noise and worst-case error."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/1611.09301",
+      "status": "200 https://arxiv.org/pdf/1611.09301",
+      "returncode": 0,
+      "bytes": 2755312,
+      "file": "4e54b95b80547c",
+      "detail": "PDF pages=14",
+      "stderr": "",
+      "sha256": "da22e24754fe8215ce95e0ba9b9002155bf573d790feb5a174a8356be231a3c8",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/4e54b95b80547c",
+      "registry_keys": [
+        "li-2017-zne"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v5",
+      "checked_locations": [
+        "Noise stretching and active mitigation body; model assumptions."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/1612.02058",
+      "status": "200 https://arxiv.org/pdf/1612.02058",
+      "returncode": 0,
+      "bytes": 577425,
+      "file": "f74e9235d40b84",
+      "detail": "PDF pages=15",
+      "stderr": "",
+      "sha256": "1bb069492859f97df6674a403f0f1bbc0b7d979ad5cbb3483ac2eded787886e2",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/f74e9235d40b84",
+      "registry_keys": [
+        "temme-2017-mitigation"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Noise scale/Richardson equations and signed mixtures; Q4, Q5."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/1712.09271",
+      "status": "200 https://arxiv.org/pdf/1712.09271",
+      "returncode": 0,
+      "bytes": 6042188,
+      "file": "9f69310b634b7b",
+      "detail": "PDF pages=20",
+      "stderr": "",
+      "sha256": "6911d403c4bf7ec58c8dade31dfb949dd3b31bdeee17d4a1f85bb8f80e504bb7",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/9f69310b634b7b",
+      "registry_keys": [
+        "endo-2018-practical"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Exponential extrapolation and PEC method body; population mean vs finite shots."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/1805.04492",
+      "status": "200 https://arxiv.org/pdf/1805.04492",
+      "returncode": 0,
+      "bytes": 2986250,
+      "file": "3c69cb16883116",
+      "detail": "PDF pages=10",
+      "stderr": "",
+      "sha256": "36afa87798646ca56aa2f76e15ab9187d53fd26778fb49338f1af45210afedad",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/3c69cb16883116",
+      "registry_keys": [
+        "kandala-2019-mitigation"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v1",
+      "checked_locations": [
+        "Pulse-scaling and readout mitigation experiment methods; not ideal exact extrapolation."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/1807.02467",
+      "status": "200 https://arxiv.org/pdf/1807.02467",
+      "returncode": 0,
+      "bytes": 363997,
+      "file": "ac1610292f8dbc",
+      "detail": "PDF pages=17",
+      "stderr": "",
+      "sha256": "54a5a140d895779b5dcba3764d90383f213f3ef02a6c1e49e2b71547d521f29f",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/ac1610292f8dbc",
+      "registry_keys": [
+        "mcardle-2019-sv"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v5",
+      "checked_locations": [
+        "Symmetry verification and projection; not arbitrary error detection."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/1807.10050",
+      "status": "200 https://arxiv.org/pdf/1807.10050",
+      "returncode": 0,
+      "bytes": 639658,
+      "file": "b78ae4250905a1",
+      "detail": "PDF pages=11",
+      "stderr": "",
+      "sha256": "850e8715ad6f3b68f4c88911291c354e77ae7eb3dd5dc73dd31ee12ecad6cfd7",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/b78ae4250905a1",
+      "registry_keys": [
+        "bonet-monroig-2018-sv"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Symmetry verification/postselection body, projector and assumptions."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/1809.07442",
+      "status": "200 https://arxiv.org/pdf/1809.07442",
+      "returncode": 0,
+      "bytes": 389147,
+      "file": "40b85dd1053320",
+      "detail": "PDF pages=15",
+      "stderr": "",
+      "sha256": "7f3b354ebe89a52f0c647bb7bb74a28db929c07d8d4cda7434781f311a3fba38",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/40b85dd1053320",
+      "registry_keys": [
+        "harrow-2017-supremacy"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v1",
+      "checked_locations": [
+        "Introduction: precise experimental advantage, complexity assumption distinction."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/1904.06560",
+      "status": "200 https://arxiv.org/pdf/1904.06560",
+      "returncode": 0,
+      "bytes": 5205132,
+      "file": "13aa6e9b8d10b4",
+      "detail": "PDF pages=67",
+      "stderr": "",
+      "sha256": "7925f8e9ee45eac83142ec8862d12e2728e6913ac26b2f912f72ecdadca2f10d",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/13aa6e9b8d10b4",
+      "registry_keys": [
+        "krantz-2019-guide"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v5",
+      "checked_locations": [
+        "Sec. III E 3: transmon control and leakage."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/1907.09415v6",
+      "status": "200 https://arxiv.org/pdf/1907.09415v6",
+      "returncode": 0,
+      "bytes": 1432933,
+      "file": "7ba8daa46ca7cf",
+      "detail": "PDF pages=239",
+      "stderr": "",
+      "sha256": "b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/7ba8daa46ca7cf",
+      "registry_keys": [
+        "dewolf-notes"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v6",
+      "checked_locations": [
+        "arXiv v6, \u00a7\u00a77.1\u20137.2 and 11.3: Grover and query lower bound. Q9; CWI free notes copy also retrieved."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2005.10189",
+      "status": "200 https://arxiv.org/pdf/2005.10189",
+      "returncode": 0,
+      "bytes": 1982604,
+      "file": "3dc90d1a6f532b",
+      "detail": "PDF pages=16",
+      "stderr": "",
+      "sha256": "f751541109591b4cfe2828541c7e656f16f3ee9c4808ac8ac82ebd8c5768c7ca",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/3dc90d1a6f532b",
+      "registry_keys": [
+        "czarnik-2021-cdr"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Appendix A and Fig. 2: affine special model; training protocol and finite shots."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2005.10921",
+      "status": "200 https://arxiv.org/pdf/2005.10921",
+      "returncode": 0,
+      "bytes": 459336,
+      "file": "c24401f11f5355",
+      "detail": "PDF pages=11",
+      "stderr": "",
+      "sha256": "1c7906abc33dee51e7b40218e2117c8494182ccdaf686cf3c5c326f26b10c115",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/c24401f11f5355",
+      "registry_keys": [
+        "giurgica-tiron-2020-zne"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Sec. II.A, digital unitary folding."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2010.00215",
+      "status": "200 https://arxiv.org/pdf/2010.00215",
+      "returncode": 0,
+      "bytes": 16693391,
+      "file": "863ac6181f8bd8",
+      "detail": "PDF pages=37",
+      "stderr": "",
+      "sha256": "e36429604a50559ec55c9b16a6ad703b570d2c81a7b92968a6f5027117e35a48",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/863ac6181f8bd8",
+      "registry_keys": [
+        "hashim-2021-rc"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Secs. IV\u2013V: QFT benchmark and randomized compiling."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2011.05942",
+      "status": "200 https://arxiv.org/pdf/2011.05942",
+      "returncode": 0,
+      "bytes": 1330584,
+      "file": "1c5fe4d47ee712",
+      "detail": "PDF pages=34",
+      "stderr": "",
+      "sha256": "9cefec147ae630c459761c8fa5a7a96b961e57c5e6b003a90a59dece3c3a9bbb",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/1c5fe4d47ee712",
+      "registry_keys": [
+        "koczor-2021-esd"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v4",
+      "checked_locations": [
+        "Dominant eigenvector/suppression model; does not guarantee ideal eigenvector."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2011.07064",
+      "status": "200 https://arxiv.org/pdf/2011.07064",
+      "returncode": 0,
+      "bytes": 3442711,
+      "file": "cbaabf4d24f2a5",
+      "detail": "PDF pages=26",
+      "stderr": "",
+      "sha256": "5dd5aeb145b2feb359c7994250c8c5dc4d7207e8707f448ac8befbbdc87a0d95",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/cbaabf4d24f2a5",
+      "registry_keys": [
+        "huggins-2021-virtual"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Eq. 3 and Eqs. 31\u201332: cyclic-swap expectation, ratio, finite shots."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2103.06309",
+      "status": "200 https://arxiv.org/pdf/2103.06309",
+      "returncode": 0,
+      "bytes": 1179250,
+      "file": "8cc51d1a78326c",
+      "detail": "PDF pages=19",
+      "stderr": "",
+      "sha256": "0cbf388a9deb8346e594ac50021e333b4392e980dc6aacf4f073780a31814056",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/8cc51d1a78326c",
+      "registry_keys": [
+        "breuckmann-2021-ldpc"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Code definitions and asymptotic rate/distance review. Mathematical reconstruction Q1."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2109.04457",
+      "status": "200 https://arxiv.org/pdf/2109.04457",
+      "returncode": 0,
+      "bytes": 5127168,
+      "file": "b05caa9eae96b8",
+      "detail": "PDF pages=24",
+      "stderr": "",
+      "sha256": "44266677a90d898c4af2c45998ed2dfe006726774fa7d2b12d781460261d7def",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/b05caa9eae96b8",
+      "registry_keys": [
+        "takagi-2022-limits"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v5",
+      "checked_locations": [
+        "Theorems 2\u20133 and Supplement 1: local independent noise, Q,K, bias/spread, dephasing optimum; Q8."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2111.03011",
+      "status": "200 https://arxiv.org/pdf/2111.03011",
+      "returncode": 0,
+      "bytes": 2359508,
+      "file": "972b5fc6fe9c01",
+      "detail": "PDF pages=17",
+      "stderr": "",
+      "sha256": "e37d2b18d1a7f6679afee79387702d220a5785406e646aad31eac3f62d06408a",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/972b5fc6fe9c01",
+      "registry_keys": [
+        "pan-2022-sycamore"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Body: 53 qubits, 20 cycles; 1M uncorrelated outputs; simulated fidelity 0.0037."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2111.03654",
+      "status": "200 https://arxiv.org/pdf/2111.03654",
+      "returncode": 0,
+      "bytes": 596961,
+      "file": "e7d8ab347ab0d6",
+      "detail": "PDF pages=51",
+      "stderr": "",
+      "sha256": "36b8a9a979cdd0685a86ce6f19efa4109ccb7cb3f738a170f75f5c7aa691bfb1",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/e7d8ab347ab0d6",
+      "registry_keys": [
+        "panteleev-2022-good"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Theorem 2, Proposition 1 and Lemmas 8\u201316; Q1/Q1a reconstruction except imported LPS theorem."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2111.12654",
+      "status": "200 https://arxiv.org/pdf/2111.12654",
+      "returncode": 0,
+      "bytes": 3450967,
+      "file": "6548368360bab2",
+      "detail": "PDF pages=14",
+      "stderr": "",
+      "sha256": "26310517d606b0c43d49a74a5c446715e57f81f989220d99e9ef9041795e5a08",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/6548368360bab2",
+      "registry_keys": [
+        "postler-2022-ft"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Figs. 2\u20133: logical CNOT and magic-state/T operations; not an end-to-end speedup."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2201.09866",
+      "status": "200 https://arxiv.org/pdf/2201.09866",
+      "returncode": 0,
+      "bytes": 4196408,
+      "file": "a0a32179379d71",
+      "detail": "PDF pages=29",
+      "stderr": "",
+      "sha256": "8d2592b60d8ad60cd7f0845210cc4b2f8ba882af8e70277145aea4ee90ae0632",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/a0a32179379d71",
+      "registry_keys": [
+        "vandenberg-2023-pec"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Eq. 1, Supplement Eqs. S9, S22\u201323 and Figs. 2\u20134; learned sparse Pauli Lindblad inverse."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2207.03670",
+      "status": "200 https://arxiv.org/pdf/2207.03670",
+      "returncode": 0,
+      "bytes": 5103960,
+      "file": "b852f27fba277f",
+      "detail": "PDF pages=40",
+      "stderr": "",
+      "sha256": "bed05a260763c95456ce1040fa80bd245ef579db0e70d521a8174a493a8446ff",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/b852f27fba277f",
+      "registry_keys": [
+        "ezzell-2023-dd"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Benchmark protocol/results: 60 sequences, ten families, three devices; UR/QDD and tuning."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2210.00921",
+      "status": "200 https://arxiv.org/pdf/2210.00921",
+      "returncode": 0,
+      "bytes": 1365805,
+      "file": "aed010625055d3",
+      "detail": "PDF pages=43",
+      "stderr": "",
+      "sha256": "0e503485ad9d16c55e2880c0672315bf325711e0c7de9cbad7e62a7bf92957fe",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/aed010625055d3",
+      "registry_keys": [
+        "cai-2023-mitigation"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Secs. II D, III A/B/D/E/H, Appendix A2: mitigation overview and assumptions; individual theorem reconstruction Q4\u2013Q8."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2210.11505",
+      "status": "200 https://arxiv.org/pdf/2210.11505",
+      "returncode": 0,
+      "bytes": 1751646,
+      "file": "bcc7123e0ea136",
+      "detail": "PDF pages=38",
+      "stderr": "",
+      "sha256": "de6ce80ffdedca13a02eb958b84e74529eb05759f1f40be5dff6bed4967446e0",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/bcc7123e0ea136",
+      "registry_keys": [
+        "quek-2024-limits"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Main Theorem 1, Supplement III Theorem 4 and extensions: sample lower bound; elementary design/routing proof incomplete (Q8)."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2304.11119",
+      "status": "200 https://arxiv.org/pdf/2304.11119",
+      "returncode": 0,
+      "bytes": 13176652,
+      "file": "6e6afe0bc0c501",
+      "detail": "PDF pages=45",
+      "stderr": "",
+      "sha256": "62f06df5d988b7e88f0c677069ade16096f9b1fbd1c52b00a75bd065358cfacb",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/6e6afe0bc0c501",
+      "registry_keys": [
+        "morvan-2024-rcs"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Benchmark/phase transitions body: 67 qubits, 32 cycles; estimated simulation difficulty, noise."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2306.14887",
+      "status": "200 https://arxiv.org/pdf/2306.14887",
+      "returncode": 0,
+      "bytes": 1763209,
+      "file": "c80fce71da78e4",
+      "detail": "PDF pages=17",
+      "stderr": "",
+      "sha256": "eb93b5d42ffb80173fe618b431e35521be8feab2615800eb34113f8cc8d150a5",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/c80fce71da78e4",
+      "registry_keys": [
+        "tindall-2024-kicked"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Numerical classical tensor-network results for Eagle observables, comparison precision/accuracy."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2308.07915",
+      "status": "200 https://arxiv.org/pdf/2308.07915",
+      "returncode": 0,
+      "bytes": 857868,
+      "file": "c0c48d90219b60",
+      "detail": "PDF pages=36",
+      "stderr": "",
+      "sha256": "dbcd5d770033291eebb999c53105ebdb2e1dae0194b3ecc0369cb4d3ec9fddbc",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/c0c48d90219b60",
+      "registry_keys": [
+        "bravyi-2024-gross"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Table 1 and Fig. 2: gross code and simulation; Sec. 4 Lemmas 1\u20132; Sec. 5/Table 5 check schedule; circuit-distance numerical witness remains unresolved."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2312.03982",
+      "status": "200 https://arxiv.org/pdf/2312.03982",
+      "returncode": 0,
+      "bytes": 15784126,
+      "file": "84b6b57e0fcad4",
+      "detail": "PDF pages=32",
+      "stderr": "",
+      "sha256": "e6fb70bbc2fc6976a148fec30c592a336e60fe0e56f2b5ef54d26c6e1766acac",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/84b6b57e0fcad4",
+      "registry_keys": [
+        "bluvstein-2023-logical"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v1",
+      "checked_locations": [
+        "Introduction and Fig. 5: 280 atoms, 48 logical, 228 two-qubit and 48 CCZ; detection not general correction."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2404.02280",
+      "status": "200 https://arxiv.org/pdf/2404.02280",
+      "returncode": 0,
+      "bytes": 804392,
+      "file": "b87477295bbf35",
+      "detail": "PDF pages=17",
+      "stderr": "",
+      "sha256": "2d2197935fb3a2b269e679aa23dbee6e4fa6de809fcf529e8f310bd0059c2fdd",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/b87477295bbf35",
+      "registry_keys": [
+        "paetznick-2024-logical"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Secs. III.B.1\u20132: 30=24+6 physical, four logical, rejection-dependent 4.7\u2013800 reduction."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2406.18889",
+      "status": "200 https://arxiv.org/pdf/2406.18889",
+      "returncode": 0,
+      "bytes": 2473497,
+      "file": "bac9ded2a57228",
+      "detail": "PDF pages=8",
+      "stderr": "",
+      "sha256": "7d34aba22922f1c80262c53c2f3ff78d11dd9eea96ad5cd090681c5264e3fed8",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/bac9ded2a57228",
+      "registry_keys": [
+        "zhao-2024-leapfrogging"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v1",
+      "checked_locations": [
+        "Table 1: 3M outputs, 86.4 s, 1432 GPUs, XEB about 0.002; comparison assumptions."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2408.13687",
+      "status": "200 https://arxiv.org/pdf/2408.13687",
+      "returncode": 0,
+      "bytes": 3825803,
+      "file": "6fa835b5409b9d",
+      "detail": "PDF pages=27",
+      "stderr": "",
+      "sha256": "9ba05a64dfec13f5d733e0e22484e8f22db2482dc2a5a0d63e6f0766c9c3d368",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/6fa835b5409b9d",
+      "registry_keys": [
+        "google-2024-threshold"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v1",
+      "checked_locations": [
+        "Memory results Fig. 2: 101 physical, neural decoder p_L = 0.143 \u00b1 0.003%, \u039b = 2.14 \u00b1 0.02."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2409.12104",
+      "status": "200 https://arxiv.org/pdf/2409.12104",
+      "returncode": 0,
+      "bytes": 1229787,
+      "file": "4890202e56a969",
+      "detail": "PDF pages=20",
+      "stderr": "",
+      "sha256": "71ccc8c7be30f77e9f172e987107ffc3ae9248276073474fddea47f8624b52d0",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/4890202e56a969",
+      "registry_keys": [
+        "he-2025-iceberg"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Fig. 2 and extrapolation discussion: up to 20 logical QAOA and detection."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2411.11822",
+      "status": "200 https://arxiv.org/pdf/2411.11822",
+      "returncode": 0,
+      "bytes": 5726694,
+      "file": "36a7b7f37b5b00",
+      "detail": "PDF pages=14",
+      "stderr": "",
+      "sha256": "e4fdcd92e2edd4fc98d7dcf1a7c9298437f6d88f9ddfb1308916be7c2c64d154",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/36a7b7f37b5b00",
+      "registry_keys": [
+        "reichardt-2024-neutral"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Figs. 3\u20134, Table III, Appendix C: 24 entangled / 28 BV; accepted vs all-run comparison."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2412.14703",
+      "status": "200 https://arxiv.org/pdf/2412.14703",
+      "returncode": 0,
+      "bytes": 841209,
+      "file": "92a14e846c9778",
+      "detail": "PDF pages=35",
+      "stderr": "",
+      "sha256": "a5076f216ba4ac31fbd9ec2740ecc85ef7711c65b2c7e1df42f9f9dc8014cc06",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/92a14e846c9778",
+      "registry_keys": [
+        "larose-2024-history"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "Sec. 2.1: supremacy/advantage terminology and history."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2505.09684",
+      "status": "200 https://arxiv.org/pdf/2505.09684",
+      "returncode": 0,
+      "bytes": 8370537,
+      "file": "acefb22a4a79f5",
+      "detail": "PDF pages=26",
+      "stderr": "",
+      "sha256": "77a72898276784ad37bfb2decdeec715a391232f01ba80f4586a734e1b554b90",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/acefb22a4a79f5",
+      "registry_keys": [
+        "wang-2025-low-overhead"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v1",
+      "checked_locations": [
+        "Figs. 1\u20133: distance-4 BB hardware; not gross code demonstration."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2506.03094",
+      "status": "200 https://arxiv.org/pdf/2506.03094",
+      "returncode": 0,
+      "bytes": 3441247,
+      "file": "135ead20e4a356",
+      "detail": "PDF pages=68",
+      "stderr": "",
+      "sha256": "78599e80971cd05ba2d8ba0c1c6c0d62b7d3ccdbe482ab4578770d70e8631c73",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/135ead20e4a356",
+      "registry_keys": [
+        "yoder-2025-gross"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v1",
+      "checked_locations": [
+        "Abstract and resource table: logical instruction set estimates/simulations, not experimental gross-code run."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2506.10191",
+      "status": "200 https://arxiv.org/pdf/2506.10191",
+      "returncode": 0,
+      "bytes": 10305434,
+      "file": "87612a9a55a14b",
+      "detail": "PDF pages=77",
+      "stderr": "",
+      "sha256": "6ad2fb11bd65760326e2c7a3c20c29429650312229522cc122a7474b16195ffd",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/87612a9a55a14b",
+      "registry_keys": [
+        "abanin-2025-echoes"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v1",
+      "checked_locations": [
+        "Introduction and experimental figures: 103-qubit second-order OTOC; tested classical methods, not complexity lower bound."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2602.22211",
+      "status": "200 https://arxiv.org/pdf/2602.22211",
+      "returncode": 0,
+      "bytes": 7158433,
+      "file": "a6f14787e76133",
+      "detail": "PDF pages=46",
+      "stderr": "",
+      "sha256": "7b343bd35e6a06813785c1f1fe56fae6422cda87c877aaba6725024b18237a65",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/a6f14787e76133",
+      "registry_keys": [
+        "dasu-2026-logical"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v1",
+      "checked_locations": [
+        "Fig. 4, J80,48,4, 98 physical including ancilla; conditional acceptance 0.62\u00b1.02, other QED benchmark distinct."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2603.04584",
+      "status": "200 https://arxiv.org/pdf/2603.04584",
+      "returncode": 0,
+      "bytes": 988051,
+      "file": "89feb477d88023",
+      "detail": "PDF pages=34",
+      "stderr": "",
+      "sha256": "71a1cd038bf058ff68b7ee0b15ec3fff80b67bb59e3054a0d1c66755956c3507",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/89feb477d88023",
+      "registry_keys": [
+        "perlin-2026-ft"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Body and Appendix A: 97 physical / 12 logical, 16-T inferred error, QAOA/HHL toy and four-point HHL comparison."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2609.28657v3",
+      "status": "200 https://arxiv.org/pdf/2609.28657v3",
+      "returncode": 0,
+      "bytes": 573875,
+      "file": "5c938e5341aca0",
+      "detail": "PDF pages=11",
+      "stderr": "",
+      "sha256": "cb1fb23a511c0e542e73b97b9d0ecc22236ad083aae2766ee47223e5b28145f2",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/5c938e5341aca0",
+      "registry_keys": [
+        "sedrakyan-2026-rcs"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v3",
+      "checked_locations": [
+        "v3 received 27 Nov 2026, manuscript dated Dec 1; intro, Sec. III and Table I: 78/40, 22 s/million, proxy XEB 1.8e-4, model-specific 2.7M and 1200 year estimates."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2609.39395v2",
+      "status": "200 https://arxiv.org/pdf/2609.39395v2",
+      "returncode": 0,
+      "bytes": 504286,
+      "file": "faf5d14f46e296",
+      "detail": "PDF pages=15",
+      "stderr": "",
+      "sha256": "d59e8c423baf012c6c7efc799aaa4a2cf3a283c931bb0d9be88a607c34d3722f",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/faf5d14f46e296",
+      "registry_keys": [
+        "rowshan-2026-bb-distance"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "arXiv v2, distance tables and logical decomposition; Q1 separate exact enumeration."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2610.24077",
+      "status": "200 https://arxiv.org/pdf/2610.24077",
+      "returncode": 0,
+      "bytes": 1627209,
+      "file": "444005bc2a59ac",
+      "detail": "PDF pages=22",
+      "stderr": "",
+      "sha256": "364583d7bbbd9d52bd39abbf03e71d3ce95875adcd6f4e1cb4640fbfb944ccf8",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/444005bc2a59ac",
+      "registry_keys": [
+        "lavasani-2026-color"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v1",
+      "checked_locations": [
+        "Table I: d=7 memory 5_{-2}^{+4}e-6; \u039b~12; d=5 two-qubit Clifford error distinction."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/quant-ph/0606161",
+      "status": "200 https://arxiv.org/pdf/quant-ph/0606161",
+      "returncode": 0,
+      "bytes": 174085,
+      "file": "2094d6f578b4bd",
+      "detail": "PDF pages=7",
+      "stderr": "",
+      "sha256": "c6197665fd0ecc80023b4779caf8413a30218bd838e7fce1bf8a4b8dc8598cb0",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/2094d6f578b4bd",
+      "registry_keys": [
+        "dankert-2009-twirl"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Unitary designs/twirl body and Pauli character orthogonality derivation Q6."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/quant-ph/9809071",
+      "status": "200 https://arxiv.org/pdf/quant-ph/9809071",
+      "returncode": 0,
+      "bytes": 125850,
+      "file": "e59272c4c5167e",
+      "detail": "PDF pages=5",
+      "stderr": "",
+      "sha256": "52262328bd1a0e9d753ed52477942cebb0a66c5029b2fd3a40f1fba401881273",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/e59272c4c5167e",
+      "registry_keys": [
+        "viola-1999-decoupling"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "v2",
+      "checked_locations": [
+        "Eqs. 3\u20135, average Hamiltonian group symmetrization."
+      ]
+    },
+    {
+      "url": "https://homepages.cwi.nl/~rdewolf/qcnotes.pdf",
+      "status": "200 https://homepages.cwi.nl/~rdewolf/qcnotes.pdf",
+      "returncode": 0,
+      "bytes": 1432933,
+      "file": "b73ce80adc6864",
+      "detail": "PDF pages=239",
+      "stderr": "",
+      "sha256": "b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/b73ce80adc6864",
+      "registry_keys": [
+        "dewolf-notes"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "Exact URL / PDF edition, see registry",
+      "checked_locations": [
+        "arXiv v6, \u00a7\u00a77.1\u20137.2 and 11.3: Grover and query lower bound. Q9; CWI free notes copy also retrieved."
+      ]
+    },
+    {
+      "url": "https://mriquestions.com/uploads/3/4/5/7/34572113/carr_purcell_diffusion_1954_physrev.94.630.pdf#page=3",
+      "status": "200 https://mriquestions.com/uploads/3/4/5/7/34572113/carr_purcell_diffusion_1954_physrev.94.630.pdf",
+      "returncode": 0,
+      "bytes": 1456263,
+      "file": "5ff572e6d278ef",
+      "detail": "PDF pages=13",
+      "stderr": "",
+      "sha256": "8e5d6bca185a9d14afcd86ccc01537dadc5864e682168df484d78888ad60a11b",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/5ff572e6d278ef",
+      "registry_keys": [
+        "carr-1954-purcell"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "Exact URL / PDF edition, see registry",
+      "checked_locations": [
+        "Original journal, PDF p. 3, multiple pulse/echo treatment; scanned body, Fig. 3."
+      ]
+    },
+    {
+      "url": "https://quantum-journal.org/papers/q-2021-11-26-592/pdf/",
+      "status": "200 https://quantum-journal.org/papers/q-2021-11-26-592/pdf/",
+      "returncode": 0,
+      "bytes": 1987049,
+      "file": "82229e78f102a1",
+      "detail": "PDF pages=16",
+      "stderr": "",
+      "sha256": "356ca51b4038f7adee693b88cac30b658e74a3de1c39d3c94792ec1b024bc4a8",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/82229e78f102a1",
+      "registry_keys": [
+        "czarnik-2021-cdr"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "Exact URL / PDF edition, see registry",
+      "checked_locations": [
+        "Appendix A and Fig. 2: affine special model; training protocol and finite shots."
+      ]
+    },
+    {
+      "url": "https://quantumai.google/static/site-assets/downloads/willow-spec-sheet.pdf#page=1",
+      "status": "200 https://quantumai.google/static/site-assets/downloads/willow-spec-sheet.pdf",
+      "returncode": 0,
+      "bytes": 1459143,
+      "file": "0c87d87a38cfad",
+      "detail": "PDF pages=2",
+      "stderr": "",
+      "sha256": "53f451a593cb70106920223e82cc24171991c454178fcf2eba8c7c88a0aab2e4",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/0c87d87a38cfad",
+      "registry_keys": [
+        "google-2024-willow-spec"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "Exact URL / PDF edition, see registry",
+      "checked_locations": [
+        "PDF p. 1, benchmark row: 103 qubits, depth 40, 0.1% XEB, not a runtime lower bound."
+      ]
+    },
+    {
+      "url": "https://research.google/pubs/quantum-supremacy-using-a-programmable-superconducting-processor/",
+      "status": "200 https://research.google/pubs/quantum-supremacy-using-a-programmable-superconducting-processor/",
+      "returncode": 0,
+      "bytes": 177676,
+      "file": "ef6816305ce9d3",
+      "detail": " title=Quantum Supremacy using a Programmable Superconducting Processor",
+      "stderr": "",
+      "sha256": "9abc0f8c73641569e10e2d92e0cc904a1320ab8b32fcfd7a8f5c5c98a3e1741f",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/ef6816305ce9d3",
+      "registry_keys": [
+        "arute-2019-sycamore"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "Exact URL / PDF edition, see registry",
+      "checked_locations": [
+        "Primary Nature paper PDF, p. 505 and benchmark body/Fig. 4: 53 qubits, 1M samples about 200 s; classical runtime estimated."
+      ]
+    },
+    {
+      "url": "https://www.nature.com/articles/s41586-023-06096-3.pdf",
+      "status": "200 https://www.nature.com/articles/s41586-023-06096-3.pdf?error=cookies_not_supported&code=6776ccb3-f7c7-4f37-8f78-18907fcd9817",
+      "returncode": 0,
+      "bytes": 4295571,
+      "file": "99ba5be71587ce",
+      "detail": "PDF pages=8",
+      "stderr": "",
+      "sha256": "029c31154909275d84d7dff8d8c63adef50ae31c846583c40b3fc496ceeea2e2",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/99ba5be71587ce",
+      "registry_keys": [
+        "kim-2023-utility"
+      ],
+      "license": "CC BY 4.0, rights statement in Nature PDF; working copy outside Git.",
+      "version": "Exact URL / PDF edition, see registry",
+      "checked_locations": [
+        "CC BY Nature PDF, introduction and benchmark figures: 127 Eagle, approximate classical comparison; not proved advantage."
+      ]
+    },
+    {
+      "url": "https://www.physics.rutgers.edu/~eandrei/389/Hahn_PR80.pdf#page=2",
+      "status": "200 https://www.physics.rutgers.edu/~eandrei/389/Hahn_PR80.pdf",
+      "returncode": 0,
+      "bytes": 2477348,
+      "file": "02627d420e3468",
+      "detail": "PDF pages=22",
+      "stderr": "",
+      "sha256": "3161e0e780d183df53830d8487f20163208f2819ca3950f90c171fe01e088bfe",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/02627d420e3468",
+      "registry_keys": [
+        "hahn-1950-echoes"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "Exact URL / PDF edition, see registry",
+      "checked_locations": [
+        "Original scanned journal p. 581 (PDF p. 2), two RF pulses/echo. Scanned page visually inspected."
+      ]
+    },
+    {
+      "url": "https://www.quantinuum.com/blog/skinny-logic-quantum-codes-go-on-a-diet",
+      "status": "200 https://www.quantinuum.com/blog/skinny-logic-quantum-codes-go-on-a-diet",
+      "returncode": 0,
+      "bytes": 205736,
+      "file": "07bd76049b7f29",
+      "detail": " title=Skinny Logic: Quantum Codes Go on a Diet",
+      "stderr": "",
+      "sha256": "79d380baaf2e4bd73e13bd49999851388f4c223dcfd6f320845d74049334f2db",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22v3/07bd76049b7f29",
+      "registry_keys": [
+        "quantinuum-2026-skinny"
+      ],
+      "license": "Free-to-read, redistribution not established; working copy outside Git. Do not redistribute without license.",
+      "version": "Exact URL / PDF edition, see registry",
+      "checked_locations": [
+        "Announcement date/wording; primary Dasu paper controls technical claims."
+      ]
+    },
+    {
+      "registry_keys": [
+        "lps-1988"
+      ],
+      "url": "https://math.huji.ac.il/~alexlub/PAPERS/ramanujan%20graphs/ramanujanGraphs.pdf",
+      "status": "200 https://math.huji.ac.il/~alexlub/PAPERS/ramanujan%20graphs/ramanujanGraphs.pdf",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22extra/lps4.pdf",
+      "sha256": "1ed02d01f527397ecfa6deac250079dc16db0d3786a48c445c37ee4f9b7bf908",
+      "bytes": 4797441,
+      "version": "Lubotzky, Phillips, Sarnak, Ramanujan graphs, Combinatorica 8 (1988) 261\u2013277, DOI 10.1007/BF02126799",
+      "checked_locations": [
+        "PDF pp. 1\u20132, definition, construction and named number-theoretic dependency; eigenvalue proof unresolved."
+      ],
+      "license": "Free author/institutional copy; redistribution not established; working copy outside Git."
+    },
+    {
+      "registry_keys": [
+        "cleve-2016-design"
+      ],
+      "url": "https://arxiv.org/pdf/1501.04592",
+      "status": "200 https://arxiv.org/pdf/1501.04592",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22extra/cleve.pdf",
+      "sha256": "46456c9c3bd87c2eefa76a09887e95e3c3ad0e1452ce3e7a5eb9c19f34ac6d96",
+      "bytes": 801410,
+      "version": "Cleve, Leung, Liu, Wang, Near-linear constructions of exact unitary 2-designs, 2015 preprint / 2016 journal",
+      "checked_locations": [
+        "Sec. 3 and appendices, efficient exact Clifford design; proof incomplete."
+      ],
+      "license": "Free author/institutional copy; redistribution not established; working copy outside Git."
+    },
+    {
+      "registry_keys": [
+        "arute-2019-full"
+      ],
+      "url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/5302.pdf",
+      "status": "200 https://storage.googleapis.com/gweb-research2023-media/pubtools/5302.pdf",
+      "retrieved": "2026-12-05",
+      "local_body": "papers22extra/arute-main.pdf",
+      "sha256": "6f3030abb7d9d4f0624a5cbe5ca2ff673df63afc85c97fadd0bf7db780c8dbaf",
+      "bytes": 1644579,
+      "version": "Arute et al., Nature 574 (2019) 505\u2013510, DOI 10.1038/s41586-019-1666-5",
+      "checked_locations": [
+        "Body and figures, paper not supplemental arXiv."
+      ],
+      "license": "Free author/institutional copy; redistribution not established; working copy outside Git."
+    }
+  ]
+}
