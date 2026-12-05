@@ -13,3 +13,7 @@ All 2 merge modes × 4 inputs × 2 requested parity outcomes (16 settings): inde
 **Checker coverage limit:** the finite pair-state parity expectations were checked independently; the observer subsequently derived and checked all 16 menu rows for per-patch after expectations, before/during joint, random/other/seam counts and merged conjugate. Those assertions are preserved in the extended shared checker.
 
 **Observer correction:** answer and kid round requirement now limited to the separated layout, as in student/engineer. It is not a universal lower bound for every schedule.
+
+## 2026-12-05 proof and source follow-up
+
+[Independent proof reconstruction and remaining obligations](https://github.com/alinademi/quantum-algos/blob/e70dda085fdb34d2232638e2ae961e865c890ace/docs/audits/batch-21-proof-followup.md). Exact repaired candidate [82f5e83](https://github.com/alinademi/quantum-algos/commit/82f5e839171e778e3b55075a9a00212376bca694). P4 gives the phenomenological check-history distance argument and identifies the precise remaining circuit-level hook/order and mixed-boundary deformation proof; no circuit-distance certification. The original ledger remains as historical evidence. No approval while any required gate is unresolved.
