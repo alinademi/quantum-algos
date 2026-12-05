@@ -1058,3 +1058,16 @@ Stops: schmidt, purification, entanglement-entropy, separability, monogamy, locc
   - P2 `distance-measures.mdx:68`: the badge said sampled only, but TwoStatesApart shows calculated T, F, ideal gap and ideal right-guess chance. Badge now adds Math calculation.
 - After the fixes: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; both built pages show both badges.
 - Verdict: PASS for the scoped science of these 10 stops after the three fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+
+## Independent review, part 2 of 2 (#454), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `fb0c9bf`, not the commits pinned above.
+
+Stops: tomography, classical-gates, gates, pauli, hadamard, phase-gates, rotations, single-qubit-unitary, shots, cnot.
+
+- Read every level, myth and answer of the 10 current lessons and rechecked each worked value and argument: shot variance (1 − r_k²)/n with standard deviation 0.1 for the Y and Z piles of |+⟩ at n = 100, mean squared error (3 − r²)/n, the projection to the ball, and the tetrahedron inversion r = 3Σ p_k n_k; NAND completeness and the reversible embedding (a, b, t ⊕ f(a, b)); H sending (1, ±1)/√2 to |0⟩ and |1⟩; XY = iZ, R_P(π) = −iP and the three Pauli half turns of the Bloch vector; HYH = −Y, the map (x, y, z) ↦ (z, −y, x) and H = i · (−i(X + Z)/√2); P(φ) = e^{iφ/2}R_Z(φ), the H-then-Z chance of 1 (1 − 2Re(a*e^{iφ}b))/2, and the controlled-R_Z phase e^{−iφ/2}; R_X(90°)|0⟩ = (|0⟩ − i|1⟩)/√2 at −Y and R_Y(90°)|0⟩ at +X; U(90°, 0°, 180°) = H exactly, the Euler angles φ = arg b − arg a and λ = −arg a − arg b, and the pole cases fixed modulo 4π; standard errors 0.05 and 0.025 at p = 0.5 for 100 and 400 shots, and the Hoeffding shot count; the CNOT output (au, av, bv, bu), concurrence 2|ab(u² − v²)| and the kickback |+⟩|−⟩ ↦ |−⟩|−⟩.
+- The single-qubit-unitary claim that the published OpenQASM 3 specification defines its built-in U with an extra factor e^{iθ/2} was checked against the specification source, `source/language/gates.rst` at tags `spec/v3.0.0` and `spec/v3.1.0` of github.com/openqasm/openqasm: its matrix ½((1 + e^{iθ}, −ie^{iλ}(1 − e^{iθ})), (ie^{iφ}(1 − e^{iθ}), e^{i(φ+λ)}(1 + e^{iθ}))) equals e^{iθ/2} times the lesson's U entry by entry, and is 2π-periodic in all three parameters.
+- Every kid level gives a picture and says where it breaks.
+- All 10 Guess answers match their questions.
+- `node --test` on the 10 lesson test files and the shared gate-lab-basic tests: 161 passed, 0 failed. No em dashes in the 10 lessons.
+- Verdict: PASS for the scoped science of these 10 stops. No defect found. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
