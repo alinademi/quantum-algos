@@ -571,3 +571,26 @@ Re-audited base: main commit `8373b47f80b4cf948f0e8c2bdaf932b72c170577`, tree `6
 - Real Chromium with Playwright, widths 320, 390, 768 and 1280 px: 80 page views; 240 reading-level checks; 240 axe WCAG A/AA scans; 55 control actions, 47 select actions, 49 invalid-input and recovery checks and 20 guesses; zero issues. Automated accessibility detection and supported interactions are test evidence, not proof of universal WCAG conformance. Final rebuilt-site smoke check loaded all 60 pages, matched all 157 rendered reading hrefs, and checked the three changed lesson texts with zero issues.
 
 **Scoped scientific verdict: PASS.** The historical FIX/HOLD is superseded for the required mathematical proofs and factual/reference verifications of the twenty assigned lessons, under their expressly stated mathematical and physical hypotheses. No unresolved required mathematical claim or restricted scoped reading link was found in this review. This is not an unconditional certification of arbitrary inputs, unrestricted device-independent security, a physical postulate or every runtime. **Full release sign-off: not certified** for the separate manual accessibility/deployed-state evidence above; the full registry verification has completed. Do not rewrite the historical claim verdicts at their pinned earlier revisions.
+
+## Independent review, part 1 of 2 (#447), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `2525980`, not the commits pinned above.
+
+Stops: spectral-theorem, matrix-functions, commutators, trace, tensor-product, positive-matrices, svd-polar, matrix-norms, spherical-coordinates, su2.
+
+- Read every level, myth and answer of the 10 current lessons and rechecked each worked value and counterexample: X = P₊ − P₋ and the non-normal ((1,1),(0,2)) with AA† ≠ A†A; e^(iθX) = cos θ I + i sin θ X, e^(iπX/2) = iX against the entrywise result, e^N = I + N, e^(−i(iI)) = eI, and (−iZ)(−iX) = −ZX ≠ e^(−iπZ) = −I; XZ, ZX, [X,Z] = −2iY = ((0,−2),(2,0)), the kid (1,0) ↦ (0,2) check, XY = iZ, YZ = iX, ZX = iY, and the 0 ⊕ X, 0 ⊕ Z counterexample; AB and BA traces 3, S⁻¹AS = ((−2,−4),(3,7)) with trace 5, tr(E₁₂E₂₁E₁₁) = 1 and tr(E₁₂E₁₁E₂₁) = 0; (2,3)ᵀ ⊗ (5,7)ᵀ, X ⊗ I, the Kronecker index rule, the 1-by-2, 1-by-3, 3-by-1, 2-by-1 shape counterexample and w₀₀w₁₁ = w₀₁w₁₀; PSD eigenvalues 2, 0 and 3, −1, v†Av = −2, 2 + 2i and i for the three counterexamples, and the Hermitian-part argument; the SVD and polar factors of ((0,2),(0,0)) and the conjugated Schmidt factor; norms 4 and 7 of diag(3, −4), the row (3, 4), the telescoping bound and the trace-distance maximum; (√6/4, √6/4, 1/2) and the Bloch-vector formulas; V(ẑ, π/2)|+⟩, diag(1, e^(iα)), the Pauli product identity, the −2iX counterexample, the SU(2) parametrization entry by entry and the ±I kernel argument.
+- All 10 Guess answers match their questions.
+- `node --test` on the 10 lesson test files: 73 passed, 0 failed. No em dashes in the 10 lessons.
+- Fixed here (P3): the commutators kid level only implied where its board picture breaks (AGENTS.md asks for it). It now says the picture cannot show Y.
+
+## Independent review, part 2 of 2 (#448), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `2525980`, not the commits pinned above.
+
+Stops: modular-arithmetic, groups, gf2, continued-fractions, discrete-fourier, big-o, derivatives, calculus-odes, numerical-optimization, statistics.
+
+- Read every level, myth and answer of the 10 current lessons and rechecked each worked value and counterexample: −2 mod 5 = 3, Euclid on 48 and 18, powers of 2 mod 21 with order 6, powers of 2 mod 4, the pigeonhole order bound; Z₆ and ⟨2⟩, Z₈× = {1, 3, 5, 7} not cyclic, the 16-element Pauli group, ⟨iX⟩ and XY = iZ, YX = −iZ; the GF(2) elimination, solutions 010 and 101, null space 111; 7/3 = [2;3], −7/3 = [−3;1,2], 171/1024 = [0;5,1,84,2] with convergents 0/1, 1/5, 1/6, 85/509, 171/1024 and error 1/3072, 2/7 against 1/2, the Legendre boundary case 1/2, the 1/72 bound and 2³ mod 21 = 8; F₄ on (1, −1, 1, −1), the unnormalized counterexample and 16 against 4 multiplications; 3n + 5 ≤ 8n, the 2ⁿ/nᵏ ratio and nⁿ ≥ 2ⁿ; the x² quotient 9/2, ∇F(2,1) = (4,4), G(t,t) = 1/2; y = t² + 1, e^(−itX)|0⟩, and the e^(−it²X/2) time-dependent case; gradient steps to 1 and −6, the L-Lipschitz bound, (1 − 2η)x, D′ = 12x(x − 1)(x − 3) with D(3) = −27, the noisy-slope step to −1/4; 1/1024, L = (1/40)^(1/10) ≈ 0.6915, p-value 1/512, SE 1/√40 and the copied-bit miss on both outcomes.
+- All 10 Guess answers match their questions, including the 1/126 separation argument for continued fractions.
+- `node --test` on the 10 lesson test files: 53 passed, 0 failed. No em dashes in the 10 lessons.
+- Fixed here (P3): the continued-fractions kid level did not say where its length picture breaks (AGENTS.md asks for it). It now names negative numbers.
+- Verdict: PASS for the scoped mathematics of these 10 stops. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
