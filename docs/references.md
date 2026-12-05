@@ -1337,7 +1337,7 @@ Rules:
 | zx-calculus | vandewetering-2020-zx | Section 4, The ZX-calculus | https://arxiv.org/abs/2012.13966 |
 | zx-calculus | coecke-2011-zx | Sections 6–7, spider theorem and phases | https://arxiv.org/abs/0906.4725 |
 | qtm | deutsch-1985-universal | Section 2, quantum computer model | https://s2.smu.edu/~mitch/class/5383/papers/Deutsch-85-quantum_theory.pdf#page=5 |
-| qtm | yao-1993-circuit | Theorems 2–3 and section 6, quantum circuits that simulate quantum Turing machines | https://www.cs.miami.edu/home/burt/learning/csc595.251/focs-93-34th-yao-Quantum_circuit_complexity.pdf#page=3 |
+| qtm | yao-1993-circuit | Theorem 2 (p. 3), Theorem 3 (p. 4) and Section 6 (p. 5), quantum circuits that simulate quantum Turing machines | https://www.cs.miami.edu/home/burt/learning/csc595.251/focs-93-34th-yao-Quantum_circuit_complexity.pdf#page=3 |
 | qtm | bernstein-1997-complexity | Introduction, polynomial simulation overhead and circuit equivalence | https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=3 |
 | mbqc | dewolf-notes | Section 20.6, One-way quantum computing | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=190 |
 | mbqc | briegel-2009-mbqc | Full review | https://arxiv.org/abs/0910.1116 |

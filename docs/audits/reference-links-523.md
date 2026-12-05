@@ -13,9 +13,10 @@ Claude. Command: `python3 scripts/check-ref.py docs/references.md --links` on br
 - 11 Parts and pages (15d5c8f): each Part now names text found on its cited page; real errors fixed for deutsch-1985 (page 5), bernstein-vazirani (Section 8.4) and feynman-1982 (Section 4).
 - Checker (c55699b): a scanned reprint can carry a text layer with only its running header, so the page check never reached OCR. It now retries with OCR before failing. Landauer 1961 page 5 shows "4. Logical irreversibility and entropy generation" by OCR. Tests: two new cases, both failing before the fix; 15/15 pass after.
 - shor-code (d414ac8): the nine-qubit encoding and recovery are on page 2 of Shor 1995, not page 1.
+- qtm.mdx:29: the inline Deutsch (1985) link moves from page 3 (Section 1, the Church–Turing principle) to page 5, where Section 2, quantum computers, starts; the same fix as the registry pick. The yao-1993-circuit Part now names the page of each part.
 - quantum-parallelism (d414ac8): the Holevo 1973 pick was the Russian original, which cannot show an English Part. de Wolf §15.2, p. 140, states Holevo's theorem in English.
 
-**Remaining 5, blocked by this environment, not shown to be broken.** Both hosts are on the environment's allowlist. Every attempt (the checker, then curl several times) ended in "Connection reset by peer"; the agent proxy reports `ws_closed_mid_exchange` (the tunnel to the egress proxy closed before the exchange completed). m.mathnet.ru answered once during an earlier run, so the cause is the egress path, not the pages.
+**Remaining 5, blocked by this environment, not shown to be broken.** Both hosts are on the environment's allowlist. Every attempt (the checker, then curl several times) ended in "Connection reset by peer"; the agent proxy reports `ws_closed_mid_exchange` (the tunnel to the egress proxy closed before the exchange completed). m.mathnet.ru answered once during an earlier run, and the number of resets varied between runs (6, 3 and 5), so the cause is the egress path, not the pages. `--links` opens picks and lesson links, not the URLs in Sources rows; two Sources rows on the same hosts, holevo-1973-bound (m.mathnet.ru, now with no pick) and uhlmann-1976-transition (www.physik.uni-leipzig.de), are therefore also unverified here.
 
 | Lesson link | Host | Used for |
 |---|---|---|
