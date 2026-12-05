@@ -2200,8 +2200,8 @@ Rules:
 | error-suppression | krantz-2019-guide | Section III.E.3, Dynamical error suppression | https://arxiv.org/abs/1904.06560 |
 | error-suppression | viola-1999-decoupling | Full paper: dynamical decoupling | https://arxiv.org/abs/quant-ph/9809071 |
 | zne | ibm-course-toolsadvantage | Error mitigation: Zero-noise extrapolation (ZNE) | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-mitigation#zero-noise-extrapolation-zne |
-| zne | cai-2023-mitigation | Section III.A, Zero-noise extrapolation | https://arxiv.org/abs/2210.00921 |
-| zne | temme-2017-mitigation | Full paper: ZNE and PEC | https://arxiv.org/abs/1612.02058 |
+| zne | cai-2023-mitigation | Section III.A, Zero-noise extrapolation | https://arxiv.org/pdf/2210.00921v3#page=6 |
+| zne | temme-2017-mitigation | Deferred approach to the limit | https://arxiv.org/pdf/1612.02058v3#page=2 |
 | pec | ibm-course-toolsadvantage | Error mitigation: Probabilistic error cancellation (PEC) | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-mitigation#probabilistic-error-cancellation-pec |
 | pec | cai-2023-mitigation | Section III.B, Probabilistic error cancellation | https://arxiv.org/abs/2210.00921 |
 | pec | vandenberg-2023-pec | Full paper: PEC with learned noise | https://arxiv.org/abs/2201.09866 |
