@@ -47,7 +47,7 @@ Review must verify actual proofs, precise theorem statements, repaired branches,
 
 ## Re-verification under #519 and #526 (Claude, 2026-12-05)
 
-Candidate: `main` at `f0d29aa`. The first pass ran on `02db55b`; the observer then found two Scope gaps and some precision points, fixed in #530, which changed six lessons. Every gate below was run again on `f0d29aa`. The ledgers above stay as history; each stop report has a dated follow-up, and #31, #32 and #40 also have a dated correction.
+Candidate: `main` at `f0d29aa`. The first pass ran on `02db55b`; the observer then found two Scope gaps and some precision points, fixed in #530, which changed six lessons. Every gate below was run again on `f0d29aa`. The ledgers above stay as history; each stop report has a dated follow-up, and #31, #32 and #40 also have a dated correction. `main` then moved to `0115dcc`, which adds only batch 15 records and notes in `docs/references.md`; no lesson, script or test changed, so the tests and the offline reference check were run again on the merged branch.
 
 | Issue | Stop | Follow-up | Repairs merged | Verdict |
 |---|---|---|---|---|
@@ -70,13 +70,13 @@ Candidate: `main` at `f0d29aa`. The first pass ran on `02db55b`; the observer th
 
 | Gate | Result |
 |---|---|
-| npm test | 3277 pass, 0 fail |
+| npm test | 3277 pass, 0 fail (again after merging `main` at `0115dcc`) |
 | Build | 345 pages |
 | Type-check (`npm run typecheck`, CI) | pass (CI `check` job on `f0d29aa`: 0 errors, 181 hints) |
-| Offline reference check | 912 sources, 1693 lesson links, 0 problems |
+| Offline reference check | 912 sources, 1693 lesson links, 0 problems (again after merging `0115dcc`) |
 | Full `--links` replay | recorded under #523: 5 environment-blocked links, none used by batch 14; all 31 batch 14 bodies fetched with HTTP 200 ([manifest](batch-14-sources.md)) |
 | Independent checks (`batch-14-check-candidate.mjs`) | 157 lab settings, 86 invalid inputs, 10 Guess keys: all pass ([output](batch-14-evidence/independent-results-final.txt)) |
-| Browser (`batch-14-browser.mjs`, Chromium 158.0.8127.88, axe 4.14.1) | 80 visits, 240 depth levels, 416 controls, 157 setting combinations: 0 axe violations, 0 console errors, 0 problems ([results](batch-14-evidence/browser-final.jsonl)) |
-| Native screen reader and manual WCAG (#441) | [record](batch-14-accessibility.md): 0 problems after #529 on all ten; rerun on the six lessons #530 changed: 0 problems |
+| Browser (`batch-14-browser.mjs`, Chromium 158.0.8127.88, axe 4.14.1) | 80 visits, 240 depth levels, 416 controls, 157 setting combinations: 0 axe violations, 0 console errors, 0 problems ([results](batch-14-evidence/browser-final.jsonl)). Correction, 2026-12-05: the file first committed here came from a stale preview server serving `02db55b`; it was rerun on `f0d29aa` with the same counts and replaced |
+| Native screen reader and manual WCAG (#441) | [record](batch-14-accessibility.md): 0 problems after #529 on all ten; rerun on the six lessons #530 changed, on `f0d29aa`: 0 problems. Correction, 2026-12-05: the first rerun read a stale `02db55b` preview and is withdrawn; see the record |
 
 **Not covered:** see the [#441 record](batch-14-accessibility.md) for the accessibility limits (other screen readers and platforms, rules that need a person's judgement). No scientific claim in batch 14 is UNRESOLVED.
