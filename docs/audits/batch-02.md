@@ -572,6 +572,17 @@ Re-audited base: main commit `8373b47f80b4cf948f0e8c2bdaf932b72c170577`, tree `6
 
 **Scoped scientific verdict: PASS.** The historical FIX/HOLD is superseded for the required mathematical proofs and factual/reference verifications of the twenty assigned lessons, under their expressly stated mathematical and physical hypotheses. No unresolved required mathematical claim or restricted scoped reading link was found in this review. This is not an unconditional certification of arbitrary inputs, unrestricted device-independent security, a physical postulate or every runtime. **Full release sign-off: not certified** for the separate manual accessibility/deployed-state evidence above; the full registry verification has completed. Do not rewrite the historical claim verdicts at their pinned earlier revisions.
 
+## Independent review, part 1 of 2 (#447), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `2525980`, not the commits pinned above.
+
+Stops: spectral-theorem, matrix-functions, commutators, trace, tensor-product, positive-matrices, svd-polar, matrix-norms, spherical-coordinates, su2.
+
+- Read every level, myth and answer of the 10 current lessons and rechecked each worked value and counterexample: X = P₊ − P₋ and the non-normal ((1,1),(0,2)) with AA† ≠ A†A; e^(iθX) = cos θ I + i sin θ X, e^(iπX/2) = iX against the entrywise result, e^N = I + N, e^(−i(iI)) = eI, and (−iZ)(−iX) = −ZX ≠ e^(−iπZ) = −I; XZ, ZX, [X,Z] = −2iY = ((0,−2),(2,0)), the kid (1,0) ↦ (0,2) check, XY = iZ, YZ = iX, ZX = iY, and the 0 ⊕ X, 0 ⊕ Z counterexample; AB and BA traces 3, S⁻¹AS = ((−2,−4),(3,7)) with trace 5, tr(E₁₂E₂₁E₁₁) = 1 and tr(E₁₂E₁₁E₂₁) = 0; (2,3)ᵀ ⊗ (5,7)ᵀ, X ⊗ I, the Kronecker index rule, the 1-by-2, 1-by-3, 3-by-1, 2-by-1 shape counterexample and w₀₀w₁₁ = w₀₁w₁₀; PSD eigenvalues 2, 0 and 3, −1, v†Av = −2, 2 + 2i and i for the three counterexamples, and the Hermitian-part argument; the SVD and polar factors of ((0,2),(0,0)) and the conjugated Schmidt factor; norms 4 and 7 of diag(3, −4), the row (3, 4), the telescoping bound and the trace-distance maximum; (√6/4, √6/4, 1/2) and the Bloch-vector formulas; V(ẑ, π/2)|+⟩, diag(1, e^(iα)), the Pauli product identity, the −2iX counterexample, the SU(2) parametrization entry by entry and the ±I kernel argument.
+- All 10 Guess answers match their questions.
+- `node --test` on the 10 lesson test files: 73 passed, 0 failed. No em dashes in the 10 lessons.
+- Fixed here (P3): the commutators kid level only implied where its board picture breaks (AGENTS.md asks for it). It now says the picture cannot show Y.
+
 ## Independent review, part 2 of 2 (#448), 2026-12-05
 
 Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `2525980`, not the commits pinned above.
