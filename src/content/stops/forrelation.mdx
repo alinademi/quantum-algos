@@ -3,7 +3,7 @@ description: "Compare a sign function with the Fourier transform of another."
 answer: "Forrelation distinguishes high Fourier correlation from near zero with constant quantum queries versus Ω(√N/log N) randomized classical queries."
 myth:
   claim: "One quantum query can replace exponentially many classical queries in the table size N."
-  truth: "At fixed error a single quantum bit query can be simulated with O(√N) randomized classical queries. Forrelation nearly attains this gap (up to logs), not an exponential gap in N."
+  truth: "For fixed additive accuracy and failure probability, the acceptance probability of any one-query quantum algorithm with an N-bit oracle can be estimated using O(√N) randomized classical queries. This does not simulate the full state or bound total classical time. Forrelation nearly attains this gap (up to logs), not an exponential gap in N."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -13,19 +13,19 @@ import { mathLab, guess } from '../../lib/sims/forrelation.ts';
 
 <Depth level="kid">
 
-Two patterns may look unrelated until a special lens changes one into waves. Ask how well the other pattern matches those waves. Quantum interference can test the match with a fixed small number of calls; an ordinary computer needs about the square root of the number of entries, up to log factors. The lens picture breaks because the transformation is a precise change of basis on signs.
+Two patterns may look unrelated until a special lens changes one into waves. Ask how well the other pattern matches those waves. Quantum interference can test the match with one call per try, repeated a fixed small number of times; an ordinary computer needs about the square root of the number of entries, up to log factors. The lens picture breaks because the transformation is a precise change of basis on signs.
 
 </Depth>
 
 <Depth level="student">
 
-Two tables f,g contain ±1 at N addresses. Compare g with the Fourier transform of f. For four values f=(1,1,1,−1) has the same normalized Hadamard transform. With g=f the normalized match is 1; flip two of g and it is 0. A one-query interference test gives a constant gap; repeat a constant number of times for bounded error. The simple two-query circuit measures the squared match. Classical randomized calls need roughly √N up to logarithms. This does not count building the oracles.
+Two tables f,g each contain ±1 at N addresses. Compare g with the Fourier transform of f. For four values f=(1,1,1,−1) has the same normalized Hadamard transform. With g=f the normalized match is 1; flip two of g and it is 0. One call to the combined sign oracle (an extra bit selects f or g) gives an interference test with a constant acceptance gap; a constant number of independent repeats suffices for bounded error. The simple two-query circuit measures the squared match. Classical randomized calls need roughly √N up to logarithms. This does not count building the oracles.
 
 </Depth>
 
 <Depth level="engineer">
 
-For N=2ⁿ and f,g:&#123;0,1&#125;ⁿ→&#123;±1&#125;, let Hₙ=H⊗ⁿ. Define $\Phi=N^{-3/2}\sum_{x,y}f(x)(-1)^{x\cdot y}g(y)$, where bit dot product is modulo 2. Φ∈[−1,1]. The promise is |Φ|≤0.01 or Φ≥0.6. A one-query interference construction on the combined oracle accepts with probability (1+Φ)/2; constant repetitions suffice for bounded error. Define $D_f|x\rangle=f(x)|x\rangle$ and likewise $D_g$. The two-query circuit Hₙ D_g Hₙ D_f Hₙ|0ⁿ⟩ has zero-state amplitude Φ and probability Φ². [Aaronson–Ambainis (2018)](https://arxiv.org/abs/1411.5729) prove classical randomized query lower bound Ω(√N/log N). [Bravyi, Gosset, Grier and Schaeffer (2021)](https://arxiv.org/abs/2102.06963) repaired an error in the original general simulation proof: for fixed t and fixed accuracy a t-query algorithm on an N-bit black-box input has a randomized classical simulation using $O_t(N^{1-1/(2t)})$ queries. Thus the one-query versus roughly √N separation is optimal up to logs. This is a query bound, not a total time bound. Raz–Tal extend the related ideas to a PH oracle separation. The lab uses self-dual bent signs for even n and flips half of g, making its correlation zero.
+For N=2ⁿ and f,g:&#123;0,1&#125;ⁿ→&#123;±1&#125;, let Hₙ=H⊗ⁿ. Define $\Phi=N^{-3/2}\sum_{x,y}f(x)(-1)^{x\cdot y}g(y)$, where bit dot product is modulo 2. Φ∈[−1,1]. The promise is |Φ|≤0.01 or Φ≥0.6. A one-query interference construction on the combined 2N-entry sign oracle (addressed by a selector bit and x) accepts with probability (1+Φ)/2; constant repetitions suffice for bounded error. Define $D_f|x\rangle=f(x)|x\rangle$ and likewise $D_g$. The two-query circuit Hₙ D_g Hₙ D_f Hₙ|0ⁿ⟩ has zero-state amplitude Φ and probability Φ². [Aaronson–Ambainis (2018)](https://arxiv.org/abs/1411.5729) prove classical randomized query lower bound Ω(√N/log N). [Bravyi, Gosset, Grier and Schaeffer (2021)](https://arxiv.org/abs/2102.06963) repaired an error in the original general simulation proof: for fixed t≥1, additive accuracy and failure probability, the acceptance probability of a t-query algorithm on an M-bit black-box input can be estimated using $O_t(M^{1-1/(2t)})$ randomized classical queries. For the combined oracle M=2N. Thus the one-query versus roughly √N separation is optimal up to logs. This is a query bound, not a total time bound. Raz–Tal extend the related ideas to a PH oracle separation. The lab uses self-dual bent signs for even n and flips half of g, making its correlation zero.
 
 
 Prerequisites: [Oracle separations](/learn/oracle-separations/), [Bernstein-Vazirani](/learn/bernstein-vazirani/).
