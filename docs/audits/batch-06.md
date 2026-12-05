@@ -781,3 +781,16 @@ The original audit above is retained unchanged as evidence against its pinned re
 ### Remaining limits
 
 No invented PASS: the original pinned report remains the record of what was false or unresolved. The repaired finite-menu behavior and corrections above are verified by independent reviewer/test evidence. Complete manual WCAG 2.2 AA and ordinary-network font loading, exhaustive source-link availability/modern historical literature, stronger universality/entropy theorems not asserted by these lessons, arbitrary numerical input exactness, and hardware noise or physical-resource validation remain UNRESOLVED. No hardware experiments were run and no new experimental performance claim is made. Existing source-body proofs do not establish the physical postulates. Under the user's strict no-unresolved-PASS rule, do not label any of the 20 lessons PASS solely from this repair and test run.
+
+## Independent review, part 1 of 2 (#455), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `1a6ec62`, not the commits pinned above.
+
+Stops: circuits, bell-states, controlled-gates, toffoli, fredkin, multi-controlled, two-qubit-gates, circuit-identities, phase-kickback, mid-circuit.
+
+- Read every level, myth and answer of the 10 current lessons and rechecked each worked value and argument: CX·(H ⊗ I) on 00 giving equal 00 and 11, and |+⟩|0⟩ for the reversed order; the Bell circuit output (|0, b⟩ + (−1)^a|1, 1 ⊕ b⟩)/√2, Φ− agreeing in Z and disagreeing in X, and the CNOT-then-H decoder; CY = (I ⊗ S)CX(I ⊗ S†), the CP construction with total phase φ·ct, the Barenco A, B, C with ABC = I and AXBXC = V, and the |++⟩ test where C(−X) then H gives 1; Toffoli as t ⊕ ab with NAND at target 1, and the three-CNOT SWAP trace 10 → 11 → 01 → 01; the Fredkin construction giving new (a, b) = (a ⊕ c(a ⊕ b), b ⊕ c(a ⊕ b)) and |+⟩ with targets 01 giving 001 and 110; the clean ladder k − 2 helpers and 2k − 3 Toffolis, and the phase ladder 2^m − 1 phase gates and (m − 2)2^m + 2 CNOTs (15 and 34 at k = 3); RZZ(90°) on |++⟩ with concurrence 1 and equal odds, √SWAP eigenvalues 1 and i, the fSim block, ECR = (XI − YX)/√2 as Qiskit's (IX − XY)/√2 reordered, product on 00 and entangling on |+⟩|0⟩; (H ⊗ H)CX₀₁(H ⊗ H) = CX₁₀ and HXH = Z; the control X expectation 2Re(a*b⟨u|U|u⟩); the mid-circuit branches and the feed-forward reset.
+- Every kid level gives a picture and says where it breaks.
+- All 10 Guess answers match their questions.
+- Found one defect, fixed on this branch: P2 `multi-controlled.mdx:38`: the lab shows gate-count rows (helpers, Toffolis, CNOTs, phase gates, H gates) but the badge had no Resource model, unlike `connectivity`, which uses it for the same kind of counts. Badge now adds Resource model.
+- `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; the built page shows all three badges. The 10 lesson test files and the shared gate-lab-basic tests: 93 passed. No em dashes in the 10 lessons.
+- Verdict: PASS for the scoped science of these 10 stops after the fix. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
