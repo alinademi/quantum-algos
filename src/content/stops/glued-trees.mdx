@@ -13,7 +13,7 @@ import WeldedColumns from '../../components/tools/WeldedColumns.astro';
 
 <Depth level="kid">
 
-Picture two branching trees with their wide ends linked by a randomly ordered loop that alternates between the two trees. You enter through the root on the left and want to exit at the root on the right. If every room has a strange label and you can only ask which rooms are next door, an ordinary explorer may get lost in the huge middle. In a quantum walk, waves from one layer of the tree can form a single uniform pattern that flows to the neighboring layer. In the lab, see how probability spreads across these layers. The middle grows exponentially, but the layers do not. In the hidden-label problem the wave can identify the exit with a number of questions growing like a power of the depth, while an ordinary explorer can need exponentially many. It does not output a route or make every maze easy.
+Picture two branching trees with their wide ends linked by a randomly ordered loop that alternates between the two trees. You enter through the root on the left and want to exit at the root on the right. If every room has a strange label and you can only ask which rooms are next door, an ordinary explorer may get lost in the huge middle. In a quantum walk, waves from one layer of the tree can form a single uniform pattern that flows to the neighboring layer. In the lab, see how probability spreads across these layers. The middle grows exponentially, but the layers do not. In the hidden-label problem the wave can identify the exit with a number of questions growing like a power of the depth, while an ordinary explorer can need exponentially many. The picture breaks: the wave returns the exit's label, not a route.
 
 </Depth>
 
@@ -21,7 +21,7 @@ Picture two branching trees with their wide ends linked by a randomly ordered lo
 
 The welded-tree oracle problem hides the labels of a particular graph made from two binary trees joined by an alternating cycle through their leaves. The task is to find the exit label given access to the entrance and a neighbor oracle.
 
-With a [continuous-time walk](/learn/ctqw/) using adjacency as its Hamiltonian, the span of uniform column states is invariant: each column evolves only into neighboring columns. Ordinary tree couplings between these normalized columns are √2; the central weld gives coupling 2. Thus a graph with exponentially many vertices has a short effective chain for this special initial state. For depth 3 there are 30 vertices but only 8 uniform columns. Change depth and time to see exit probability in the lab. Childs and colleagues prove a query separation for their hidden-label oracle distribution. This is not a general speedup for all [spatial search](/learn/spatial-search/) problems.
+With a [continuous-time walk](/learn/ctqw/) using adjacency as its Hamiltonian, the span of uniform column states is invariant: each column evolves only into neighboring columns. Ordinary tree couplings between these normalized columns are √2; the central weld gives coupling 2. Thus a graph with exponentially many vertices has a short effective chain for this special initial state. For depth 3 there are 30 vertices but only 8 uniform columns. Change depth and time to see exit probability in the lab. Childs and colleagues prove an exponential query separation for their hidden-label oracle distribution. This is not a general speedup for all [spatial search](/learn/spatial-search/) problems.
 
 </Depth>
 
