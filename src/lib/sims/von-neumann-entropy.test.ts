@@ -56,3 +56,12 @@ test('pure Bell, dephased pair, partially coherent pair and product boundary',()
   assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),r:'2'}));
   assert.equal(guess.choices[guess.answer],'≈ 0.000000 bits');
 });
+
+test('Given six-decimal output, when entropy is non-dyadic, then the stated display and internal tolerances are distinct',()=>{
+  const rows=runMathLab(mathLab,{p:'0.25',r:'1'});
+  const exact=-.25*Math.log2(.25)-.75*Math.log2(.75);
+  const displayed=Number(rows.find(row=>row.label==='Entropy of entanglement')!.value.split(' ')[1]);
+  assert.ok(Math.abs(displayed-exact)>1e-10);
+  assert.ok(Math.abs(displayed-exact)<=1e-6);
+  assert.match(rows.find(row=>row.label==='Precision')!.value,/Display tolerance 10⁻⁶.*Internal comparison tolerance 10⁻¹⁰/);
+});
