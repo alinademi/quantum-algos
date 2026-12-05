@@ -711,3 +711,18 @@ Stops: amplitude-amplification, quantum-counting, amplitude-estimation, minimum-
 - All 10 Guess answers match their questions.
 - After the fixes: `npm test` 3,269 passed, 0 failed (including the 150-word limits in `algorithms-coverage.test.ts`); `npx astro build` 345 pages; every built page shows its new break sentence. No em dashes in the 10 lessons.
 - Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+
+## Independent review, part 2 of 2 (#462), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `5d178f4`, not the commits pinned above.
+
+Stops: szegedy-walk, element-distinctness, triangle-finding, nand-tree, graph-queries, simulation, analog-simulation, trotter, qdrift, lcu.
+
+- Read every level, myth and answer of the 10 current lessons, checked the kid and student levels against each Scope, and rechecked each worked value and argument: stay probability ½ on the four-cycle giving neighbors ¼ each, phases ±2 arccos σ, and the MNRS cost S + O((U/√δ + C)/√ε) against O(1/(εδ)); r(r − 1)/(N(N − 1)) = 1/28 at N = 8, r = 2, the Johnson gap N/(r(N − r)), O(r + N/√r) minimized at r ~ N^{2/3}, 10⁴ for a million; ten triangles in K₅ and none in C₅, and the exponents 3/2, 13/10, 9/7, 5/4; four 1-leaves giving NANDs 0, 0 and root 1; path weights 2 and 3 giving distances 0, 2, 5, and n − c forest edges; (a/r)² sin²(rt) with a flip certain at a = 1, b = 0, t = π/2; J = 1, Δ = 2 giving maximum transfer ½ first at t = π/(2√2); 8, 12 and 9 term exponentials at four slices; λ = 2 and step time ½ at N = 4, t = 1, and N = ⌈4λ²t²/ε⌉; the accepted LCU branch (|0⟩ + |1⟩)/2 with success ½ at a = b = 1.
+- Found gaps, fixed on this branch (each kid and student level stays within the 150-word limit in `algorithms-coverage.test.ts`):
+  - P3, kid levels of szegedy-walk, element-distinctness, triangle-finding, nand-tree, graph-queries, simulation and lcu: none said explicitly where its picture breaks. Each now has one sentence saying so; some drop lab-guidance sentences to make room.
+  - P2 `nand-tree.mdx` (kid and student): the Scope says more general formulas need additional conditions or span-program algorithms; neither level said so. The kid level adds "Other formulas need extra conditions or other methods." and the student level "Less balanced formulas need extra conditions or span-program methods."
+  - P3 `analog-simulation.mdx` (kid): "Then they adjust" had no antecedent. It now says "Scientists then adjust".
+- All 10 Guess answers match their questions.
+- After the fixes: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages. No em dashes in the 10 lessons.
+- Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above. The 2026 preprints cited in triangle-finding were not reopened here.

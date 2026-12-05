@@ -14,7 +14,7 @@ import { lab } from '../../lib/sims/szegedy-walk.ts';
 
 <Depth level="kid">
 
-Imagine a walker choosing moves according to the current room, sometimes staying put. Instead of picking a move and forgetting the choices, make a wave on the set of possible directed moves. A mirror can reflect the wave about the pattern of moves leaving a room; a second mirror uses the reverse move rules. The two mirrors make a Szegedy quantum walk from ordinary walk rules, called a Markov chain. In the lab, change how often the ordinary walker stays in place, then look at the coherent edge probabilities. They do not behave like ordinary repeated coin tosses. For suitable walk rules and easy setup, the MNRS method can reduce the step-count bound for finding a marked room from about a million to about a thousand, as a scale for walk updates, not a promise about every walk or mixing time.
+Imagine a walker choosing moves according to the current room, sometimes staying put. Instead of picking a move and forgetting the choices, make a wave on the set of possible directed moves. A mirror can reflect the wave about the pattern of moves leaving a room; a second mirror uses the reverse move rules. The two mirrors make a Szegedy quantum walk from ordinary walk rules, called a Markov chain. In the lab, change how often the ordinary walker stays in place, then look at the coherent edge probabilities. The walker picture breaks: the wave takes no single path, so the odds are not repeated coin tosses. For suitable walk rules and easy setup, the MNRS method can reduce the step-count bound for finding a marked room from about a million to about a thousand, as a scale for walk updates, not a promise about every walk or mixing time.
 
 </Depth>
 
