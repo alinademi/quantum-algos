@@ -216,6 +216,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Evidence on Hand
 
+- Security boundary audit (#347): pinned static build and CI/dependency review; verified review-gate/fetch enforcement weaknesses and conditional KaTeX advisory, with separate repair tickets #531–#534. See docs/audits/security-347.md. Not a production security certification.
+
 Lesson and post content in `src/content/`. No testimonials, customers, user counts or press exist. Do not invent them.
 
 ## Product Principles
