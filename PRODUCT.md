@@ -230,6 +230,8 @@ Lesson and post content in `src/content/`. No testimonials, customers, user coun
 
 WCAG 2.2 AA on every page. Keyboard and screen reader support for every widget.
 
+Shared shell audit #350: 40 real Chromium visits and 48 axe scans across five routes, two themes and four widths. Four repair tickets (#535–#538) track a map status mismatch, low-contrast input boundaries, long automatic hero animation and enlarged-text overflow. See [shell audit](docs/audits/shell-350.md); native AT and remaining manual coverage are still blocked, not certified.
+
 Batch 11 proof follow-up: specify the SDP dual output and the TDA modeled gate count, relative precision, and enumeration baseline; retain incomplete certification until remaining checks are closed.
 
 Batch 11 proof follow-up IV: date folded DQI oracle separation and nonoptimal semicircle guarantee, and state the conditional discrete-logarithm kernel example. Distinguish source-verified specialized theorems from independently derived reductions.
