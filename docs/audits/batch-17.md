@@ -1,0 +1,30 @@
+# Batch 17: Quantum resources and protocols (part 1)
+
+Audit by GPT 2026-12-04; [#413](https://github.com/alinademi/quantum-algos/issues/413). Audited main [fb0c9bf2aad916168dddaa9af3b263e9a7e467cf](https://github.com/alinademi/quantum-algos/commit/fb0c9bf2aad916168dddaa9af3b263e9a7e467cf), curriculum rows 316–325. This is a review handoff, not a scientific or release certificate. No source code or lessons edited; no ticket closed. The independent observer challenged the pre-work plan: exact theorem conditions, finite model vs mathematical proof, PVM vs POVM thresholds, free resources, historical claims, primary body and separate evidence/review gates. Independent candidate review still required.
+
+## Stop evidence
+
+| Stop | Audit ticket | Claim disposition and handoff |
+|---|---|---|
+| [bound-entanglement](https://github.com/alinademi/quantum-algos/blob/8d1760259e17b42bdaa0491cca2afb457acd8543/docs/audits/stops/bound-entanglement.md) | #59 | PPT obstruction and UPB proven; full low-dimensional prerequisites and new NPT preprint status #493 |
+| [tsirelson](https://github.com/alinademi/quantum-algos/blob/230ca7444d9152445967a9f7fe3899913ccb985c/docs/audits/stops/tsirelson.md) | #62 | CHSH/PR proven, measurement-scope correction #489; IC/NPA follow-up #490 |
+| [steering](https://github.com/alinademi/quantum-algos/blob/f65cf3b52b1c1456f153a68ed63fbeb575da99e6/docs/audits/stops/steering.md) | #63 | PVM and finite witness proof; existing sign issue #399; #489, #491 and #492 |
+| [self-testing](https://github.com/alinademi/quantum-algos/blob/9d3d361439ef0b1e66f36d367f978a30ac51d468/docs/audits/stops/self-testing.md) | #61 | Exact extracted-state proof; lab i.i.d. contradiction #495; robust/general proof #499 |
+| [discord](https://github.com/alinademi/quantum-algos/blob/993c03adfef93dc9d9197cb64049023889567b2d/docs/audits/stops/discord.md) | #64 | Fixed family and mutual information check; full characterization proof #494 |
+| [resource-theories](https://github.com/alinademi/quantum-algos/blob/fe394ee0abacf2eedffb42bb14eb445d049696bb/docs/audits/stops/resource-theories.md) | #66 | No confirmed scoped scientific defect; general pure-state majorization proof |
+| [coherence-resource](https://github.com/alinademi/quantum-algos/blob/23cf400b1255a05f9422f49e73a0eb4259afe0a4/docs/audits/stops/coherence-resource.md) | #65 | Monotonicity, entanglement generation and finite channel proven; asymptotic rates #500 |
+| [magic](https://github.com/alinademi/quantum-algos/blob/f9debf001321d78b60985b232b192bd66a886acb/docs/audits/stops/magic.md) | #68 | Hull/injection, simulator and historical cost source; advanced proofs #497 |
+| [quantum-thermo](https://github.com/alinademi/quantum-algos/blob/f2618d36d52b5ddb1a17b007fcd2fe87a2dd9130/docs/audits/stops/quantum-thermo.md) | #67 | Landauer correction #398 confirmed; generalized second-law proof/scope #498 |
+| [process-tomography](https://github.com/alinademi/quantum-algos/blob/3414506985cf86616c79bc4cc293f812f0307c25/docs/audits/stops/process-tomography.md) | #69 | No confirmed scoped scientific defect; reconstruction/dimension/SPAM proven |
+
+Confirmed findings: #399 (prior open, not duplicate), #489 (unqualified CHSH maximum ignores trivial binary observables), #495 (exact theorem vs statistical i.i.d. conflict). Freshness/evidence gates #491, #493: newer Werner-bound and NPT preprints do not themselves establish independent proof. Remaining mathematically advanced required proof gates are assigned above; no lesson is marked PASS solely on source verification. A full verifier must inspect those source bodies and reconstruct the unresolved arguments, not treat finite testing or prior HOLD as theorem proof.
+
+## Reproducible checks
+
+- Node v24.22.3, npm ci succeeded (421 packages); npm test 3269/3269; npx astro build 345 pages; npm run typecheck 803 files, 0 errors/warnings, 181 hints.
+- [Independent calculation](batch-17-check.mjs) / [results](batch-17-check-results.txt): 181 legal menu combinations; 64 invalid settings rejected, 10 Guess keys independently checked. All numeric result rows targeted by the checker use separate formulas and worked expected values, with 5.1e−10 absolute tolerance for 9-decimal displays and relative tolerance 5.1e−10 for nonzero heat. Static labels and text read in source; no arbitrary-state simulator certification.
+- Browser [runner](batch-17-browser.mjs) / [results](batch-17-browser-results.jsonl): system Chromium wrapper missing its binary and Playwright install failed, so ran Chromium 158.0.8127.0 from an isolated temporary npm runtime (@sparticuz/chromium 158.0.0; no repo dependency change). 80 visits = 10 stops × 4 widths × 2 themes; 240 depth renders, 144 control changes, correct/incorrect Guess, Calculate and Reset, keyboard interaction, ≥24 px calculator targets, MathML visibility, no console/overflow/automated axe 4.14.1 violations. Axe marked color contrast incomplete on all 80. No native AT executable available; #496 covers actual native/manual review. Reduced-motion preference used; no exhaustive manual motion/contrast/accessibility PASS.
+- Scoped [logged-out HTTP GET results](batch-17-link-results.txt): 51/52 responses 200, IBM CHSH lesson anchor 403. HTTP 200 verifies response only, not all exact page locations or metadata. Primary paper bodies downloaded and relevant passages checked in each stop's evidence. Canonical full reference checker invoked; no completed result before handoff. #7/#9 remain, no global reference PASS.
+- Coverage checker reported 340 built stops (240 historical, 100 queued), stale-input warnings; no reviewed markers promoted. Do not refresh coverage fingerprints until independent review; no self-approval.
+
+All audit branches are distinct, and the evidence index links each. Batch aggregation cannot close until the stop tickets meet the review gate and unresolved work is correctly linked or blocked. Reviewer must challenge mathematical arguments, verify actual checks, and preserve all issues until reviewed.
