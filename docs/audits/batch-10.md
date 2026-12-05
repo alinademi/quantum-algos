@@ -1299,3 +1299,18 @@ Stops: block-encoding, qsp, qubitization, qsvt, fermion-mapping, electronic-stru
 - All 10 Guess answers match their questions.
 - After the fixes: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; every changed built page shows its new break sentence. No em dashes in the 10 lessons.
 - Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above. The 2026 preprint figures in femoco were not reopened here.
+
+## Independent review, part 2 of 2 (#464), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `18dc069`, not the commits pinned above.
+
+Stops: lattice-gauge, gibbs-sampling, hamiltonian-learning, hhl, linear-solvers, differential-equations, gradient-estimation, adiabatic-optimization, qaoa, qaoa-variants.
+
+- Read every level, myth and answer of the 10 current lessons, checked the kid and student levels against each Scope, and rechecked each worked value and argument: X⊗X⊗X commuting with Z₀Z₁ and Z₁Z₂, and X on wire 0 at π/2 giving −i|100⟩ outside the sector; the excited Gibbs probability 1/(1 + e) ≈ 0.269 at β = Δ = 1; the principal value 5 − 2π ≈ −1.28 at ω = 5, t = 1; reciprocal odds 16 to 1 at a = 1/4; the odd geometric relative error (1 − x²)^d, 75% at d = 1 and about 32% at d = 4 for x = 1/2; Euler with a = 2, h = 1/2 giving 0 against e^{−1} ≈ 0.368; slopes 1, 2 giving labels 1, 2 and −1 giving 7 on an 8-point grid; the gap 2√((1 − s)² + s²) at g = 1, 2 at the ends and √2 halfway, and target probability ½ at time 0; six of eight triangle assignments cutting 2 edges, mean 1.5 and optimum probability 3/4; the exchange mixer keeping feasibility 1 at π/4 against ½ for independent X.
+- Found gaps, fixed on this branch (each kid and student level stays within the 150-word limit in `algorithms-coverage.test.ts`):
+  - P3, kid levels of lattice-gauge, gibbs-sampling, hamiltonian-learning, hhl, linear-solvers, differential-equations and gradient-estimation: none said explicitly where its picture breaks. Each now has one sentence saying so; some drop or shorten lab-guidance sentences to make room.
+  - P2 `gibbs-sampling.mdx` (kid and student): the Scope's implementation error was missing. The kid level adds "Real devices add small errors." and the student level "Imperfect gates add error."
+  - P2 `adiabatic-optimization.mdx` (lab badge): the lab evolves a state under the Hamiltonian but was badged Math calculation only. It now also has Exact simulation, as the adiabatic lesson's similar lab does.
+- All 10 Guess answers match their questions.
+- After the fixes: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; each changed built page shows its new sentence and the adiabatic-optimization page both badges. No em dashes in the 10 lessons.
+- Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
