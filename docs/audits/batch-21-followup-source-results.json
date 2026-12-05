@@ -1,0 +1,41 @@
+[
+  {
+    "key": "kitaev-1997-computation",
+    "url": "https://m.mathnet.ru/php/getFT.phtml?jrnid=rm&option_lang=eng&paperid=892&what=fullteng",
+    "edition": "1997 English translation DOI 10.1070/RM1997v052n06ABEH002155",
+    "checked": "2026-12-05 Pacific",
+    "http": "200 https://m.mathnet.ru/links/840df49d8ca6c5185b9e5686d438097c/rm892_eng.pdf",
+    "bytes": 3480201,
+    "pages": 59,
+    "sha256": "365acb8192e2516d0eceafbaf0ea97814c276a74e3efb79848c77406f88c1657",
+    "local_file": "kitaev-1997-en.pdf",
+    "redistribution": "Free to read; redistribution permission not established, local working copy only",
+    "location": "§10 Theorem 10.7, PDF p49; §11 Theorem 11.1, PDF p52"
+  },
+  {
+    "key": "kitaev-1997-computation",
+    "url": "https://m.mathnet.ru/php/getFT.phtml?jrnid=rm&paperid=892&what=fullt&option_lang=eng",
+    "edition": "1997 Russian original DOI 10.4213/rm892",
+    "checked": "2026-12-05 Pacific",
+    "http": "200 https://m.mathnet.ru/links/e81b3cde576c0a844f8fd3a2c2c5b0f2/rm892.pdf",
+    "bytes": 767622,
+    "pages": 60,
+    "sha256": "3085fd297afb518ef73ee42857dbe6beb6a09317d21719df27b1964531438a81",
+    "local_file": "kitaev-1997-original-ru.pdf",
+    "redistribution": "Free to read; redistribution permission not established, local working copy only",
+    "location": "Original full text and pagination; legacy Russian encoding means use English edition for theorem text"
+  },
+  {
+    "key": "aliferis-2007-thesis",
+    "url": "https://arxiv.org/pdf/quant-ph/0703230v2",
+    "edition": "2007 Caltech thesis, arXiv v2 (2011)",
+    "checked": "2026-12-05 Pacific",
+    "http": "200 https://arxiv.org/pdf/quant-ph/0703230v2",
+    "bytes": 1114584,
+    "pages": 125,
+    "sha256": "96b8aba662e8ee7e1ceff860bc4269235742dde9de60ff55849787f8b323842a",
+    "local_file": "aliferis-thesis.pdf",
+    "redistribution": "Free to read; redistribution permission not established, local working copy only",
+    "location": "Ch. 5.3.3.2 Eqs 5.17–5.19; Ch. 5.4; printed pp90–91, 102–103"
+  }
+]
