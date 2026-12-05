@@ -85,3 +85,4 @@ Local working copies are kept outside Git; none of these licenses allows redistr
 - `npm test`: 3269 passed, 0 failed. `npx astro build`: 345 pages.
 - `python3 scripts/check-ref.py docs/references.md`: 911 sources, 1693 lesson links, 0 problems.
 - `docs/audits/batch-13-browser.mjs` (Chromium 1243 headless, axe-core 4.14.1), all 10 batch 13 stops at 320/390/768/1280 px in light and dark: 0 problems, 0 axe violations, no console errors, no overflow; correct and wrong Guess verdicts and every control exercised. axe leaves `color-contrast` for manual review on qma, which is #432.
+- `python3 scripts/check-ref.py docs/references.md --links`: 911 sources, 1693 lesson links, 101 problems, none on a qma reference. 97 are links this environment's network blocks (60 hosts), and 4 are page mismatches on other stops (fredkin, bernstein-vazirani, superdense, grover-symmetric). All are tracked in [#523](https://github.com/alinademi/quantum-algos/issues/523).
