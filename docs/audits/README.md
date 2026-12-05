@@ -45,6 +45,12 @@ Statuses describe evidence, not confidence:
 - **SOURCE-VERIFIED:** the relevant primary body or authoritative mathematical
   text was actually read, with exact version, section/theorem/table/figure or
   PDF page. This is not an independent proof of a mathematical theorem.
+  It is enough for a reported research theorem (AGENTS.md, Science) when
+  the ledger quotes the source statement and its location, says why the
+  exception applies, and checks that
+  the lesson states the same result under the same model and assumptions,
+  with none dropped. A lesson claim that goes beyond it, combines results
+  or derives a consequence still needs PROVEN.
 - **FALSE:** explicit counterexample, missing necessary condition, incorrect
   factual assertion, or independently reproduced discrepancy. Preserve it
   against the original pinned revision after repair.
@@ -56,7 +62,8 @@ Statuses describe evidence, not confidence:
 ### Mathematical audit
 
 - Independently derive every asserted theorem, formula, inequality, bound,
-  invariant and worked value. Check domains, quantifiers, endpoints,
+  invariant and worked value, except a reported research theorem
+  (SOURCE-VERIFIED above). Check domains, quantifiers, endpoints,
   degeneracies, constants, signs, units, basis order, normalizations, and
   hidden assumptions. Try to falsify each retained claim first.
 - Establish both directions when claiming equivalence; prove lower and upper
@@ -65,7 +72,9 @@ Statuses describe evidence, not confidence:
   output, uniformity, arithmetic versus bit cost and matched classical
   baseline. Do not extrapolate a tiny simulation.
 - Identify imported lemmas by exact statement and source; independently
-  reconstruct nontrivial steps on which the assigned claim depends. State
+  reconstruct nontrivial steps on which the assigned claim depends, except a
+  reported research theorem as above, which is SOURCE-VERIFIED; the lesson's
+  claim is then stated as resting on that result. State
   ordinary mathematical foundations and physical postulates explicitly.
   Never silently assume the theorem being audited, an open conjecture,
   or the unproved uniform estimates needed by a limit argument.
