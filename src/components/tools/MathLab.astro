@@ -62,6 +62,7 @@ const initial = runMathLab(lab, defaults(lab));
       // Speak a result as one text node, set a moment after clearing so a repeated result is spoken again.
       const say = (text: string) => { window.clearTimeout(announceTimer); announce.textContent = '';
         if (text) announceTimer = window.setTimeout(() => { announce.textContent = text; }, 100); };
+      connection.signal.addEventListener('abort', () => window.clearTimeout(announceTimer));
       const form = $<HTMLFormElement>('form'), run = $<HTMLButtonElement>('[data-run]'), reset = $<HTMLButtonElement>('[data-reset]');
       const inputs = [...this.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-control]')];
       run.disabled = reset.disabled = true;
