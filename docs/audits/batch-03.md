@@ -845,3 +845,15 @@ Stops: probabilistic-bits, double-slit, qubit, superposition, measurement, quant
 - Fixed here (P3 wording): a stray comma in the superposition student level, and a broken sentence ("...; neglecting hyperfine structure, so ...") in the stern-gerlach engineer level. The mathematics was already right.
 - Observer finding, fixed here: the double-slit engineer level used sinc without defining it; it now states sinc β = (sin β)/β with value 1 at β = 0.
 - Verdict: PASS for the scoped science of these 10 stops. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+
+## Independent review, part 2 of 2 (#450), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `788a140` (the lessons are unchanged by #449), not the commits pinned above.
+
+Stops: interference, bases, mach-zehnder, bomb-tester, quantum-zeno, multi-qubit, partial-measurement, entanglement, epr, bell-test.
+
+- Read every level, myth and answer of the 10 current lessons and rechecked each worked value and argument: the two-path sum ½(1 + (−1)ˣe^(iφ)), P(0) = cos²(φ/2) and HP(φ)H = e^(iφ/2)R_X(φ); p₀ = (1 + r·n̂)/2, the Y-basis map HS† and the axis map R_Y(−θ)R_Z(−φ); the (I + iX)/√2 splitter dark at D0, the marker fringe ½(1 + Re(e^(iφ)⟨m₀|m₁⟩)) and the reflectance condition; bomb-tester 1/2, 1/4, Σ4⁻ⁿ = 1/3, safe fraction (1 − r)/(2 − r), 1/[r(2 − r)] photons, cos²ᴺ(π/2N) = 1/4, about 78% and about 97.6% at N = 2, 10, 100, first above 1/2 at N = 4; Zeno ½[1 − cosⁿ(π/n)] = 1, ½, 3/8 and about 0.037 at n = 64, about 20% and 2.4% at 10 and 100, sin 0.9° ≈ 0.016; the big- and little-endian entries 4 and 1 for qubit 0 set; the 0.36/0.64 partial measurement with remainders 0.6|00⟩ + 0.8|11⟩ and 0.6|01⟩ − 0.8|10⟩, and the Watrous 2/3, 1/3 example; the product test ψ₀₀ψ₁₁ = ψ₀₁ψ₁₀, its det U det V scaling, the separable bound P_Z + P_X ≤ 3/2, ½ + √(p(1 − p)) and the Ψ⁺ score 1; the singlet from |11⟩, ½sin²(θ/2) and the four answer cards for Z and X; CHSH S = 2√2 at the given dials, (2 + √2)/4 and the local arrow model's exact 3/4.
+- Every kid level gives a picture and says where it breaks.
+- All 10 Guess answers match their questions.
+- `node --test` on the 10 lesson test files: 295 passed, 0 failed. No em dashes in the 10 lessons.
+- Verdict: PASS for the scoped science of these 10 stops. No defect found. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
