@@ -40,6 +40,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 - Batch 09 science audit follow-up: scoped search and walk query models, exact interference support, graph lower bounds, averaged-channel simulation, original experiments and independent regressions. See docs/audits/batch-09.md for the pinned ledger and remaining dependencies.
 
+- no-fast-forwarding science correction (#440): Specify scaled query lower bound and a zero count for whole-period identity evolution; calculate exact X probabilities.
+
 - Batch 08 science audit follow-up: model-equivalence proofs, oracle and Fourier algorithms, exact measurement support, number-field and relation-lattice assumptions, current primary sources, prediction activities, and independent regressions. See docs/audits/batch-08.md for the pinned claim ledger, proofs, repairs, and explicitly unresolved dependencies.
 
 - Batch 07 science audit follow-up: exact finite circuit support, bounded approximation and synthesis claims, gate cost and native compilation models, stabilizer and classical simulation assumptions, measurement-based correction, primary sources, prediction activities and independent regressions. See docs/audits/batch-07.md for the pinned audit, remediation and independent proofs of the improved Solovay–Kitaev bound, treewidth simulation, uniform QTM/circuit equivalence and two-dimensional cluster universality.
