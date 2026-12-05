@@ -103,4 +103,6 @@ for kk,nm in ((k0,'-pi/4'),(k1,'-3pi/4')):
 T27=lambda k: csolve(Ve,Ee,['in','out'],0,k)[1]
 chk('(27) |T| at -pi/4', abs(T27(k0)), 1); chk('(27) length at -pi/4', length(T27,k0), 4*(3-2*r2))
 chk('(27) |T| at -3pi/4', abs(T27(k1)), 1); chk('(27) length at -3pi/4', length(T27,k1), 4*(3+2*r2))
+ok = ok and all(v == npts for v in res.values())
 print('ALL PASS' if ok else 'SOME FAILED')
+import sys; sys.exit(0 if ok else 1)
