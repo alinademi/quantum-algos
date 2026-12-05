@@ -22,6 +22,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Shared lab and Guess validation (#389): dense model, choice, control, option and result arrays; nonblank option labels; whitespace-canonical distinct Guess choices with unchanged displayed text and answer index. Existing calculator semantics are unchanged. Evidence: docs/audits/repairs/389.md.
+
 - One-shot entropy proof follow-up (#474): independent one-shot cq compression bounds with explicit smoothing/correctness/secrecy budgets, and finite-key extraction ingredients; not a complete QKD protocol proof. Evidence in docs/audits/batch-15-one-shot-proof.md.
 
 - One-shot entropy (#473): states the compression role of smooth max-entropy with its two-sided bound (Renes and Renner 2012, Theorem 1) instead of a generic recovery promise, and separates smoothing from total protocol error.
