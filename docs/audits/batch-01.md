@@ -504,3 +504,16 @@ Stops: binary, powers-and-logs, probability, stochastic-matrices, trigonometry, 
 - `node --test` on the 10 lesson test files: 58 passed, 0 failed. No em dashes in the 10 lessons.
 - Observer finding, fixed here: the complex-numbers kid level only implied where its picture breaks (AGENTS.md asks for it). It now says so.
 - Verdict: PASS for the scoped mathematics of these 10 stops. No mathematical defect found. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+
+## Independent review, part 2 of 2 (#446), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `a112b8f`, not the commits pinned above.
+
+Stops: dirac-notation, inner-product, outer-product, matrices, linear-maps, conjugate-transpose, eigen, unitary-matrices, hermitian-matrices, projectors.
+
+- Read every level, myth and answer of the 10 current lessons and rechecked each worked value: the bra of (1, i)ᵀ is (1, −i); ⟨u|v⟩ = 0 for u = (1, i)ᵀ, v = (i, 1)ᵀ, the Cauchy–Schwarz proof and the indefinite-form counterexample (self-products 0, cross-product 2); |a⟩⟨b| = ((−i, 1), (1, i)), ⟨b|x⟩ = −2i, output (−2i, 2)ᵀ, (uu† + vv†)/2 = I and the three completeness counterexamples; Av = (5, 3)ᵀ, AB and BA top-left 2 and 1, transpose and inverse of A; P⁻¹x = (1, 2)ᵀ, P⁻¹AP = ((2, 1), (0, 1)), Q⁻¹AP = ((2, 2), (0, 1/2)); AB = 5i and B†A† = −5i; eigenvector formulas (b, λ − a)ᵀ and (λ − d, c)ᵀ, Δ = 4, roots ±i; U(3, 4)ᵀ = (3, 4i)ᵀ with inner products kept; Hermitian eigenvalue formula, eigenvectors (i, ±1)ᵀ with inner product 0, and the non-Hermitian counterexample with inner product 1; projection of (3, 1)ᵀ onto (1, 1)ᵀ and the idempotent non-Hermitian counterexample.
+- All 10 Guess answers match their questions.
+- `node --test` on the 10 lesson test files: 56 passed, 0 failed. No em dashes in the 10 lessons.
+- Fixed here (P3 wording): linear-maps engineer level said "give (2,0)ᵀ multiple coordinate vectors"; it now says the vector (2,0)ᵀ gets more than one coordinate vector. The mathematics was already right.
+- Observer finding, fixed here: the matrices kid level said where its picture works but not where it breaks. It now says a table cannot square a number or add a fixed amount.
+- Verdict: PASS for the scoped mathematics of these 10 stops. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
