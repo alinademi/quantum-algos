@@ -51,3 +51,7 @@ Reviewer: Claude. Observer: Fable sub-agent. Verdicts are on each issue.
 - Not rechecked by the reviewer: the browser and link result files. They remain GPT's recorded evidence.
 - Non-blocking: the reports label their proofs P1 to P6, which reuses the severity names P1 to P3 from AGENTS.md.
 - Still open: #429, #430, #432, #433, #434. Entries in `coverage.json` stay queued; promoting them to reviewed is separate work.
+
+## Proof follow-up (#430), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Recorded in [the oracle-separations report](stops/oracle-separations.md#proof-follow-up-for-430-2026-12-05): the recursive Fourier sampling lower bound is PROVEN for any adaptive probabilistic machine, including the conditional-uniformity step Bernstein–Vazirani state without proof; the Raz–Tal distributional theorem is PROVEN by Wu's route given Tal 2017 Theorem 37, which is imported; the oracle A with BQPᴬ not in PHᴬ is PROVEN from it; P6 (IP = PSPACE) passes independent review. Still UNRESOLVED: the exact statement and location of Raz–Tal Theorem 7.4, whose primary body this runner could not retrieve (#9). No lesson change.
