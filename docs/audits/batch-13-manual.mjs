@@ -98,14 +98,16 @@ for (const id of ids) for (const width of [320, 390, 768, 1280]) for (const sche
   for (const x of seg.filter(x => x.checked)) { const c = ratio(x.label, x.track); out.controls++; if (c < 3) out.problems.push(`selected segment contrast ${c.toFixed(2)} < 3: "${x.name}"`); }
   // Visible native radio buttons: worst rendered ring pixel against the background behind them.
   for (const r of await page.locator('input[type=radio]').all()) { if (+(await r.evaluate(e => getComputedStyle(e).opacity)) === 0) continue;
-    await r.scrollIntoViewIfNeeded().catch(() => {}); const b = await r.boundingBox(); if (!b || b.y < 2) continue;
-    const png = await page.screenshot({clip: {x: b.x - 2, y: b.y - 2, width: b.width + 4, height: b.height + 4}});
+    await r.scrollIntoViewIfNeeded().catch(() => {}); let b = await r.boundingBox(); if (!b || b.y < 2) continue;
+    // Retry if late layout moved the radio between measuring its box and the screenshot.
+    let png; for (let t = 0; t < 3; t++) { png = await page.screenshot({clip: {x: b.x - 2, y: b.y - 2, width: b.width + 4, height: b.height + 4}});
+      const a = await r.boundingBox(); if (a && Math.abs(a.y - b.y) < 0.5 && Math.abs(a.x - b.x) < 0.5) break; b = a; if (t === 2) out.pixelMoved = (out.pixelMoved || 0) + 1; }
     const best = await page.evaluate(async b64 => { const img = new Image(); img.src = 'data:image/png;base64,' + b64; await img.decode();
       const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0);
       const d = x.getImageData(0, 0, c.width, c.height).data; const corner = [d[0], d[1], d[2]];
       const L = ([r, g, b]) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
       let m = 1; for (let i = 0; i < d.length; i += 4) { const p = [d[i], d[i + 1], d[i + 2]]; const a = L(p), q = L(corner); m = Math.max(m, (Math.max(a, q) + 0.05) / (Math.min(a, q) + 0.05)); } return m; }, png.toString('base64'));
-    if (best < 3) out.problems.push(`radio ring contrast ${best.toFixed(2)} < 3`); }
+    out.rings = (out.rings || 0) + 1; if (best < 3) out.problems.push(`radio ring contrast ${best.toFixed(2)} < 3`); }
   // Focus visible and not obscured, for every Tab stop.
   await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0, 0); });
   let first = null;
