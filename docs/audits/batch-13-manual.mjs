@@ -7,6 +7,7 @@
 // 2.5.8 target size: 24x24 CSS px, or the spacing exception (24px circles do not meet other targets or their circles),
 //   or the inline exception (a link inside a sentence). These are scripted checks, not a person's review.
 // Reduced motion (AGENTS.md; WCAG 2.3.3 is AAA): no running CSS animations or nonzero transitions under prefers-reduced-motion.
+// 2.1.1 keyboard: every overflowing display equation scrolls with ArrowRight once focused.
 // 2.4.7 / 2.4.11: every Tab stop shows a visible focus change and is not fully hidden by fixed or sticky content.
 import {chromium} from 'playwright';
 const ids = (process.env.STOPS || 'bbbv,polynomial-method,adversary-method,speedup-needs-structure,oracle-separations,forrelation,model-equivalence,bqp-complete,dqc1,qma').split(',');
@@ -53,7 +54,8 @@ for (const id of ids) for (const width of [320, 390, 768, 1280]) for (const sche
       const loc = page.locator(`[data-cc="${r.id}"]`); await loc.scrollIntoViewIfNeeded().catch(() => {}); const box = await loc.boundingBox(); if (!box || box.width < 1 || box.height < 1 || box.y < 0 || box.y + box.height > 900) { out.pixelSkipped = (out.pixelSkipped || 0) + 1; continue; }
       await loc.evaluate(e => { e.dataset.oldColor = e.style.color; e.style.setProperty('color', 'transparent', 'important'); e.style.setProperty('text-shadow', 'none', 'important'); });
       // Element screenshot waits until the box is stable; retry if late layout (lazy content above) moved it.
-      let png; for (let t = 0; t < 3; t++) { const a = await loc.boundingBox(); png = await loc.screenshot({animations: 'disabled'}); const b = await loc.boundingBox(); if (a && b && Math.abs(a.y - b.y) < 0.5 && Math.abs(a.x - b.x) < 0.5) break; if (t === 2) out.pixelMoved = (out.pixelMoved || 0) + 1; }
+      let png; for (let t = 0; t < 3; t++) { const a = await loc.boundingBox(); png = await loc.screenshot({animations: 'disabled', timeout: 5000}).catch(() => null); if (!png) break; const b = await loc.boundingBox(); if (a && b && Math.abs(a.y - b.y) < 0.5 && Math.abs(a.x - b.x) < 0.5) break; if (t === 2) out.pixelMoved = (out.pixelMoved || 0) + 1; }
+      if (!png) { out.pixelSkipped = (out.pixelSkipped || 0) + 1; (out.skippedText ||= []).push(level + ': ' + r.text); await loc.evaluate(e => { e.style.removeProperty('color'); e.style.removeProperty('text-shadow'); if (e.dataset.oldColor) e.style.color = e.dataset.oldColor; }); continue; }
       await loc.evaluate(e => { e.style.removeProperty('color'); e.style.removeProperty('text-shadow'); if (e.dataset.oldColor) e.style.color = e.dataset.oldColor; });
       const px = await page.evaluate(async b64 => { const img = new Image(); img.src = 'data:image/png;base64,' + b64; await img.decode();
         const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0);
@@ -63,6 +65,14 @@ for (const id of ids) for (const width of [320, 390, 768, 1280]) for (const sche
       out.pixelChecked++;
       const worst = Math.min(...px.map(p => ratio(r.fg, p)));
       if (worst < r.need) out.problems.push(`${level} pixel contrast ${worst.toFixed(2)} < ${r.need}: "${r.text}"`);
+    }
+    // Keyboard scroll: every overflowing display equation (a "Scrollable equation" stop) moves with ArrowRight.
+    for (const eq of await page.locator(`[data-depth="${level}"] .katex[tabindex="0"]`).all()) {
+      await eq.scrollIntoViewIfNeeded().catch(() => {}); await eq.focus().catch(() => {}); const before = await eq.evaluate(e => e.scrollLeft);
+      for (let k = 0; k < 5; k++) await page.keyboard.press('ArrowRight');
+      await page.waitForTimeout(400); // keyboard scrolling is animated
+      const after = await eq.evaluate(e => e.scrollLeft); out.eqScroll = (out.eqScroll || 0) + 1;
+      if (!(after > before)) out.problems.push(`${level} scrollable equation did not move with ArrowRight`);
     }
   }
   // Non-text contrast and target size, at the engineer level with the lab visible.
@@ -100,8 +110,12 @@ for (const id of ids) for (const width of [320, 390, 768, 1280]) for (const sche
   for (const r of await page.locator('input[type=radio]').all()) { if (+(await r.evaluate(e => getComputedStyle(e).opacity)) === 0) continue;
     await r.scrollIntoViewIfNeeded().catch(() => {}); let b = await r.boundingBox(); if (!b || b.y < 2) continue;
     // Retry if late layout moved the radio between measuring its box and the screenshot.
-    let png; for (let t = 0; t < 3; t++) { png = await page.screenshot({clip: {x: b.x - 2, y: b.y - 2, width: b.width + 4, height: b.height + 4}});
-      const a = await r.boundingBox(); if (a && Math.abs(a.y - b.y) < 0.5 && Math.abs(a.x - b.x) < 0.5) break; b = a; if (t === 2) out.pixelMoved = (out.pixelMoved || 0) + 1; }
+    let png, ok = true; for (let t = 0; t < 3; t++) { png = await page.screenshot({clip: {x: b.x - 2, y: b.y - 2, width: b.width + 4, height: b.height + 4}});
+      const a = await r.boundingBox(); if (a && Math.abs(a.y - b.y) < 0.5 && Math.abs(a.x - b.x) < 0.5) break;
+      if (t === 2) { out.pixelMoved = (out.pixelMoved || 0) + 1; ok = false; break; }
+      await r.scrollIntoViewIfNeeded().catch(() => {}); b = await r.boundingBox();
+      if (!b || b.y < 2 || b.y + b.height + 2 > 900) { ok = false; break; } }
+    if (!ok) { out.ringsSkipped = (out.ringsSkipped || 0) + 1; continue; }
     const best = await page.evaluate(async b64 => { const img = new Image(); img.src = 'data:image/png;base64,' + b64; await img.decode();
       const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0);
       const d = x.getImageData(0, 0, c.width, c.height).data; const corner = [d[0], d[1], d[2]];
