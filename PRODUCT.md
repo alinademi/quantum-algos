@@ -24,6 +24,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 - Scientific audit coverage (docs/audits/coverage.json) inventories each built stop against historical evidence or its assigned issue. CI detects invalid coverage and changed tracked inputs; historical and queued changes require review, and reviewed evidence must be refreshed after independent review or explicitly handed off. Fingerprints are not scientific or release certification.
 
+- Readable modular math (#529): `\bmod` and `\pmod` render "mod" as math text, so screen readers say "mod" (Orca skipped it before).
+
 - Batch 14 citation precision (#528): dequantization cites Chia–Lin–Wang as a 2018 preprint without its general theorems; verification names the LWE noise regime of Mahadev's protocol.
 
 - Batch 14 reported-theorem locations (#527): local-hamiltonian, supremacy-arguments, verification, dequantization and noise-limits name the theorem or section of each reported research result; the unverified KSV book location is replaced by the de Wolf proof.
