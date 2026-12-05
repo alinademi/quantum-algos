@@ -27,7 +27,7 @@ Author: Claude. Observer: Fable sub-agent. Base: `main` at `9900a05`, on top of 
 | At k = −π/4 the widgets give U_b = diag(1, e^{iπ/4}) and U_c = −(1/√2)[[i,1],[1,i]] with no reflection; effective lengths 1, 2, 2, 0.686 (separator, and 23.3 at −3π/4) | PROVEN, C1 |
 | {U_b, U_c, CNOT} is universal (U_b² U_c U_b² = −iH, so {H, T, CNOT} up to phase) | PROVEN, C2 |
 | Composition, Eqs. (30)–(33) and the bounds (34)–(39) | PROVEN with corrected constants, C3 |
-| Wavepacket propagation, momentum filtering width and bound-state contribution (§§IV–VII) giving 1/poly error | UNRESOLVED as a rigorous bound: the source argues by stationary phase (Eqs. 11, 40, "≈", "∼") and states that its bound-state argument "leaves open the possibility" of many weakly bound states. Follow-up issue linked below |
+| Wavepacket propagation, momentum filtering width and bound-state contribution (§§IV–VII) giving 1/poly error | UNRESOLVED as a rigorous bound: the source argues by stationary phase (Eqs. 11, 40, "≈", "∼") and states that its bound-state argument "leaves open the possibility" of many weakly bound states. Follow-up [#520](https://github.com/alinademi/quantum-algos/issues/520) |
 | Reverse direction: a walk on a degree-3 graph with an efficiently computable O(1) edge colouring and neighbour function is simulated by polynomial-size circuits | PROVEN, C4 |
 
 ### C1. Widget coefficients, exactly
@@ -137,8 +137,8 @@ LHES (Theorem 4): PES on a product-formula approximation W of e^{2πiH/Λ}, with
 
 ## Open items (follow-up issues)
 
-- Childs: a rigorous bound on wavepacket propagation, momentum filtering and bound states (§§IV–VII). The source argues by stationary phase and leaves many weakly bound states open.
-- LHES: membership under the literal per-eigenvalue definition, or state the total-variation variant. Wording in bqp-complete.mdx:28 ("prove quantum sampling … membership") should name the variant.
+- Childs: a rigorous bound on wavepacket propagation, momentum filtering and bound states (§§IV–VII). The source argues by stationary phase and leaves many weakly bound states open. [#520](https://github.com/alinademi/quantum-algos/issues/520).
+- LHES: membership under the literal per-eigenvalue definition, or state the total-variation variant. Wording in bqp-complete.mdx:28 ("prove quantum sampling … membership") should name the variant. [#521](https://github.com/alinademi/quantum-algos/issues/521).
 
 ## Checks
 

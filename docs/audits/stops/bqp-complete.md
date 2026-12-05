@@ -52,3 +52,16 @@ FIX for reduction/model specificity and missing precision (#427). Independent de
 - Canonical full reference check invoked; no completed result as of this report. 45 scoped reader links tested by logged-out HTTP GET, 41 returned HTTP 200, 4 returned 406/503. Alternative bodies obtained for affected claims where noted; #7 metadata and #9 direct logged-out accessibility remain open. No blanket reference PASS.
 - Observer pre-work challenge covered precise query models, independent expected values, source bodies vs theorem proofs and separate review gates. The owner or independent observer must verify these arguments and checks before merging; no self-review.
 - Focused handoff(s): [#427](https://github.com/alinademi/quantum-algos/issues/427), [#434](https://github.com/alinademi/quantum-algos/issues/434).
+
+## Proof follow-up for #434, 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Full record: [model-equivalence-434.md](../proofs/model-equivalence-434.md) §§T and W. The original ledger above is unchanged.
+
+| Claim | Status |
+|---|---|
+| AJL plat normalization: N = sin(π/k)dⁿ, so V_{B^pl}(e^{2πi/5}) = (−A)^{3w} d^{n/2−1}⟨α\|ρ(B)\|α⟩ | PROVEN; exact check on every Temperley–Lieb diagram for n ≤ 8, AJL Markov-trace argument read for larger n |
+| AJL window εd^{3n/2}/N equals additive error 2ε cot(π/5) on the amplitude | PROVEN |
+| Plat-closure estimate at k = 5 is BQP-hard (AA Theorem 3.1, k = 5 border case) | PROVEN for every constant ε ≤ 1/8 in AJL's window, hence for inverse-polynomial ε; the 0.1 versus 0.9 decision version is BQP-complete under deterministic many-one reductions |
+| Wocjan–Zhang LHES, PES, LUAE hardness | PROVEN; the LHES reduction needs an O(1) repetition with a threshold, which the source omits |
+| PES and LUAE membership | PROVEN |
+| LHES membership | PROVEN with total-variation sampling error; UNRESOLVED for the literal per-eigenvalue definition. Follow-up [#521](https://github.com/alinademi/quantum-algos/issues/521), including the "membership" wording at bqp-complete.mdx:28 |
