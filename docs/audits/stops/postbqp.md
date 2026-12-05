@@ -20,3 +20,17 @@ Primary bodies checked 2026-12-04: Aaronson (2005), *Quantum Computing, Postsele
 
 
 **Shared implementation evidence**: original lesson Mdx, matching simulator/test and shared MathLab/Guess inspected. [Batch 14 index](../batch-14.md) links the pinned reproducible check and logs for all 157 settings, 86 invalid inputs, 10 Guess keys, 80 browser visits, 240 depth renders, 416 option changes, 3268 baseline tests, 345-page build and sequential Astro check. Numerical decimals compared at half-last-place tolerance plus small floating tolerance; exact counts/support compared exactly. Browser automated results are not manual/native AT certification. Full reference command timed out (124), offline registry structure passed; source-specific access outcomes in batch evidence. Pre-work observer challenged assumptions; no self sign-off or coverage promotion.
+
+
+## Follow-up under #519 and #526 (Claude, 2026-12-05)
+
+Candidate: `main` at `02db55b`. Lesson changes since the audited main `53617f0`: none. Verdict: **PASS**, subject to the observer.
+
+Every ledger row above was read again against the candidate lesson, simulator and test:
+- PB1–PB5 stand. The lesson, simulator and test are unchanged since the audited main.
+- PB2 (PostBQP = PP) is PROVEN in proof 1, not reported: Aaronson notes the proof is about one page, so the #526 exception does not apply. Its two directions follow Aaronson Definition 1 (p. 3), Proposition 2 and Theorem 4 (p. 4).
+- PB3 is PROVEN in proof 2 (exact sampling gives PP ⊆ PostBPP ⊆ BPP^NP ⊆ Σ₃ ∩ Π₃, then Toda); it matches Bremner–Jozsa–Shepherd Corollary 1 (p. 10), eq. (3) (p. 7) and post-BPP = BPPpath (p. 5).
+
+**Sources.** All references this lesson uses are in the [batch 14 source manifest](../batch-14-sources.md) (aaronson-2005-postselection, complexity-zoo, bremner-2011-iqp): fetched logged out, HTTP 200, version, SHA-256, license and the locations checked. The full `--links` replay is recorded under [#523](../reference-links-523.md); none of its 5 environment-blocked links is used by this lesson.
+
+**Gates on the candidate** (details in the [batch 14 index](../batch-14.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#441).
