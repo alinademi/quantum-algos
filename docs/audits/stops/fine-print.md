@@ -18,3 +18,16 @@ Original Babbush et al. *Focus beyond Quadratic Speedups for Error-Corrected Qua
 
 
 **Shared implementation evidence**: original lesson Mdx, matching simulator/test and shared MathLab/Guess inspected. [Batch 14 index](../batch-14.md) links the pinned reproducible check and logs for all 157 settings, 86 invalid inputs, 10 Guess keys, 80 browser visits, 240 depth renders, 416 option changes, 3268 baseline tests, 345-page build and sequential Astro check. Numerical decimals compared at half-last-place tolerance plus small floating tolerance; exact counts/support compared exactly. Browser automated results are not manual/native AT certification. Full reference command timed out (124), offline registry structure passed; source-specific access outcomes in batch evidence. Pre-work observer challenged assumptions; no self sign-off or coverage promotion.
+
+
+## Follow-up under #519 and #526 (Claude, 2026-12-05)
+
+Candidate: `main` at `02db55b`. Lesson changes since the audited main `53617f0`: none. Verdict: **PASS**, subject to the observer.
+
+Every ledger row above was read again against the candidate lesson, simulator and test:
+- FP1–FP5 stand. The lesson, simulator and test are unchanged since the audited main.
+- Babbush et al. numbers (Eqs. (6–10), pp. 3–4; Table I, p. 6; crossover, p. 5) are SOURCE-VERIFIED and recomputed above (170 μs × 100 = 17 ms; 17 ms / 33 ns ≈ 5.2 × 10⁵; (0.017 s)² / 33 ns ≈ 2.4 hours).
+
+**Sources.** All references this lesson uses are in the [batch 14 source manifest](../batch-14-sources.md) (aaronson-2015-fineprint, hoefler-2023-disentangling, dalzell-2023-survey, babbush-2021-quadratic): fetched logged out, HTTP 200, version, SHA-256, license and the locations checked. The full `--links` replay is recorded under [#523](../reference-links-523.md); none of its 5 environment-blocked links is used by this lesson.
+
+**Gates on the candidate** (details in the [batch 14 index](../batch-14.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#441).
