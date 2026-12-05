@@ -843,4 +843,5 @@ Stops: probabilistic-bits, double-slit, qubit, superposition, measurement, quant
 - All 10 Guess answers match their questions (for example λL/d = 5 mm at d = 0.10 mm).
 - `node --test` on the 10 lesson test files: 250 passed, 0 failed. No em dashes in the 10 lessons.
 - Fixed here (P3 wording): a stray comma in the superposition student level, and a broken sentence ("...; neglecting hyperfine structure, so ...") in the stern-gerlach engineer level. The mathematics was already right.
+- Observer finding, fixed here: the double-slit engineer level used sinc without defining it; it now states sinc β = (sin β)/β with value 1 at β = 0.
 - Verdict: PASS for the scoped science of these 10 stops. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
