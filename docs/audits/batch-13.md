@@ -52,6 +52,22 @@ Reviewer: Claude. Observer: Fable sub-agent. Verdicts are on each issue.
 - Non-blocking: the reports label their proofs P1 to P6, which reuses the severity names P1 to P3 from AGENTS.md.
 - Still open: #429, #430, #432, #433, #434. Entries in `coverage.json` stay queued; promoting them to reviewed is separate work.
 
+## Stricter review (#512), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `10ee8dd` with the checks added during the batch 01 to 12 reviews (#445 to #468): an everyday kid picture with an explicit break, every Scope item at kid, student and engineer level, and lab badges.
+
+Stops: bbbv, polynomial-method, adversary-method, speedup-needs-structure, oracle-separations, forrelation, model-equivalence, bqp-complete, dqc1, qma.
+
+- Rechecked each worked value: the one-query change 2√pᵢ, 1 and ½ for uniform 4 and 16 items; x₁ + x₂ − 2x₁x₂ and degree at most 2T after T queries; the OR star norm 2 against 1 per query; five exact classical calls for Deutsch-Jozsa on eight values and the two-call miss chance 3/7; Simon full-rank chance Π(1 − 2⁻ᵏ) ≈ 0.29 for seven samples at n = 8; f = (1, 1, 1, −1) equal to its normalized Hadamard transform, with match 1 for g = f and 0 after flipping two signs; the measurement gadget giving H|+⟩ = |0⟩ after the X correction; RY(120°) acceptance ¾; Tr(U)/4 = ½ and X = +1 chance ¾ for diag(1, 1, 1, −1); Bell witness acceptance 1 against ½ for |00⟩.
+- All 10 kid levels already give an everyday picture and say where it breaks. All lab badges match their labs.
+- Found two Scope gaps, fixed on this branch:
+  - P2 `oracle-separations.mdx` (kid): the Scope names recursive Fourier sampling; the kid level did not. It now adds "and so does a box built from puzzles nested inside puzzles (recursive Fourier sampling)".
+  - P2 `polynomial-method.mdx` (student): the Scope's general bound, parity needs n/2 queries, appeared only as the four-bit example. It now adds "In general n-bit parity needs degree n, so at least n/2 queries, rounded up."
+- Fable observer's optional P3, applied: `forrelation.mdx` (kid) said "a fixed small number of calls" where the Scope says one query; it now says "one call per try, repeated a fixed small number of times".
+- `docs/audits/batch-13-check.mjs` failed on `main`: #428 renamed the dqc1 readouts to "Real normalized trace" and "Imaginary normalized trace", but the script still expected the old labels. Updated both labels; it again reports 108 settings, 82 invalid inputs and 10 Guess keys.
+- All 10 Guess answers match their questions. `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; both built pages show the new text. No em dashes in the 10 lessons.
+- Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links. The open proof tickets #430, #433 and #434 are separate.
+
 ## Proof follow-up (#430), 2026-12-05
 
 Reviewer: Claude. Observer: Fable sub-agent. Recorded in [the oracle-separations report](stops/oracle-separations.md#proof-follow-up-for-430-2026-12-05): the recursive Fourier sampling lower bound is PROVEN for any adaptive probabilistic machine, including the conditional-uniformity step Bernstein–Vazirani state without proof; the Raz–Tal distributional theorem is PROVEN by Wu's route given Tal 2017 Theorem 37, which is imported; the oracle A with BQPᴬ not in PHᴬ is PROVEN from it; P6 (IP = PSPACE) passes independent review. Still UNRESOLVED: the exact statement and location of Raz–Tal Theorem 7.4, whose primary body this runner could not retrieve (#9). No lesson change.
