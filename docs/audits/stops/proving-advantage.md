@@ -16,3 +16,16 @@ Read 2026-12-04: Lanes et al. *A framework for quantum advantage* arXiv:2506.206
 
 
 **Shared implementation evidence**: original lesson Mdx, matching simulator/test and shared MathLab/Guess inspected. [Batch 14 index](../batch-14.md) links the pinned reproducible check and logs for all 157 settings, 86 invalid inputs, 10 Guess keys, 80 browser visits, 240 depth renders, 416 option changes, 3268 baseline tests, 345-page build and sequential Astro check. Numerical decimals compared at half-last-place tolerance plus small floating tolerance; exact counts/support compared exactly. Browser automated results are not manual/native AT certification. Full reference command timed out (124), offline registry structure passed; source-specific access outcomes in batch evidence. Pre-work observer challenged assumptions; no self sign-off or coverage promotion.
+
+
+## Follow-up under #519 and #526 (Claude, 2026-12-05)
+
+Candidate: `main` at `02db55b`. Lesson changes since the audited main `53617f0`: none. Verdict: **PASS**, subject to the observer.
+
+Every ledger row above was read again against the candidate lesson, simulator and test:
+- PA1–PA4 stand. The lesson, simulator and test are unchanged since the audited main.
+- Hoeffding's inequality and the radius 20√(ln 40/(2m)) are PROVEN above. Lanes et al. is marked as a 2025 preprint in the lesson; its §II criteria are SOURCE-VERIFIED (pp. 1–2).
+
+**Sources.** All references this lesson uses are in the [batch 14 source manifest](../batch-14-sources.md) (lanes-2025-framework, hoefler-2023-disentangling): fetched logged out, HTTP 200, version, SHA-256, license and the locations checked. The full `--links` replay is recorded under [#523](../reference-links-523.md); none of its 5 environment-blocked links is used by this lesson.
+
+**Gates on the candidate** (details in the [batch 14 index](../batch-14.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#441).
