@@ -1052,7 +1052,12 @@ Stops: schmidt, purification, entanglement-entropy, separability, monogamy, locc
 - Every kid level gives a picture and says where it breaks.
 - All 10 Guess answers match their questions.
 - `node --test` on the 10 lesson test files: 442 passed, 0 failed. No em dashes in the 10 lessons.
-- Verdict: PASS for the scoped science of these 10 stops. No defect found. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+- Fable observer found three defects this review missed; fixed on this branch:
+  - P3 `channel-representations.mdx:20`: the kid level said "the notes" and "Without them", but no notes were introduced. It now says "the helper".
+  - P2 `locc.mdx:56`: the badge said sampled only, but PairConverter also shows the calculated majorization test and ebit counts. Badge now adds Math calculation.
+  - P2 `distance-measures.mdx:68`: the badge said sampled only, but TwoStatesApart shows calculated T, F, ideal gap and ideal right-guess chance. Badge now adds Math calculation.
+- After the fixes: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; both built pages show both badges.
+- Verdict: PASS for the scoped science of these 10 stops after the three fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
 
 ## Independent review, part 2 of 2 (#454), 2026-12-05
 
