@@ -85,7 +85,7 @@ Rules:
 | tal-2019-optimal | Tal | 2019 | Towards Optimal Separations between Quantum and Randomized Query Complexities | arXiv | Paper | Research | - | arXiv:1912.12561 | https://arxiv.org/abs/1912.12561 | Audit source for #430 |
 | aharonov-1996-threshold | Aharonov and Ben-Or | 1996 | Fault Tolerant Quantum Computation with Constant Error | arXiv | Paper | Research | - | arXiv:quant-ph/9611025 | https://arxiv.org/abs/quant-ph/9611025 | STOC version 1997 |
 | knill-1997-resilient | Knill, Laflamme and Zurek | 1997 | Resilient Quantum Computation: Error Models and Thresholds | arXiv | Paper | Research | - | arXiv:quant-ph/9702058 | https://arxiv.org/abs/quant-ph/9702058 | Published 1998 |
-| kitaev-1997-computation | Kitaev | 1997 | Quantum computations: algorithms and error correction | Russian Mathematical Surveys | Paper | Research | 10.1070/RM1997v052n06ABEH002155 | - | https://www.mathnet.ru/php/archive.phtml?jrnid=rm&option_lang=eng&paperid=892&wshow=paper | Free English PDF via Math-Net |
+| kitaev-1997-computation | Kitaev | 1997 | Quantum computations: algorithms and error correction | Russian Mathematical Surveys | Paper | Research | 10.1070/RM1997v052n06ABEH002155 | - | - | Historical credit via AGP introduction; original publisher link and English PDF returned HTTP 403 on 2026-12-04 |
 | aliferis-2005-threshold | Aliferis, Gottesman and Preskill | 2005 | Quantum accuracy threshold for concatenated distance-3 codes | arXiv | Paper | Research | - | arXiv:quant-ph/0504218 | https://arxiv.org/abs/quant-ph/0504218 | Published 2006 |
 | horodecki-1997-distillability | Horodecki, Horodecki and Horodecki | 1997 | Inseparable Two Spin-1/2 Density Matrices Can Be Distilled to a Singlet Form | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.78.574 | arXiv:quant-ph/9607009 | https://arxiv.org/abs/quant-ph/9607009 | arXiv title: "Distillability of Inseparable Quantum Systems" |
 | aaronson-2004-stabilizer | Aaronson and Gottesman | 2004 | Improved simulation of stabilizer circuits | Physical Review A | Paper | Research | 10.1103/PhysRevA.70.052328 | arXiv:quant-ph/0406196 | - | - |
@@ -2128,13 +2128,13 @@ Rules:
 | five-qubit-code | watrous-2025-understanding | Stabilizer codes: 5-qubit code | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes#5-qubit-code |
 | five-qubit-code | eczoo | Five-qubit perfect code: Description | https://errorcorrectionzoo.org/c/stab_5_1_3#description |
 | five-qubit-code | gottesman-2009-intro | Section 3.1, Some other important codes | https://arxiv.org/abs/0904.2557 |
-| css-codes | watrous-2025-understanding | CSS codes: Definition | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/quantum-code-constructions/css-codes#definition-of-css-codes |
+| css-codes | watrous-2025-understanding | CSS codes: Definition | https://arxiv.org/pdf/2507.11536v1#page=443 |
 | css-codes | eczoo | Qubit CSS code: Description | https://errorcorrectionzoo.org/c/qubit_css#description |
 | css-codes | gottesman-2009-intro | Section 3.1, Some other important codes | https://arxiv.org/abs/0904.2557 |
 | subsystem-codes | eczoo | Bacon-Shor code: Description | https://errorcorrectionzoo.org/c/bacon_shor#description |
 | subsystem-codes | terhal-2015-qec | Section II.C, Subsystem stabilizer codes | https://arxiv.org/abs/1302.3428 |
 | subsystem-codes | bacon-2006-subsystem | Full paper: Bacon-Shor code | https://arxiv.org/abs/quant-ph/0506023 |
-| surface-code | watrous-2025-understanding | Other code families: Surface codes | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/quantum-code-constructions/other-code-families#surface-codes |
+| surface-code | watrous-2025-understanding | Other code families: Surface codes | https://arxiv.org/pdf/2507.11536v1#page=465 |
 | surface-code | fowler-2012-surface | Sections III and VII, error detection and Figure 4 | https://arxiv.org/abs/1208.0928 |
 | surface-code | bravyi-1998-lattice | Full paper: local checks and boundaries | https://arxiv.org/abs/quant-ph/9811052 |
 | toric-code | watrous-2025-understanding | Toric code | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/quantum-code-constructions/toric-code |
@@ -2147,25 +2147,25 @@ Rules:
 | decoders | delfosse-2021-unionfind | Full paper: union-find decoder | https://quantum-journal.org/papers/q-2021-12-02-595/pdf/ |
 | real-time-decoding | google-2024-threshold | Section V, Real-time decoding | https://arxiv.org/abs/2408.13687 |
 | real-time-decoding | ibm-course-toolsadvantage | Error correction II: 5.1 The decoder as the classical half of QEC | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-correction-ii#51-the-decoder-as-the-classical-half-of-qec |
-| threshold | watrous-2025-understanding | Threshold theorem | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/fault-tolerant-quantum-computing/threshold-theorem |
+| threshold | watrous-2025-understanding | Threshold theorem | https://arxiv.org/pdf/2507.11536v1#page=486 |
 | threshold | dewolf-notes | Section 21.6, Concatenated codes and the threshold theorem | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=200 |
 | threshold | gottesman-2009-intro | Section 5, Fault-tolerant circuits and the threshold theorem | https://arxiv.org/abs/0904.2557 |
 | concatenated-codes | dewolf-notes | Section 21.6, Concatenated codes and the threshold theorem | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=200 |
 | concatenated-codes | gottesman-2009-intro | Section 5.2, Level reduction | https://arxiv.org/abs/0904.2557 |
 | concatenated-codes | eczoo | Concatenated code: Description | https://errorcorrectionzoo.org/c/concatenated#description |
-| fault-tolerance | watrous-2025-understanding | Approach to fault tolerance: Fault-tolerant circuit implementations | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/fault-tolerant-quantum-computing/approach-to-fault-tolerance#fault-tolerant-circuit-implementations |
+| fault-tolerance | watrous-2025-understanding | Approach to fault tolerance: Fault-tolerant circuit implementations | https://arxiv.org/pdf/2507.11536v1#page=474 |
 | fault-tolerance | gottesman-2009-intro | Section 4.2, Definition of fault tolerance | https://arxiv.org/abs/0904.2557 |
 | fault-tolerance | chao-2018-flag | Full paper: flag qubits | https://arxiv.org/abs/1705.02329 |
-| transversal-gates | watrous-2025-understanding | Controlling error propagation: Transversal gate implementations | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/fault-tolerant-quantum-computing/controlling-error-propagation#transversal-gate-implementations |
+| transversal-gates | watrous-2025-understanding | Controlling error propagation: Transversal gate implementations | https://arxiv.org/pdf/2507.11536v1#page=477 |
 | transversal-gates | gottesman-2009-intro | Section 4.3, Transversal gates | https://arxiv.org/abs/0904.2557 |
 | transversal-gates | eastin-2009-transversal | Full paper: Eastin-Knill theorem | https://arxiv.org/abs/0811.4262 |
 | lattice-surgery | litinski-2019-game | Full paper: A game of surface codes | https://quantum-journal.org/papers/q-2019-03-05-128/pdf/ |
 | lattice-surgery | horsman-2012-surgery | Full paper: lattice surgery | https://arxiv.org/abs/1111.4022 |
 | lattice-surgery | terhal-2015-qec | Section III.B.3, CNOT gate via lattice surgery | https://arxiv.org/abs/1302.3428 |
-| magic-states | watrous-2025-understanding | Controlling error propagation: Magic states | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/fault-tolerant-quantum-computing/controlling-error-propagation#magic-states |
-| magic-states | ibm-course-toolsadvantage | Error correction II: 4.3 Magic-state distillation | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-correction-ii#43-magic-state-distillation |
+| magic-states | watrous-2025-understanding | Controlling error propagation: Magic states | https://arxiv.org/pdf/2507.11536v1#page=481 |
+| magic-states | gottesman-2009-intro | Section 4.5, magic-state injection | https://arxiv.org/pdf/0904.2557v1#page=30 |
 | magic-states | bravyi-2005-magic | Full paper: magic state distillation | https://arxiv.org/abs/quant-ph/0403025 |
-| color-codes | watrous-2025-understanding | Other code families: Color codes | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/quantum-code-constructions/other-code-families#color-codes |
+| color-codes | watrous-2025-understanding | Other code families: Color codes | https://arxiv.org/pdf/2507.11536v1#page=466 |
 | color-codes | eczoo | 2D color code: Description | https://errorcorrectionzoo.org/c/color#description |
 | color-codes | bombin-2006-color | Full paper: color codes | https://arxiv.org/abs/quant-ph/0605138 |
 | qldpc | ibm-course-toolsadvantage | Error correction II: 2.4 The qLDPC landscape | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-correction-ii#24-the-qldpc-landscape |
