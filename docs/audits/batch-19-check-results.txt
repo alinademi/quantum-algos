@@ -1,0 +1,11 @@
+noise-sources 20 independent valid settings; Guess 2
+qubit-control 288 independent valid settings; Guess 1
+readout 21 independent valid settings; Guess 1
+connectivity 396 independent valid settings; Guess 2
+neutral-atoms 10 independent valid settings; Guess 1
+photonic 175 independent valid settings; Guess 1
+annealing 6859 independent valid settings; Guess 1
+nisq 80 independent valid settings; Guess 0
+error-mitigation 30 independent valid settings; Guess 2
+classical-codes 68096 independent valid settings; Guess 1
+TOTAL 75975 valid settings; 36 equal-site invalid cases; contract and parser rejection checks; 10 Guess answers
