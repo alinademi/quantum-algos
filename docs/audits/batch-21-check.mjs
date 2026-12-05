@@ -83,7 +83,14 @@ for(const kind of ['X','Z'])for(const input of ['00','++','0+','+0'])for(const j
  const det=input.split('').every(c=>c===(kind==='X'?'+':'0')),chance=det?(joint===1?1:0):0.5,followed=chance===0?1:joint,r=lattice.surgery(kind,input,joint);
  assert.deepEqual([r.chance,r.followed,r.dataQubits,r.mergedChecks,r.logicalMerged,r.newMeasured,r.newOther,r.checksBack,r.distance,r.productHolds],[chance,followed,21,20,1,4,2,16,3,true]);
  const name=kind==='X'?'X̄_A X̄_B':'Z̄_A Z̄_B',other=kind==='X'?'Z̄_A Z̄_B':'X̄_A X̄_B';
- assert.equal(r.after[name],followed);assert.equal(r.after[other],input.split('').every(c=>c===(kind==='X'?'0':'+'))?1:0);checked++;
+ assert.equal(r.after[name],followed);assert.equal(r.after[other],input.split('').every(c=>c===(kind==='X'?'0':'+'))?1:0);
+ // Independent observer extension: per-patch expectations and joint/check counts.
+ const j=kind==='X'?'X̄':'Z̄',k=kind==='X'?'Z̄':'X̄',own=kind==='X'?'+':'0';
+ const bothOpp=input.split('').every(x=>x!==own),[a,b]=input.split('').map(x=>x===own);
+ const after=[a||b?a?1:followed:0,a||b?b?1:followed:0];
+ const exp={[j+'_A']:after[0],[j+'_B']:after[1],[k+'_A']:0,[k+'_B']:0,[name]:followed,[other]:Number(bothOpp)};
+ for(const key of Object.keys(exp))assert.equal(r.after[key],exp[key]);
+ assert.deepEqual([r.randomChecks,r.otherRandom,r.seamRandom,r.mergedLogical,r.before[name],r.during[name]],[det?3:4,0,3,Number(bothOpp),Number(det),followed]);checked++;
 }
 // All logical CNOT branches and all computational basis columns; unnormalized factor 1/sqrt(8).
 for(let m1=0;m1<2;m1++)for(let m2=0;m2<2;m2++)for(let m3=0;m3<2;m3++)for(let c=0;c<2;c++)for(let t=0;t<2;t++){const a=c^m1,fl=a^m3;assert.equal((t^fl)^(m1^m3),t^c);assert.equal(((m2*fl)^(m2*c))&1,m2*(m1^m3));}
