@@ -20,3 +20,16 @@ Apply to every matrix coefficient in A: ρ_AB=⊕_j q_jρ_AL⊗τ_R. On any norm
 Pure GHZ S(ABC)=0, B,AB,BC entropy1. Classical correlated 000/111 has all four entropies1; Bell_AB⊗independent C yields gap0 by additivity. W pure, all one-/two-qubit nonzero spectra (2/3,1/3), gap h₂(1/3). Dephased GHZ block eigenvalues (1±x)/2, B,AB,BC fixed uniform pair; gap1−h₂((1+x)/2). With white noise, eigenvalues of d-dimensional family shift to (1−x)/d and plus x times eigenvalues of original reduction; independent code derives reduced spectra, tests all 25 settings, signed gaps and correct zero threshold 1e−9. Guess exactly1. No general spectral proof from menu.
 ## Source bodies and gates
 Watrous §5.2.3 Thms 5.35/5.36 pp288–289; Nielsen–Petz A Simple Proof of the Strong Subadditivity Inequality, quant-ph/0408130v3, proof incl inverse operator-convexity lemmas; Hayden–Jozsa–Petz–Winter quant-ph/0304007v2 (2004 journal), eq6/Theorem6; Preskill 1604.07450v5 §10.2.3. All bodies downloaded. 1973 Lieb–Ruskai historical and Lindblad1975 gap #476; Uhlmann 1977 cached original body, §4 Prop14 and §5 Props17–18 Eq62, direct reader503; #472 retains attribution and accessible exact proof. Rows1679–1681 access 200. Baseline browser visits no overflow, automatic checks; #411 logs. #7/#9/#475 open. FIX wording/readership; corrected science supported; no lesson PASS yet.
+
+
+## Follow-up under #519 and #526 (Claude, 2026-12-05)
+
+Candidate: `main` at `c93452b`. Lesson changes since the audited main `0c3830f`: #472 (Uhlmann reader link removed; wording on conditional entropy). Verdict: **PASS**, subject to the observer.
+
+Every ledger row above was read again against the candidate lesson, simulator and test:
+- SSA is PROVEN in section A from the data-processing proof of #44 (Petz's method, including equality); the equality case in section C matches Hayden, Jozsa, Petz and Winter Theorem 6 (p. 4); Watrous Theorems 5.35–5.36 (pp. 288–289) carry the reader's proof.
+- The credits to Lieb and Ruskai 1973, Lindblad 1975 and Uhlmann 1977 rest on Nielsen and Petz p. 2 and Hayden et al. p. 3; the originals are recorded gaps in the [historical record](../batch-15-historical.md).
+
+**Sources.** All references this lesson uses are in the [batch 15 source manifest](../batch-15-sources.md) (watrous-tqi, preskill-2016-shannon, nielsen-2004-ssa, hayden-2004-ssa-equality): fetched logged out, HTTP 200, version, SHA-256, license and the locations checked. The full `--links` replay is recorded under [#523](../reference-links-523.md); none of its 5 environment-blocked links is used by this lesson.
+
+**Gates on the candidate** (details in the [batch 15 index](../batch-15.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#475).
