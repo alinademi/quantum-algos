@@ -956,6 +956,7 @@ Rules:
 | laakkonen-2026-jones | Laakkonen et al. | 2026 | End-to-End Quantum Algorithms for the Jones Polynomial | PRX Quantum | Paper | Research | 10.1103/jgv8-l3j1 | arXiv:2503.05625 | https://arxiv.org/abs/2503.05625 | First arXiv version 2025; PRX Quantum 7, 020355 (2026) |
 
 | stamatopoulos-2024-qsp | Stamatopoulos and Zeng | 2024 | Derivative Pricing using Quantum Signal Processing | Quantum | Paper | Research | 10.22331/q-2024-04-30-1322 | arXiv:2307.14310 | https://arxiv.org/abs/2307.14310 | Section 6 and Table 1 |
+| renes-renner-2010-one-shot-compression | Renes and Renner | 2010 | One-Shot Classical Data Compression with Quantum Side Information and the Distillation of Common Randomness or Secret Keys | arXiv | Paper | Research | - | arXiv:1008.0452 | https://arxiv.org/abs/1008.0452v3 | Version 3 (2012), Theorem 1 and Appendices A–B, classical data compression with quantum side information; journal version 2012 |
 
 ## Learn more
 
