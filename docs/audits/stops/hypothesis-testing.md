@@ -17,3 +17,16 @@ A and tensor multiplicativity give direct. For all effects, Σmin(P_ij,Q_ij)≤2
 Likelihood ratio for k ones is 3^(2k−n); odd n majority optimizes equal priors. Enumerate integer weights over 2^n strings /4^n: α=β=1/4,5/32,53/512 for n1,3,5, consecutive two-copy factors 5/8,53/80. D=(3/4−1/4)log₂3, Z(s) symmetric convex (sum exponentials), min at 1/2 gives √3/2. Exact integer sum independent script checks all 12 menu combinations and displayed rows, 9 decimals tolerance 5.1e-10, invalid menus, independently derived Guess Yes.
 ## Sources and gates
 Audenaert et al., Discriminating States: The Quantum Chernoff Bound, quant-ph/0610027v1 (2006 preprint, 2007 PRL), Theorem 1, Lemma 1, Appendix A; Nussbaum–Szkoła quant-ph/0607216v2 (2009), Thms 2.1–2.2 and §3; Ogawa–Nagaoka quant-ph/9906090v1 (2000 IT), Thms 1–2; Tomamichel 1504.00233v5 §7.1 PDF p113; Khatri/Wilde 2011.04672v3 §5.3 p246. Full retrieved bodies. Hiai–Petz CMP 143 (1991) original body not confirmed; see historical originals #476, accessible original strong-converse paper plus proof above. No false original-body pass. Pinned rows1667–1669, scoped links 200. Group #411 full suite/build/typecheck/browser, all baseline visits for this stop passed; #7/#9/#475 remain. FIX original; repair #469 pending review; release HOLD.
+
+
+## Follow-up under #519 and #526 (Claude, 2026-12-05)
+
+Candidate: `main` at `c93452b`. Lesson changes since the audited main `0c3830f`: #469 (finite-dimensional i.i.d. copies; support-projector convention at the Chernoff endpoints). Verdict: **PASS**, subject to the observer.
+
+Every ledger row above was read again against the candidate lesson, simulator and test:
+- The Chernoff row was FALSE at the audited main (no minimum with ρ⁰ = I; counterexample ρ = |0⟩⟨0|, σ = I/2); #469 fixed it, and the corrected statement is PROVEN in section C.
+- Stein's lemma (direct and strong converse) and the Chernoff exponent are PROVEN in sections A–C (Audenaert et al. Theorem 1 p. 2 for the trace inequality; Nussbaum and Szkoła Theorem 2.2 p. 7 for the lower bound; Ogawa and Nagaoka Theorem 1 p. 3). The credit to Hiai and Petz 1991 rests on Ogawa and Nagaoka p. 1; the original is a recorded gap in the [historical record](../batch-15-historical.md).
+
+**Sources.** All references this lesson uses are in the [batch 15 source manifest](../batch-15-sources.md) (tomamichel-2016-finite, khatri-2020-principles, audenaert-2007-chernoff, nussbaum-2009-chernoff, ogawa-2000-stein): fetched logged out, HTTP 200, version, SHA-256, license and the locations checked. The full `--links` replay is recorded under [#523](../reference-links-523.md); none of its 5 environment-blocked links is used by this lesson.
+
+**Gates on the candidate** (details in the [batch 15 index](../batch-15.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#475).
