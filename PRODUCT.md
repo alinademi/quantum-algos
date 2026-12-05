@@ -120,6 +120,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 - Batch 02 review (#447): the commutators kid level now says where the board picture breaks.
 - Batch 02 review (#448): the continued-fractions kid level now says where the length picture breaks.
 - Batch 03 review (#449): grammar fixes in the superposition student level and the stern-gerlach engineer level; double-slit now defines sinc.
+- Batch 04 review (#452): the mixed-states kid level now says where the coin picture breaks.
 - Theory audit follow-up: Corrected model equivalence, BQP-completeness, DQC1, QMA, guided local Hamiltonian precision, and postselection consequences; strengthened independent gate and spectrum tests.
 - Theory audit follow-up: Qualified PH collapse and average-case sampling hardness, added dated classical algorithms, corrected the prover’s Hadamard response and adaptive hardcore bit, clarified quantum pad key costs, blind computation and verification assumptions; fixed score and lab labels.
 - Theory audit follow-up: Fixed dequantization ties and length-square Guess; qualified linear-system hardness and sampling complexity; specified noisy computation models, fast-forwarding theorem, dated fault-tolerant cost estimates and advantage validation. Corrected Hoeffding independence.
