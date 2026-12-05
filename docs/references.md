@@ -1278,7 +1278,7 @@ Rules:
 | oracles | watrous-2025-understanding | Description of Grover's algorithm: Phase query gates | https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/grover-algorithm/grover-algorithm-description#phase-query-gates |
 | oracles | cleve-1997-revisited | Section 3, Eq. (3.4), phase kickback | https://arxiv.org/abs/quant-ph/9708016 |
 | quantum-parallelism | dewolf-notes | Section 2.3, Quantum parallelism | https://arxiv.org/pdf/1907.09415v6#page=28 |
-| quantum-parallelism | holevo-1973-bound | Section 3, information bound | https://m.mathnet.ru/php/getFT.phtml?jrnid=ppi&option_lang=eng&paperid=903&what=fullt#page=7 |
+| quantum-parallelism | dewolf-notes | Section 15.2, Holevo's theorem: quantum encodings and their limits | https://arxiv.org/pdf/1907.09415v6#page=140 |
 | quantum-parallelism | cleve-1997-revisited | Section 2, exact Deutsch circuit | https://arxiv.org/abs/quant-ph/9708016 |
 | ancillas | childs-notes | Section 1.3, Universal gate sets (ancilla qubits) | https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=10 |
 | ancillas | aaronson-2018-qclec | Section 4.2, Quantum Circuit Notation (ancilla qubits) | https://www.scottaaronson.com/qclec.pdf#page=29 |
@@ -2122,7 +2122,7 @@ Rules:
 | error-discretization | gottesman-2009-intro | Section 2.2, General properties of QEC codes | https://arxiv.org/abs/0904.2557 |
 | shor-code | watrous-2025-understanding | The 9-qubit Shor code | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/shor-code |
 | shor-code | aaronson-2018-notes | Section 27.2.1, The Shor 9-qubit code | https://www.scottaaronson.com/qclec.pdf#page=242 |
-| shor-code | shor-1995-memory | Original nine-qubit encoding and recovery | https://www.cs.miami.edu/home/burt/learning/Csc670.052/pR2493_1.pdf#page=1 |
+| shor-code | shor-1995-memory | Original nine-qubit encoding and recovery | https://www.cs.miami.edu/home/burt/learning/Csc670.052/pR2493_1.pdf#page=2 |
 | steane-code | watrous-2025-understanding | Stabilizer codes: 7-qubit Steane code | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes#7-qubit-steane-code |
 | steane-code | watrous-2025-understanding | CSS codes: The [7,4,3] Hamming code | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/quantum-code-constructions/css-codes#example-the-743-hamming-code |
 | steane-code | eczoo | Steane code: Description | https://errorcorrectionzoo.org/c/steane#description |
