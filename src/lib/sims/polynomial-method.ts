@@ -16,5 +16,5 @@ const choices=["1", "2", "4"] as const;
 const starting=runMathLab(mathLab,defaults(mathLab));
 export const guess=makeGuess({
   question:"Four-bit parity requires at least how many queries?",choices,answer:choices.findIndex(choice => choice === starting[2].value),
-  why:"Set n = 4; exact degree four forces at least two queries, also for bounded-error parity.",
+  why:"Set n = 4; parity has approximate degree four even with bounded error, and each query adds at most two to acceptance degree.",
 });
