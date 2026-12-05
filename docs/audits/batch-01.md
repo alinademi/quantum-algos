@@ -502,4 +502,5 @@ Stops: binary, powers-and-logs, probability, stochastic-matrices, trigonometry, 
 - All 10 Guess answers match their questions.
 - Spot-checked the B01-01, B01-05 and B01-08 parser fixes: "1 2" rejected, Unicode minus accepted, 720° accepted, 720.0000000000000001° and 9π/2 rad rejected.
 - `node --test` on the 10 lesson test files: 58 passed, 0 failed. No em dashes in the 10 lessons.
-- Verdict: PASS for the scoped mathematics of these 10 stops. No new defect found. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+- Observer finding, fixed here: the complex-numbers kid level only implied where its picture breaks (AGENTS.md asks for it). It now says so.
+- Verdict: PASS for the scoped mathematics of these 10 stops. No mathematical defect found. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
