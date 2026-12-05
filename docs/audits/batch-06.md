@@ -794,3 +794,15 @@ Stops: circuits, bell-states, controlled-gates, toffoli, fredkin, multi-controll
 - Found one defect, fixed on this branch: P2 `multi-controlled.mdx:38`: the lab shows gate-count rows (helpers, Toffolis, CNOTs, phase gates, H gates) but the badge had no Resource model, unlike `connectivity`, which uses it for the same kind of counts. Badge now adds Resource model.
 - `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; the built page shows all three badges. The 10 lesson test files and the shared gate-lab-basic tests: 93 passed. No em dashes in the 10 lessons.
 - Verdict: PASS for the scoped science of these 10 stops after the fix. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+
+## Independent review, part 2 of 2 (#456), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `1a6ec62`, not the commits pinned above.
+
+Stops: deferred-measurement, parity-measurement, hadamard-test, swap-test, reversible, oracles, quantum-parallelism, ancillas, uncomputation, quantum-arithmetic.
+
+- Read every level, myth and answer of the 10 current lessons and rechecked each worked value and argument: CNOT on |++⟩ leaving |++⟩ so H on q0 gives 0, against 50/50 after early measurement, and XX expectation +1 for the Bell pair against 0 for the mixture; the parity projectors (I ± ZZ)/2 and the |++⟩ branches with XX expectation +1, against 0 after recording both Z values; the helper X and Y expectations Re z and Im z, data |1⟩ with U = P(90°) giving z = i, and the shot variance (1 − E²)/N; swap-test p(0) = (1 + |⟨ψ|φ⟩|²)/2, (1 + r·s)/2 for qubits, and standard error √(1 − |⟨ψ|φ⟩|⁴)/√N; Fredkin (a, b, 0) ↦ (a, (1 − a)b, ab) and (a, 0, 1) ↦ (a, a, 1 − a), k_B T ln 2 ≈ 2.87 × 10⁻²¹ J at 300 K, and the AND loss 2 − H₂(1/4) ≈ 1.19 bits; the CZ amplitudes +½, +½, +½, −½ on the uniform input and the counting bound Ω(2^n/log n); one pair per shot at chance 2^−n and Deutsch's f(0) ⊕ f(1) from one query; the borrowed-helper target change (d ⊕ ab)c ⊕ dc = abc; P(00) = (3/4)² + (1/4)² = 5/8 without uncomputation; 1 + 1 = 010 and 3 + 1 = 100, and the three exclusive comparator conditions.
+- Every kid level gives a picture and says where it breaks.
+- All 11 Guess answers match their questions (uncomputation has two labs).
+- `node --test` on the 10 lesson test files and the shared gate-lab-basic tests: 87 passed, 0 failed. No em dashes in the 10 lessons.
+- Verdict: PASS for the scoped science of these 10 stops. No defect found. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
