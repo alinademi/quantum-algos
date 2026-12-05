@@ -22,7 +22,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
-- Von Neumann entropy (#470): separates the six-decimal readout tolerance from the internal numerical comparison tolerance.
+- Von Neumann entropy (#470): the precision readout states only the six-decimal rounding (within 5×10⁻⁷), not a test tolerance.
 
 - Scientific audit coverage (docs/audits/coverage.json) inventories each built stop against historical evidence or its assigned issue. CI detects invalid coverage and changed tracked inputs; historical and queued changes require review, and reviewed evidence must be refreshed after independent review or explicitly handed off. Fingerprints are not scientific or release certification.
 
