@@ -24,6 +24,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 - Scientific audit coverage (docs/audits/coverage.json) inventories each built stop against historical evidence or its assigned issue. CI detects invalid coverage and changed tracked inputs; historical and queued changes require review, and reviewed evidence must be refreshed after independent review or explicitly handed off. Fingerprints are not scientific or release certification.
 
+- dequantization science correction (#438): Require normalized low-rank system and a right-hand side in its column space before the efficient sampling bound. Distinguish zero solutions and input access.
+
 - Math lab announcements (#524): after Calculate or Reset, screen readers hear one plain sentence with every result label and value ("Result: label, value. …"). Nothing is announced when the page loads, and the visible result table no longer acts as a live region.
 
 - Quantum thermodynamics (#398): all reading levels and the lab distinguish an ideal reset heat bound from finite-bath erasure, and state when a retained copy changes the bound. The existing independent-bit calculator is unchanged. Exact heat-entropy identity, counterexample and source follow-up are in docs/audits/seams-information.md.
