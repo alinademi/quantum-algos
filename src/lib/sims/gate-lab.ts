@@ -1,7 +1,7 @@
 // Shared controls and state-vector readouts for the circuit-region labs.
 // Each stop supplies its own experiment. All operations use qubit 0 as the leftmost bit.
 import { pct } from '../draw.ts';
-import { c, abs, abs2, add, mul, scale, conj, sub, expi, basis, plus, minus, tensor, matVec, matMul, dagger, probs, inner, label, X, Y, Z, I, H, S, T, P, RX, RY, RZ, type C, type State, type Matrix } from '../quantum.ts';
+import { c, abs, abs2, add, mul, scale, conj, sub, expi, basis, plus, minus, tensor, matVec, matMul, dagger, probs, readoutProbs, inner, label, X, Y, Z, I, H, S, T, P, RX, RY, RZ, type C, type State, type Matrix } from '../quantum.ts';
 
 export type Values = Record<string, string>;
 export type Control = { key: string; label: string; options: { value: string; label: string }[]; active?: (v: Values) => boolean };
@@ -144,7 +144,7 @@ export const maxColumnGap = (a: Matrix, b: Matrix) => matrixGap(a, b);
 export const stateDistribution = (s: State) => {
   const n=Math.log2(s.length);
   if (!Number.isInteger(n) || n < 0 || n > 30) throw new RangeError('invalid state dimension');
-  return { labels: s.map((_, i) => label(i,n)), p: probs(s) };
+  return { labels: s.map((_, i) => label(i,n)), p: readoutProbs(s) };
 };
 /** Joint Born distribution on the measured wires, in their listed order. */
 export function measurementDistribution(s: State, wires: number[]) {
@@ -152,7 +152,7 @@ export function measurementDistribution(s: State, wires: number[]) {
   if (!Number.isInteger(n) || n < 1 || n > 30) throw new RangeError('invalid state dimension');
   if (!wires.length || new Set(wires).size !== wires.length || wires.some(w => !Number.isInteger(w) || w < 0 || w >= n)) throw new RangeError('invalid measured wires');
   const p = Array(2 ** wires.length).fill(0) as number[];
-  probs(s).forEach((x,i) => { const k = wires.reduce((k,w) => 2*k + ((i >> (n-1-w)) & 1),0); p[k] += x; });
+  readoutProbs(s).forEach((x,i) => { const k = wires.reduce((k,w) => 2*k + ((i >> (n-1-w)) & 1),0); p[k] += x; });
   return {labels: bits(wires.length), p: p.map(endpointProbability)};
 }
 export const partialReadout = (s: Step) => !!(!s.distribution && s.state && s.diagram?.measureWires?.length && s.diagram.measureWires.length < s.diagram.n);
