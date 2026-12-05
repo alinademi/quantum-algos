@@ -36,3 +36,5 @@ Every ledger row above was read again against the candidate lesson, simulator an
 **Sources.** All references this lesson uses are in the [batch 14 source manifest](../batch-14-sources.md) (stilckfranca-2021-limitations, aharonov-2022-noisyrcs, chen-2022-nisq): fetched logged out, HTTP 200, version, SHA-256, license and the locations checked. The full `--links` replay is recorded under [#523](../reference-links-523.md); none of its 5 environment-blocked links is used by this lesson.
 
 **Gates on the candidate** (details in the [batch 14 index](../batch-14.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#441).
+
+**Correction (#530, 2026-12-05).** This replaces the NL3 status above: Aharonov et al. Theorem 1 is a reported research theorem under #526, SOURCE-VERIFIED at p. 2 (see the [batch 14 residuals](../batch-14-residuals.md) for the noise-limits results); the Pauli-path sketch above is supporting, not the basis of the status.
