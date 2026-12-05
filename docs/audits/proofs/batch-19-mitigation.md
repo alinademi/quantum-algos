@@ -21,7 +21,7 @@ This matters for b_max<1/2 and 0<ε_min<1. At ε_min=1 the two noisy inputs coin
 Source [2210.11505](https://arxiv.org/pdf/2210.11505), main Theorem 1; supplementary §III, especially Thms. 3–4 Eqs. (77)–(79). Depolarizing parameter p is retention, not the error fraction: Δ_p(P)=pP on nonidentity single-qubit Paulis. Fix 0<p<1 and a block of r data qubits, d=2^r. Write ρ=d^(-1)Σ_P r_P P; d Trρ²−1=Σ_(P≠I)r_P². A uniformly random Clifford maps every nonidentity Pauli, ignoring sign, to a uniform nonidentity Pauli: the Clifford group acts transitively because local H,S map any nonidentity single Pauli to Z and CNOT can reduce support to one qubit. Uniform group action therefore gives equal probability. The exact Clifford design in the source has the same second-moment property (see construction below).
 
 Apply a fresh design then Δ_p on all r qubits. Each output Pauli coefficient's squared mass is multiplied by p^(2 wt P). Conditional expectation over the design gives
-E[d Trρ'²−1 | ρ] = q_r(d Trρ²−1), 
+E[d Trρ'²−1 | ρ] = q_r(d Trρ²−1),
 q_r=[(1+3p²)^r−1]/(4^r−1) ≤ a^r, a=(1+3p²)/4<1.
 The equality counts Paulis of each weight binom(r,j)3^j; the inequality is (x−1)/(y−1)≤x/y for 1≤x≤y. For ℓ independent layers, E[d Trρ_ℓ²−1] ≤ (2^r−1)a^(rℓ) for every pure input. Jensen applied to the eigenvalues (weighted by their probabilities) gives S(ρ)≥−log₂ Trρ²; hence D_bits(ρ||τ)≤log₂(d Trρ²)≤(d Trρ²−1)/ln2.
 
