@@ -59,7 +59,7 @@ Reviewer: Claude. Observer: Fable sub-agent. Full record: [model-equivalence-434
 
 | Claim | Status |
 |---|---|
-| AJL plat normalization: N = sin(π/k)dⁿ, so V_{B^pl}(e^{2πi/5}) = (−A)^{3w} d^{n/2−1}⟨α\|ρ(B)\|α⟩ | PROVEN; exact check on every Temperley–Lieb diagram for n ≤ 8, AJL Markov-trace argument read for larger n |
+| AJL plat normalization: N = sin(π/k)dⁿ, so V_{B^pl}(e^{2πi/5}) = (−A)^{3w} d^{n/2−1}⟨α\|ρ(B)\|α⟩ | PROVEN for every n (diagram identity eDe = d^{L}e), with an exact check of every Temperley–Lieb diagram for n ≤ 8 |
 | AJL window εd^{3n/2}/N equals additive error 2ε cot(π/5) on the amplitude | PROVEN |
 | Plat-closure estimate at k = 5 is BQP-hard (AA Theorem 3.1, k = 5 border case) | PROVEN for every constant ε ≤ 1/8 in AJL's window, hence for inverse-polynomial ε; the 0.1 versus 0.9 decision version is BQP-complete under deterministic many-one reductions |
 | Wocjan–Zhang LHES, PES, LUAE hardness | PROVEN; the LHES reduction needs an O(1) repetition with a threshold, which the source omits |
