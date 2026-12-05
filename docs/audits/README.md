@@ -161,7 +161,7 @@ access or HTTP failure is recorded as blocked, not approved.
 | **Audit existing stop** | A complete pinned claim ledger, independent derivations/body evidence, lab/test/reading-level checks, severity and exact proposed repairs. Write `docs/audits/stops/<id>.md` (or the exact assigned existing report) with reproducible evidence, verdict and limits. Fix each confirmed defect surgically on its own issue branch, or coordinate its verified repair, and verify it on the candidate. The audit is complete only when the whole lesson meets every requirement, including the reference gate; a verified handoff is progress, not completion. If genuinely blocked, the audit stays blocked with the exact missing proof or evidence, attempts and next action. |
 | **Repair or proof follow-up** | Reproduce the exact finding on current main or prove why stale. Resolve the named claim with proof/counterexample, source or red-green regression as appropriate; update only affected files and the existing evidence record, preserving history. Re-run affected gates and link commit. If not resolvable, record missing evidence, attempts and next action, and keep the required work and its parent audit blocked. |
 | **Build planned stop** | Required Needs built or verified explicit bridges accepted by owner; implement the curriculum Scope and lesson kit, independent math/source evidence, honest lab and computed Guess with independent tests, referenced free sources, accessibility and full applicable gates. Update PRODUCT.md and registry; independent review must check proof ledger and actual changes. |
-| **Source/access or release verification** | Execute the named check on the pinned current revision and report exact coverage, outputs and failures. Resolve or issue-link confirmed defects, record access blockers, and never claim a different revision or an automated subset proves all gates. |
+| **Source/access or release verification** | Execute the named check on the pinned current revision and report exact coverage, outputs and failures. Resolve confirmed defects, or keep the ticket blocked with the linked repair issue; record access blockers, and never claim a different revision or an automated subset proves all gates. |
 | **Research (not asserted lesson theorem)** | Precisely formulate the research question and dependencies. Deliver a valid derivation, counterexample or well-supported unresolved result, with primary body references. No obligation to solve a genuinely open theorem; no speculative claims added to lessons. |
 
 Report P1/P2/P3 as in AGENTS.md; the issue priority is a separate scheduling
@@ -192,8 +192,10 @@ These need re-verification before they count as complete under the new rule:
 | Every audit before 2026-12-05 | No source manifest with local bodies and checksums, and no recorded full `--links` replay on its candidate. |
 | Batches 01–12 (reviews #445–#468 closed) | Certification tickets #330, #332–#339 and #341–#343 are still blocked on recorded gates (manual and native accessibility, historical source bodies and others). |
 | Batch 13 (#409 closed; #512 closed) | Open #429 and #432. Closed proof follow-ups with UNRESOLVED parts: #430 (Raz–Tal Theorem 7.4 source body not obtained, no follow-up ticket yet) and #434 (#520, #521). |
-| Batches 14–20 (#410–#416, observer scoped PASS) | Open linked gates, including #437, #441 (14); #475, #476 (15); #485, #487 (16); #496 (17); #502 (18); #510 (19); #513, #514, #516 (20). Do not close them until every lesson passes. |
-| Batches 21–22 (#417, #418) | Not yet reviewed; the new rule applies from the start. |
+| Batches 14–18 (#410–#414, in review, no observer verdict yet) | Open linked gates, including #437, #441 (14); #475, #476 (15); #485, #487 (16); #496 (17); #502 (18). Do not close them until every lesson passes. |
+| Batches 19–20 (#415, #416, observer scoped PASS) | Open linked gates, including #510 (19) and #513–#518 (20). Do not close them until every lesson passes. |
+| Batch 21 (#417) | Reviewed FAIL; blocked. |
+| Batch 22 (#418) | Not started; the new rule applies from the start. |
 
 ## Historical coverage index
 
