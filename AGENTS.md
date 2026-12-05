@@ -39,6 +39,7 @@ This is a quantum computing learning site. It is not a SimpliCity project: skip 
 
 - The owner decides scope and order.
 - Claude builds and fixes by default; GPT audits. The owner can assign roles differently. A separate observer that did not write the work (another agent, a fresh sub-agent or the owner) challenges scope, assumptions, science, security and the test plan before implementation, then reviews the actual changes and checks before merge. The observer names itself in its review comment, for example `Review: GPT sub-agent, PASS`. For P1 science claims, prefer an observer from a different model. Resolve findings or document why they are invalid. No one signs off their own work.
+- The observer never passes incomplete work. It reviews the actual proofs, source evidence, corrected lesson and actual check results on the exact candidate revision, and returns FAIL (in-progress) or blocked when anything required is missing. A PASS never rests on report quality, linked fixes, partial science or unverified gates.
 - An audit finding is a claim to check, not an order. If it is wrong, say why.
 - Read the actual audit file, not a summary. Track every finding individually. When fixing an audit file, report every item: done with its commit, or not done with the reason. If an audit file is missing, say so; never report its fixes as complete.
 
@@ -76,6 +77,7 @@ Files: `src/content/stops/<id>.mdx`, `src/lib/sims/<id>.ts`, a tool in `src/comp
 
 - Every definition, formula and theorem is exact. State assumptions, limits and where it applies.
 - Check against a textbook or the original paper. Cite the section, theorem or table when a claim leans on it. Add every source to `docs/references.md`.
+- Prove every asserted theorem, formula, bound and derivation yourself, under its exact assumptions. A citation, abstract, numerical example, existing test or reviewer's opinion is not a proof. Check factual and experimental claims against the primary source body at the exact location. A correctly stated open problem is not an asserted theorem.
 - Every link a reader sees, in lesson text too, follows the rules at the top of `docs/references.md`: free to read (no paywall, no login), opens at the exact part (section, `#page=N`, abstract page), never a doi.org or home page. The reader must never have to hunt.
 - Speed claims state: the cost model (queries, gates or time), the input access (oracle, QRAM, block encoding), the error, the best known classical method, and whether it is proven, conjectured or experimental. Mention dequantization where it applies. Never infer scaling from toy sizes.
 - Keep the state of the art current and credit the right paper. Date recent results. Mark preprints.
@@ -127,13 +129,16 @@ Files: `src/content/stops/<id>.mdx`, `src/lib/sims/<id>.ts`, a tool in `src/comp
 
 - Report actual test, build, type-check, reference and browser results. List checks not run and why; never claim an unverified check passed. The full checks below apply to lessons and runtime changes. For process-only documentation changes, independent review and a verified diff suffice; do not claim application checks ran.
 - `npm test`, `npx astro build` and `python3 scripts/check-ref.py docs/references.md` pass.
+- References: every reference the work uses (registry rows, Learn more picks, inline citations, data and proof dependencies) is free to read logged out, opened at its exact reader-facing URL with its content and section checked, and its body kept locally for review as `docs/audits/README.md` says. Run `python3 scripts/check-ref.py docs/references.md --links` and record the actual result. No unresolved HTTP error, timeout, dead redirect or missing anchor. An unresolved access failure means blocked, not done.
 - In a real browser: every page loads, every control works, no console errors, no overflow at 320, 390, 768 and 1280px, no WCAG 2.2 AA issues.
 - Each lesson is reviewed on its own against this file before it is merged.
 
 ## Audit
 
 - Follow [the scientific audit and acceptance standard](docs/audits/README.md) for lesson builds, audits, proof follow-ups and verification. Link the pinned evidence and issue.
-- The auditor checks everything above, verifies every claimed fix, and samples fresh lessons when a batch is large.
+- An audit is done only when the lesson itself is correct and verified: every asserted claim proven or source-verified as the standard requires; the whole lesson checked (description, answer, myth, all three levels, Scope and Needs, worked examples, lab outputs, Guess, code, tests, reading links); every applicable gate passed on the candidate revision; every reference verified. A report, a list of findings or a follow-up ticket is not completion.
+- The auditor owns each lesson to completion. Fix wrong or unsupported claims surgically, or coordinate a verified repair on a separate issue branch, then verify again. If genuinely blocked, record the exact missing proof or evidence, what was tried and the next action; keep the audit blocked, not done, and resume when possible. A handoff is not completion.
+- The auditor checks everything above for every lesson and verifies every claimed fix. A batch is complete only when every lesson in it meets this standard; sampling is not enough.
 - **P1:** wrong or misleading. **P2:** missing Scope fact, overclaim, or a lab or test that does not do what it says. **P3:** small wording.
 - Report per lesson PASS or FIX, each finding with file:line and the exact fix.
 
