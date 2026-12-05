@@ -16,7 +16,7 @@ Line numbers refer to pinned MDX unless marked sim. Equivalent statements are gr
 | readout-02 | Ion/atom state fluorescence; thresholds; push-out vs loss (20,30,58,71–78) | Poisson model, neutral-atom imaging different from ion shelving | **SOURCE-VERIFIED** | Bruzewicz III.C Fig.7; Bluvstein Methods; P2 |  |
 | readout-03 | Overlap, decay/pumping, probe-induced change separated; not gate error (3,6,22,32–44,69) | Readout conditional on prepared state, SPAM caveat | **PROVEN** | P2–P3 plus Sank mechanism source |  |
 | readout-04 | F=1−P(e\|g)−P(g\|e), average assignment=(1+F)/2, Walter 98.42→99.2 (40) | Equal priors for average | **PROVEN** | P3; source Walter actual two definitions |  |
-| readout-05 | Walter 48ns 98.25±.05%, 88ns 99.2%, T1 7.6 μs; Harty SPAM 6.8(5)e−4; Rb 99.8% (30,40,42,56,69,78) | Historical device-defined measurements | **SOURCE-VERIFIED** | Walter Figs.4–6, Harty Fig.2/budget, Bluvstein Fig.1 and Methods | Not cross-platform records |
+| readout-05 | Walter 48ns 98.25±.05%, 88ns 99.2%, T1 7.6 μs; Harty SPAM 6.8(5)e−4; Rb 99.8% (30,40,42,56,69,78) | Historical device-defined measurements | **SOURCE-VERIFIED** | Walter Figs.4–6, Harty Fig.3/budget, Bluvstein Fig.1 and Methods | Not cross-platform records |
 | readout-06 | χ leading formula, ncrit, 208/1560/−340MHz gives −7.7 and 14; preferred n̄ 2.5 (50–56) | Weak JC transmon perturbation, away resonances (outside straddling) | **PROVEN** | P1 second-order eigenenergy; ncrit mixing criterion; measured χ source |  |
 | readout-07 | Gaussian D∝√τ, conditional tails and decay integral, definitions, large D and numerical examples (6,38,60–67; sim) | One decay, Gaussian white equal variance, ideal prep, midpoint threshold | **PROVEN** | P3, independent Gauss-Legendre all 21 inputs |  |
 | readout-08 | Gambetta boxcar 29.9 vs optimal nonlinear 18 at F=.90 (67) | Specific filter SNR metric and optimization | **SOURCE-VERIFIED** | Gambetta table I, text on fidelity/SNR; not lab D convention |  |
@@ -38,7 +38,7 @@ Line numbers refer to pinned MDX unless marked sim. Equivalent statements are gr
 
 - Blais et al., *Circuit quantum electrodynamics*, RMP 93 (2021), 2005.12667v1, V.C; Krantz et al. 1904.06560v5 §V.
 - Walter et al., *Rapid high-fidelity single-shot dispersive readout of superconducting qubits*, PRApplied 7 (2017), 1701.06933v2, Eq.3, Fig.4–6: 48/88 ns, T1, χ, amplifier efficiency and error budget.
-- Bruzewicz et al. 1904.04178v1, III.C/Fig.7; Harty et al. 1403.1524v3, Fig.2 and error budget, 150,000 preparations of each state, joint SPAM 6.8(5)e−4.
+- Bruzewicz et al. 1904.04178v1, III.C/Fig.7; Harty et al. 1403.1524v3, Fig.3 and error budget, 150,000 preparations of each state, joint SPAM 6.8(5)e−4.
 - Bluvstein et al., *Logical quantum processor based on reconfigurable atom arrays*, Nature (2024; 2023 preprint), 2312.03982v1, Fig.1, Methods readout/Fig.7: 500 μs, ~50 photons, fit >99.9%, practical comparison ~99.8%; stray-light error ~10⁻³.
 - Gambetta et al., *Protocols for optimal readout of qubits using a continuous quantum nondemolition measurement*, PRA 76 (2007), cond-mat/0701078v2, Table I; Sank et al., *Measurement-induced state transitions in a superconducting qubit*, PRL 117 (2016), 1606.05721v2, Figs.2–4, non-RWA transitions.
 
