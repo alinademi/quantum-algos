@@ -11,3 +11,7 @@ Original `9900a05529e32cf134fd66b57f45181ec5eb1f60`, 2026-12-04 Pacific, repair 
 Original engineer 320px table overflow corrected as short paragraphs with identical weight/phase claims; 80 visits including this stop now pass. Guess T leaks, not logical T/T†. All three levels cover impossibility and exits, not all code gates. No approval until switching proof and common required release gates.
 
 **Checker coverage limit:** finite projected matrices with anchor states were compared, but codeInfo is from the simulator; the color-code S relative phase has not been independently asserted by the executable.
+
+## 2026-12-05 proof and source follow-up
+
+[Independent proof reconstruction and remaining obligations](https://github.com/alinademi/quantum-algos/blob/e70dda085fdb34d2232638e2ae961e865c890ace/docs/audits/batch-21-proof-followup.md). Exact repaired candidate [82f5e83](https://github.com/alinademi/quantum-algos/commit/82f5e839171e778e3b55075a9a00212376bca694). P3 supplies explicit Steane/15-qubit Reed–Muller binary gauge algebra and one-fault switching argument. It does not certify a general arbitrary-distance switching implementation. The original ledger remains as historical evidence. No approval while any required gate is unresolved.
