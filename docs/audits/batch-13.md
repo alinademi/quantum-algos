@@ -63,6 +63,7 @@ Stops: bbbv, polynomial-method, adversary-method, speedup-needs-structure, oracl
 - Found two Scope gaps, fixed on this branch:
   - P2 `oracle-separations.mdx` (kid): the Scope names recursive Fourier sampling; the kid level did not. It now adds "and so does a box built from puzzles nested inside puzzles (recursive Fourier sampling)".
   - P2 `polynomial-method.mdx` (student): the Scope's general bound, parity needs n/2 queries, appeared only as the four-bit example. It now adds "In general n-bit parity needs degree n, so at least n/2 queries, rounded up."
+- Fable observer's optional P3, applied: `forrelation.mdx` (kid) said "a fixed small number of calls" where the Scope says one query; it now says "one call per try, repeated a fixed small number of times".
 - `docs/audits/batch-13-check.mjs` failed on `main`: #428 renamed the dqc1 readouts to "Real normalized trace" and "Imaginary normalized trace", but the script still expected the old labels. Updated both labels; it again reports 108 settings, 82 invalid inputs and 10 Guess keys.
 - All 10 Guess answers match their questions. `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; both built pages show the new text. No em dashes in the 10 lessons.
 - Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links. The open proof tickets #430, #433 and #434 are separate.
