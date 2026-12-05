@@ -2163,7 +2163,7 @@ Rules:
 | lattice-surgery | horsman-2012-surgery | Full paper: lattice surgery | https://arxiv.org/abs/1111.4022 |
 | lattice-surgery | terhal-2015-qec | Section III.B.3, CNOT gate via lattice surgery | https://arxiv.org/abs/1302.3428 |
 | magic-states | watrous-2025-understanding | Controlling error propagation: Magic states | https://arxiv.org/pdf/2507.11536v1#page=481 |
-| magic-states | gottesman-2009-intro | Section 4.5, magic-state injection | https://arxiv.org/pdf/0904.2557v1#page=30 |
+| magic-states | gottesman-2009-intro | Section 4.5, Gate teleportation and universal fault-tolerant quantum computation | https://arxiv.org/pdf/0904.2557v1#page=30 |
 | magic-states | bravyi-2005-magic | Full paper: magic state distillation | https://arxiv.org/abs/quant-ph/0403025 |
 | color-codes | watrous-2025-understanding | Other code families: Color codes | https://arxiv.org/pdf/2507.11536v1#page=466 |
 | color-codes | eczoo | 2D color code: Description | https://errorcorrectionzoo.org/c/color#description |
