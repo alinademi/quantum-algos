@@ -12,16 +12,14 @@ import { guess } from '../../lib/sims/regev-factoring.ts';
 import LatticeRelations from '../../components/tools/LatticeRelations.astro';
 
 <Depth level="kid">
-
-Instead of walking around one number clock, imagine several knobs that multiply the clock value in different ways. Each knob position is a number of turns. Some combinations bring the value back to one. Draw the knob positions on a sheet of squared paper: the combinations that return to one form a repeating pattern of points. Regev's idea uses many knobs and learns about that pattern with quantum experiments. A classical calculation then tries to find a useful point and split the original number. Change the bases and size of the little grid in the lab. You can see which pairs of knob turns yield special residues. The full method needs larger grids and more sophisticated processing; the real quantum samples are not an ordinary drawing of those points.
-
+Instead of walking around one number clock, imagine several knobs that multiply the clock value in different ways. Each knob position is a number of turns. Some combinations bring the value back to one. Draw the knob positions on squared paper: the combinations that return to one form a repeating pattern of points. Regev's idea learns about that pattern with quantum runs, then a classical calculation finds a useful point and splits the original number. Each run is cheaper than Shor's, and the number of runs grows only like the square root of the number's length in digits. Later versions use less memory or avoid an unproved guess. In the lab, see which knob turns give special numbers. The picture breaks because the quantum samples are not an ordinary drawing of those points.
 </Depth>
 
 <Depth level="student">
 
-In [Shor](/learn/shor/), one invertible base gives a one-dimensional period. Regev uses several invertible bases modulo N. Their exponent vectors form a relation lattice when the product equals residue 1, since exponent addition multiplies residues.
+In [Shor](/learn/shor/), one invertible base gives a one-dimensional period. Regev uses several invertible bases modulo N. Their exponent vectors form a relation lattice when the product equals residue 1.
 
-Quantum Fourier samples describe the relation lattice; classical processing seeks useful relations. If a product x has x² ≡ 1 (mod N) but is neither 1 nor minus one, greatest common divisors of x ± 1 with N give a split. For example, with N=15 and bases 2 and 11, the exponent pair (2,0) gives 4, whose square is 1 modulo 15; the gcds of 3 and 5 with 15 give the factors. The lab enumerates two-base relations x² ≡ 1 (mod N), not quantum sampling or lattice reduction. See [order finding](/learn/order-finding/). Resource improvements depend on the circuit construction and number-theoretic assumptions.
+Quantum Fourier samples describe the relation lattice; classical lattice reduction seeks useful relations. If a product x has x² ≡ 1 (mod N) but is neither 1 nor minus one, greatest common divisors of x ± 1 with N give a split. For example, with N=15 and bases 2 and 11, the exponent pair (2,0) gives 4, whose square is 1 modulo 15; the gcds of 3 and 5 with 15 give the factors. The lab enumerates two-base relations x² ≡ 1 (mod N), not quantum sampling or lattice reduction. See [order finding](/learn/order-finding/). Each run uses fewer gates than Shor's; about √n runs suffice for n-bit N under an unproved assumption. Later variants save qubits or remove the assumption.
 
 </Depth>
 

@@ -1,0 +1,204 @@
+# Orca speech output for MathML (SPEECH OUTPUT lines from Orca's debug log), 2026-12-05.
+# Control page: batch-13-math-control.html, three formulas: plain <math> (O_i = I - 2x), the same inside <semantics> with a TeX <annotation> (as KaTeX writes it), and a display fraction plus square root.
+# Browsers: Firefox ESR 153.8.0esr, Chromium 158.0.8127.88. Browse mode: h, then Down line by line.
+
+## 1. Orca 48.9, Firefox, control page
+h
+Math control heading 1
+Plain heading 2
+Alpha 
+O.
+subscript i.
+= I minus 2 x
+ end one.
+Semantics heading 2
+Beta 
+O.
+subscript i.
+= I minus 2 x
+ end two.
+Display heading 2
+fraction start.
+a over b.
+fraction end.
++ square root of y.
+root end.
+Done.
+
+## 2. Orca 48.9, Chromium, control page
+Math control heading 1
+Plain heading 2
+Alpha 
+𝑂.
+subscript italic i.
+= italic I minus 2 italic x
+ end one.
+Semantics heading 2
+Beta 
+𝑂.
+subscript italic i.
+= italic I minus 2 italic x
+ end two.
+Display heading 2
+fraction start.
+italic a over italic b.
+fraction end.
++ square root of italic y.
+root end.
+Done.
+
+## 3. Orca 46.1 (Ubuntu 24.04 package), Firefox, control page
+h
+Math control heading level 1.
+Plain heading level 2.
+Alpha 
+subscript.
+minus.
+ end one.
+Semantics heading level 2.
+Beta 
+subscript.
+minus.
+ end two.
+Display heading level 2.
+fraction start.
+over.
+fraction end.
+square root of.
+root end.
+Done.
+
+## 4. Orca 46.1, Chromium, control page
+Math control heading level 1.
+Plain heading level 2.
+Alpha 
+𝑂.
+subscript italic i.
+italic I.
+minus.
+italic x.
+ end one.
+Semantics heading level 2.
+Beta 
+ end two.
+Display heading level 2.
+fraction start.
+italic a.
+over italic b.
+fraction end.
+square root of italic y.
+root end.
+Done.
+
+## 5. Orca 48.9, Firefox, bbbv engineer level on main d5b9bac: Down to the Engineer radio, Space, h, then Down until LAB
+Engineer not selected radio button.
+space
+selected
+h
+What it is heading 2
+For phase oracles 
+O.
+subscript i.
+= I minus 2 divides i right angle bracket left angle bracket i divides
+ and 
+O.
+subscript 0.
+= I
+, compare the final pure states 
+divides ψ.
+subscript i.
+superscript T.
+right angle bracket
+For phase oracles 
+O.
+subscript i.
+= I minus 2 divides i right angle bracket left angle bracket i divides
+ and 
+O.
+subscript 0.
+= I
+, compare the final pure states 
+divides ψ.
+subscript i.
+superscript T.
+right angle bracket
+ 
+and 
+divides ψ.
+subscript 0.
+superscript T.
+right angle bracket
+ of a T-query algorithm with input-independent unitaries. Let 
+p.
+subscript t , i.
+ be the 
+probability weight at queried index i immediately before query t on the all-zero 
+input, summed over workspace. Telescoping the two computations and using the 
+triangle inequality gives.
+parallel to ψ.
+subscript i.
+superscript T.
+minus ψ.
+subscript 0.
+superscript T.
+parallel to less than or equal to 2 sum.
+underscript t = 1.
+overscript T.
+square root of p.
+subscript t , i.
+root end.
+.
+By Cauchy–Schwarz and 
+sum.
+subscript i.
+p.
+subscript t , i.
+= 1
+,
+sum.
+underscript i.
+parallel to ψ.
+subscript i.
+superscript T.
+minus ψ.
+subscript 0.
+superscript T.
+parallel to.
+superscript 2.
+less than or equal to 4 T.
+superscript 2.
+.
+If the algorithm decides whether any mark exists with success at least 2/3 on all 
+promised cases, the outcome probability gap is at least 1/3 for each i vs no mark; 
+the state distance must be at least a constant by trace-distance contractivity. Thus 
+T = Ω ( square root of N.
+root end.
+)
+. An algorithm that returns the marked index with bounded error can be 
+turned into this decision procedure with a verification query. These are oracle lower 
+bounds, not a time lower bound. Grover matches the order (BBBV 1997). 
+Zalka (1999) link.
+ proved optimal success at a fixed query count up to the first peak; near-
+certain success takes about 
+( π / 4 ) square root of N.
+root end.
+ queries asymptotically. The toy uniform-start 
+Grover case uses 
+left angle bracket s divides ψ.
+subscript i.
+superscript T.
+right angle bracket = cos ⁡ ( 2 T θ )
+, 
+θ = arcsin ⁡ ( 1 / square root of N.
+root end.
+)
+; the null-oracle state 
+stays 
+divides s right angle bracket
+. The distance bound need not be tight at every setting. See 
+Bennett et al. link.
+, 
+Aaronson §23.1.
+Decimal lab readouts round to the digits shown (absolute rounding error at most 
+half a unit in the last displayed place).
+LAB.
