@@ -45,7 +45,7 @@ for (const id of ids) {
   ev.load = await act(() => page.goto(BASE + '/learn/' + id + '/'), 2500);
   await contentFocus();
   // 1. Keyboard focus walk over the page's own focus order (stops at the last page control).
-  // Count the page's own Tab stops; focus the first one, then Tab through the rest, so focus never leaves the page.
+  // Count the page's own Tab stops; focus the first one, then Tab through the rest; stop when focus leaves the page.
   const total = await page.evaluate(() => { const t = [...document.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]')]
     .filter(e => e.tabIndex >= 0 && !e.disabled && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden'
       && !(e.type === 'radio' && !e.checked && document.querySelector(`input[type=radio][name="${e.name}"]:checked`)));
