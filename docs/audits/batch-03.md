@@ -831,3 +831,29 @@ For `src/components/tools/LinkedPairs.astro:25`, the allowed Schmidt weight is p
 
 - *Preprint, experimental* (registry `docs/references.md:788`): Vijayadharan et al., [Postselection-loophole-free Bell test under strict spacetime constraints](https://arxiv.org/abs/2608.28190v1), downloaded full 15-page author PDF. The body, PDF p3, explicitly disclaims closing the detection loophole; the experimental results on p7 report CHSH S=2.583±0.002, with the separation 49.0±0.7 m addressed in the spacetime analysis on p3. The p7 result uses about 1.9 million coincidences and expressly discards no-click events. This is a postselection/locality/freedom-of-choice result with a remaining detection assumption, not a replacement for the older detection-and-locality-loophole-free experiments. No contradiction of the scoped CHSH result was found. SOURCE-VERIFIED; not a claim of peer-reviewed publication or independent experimental reproduction.
 - *Preprint, theory and numerical illustration* (registry `docs/references.md:789`): Parfenyev and Belan, [Bounds and sufficient conditions in quantum Zeno effect](https://arxiv.org/abs/2611.01679v1), downloaded full 9-page author PDF, including sections V and VIII. The paper studies survival probability under stroboscopic, Poissonian and Luby protocols and distinguishes two inequivalent criteria for the Zeno/inverse-Zeno regimes. Its cold-atom model is numerical, not new experimental observations. It does not assert universal freezing; it refines the phenomenon under different assumptions from the ideal rank-one fixed-drive example in the lesson. SOURCE-VERIFIED (comparison of scoped claims only; not a full independent audit of its new research theorems).
+
+## Independent review, part 1 of 2 (#449), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `67b0a3f`, not the commits pinned above.
+
+Stops: probabilistic-bits, double-slit, qubit, superposition, measurement, quantum-random, polarization, stern-gerlach, bloch, phase.
+
+- Read every level, myth and answer of the 10 current lessons and rechecked each worked value and argument: the binomial spread √(Np₀p₁) and the H-twice against fair-coin-mixture contrast; double-slit 1/2 − 1/2 = 0, 1/4 one-slit, 1/4 + 1/4 with a record, sinc²β·cos²(φ/2) from the two amplitudes, the γ-visibility form sinc²β(1 + γ cos φ), and the lab's 19 orders with ±10 at envelope zeros for d/a = 10; √X = HSH = ½((1+i, 1−i), (1−i, 1+i)) with R² = X and the proof that no stochastic M has M² = X; (1+2i)/3 giving 5/9; 0.36/0.64 and agreement p² + (1 − p)²; the LCG full period by the Hull–Dobell conditions and its top-bit output; ½cos²φ sin²φ = (1/8)sin²2φ, R_Y(2θ)|0⟩ = |θ⟩, the circular state's 1/2 at 45°, cos²ⁿ(90°/n) → 1; cos²(θ/2) = 3/4 at 60° and 0 at 180°, the sign of μ_z, and the invertible commutator argument; the Bloch formulas and |⟨ψ|χ⟩|² = cos²(Θ/2); Pr(0) = cos²(φ/2), the Y-basis (1 + sin φ)/2 and R_z = e^(−iφ/2)P.
+- Every kid level gives a picture and says where it breaks.
+- All 10 Guess answers match their questions (for example λL/d = 5 mm at d = 0.10 mm).
+- `node --test` on the 10 lesson test files: 250 passed, 0 failed. No em dashes in the 10 lessons.
+- Fixed here (P3 wording): a stray comma in the superposition student level, and a broken sentence ("...; neglecting hyperfine structure, so ...") in the stern-gerlach engineer level. The mathematics was already right.
+- Observer finding, fixed here: the double-slit engineer level used sinc without defining it; it now states sinc β = (sin β)/β with value 1 at β = 0.
+- Verdict: PASS for the scoped science of these 10 stops. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+
+## Independent review, part 2 of 2 (#450), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `788a140` (the lessons are unchanged by #449), not the commits pinned above.
+
+Stops: interference, bases, mach-zehnder, bomb-tester, quantum-zeno, multi-qubit, partial-measurement, entanglement, epr, bell-test.
+
+- Read every level, myth and answer of the 10 current lessons and rechecked each worked value and argument: the two-path sum ½(1 + (−1)ˣe^(iφ)), P(0) = cos²(φ/2) and HP(φ)H = e^(iφ/2)R_X(φ); p₀ = (1 + r·n̂)/2, the Y-basis map HS† and the axis map R_Y(−θ)R_Z(−φ); the (I + iX)/√2 splitter dark at D0, the marker fringe ½(1 + Re(e^(iφ)⟨m₀|m₁⟩)) and the reflectance condition; bomb-tester 1/2, 1/4, Σ4⁻ⁿ = 1/3, safe fraction (1 − r)/(2 − r), 1/[r(2 − r)] photons, cos²ᴺ(π/2N) = 1/4, about 78% and about 97.6% at N = 2, 10, 100, first above 1/2 at N = 4; Zeno ½[1 − cosⁿ(π/n)] = 1, ½, 3/8 and about 0.037 at n = 64, about 20% and 2.4% at 10 and 100, sin 0.9° ≈ 0.016; the big- and little-endian entries 4 and 1 for qubit 0 set; the 0.36/0.64 partial measurement with remainders 0.6|00⟩ + 0.8|11⟩ and 0.6|01⟩ − 0.8|10⟩, and the Watrous 2/3, 1/3 example; the product test ψ₀₀ψ₁₁ = ψ₀₁ψ₁₀, its det U det V scaling, the separable bound P_Z + P_X ≤ 3/2, ½ + √(p(1 − p)) and the Ψ⁺ score 1; the singlet from |11⟩, ½sin²(θ/2) and the four answer cards for Z and X; CHSH S = 2√2 at the given dials, (2 + √2)/4 and the local arrow model's exact 3/4.
+- Every kid level gives a picture and says where it breaks.
+- All 10 Guess answers match their questions.
+- `node --test` on the 10 lesson test files: 295 passed, 0 failed. No em dashes in the 10 lessons.
+- Verdict: PASS for the scoped science of these 10 stops. No defect found. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
