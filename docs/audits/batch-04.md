@@ -747,3 +747,16 @@ Stops: ghz-w, ghz-paradox, contextuality, no-signaling, no-cloning, state-discri
 - All 10 Guess answers match their questions.
 - `node --test` on the 10 lesson test files: 315 passed, 0 failed. No em dashes in the 10 lessons.
 - Verdict: PASS for the scoped science of these 10 stops. No defect found. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+
+## Independent review, part 2 of 2 (#452), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `fb0c9bf`, not the commits pinned above.
+
+Stops: time-evolution, pictures, mixed-states, density-matrix, noise-channels, decoherence, qudits, measurement-problem, interpretations, partial-trace.
+
+- Read every level, myth and answer of the 10 current lessons and rechecked each worked value and argument: U(t) = cos(ωt/2)I − i sin(ωt/2)n̂·σ, P₁ = sin²α sin²(ωt/2) with 0, 50%, 100%, 50%, 0 at quarter periods, −i|1⟩ at T/2, U(T) = −I, the Larmor sign ωn̂ = −γB; Z_H = cos ωt Z + sin ωt Y, P(0) = 3/4 at 60° in both pictures, SXS† = Y and S†XS = −Y; the |ψ±⟩ ensembles giving diag(1 − p, p) and the +/− test ½ + √(p(1 − p)); ½|0⟩⟨0| + ½|+⟩⟨+| = ((3/4, 1/4), (1/4, 1/4)), ρ₁₀ = ½(x + iy), eigenvalues ½(1 ± r), purity ½(1 + r²), d² − 1 = 8 for a qutrit; the four channel Bloch maps, phase damping 1 − 2p = √(1 − λ), the depolarizing p and q = 3p/4 conventions, |+⟩ at p = 0.1 giving 90%; decoherence r = cosᴺ(θ/2) with cos¹⁰(π/8) ≈ 0.45 and about 0.02 at 50, V = r and V² + D² = 1; qudit F² and F⁴ = I, ZX = ωXZ, F†Z F = X and 2(d − 1) parameters; the pre-measurement entanglement and the trace distance |ab⟨E₀|E₁⟩|; GRW 1/λ ≈ 3 × 10⁸ years, 1 − e⁻¹ ≈ 63%, coherence e⁻¹ ≈ 37% far apart and about 80% at D = r_C, and the pilot-wave equivariance; tr_B on Φ⁺ giving I/2 and diag(1 − p, p) for the tool's pair.
+- Every kid level gives a picture and says where it breaks, after the fix below.
+- All 10 Guess answers match their questions.
+- `node --test` on the 10 lesson test files: 383 passed, 0 failed. No em dashes in the 10 lessons.
+- Fixed here (P3): the mixed-states kid level only implied where its coin picture breaks (AGENTS.md asks for it). It now says so at the Bell-pair example.
+- Verdict: PASS for the scoped science of these 10 stops. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
