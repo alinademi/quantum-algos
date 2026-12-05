@@ -19,3 +19,18 @@ Primary bodies read 2026-12-04: Kempe, Kitaev, Regev *The Complexity of the Loca
 
 
 **Shared implementation evidence**: original lesson Mdx, matching simulator/test and shared MathLab/Guess inspected. [Batch 14 index](../batch-14.md) links the pinned reproducible check and logs for all 157 settings, 86 invalid inputs, 10 Guess keys, 80 browser visits, 240 depth renders, 416 option changes, 3268 baseline tests, 345-page build and sequential Astro check. Numerical decimals compared at half-last-place tolerance plus small floating tolerance; exact counts/support compared exactly. Browser automated results are not manual/native AT certification. Full reference command timed out (124), offline registry structure passed; source-specific access outcomes in batch evidence. Pre-work observer challenged assumptions; no self sign-off or coverage promotion.
+
+
+## Follow-up under #519 and #526 (Claude, 2026-12-05)
+
+Candidate: `main` at `02db55b`. Lesson changes since the audited main `53617f0`: #442 (guided model, curriculum, pinned de Wolf link) and #527 (theorem locations). Verdict: **PASS**, subject to the observer.
+
+Every ledger row above was read again against the candidate lesson, simulator and test:
+- LH1: QMA-completeness for O(log n)- and 5-local terms is PROVEN in proof 1; de Wolf §14.3 (pp. 130–133) gives the same proof and credits Kitaev (p. 133). The lesson no longer cites an unread location in the paid Kitaev–Shen–Vyalyi book (#527).
+- LH1: 2-local QMA-completeness is a reported research theorem (#526): Kempe–Kitaev–Regev Theorem 1, p. 2, SOURCE-VERIFIED. Why reported: the perturbation-gadget reduction is the main work of a long paper.
+- LH2: the guided upper bound by phase estimation is PROVEN in proof 2. Gharibian–Le Gall Theorem 1.2 (BQP-hardness) and Theorem 1.1 with footnote 14 (classical constant-precision algorithm for sparse H) are reported research theorems, SOURCE-VERIFIED (the #527 review read each statement).
+- LH3 and LH4 stand.
+
+**Sources.** All references this lesson uses are in the [batch 14 source manifest](../batch-14-sources.md) (dewolf-notes, kempe-2006-local, gharibian-2022-guided): fetched logged out, HTTP 200, version, SHA-256, license and the locations checked. The full `--links` replay is recorded under [#523](../reference-links-523.md); none of its 5 environment-blocked links is used by this lesson.
+
+**Gates on the candidate** (details in the [batch 14 index](../batch-14.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#441).
