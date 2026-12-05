@@ -1280,3 +1280,22 @@ Conditional continuum theorem: if a family of regulator-to-continuum identificat
 
 PROVEN: exact free-sector gap, static digitization, conditional high-moment dynamical cutoff, free packet preparation, explicit mathematical counterexamples and positive spectral-measure instability. SOURCE-VERIFIED: both historical versions and changed complexity estimates, actual constructive existence theorems under their hypotheses. FALSE: generic overlap-to-linear-TV assertion, operator-norm equality, unrestricted inference mean-energy→local product norm, and convergence→power-law rate. UNRESOLVED: original joint quantitative scattering theorem in interacting lower-dimensional continuum, including uniform renormalized error for the specific spatial lattice, high-moment dynamics, interacting isolated band and adiabatic path, finite-time scattering and relative detector accuracy. Existing original-source estimates are substantive research contributions, not independently proven universal theorem here. No counterexample to the complete appropriately restricted JLP physical algorithm is claimed. The existing lesson's finite-regulated guarantee is independently proven; the historical continuum claim remains unverified in full.
 
+
+## Independent review, part 1 of 2 (#463), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `e0a5c11`, not the commits pinned above.
+
+Stops: block-encoding, qsp, qubitization, qsvt, fermion-mapping, electronic-structure, ground-state-prep, early-ft-qpe, femoco, condensed-matter.
+
+- Read every level, myth and answer of the 10 current lessons, checked the kid and student levels against each Scope, and rechecked each worked value and argument: A = diag(0.5, −0.5) on data |0⟩ giving helper-zero chance 0.25, and the dilation with B = √(I − A²); T₂(0.5) = −0.5 and T₃(x) = 4x³ − 3x; W = ZU_x with eigenvalues x ± i√(1 − x²) and T₃(0.5) = −1; p_φ(x) = T₃(x)cos φ − ix sin φ and |T₃(a)|² = sin²(3 arcsin a); creation at mode 2 on 100 giving −|101⟩ and zero at an occupied mode; ground weight (1 − a/r)/2 ≈ 0.146 at a = b = 1; s = p + (1 − p)e^{−2βΔ} ≈ 0.568 and p/s ≈ 0.881 at p = ½, Δ = β = 1; ⟨X⟩ = cos(2πkφ) = −1 at φ = 0.25, k = 2; 5.3 × 10⁹ Toffolis at 10⁶ per second giving 5,300 s ≈ 1.47 h; sin²(Jt/2) = sin²(1) ≈ 0.708 at J = 2, t = 1.
+- Found gaps, fixed on this branch (each kid level stays within the 150-word limit in `algorithms-coverage.test.ts`):
+  - P3, kid levels of block-encoding, qsp, qubitization, qsvt, fermion-mapping, ground-state-prep, early-ft-qpe, femoco and condensed-matter: none said explicitly where its picture breaks. Each now has one sentence saying so; some drop lab-guidance sentences to make room. electronic-structure already opens by saying a molecule is not a little solar system.
+  - P2 `femoco.mdx` (kid): the Scope's active spaces and qubit counts were missing. It now adds "Estimates also depend on the modeled part of the molecule and the qubit count."
+- Fable observer found four more; fixed on this branch:
+  - P2 `early-ft-qpe.mdx:17` (kid): the Scope's overlap and total evolution time were missing. It now adds "Shorter tests need more runs, so total turning time may not shrink, and the start wave must hold enough of the wanted pattern.", with three sentences shortened and "The lab ignores error correction." dropped to stay within 150 words.
+  - P3 `qsp.mdx:16` (kid): this review's "nothing physically turns" is false for spin qubits. It now says "the turn rotates amplitudes, not a wheel you can watch."
+  - P3 `femoco.mdx:16` (kid): after the trim, "It is not a prediction" pointed at the factory picture. It now says "The time shown is not a prediction".
+  - P3 `fermion-mapping.mdx:17` (kid): the seat sentence made "Both express" read as the two people. It now follows the sentence about the sign change.
+- All 10 Guess answers match their questions.
+- After the fixes: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; every changed built page shows its new break sentence. No em dashes in the 10 lessons.
+- Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above. The 2026 preprint figures in femoco were not reopened here.
