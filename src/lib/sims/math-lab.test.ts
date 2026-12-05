@@ -82,3 +82,8 @@ test('Given an empty value or a trailing period, When announced, Then no blank p
 test('Given no rows, When announced, Then there is nothing to say', () => {
   assert.equal(resultAnnouncement([]), '');
 });
+
+test('Given extra spaces inside a label or value, When announced, Then they are spoken as single spaces', () => {
+  assert.equal(resultAnnouncement([{ label: 'Leading-order estimate 21 p²  (k = 1 only)', value: ' shown\n for k = 1 ' }]),
+    'Result: Leading-order estimate 21 p² (k = 1 only), shown for k = 1.');
+});

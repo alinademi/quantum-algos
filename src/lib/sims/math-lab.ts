@@ -102,7 +102,7 @@ export function runMathLab(lab: MathLab, values: MathValues): MathRow[] {
 /** One plain sentence for screen readers: "Result: label, value. label, value." */
 export function resultAnnouncement(rows: MathRow[]): string {
   if (!rows.length) return '';
-  const part = (row: MathRow) => [row.label, row.value].map(t => t.trim().replace(/\.+$/, '')).filter(Boolean).join(', ');
+  const part = (row: MathRow) => [row.label, row.value].map(t => t.replace(/\s+/g, ' ').trim().replace(/\.+$/, '')).filter(Boolean).join(', ');
   return 'Result: ' + rows.map(part).join('. ') + '.';
 }
 
