@@ -14,7 +14,7 @@ import { lab } from '../../lib/sims/adapt-vqe.ts';
 
 <Depth level="kid">
 
-Imagine building a recipe one instruction at a time. Rather than choosing a long list of moves in advance, you try to predict which new move would improve your current result most quickly. Pick that move, add it, and retune the recipe. Then repeat. ADAPT-VQE builds a circuit to find the lowest energy by choosing the gate with the steepest slope from a list of possible moves. In the lab, compare two possible rotations for a single qubit. Change the energy rule and see which rotation it chooses. There is a setting where both local slopes vanish even though the starting energy is not the best. So a greedy choice can sometimes get stuck.
+Imagine building a recipe one instruction at a time. Rather than choosing a long list of moves in advance, you try to predict which new move would improve your current result most quickly. Pick that move, add it, and retune the recipe. Then repeat. ADAPT-VQE builds a circuit to find the lowest energy by choosing the gate with the steepest slope from a list of possible moves. In the lab, compare two possible rotations for a single qubit. Change the energy rule and see which rotation it chooses. There is a setting where both local slopes vanish even though the starting energy is not the best. So a greedy choice can sometimes get stuck. The recipe picture breaks: each new move acts on a quantum wave, and its slope is estimated from many measurements.
 
 </Depth>
 
