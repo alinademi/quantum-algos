@@ -72,7 +72,7 @@ Candidate: `main` at `f0d29aa`. The first pass ran on `02db55b`; the observer th
 |---|---|
 | npm test | 3277 pass, 0 fail |
 | Build | 345 pages |
-| Type-check (`npm run typecheck`, CI) | pass (CI `check` job on `02db55b` and on each later merge) |
+| Type-check (`npm run typecheck`, CI) | pass (CI `check` job on `f0d29aa`: 0 errors, 181 hints) |
 | Offline reference check | 912 sources, 1693 lesson links, 0 problems |
 | Full `--links` replay | recorded under #523: 5 environment-blocked links, none used by batch 14; all 31 batch 14 bodies fetched with HTTP 200 ([manifest](batch-14-sources.md)) |
 | Independent checks (`batch-14-check-candidate.mjs`) | 157 lab settings, 86 invalid inputs, 10 Guess keys: all pass ([output](batch-14-evidence/independent-results-final.txt)) |
