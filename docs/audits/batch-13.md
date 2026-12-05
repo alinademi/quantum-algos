@@ -71,3 +71,7 @@ Stops: bbbv, polynomial-method, adversary-method, speedup-needs-structure, oracl
 ## Proof follow-up (#430), 2026-12-05
 
 Reviewer: Claude. Observer: Fable sub-agent. Recorded in [the oracle-separations report](stops/oracle-separations.md#proof-follow-up-for-430-2026-12-05): the recursive Fourier sampling lower bound is PROVEN for any adaptive probabilistic machine, including the conditional-uniformity step Bernstein–Vazirani state without proof; the Raz–Tal distributional theorem is PROVEN by Wu's route given Tal 2017 Theorem 37, which is imported; the oracle A with BQPᴬ not in PHᴬ is PROVEN from it; P6 (IP = PSPACE) passes independent review. Still UNRESOLVED: the exact statement and location of Raz–Tal Theorem 7.4, whose primary body this runner could not retrieve (#9). No lesson change.
+
+## Proof follow-up (#433), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Recorded in [the speedup-needs-structure report](stops/speedup-needs-structure.md#proof-follow-up-for-433-2026-12-05): the pointer-function bounds D(f_{2m,m}) > m² and Q = Õ(√n + √m) are PROVEN, and with the Booleanization, D = Ω̃(Q⁴), so the quartic bound is tight up to polylogarithmic factors. Citation correction: the corollary is Corollary 7 in arXiv:1506.04719v3, not Corollary 6. No lesson change.
