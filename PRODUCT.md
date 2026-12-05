@@ -135,6 +135,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 - Batch 11 review (#465): all ten kid levels now say where their picture breaks; vqe gets an everyday picture.
 - Batch 11 review (#466): all ten kid levels now say where their picture breaks.
 - Batch 12 review (#467): nine kid levels now say where their picture breaks.
+- Batch 12 review (#468): four kid levels now say where their picture breaks; limits opens with an everyday box picture.
 - Theory audit follow-up: Corrected model equivalence, BQP-completeness, DQC1, QMA, guided local Hamiltonian precision, and postselection consequences; strengthened independent gate and spectrum tests.
 - Theory audit follow-up: Qualified PH collapse and average-case sampling hardness, added dated classical algorithms, corrected the prover’s Hadamard response and adaptive hardcore bit, clarified quantum pad key costs, blind computation and verification assumptions; fixed score and lab labels.
 - Theory audit follow-up: Fixed dequantization ties and length-square Guess; qualified linear-system hardness and sampling complexity; specified noisy computation models, fast-forwarding theorem, dated fault-tolerant cost estimates and advantage validation. Corrected Hoeffding independence.
