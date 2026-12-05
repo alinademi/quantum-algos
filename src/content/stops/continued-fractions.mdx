@@ -15,7 +15,7 @@ import { mathLab, guess } from '../../lib/sims/continued-fractions.ts';
 
 Imagine you know a length is 7/3 units. First take two whole units. You have one third left. Turn that leftover upside down and you get 3. Now you have a new way to write the original length: 2 plus one over 3.
 
-You can do this with any fraction: take a whole-number part (round down), then turn the leftover fraction upside down. Stop if the leftover is zero. Each step gives a new whole number in a list. Reading the list back as nested fractions gives your original number; reading just the beginning gives an approximation.
+You can do this with any fraction: take a whole-number part (round down), then turn the leftover fraction upside down. Stop if the leftover is zero. Each step gives a new whole number in a list. Reading the list back as nested fractions gives your original number; reading just the beginning gives an approximation. The length picture breaks for negative numbers: no length is below zero, yet the same round-down rule still works for them.
 
 This matters when you nearly know a fraction but not quite. A fraction with a small bottom number is often easier to identify than the long input fraction. Do not assume the closest fraction with a small bottom number always appears in the list of partial answers. There are other fractions to check, too. Shor’s algorithm uses the bottom number of a nearby fraction to propose a hidden repeat length. Reducing a fraction can hide the true length, so check the proposal and try again if needed.
 
