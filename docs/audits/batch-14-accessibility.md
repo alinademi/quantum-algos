@@ -36,3 +36,10 @@ Candidate: branch `issue-441-batch-14-native` at `dcf300f`, which is `main` at `
 An earlier run flagged one Guess radio ring (fine-print, 1280 px, dark) at contrast 1.00; the clip had been measured before the page settled. Rendered, the ring is 5.13:1. That run's output was not kept. The ring check now retries when the box moves, as the text check does.
 
 **Not covered.** 1.4.1, 1.4.4, 1.4.12, 1.4.13 and 2.4.3, which need a person's judgement; contrast in hover, focus and disabled states; text inside MathML and SVG; a select's chosen value; focus-ring contrast; motion driven by JavaScript or canvas; other screen readers (NVDA, JAWS, VoiceOver, TalkBack), other platforms and audio. This is a scoped check of one setup, not universal accessibility certification.
+
+## Rerun after #530, 2026-12-05
+
+#530 changed six lessons after the run above (local-hamiltonian, proving-advantage, postbqp, supremacy-arguments, proofs-of-quantumness, fine-print). The same native and manual scripts ran again on those six, on the #530 branch build ([native](batch-14-530-native-results.jsonl), [manual](batch-14-530-manual-results.jsonl)).
+
+- Native: 183/193 in-page Tab stops matched to their names (the other 10 had no name in the snapshot: 6 "Show the answer" toggles and 4 Learn more links, spoken with their text); depth 12/12; Guess verdicts 12/12; select changes 12/12; Calculate and Reset 12/12 full "Result:" sentences; 0 of 922 checked words missing; 4/4 formulas; 0 problems.
+- Manual (48 visits): 11,124 text elements; 643 pixel-method elements measured, 5 skipped (box not fully inside the viewport), 0 moved; 144 selects and depth segments; 128 radio rings; 1,736 targets; 1,560 focus stops; 0 problems.
