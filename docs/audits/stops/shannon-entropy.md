@@ -18,3 +18,15 @@ Sort by decreasing p. Let ℓ=ceil(−log₂p), take first ℓ binary digits of 
 p=(1/2,1/4,1/8,1/8), words 0,10,110,111; K=1, mean H=7/4. For p=.75,.25 H≈.811278124; both code lengths at least 1, binary symbols achieve 1. Fair code H=1. Independent integer frequency enumeration of all 28 menus (all block strings, rational weighted means, exact prefix and Kraft checks, exact codeword values and 6-digit entropy tolerance 5.1e-7); invalid menus and Guess verified. No claims of simulation of noise/measurements.
 ## Sources/gates
 Shannon, A Mathematical Theory of Communication, BSTJ 27 (1948), Harvard original scan PDF p17 §§9–10; MIT OCW 6.050J 2008 ch5 §§5.6–5.7 PDF p7; Duchi 2023 Stats 311 §2.4.2 Thms 2.4.2/2.4.3 p36. Retrieved and read primary/authoritative bodies, scope picks rows1670–1672 HTTP 200. No lesson scientific finding. All baseline real-browser depth visits at 4 widths both themes, no console or layout errors, automatic checks; #411 full logs. Native/manual #475, #7 and #9 open. Scientific scope supported; release HOLD pending gates; no self-approval.
+
+
+## Follow-up under #519 and #526 (Claude, 2026-12-05)
+
+Candidate: `main` at `c93452b`. Lesson changes since the audited main `0c3830f`: none. Verdict: **PASS**, subject to the observer.
+
+Every ledger row above was read again against the candidate lesson, simulator and test:
+- All rows stand; the lesson, simulator and test are unchanged since the audited main. The source-coding bounds and the worked codes are PROVEN above; Shannon §§9–10 and Duchi Theorems 2.4.2–2.4.3 match.
+
+**Sources.** All references this lesson uses are in the [batch 15 source manifest](../batch-15-sources.md) (ocw-2008-entropy, duchi-2023-information, shannon-1948-communication): fetched logged out, HTTP 200, version, SHA-256, license and the locations checked. The full `--links` replay is recorded under [#523](../reference-links-523.md); none of its 5 environment-blocked links is used by this lesson.
+
+**Gates on the candidate** (details in the [batch 15 index](../batch-15.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#475).
