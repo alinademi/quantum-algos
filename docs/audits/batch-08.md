@@ -1038,6 +1038,10 @@ Stops: iterative-qpe, order-finding, shor, discrete-log, abelian-hsp, non-abelia
   - P2 `regev-factoring.mdx:16`: the Scope lists fewer gates per run, about √n runs and later space and unconditional variants; the kid level had none of these. It now says each run is cheaper than Shor's, the run count grows like the square root of the number's length, and later versions use less memory or avoid an unproved guess.
   - P2 `grover.mdx:16`: the Scope covers M marked items; the kid level covered one prize only. It now adds "With more prizes, fewer rounds are needed."
   - P3 `iterative-qpe.mdx`, `order-finding.mdx`, `shor.mdx`, `discrete-log.mdx`, `non-abelian-hsp.mdx` (kid levels): none said where its picture breaks. Each now has one sentence saying so; order-finding drops two lab-guidance sentences to make room.
+- Fable observer found three more this review missed; fixed on this branch:
+  - P2 `regev-factoring.mdx` (student): the Scope items (fewer gates per run, about √n runs, lattice reduction, later space and unconditional variants) were missing. It now says "classical lattice reduction" and "Each run uses fewer gates than Shor's; about √n runs suffice for n-bit N under an unproved assumption. Later variants save qubits or remove the assumption."
+  - P2 `non-abelian-hsp.mdx` (student): it never said few queries suffice or that no efficient general algorithm is known. It now says "Few queries suffice in principle, but no efficient general algorithm is known.", with four phrases tightened to stay within 150 words.
+  - P3 `pell-number-fields.mdx:16` (kid): the last sentence now reads "The ruler picture breaks: equal steps on it are equal multiplications, not equal gaps between the whole numbers."
 - Every kid level now gives a picture and says where it breaks.
 - All 10 Guess answers match their questions.
 - After the fixes: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; all seven built pages show the new text. No em dashes in the 10 lessons.
