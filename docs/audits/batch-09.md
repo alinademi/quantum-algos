@@ -703,6 +703,11 @@ Stops: amplitude-amplification, quantum-counting, amplitude-estimation, minimum-
   - P2 `amplitude-amplification.mdx` (student): the Scope's verified repetition was missing. It now adds "Check each result and repeat if needed: verified repeats push overall success close to 1."
   - P2 `spatial-search.mdx` (student): the Scope's matching two-dimensional bounds were missing. It now says "On a flat two-dimensional grid the best local search takes about √(N log N) steps; a 2026 preprint proves one local walker cannot do better.", with the lab hints shortened to stay within 150 words.
   - P3 `glued-trees.mdx` (student): "a query separation" now says "an exponential query separation", as the Scope does.
+- Fable observer found four more this review missed; fixed on this branch:
+  - P2 `spatial-search.mdx:16` (kid): the Scope's matching two-dimensional bounds were still missing. It now says "Flat grids are slightly slower, and a 2026 preprint proves one walker cannot beat that."; "Each graph has its own reference hopping rate." is dropped to make room.
+  - P3 `spatial-search.mdx:16` (kid): "the wave holds only chances" was loose. It now says "The room picture breaks: nothing walks from room to room."
+  - P3 `amplitude-estimation.mdx:16` (kid): after the trim, "Notice how the estimates gather" pointed at nothing. It now says "In the lab, the estimates gather near the true chance."
+  - P3 `collision-finding.mdx:17` (kid): the Scope's output alphabet of at least N was absent. It now adds "There are at least as many possible labels as drawers." and drops "The lab already knows its pairing."
 - All 10 Guess answers match their questions.
 - After the fixes: `npm test` 3,269 passed, 0 failed (including the 150-word limits in `algorithms-coverage.test.ts`); `npx astro build` 345 pages; every built page shows its new break sentence. No em dashes in the 10 lessons.
 - Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
