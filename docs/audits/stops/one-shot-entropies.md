@@ -18,3 +18,16 @@ Subnormalized matrices lift to normalized states by adjoining vacuum probability
 For cq τ_XE≤2^{-h}I_X⊗σ_E, uniform public two-universal hash to M labels; Δ_s=Σ_{x:f(x)=s}τ_x−τ_E/M. Weighted Cauchy-Schwarz gives ∑_s||Δ_s||1≤sqrt(M trσ ∑_s Tr[(σ^-1/4 Δ_s σ^-1/4)²]). Average squared sum over seeds: pairwise collisions ≤1/M, and products of positive weighted τ_x have nonnegative trace, so cross terms ≤0; diagonal ≤ΣTr[(σ^-1/4τ_xσ^-1/4)²]≤2^-h Σtrτ_x (τ_x≤2^-hσ). This proves half trace-distance bound ≤(1/2)√(M2^-h) (normalized τ). Smoothing adds ≤2ε by triangle/contraction from real to chosen nearby state and ideal marginal. Public classical leakage of at most ℓ bits costs at most ℓ in min entropy: τ_x,l≤τ_x use σ_E⊗I_L/2^ℓ. Correctness, privacy error, authentication/protocol modeling separate; these are not exact key lengths for a single sample. Converse to extraction by guessing and data processing bounds raw min entropy; exact compression bounds independently proved in separate follow-up #474.
 ## Sources and gates
 König/Renner/Schaffner The Operational Meaning of Min- and Max-Entropy 0807.1338v2 (paper 2009; version 2015), Thms 1–3 and operational discussion; Renner Security of QKD quant-ph/0512258v2 §3.1; Tomamichel Quantum Information Processing with Finite Resources 1504.00233v5 (2021 version of 2016 book), Def3.12/3.15, §§6.1–6.2 pp91,98, smooth duality Prop6.14, AEP §6.4, §7.3 Thm7.9. Bodies read, rows1685–1687 links 200. Baseline two engineer 320 failures, other visits pass automated; #471 move long inline fidelity equation into existing keyboard-scroll display; #473 text. Proof follow-up #474 resolves the compression step pending independent review; #7/#9/#475. FIX, no scientific/accessible release PASS.
+
+
+## Follow-up under #519 and #526 (Claude, 2026-12-05)
+
+Candidate: `main` at `c93452b`. Lesson changes since the audited main `0c3830f`: #471 (the generalized-fidelity formula as a display equation) and #473 (compression role sourced; decoupling claim dropped). Verdict: **PASS**, subject to the observer.
+
+Every ledger row above was read again against the candidate lesson, simulator and test:
+- The 320 px overflow row was FALSE at the audited main; #471 fixed it.
+- The compression bound is a reported research theorem (#526): Renes and Renner (2012) Theorem 1, p. 2, SOURCE-VERIFIED (#473); #474's derivation supports it. König, Renner and Schaffner Theorems 1 and 3 match the guessing and secrecy meanings.
+
+**Sources.** All references this lesson uses are in the [batch 15 source manifest](../batch-15-sources.md) (tomamichel-2016-finite, konig-2009-operational, renner-2005-thesis, renes-2012-compression): fetched logged out, HTTP 200, version, SHA-256, license and the locations checked. The full `--links` replay is recorded under [#523](../reference-links-523.md); none of its 5 environment-blocked links is used by this lesson.
+
+**Gates on the candidate** (details in the [batch 15 index](../batch-15.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#475).
