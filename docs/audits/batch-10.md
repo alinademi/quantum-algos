@@ -1291,6 +1291,11 @@ Stops: block-encoding, qsp, qubitization, qsvt, fermion-mapping, electronic-stru
 - Found gaps, fixed on this branch (each kid level stays within the 150-word limit in `algorithms-coverage.test.ts`):
   - P3, kid levels of block-encoding, qsp, qubitization, qsvt, fermion-mapping, ground-state-prep, early-ft-qpe, femoco and condensed-matter: none said explicitly where its picture breaks. Each now has one sentence saying so; some drop lab-guidance sentences to make room. electronic-structure already opens by saying a molecule is not a little solar system.
   - P2 `femoco.mdx` (kid): the Scope's active spaces and qubit counts were missing. It now adds "Estimates also depend on the modeled part of the molecule and the qubit count."
+- Fable observer found four more; fixed on this branch:
+  - P2 `early-ft-qpe.mdx:17` (kid): the Scope's overlap and total evolution time were missing. It now adds "Shorter tests need more runs, so total turning time may not shrink, and the start wave must hold enough of the wanted pattern.", with three sentences shortened and "The lab ignores error correction." dropped to stay within 150 words.
+  - P3 `qsp.mdx:16` (kid): this review's "nothing physically turns" is false for spin qubits. It now says "the turn rotates amplitudes, not a wheel you can watch."
+  - P3 `femoco.mdx:16` (kid): after the trim, "It is not a prediction" pointed at the factory picture. It now says "The time shown is not a prediction".
+  - P3 `fermion-mapping.mdx:17` (kid): the seat sentence made "Both express" read as the two people. It now follows the sentence about the sign change.
 - All 10 Guess answers match their questions.
 - After the fixes: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; every changed built page shows its new break sentence. No em dashes in the 10 lessons.
 - Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above. The 2026 preprint figures in femoco were not reopened here.
