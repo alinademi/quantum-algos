@@ -18,7 +18,7 @@ Candidate: branch `issue-441-batch-14-native` at `dcf300f`, which is `main` at `
 | Select changes | 19/19 changed and spoken with the new value |
 | Calculate and Reset | 20/20 full "Result: …" sentences (10 after Calculate, 10 after Reset) |
 | On load | no lab result spoken |
-| Engineer reading | 2 of 1,576 checked words not matched: "França–García-Patrón" and "Atia–Aharonov", two link texts that wrap at the dash onto two browse-mode lines; the logged speech has both halves ("Stilck França–García-" then "Patrón (2021), Lemma 1 and Proposition 3"). 9/9 formulas with every identifier, number and math word |
+| Engineer reading | 2 of 1,576 checked words not matched: "França–García-Patrón" and "Atia–Aharonov", two link texts that wrap at the dash onto two browse-mode lines; the logged speech has both halves ("Stilck França–García- link." then "Patrón (2021), Lemma 1 and Proposition 3 link."). 9/9 formulas with every identifier, number and math word |
 
 **Finding, fixed.** P2 FALSE at `27d60bb`, fixed in #529: KaTeX wrote `\bmod` as an operator wrapping the letters m, o, d, which Orca 48.9 skipped, so proofs-of-quantumness read "c = d · (J(x0) ⊕ J(x1)) 2" with no "mod" ([before](batch-14-native-before-529.jsonl)). #529 renders "mod" as math text in all 18 lessons that use `\bmod` or `\pmod`; Orca now reads "… ) mod 2".
 
@@ -28,11 +28,11 @@ Candidate: branch `issue-441-batch-14-native` at `dcf300f`, which is `main` at `
 |---|---|---|
 | 1.4.3 text contrast | computed colors over a solid background stack, at each depth level | 18,844 text elements |
 | 1.4.3 where the background is unclear | element screenshot (taken once its box is stable) with the text made transparent, worst common background pixel under the text | 1,128 measured, 0 skipped |
-| 1.4.11 non-text contrast | select boundaries and the selected depth segment against its track; native Guess radio rings against the background | 232 selects and depth segments; 216 radio rings |
+| 1.4.11 non-text contrast | select boundaries and the selected depth segment against its track; native Guess radio rings against the background | 232 selects and depth segments; 216 radio rings, 0 moved |
 | 2.5.8 target size | 24 × 24 px; or the spacing exception (a 24 px circle on an undersized target meets no other target or circle); or the inline exception (a link inside a sentence that has other text) | 2,872 targets |
 | 2.4.7, 2.4.11 focus | an outline or box-shadow present on the focused element at every Tab stop (on the label for the hidden depth radios), not compared with the unfocused state, and not fully covered by fixed or sticky content | 2,576 focus stops |
 | Reduced motion (AGENTS.md; WCAG 2.3.3 is AAA) | no running CSS animation and no nonzero transition after interacting | 80 visits |
 
-An earlier run flagged one Guess radio ring (fine-print, 1280 px, dark) at contrast 1.00; the clip had been measured before the page settled. Rendered, the ring is 5.13:1. The ring check now retries when the box moves, as the text check does.
+An earlier run flagged one Guess radio ring (fine-print, 1280 px, dark) at contrast 1.00; the clip had been measured before the page settled. Rendered, the ring is 5.13:1. That run's output was not kept. The ring check now retries when the box moves, as the text check does.
 
 **Not covered.** 1.4.1, 1.4.4, 1.4.12, 1.4.13 and 2.4.3, which need a person's judgement; contrast in hover, focus and disabled states; text inside MathML and SVG; a select's chosen value; focus-ring contrast; motion driven by JavaScript or canvas; other screen readers (NVDA, JAWS, VoiceOver, TalkBack), other platforms and audio. This is a scoped check of one setup, not universal accessibility certification.
