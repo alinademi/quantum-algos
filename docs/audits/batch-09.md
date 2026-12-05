@@ -690,3 +690,24 @@ Rebuilt and tested all 20 lessons at 320px, all three reading levels in both lig
 Actual keyboard tab traversal on all 20 pages exposed 622 tab stops, no focus-visible flag failures, and accessible Guess prompts in every Chromium accessibility tree; full circuit AX name verified, no unsupported labels. These checks resolve the specific prior incomplete contrast, labeling and keyboard findings, not a blanket certification of every screen reader, browser, physical device or WCAG criterion. External web-font requests may still be blocked in this environment; fallback fonts preserve readable contrast. No live hardware or external assistive-technology certification claimed.
 
 Final tests: 3,216 passed, zero failures; 345-page production build passed. Independent reviewer passed the full follow-up patch and proof. No outstanding GQ3 or specific batch09 accessibility/registry findings remain.
+
+## Independent review, part 1 of 2 (#461), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `7d0cb6b`, not the commits pinned above.
+
+Stops: amplitude-amplification, quantum-counting, amplitude-estimation, minimum-finding, collision-finding, backtracking, quantum-walks, ctqw, spatial-search, glued-trees.
+
+- Read every level, myth and answer of the 10 current lessons, checked the kid and student levels against each Scope, and rechecked each worked value and argument: p = 1/4 at 30° reaching certainty after one round, p = 1/2 staying at 1/2, and sin²((2j + 1)θ); M = 16 of 16 with 8 bins giving bin 4 and count 16; p = ½ with 8 bins giving bins 2 and 6, both decoding to ½, and the BHMT error bounds; the threshold example (index 5 value 3, better indices 3 and 6); k + √(N/k) balanced at k ~ N^{1/3}, 100 for a million, and 2 marks of 16 for 2 stored labels; the depth-4, at-most-one-1 tree with 21 visited vertices and scale √84; one coined step from coin + moving left with certainty; cos t|0⟩ − i sin t|1⟩ on one edge with sin²(1) > cos²(1); the complete-graph marked probability 1/N + (1 − 1/N)sin²(t/√N), time π√N/2 ≈ 4.44 at N = 8; 30 vertices and 8 columns at depth 3 with couplings √2 and 2.
+- Found gaps, fixed on this branch:
+  - P3, all 10 kid levels: none said explicitly where its picture breaks. Each now has one sentence saying so, within the 150-word limit; amplitude-amplification, amplitude-estimation, collision-finding and ctqw drop lab-guidance sentences to make room.
+  - P2 `amplitude-amplification.mdx` (student): the Scope's verified repetition was missing. It now adds "Check each result and repeat if needed: verified repeats push overall success close to 1."
+  - P2 `spatial-search.mdx` (student): the Scope's matching two-dimensional bounds were missing. It now says "On a flat two-dimensional grid the best local search takes about √(N log N) steps; a 2026 preprint proves one local walker cannot do better.", with the lab hints shortened to stay within 150 words.
+  - P3 `glued-trees.mdx` (student): "a query separation" now says "an exponential query separation", as the Scope does.
+- Fable observer found four more this review missed; fixed on this branch:
+  - P2 `spatial-search.mdx:16` (kid): the Scope's matching two-dimensional bounds were still missing. It now says "Flat grids are slightly slower, and a 2026 preprint proves one walker cannot beat that."; "Each graph has its own reference hopping rate." is dropped to make room.
+  - P3 `spatial-search.mdx:16` (kid): "the wave holds only chances" was loose. It now says "The room picture breaks: nothing walks from room to room."
+  - P3 `amplitude-estimation.mdx:16` (kid): after the trim, "Notice how the estimates gather" pointed at nothing. It now says "In the lab, the estimates gather near the true chance."
+  - P3 `collision-finding.mdx:17` (kid): the Scope's output alphabet of at least N was absent. It now adds "There are at least as many possible labels as drawers." and drops "The lab already knows its pairing."
+- All 10 Guess answers match their questions.
+- After the fixes: `npm test` 3,269 passed, 0 failed (including the 150-word limits in `algorithms-coverage.test.ts`); `npx astro build` 345 pages; every built page shows its new break sentence. No em dashes in the 10 lessons.
+- Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.

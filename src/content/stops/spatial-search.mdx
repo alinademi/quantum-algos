@@ -13,7 +13,7 @@ import WalkGraph from '../../components/tools/WalkGraph.astro';
 
 <Depth level="kid">
 
-Imagine a network of rooms with a secret target room. Unlike a search machine that can jump freely to any box, a wave moving through these rooms must follow the doors. You can make the target room slightly different so the wave responds to it. With the right connections and hopping strength, much of the wave ends up at that room after a chosen time. Try a complete network, then a ring or a hypercube (rooms connected when one label bit differs). Each graph has its own reference hopping rate. The ring may have lower success. On grids with enough independent directions, this wave search can take time growing like a thousand for a million rooms, the square-root scale of search time, not an exact count. Flat grids need extra care, and a ring has only one spatial direction. The small lab is not a speed benchmark.
+Imagine a network of rooms with a secret target room. Unlike a search machine that can jump freely to any box, a wave moving through these rooms must follow the doors. You can make the target room slightly different so the wave responds to it. With the right connections and hopping strength, much of the wave ends up at that room after a chosen time. Try a complete network, then a ring or a hypercube (rooms connected when one label bit differs). The ring may have lower success. On grids with enough independent directions, this wave search can take time growing like a thousand for a million rooms, the square-root scale of search time, not an exact count. Flat grids are slightly slower, and a 2026 preprint proves one walker cannot beat that. A ring has only one direction. The room picture breaks: nothing walks from room to room.
 
 </Depth>
 
@@ -21,7 +21,7 @@ Imagine a network of rooms with a secret target room. Unlike a search machine th
 
 [Grover search](/learn/grover/) uses a diffusion reflection over all inputs. Spatial search instead uses a [continuous-time quantum walk](/learn/ctqw/) on graph connections. Shift the target vertex w’s energy and hop amplitudes along edges.
 
-For a complete graph with N vertices, choose the hopping rate γ = 1/N and start in the uniform state. The two-dimensional dynamics transfer the state to the marked vertex at time π√N/2. On eight vertices the lab's optimal complete-graph time is about 4.44 model units. Switch to a cycle with rate 1, or a hypercube with its graph-specific rate. At multiplier 1 and reference time 2√N the small hypercubes have about 80% success; try doubling the number of vertices. The cycle behaves differently. On periodic grids, the original hopping search achieves √N scaling for dimensions above four, with a single-run probability of order 1/log N at dimension four, needing amplification or repetition. Geometry and access matter.
+For a complete graph with N vertices, choose the hopping rate γ = 1/N and start in the uniform state. The two-dimensional dynamics transfer the state to the marked vertex at time π√N/2. On eight vertices the lab's optimal complete-graph time is about 4.44 model units. Small hypercubes reach about 80% success at their reference time 2√N; a cycle behaves differently. On periodic grids, the original hopping search achieves √N scaling for dimensions above four, with a single-run probability of order 1/log N at dimension four, needing amplification or repetition. On a flat two-dimensional grid the best local search takes about √(N log N) steps; a 2026 preprint proves one local walker cannot do better. Geometry and access matter.
 
 </Depth>
 
