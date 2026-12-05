@@ -191,7 +191,7 @@ These need re-verification before they count as complete under the new rule:
 |---|---|
 | Every audit before 2026-12-05 | No source manifest with local bodies and checksums, and no recorded full `--links` replay on its candidate. |
 | Batches 01–12 (reviews #445–#468 closed) | Certification tickets #330, #332–#339 and #341–#343 are still blocked on recorded gates (manual and native accessibility, historical source bodies and others). |
-| Batch 13 (#409 closed; #512 closed) | Open #429 and #432. Closed proof follow-ups with UNRESOLVED parts: #430 (Raz–Tal Theorem 7.4 source body not obtained, no follow-up ticket yet) and #434 (#520, #521). |
+| Batch 13 (#409 closed; #512 closed) | #429 and #432 closed (native and manual checks recorded in batch-13.md). Closed proof follow-ups with UNRESOLVED parts: #430 (Raz–Tal Theorem 7.4 source body not obtained, no follow-up ticket yet) and #434 (#520, #521). |
 | Batches 14–18 (#410–#414, in review, no observer verdict yet) | Open linked gates, including #437, #441 (14); #475, #476 (15); #485, #487 (16); #496 (17); #502 (18). Do not close them until every lesson passes. |
 | Batches 19–20 (#415, #416, observer scoped PASS) | Open linked gates, including #510 (19) and #513–#518 (20). Do not close them until every lesson passes. |
 | Batch 21 (#417) | Reviewed FAIL; blocked. |
