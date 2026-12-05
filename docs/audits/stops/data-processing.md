@@ -19,3 +19,16 @@ Hermitian ρ−σ=H+−H− with equal traces; TP positivity gives ||N(H+−H−
 Bernoulli .75/.25; T=.5,D=.5 log₂3=.79248125. e=.25 gives .625/.375, T=.25, D=.25 log₂(5/3)=.1842414. e=.5 makes identical; e=1 swaps states and returns initial distance, valid since each ≤ original, not monotone with e. Independent six settings, all readouts to 5.1e−10; invalid input and Guess No.
 ## Sources/gates
 Watrous TQI (2018) §5.2.3 theorem 5.35 PDF p288, Wilde 1106.1445v8 §11.9.2 p351, Preskill 1604.07450v5 §10.2.4 p25, body read; Uhlmann CMP 54 21 (1977), original cached body read, §4 Prop14 and §5 Props17–18 Eq62 but author-home PDF HTTP503; Lindblad CMP 40 147 (1975) original not established; #476 tracks exact historical bodies. #472 retains attribution, existing direct Watrous source. No claim exact source access universal. Rows1682–1684 links 200. All baseline browser visits no defects; group #411 logs. #7/#9/#475 open; FIX source access, science independently supported, release HOLD.
+
+
+## Follow-up under #519 and #526 (Claude, 2026-12-05)
+
+Candidate: `main` at `c93452b`. Lesson changes since the audited main `0c3830f`: #472 (Uhlmann reader link removed; trace distance sentence). Verdict: **PASS**, subject to the observer.
+
+Every ledger row above was read again against the candidate lesson, simulator and test:
+- Monotonicity of relative entropy, with support and equality, is PROVEN in section A (Petz's relative modular operator method); trace distance and mutual information in section B; the bit-flip numbers in section C.
+- The credits to Lindblad 1975 and Uhlmann 1977 rest on Hayden, Jozsa, Petz and Winter p. 3; the originals are recorded gaps in the [historical record](../batch-15-historical.md).
+
+**Sources.** All references this lesson uses are in the [batch 15 source manifest](../batch-15-sources.md) (watrous-tqi, wilde-qit, preskill-2016-shannon): fetched logged out, HTTP 200, version, SHA-256, license and the locations checked. The full `--links` replay is recorded under [#523](../reference-links-523.md); none of its 5 environment-blocked links is used by this lesson.
+
+**Gates on the candidate** (details in the [batch 15 index](../batch-15.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#475).
