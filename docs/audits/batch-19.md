@@ -38,3 +38,7 @@ The ten ledgers cover curriculum rows 443, 445–447, 458, 461, 469, 476, 482–
 
 An independent observer challenged prework on assumptions and matched evidence and reviewed actual draft ledgers, checker, baseline/browser logs and handoffs. It confirmed numerical totals and checked representative OU, RWA, readout, routing, Rydberg, optical no-go, adiabatic, ZNE/PEC and Hamming arguments. It flagged unsupported strict cubic attribution versus a genuine lower bound, reversed Harty Fig.2(b) / Fig.3 references, and Quek main-versus-supplement notation/parameter caveats. Clarified source attribution, corrected figure numbers, added formal theorem caveats and explicitly separated static labels from automated assertions. Open proof and native accessibility gates remain; owner/independent reviewer must review final candidates before merge. No self-approval, no closed ticket or unconditional PASS. All ten branch files were read back at their immutable revisions with exact content match, and comparison against the pin shows only each assigned audit ledger on its respective branch.
 
+
+## Proof and reference follow-up
+
+See [Batch 19 proof and reference follow-up](batch-19-proof-reference-followup.md) for the completed scoped derivations and exact metadata/reader evidence, including remaining direct-access and global checker limitations. It supersedes the original proof handoffs above without changing the historical pin. Lesson repairs, native accessibility and the global gates remain separate; no closure or main merge.
