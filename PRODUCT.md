@@ -132,6 +132,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 - Batch 09 review (#462): seven kid levels now say where their picture breaks; nand-tree now says other formulas need extra conditions; analog-simulation names who adjusts the couplings.
 - Batch 10 review (#463): nine kid levels now say where their picture breaks; femoco names active spaces and qubit counts.
 - Batch 10 review (#464): seven kid levels now say where their picture breaks; gibbs-sampling names implementation error; the adiabatic-optimization lab adds the Exact simulation badge.
+- Batch 11 review (#465): all ten kid levels now say where their picture breaks; vqe gets an everyday picture.
 - Theory audit follow-up: Corrected model equivalence, BQP-completeness, DQC1, QMA, guided local Hamiltonian precision, and postselection consequences; strengthened independent gate and spectrum tests.
 - Theory audit follow-up: Qualified PH collapse and average-case sampling hardness, added dated classical algorithms, corrected the prover’s Hadamard response and adaptive hardcore bit, clarified quantum pad key costs, blind computation and verification assumptions; fixed score and lab labels.
 - Theory audit follow-up: Fixed dequantization ties and length-square Guess; qualified linear-system hardness and sampling complexity; specified noisy computation models, fast-forwarding theorem, dated fault-tolerant cost estimates and advantage validation. Corrected Hoeffding independence.
