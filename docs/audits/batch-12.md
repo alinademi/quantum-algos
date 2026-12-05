@@ -870,3 +870,22 @@ Final invalid-submission check and 20 additional axe WCAG A/AA checks on each fi
 All 20 first-choice submissions matched the independently checked Guess answers and produced the corresponding complete verdict in the native Orca speech generator. This closes the earlier native accessibility execution blocker, for the stated browser/AT combination. The first lesson's log was flushed after the per-action read; the complete Orca log confirms the utterance in the exact lesson's active window. The test used the real native UI/accessibility APIs and reviewed their actual output, not a synthetic speech stub. No silent claim of auditory playback, every-sentence human read-through, or cross-product AT certification.
 
 **Current disposition: 18/20 PASS, 2/20 FIX (historical original-body evidence only).** All demonstrated scientific and implementation defects in the batch have been corrected, and all 20 lesson mathematical, test, build, links/metadata and native control/announcement checks are now covered with the stated proof dependencies and source limitations. The historical-source gate remains UNRESOLVED on bqp (ADH 1997) and simon-attacks (Kuwakado–Morii 2012); actual accessible primary theorem bodies prove/attribute the taught claims, but original paywalled texts have not been read. The requested original full-body evidence requires an authorized copy from a subscription/library/author. No open complexity conjecture has been promoted to a theorem. This final disposition supersedes the initial 0/20 gate while preserving the pinned original findings.
+
+## Independent review, part 1 of 2 (#467), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `3727f9b`, not the commits pinned above.
+
+Stops: mc-speedup, option-pricing, markov-speedup, rcs, xeb, boson-sampling, gbs, iqp, otoc-echoes, simon-attacks.
+
+- Read every level, myth and answer of the 10 current lessons, checked the kid and student levels against each Scope, and rechecked each worked value and argument: standard deviation 0.25 for four draws of payoffs 0 and 1 against the exact four-bin estimate of 0.5; payoffs 0 and 20 at strike 100 with value 10; λ = 1 − 2p, gap 2p and stay probability (1 + λᵗ)/2 = 0.75 at p = 0.25, t = 1, and the walk phase 2 arccos λ ~ √δ; the linear XEB score Dp(z) − 1 with mean ½ for q = (3/8, 3/8, 1/8, 1/8) against p = (½, ½, 0, 0); the Hong-Ou-Mandel zero at 50% against ½ for distinguishable photons; squeezed-vacuum probabilities about 0.887 and 0.0947 at r = 0.5 with mean sinh²r; the IQP output 100 for Z phase π/2; the OTOC overlap −1 at π/4 with return probability 1; f(x) = E(x) ⊕ P(x) with XOR period k, and k = 011 forcing the last two bits of each Fourier sample to match.
+- Found gaps, fixed on this branch:
+  - P3, kid levels of mc-speedup, option-pricing, markov-speedup, xeb, boson-sampling, gbs, iqp, otoc-echoes and simon-attacks: none said explicitly where its picture breaks (rcs already does). Each now has one sentence saying so, within the 150-word limit; mc-speedup, gbs and otoc-echoes shorten one sentence each to make room.
+- Fable observer found five problems in this review's new sentences; fixed on this branch:
+  - P2 `gbs.mdx:16` (kid): "the photons are not separate pieces; squeezing makes them appear in pairs" was not literally true and held only for an ideal source. It now says "The one-at-a-time picture breaks: ideal squeezed light gives photons only in pairs, in no fixed number."
+  - P3 `otoc-echoes.mdx:17` (kid): after the trim, "Read the overlap and the return chance." pointed at nothing and "complex number" was jargon. It now says "Read the overlap with the start and the chance of returning to it. They differ." and "the echo can be negative."
+  - P3 `iqp.mdx:17` (kid): "amplitudes" was undefined and chances are not seen. It now says "nobody can see the arrows; a measurement gives only one result."
+  - P3 `option-pricing.mdx:16` (kid): "estimates only their average" now says "estimates only the average payment."
+  - P3 `markov-speedup.mdx:16` (kid): "never settles" now says "does not settle", matching the student level.
+- All 10 Guess answers match their questions.
+- After the fixes: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; every changed built page shows its new sentence. No em dashes in the 10 lessons.
+- Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
