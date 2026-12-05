@@ -677,3 +677,17 @@ Stops: universal, pauli-strings, pauli-rotations, clifford-group, clifford-t, ci
 - Fable observer found one gap this review missed; fixed on this branch: P2 `native-gates.mdx:19`: the Scope lists connectivity, but the kid level never said which pieces may connect. It now adds "Each workshop can also join only certain pairs of pieces, so the plan must fit its layout."
 - After the fix: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; the built page shows the new sentence.
 - Verdict: PASS for the scoped science of these 10 stops after the fix. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+
+## Independent review, part 2 of 2 (#458), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `1f0c8ba`, not the commits pinned above.
+
+Stops: decomposition, two-qubit-synthesis, qubit-routing, stabilizer-states, gottesman-knill, solovay-kitaev, gate-teleportation, zx-calculus, qtm, mbqc.
+
+- Read every level, myth and answer of the 10 current lessons, checked each kid level against its Scope, and rechecked each worked value and argument: at most d(d − 1)/2 Givens eliminations and the parameter bound ⌈(4^n − 1)/15⌉, 17 at n = 4; the ZZ cases (local at multiples of π/2, one CNOT at odd multiples of π/4, else two) and e^{−iπ/4(XX + YY + ZZ)} = e^{−iπ/4} SWAP from XX + YY + ZZ = 2 SWAP − I; 2(d − 1) SWAPs for the restore-layout route, 4 for 0 → 3 on the line; the stabilizer projector 2^{−n}Σ g and O(n²) bit storage; (X + Z)/√2 on |0⟩ with expectation 1/√2 against 0 for Pauli strings not in ±S, and 64 rules of 128 bits; (4/3)^3.97 ≈ 3.1 and the squared phase-aligned distance 4 − 2|Tr(U†V)|; the T-injection branches (a|0⟩ + ωb|1⟩)/√2 and ω(a|0⟩ + ω*b|1⟩)/√2, S T† = T, and squared fidelity 1/2 for |+⟩ without S; Z-spider fusion 45° + 90° = 135°, the CNOT from spiders with scalar √2, and P(β)₀ CX P(α)₀ = P(α + β)₀ CX; the four-site walk with probabilities ½, ½ at sites 1 and 3 after one step and site 3 with certainty after three (checked numerically); the one-step MBQC output X^m H R_Z(−α)|ψ⟩, the two-step adaptive output X^{m₂}Z^m H R_Z(−β) H R_Z(−α)|ψ⟩, and squared fidelity cos²(45°) = ½ without adaptation.
+- Found one gap, fixed on this branch: P2 `zx-calculus.mdx:19`: the Scope includes scalar conventions, but the kid level never mentioned them. It now adds "Some rewrites also change a plain number that multiplies the whole drawing, so that number must be kept to get the right chances."
+- Every kid level gives a picture and says where it breaks.
+- All 10 Guess answers match their questions.
+- `node --test` on the 10 lesson test files and the shared gate-lab-basic tests: 98 passed, 0 failed. No em dashes in the 10 lessons.
+- After the fix: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; the built page shows the new sentence.
+- Verdict: PASS for the scoped science of these 10 stops after the fix. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
