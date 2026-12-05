@@ -11,3 +11,7 @@ Original `9900a05529e32cf134fd66b57f45181ec5eb1f60`, checked 2026-12-04 Pacific.
 All 4 sizes × 7 patterns compared by row/column parity proof independently (28 settings), counts and distance; expected XX horizontal no syndrome/harm to logical, entire row Z logical; invalid input tests existing suite. Kid/model limitations are consistent with exact model, no noisy measurement simulation. Original lab notation [[n,k,d]] explicitly labels subsystem and separately prints g; engineer uses four numbers. No approval pending full theorem/verification gates and #522.
 
 **Observer correction:** the myth's harmless XX assertion applies only to horizontal neighboring qubits. A vertical neighboring pair in the 3×3 code has two distinct row-parity errors and anticommutes with a Z row-pair stabilizer. Candidate now specifies horizontal.
+
+## 2026-12-05 proof and source follow-up
+
+[Independent proof reconstruction and remaining obligations](https://github.com/alinademi/quantum-algos/blob/e70dda085fdb34d2232638e2ae961e865c890ace/docs/audits/batch-21-proof-followup.md). Exact repaired candidate [82f5e83](https://github.com/alinademi/quantum-algos/commit/82f5e839171e778e3b55075a9a00212376bca694). P2 reproduces the published Bacon–Shor adversarial-stochastic lower bound 0.0194% from the primary thesis coefficients. Full original malignant-set enumeration is still missing; no independent numerical-theorem approval. The original ledger remains as historical evidence. No approval while any required gate is unresolved.
