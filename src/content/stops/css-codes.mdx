@@ -35,7 +35,7 @@ Example that works: the Hamming code on seven bits for both. Rows 1010101 and 01
 
 Example that fails: the 3-bit repetition code for both. Its checks are 110 and 011, so ZZI, IZZ, XXI and IXX. ZZI and IXX overlap on one qubit only, so they anticommute. There is no common +1 space to use.
 
-Count the qubits stored. After discarding dependent parity-check rows, the number of independent checks is r1 + r2 and each halves the space, so k = n − r1 − r2 = k1 + k2 − n, where k1 = n − r1 and k2 = n − r2 are the sizes of the classical codes. Steane: 4 + 4 − 7 = 1. Even-weight code on four bits for both: 3 + 3 − 4 = 2, with the checks ZZZZ and XXXX. The Shor code is also CSS, with six ZZ checks and two X checks: 3 + 7 − 9 = 1.
+Count the qubits stored. After discarding dependent parity-check rows, the number of independent checks is r1 + r2 and each halves the space, so k = n − r1 − r2 = k1 + k2 − n, where k1 = n − r1 and k2 = n − r2 are the dimensions of the classical codes. Steane: 4 + 4 − 7 = 1. Even-weight code on four bits for both: 3 + 3 − 4 = 2, with the checks ZZZZ and XXXX. The Shor code is also CSS, with six ZZ checks and two X checks: 3 + 7 − 9 = 1.
 
 The limit is the distance. If the classical codes have distances d1 and d2, the quantum code has distance at least min(d1, d2). Steane: 3. Shor: d1 = 3 and d2 = 2, but the distance is 3, because a pair of Z errors inside one block is itself a check, so it does no harm. And CSS is not all of stabilizer codes: no CSS code has the parameters of the [five-qubit code](/learn/five-qubit-code/).
 
