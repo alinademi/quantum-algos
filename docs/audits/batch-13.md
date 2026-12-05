@@ -79,3 +79,51 @@ Reviewer: Claude. Observer: Fable sub-agent. Recorded in [the speedup-needs-stru
 ## Proof follow-up (#434), 2026-12-05
 
 Reviewer: Claude. Observer: Fable sub-agent. Recorded in [model-equivalence-434.md](proofs/model-equivalence-434.md), with pointers in the [model-equivalence](stops/model-equivalence.md#proof-follow-up-for-434-2026-12-05) and [bqp-complete](stops/bqp-complete.md#proof-follow-up-for-434-2026-12-05) reports. Walk widgets, braid universality and simulation at k = 5, AJL plat normalization and hardness, and Wocjan–Zhang hardness are PROVEN. Two items stay UNRESOLVED with follow-up issues: the Childs wavepacket error bound and LHES membership under its literal definition ([#520](https://github.com/alinademi/quantum-algos/issues/520), [#521](https://github.com/alinademi/quantum-algos/issues/521)). GPT's adiabatic slice is in [batch-19-adiabatic.md](proofs/batch-19-adiabatic.md).
+
+## Native screen reader and manual WCAG checks (#432), 2026-12-05
+
+Tester: Claude. Observer: Fable sub-agent. All ten batch 13 stops: bbbv, polynomial-method, adversary-method, speedup-needs-structure, oracle-separations, forrelation, model-equivalence, bqp-complete, dqc1, qma.
+
+**Setup.** A private, local-only session in the cloud container (Ubuntu 24.04): Xvfb display with no TCP, a private D-Bus session bus and the AT-SPI 2.52 registry ([batch-13-native-session.sh](batch-13-native-session.sh)). Screen reader: Orca 48.9, built from the GNOME release tarball (SHA-256 checked against GNOME's published sum) and run with the system Python 3.12. Browsers: Chromium 158.0.8127.88 with renderer accessibility on, and Firefox ESR 153.8.0esr from Mozilla's signed apt repository. The site was served locally by `astro preview`. Evidence is the text Orca's speech generator actually emitted (its SPEECH OUTPUT log lines), matched to each action by Orca's timestamps. There was no audio, so this checks what Orca says, not how a voice sounds.
+
+**What was checked on each stop** ([batch-13-native.mjs](batch-13-native.mjs), fresh browser per stop):
+1. Page load: title and page summary spoken; no lab result spoken on load.
+2. Keyboard focus walk through every Tab stop on the page: the control's accessible name is spoken at each stop.
+3. The depth choice by arrow keys: the new level is spoken as selected.
+4. Guess with one wrong and one right choice, keyboard only: the verdict is spoken.
+5. Lab: each select changed by keyboard (new value spoken), then Calculate and Reset (result spoken).
+6. Reading in Orca browse mode at the engineer level, line by line: every word of the panel, and every identifier and number inside every formula, is spoken.
+
+**Results** on `main` at `d5b9bac`, which includes #429 and #524 ([batch-13-native-results.jsonl](batch-13-native-results.jsonl)). The first run of bbbv overlapped a second harness process; that line was rerun alone and replaced:
+
+| Check | Result |
+|---|---|
+| Focus walk | 316/316 Tab stops spoken with their names |
+| Depth change | 20/20 spoken |
+| Guess verdicts | 20/20 spoken ("Not quite. …" and "Right. …") |
+| Select changes | 18/18 spoken with the new value |
+| Calculate and Reset | 10/10 full "Result: …" sentences after Calculate and after Reset |
+| On load | no lab result spoken |
+| Engineer reading | all words read; 30/30 formulas with every identifier and number |
+
+Firefox ESR with Orca 48.9 ([batch-13-firefox-speech.txt](batch-13-firefox-speech.txt)) reads a plain MathML control page and the bbbv engineer level in full, for example "O, subscript i, = I minus 2 x" and "fraction start, a over b".
+
+**Findings, all fixed or explained:**
+- **P2 FALSE, fixed in #524.** Before the fix ([batch-13-native-before-524.jsonl](batch-13-native-before-524.jsonl)), the shared math lab's result list was an atomic live region whose rows were replaced at once. With Orca 48.9, Calculate spoke only one fragment ("Precision", "9", "X") on 9 of 10 stops, and full readings ran labels and values together ("probability0.428571429"). #524 announces one plain sentence through a separate status line, only after Calculate or Reset. Checked on all 147 math-lab pages and natively on all 10 stops.
+- **P3 FALSE, fixed in #429.** Orca read qma.mdx:28 as "E=yes=… E=no=0", a garbled subscript that sighted readers saw too. It now reads E_yes and E_no.
+- **Not a site defect.** Ubuntu's packaged Orca 46.1 drops MathML identifiers and numbers in Firefox, and skips MathML entirely in Chromium, even on a plain hand-written MathML control page. Orca 48.9 reads the same pages in full, so the gap is in Orca 46.1, not in the site's standard MathML.
+
+**Manual WCAG 2.2 AA checks** on `main` at `d5b9bac` ([batch-13-manual.mjs](batch-13-manual.mjs), [batch-13-manual-results.jsonl](batch-13-manual-results.jsonl)). Ten stops at 320, 390, 768 and 1280 px in light and dark (80 visits), Chromium 158, `prefers-reduced-motion: reduce`. Result: 0 problems.
+
+| WCAG | Method | Count |
+|---|---|---|
+| 1.4.3 text contrast | computed colors over a solid background stack, at each depth level | 18,620 text elements |
+| 1.4.3 where the background is unclear | screenshot with the text made transparent, worst background pixel under the text | 1,080 elements |
+| 1.4.11 non-text contrast | form-control boundaries, the selected depth segment against its track, native Guess radio rings | 936 checks |
+| 2.5.8 target size | 24 × 24 px, or the spacing or inline-link exception | 2,864 targets |
+| 2.4.7, 2.4.11 focus | a visible ring at every Tab stop (on the label for the hidden depth radios), not fully covered by fixed or sticky content | 2,552 focus stops |
+| 2.3.3 motion | no running animation and no nonzero transition after interacting, under reduced motion | 80 visits |
+
+Text buttons are identified by their text, so 1.4.11 is not applied to their borders.
+
+**Not covered.** Other screen readers (NVDA, JAWS, VoiceOver, TalkBack) and other platforms; audio quality; manual review by a person who uses a screen reader daily. This is a scoped check of one browser and screen-reader setup per browser, not universal accessibility certification.

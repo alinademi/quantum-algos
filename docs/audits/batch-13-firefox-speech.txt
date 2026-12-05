@@ -1,0 +1,90 @@
+# Firefox ESR 153.8.0esr + Orca 48.9 speech output (SPEECH OUTPUT lines from Orca's debug log), 2026-12-05
+# 1. Plain MathML control page (scratch file, three formulas), browse mode h then Down
+h
+Math control heading 1
+Plain heading 2
+Alpha 
+O.
+subscript i.
+= I minus 2 x
+ end one.
+Semantics heading 2
+Beta 
+O.
+subscript i.
+= I minus 2 x
+ end two.
+Display heading 2
+fraction start.
+a over b.
+fraction end.
++ square root of y.
+root end.
+Done.
+
+# 2. bbbv at the engineer level (#524 build), browse mode: Down to the Engineer radio, Space, h, then Down
+Engineer not selected radio button.
+space
+selected
+h
+What it is heading 2
+For phase oracles 
+O.
+subscript i.
+= I minus 2 divides i right angle bracket left angle bracket i divides
+ and 
+O.
+subscript 0.
+= I
+, compare the final pure states 
+divides ψ.
+subscript i.
+superscript T.
+right angle bracket
+For phase oracles 
+O.
+subscript i.
+= I minus 2 divides i right angle bracket left angle bracket i divides
+ and 
+O.
+subscript 0.
+= I
+, compare the final pure states 
+divides ψ.
+subscript i.
+superscript T.
+right angle bracket
+ 
+and 
+divides ψ.
+subscript 0.
+superscript T.
+right angle bracket
+ of a T-query algorithm with input-independent unitaries. Let 
+p.
+subscript t , i.
+ be the 
+probability weight at queried index i immediately before query t on the all-zero 
+input, summed over workspace. Telescoping the two computations and using the 
+triangle inequality gives.
+parallel to ψ.
+subscript i.
+superscript T.
+minus ψ.
+subscript 0.
+superscript T.
+parallel to less than or equal to 2 sum.
+underscript t = 1.
+overscript T.
+square root of p.
+subscript t , i.
+root end.
+.
+By Cauchy–Schwarz and 
+sum.
+subscript i.
+p.
+subscript t , i.
+= 1
+,
+sum.
