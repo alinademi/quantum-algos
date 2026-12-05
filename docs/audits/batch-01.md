@@ -491,3 +491,29 @@ Re-audited base: main commit `8373b47f80b4cf948f0e8c2bdaf932b72c170577`, tree `6
 - Real Chromium with Playwright, widths 320, 390, 768 and 1280 px: 80 page views; 240 reading-level checks; 240 axe WCAG A/AA scans; 51 control actions, eight select actions, 49 invalid-input and recovery checks and 20 guesses; zero issues. Automated accessibility detection and supported interactions are test evidence, not proof of universal WCAG conformance. Final rebuilt-site smoke check loaded all 60 pages, matched all 157 rendered reading hrefs, and checked the three changed lesson texts with zero issues.
 
 **Scoped scientific verdict: PASS.** The historical FIX/HOLD is superseded for the required mathematical proofs and factual/reference verifications of the twenty assigned lessons, under their expressly stated mathematical and physical hypotheses. No unresolved required mathematical claim or restricted scoped reading link was found in this review. This is not an unconditional certification of arbitrary inputs, unrestricted device-independent security, a physical postulate or every runtime. **Full release sign-off: not certified** for the separate manual accessibility/deployed-state evidence above; the full registry verification has completed. Do not rewrite the historical claim verdicts at their pinned earlier revisions.
+
+## Independent review, part 1 of 2 (#445), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `a112b8f`, not the commits pinned above.
+
+Stops: binary, powers-and-logs, probability, stochastic-matrices, trigonometry, complex-numbers, euler-formula, roots-of-unity, vectors, vector-spaces.
+
+- Read every level, myth and answer of the 10 current lessons and rechecked each worked value: `101_2 = 5`, `101 ⊕ 110 = 011`, `11 · 11 = 0` over GF(2); `⌈log₂ 5⌉ = 3`; E X = 1, E X² = 3/2, variance 1/2, and the 00/11 bag breaks independence; M²p = (11/16, 5/16)ᵀ, NMp = (1/4, 3/4)ᵀ, MNp = (1/2, 1/2)ᵀ and both counterexample matrices; half-angle squares and cos(2π/2) = −1; (3+4i)(1+i) = −1+7i; 2i · i = −2 and principal arguments; the root-power sum rule and the periodic-input support at multiples of N/p when p divides N; vector norms including (1, i)ᵀ; the C² basis example, xu + (y − ix)v, determinant 1 and field-dependent independence.
+- All 10 Guess answers match their questions.
+- Spot-checked the B01-01, B01-05 and B01-08 parser fixes: "1 2" rejected, Unicode minus accepted, 720° accepted, 720.0000000000000001° and 9π/2 rad rejected.
+- `node --test` on the 10 lesson test files: 58 passed, 0 failed. No em dashes in the 10 lessons.
+- Observer finding, fixed here: the complex-numbers kid level only implied where its picture breaks (AGENTS.md asks for it). It now says so.
+- Verdict: PASS for the scoped mathematics of these 10 stops. No mathematical defect found. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+
+## Independent review, part 2 of 2 (#446), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `a112b8f`, not the commits pinned above.
+
+Stops: dirac-notation, inner-product, outer-product, matrices, linear-maps, conjugate-transpose, eigen, unitary-matrices, hermitian-matrices, projectors.
+
+- Read every level, myth and answer of the 10 current lessons and rechecked each worked value: the bra of (1, i)ᵀ is (1, −i); ⟨u|v⟩ = 0 for u = (1, i)ᵀ, v = (i, 1)ᵀ, the Cauchy–Schwarz proof and the indefinite-form counterexample (self-products 0, cross-product 2); |a⟩⟨b| = ((−i, 1), (1, i)), ⟨b|x⟩ = −2i, output (−2i, 2)ᵀ, (uu† + vv†)/2 = I and the three completeness counterexamples; Av = (5, 3)ᵀ, AB and BA top-left 2 and 1, transpose and inverse of A; P⁻¹x = (1, 2)ᵀ, P⁻¹AP = ((2, 1), (0, 1)), Q⁻¹AP = ((2, 2), (0, 1/2)); AB = 5i and B†A† = −5i; eigenvector formulas (b, λ − a)ᵀ and (λ − d, c)ᵀ, Δ = 4, roots ±i; U(3, 4)ᵀ = (3, 4i)ᵀ with inner products kept; Hermitian eigenvalue formula, eigenvectors (i, ±1)ᵀ with inner product 0, and the non-Hermitian counterexample with inner product 1; projection of (3, 1)ᵀ onto (1, 1)ᵀ and the idempotent non-Hermitian counterexample.
+- All 10 Guess answers match their questions.
+- `node --test` on the 10 lesson test files: 56 passed, 0 failed. No em dashes in the 10 lessons.
+- Fixed here (P3 wording): linear-maps engineer level said "give (2,0)ᵀ multiple coordinate vectors"; it now says the vector (2,0)ᵀ gets more than one coordinate vector. The mathematics was already right.
+- Observer finding, fixed here: the matrices kid level said where its picture works but not where it breaks. It now says a table cannot square a number or add a fixed amount.
+- Verdict: PASS for the scoped mathematics of these 10 stops. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
