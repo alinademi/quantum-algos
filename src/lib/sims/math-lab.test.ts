@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { defaults, runMathLab, calculationError, InputError, parseBoundedDecimal, parseComplexParts, type MathLab } from './math-lab.ts';
+import { defaults, runMathLab, calculationError, resultAnnouncement, InputError, parseBoundedDecimal, parseComplexParts, type MathLab } from './math-lab.ts';
 
 const lab: MathLab = {
   controls: [
@@ -67,4 +67,18 @@ test('every math lab reports only author-written input errors on invalid control
       assert.throws(() => runMathLab(mathLab, { ...start, [control.key]: 'not-a-number!?' }), InputError, file + ': ' + control.key);
     }
   }
+});
+
+test('Given result rows, When announced, Then each label and value is one clear sentence part', () => {
+  assert.equal(resultAnnouncement([{ label: 'Acceptance probability', value: '1.000000000' }, { label: 'Promise', value: 'Yes' }]),
+    'Result: Acceptance probability, 1.000000000. Promise, Yes.');
+});
+
+test('Given an empty value or a trailing period, When announced, Then no blank part or double period is spoken', () => {
+  assert.equal(resultAnnouncement([{ label: 'Note', value: '' }, { label: 'Precision', value: 'Nine decimals.' }]),
+    'Result: Note. Precision, Nine decimals.');
+});
+
+test('Given no rows, When announced, Then there is nothing to say', () => {
+  assert.equal(resultAnnouncement([]), '');
 });
