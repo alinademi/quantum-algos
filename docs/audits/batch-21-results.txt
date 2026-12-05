@@ -1,0 +1,234 @@
+Batch 21 executed evidence, 2026-12-04 Pacific
+Exact candidate 7ce11dce7955b3d5d2b76ba148a5d055a182ec36 (remote tracked candidate matches local files; git diff --check clean).
+
+node docs/audits/batch-21-check.mjs: exit 0
+CSS five-qubit orthogonal pair census 2077 [ 0, 1907, 170, 0, 0, 0 ]
+Steane failures [
+   0, 0, 21, 7,
+  28, 0,  7, 1
+] fixed point 0.06459623933302105
+15-bit even/odd enumerator [
+    1, 0,   0, 0, 105, 0,
+  280, 0, 435, 0, 168, 0,
+   35, 0,   0, 0
+] [
+  0,   0, 0,  35, 0, 168,
+  0, 435, 0, 280, 0, 105,
+  0,   0, 0,   1
+] fixed point 0.14148029265616724
+Color code 3 7 3 span 8 distance 3
+Color code 5 19 9 span 512 distance 5
+Color code 7 37 18 span 262144 distance 7
+Passed 267 numeric menu rows, 128 decoder patterns, 32768 Hamming words, 2077 CSS pairs, 32 CNOT basis/branch pairs; all 10 Guess keys
+
+npm test:
+ℹ tests 3269
+ℹ suites 0
+ℹ pass 3269
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26071.449406
+
+npm run typecheck:
+- 0 errors
+- 0 warnings
+- 181 hints
+
+npm run build:
+23:22:52 [build] 345 page(s) built in 13.72s
+23:22:52 [build] Complete!
+
+npm run test:browser:
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60088.194978
+
+Scoped browser output (Chromium/axe):
+Chromium 158.0.8127.0 axe 4.14.1
+{"id":"css-codes","width":390,"scheme":"dark","levels":3,"controls":1,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"css-codes","width":320,"scheme":"light","levels":3,"controls":1,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"css-codes","width":320,"scheme":"dark","levels":3,"controls":1,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"css-codes","width":390,"scheme":"light","levels":3,"controls":1,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"css-codes","width":768,"scheme":"dark","levels":3,"controls":1,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"css-codes","width":768,"scheme":"light","levels":3,"controls":1,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"css-codes","width":1280,"scheme":"light","levels":3,"controls":1,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"css-codes","width":1280,"scheme":"dark","levels":3,"controls":1,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"subsystem-codes","width":320,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"subsystem-codes","width":390,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"subsystem-codes","width":320,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"subsystem-codes","width":390,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"subsystem-codes","width":768,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"subsystem-codes","width":768,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"subsystem-codes","width":1280,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"subsystem-codes","width":1280,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"surface-code","width":320,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"surface-code","width":390,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"surface-code","width":390,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"surface-code","width":320,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"surface-code","width":768,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"surface-code","width":768,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"surface-code","width":1280,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"surface-code","width":1280,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"threshold","width":390,"scheme":"light","levels":3,"controls":1,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"threshold","width":320,"scheme":"dark","levels":3,"controls":1,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"threshold","width":320,"scheme":"light","levels":3,"controls":1,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"threshold","width":390,"scheme":"dark","levels":3,"controls":1,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"threshold","width":1280,"scheme":"light","levels":3,"controls":1,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"threshold","width":768,"scheme":"dark","levels":3,"controls":1,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"threshold","width":768,"scheme":"light","levels":3,"controls":1,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"threshold","width":1280,"scheme":"dark","levels":3,"controls":1,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"concatenated-codes","width":390,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"concatenated-codes","width":390,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"concatenated-codes","width":320,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"concatenated-codes","width":320,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"concatenated-codes","width":1280,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"concatenated-codes","width":768,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"concatenated-codes","width":1280,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"concatenated-codes","width":768,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"fault-tolerance","width":390,"scheme":"light","levels":3,"controls":3,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"fault-tolerance","width":320,"scheme":"dark","levels":3,"controls":3,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"fault-tolerance","width":320,"scheme":"light","levels":3,"controls":3,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"fault-tolerance","width":390,"scheme":"dark","levels":3,"controls":3,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"fault-tolerance","width":1280,"scheme":"dark","levels":3,"controls":3,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"fault-tolerance","width":768,"scheme":"dark","levels":3,"controls":3,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"fault-tolerance","width":1280,"scheme":"light","levels":3,"controls":3,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"fault-tolerance","width":768,"scheme":"light","levels":3,"controls":3,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"transversal-gates","width":390,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"transversal-gates","width":320,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"transversal-gates","width":320,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"transversal-gates","width":390,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"transversal-gates","width":768,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"transversal-gates","width":1280,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"transversal-gates","width":1280,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"transversal-gates","width":768,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"lattice-surgery","width":390,"scheme":"light","levels":3,"controls":3,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"lattice-surgery","width":320,"scheme":"light","levels":3,"controls":3,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"lattice-surgery","width":320,"scheme":"dark","levels":3,"controls":3,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"lattice-surgery","width":390,"scheme":"dark","levels":3,"controls":3,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"lattice-surgery","width":768,"scheme":"light","levels":3,"controls":3,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"lattice-surgery","width":1280,"scheme":"dark","levels":3,"controls":3,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"lattice-surgery","width":768,"scheme":"dark","levels":3,"controls":3,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"lattice-surgery","width":1280,"scheme":"light","levels":3,"controls":3,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"magic-states","width":390,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"magic-states","width":320,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"magic-states","width":390,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"magic-states","width":320,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"magic-states","width":768,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"magic-states","width":768,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"magic-states","width":1280,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"magic-states","width":1280,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"color-codes","width":320,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"color-codes","width":390,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"color-codes","width":320,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"color-codes","width":390,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"color-codes","width":768,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"color-codes","width":1280,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"color-codes","width":1280,"scheme":"light","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+{"id":"color-codes","width":768,"scheme":"dark","levels":3,"controls":2,"violations":[],"manual":["color-contrast"],"problems":[],"errors":[]}
+TOTAL problems 0
+
+Scoped local source check:
+HTTP 200 and local SHA256 verified 152
+Canon scoped reader links []
+Mechanical []
+
+Full canonical check (original/candidate) timeout 180 seconds, exit codes 124 / 124.
+Coverage guard 340 stops; 14 mutation tests pass; no status advancement.
+Native screen reader not executable in this environment (Orca/Xvfb/espeak/display unavailable). Manual contrast unresolved.
+
+arXiv registry metadata: 48 original candidate matches plus Reichardt (49):
+ARXIV aharonov-1996-threshold MATCH {"year": "1996", "title": "Fault Tolerant Quantum Computation with Constant Error", "venue": "arXiv", "authors": "Aharonov and Ben-Or"}
+ARXIV knill-1997-resilient MATCH {"year": "1997", "title": "Resilient Quantum Computation: Error Models and Thresholds", "venue": "arXiv", "authors": "Knill, Laflamme and Zurek"}
+ARXIV aliferis-2005-threshold MATCH {"year": "2005", "title": "Quantum accuracy threshold for concatenated distance-3 codes", "venue": "arXiv", "authors": "Aliferis, Gottesman and Preskill"}
+ARXIV bacon-2006-subsystem MATCH {"year": "2005", "title": "Operator Quantum Error Correcting Subsystems for Self-Correcting Quantum Memories", "venue": "arXiv", "authors": "Bacon"}
+ARXIV bombin-2006-color MATCH {"year": "2006", "title": "Topological Quantum Distillation", "venue": "arXiv", "authors": "Bombin and Martin-Delgado"}
+ARXIV bravyi-1998-lattice MATCH {"year": "1998", "title": "Quantum codes on a lattice with boundary", "venue": "arXiv", "authors": "Bravyi and Kitaev"}
+ARXIV bravyi-2005-magic MATCH {"year": "2004", "title": "Universal Quantum Computation with ideal Clifford gates and noisy ancillas", "venue": "arXiv", "authors": "Bravyi and Kitaev"}
+ARXIV chao-2018-flag MATCH {"year": "2017", "title": "Quantum error correction with only two extra qubits", "venue": "arXiv", "authors": "Chao and Reichardt"}
+ARXIV dennis-2002-memory MATCH {"year": "2001", "title": "Topological quantum memory", "venue": "arXiv", "authors": "Dennis et al."}
+ARXIV dewolf-notes MATCH {"year": "2019", "title": "Quantum Computing: Lecture Notes", "venue": "arXiv", "authors": "de Wolf"}
+ARXIV eastin-2009-transversal MATCH {"year": "2008", "title": "Restrictions on Transversal Encoded Quantum Gate Sets", "venue": "arXiv", "authors": "Eastin and Knill"}
+ARXIV fowler-2012-surface MATCH {"year": "2012", "title": "Surface codes: Towards practical large-scale quantum computation", "venue": "arXiv", "authors": "Fowler et al."}
+ARXIV google-2024-threshold MATCH {"year": "2024", "title": "Quantum error correction below the surface code threshold", "venue": "arXiv", "authors": "Acharya et al."}
+ARXIV gottesman-2009-intro MATCH {"year": "2009", "title": "An Introduction to Quantum Error Correction and Fault-Tolerant Quantum Computation", "venue": "arXiv", "authors": "Gottesman"}
+ARXIV horsman-2012-surgery MATCH {"year": "2011", "title": "Surface code quantum computing by lattice surgery", "venue": "arXiv", "authors": "Horsman et al."}
+ARXIV litinski-2019-game MATCH {"year": "2018", "title": "A Game of Surface Codes: Large-Scale Quantum Computing with Lattice Surgery", "venue": "arXiv", "authors": "Litinski"}
+ARXIV terhal-2015-qec MATCH {"year": "2013", "title": "Quantum Error Correction for Quantum Memories", "venue": "arXiv", "authors": "Terhal"}
+ARXIV watrous-2025-understanding MATCH {"year": "2025", "title": "Understanding Quantum Information and Computation", "venue": "arXiv", "authors": "Watrous"}
+ARXIV campbell-2010-bound MATCH {"year": "2009", "title": "Bound States for Magic State Distillation in Fault-Tolerant Quantum Computation", "venue": "arXiv", "authors": "Campbell and Browne"}
+ARXIV postler-2022-ft MATCH {"year": "2021", "title": "Demonstration of fault-tolerant universal quantum gate operations", "venue": "arXiv", "authors": "Postler et al."}
+ARXIV chamberland-2018-flag MATCH {"year": "2017", "title": "Flag fault-tolerant error correction with arbitrary distance codes", "venue": "arXiv", "authors": "Chamberland and Beverland"}
+ARXIV shor-1996-ft MATCH {"year": "1996", "title": "Fault-tolerant quantum computation", "venue": "arXiv", "authors": "Shor"}
+ARXIV steane-1996-multiple MATCH {"year": "1996", "title": "Multiple Particle Interference and Quantum Error Correction", "venue": "arXiv", "authors": "Steane"}
+ARXIV calderbank-1996-good MATCH {"year": "1995", "title": "Good Quantum Error-Correcting Codes Exist", "venue": "arXiv", "authors": "Calderbank and Shor"}
+ARXIV anderson-2014-conversion MATCH {"year": "2014", "title": "Fault-tolerant conversion between the Steane and Reed-Muller quantum codes", "venue": "arXiv", "authors": "Anderson, Duclos-Cianci and Poulin"}
+ARXIV zeng-2007-transversality MATCH {"year": "2007", "title": "Transversality versus Universality for Additive Quantum Codes", "venue": "arXiv", "authors": "Zeng, Cross and Chuang"}
+ARXIV yoder-2016-twist MATCH {"year": "2016", "title": "The surface code with a twist", "venue": "arXiv", "authors": "Yoder and Kim"}
+ARXIV poulin-2005-subsystem MATCH {"year": "2005", "title": "Stabilizer Formalism for Operator Quantum Error Correction", "venue": "arXiv", "authors": "Poulin"}
+ARXIV aliferis-2007-bs MATCH {"year": "2006", "title": "Subsystem fault tolerance with the Bacon-Shor code", "venue": "arXiv", "authors": "Aliferis and Cross"}
+ARXIV gottesman-2014-constant MATCH {"year": "2013", "title": "Fault-Tolerant Quantum Computation with Constant Overhead", "venue": "arXiv", "authors": "Gottesman"}
+ARXIV chamberland-2022-cat MATCH {"year": "2020", "title": "Building a fault-tolerant quantum computer using concatenated cat codes", "venue": "arXiv", "authors": "Chamberland et al."}
+ARXIV bravyi-2012-haah MATCH {"year": "2012", "title": "Magic state distillation with low overhead", "venue": "arXiv", "authors": "Bravyi and Haah"}
+ARXIV gidney-2024-cultivation MATCH {"year": "2024", "title": "Magic state cultivation: growing T states as cheap as CNOT gates", "venue": "arXiv", "authors": "Gidney, Shutty and Jones"}
+ARXIV lacroix-2024-color MATCH {"year": "2024", "title": "Scaling and logic in the color code on a superconducting quantum processor", "venue": "arXiv", "authors": "Lacroix et al."}
+ARXIV bravyi-2013-topological MATCH {"year": "2012", "title": "Classification of topologically protected gates for local stabilizer codes", "venue": "arXiv", "authors": "Bravyi and Koenig"}
+ARXIV bombin-2015-gauge MATCH {"year": "2013", "title": "Gauge Color Codes: Optimal Transversal Gates and Gauge Fixing in Topological Stabilizer Codes", "venue": "arXiv", "authors": "Bombin"}
+ARXIV kubica-2015-universal MATCH {"year": "2014", "title": "Universal transversal gates with color codes - a simplified approach", "venue": "arXiv", "authors": "Kubica and Beverland"}
+ARXIV gidney-2023-color MATCH {"year": "2023", "title": "New circuits and an open source decoder for the color code", "venue": "arXiv", "authors": "Gidney and Jones"}
+ARXIV napp-2013-bs MATCH {"year": "2012", "title": "Optimal Bacon-Shor codes", "venue": "arXiv", "authors": "Napp and Preskill"}
+ARXIV putterman-2025-cat MATCH {"year": "2024", "title": "Hardware-efficient quantum error correction via concatenated bosonic qubits", "venue": "arXiv", "authors": "Putterman et al."}
+ARXIV yamasaki-2024-constant MATCH {"year": "2022", "title": "Time-Efficient Constant-Space-Overhead Fault-Tolerant Quantum Computation", "venue": "arXiv", "authors": "Yamasaki and Koashi"}
+ARXIV gottesman-2000-local MATCH {"year": "1999", "title": "Fault-Tolerant Quantum Computation with Local Gates", "venue": "arXiv", "authors": "Gottesman"}
+ARXIV hastings-2018-sublog MATCH {"year": "2017", "title": "Distillation with sublogarithmic overhead", "venue": "arXiv", "authors": "Hastings and Haah"}
+ARXIV wills-2025-constant MATCH {"year": "2024", "title": "Constant-Overhead Magic State Distillation", "venue": "arXiv", "authors": "Wills, Hsieh and Yamasaki"}
+ARXIV rosenfeld-2025-cultivation MATCH {"year": "2025", "title": "Magic state cultivation on a superconducting quantum processor", "venue": "arXiv", "authors": "Rosenfeld et al."}
+ARXIV erhard-2021-surgery MATCH {"year": "2020", "title": "Entangling logical qubits with lattice surgery", "venue": "arXiv", "authors": "Erhard et al."}
+ARXIV wang-2026-surgery MATCH {"year": "2026", "title": "A superconducting surface-code processor with lattice-surgery logical operations", "venue": "arXiv", "authors": "Wang et al."}
+ARXIV lin-2026-surface MATCH {"year": "2026", "title": "Surface code logical operations on a superconducting quantum processor", "venue": "arXiv", "authors": "Lin et al."}
+ARXIV reichardt-2004-distillation MATCH {"title":"Improved magic states distillation for quantum universality","author":"Ben W. Reichardt","date":"2004-11-04","version":"v1"}
+
+Crossref DOI checks (34 original plus Reichardt, 34 matched; Shor date absent, IEEE conference date corroborated):
+{"key": "chao-2018-flag", "DOI": "10.1103/PhysRevLett.121.050502", "title": "Quantum Error Correction with Only Two Extra Qubits", "year": 2018, "expected_title": "Quantum Error Correction with Only Two Extra Qubits", "expected_year": "2018", "match": true}
+{"key": "bravyi-2005-magic", "DOI": "10.1103/PhysRevA.71.022316", "title": "Universal quantum computation with ideal Clifford gates and noisy ancillas", "year": 2005, "expected_title": "Universal quantum computation with ideal Clifford gates and noisy ancillas", "expected_year": "2005", "match": true}
+{"key": "bombin-2006-color", "DOI": "10.1103/PhysRevLett.97.180501", "title": "Topological Quantum Distillation", "year": 2006, "expected_title": "Topological Quantum Distillation", "expected_year": "2006", "match": true}
+{"key": "fowler-2012-surface", "DOI": "10.1103/PhysRevA.86.032324", "title": "Surface codes: Towards practical large-scale quantum computation", "year": 2012, "expected_title": "Surface codes: Towards practical large-scale quantum computation", "expected_year": "2012", "match": true}
+{"key": "dennis-2002-memory", "DOI": "10.1063/1.1499754", "title": "Topological quantum memory", "year": 2002, "expected_title": "Topological quantum memory", "expected_year": "2002", "match": true}
+{"key": "google-2024-threshold", "DOI": "10.1038/s41586-024-08449-y", "title": "Quantum error correction below the surface code threshold", "year": 2024, "expected_title": "Quantum error correction below the surface code threshold", "expected_year": "2024", "match": true}
+{"key": "terhal-2015-qec", "DOI": "10.1103/RevModPhys.87.307", "title": "Quantum error correction for quantum memories", "year": 2015, "expected_title": "Quantum error correction for quantum memories", "expected_year": "2015", "match": true}
+{"key": "horsman-2012-surgery", "DOI": "10.1088/1367-2630/14/12/123011", "title": "Surface code quantum computing by lattice surgery", "year": 2012, "expected_title": "Surface code quantum computing by lattice surgery", "expected_year": "2012", "match": true}
+{"key": "eastin-2009-transversal", "DOI": "10.1103/PhysRevLett.102.110502", "title": "Restrictions on Transversal Encoded Quantum Gate Sets", "year": 2009, "expected_title": "Restrictions on Transversal Encoded Quantum Gate Sets", "expected_year": "2009", "match": true}
+{"key": "litinski-2019-game", "DOI": "10.22331/q-2019-03-05-128", "title": "A Game of Surface Codes: Large-Scale Quantum Computing with Lattice Surgery", "year": 2019, "expected_title": "A Game of Surface Codes: Large-Scale Quantum Computing with Lattice Surgery", "expected_year": "2019", "match": true}
+{"key": "bacon-2006-subsystem", "DOI": "10.1103/PhysRevA.73.012340", "title": "Operator quantum error-correcting subsystems for self-correcting quantum memories", "year": 2006, "expected_title": "Operator quantum error-correcting subsystems for self-correcting quantum memories", "expected_year": "2006", "match": true}
+{"key": "shor-1996-ft", "DOI": "10.1109/SFCS.1996.548464", "title": "Fault-tolerant quantum computation", "year": null, "expected_title": "Fault-tolerant quantum computation", "expected_year": "1996", "match": false}
+{"key": "steane-1996-multiple", "DOI": "10.1098/rspa.1996.0136", "title": "Multiple-particle interference and quantum error correction", "year": 1996, "expected_title": "Multiple-particle interference and quantum error correction", "expected_year": "1996", "match": true}
+{"key": "postler-2022-ft", "DOI": "10.1038/s41586-022-04721-1", "title": "Demonstration of fault-tolerant universal quantum gate operations", "year": 2022, "expected_title": "Demonstration of fault-tolerant universal quantum gate operations", "expected_year": "2022", "match": true}
+{"key": "campbell-2010-bound", "DOI": "10.1103/PhysRevLett.104.030503", "title": "Bound States for Magic State Distillation in Fault-Tolerant Quantum Computation", "year": 2010, "expected_title": "Bound States for Magic State Distillation in Fault-Tolerant Quantum Computation", "expected_year": "2010", "match": true}
+{"key": "calderbank-1996-good", "DOI": "10.1103/PhysRevA.54.1098", "title": "Good quantum error-correcting codes exist", "year": 1996, "expected_title": "Good quantum error-correcting codes exist", "expected_year": "1996", "match": true}
+{"key": "poulin-2005-subsystem", "DOI": "10.1103/PhysRevLett.95.230504", "title": "Stabilizer Formalism for Operator Quantum Error Correction", "year": 2005, "expected_title": "Stabilizer Formalism for Operator Quantum Error Correction", "expected_year": "2005", "match": true}
+{"key": "aliferis-2007-bs", "DOI": "10.1103/PhysRevLett.98.220502", "title": "Subsystem Fault Tolerance with the Bacon-Shor Code", "year": 2007, "expected_title": "Subsystem Fault Tolerance with the Bacon-Shor Code", "expected_year": "2007", "match": true}
+{"key": "anderson-2014-conversion", "DOI": "10.1103/PhysRevLett.113.080501", "title": "Fault-Tolerant Conversion between the Steane and Reed-Muller Quantum Codes", "year": 2014, "expected_title": "Fault-Tolerant Conversion between the Steane and Reed-Muller Quantum Codes", "expected_year": "2014", "match": true}
+{"key": "bravyi-2012-haah", "DOI": "10.1103/PhysRevA.86.052329", "title": "Magic-state distillation with low overhead", "year": 2012, "expected_title": "Magic-state distillation with low overhead", "expected_year": "2012", "match": true}
+{"key": "chamberland-2018-flag", "DOI": "10.22331/q-2018-02-08-53", "title": "Flag fault-tolerant error correction with arbitrary distance codes", "year": 2018, "expected_title": "Flag fault-tolerant error correction with arbitrary distance codes", "expected_year": "2018", "match": true}
+{"key": "gottesman-2014-constant", "DOI": "10.26421/QIC14.15-16-5", "title": "Fault-Tolerant quantum computation with constant overhead", "year": 2014, "expected_title": "Fault-Tolerant quantum computation with constant overhead", "expected_year": "2014", "match": true}
+{"key": "bombin-2015-gauge", "DOI": "10.1088/1367-2630/17/8/083002", "title": "Gauge color codes: optimal transversal gates and gauge fixing in topological stabilizer codes", "year": 2015, "expected_title": "Gauge color codes: optimal transversal gates and gauge fixing in topological stabilizer codes", "expected_year": "2015", "match": true}
+{"key": "chamberland-2022-cat", "DOI": "10.1103/PRXQuantum.3.010329", "title": "Building a Fault-Tolerant Quantum Computer Using Concatenated Cat Codes", "year": 2022, "expected_title": "Building a Fault-Tolerant Quantum Computer Using Concatenated Cat Codes", "expected_year": "2022", "match": true}
+{"key": "bravyi-2013-topological", "DOI": "10.1103/PhysRevLett.110.170503", "title": "Classification of Topologically Protected Gates for Local Stabilizer Codes", "year": 2013, "expected_title": "Classification of Topologically Protected Gates for Local Stabilizer Codes", "expected_year": "2013", "match": true}
+{"key": "lacroix-2024-color", "DOI": "10.1038/s41586-025-09061-4", "title": "Scaling and logic in the colour code on a superconducting quantum processor", "year": 2025, "expected_title": "Scaling and logic in the colour code on a superconducting quantum processor", "expected_year": "2025", "match": true}
+{"key": "hastings-2018-sublog", "DOI": "10.1103/PhysRevLett.120.050504", "title": "Distillation with Sublogarithmic Overhead", "year": 2018, "expected_title": "Distillation with Sublogarithmic Overhead", "expected_year": "2018", "match": true}
+{"key": "gottesman-2000-local", "DOI": "10.1080/09500340008244046", "title": "Fault-tolerant quantum computation with local gates", "year": 2000, "expected_title": "Fault-tolerant quantum computation with local gates", "expected_year": "2000", "match": true}
+{"key": "yamasaki-2024-constant", "DOI": "10.1038/s41567-023-02325-8", "title": "Time-Efficient Constant-Space-Overhead Fault-Tolerant Quantum Computation", "year": 2024, "expected_title": "Time-Efficient Constant-Space-Overhead Fault-Tolerant Quantum Computation", "expected_year": "2024", "match": true}
+{"key": "wills-2025-constant", "DOI": "10.1038/s41567-025-03026-0", "title": "Constant-overhead magic state distillation", "year": 2025, "expected_title": "Constant-overhead magic state distillation", "expected_year": "2025", "match": true}
+{"key": "kubica-2015-universal", "DOI": "10.1103/PhysRevA.91.032330", "title": "Universal transversal gates with color codes: A simplified approach", "year": 2015, "expected_title": "Universal transversal gates with color codes: A simplified approach", "expected_year": "2015", "match": true}
+{"key": "putterman-2025-cat", "DOI": "10.1038/s41586-025-08642-7", "title": "Hardware-efficient quantum error correction via concatenated bosonic qubits", "year": 2025, "expected_title": "Hardware-efficient quantum error correction via concatenated bosonic qubits", "expected_year": "2025", "match": true}
+{"key": "kitaev-1997-computation", "DOI": "10.1070/RM1997v052n06ABEH002155", "title": "Quantum computations: algorithms and error correction", "year": 1997, "expected_title": "Quantum computations: algorithms and error correction", "expected_year": "1997", "match": true}
+{"key": "erhard-2021-surgery", "DOI": "10.1038/s41586-020-03079-6", "title": "Entangling logical qubits with lattice surgery", "year": 2021, "expected_title": "Entangling logical qubits with lattice surgery", "expected_year": "2021", "match": true}
+Reichardt DOI 10.1007/s11128-005-7654-8: Quantum Universality from Magic States Distillation Applied to CSS Codes; Reichardt; Quantum Information Processing; August 2005. Journal title differs from 2004 arXiv title.
+Shor date corroboration https://ieeexplore.ieee.org/abstract/document/548464 (conference Oct 14–16 1996); DOI metadata date missing; arXiv 1996.
+Original Kitaev historical paper inaccessible HTTP 403; original source gap disclosed.
