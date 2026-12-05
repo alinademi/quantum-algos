@@ -45,6 +45,12 @@ Statuses describe evidence, not confidence:
 - **SOURCE-VERIFIED:** the relevant primary body or authoritative mathematical
   text was actually read, with exact version, section/theorem/table/figure or
   PDF page. This is not an independent proof of a mathematical theorem.
+  It is enough for a reported research theorem (AGENTS.md, Science) when
+  the ledger quotes the source statement and its location, says why the
+  exception applies, and checks that
+  the lesson states the same result under the same model and assumptions,
+  with none dropped. A lesson claim that goes beyond it, combines results
+  or derives a consequence still needs PROVEN.
 - **FALSE:** explicit counterexample, missing necessary condition, incorrect
   factual assertion, or independently reproduced discrepancy. Preserve it
   against the original pinned revision after repair.
@@ -56,7 +62,8 @@ Statuses describe evidence, not confidence:
 ### Mathematical audit
 
 - Independently derive every asserted theorem, formula, inequality, bound,
-  invariant and worked value. Check domains, quantifiers, endpoints,
+  invariant and worked value, except a reported research theorem
+  (SOURCE-VERIFIED above). Check domains, quantifiers, endpoints,
   degeneracies, constants, signs, units, basis order, normalizations, and
   hidden assumptions. Try to falsify each retained claim first.
 - Establish both directions when claiming equivalence; prove lower and upper
@@ -65,7 +72,9 @@ Statuses describe evidence, not confidence:
   output, uniformity, arithmetic versus bit cost and matched classical
   baseline. Do not extrapolate a tiny simulation.
 - Identify imported lemmas by exact statement and source; independently
-  reconstruct nontrivial steps on which the assigned claim depends. State
+  reconstruct nontrivial steps on which the assigned claim depends, except a
+  reported research theorem as above, which is SOURCE-VERIFIED; the lesson's
+  claim is then stated as resting on that result. State
   ordinary mathematical foundations and physical postulates explicitly.
   Never silently assume the theorem being audited, an open conjecture,
   or the unproved uniform estimates needed by a limit argument.
@@ -191,7 +200,7 @@ These need re-verification before they count as complete under the new rule:
 |---|---|
 | Every audit before 2026-12-05 | No source manifest with local bodies and checksums, and no recorded full `--links` replay on its candidate. |
 | Batches 01–12 (reviews #445–#468 closed) | Certification tickets #330, #332–#339 and #341–#343 are still blocked on recorded gates (manual and native accessibility, historical source bodies and others). |
-| Batch 13 (#409 closed; #512 closed) | Open #429 and #432. Closed proof follow-ups with UNRESOLVED parts: #430 (Raz–Tal Theorem 7.4 source body not obtained, no follow-up ticket yet) and #434 (#520, #521). |
+| Batch 13 (#409 closed; #512 closed) | #429 and #432 closed (native and manual checks recorded in batch-13.md). Closed proof follow-ups with UNRESOLVED parts: #430 (Raz–Tal Theorem 7.4 source body not obtained, no follow-up ticket yet) and #434 (#520, #521). |
 | Batches 14–18 (#410–#414, in review, no observer verdict yet) | Open linked gates, including #437, #441 (14); #475, #476 (15); #485, #487 (16); #496 (17); #502 (18). Do not close them until every lesson passes. |
 | Batches 19–20 (#415, #416, observer scoped PASS) | Open linked gates, including #510 (19) and #513–#518 (20). Do not close them until every lesson passes. |
 | Batch 21 (#417) | Reviewed FAIL; blocked. |
@@ -220,7 +229,7 @@ Ranges below refer to the pinned curriculum, not future shifted line numbers.
 | [Batch 10](batch-10.md) | 206–225 | Scoped regulated results proven; original Liu nonnormal claim refuted and corrected; JLP interacting continuum theorem still unresolved outside the proven regulated scope |
 | [Batch 11](batch-11.md) | 226–245 | Full current-lesson claim inventory and corrections complete; native/manual AT and canonical online-command limitations recorded; removed TDA estimate not a current theorem |
 | [Batch 12](batch-12.md) | 246–258, 264–270 | 18/20 PASS, two historical original-body access gates remain; full registry replay and native Orca scope passed |
-| [Batch 13](batch-13.md) | 271–280 | 10 stop reports independently reviewed (#409); repairs #426, #427, #428, #431, #435; open proof, source and access gates #429, #430, #432, #433, #434 |
+| [Batch 13](batch-13.md) | 271–280 | 10 stop reports independently reviewed (#409); repairs #426, #427, #428, #431, #435; gates #429, #430, #432, #433, #434 closed (#430 and #434 with UNRESOLVED parts, see the re-verification table) |
 
 Additional starting evidence: [older adversarial audit](../adversarial-science-audit-2026-11-30.md),
 [core independent proof audit](../independent-proof-audit.md),
