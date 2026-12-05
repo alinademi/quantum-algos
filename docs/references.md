@@ -1640,7 +1640,7 @@ Rules:
 | qma | dewolf-notes | Section 14.1, Quantum Merlin-Arthur (QMA) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=127 |
 | qma | watrous-2006-qcnotes | Lecture 22: Quantum proofs: QMA | https://cs.uwaterloo.ca/~watrous/QC-notes/QC-notes.22.pdf#page=6 |
 | qma | complexity-zoo | QMA: Quantum MA | https://complexityzoo.net/Complexity_Zoo:Q#qma |
-| local-hamiltonian | dewolf-notes | Section 14.3, Local Hamiltonian is QMA-complete | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=130 |
+| local-hamiltonian | dewolf-notes | Section 14.3, Local Hamiltonian is QMA-complete | https://arxiv.org/pdf/1907.09415v6#page=130 |
 | local-hamiltonian | kempe-2006-local | Full paper: complexity of the local Hamiltonian problem | https://arxiv.org/abs/quant-ph/0406180 |
 | local-hamiltonian | gharibian-2022-guided | Full paper: guided local Hamiltonian is BQP-complete | https://arxiv.org/abs/2111.09079 |
 | postbqp | aaronson-2005-postselection | Full paper: PostBQP = PP | https://arxiv.org/abs/quant-ph/0412187 |
