@@ -209,6 +209,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 - Stack: Astro + MDX. Labs are plain web components with TypeScript math, no React.
 - CI installs locked dependencies with `npm ci`, then runs `npm run typecheck` (Astro and TypeScript, including tests), math tests, the site build, Chromium browser/accessibility checks at four widths and all reading levels (docs/browser-checks.md), scientific audit coverage/freshness, and the reference checks. Automated accessibility does not replace manual or native screen-reader review. Run `npm ci && npm run typecheck` locally before shipping source changes. No deploy workflow in the repo yet.
 - Mobile first. SEO, AEO and GEO matter: all reading levels stay in the HTML.
+- Performance baseline #351: [measured local production build](docs/audits/performance-351.md), 48 repeated desktop/mobile-shaped loads. Map is the measured bottleneck (1.99 MB HTML, 0.73–1.82s mobile restore-all interaction proxy); visible Precession is costly under CPU throttle, offscreen/paused work stops. Budgets proposed for owner agreement; no deployed or real-user performance claim.
 - The home page will later become a company page; courses become secondary. Sections stay self-contained.
 
 ## Brand Commitments
