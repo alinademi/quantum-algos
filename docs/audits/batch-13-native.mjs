@@ -1,5 +1,5 @@
-// Native screen-reader check for the 10 batch 13 stops (#432).
-// Needs a private session from batch-13-native-session.sh (Xvfb, D-Bus, AT-SPI, Orca 46 with a debug log),
+// Native screen-reader check for the 10 batch 13 stops (#432). The recorded run used Orca 48.9 (ORCA_PREFIX=/opt/orca48).
+// Needs a private session from batch-13-native-session.sh (Xvfb, D-Bus, AT-SPI, Orca with a debug log),
 // a built site served by `astro preview` on 127.0.0.1:4899, and QCE_BROWSER_EXECUTABLE.
 // Evidence is the text Orca's speech generator actually emitted (SPEECH OUTPUT lines in its debug log).
 import {chromium} from 'playwright';
@@ -51,9 +51,10 @@ for (const id of ids) {
       && !(e.type === 'radio' && !e.checked && document.querySelector(`input[type=radio][name="${e.name}"]:checked`)));
     t[0].setAttribute('data-first-stop', ''); return t.length; });
   const tabs = [];
+  out.tabStops = total;
   for (let n = 0; n < total; n++) {
     const i = await act(() => n === 0 ? page.locator('[data-first-stop]').focus() : page.keyboard.press('Tab'), 550);
-    if (!(await page.evaluate(() => document.hasFocus() && document.activeElement !== document.body))) break;   // left the page
+    if (!(await page.evaluate(() => document.hasFocus() && document.activeElement !== document.body))) { out.leftPageAfter = n; break; }   // left the page
     let snap = ''; try { snap = await page.locator(':focus').ariaSnapshot({timeout: 1000}); } catch { }
     const m = snap.match(/^- (\w+)(?: "([^"]*)")?/); tabs.push({i, role: m?.[1] || '', name: m?.[2] || ''});
   }
@@ -75,8 +76,12 @@ for (const id of ids) {
   // 4. Lab controls: change each select by keyboard, calculate, reset.
   const lab = page.locator('qce-math-lab'), labEv = [];
   for (const c of await lab.getByRole('combobox').all()) {
-    const i = await act(async () => { await c.focus(); await page.keyboard.press('ArrowDown'); }, 900);
-    labEv.push({i, control: await c.evaluate(e => e.labels?.[0]?.innerText.trim() || e.getAttribute('aria-label') || ''), value: await c.evaluate(e => e.options[e.selectedIndex].text.trim())});
+    // Focus first (its own announcement), then change the value by keyboard; ArrowUp if ArrowDown is at the end.
+    await c.focus(); await wait(700);
+    const before = await c.inputValue();
+    let i = await act(() => page.keyboard.press('ArrowDown'), 900);
+    if ((await c.inputValue()) === before) i = await act(() => page.keyboard.press('ArrowUp'), 900);
+    labEv.push({i, changed: (await c.inputValue()) !== before, control: await c.evaluate(e => e.labels?.[0]?.innerText.trim() || e.getAttribute('aria-label') || ''), value: await c.evaluate(e => e.options[e.selectedIndex].text.trim())});
   }
   const calc = await act(async () => { await lab.getByRole('button', {name: 'Calculate'}).focus(); await page.keyboard.press('Enter'); }, 2000);
   const result = (await lab.locator('[data-result]').innerText()).split('\n').map(x => x.trim()).filter(Boolean);
@@ -99,22 +104,28 @@ for (const id of ids) {
   if (!out.load.some(x => /landmarks|headings/.test(x))) out.problems.push('no page summary on load');
   const loadText = norm(out.load.join(' '));
   // A page title can equal a result label, so flag only the announcement itself or two or more result labels.
-  if (loadText.includes('result') && out.load.some(x => /^Result:/.test(x)) || (out.resultLabels || []).filter(l => loadText.includes(norm(l))).length >= 2) out.problems.push('lab result announced on page load');
+  const title = norm(await page.title());
+  if (out.load.some(x => /^Result:/.test(x)) || (out.resultLabels || []).some(l => !title.includes(norm(l)) && loadText.includes(norm(l)))) out.problems.push('lab result announced on page load');
   for (const t of tabs) { const ok = !t.name || has(t.i, t.name); out.tabs.push({role: t.role, name: t.name, said: said(t.i), ok});
     if (!ok) out.problems.push('focus name not spoken: ' + t.role + ' "' + t.name + '" said ' + JSON.stringify(said(t.i))); }
   for (const d of depth) { out.depth.push({checked: d.checked, said: said(d.i)}); if (!has(d.i, d.checked)) out.problems.push('depth change not spoken: ' + d.checked); }
   for (const k of ['wrong', 'right']) { out.guess[k] = {pick: said(g[k].pick), verdict: said(g[k].verdict), shown: g[k].shown};
     if (!has(g[k].verdict, g[k].shown)) out.problems.push('guess ' + k + ' verdict not spoken: ' + g[k].shown); }
-  for (const l of labEv) { out.lab.push({control: l.control, value: l.value, said: said(l.i)}); if (!has(l.i, l.value)) out.problems.push('select value not spoken: ' + l.control + ' = ' + l.value); }
+  for (const l of labEv) { out.lab.push({control: l.control, value: l.value, changed: l.changed, said: said(l.i)});
+    if (!l.changed) out.problems.push('select value did not change: ' + l.control);
+    else if (!has(l.i, l.value)) out.problems.push('select value not spoken: ' + l.control + ' = ' + l.value); }
   out.lab.push({control: 'Calculate', said: said(calc), shown: result.slice(0, 12)});
   const notSpoken = result.filter(t => !has(calc, t));
   if (notSpoken.length) out.problems.push('calculated result rows not spoken: ' + JSON.stringify(notSpoken.slice(0, 6)));
   out.lab.push({control: 'Reset', said: said(reset)});
+  if (!said(reset).some(x => x.startsWith('Result: '))) out.problems.push('reset result not spoken');
   const heardLines = []; for (let i = readStart; i < readEnd; i++) heardLines.push(said(i).join(' '));
   const heard = norm(heardLines.join(' ').normalize('NFKC'));
   const words = panelText.normalize('NFKC').split(/\s+/).filter(w => w.length > 3 && /^[\p{L}\p{N}(),.;:'’–-]+$/u.test(w));
   const missing = words.filter(w => !heard.includes(norm(w)));
-  const heardWords = new Set(heardLines.join(' ').normalize('NFKC').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean));
+  // Tokens are matched only against lines that carry math speech (structure words from Orca's math generator).
+  const mathLines = heardLines.filter(l => /subscript|superscript|fraction|square root|root end|italic|underscript|overscript/.test(l));
+  const heardWords = new Set(mathLines.join(' ').normalize('NFKC').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean));
   const tokenHeard = t => { const w = t.normalize('NFKC').toLowerCase(); return w.split(/[^\p{L}\p{N}]+/u).filter(Boolean).every(x => heardWords.has(x) || [...x].every(ch => heardWords.has(ch))); };
   out.reading = {lines: heardLines.filter(Boolean).length, panelWords: words.length, missingCount: missing.length, missingWords: missing.slice(0, 20),
     math: maths.map(m => ({text: m.text, tokens: m.tokens.length, missing: m.tokens.filter(t => !tokenHeard(t)), heard: m.tokens.every(tokenHeard)})),

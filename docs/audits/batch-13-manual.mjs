@@ -2,9 +2,11 @@
 // Run after `npx astro build`, with `astro preview` on 127.0.0.1:4899 and QCE_BROWSER_EXECUTABLE set.
 // 1.4.3 text contrast: computed colors where the background is a known solid stack, else rendered pixels
 //   (screenshot with the text made transparent, worst background pixel under the text box).
-// 1.4.11 non-text contrast: form-control boundaries and the focus indicator against the page behind them.
-// 2.5.8 target size: 24x24 CSS px, or the spacing exception, or the inline-link exception.
-// 2.3.3 / reduced motion: no running animations or transitions under prefers-reduced-motion: reduce.
+// 1.4.11 non-text contrast: select boundaries, the selected depth segment and native Guess radio rings.
+//   Focus indicators are checked for presence only (2.4.7), not for their contrast.
+// 2.5.8 target size: 24x24 CSS px, or the spacing exception (24px circles do not meet other targets or their circles),
+//   or the inline exception (a link inside a sentence). These are scripted checks, not a person's review.
+// Reduced motion (AGENTS.md; WCAG 2.3.3 is AAA): no running CSS animations or nonzero transitions under prefers-reduced-motion.
 // 2.4.7 / 2.4.11: every Tab stop shows a visible focus change and is not fully hidden by fixed or sticky content.
 import {chromium} from 'playwright';
 const ids = (process.env.STOPS || 'bbbv,polynomial-method,adversary-method,speedup-needs-structure,oracle-separations,forrelation,model-equivalence,bqp-complete,dqc1,qma').split(',');
@@ -48,15 +50,16 @@ for (const id of ids) for (const width of [320, 390, 768, 1280]) for (const sche
     for (const r of res.items) { out.text++; const c = ratio(r.fg, r.bg); if (c < r.need) out.problems.push(`${level} text contrast ${c.toFixed(2)} < ${r.need}: "${r.text}"`); }
     for (const r of res.unsure) {
       // Pixel method: screenshot the element with its text transparent, take the worst background pixel.
-      const loc = page.locator(`[data-cc="${r.id}"]`); await loc.scrollIntoViewIfNeeded().catch(() => {}); const box = await loc.boundingBox(); if (!box || box.width < 1 || box.height < 1 || box.y < 0 || box.y + box.height > 900) continue;
+      const loc = page.locator(`[data-cc="${r.id}"]`); await loc.scrollIntoViewIfNeeded().catch(() => {}); const box = await loc.boundingBox(); if (!box || box.width < 1 || box.height < 1 || box.y < 0 || box.y + box.height > 900) { out.pixelSkipped = (out.pixelSkipped || 0) + 1; continue; }
       await loc.evaluate(e => { e.dataset.oldColor = e.style.color; e.style.setProperty('color', 'transparent', 'important'); e.style.setProperty('text-shadow', 'none', 'important'); });
-      const png = await page.screenshot({clip: box, animations: 'disabled'});
+      // Element screenshot waits until the box is stable; retry if late layout (lazy content above) moved it.
+      let png; for (let t = 0; t < 3; t++) { const a = await loc.boundingBox(); png = await loc.screenshot({animations: 'disabled'}); const b = await loc.boundingBox(); if (a && b && Math.abs(a.y - b.y) < 0.5 && Math.abs(a.x - b.x) < 0.5) break; if (t === 2) out.pixelMoved = (out.pixelMoved || 0) + 1; }
       await loc.evaluate(e => { e.style.removeProperty('color'); e.style.removeProperty('text-shadow'); if (e.dataset.oldColor) e.style.color = e.dataset.oldColor; });
       const px = await page.evaluate(async b64 => { const img = new Image(); img.src = 'data:image/png;base64,' + b64; await img.decode();
         const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0);
         const d = x.getImageData(0, 0, c.width, c.height).data, seen = new Map();
         for (let i = 0; i < d.length; i += 4) { const k = d[i] + ',' + d[i + 1] + ',' + d[i + 2]; seen.set(k, (seen.get(k) || 0) + 1); }
-        return [...seen.entries()].filter(([, v]) => v >= 4).map(([k]) => k.split(',').map(Number)); }, png.toString('base64'));
+        const common = [...seen.entries()].filter(([, v]) => v >= 4); return (common.length ? common : [...seen.entries()]).map(([k]) => k.split(',').map(Number)); }, png.toString('base64'));
       out.pixelChecked++;
       const worst = Math.min(...px.map(p => ratio(r.fg, p)));
       if (worst < r.need) out.problems.push(`${level} pixel contrast ${worst.toFixed(2)} < ${r.need}: "${r.text}"`);
@@ -70,9 +73,11 @@ for (const id of ids) for (const width of [320, 390, 768, 1280]) for (const sche
     const boxOf = e => { const l = e.closest('label'); const r = (e.type === 'radio' || e.type === 'checkbox') && l ? l.getBoundingClientRect() : e.getBoundingClientRect(); return {x: r.x + scrollX, y: r.y + scrollY, w: r.width, h: r.height}; };
     const boxes = targets.map(boxOf);
     const t = targets.map((e, i) => { const b = boxes[i];
-      const inline = e.tagName === 'A' && e.closest('p,li,td,figcaption,dd') && getComputedStyle(e).display === 'inline';
+      const block = e.closest('p,li,td,figcaption,dd'); const inline = e.tagName === 'A' && block && getComputedStyle(e).display === 'inline' && block.textContent.trim().length > e.textContent.trim().length + 3;
       let spaced = true; if (b.w < 24 || b.h < 24) { const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
         for (let j = 0; j < boxes.length; j++) { if (j === i) continue; const o = boxes[j];
+          const small = o.w < 24 || o.h < 24;
+          if (small) { if (Math.hypot(o.x + o.w / 2 - cx, o.y + o.h / 2 - cy) < 24) { spaced = false; break; } continue; }
           const dx = Math.max(o.x - cx, 0, cx - (o.x + o.w)), dy = Math.max(o.y - cy, 0, cy - (o.y + o.h)); if (Math.hypot(dx, dy) < 12) { spaced = false; break; } } }
       return {name: (e.getAttribute('aria-label') || e.innerText || e.value || e.type || '').trim().slice(0, 40), tag: e.tagName.toLowerCase(), w: Math.round(b.w), h: Math.round(b.h), inline, spaced}; });
     const controls = [...document.querySelectorAll('input, select, textarea, button')].filter(e => e.getClientRects().length).map(e => { const s = getComputedStyle(e);
@@ -80,9 +85,10 @@ for (const id of ids) for (const width of [320, 390, 768, 1280]) for (const sche
     return {t, controls};
   });
   for (const x of ui.t) { out.targets++; if ((x.w < 24 || x.h < 24) && !x.inline && !x.spaced) out.problems.push(`target ${x.w}x${x.h} < 24 without spacing: ${x.tag} "${x.name}"`); }
-  for (const c of ui.controls) { out.controls++;
+  for (const c of ui.controls) {
     if (c.accent) continue;   // radios: checked below by what is actually drawn
     if (['submit', 'reset', 'button'].includes(c.type)) continue;   // a text button is identified by its text (1.4.3 covers it)
+    out.controls++;
     const edge = c.bw >= 1 && c.border ? ratio(c.border, c.behind) : 0, fill = c.bg && c.bg[3] === 1 ? ratio(c.bg.slice(0, 3), c.behind) : 0;
     if (Math.max(edge, fill) < 3) out.problems.push(`control boundary contrast ${Math.max(edge, fill).toFixed(2)} < 3: ${c.type} "${c.name}"`); }
   // Hidden radios drawn as segmented labels: the selected segment against the track behind it.
