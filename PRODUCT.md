@@ -24,7 +24,13 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 - One-shot entropy (#473): states the compression role of smooth max-entropy with its two-sided bound (Renes and Renner 2012, Theorem 1) instead of a generic recovery promise, and separates smoothing from total protocol error.
 
+- Quantum hypothesis testing (#469): specifies finite-dimensional independent identical copies and support-projector endpoint powers in the Chernoff exponent.
+
 - One-shot entropy (#471): places the long generalized-fidelity formula in a scrollable display equation instead of overflowing the page at 320px.
+
+- Relative entropy monotonicity (#472): retains historical attribution and the accessible exact Watrous theorem; states strong subadditivity as its specific partial-trace case.
+
+- Open systems (#394): scopes T2 ≤ 2T1 to independent fixed-rate exponential relaxation and pure dephasing; the GKSL generator assumes a Hermitian Hamiltonian.
 
 - Scientific audit coverage (docs/audits/coverage.json) inventories each built stop against historical evidence or its assigned issue. CI detects invalid coverage and changed tracked inputs; historical and queued changes require review, and reviewed evidence must be refreshed after independent review or explicitly handed off. Fingerprints are not scientific or release certification.
 
