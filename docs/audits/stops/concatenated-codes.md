@@ -14,3 +14,9 @@ Original `9900a05529e32cf134fd66b57f45181ec5eb1f60`, checked 2026-12-04 Pacific,
 ## 2026-12-05 proof and source follow-up
 
 [Independent proof reconstruction and remaining obligations](https://github.com/alinademi/quantum-algos/blob/e70dda085fdb34d2232638e2ae961e865c890ace/docs/audits/batch-21-proof-followup.md). Exact repaired candidate [82f5e83](https://github.com/alinademi/quantum-algos/commit/82f5e839171e778e3b55075a9a00212376bca694). H1 historical source now free with local copies; P1 finite gadgets, truncation, joint witnesses and polylogarithmic overhead reconstructed. P2 optimized historical malignant-count computations not independently enumerated. The original ledger remains as historical evidence. No approval while any required gate is unresolved.
+
+## 2026-12-05 remaining mathematical proof follow-up
+
+CC5: independent circuit reconstruction of AGP Fig.11/12, 575 locations, 35,235 malignant pairs with all 28 coefficients matching Eq.31. Replays both pure sectors, nonlinear syndrome corrections, accepted ancillas and distinct location sets. P2a closes the count gap.
+
+Review: independent observer /root/observer21 — scientific PASS within the explicitly stated hypotheses, release FAIL/HOLD. Replayed proof computations and lesson qualification diff. Scoped 121 source bodies and canonical links passed; npm test, build, type check, independent checks and 80 browser visits passed. Full registry live checker and remaining manual accessibility/AT checks not certified. Do not close as complete, approve, merge, or advance coverage. Exact repair candidate [fe02bca](https://github.com/alinademi/quantum-algos/commit/fe02bcac167177c8289ad709f7c9c821b82214c3); [proof](https://github.com/alinademi/quantum-algos/blob/e0562fd62c3ea732e9ecf002fb25a21a38820f51/docs/audits/batch-21-remaining-proofs.md); [replay](https://github.com/alinademi/quantum-algos/blob/e0562fd62c3ea732e9ecf002fb25a21a38820f51/docs/audits/batch-21-remaining-proofs.log).
