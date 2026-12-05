@@ -723,6 +723,11 @@ Stops: szegedy-walk, element-distinctness, triangle-finding, nand-tree, graph-qu
   - P3, kid levels of szegedy-walk, element-distinctness, triangle-finding, nand-tree, graph-queries, simulation and lcu: none said explicitly where its picture breaks. Each now has one sentence saying so; some drop lab-guidance sentences to make room.
   - P2 `nand-tree.mdx` (kid and student): the Scope says more general formulas need additional conditions or span-program algorithms; neither level said so. The kid level adds "Other formulas need extra conditions or other methods." and the student level "Less balanced formulas need extra conditions or span-program methods."
   - P3 `analog-simulation.mdx` (kid): "Then they adjust" had no antecedent. It now says "Scientists then adjust".
+- Fable observer found four defects in this review's own fixes or missed; fixed on this branch:
+  - P1 `simulation.mdx:16` (kid): this review's break sentence said "the qubit has no single direction, only amplitudes", which is false for a pure qubit. It now says "The magnet picture breaks: a measurement gives only one of two results, with odds set by amplitudes."
+  - P2 `szegedy-walk.mdx:17` (kid): the Scope's checking cost was missing. "easy setup" is now "easy setup and checking", with two words trimmed elsewhere.
+  - P3 `nand-tree.mdx:16` (kid): after the trim, "the small picture" pointed at nothing. It now says "the lab's small tree".
+  - P3 `triangle-finding.mdx:16` (kid): "checks no group of three at a time" read as "checks no groups". It now says "does not check one group at a time".
 - All 10 Guess answers match their questions.
 - After the fixes: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages. No em dashes in the 10 lessons.
 - Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above. The 2026 preprints cited in triangle-finding were not reopened here.
