@@ -72,6 +72,7 @@ Rules:
 | kadowaki-1998-annealing | Kadowaki and Nishimori | 1998 | Quantum annealing in the transverse Ising model | Physical Review E | Paper | Research | 10.1103/PhysRevE.58.5355 | arXiv:cond-mat/9804280 | https://arxiv.org/abs/cond-mat/9804280 | - |
 | munoz-bauza-2025-annealing | Munoz-Bauza and Lidar | 2025 | Scaling Advantage in Approximate Optimization with Quantum Annealing | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.134.160601 | arXiv:2401.07184 | https://arxiv.org/abs/2401.07184 | - |
 | reichardt-2011-reflections | Reichardt | 2011 | Reflections for quantum query algorithms | SODA | Paper | Research | 10.1137/1.9781611973082.44 | arXiv:1005.1601 | https://arxiv.org/abs/1005.1601 | First arXiv version 2010 |
+| reichardt-2004-distillation | Reichardt | 2005 | Improved magic states distillation for quantum universality | Quantum Information Processing | Paper | Research | 10.1007/s11128-005-7654-8 | arXiv:quant-ph/0411036 | https://arxiv.org/abs/quant-ph/0411036 | First preprint, 4 November 2004 |
 | hoyer-2006-weights | Hoyer, Lee and Spalek | 2006 | Negative weights make adversaries stronger | arXiv | Paper | Research | - | arXiv:quant-ph/0611054 | https://arxiv.org/abs/quant-ph/0611054 | - |
 | childs-2008-universalwalk | Childs | 2008 | Universal computation by quantum walk | arXiv | Paper | Research | - | arXiv:0806.1972 | https://arxiv.org/abs/0806.1972 | - |
 | yamakawa-2022-verifiable | Yamakawa and Zhandry | 2022 | Verifiable Quantum Advantage without Structure | arXiv | Paper | Research | - | arXiv:2204.02063 | https://arxiv.org/abs/2204.02063 | - |
@@ -1797,46 +1798,6 @@ Rules:
 | privacy-amplification | tomamichel-2016-finite | Section 7.3, Randomness Extraction (Leftover Hash Lemma) | https://arxiv.org/abs/1504.00233v5 |
 | privacy-amplification | pirandola-2020-advances | Section IX.B.1, Privacy amplification | https://arxiv.org/abs/1906.01645v1 |
 | authentication | dewolf-notes | Chapter 18, footnote 1 (the authenticated classical channel) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=168 |
-| authentication | portmann-2022-security | Section VII.A, Authentication | https://arxiv.org/abs/2102.00021v2 |
-| authentication | gisin-2002-qkd | Section II.C.4, Error correction, privacy amplification and quantum secret growing | https://arxiv.org/abs/quant-ph/0101098v2 |
-| qkd | scarani-2009-qkd | Section II, The elements of practical QKD | https://arxiv.org/abs/0802.4155v3 |
-| qkd | pirandola-2020-advances | Section V, Experimental DV-QKD protocols | https://arxiv.org/abs/1906.01645v1 |
-| qkd | xu-2020-realistic | Section III, QKD implementation | https://arxiv.org/abs/1903.09051v3 |
-| qkd-hacking | etsi-2018-wp27 | Specific examples (side channels and attacks) | https://www.etsi.org/images/files/ETSIWhitePapers/etsi_wp27_qkd_imp_sec_FINAL.pdf#page=14 |
-| qkd-hacking | xu-2020-realistic | Section IV, Quantum hacking | https://arxiv.org/abs/1903.09051v3 |
-| qkd-hacking | pirandola-2020-advances | Section X, Quantum hacking | https://arxiv.org/abs/1906.01645v1 |
-| decoy-states | xu-2020-realistic | Section V.A, Decoy-state method | https://arxiv.org/abs/1903.09051v3 |
-| decoy-states | pirandola-2020-advances | Section III.C.2, Decoy states | https://arxiv.org/abs/1906.01645v1 |
-| decoy-states | lo-2005-decoy | Full paper: decoy state QKD | https://arxiv.org/abs/quant-ph/0411004v4 |
-| mdi-qkd | xu-2020-realistic | Section VI.B, Measurement-device-independent scheme | https://arxiv.org/abs/1903.09051v3 |
-| mdi-qkd | pirandola-2020-advances | Section IV.G, Measurement device independence (MDI) | https://arxiv.org/abs/1906.01645v1 |
-| mdi-qkd | lo-2012-mdi | Full paper: measurement-device-independent QKD | https://arxiv.org/abs/1109.1473v2 |
-| twin-field | pirandola-2020-advances | Section IV.H, Twin-field QKD | https://arxiv.org/abs/1906.01645v1 |
-| twin-field | lucamarini-2018-twinfield | Full paper: twin-field QKD | https://arxiv.org/abs/1811.06826v1 |
-| twin-field | liu-2023-twinfield | Full paper: twin-field QKD over 1002 km | https://arxiv.org/abs/2303.15795v1 |
-| di-qkd | primaatmaja-2023-diqkd | Full paper: security of DI-QKD, a review | https://quantum-journal.org/papers/q-2023-03-02-932/pdf/ |
-| di-qkd | pirandola-2020-advances | Section IV, Device-independent QKD | https://arxiv.org/abs/1906.01645v1 |
-| di-qkd | nadlinger-2022-diqkd | Full paper: experimental DI-QKD (2022) | https://arxiv.org/abs/2109.14600v2 |
-| cv-qkd | pirandola-2020-advances | Section VII, Continuous-variable QKD | https://arxiv.org/abs/1906.01645v1 |
-| cv-qkd | scarani-2009-qkd | Section V, Continuous-variable protocols | https://arxiv.org/abs/0802.4155v3 |
-| cv-qkd | grosshans-2002-cvqkd | Full paper: CV-QKD with coherent states | https://arxiv.org/abs/quant-ph/0109084v2 |
-| qkd-security-proofs | portmann-2022-security | Section V, Security proofs for QKD | https://arxiv.org/abs/2102.00021v2 |
-| qkd-security-proofs | shor-2000-simple | Full paper: Shor-Preskill simple proof of BB84 | https://arxiv.org/abs/quant-ph/0003004v2 |
-| qkd-security-proofs | xu-2020-realistic | Section II.D.1, GLLP | https://arxiv.org/abs/1903.09051v3 |
-| qkd-standards | etsi-2019-qkd014 | Section 1, Scope (key delivery API) | https://www.etsi.org/deliver/etsi_gs/QKD/001_099/014/01.01.01_60/gs_QKD014v010101p.pdf#page=6 |
-| qkd-standards | etsi-2018-wp27 | Role of ETSI and National Agencies | https://www.etsi.org/images/files/ETSIWhitePapers/etsi_wp27_qkd_imp_sec_FINAL.pdf#page=20 |
-| qkd-vs-pqc | pirandola-2020-advances | Section I, Introduction (QKD versus post-quantum crypto) | https://arxiv.org/abs/1906.01645v1 |
-| qkd-vs-pqc | scarani-2009-qkd | Section VIII.B, QKD versus other solutions | https://arxiv.org/abs/0802.4155v3 |
-| conference-key | murta-2020-conference | Full paper: conference key agreement review | https://arxiv.org/abs/2003.10186v2 |
-| secret-sharing | hillery-1999-sharing | Full paper: quantum secret sharing with GHZ states | https://arxiv.org/abs/quant-ph/9806063v2 |
-| secret-sharing | cleve-1999-sharing | Full paper: how to share a quantum secret | https://arxiv.org/abs/quant-ph/9901025v1 |
-| quantum-money | aaronson-2018-qclec | Section 7.3.1, Wiesner's Quantum Money Scheme | https://www.scottaaronson.com/qclec.pdf#page=57 |
-| quantum-money | broadbent-2015-beyond | Section 3.1, Conjugate Coding (Wiesner money, public-key money) | https://arxiv.org/abs/1510.06120v2 |
-| quantum-money | aaronson-2012-money | Full paper: quantum money from hidden subspaces | https://arxiv.org/abs/1203.4740v3 |
-| unclonable-crypto | aaronson-2009-copyprotection | Full paper: quantum copy-protection and quantum money | https://arxiv.org/abs/1110.5353v1 |
-| unclonable-crypto | broadbent-2019-uncloneable | Full paper: uncloneable quantum encryption | https://arxiv.org/abs/1903.00130v2 |
-| unclonable-crypto | zhandry-2019-lightning | Full paper: quantum lightning | https://arxiv.org/abs/1711.02276v3 |
-| bit-commitment | dewolf-notes | Section 18.4, The impossibility of perfect bit commitment | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=171 |
 | bit-commitment | broadbent-2015-beyond | Section 4.1, Impossibility of Quantum Bit Commitment | https://arxiv.org/abs/1510.06120v2 |
 | bit-commitment | mayers-1997-commitment | Full paper: unconditionally secure bit commitment is impossible | https://arxiv.org/abs/quant-ph/9605044v2 |
 | coin-flipping | broadbent-2015-beyond | Section 3.6, Quantum Protocols for Coin Flipping and Cheat-Sensitive Primitives | https://arxiv.org/abs/1510.06120v2 |
