@@ -19,3 +19,15 @@ For arbitrary B observable M, Tr[(I⊗M)(E⊗id)ρ]=Tr[(E†I⊗M)ρ]=Tr[(I⊗M)
 Column ordering 00,01,10,11; output a00+b11; marginal diagonal (|a|²,|b|²). Fidelity of either to ψ is |a|⁴+|b|⁴; 0/1 inputs 1, +/- 1/2. Trace/norm 1, no other support. Independent matrix-vector and marginal scripts: 4/4, invalid custom menus rejected, Guess No.
 ## Sources and gates
 Barnum, Caves, Fuchs, Jozsa, Schumacher, Noncommuting Mixed States Cannot Be Broadcast (1996 PRL, quant-ph/9511010v1), full argument; Kalev and Hen, No-broadcasting theorem and its classical counterpart (0704.1754v3), proof body; Pati and Braunstein, Quantum no-deleting principle (2000 Nature, quant-ph/9911090v2), inner-product argument. Aaronson lecture 6 PDF p46. Bodies retrieved 200 on date above. Pinned reference picks rows1664–1666. No quantitative hardware/speed claim. Tested scientific scope at all three levels. See group #411 for full logs: no baseline browser defect on this stop; all 3 depths both themes at 4 widths; MathML, keyboard, controls and Guess. Native AT/manual contrast #475, canonical metadata #7, all-reader replay #9 remain open. Scientific scope supported, release HOLD (audit ready for independent review, not lesson PASS).
+
+
+## Follow-up under #519 and #526 (Claude, 2026-12-05)
+
+Candidate: `main` at `c93452b`. Lesson changes since the audited main `0c3830f`: none. Verdict: **PASS**, subject to the observer.
+
+Every ledger row above was read again against the candidate lesson, simulator and test:
+- All six rows stand; the lesson, simulator and test are unchanged since the audited main. No-cloning, broadcasting (both directions, using the fixed-state lemma), no-deleting, no-signalling and the CNOT example are PROVEN in sections A–D above; Barnum et al., Kalev and Hen, and Pati and Braunstein are the matching published proofs.
+
+**Sources.** All references this lesson uses are in the [batch 15 source manifest](../batch-15-sources.md) (aaronson-2018-qclec, barnum-1996-broadcast, pati-2000-deleting, kalev-2008-broadcast): fetched logged out, HTTP 200, version, SHA-256, license and the locations checked. The full `--links` replay is recorded under [#523](../reference-links-523.md); none of its 5 environment-blocked links is used by this lesson.
+
+**Gates on the candidate** (details in the [batch 15 index](../batch-15.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#475).
