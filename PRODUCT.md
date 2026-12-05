@@ -40,6 +40,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 - Batch 10 science audit follow-up: bounded polynomial transformations, fermion signs, energy preparation and estimation, chemistry resource assumptions, thermal states, oracle-specific solver bounds, exact interference support and independent regressions. Independent follow-up closes the learning, block/sparse solver and ODE bounds and establishes regulated scattering under explicit preparation and readout assumptions. The original corrected Liu nonnormal query bound is independently refuted by an exponential oracle lower bound; JLP continuum scaling remains conditional on unproved uniform error estimates. See docs/audits/batch-10.md for the pinned ledger, proofs and source limits.
 
+- noise-limits science correction (#443): Specify noisy random-circuit anticoncentration, fixed noise and noisy search query model; explain optimization signal and readout rounding.
+
 - Batch 09 science audit follow-up: scoped search and walk query models, exact interference support, graph lower bounds, averaged-channel simulation, original experiments and independent regressions. See docs/audits/batch-09.md for the pinned ledger and remaining dependencies.
 
 - no-fast-forwarding science correction (#440): Specify scaled query lower bound and a zero count for whole-period identity evolution; calculate exact X probabilities.
