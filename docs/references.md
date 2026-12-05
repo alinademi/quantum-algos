@@ -12,6 +12,9 @@ Rules:
 - When the free arXiv copy has another title than the journal version, the Note says `arXiv title: "..."`.
 - Never from memory. Ids and metadata come from `python3 scripts/check-ref.py <doi or arXiv id>`; every link was opened and its heading found.
 - `python3 scripts/check-ref.py docs/references.md` checks the ids, titles, years and these rules. Add `--links` to open every link.
+- Approval gate: no lesson, audit or batch is approved until every reference it uses passes these rules on the candidate revision. Run `python3 scripts/check-ref.py docs/references.md --links` and record the actual result; metadata-only or sampled checks are not enough.
+- No unresolved HTTP error (including 403, 404, 429 and server errors), timeout, dead redirect or missing anchor. Retry legitimate access, diagnose scanner or network problems, and replace an inaccessible link with a legal free equivalent. A search snippet or cached metadata does not turn a failed URL into a pass.
+- Local copy: retrieve the body of every reference for review. Commit a copy only where its license allows redistribution; otherwise keep a lawful working copy outside Git and record provenance, version, SHA-256 and the exact locations checked (`docs/audits/README.md`, Reference gate). Never bypass access controls or publish an unauthorized copy.
 
 ## Sources
 

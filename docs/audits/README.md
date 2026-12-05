@@ -15,9 +15,12 @@ not a second issue tracker. No work is certified by this index alone.
 2. State the acceptance criteria and the independent observer's pre-work
    challenge. For a missing prerequisite, source or tool, record the exact
    blocker and next action on the issue. Do not silently expand scope.
-3. Run the audit without modifying lesson or simulator code. A focused repair
-   belongs in a linked issue (or an explicitly scoped remediation ticket).
-   Preserve the original ledger and publish a new dated correction or follow-up.
+3. Run the audit without modifying lesson or simulator code in the audit
+   change itself. Make each repair surgically on its own issue branch (or an
+   explicitly scoped remediation ticket), then verify it in the audit. The
+   audit stays open until every repair is merged and verified; creating a
+   ticket is not enough. Preserve the original ledger and publish a new dated
+   correction or follow-up.
 4. New lessons use the same standard before their builder can request review.
    Do not create a separate duplicate audit ticket for a proof already required
    by a build ticket; an independent observer must actually check that evidence.
@@ -96,6 +99,34 @@ Statuses describe evidence, not confidence:
   transformation and license/access limits. Never invent or copy restricted
   data; if unavailable, mark the precise evidence gap.
 
+### Reference gate and local source copies (#519)
+
+No lesson, audit, proof follow-up or batch is approved until every reference
+it uses passes this gate on the candidate revision. A genuinely unresolved
+access or HTTP failure is recorded as blocked, not approved.
+
+- Scope: every reference the work uses, including registry rows, Learn more
+  picks, inline lesson citations, data sources and proof dependencies.
+- Open each exact reader-facing URL while logged out. Check that it is free
+  to read (no payment, subscription or login), that it shows the stated
+  content at the stated section or page, and that the registry metadata
+  matches the source. Run `python3 scripts/check-ref.py docs/references.md
+  --links` and record the actual output; metadata-only or sampled checks do
+  not count. No unresolved HTTP error (including 403, 404, 429 and server
+  errors), timeout, dead redirect or missing anchor. Retry legitimate access,
+  diagnose scanner and network problems, and replace an inaccessible link with
+  a legal free equivalent. A search snippet or cached metadata never turns a
+  failed URL into a pass.
+- Retrieve every reference body locally for independent checking. Commit a
+  copy only where its license allows redistribution (for example public
+  domain or CC BY), under `docs/audits/sources/<issue>/`. Otherwise keep a
+  lawfully obtained working copy outside Git. Either way, record a source
+  manifest in the audit report with, per reference: registry key, exact URL
+  opened, version (arXiv version, edition or DOI), date retrieved, SHA-256 of
+  the local body, license or redistribution status, HTTP result and the exact
+  locations checked. Never bypass access controls, publish an unauthorized
+  copy or claim an unavailable body was checked.
+
 ### Simulation, pedagogy and verification
 
 - Given the stated legal input domain, independently calculate expected
@@ -127,8 +158,8 @@ Statuses describe evidence, not confidence:
 
 | Work | Required deliverable and acceptance |
 |---|---|
-| **Audit existing stop** | A complete pinned claim ledger, independent derivations/body evidence, lab/test/reading-level checks, severity and exact proposed repairs. Write `docs/audits/stops/<id>.md` (or the exact assigned existing report) with reproducible evidence, verdict and limits. Link a new scoped issue for each confirmed distinct actionable defect or required unresolved gate. The audit task can be complete once its evidence and handoffs are verified; the lesson itself is not PASS unless all required gates pass. |
-| **Repair or proof follow-up** | Reproduce the exact finding on current main or prove why stale. Resolve the named claim with proof/counterexample, source or red-green regression as appropriate; update only affected files and the existing evidence record, preserving history. Re-run affected gates and link commit. If not resolvable, record missing evidence and keep the required work blocked. |
+| **Audit existing stop** | A complete pinned claim ledger, independent derivations/body evidence, lab/test/reading-level checks, severity and exact proposed repairs. Write `docs/audits/stops/<id>.md` (or the exact assigned existing report) with reproducible evidence, verdict and limits. Fix each confirmed defect surgically on its own issue branch, or coordinate its verified repair, and verify it on the candidate. The audit is complete only when the whole lesson meets every requirement, including the reference gate; a verified handoff is progress, not completion. If genuinely blocked, the audit stays blocked with the exact missing proof or evidence, attempts and next action. |
+| **Repair or proof follow-up** | Reproduce the exact finding on current main or prove why stale. Resolve the named claim with proof/counterexample, source or red-green regression as appropriate; update only affected files and the existing evidence record, preserving history. Re-run affected gates and link commit. If not resolvable, record missing evidence, attempts and next action, and keep the required work and its parent audit blocked. |
 | **Build planned stop** | Required Needs built or verified explicit bridges accepted by owner; implement the curriculum Scope and lesson kit, independent math/source evidence, honest lab and computed Guess with independent tests, referenced free sources, accessibility and full applicable gates. Update PRODUCT.md and registry; independent review must check proof ledger and actual changes. |
 | **Source/access or release verification** | Execute the named check on the pinned current revision and report exact coverage, outputs and failures. Resolve or issue-link confirmed defects, record access blockers, and never claim a different revision or an automated subset proves all gates. |
 | **Research (not asserted lesson theorem)** | Precisely formulate the research question and dependencies. Deliver a valid derivation, counterexample or well-supported unresolved result, with primary body references. No obligation to solve a genuinely open theorem; no speculative claims added to lessons. |
@@ -136,12 +167,33 @@ Statuses describe evidence, not confidence:
 Report P1/P2/P3 as in AGENTS.md; the issue priority is a separate scheduling
 decision. The independent observer challenges assumptions and test plan before
 work, then checks actual derivations, sources, code/diff and results before
-publication. A report must identify the audited commit and the correction
+publication. The observer must not PASS an incomplete audit: no PASS based on
+report quality, linked fixes, partial science or unverified gates; return
+FAIL (in-progress) or blocked instead. The review gate workflow only checks
+for a `Review: <who>, PASS` comment, so that comment must follow this
+standard. A report must identify the audited commit and the correction
 commit(s) when known. Never self-approve. Reference issue numbers in surgical
 commits, update the issue with the evidence location, and close only when its
 own acceptance criteria are verified on main. Return to blocked or in-progress
-if a required gate fails. A closed audit task with linked open findings is not
-a closed scientific finding.
+if a required gate fails. An audit, proof follow-up or batch never closes as
+completed while a required finding, proof, gate or reference check is open; it
+stays in progress or blocked. A batch closes only when every lesson in it
+meets this standard.
+
+## Re-verification under #519 (2026-12-05)
+
+The rules above replace the earlier permission to complete an audit after
+verified handoffs. Audits reviewed before this change keep their evidence and
+review comments as history; none is promoted, demoted or rewritten here.
+These need re-verification before they count as complete under the new rule:
+
+| Audit | Why it is incomplete under #519 |
+|---|---|
+| Every audit before 2026-12-05 | No source manifest with local bodies and checksums, and no recorded full `--links` replay on its candidate. |
+| Batches 01–12 (reviews #445–#468 closed) | Certification tickets #330, #332–#339 and #341–#343 are still blocked on recorded gates (manual and native accessibility, historical source bodies and others). |
+| Batch 13 (#409 closed; #512 closed) | Open #429 and #432. Closed proof follow-ups with UNRESOLVED parts: #430 (Raz–Tal Theorem 7.4 source body not obtained, no follow-up ticket yet) and #434 (#520, #521). |
+| Batches 14–20 (#410–#416, observer scoped PASS) | Open linked gates, including #437, #441 (14); #475, #476 (15); #485, #487 (16); #496 (17); #502 (18); #510 (19); #513, #514, #516 (20). Do not close them until every lesson passes. |
+| Batches 21–22 (#417, #418) | Not yet reviewed; the new rule applies from the start. |
 
 ## Historical coverage index
 
