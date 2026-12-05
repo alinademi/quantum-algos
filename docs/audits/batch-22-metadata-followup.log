@@ -1,0 +1,95 @@
+ARXIV abanin-2025-echoes {'year': '2025', 'title': 'Constructive interference at the edge of quantum ergodic dynamics', 'venue': 'arXiv', 'authors': 'Abanin et al.'}
+DOI abanin-2025-echoes {'year': '2025', 'authors': 'Google Quantum AI and Collaborators et al.', 'title': 'Observation of constructive interference at the edge of quantum ergodicity', 'venue': 'Nature'}
+DOI arute-2019-sycamore {'year': '2019', 'authors': 'Arute et al.', 'title': 'Quantum supremacy using a programmable superconducting processor', 'venue': 'Nature'}
+ARXIV bluvstein-2023-logical {'year': '2023', 'title': 'Logical quantum processor based on reconfigurable atom arrays', 'venue': 'arXiv', 'authors': 'Bluvstein et al.'}
+DOI bluvstein-2023-logical {'year': '2023', 'authors': 'Bluvstein et al.', 'title': 'Logical quantum processor based on reconfigurable atom arrays', 'venue': 'Nature'}
+ARXIV bravyi-2024-gross {'year': '2023', 'title': 'High-threshold and low-overhead fault-tolerant quantum memory', 'venue': 'arXiv', 'authors': 'Bravyi et al.'}
+DOI bravyi-2024-gross {'year': '2024', 'authors': 'Bravyi et al.', 'title': 'High-threshold and low-overhead fault-tolerant quantum memory', 'venue': 'Nature'}
+ARXIV breuckmann-2021-ldpc {'year': '2021', 'title': 'Quantum Low-Density Parity-Check Codes', 'venue': 'arXiv', 'authors': 'Breuckmann and Eberhardt'}
+DOI breuckmann-2021-ldpc {'year': '2021', 'authors': 'Breuckmann and Eberhardt', 'title': 'Quantum Low-Density Parity-Check Codes', 'venue': 'PRX Quantum'}
+ARXIV cai-2023-mitigation {'year': '2022', 'title': 'Quantum Error Mitigation', 'venue': 'arXiv', 'authors': 'Cai et al.'}
+DOI cai-2023-mitigation {'year': '2023', 'authors': 'Cai et al.', 'title': 'Quantum error mitigation', 'venue': 'Reviews of Modern Physics'}
+ARXIV czarnik-2021-cdr {'year': '2020', 'title': 'Error mitigation with Clifford quantum-circuit data', 'venue': 'arXiv', 'authors': 'Czarnik et al.'}
+DOI czarnik-2021-cdr {'year': '2021', 'authors': 'Czarnik et al.', 'title': 'Error mitigation with Clifford quantum-circuit data', 'venue': 'Quantum'}
+ARXIV dewolf-notes {'year': '2019', 'title': 'Quantum Computing: Lecture Notes', 'venue': 'arXiv', 'authors': 'de Wolf'}
+ARXIV google-2024-threshold {'year': '2024', 'title': 'Quantum error correction below the surface code threshold', 'venue': 'arXiv', 'authors': 'Acharya et al.'}
+DOI google-2024-threshold {'year': '2024', 'authors': 'Google Quantum AI and Collaborators et al.', 'title': 'Quantum error correction below the surface code threshold', 'venue': 'Nature'}
+ARXIV harrow-2017-supremacy {'year': '2018', 'title': 'Quantum Computational Supremacy', 'venue': 'arXiv', 'authors': 'Harrow and Montanaro'}
+DOI harrow-2017-supremacy {'year': '2017', 'authors': 'Harrow and Montanaro', 'title': 'Quantum computational supremacy', 'venue': 'Nature'}
+ARXIV huggins-2021-virtual {'year': '2020', 'title': 'Virtual Distillation for Quantum Error Mitigation', 'venue': 'arXiv', 'authors': 'Huggins et al.'}
+DOI huggins-2021-virtual {'year': '2021', 'authors': 'Huggins et al.', 'title': 'Virtual Distillation for Quantum Error Mitigation', 'venue': 'Physical Review X'}
+DOI kim-2023-utility {'year': '2023', 'authors': 'Kim et al.', 'title': 'Evidence for the utility of quantum computing before fault tolerance', 'venue': 'Nature'}
+ARXIV krantz-2019-guide {'year': '2019', 'title': "A Quantum Engineer's Guide to Superconducting Qubits", 'venue': 'arXiv', 'authors': 'Krantz et al.'}
+DOI krantz-2019-guide {'year': '2019', 'authors': 'Krantz et al.', 'title': "A quantum engineer's guide to superconducting qubits", 'venue': 'Applied Physics Reviews'}
+ARXIV larose-2024-history {'year': '2024', 'title': 'A brief history of quantum vs classical computational advantage', 'venue': 'arXiv', 'authors': 'LaRose'}
+ARXIV morvan-2024-rcs {'year': '2023', 'title': 'Phase transition in Random Circuit Sampling', 'venue': 'arXiv', 'authors': 'Morvan et al.'}
+DOI morvan-2024-rcs {'year': '2024', 'authors': 'Morvan et al.', 'title': 'Phase transitions in random circuit sampling', 'venue': 'Nature'}
+ARXIV pan-2022-sycamore {'year': '2021', 'title': 'Solving the sampling problem of the Sycamore quantum circuits', 'venue': 'arXiv', 'authors': 'Pan, Chen and Zhang'}
+DOI pan-2022-sycamore {'year': '2022', 'authors': 'Pan, Chen and Zhang', 'title': 'Solving the Sampling Problem of the Sycamore Quantum Circuits', 'venue': 'Physical Review Letters'}
+ARXIV preskill-2012-crossroads {'year': '2012', 'title': 'Quantum computing and the entanglement frontier', 'venue': 'arXiv', 'authors': 'Preskill'}
+ARXIV quek-2024-limits {'year': '2022', 'title': 'Exponentially tighter bounds on limitations of quantum error mitigation', 'venue': 'arXiv', 'authors': 'Quek et al.'}
+DOI quek-2024-limits {'year': '2024', 'authors': 'Quek et al.', 'title': 'Exponentially tighter bounds on limitations of quantum error mitigation', 'venue': 'Nature Physics'}
+ARXIV sedrakyan-2026-rcs {'year': '2026', 'title': 'Quantum computational advantage in random-circuit sampling on IBM superconducting quantum computers', 'venue': 'arXiv', 'authors': 'Sedrakyan et al.'}
+ARXIV takagi-2022-limits {'year': '2021', 'title': 'Fundamental limits of quantum error mitigation', 'venue': 'arXiv', 'authors': 'Takagi et al.'}
+DOI takagi-2022-limits {'year': '2022', 'authors': 'Takagi et al.', 'title': 'Fundamental limits of quantum error mitigation', 'venue': 'npj Quantum Information'}
+ARXIV temme-2017-mitigation {'year': '2016', 'title': 'Error mitigation for short-depth quantum circuits', 'venue': 'arXiv', 'authors': 'Temme, Bravyi and Gambetta'}
+DOI temme-2017-mitigation {'year': '2017', 'authors': 'Temme, Bravyi and Gambetta', 'title': 'Error Mitigation for Short-Depth Quantum Circuits', 'venue': 'Physical Review Letters'}
+ARXIV tindall-2024-kicked {'year': '2023', 'title': "Efficient tensor network simulation of IBM's Eagle kicked Ising experiment", 'venue': 'arXiv', 'authors': 'Tindall et al.'}
+DOI tindall-2024-kicked {'year': '2024', 'authors': 'Tindall et al.', 'title': 'Efficient Tensor Network Simulation of IBM’s Eagle Kicked Ising Experiment', 'venue': 'PRX Quantum'}
+ARXIV vandenberg-2023-pec {'year': '2022', 'title': 'Probabilistic error cancellation with sparse Pauli-Lindblad models on noisy quantum processors', 'venue': 'arXiv', 'authors': 'van den Berg et al.'}
+DOI vandenberg-2023-pec {'year': '2023', 'authors': 'van den Berg et al.', 'title': 'Probabilistic error cancellation with sparse Pauli–Lindblad models on noisy quantum processors', 'venue': 'Nature Physics'}
+ARXIV viola-1999-decoupling {'year': '1998', 'title': 'Dynamical Decoupling of Open Quantum Systems', 'venue': 'arXiv', 'authors': 'Viola, Knill and Lloyd'}
+DOI viola-1999-decoupling {'year': '1999', 'authors': 'Viola, Knill and Lloyd', 'title': 'Dynamical Decoupling of Open Quantum Systems', 'venue': 'Physical Review Letters'}
+ARXIV wallman-2016-twirling {'year': '2015', 'title': 'Noise tailoring for scalable quantum computation via randomized compiling', 'venue': 'arXiv', 'authors': 'Wallman and Emerson'}
+DOI wallman-2016-twirling {'year': '2016', 'authors': 'Wallman and Emerson', 'title': 'Noise tailoring for scalable quantum computation via randomized compiling', 'venue': 'Physical Review A'}
+ARXIV zhao-2024-leapfrogging {'year': '2024', 'title': 'Leapfrogging Sycamore: Harnessing 1432 GPUs for 7$\\times$ Faster Quantum Random Circuit Sampling', 'venue': 'arXiv', 'authors': 'Zhao et al.'}
+DOI zhao-2024-leapfrogging {'year': '2024', 'authors': 'Zhao et al.', 'title': 'Leapfrogging Sycamore: harnessing 1432 GPUs for 7× faster quantum random circuit sampling', 'venue': 'National Science Review'}
+ARXIV dasu-2026-logical {'year': '2026', 'title': 'Computing with many encoded logical qubits beyond break-even', 'venue': 'arXiv', 'authors': 'Dasu et al.'}
+ARXIV lavasani-2026-color {'year': '2026', 'title': 'Quantum error correction well below the color code threshold', 'venue': 'arXiv', 'authors': 'Lavasani et al.'}
+ARXIV paetznick-2024-logical {'year': '2024', 'title': 'Demonstration of logical qubits and repeated error correction with better-than-physical error rates', 'venue': 'arXiv', 'authors': 'Paetznick et al.'}
+ARXIV reichardt-2024-neutral {'year': '2024', 'title': 'Fault-tolerant quantum computation with a neutral atom processor', 'venue': 'arXiv', 'authors': 'Reichardt et al.'}
+ARXIV li-2017-zne {'year': '2016', 'title': 'Efficient variational quantum simulator incorporating active error minimisation', 'venue': 'arXiv', 'authors': 'Li and Benjamin'}
+DOI li-2017-zne {'year': '2017', 'authors': 'Li and Benjamin', 'title': 'Efficient Variational Quantum Simulator Incorporating Active Error Minimization', 'venue': 'Physical Review X'}
+ARXIV motzoi-2009-drag {'year': '2009', 'title': 'Simple pulses for elimination of leakage in weakly nonlinear qubits', 'venue': 'arXiv', 'authors': 'Motzoi et al.'}
+DOI motzoi-2009-drag {'year': '2009', 'authors': 'Motzoi et al.', 'title': 'Simple Pulses for Elimination of Leakage in Weakly Nonlinear Qubits', 'venue': 'Physical Review Letters'}
+ARXIV cywinski-2008-filter {'year': '2007', 'title': 'How to Enhance Dephasing Time in Superconducting Qubits', 'venue': 'arXiv', 'authors': 'Cywinski et al.'}
+DOI cywinski-2008-filter {'year': '2008', 'authors': 'Cywiński et al.', 'title': 'How to enhance dephasing time in superconducting qubits', 'venue': 'Physical Review B'}
+ARXIV ezzell-2023-dd {'year': '2022', 'title': 'Dynamical decoupling for superconducting qubits: a performance survey', 'venue': 'arXiv', 'authors': 'Ezzell et al.'}
+DOI ezzell-2023-dd {'year': '2023', 'authors': 'Ezzell et al.', 'title': 'Dynamical decoupling for superconducting qubits: A performance survey', 'venue': 'Physical Review Applied'}
+ARXIV postler-2022-ft {'year': '2021', 'title': 'Demonstration of fault-tolerant universal quantum gate operations', 'venue': 'arXiv', 'authors': 'Postler et al.'}
+DOI postler-2022-ft {'year': '2022', 'authors': 'Postler et al.', 'title': 'Demonstration of fault-tolerant universal quantum gate operations', 'venue': 'Nature'}
+DOI hahn-1950-echoes {'year': '1950', 'authors': 'Hahn', 'title': 'Spin Echoes', 'venue': 'Physical Review'}
+DOI carr-1954-purcell {'year': '1954', 'authors': 'Carr and Purcell', 'title': 'Effects of Diffusion on Free Precession in Nuclear Magnetic Resonance Experiments', 'venue': 'Physical Review'}
+ARXIV endo-2018-practical {'year': '2017', 'title': 'Practical Quantum Error Mitigation for Near-Future Applications', 'venue': 'arXiv', 'authors': 'Endo, Benjamin and Li'}
+DOI endo-2018-practical {'year': '2018', 'authors': 'Endo, Benjamin and Li', 'title': 'Practical Quantum Error Mitigation for Near-Future Applications', 'venue': 'Physical Review X'}
+ARXIV kandala-2019-mitigation {'year': '2018', 'title': 'Extending the computational reach of a noisy superconducting quantum processor', 'venue': 'arXiv', 'authors': 'Kandala et al.'}
+DOI kandala-2019-mitigation {'year': '2019', 'authors': 'Kandala et al.', 'title': 'Error mitigation extends the computational reach of a noisy quantum processor', 'venue': 'Nature'}
+ARXIV giurgica-tiron-2020-zne {'year': '2020', 'title': 'Digital zero noise extrapolation for quantum error mitigation', 'venue': 'arXiv', 'authors': 'Giurgica-Tiron et al.'}
+DOI giurgica-tiron-2020-zne {'year': '2020', 'authors': 'Giurgica-Tiron et al.', 'title': 'Digital zero noise extrapolation for quantum error mitigation', 'venue': '2020 IEEE International Conference on Quantum Computing and Engineering (QCE)'}
+ARXIV dankert-2009-twirl {'year': '2006', 'title': 'Exact and Approximate Unitary 2-Designs: Constructions and Applications', 'venue': 'arXiv', 'authors': 'Dankert et al.'}
+DOI dankert-2009-twirl {'year': '2009', 'authors': 'Dankert et al.', 'title': 'Exact and approximate unitary 2-designs and their application to fidelity estimation', 'venue': 'Physical Review A'}
+ARXIV hashim-2021-rc {'year': '2020', 'title': 'Randomized compiling for scalable quantum computing on a noisy superconducting quantum processor', 'venue': 'arXiv', 'authors': 'Hashim et al.'}
+DOI hashim-2021-rc {'year': '2021', 'authors': 'Hashim et al.', 'title': 'Randomized Compiling for Scalable Quantum Computing on a Noisy Superconducting Quantum Processor', 'venue': 'Physical Review X'}
+ARXIV mcardle-2019-sv {'year': '2018', 'title': 'Error-mitigated digital quantum simulation', 'venue': 'arXiv', 'authors': 'McArdle, Yuan and Benjamin'}
+DOI mcardle-2019-sv {'year': '2019', 'authors': 'McArdle, Yuan and Benjamin', 'title': 'Error-Mitigated Digital Quantum Simulation', 'venue': 'Physical Review Letters'}
+ARXIV bonet-monroig-2018-sv {'year': '2018', 'title': 'Low-cost error mitigation by symmetry verification', 'venue': 'arXiv', 'authors': 'Bonet-Monroig et al.'}
+DOI bonet-monroig-2018-sv {'year': '2018', 'authors': 'Bonet-Monroig et al.', 'title': 'Low-cost error mitigation by symmetry verification', 'venue': 'Physical Review A'}
+ARXIV koczor-2021-esd {'year': '2020', 'title': 'Exponential Error Suppression for Near-Term Quantum Devices', 'venue': 'arXiv', 'authors': 'Koczor'}
+DOI koczor-2021-esd {'year': '2021', 'authors': 'Koczor', 'title': 'Exponential Error Suppression for Near-Term Quantum Devices', 'venue': 'Physical Review X'}
+ARXIV ghosh-2012-surface {'year': '2012', 'title': 'Surface code with decoherence: An analysis of three superconducting architectures', 'venue': 'arXiv', 'authors': 'Ghosh, Fowler and Geller'}
+DOI ghosh-2012-surface {'year': '2012', 'authors': 'Ghosh, Fowler and Geller', 'title': 'Surface code with decoherence: An analysis of three superconducting architectures', 'venue': 'Physical Review A'}
+ARXIV bravyi-2010-tradeoffs {'year': '2009', 'title': 'Tradeoffs for reliable quantum information storage in 2D systems', 'venue': 'arXiv', 'authors': 'Bravyi, Poulin and Terhal'}
+DOI bravyi-2010-tradeoffs {'year': '2010', 'authors': 'Bravyi, Poulin and Terhal', 'title': 'Tradeoffs for Reliable Quantum Information Storage in 2D Systems', 'venue': 'Physical Review Letters'}
+ARXIV tillich-2014-hgp {'year': '2009', 'title': 'Quantum LDPC codes with positive rate and minimum distance proportional to n^{1/2}', 'venue': 'arXiv', 'authors': 'Tillich and Zemor'}
+DOI tillich-2014-hgp {'year': '2014', 'authors': 'Tillich and Zemor', 'title': 'Quantum LDPC Codes With Positive Rate and Minimum Distance Proportional to the Square Root of the Blocklength', 'venue': 'IEEE Transactions on Information Theory'}
+ARXIV rowshan-2026-bb-distance {'year': '2026', 'title': 'Logical Operator Decomposition for Distance Analysis of Bivariate Bicycle Codes', 'venue': 'arXiv', 'authors': 'Rowshan and Devitt'}
+ARXIV wang-2025-low-overhead {'year': '2025', 'title': 'Demonstration of low-overhead quantum error correction codes', 'venue': 'arXiv', 'authors': 'Wang et al.'}
+ARXIV panteleev-2022-good {'year': '2021', 'title': 'Asymptotically Good Quantum and Locally Testable Classical LDPC Codes', 'venue': 'arXiv', 'authors': 'Panteleev and Kalachev'}
+DOI panteleev-2022-good {'year': '2022', 'authors': 'Panteleev and Kalachev', 'title': 'Asymptotically good Quantum and locally testable classical LDPC codes', 'venue': 'Proceedings of the 54th Annual ACM SIGACT Symposium on Theory of Computing'}
+ARXIV perlin-2026-ft {'year': '2026', 'title': 'Fault-tolerant execution of error-corrected quantum algorithms', 'venue': 'arXiv', 'authors': 'Perlin et al.'}
+DOI perlin-2026-ft {'year': '2026', 'authors': 'Perlin et al.', 'title': 'Fault-Tolerant Execution of Error-Corrected Quantum Algorithms', 'venue': 'Physical Review X'}
+ARXIV he-2025-iceberg {'year': '2024', 'title': 'Performance of Quantum Approximate Optimization with Quantum Error Detection', 'venue': 'arXiv', 'authors': 'He et al.'}
+DOI he-2025-iceberg {'year': '2025', 'authors': 'He et al.', 'title': 'Performance of quantum approximate optimization with quantum error detection', 'venue': 'Communications Physics'}
+ARXIV yoder-2025-gross {'year': '2025', 'title': 'Tour de gross: A modular quantum computer based on bivariate bicycle codes', 'venue': 'arXiv', 'authors': 'Yoder et al.'}
+OK      10.1007/BF02126799 | 1988 | Lubotzky, Phillips and Sarnak | Ramanujan graphs | Combinatorica
+OK      arXiv:1501.04592 | 2015 | Cleve et al. | Near-linear constructions of exact unitary 2-designs | arXiv

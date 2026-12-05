@@ -54,3 +54,14 @@ Pre-work observer challenged precise theorem assumptions, independent proofs and
 3. Finish all candidate claim-level primary-source metadata and proof ledger rows marked unresolved, complete the canonical global reference check without HTTP error or timeout, manual contrast and native AT.
 4. Recheck corrections/CI on exact eligible candidate and obtain independent PASS; only then merge fixes, verify on current main, promote evidence and close issues. No approved lesson or batch at present.
 
+
+## Owner-directed proof follow-up (2026-12-05)
+
+Corrected candidate [c24869c](https://github.com/alinademi/quantum-algos/commit/c24869cab39b468f97d213cdd45313e10a835357), exact tree `579189f2c90f5677a875a005e3109e4a933e9242`. Updated source registry, precise Panteleev–Kalachev attribution, Quek system/physical width/routing qualifiers, and Dasu device capacity versus code data. This supplements rather than erases the earlier failed-review record.
+
+- [Proof follow-up Q1b/Q1c/Q5a/Q8a/Q8b](batch-22-proof-followup.md): two explicit 10-fault gross-code witnesses, independent exact Clifford construction and Fano argument including auxiliaries and routing, LPS family and spectral implication from the precisely named arithmetic result (not an independent proof of that imported deep arithmetic estimate, under main #526), elementary estimator/entropy inequalities. Full universal threshold theorem is not asserted as a lesson-added construction.
+- [Replay script](batch-22-witnesses.py) and [output](batch-22-witnesses.log): both ten-fault witnesses verified with exact binary propagation and explicit anticommuting normalizers. Observer independently reproduced the first and found the second.
+- [Claim/source crosswalk](batch-22-claim-followup.md), [114-URL / 58-key manifest](batch-22-source-followup.json), [95 official metadata records](batch-22-metadata-followup.log), [re-fetch script](batch-22-verify-followup.py): all scoped GET statuses 200, all local body hashes verified; no metadata mismatch in 93 original and two new official records. Source body and theorem locations stated; not a repository-wide reference-check pass.
+- [Exact candidate numerical log](batch-22-numeric-followup.log): 664 menu settings plus 10 Guess checks, exit 0. Exact tree npm test exit 0 (3273 pass, 0 fail). Final build/typecheck and global reference check pending at this snapshot; earlier run results above are historical. No main changes, no coverage promotion.
+- Manual contrast/native AT deferred explicitly by owner for this follow-up. Prior automated browser results above are not asserted to be an exact-tree manual check. Independent observer passed the previously outstanding Q1b/Q1c/Q8a proof steps, conditional on the reported deep arithmetic input. Full independent final review and canonical global reference checker remain explicit gates; no self-approval or merge.
+
