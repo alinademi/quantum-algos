@@ -674,4 +674,6 @@ Stops: universal, pauli-strings, pauli-rotations, clifford-group, clifford-t, ci
 - Every kid level gives a picture and says where it breaks.
 - All 11 Guess answers match their questions (universal's second lab reuses the solovay-kitaev Guess).
 - `node --test` on the 10 lesson test files and the shared gate-lab-basic tests: 86 passed, 0 failed. No em dashes in the 10 lessons.
-- Verdict: PASS for the scoped science of these 10 stops. No defect found. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+- Fable observer found one gap this review missed; fixed on this branch: P2 `native-gates.mdx:19`: the Scope lists connectivity, but the kid level never said which pieces may connect. It now adds "Each workshop can also join only certain pairs of pieces, so the plan must fit its layout."
+- After the fix: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; the built page shows the new sentence.
+- Verdict: PASS for the scoped science of these 10 stops after the fix. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
