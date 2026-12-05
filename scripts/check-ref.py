@@ -285,15 +285,19 @@ def check_picks(md, keys, open_links, path_of_md):
     if open_links: problems += check_links(table(md, 'Learn more'))
     return problems
 
-def pdf_page_text(filename, page):
-    """Extract a PDF page, using OCR only when its text layer is empty."""
+def pdf_page_text(filename, page, ocr=False):
+    """Extract a PDF page, using OCR when its text layer is empty or when asked.
+
+    A scanned reprint can carry a text layer with only its running header, so
+    with ocr=True the OCR text is added to the text layer."""
     import tempfile
     result = subprocess.run(['pdftotext', '-f', page, '-l', page, filename, '-'],
                             capture_output=True, text=True, timeout=60)
     if result.returncode:
         raise ValueError(f'PDF has no readable page {page}')
-    if norm(result.stdout).strip():
-        return result.stdout
+    layer = result.stdout
+    if norm(layer).strip() and not ocr:
+        return layer
     with tempfile.TemporaryDirectory() as tmp:
         image = str(Path(tmp) / 'page')
         subprocess.run(['pdftoppm', '-f', page, '-l', page, '-r', '200', '-png',
@@ -303,7 +307,7 @@ def pdf_page_text(filename, page):
                                 check=True, capture_output=True, text=True, timeout=60)
     if not norm(result.stdout).strip():
         raise ValueError(f'PDF page {page} contains no readable OCR text')
-    return result.stdout
+    return (layer.strip() + '\n' if norm(layer).strip() else '') + result.stdout
 
 
 def check_links(picks):
@@ -322,14 +326,17 @@ def check_links(picks):
         if page:
             if body[:4] != b'%PDF':
                 problems.append(f'{where}: page fragment points to a non-PDF'); continue
+            words = norm(p['part'].split(',', 1)[-1]).split()
+            shown = lambda text: sum(w in norm(text) for w in words) >= 0.6 * len(words)
             with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
                 f.write(body); f.flush()
                 try:
                     page_text = pdf_page_text(f.name, page[1])
+                    if words and not shown(page_text):
+                        page_text = pdf_page_text(f.name, page[1], ocr=True)
                 except (OSError, ValueError, subprocess.SubprocessError) as e:
                     problems.append(f'{where}: could not verify PDF page {page[1]} ({e})'); continue
-            words = norm(p['part'].split(',', 1)[-1]).split()
-            if words and sum(w in norm(page_text) for w in words) < 0.6 * len(words): problems.append(f'{where}: page {page[1]} does not show "{p["part"]}"')
+            if words and not shown(page_text): problems.append(f'{where}: page {page[1]} does not show "{p["part"]}"')
         elif frag:
             anchor = re.escape(urllib.parse.unquote(frag)).encode()
             if not re.search(rb'\b(?:id|name)\s*=\s*(["\'])' + anchor + rb'\1', body):
