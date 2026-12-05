@@ -11,3 +11,7 @@ Pinned `9900a05529e32cf134fd66b57f45181ec5eb1f60`; checked 2026-12-04 Pacific. C
 All finite geometry and 12 gate settings (9 diagonal numeric plus H algebra) verified; Guess d5 uniform S sends state out. The full general-geometry, BK hierarchy and 3D construction proof obligations are explicitly unresolved, so no approval even though finite lab works. No native screen-reader complete; see batch report.
 
 **Observer correction:** words of C\C⊥ specify nontrivial pure-X or pure-Z logical Pauli supports; a mixed Pauli is a pair of words. Corrected engineer text.
+
+## 2026-12-05 proof and source follow-up
+
+[Independent proof reconstruction and remaining obligations](https://github.com/alinademi/quantum-algos/blob/e70dda085fdb34d2232638e2ae961e865c890ace/docs/audits/batch-21-proof-followup.md). Exact repaired candidate [82f5e83](https://github.com/alinademi/quantum-algos/commit/82f5e839171e778e3b55075a9a00212376bca694). P5 reconstructs the full Bravyi–König geometric partition and commutator proof; P7 gives signed-phase geometry and gauge algebra. General hexagonal metric/distance, 3D gauge-center/dimension/check-weight and noisy decoder proofs still unresolved. The original ledger remains as historical evidence. No approval while any required gate is unresolved.
