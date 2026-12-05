@@ -22,6 +22,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Batch 21 repair (#522): tighten fault-model assumptions, reference access, code-distance and gate claims, and fix mobile math/table overflow. Evidence and unresolved gates are tracked in #417.
+
 - Scientific audit coverage (docs/audits/coverage.json) inventories each built stop against historical evidence or its assigned issue. CI detects invalid coverage and changed tracked inputs; historical and queued changes require review, and reviewed evidence must be refreshed after independent review or explicitly handed off. Fingerprints are not scientific or release certification.
 
 - Quantum thermodynamics (#398): all reading levels and the lab distinguish an ideal reset heat bound from finite-bath erasure, and state when a retained copy changes the bound. The existing independent-bit calculator is unchanged. Exact heat-entropy identity, counterexample and source follow-up are in docs/audits/seams-information.md.
