@@ -168,6 +168,8 @@ Ranges below refer to the pinned curriculum, not future shifted line numbers.
 | [Batch 12](batch-12.md) | 246–258, 264–270 | 18/20 PASS, two historical original-body access gates remain; full registry replay and native Orca scope passed |
 | [Batch 13](batch-13.md) | 271–280 | 10 stop reports independently reviewed (#409); repairs #426, #427, #428, #431, #435; open proof, source and access gates #429, #430, #432, #433, #434 |
 
+| [Batch 21](batch-21.md) | 494–496, 501–507 | #417: NOT APPROVED; proof ledgers, repair #522, unresolved theorem and release gates |
+
 Additional starting evidence: [older adversarial audit](../adversarial-science-audit-2026-11-30.md),
 [core independent proof audit](../independent-proof-audit.md),
 [gates verification](../research/gates-verification.md),
