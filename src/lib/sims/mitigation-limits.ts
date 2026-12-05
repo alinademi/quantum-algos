@@ -1,6 +1,6 @@
 // Cost of mitigation by size. Toy: n qubits, D layers, after every qubit in every layer a local depolarizing channel
 // D_eps(rho) = (1 - eps) rho + eps tr(rho) I/2, as in Takagi et al. 2022 (Fig. 4). Its Pauli fidelity is f = 1 - eps.
-// Probabilistic error cancellation inverts each noisy layer separately (layers that cannot be merged).
+// Probabilistic error cancellation inverts each noisy layer separately (a separate-layer inversion scheme).
 // One qubit: the channel is the Pauli mixture with weights p_I = (1 + 3f)/4 and p_X = p_Y = p_Z = (1 - f)/4.
 // Its inverse has Pauli eigenvalues 1/f, so weights q_I = (1 + 3/f)/4, q_P = (1 - 1/f)/4, and cost
 // gamma_1 = q_I + 3|q_P| = (3 - f)/(2 f) = (2 + eps)/(2 (1 - eps)). Costs multiply over qubits and layers: gamma_1^(n D).
@@ -71,7 +71,7 @@ const choices = ['About 3 times more shots', 'About 300 times more shots', 'Abou
 const target = limits('100', '50', '0.001').log10Overhead;
 const nearest = nominal.reduce((best, v, i) => (Math.abs(Math.log10(v) - target) < Math.abs(Math.log10(nominal[best]) - target) ? i : best), 0);
 export const guess = makeGuess({
-  question: 'A 100-qubit circuit has 50 layers. Each qubit suffers depolarizing noise of strength 0.001 per layer. Probabilistic error cancellation inverts every layer. How many times more shots does it need than a noiseless run of the same accuracy?',
+  question: 'A 100-qubit circuit has 50 layers. Each qubit suffers depolarizing noise of strength 0.001 per layer. Probabilistic error cancellation inverts every layer. What is the range-based shot overhead factor compared with a noiseless run?',
   choices, answer: nearest,
   why: 'Set 100 qubits, 50 layers and ε = 0.001. The cost per qubit layer is γ = 1.0015, which looks tiny, but it is raised to the power n × D = 5000 and then squared for shots. The overhead is about 3.3 × 10^6.',
 });

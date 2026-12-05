@@ -151,6 +151,7 @@ class LessonLinks(unittest.TestCase):
             self.assertIn('paywall', refs.external_link_problem(url))
         for url in [
             'https://www.nature.com/articles/s41467-026-12345-1',
+            'https://www.nature.com/articles/s41586-023-06096-3.pdf',
             'https://www.nature.com/articles/s41534-026-12345-1',
             'https://link.aps.org/doi/10.1103/PhysRevResearch.1.1',
             'https://www.nature.com/articles/s41598-026-12345-1',
