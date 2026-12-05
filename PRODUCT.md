@@ -24,6 +24,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 - One-shot entropy (#473): distinguishes conditional classical-data compression and decoupling from generic quantum recovery, and separates smoothing from total protocol error.
 
+- One-shot entropy (#471): places the long generalized-fidelity formula in a scrollable display equation instead of overflowing the page at 320px.
+
 - Scientific audit coverage (docs/audits/coverage.json) inventories each built stop against historical evidence or its assigned issue. CI detects invalid coverage and changed tracked inputs; historical and queued changes require review, and reviewed evidence must be refreshed after independent review or explicitly handed off. Fingerprints are not scientific or release certification.
 
 - Batch 14 citation precision (#528): dequantization cites Chia–Lin–Wang as a 2018 preprint without its general theorems; verification names the LWE noise regime of Mahadev's protocol.

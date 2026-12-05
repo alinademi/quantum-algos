@@ -31,7 +31,13 @@ $$
 H_{\min}(A|B)_\rho=\sup_{\sigma_B}-\log_2\inf\{t:\rho_{AB}\le t I_A\otimes\sigma_B\},
 $$
 
-with normalized σ_B; for classical A this equals −log₂ p_guess(A|B) ([König, Renner and Schaffner 2009](https://arxiv.org/abs/0807.1338v2)). Conditional max-entropy is its dual, $H_{\max}(A|B)=-H_{\min}(A|C)$ for a purification ABC. Smoothing maximizes H_min and minimizes H_max over subnormalized states within purified distance ε of the state. The purified distance is $P(\rho,\sigma)=\sqrt{1-F_*(\rho,\sigma)}$, with generalized fidelity $F_*=\big(\|\sqrt\rho\sqrt\sigma\|_1+\sqrt{(1-\operatorname{tr}\rho)(1-\operatorname{tr}\sigma)}\big)^2$ (Tomamichel §3.3.1, Def. 3.12 for F*, and §3.4, Def. 3.15 for P); for normalized states $F_*=F$, the squared fidelity. ε bounds the allowed state perturbation, not by itself the whole protocol's failure probability. See [Tomamichel §§6.1–6.2](https://arxiv.org/pdf/1504.00233v5#page=91). Smooth conditional min-entropy appears in finite privacy-amplification bounds, with leakage and security terms; smooth max-entropy governs compression of classical data with quantum side information, where a decoder must recover the classical value within a specified error. For i.i.d. copies and fixed smoothing $0<\epsilon<1$, the smooth entropy per copy tends to von Neumann conditional entropy under the asymptotic equipartition property. The lab only calculates unsmoothed entropies of a binary distribution without side information.
+with normalized σ_B; for classical A this equals −log₂ p_guess(A|B) ([König, Renner and Schaffner 2009](https://arxiv.org/abs/0807.1338v2)). Conditional max-entropy is its dual, $H_{\max}(A|B)=-H_{\min}(A|C)$ for a purification ABC. Smoothing maximizes H_min and minimizes H_max over subnormalized states within purified distance ε of the state. The purified distance is $P(\rho,\sigma)=\sqrt{1-F_*(\rho,\sigma)}$, with generalized fidelity
+
+$$
+F_*=\big(\|\sqrt\rho\sqrt\sigma\|_1+\sqrt{(1-\operatorname{tr}\rho)(1-\operatorname{tr}\sigma)}\big)^2.
+$$
+
+See Tomamichel §3.3.1, Def. 3.12 for F*, and §3.4, Def. 3.15 for P. For normalized states $F_*=F$, the squared fidelity. ε bounds the allowed state perturbation, not by itself the whole protocol's failure probability. See [Tomamichel §§6.1–6.2](https://arxiv.org/pdf/1504.00233v5#page=91). Smooth conditional min-entropy appears in finite privacy-amplification bounds, with leakage and security terms; smooth max-entropy governs compression of classical data with quantum side information, where a decoder must recover the classical value within a specified error. For i.i.d. copies and fixed smoothing $0<\epsilon<1$, the smooth entropy per copy tends to von Neumann conditional entropy under the asymptotic equipartition property. The lab only calculates unsmoothed entropies of a binary distribution without side information.
 
 </Depth>
 
