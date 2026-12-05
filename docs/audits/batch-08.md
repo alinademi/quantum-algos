@@ -1026,3 +1026,19 @@ Stops: adiabatic, topological-model, cv-model, deutsch, deutsch-jozsa, bernstein
 - `node --test` on the lesson test files (adiabatic, topological-model, cv-model, deutsch, algorithms-fourier, algorithms-round3-b3) and the shared gate-lab-basic tests: 100 passed, 0 failed. No em dashes in the 10 lessons.
 - After all fixes: `npm test` 3,269 passed, 0 failed (including the 150-word kid limit in `algorithms-coverage.test.ts`); `npx astro build` 345 pages; the built pages show the new text.
 - Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+
+## Independent review, part 2 of 2 (#460), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `ef42f48`, not the commits pinned above.
+
+Stops: iterative-qpe, order-finding, shor, discrete-log, abelian-hsp, non-abelian-hsp, kuperberg, pell-number-fields, regev-factoring, grover.
+
+- Read every level, myth and answer of the 10 current lessons, checked each kid level against its Scope, and rechecked each worked value and argument: 0.375 = 0.011 in binary read as 1, 1, 0 in time order, and the round chance sin²(π(2^j φ − l/2^{r+1})); the orbit 1, 2, 4, 8 of 2 modulo 15 with order 4, and t = 2n giving error at most 1/(2 · 2^{2n}) < 1/(2N²); x = 4 for N = 15, a = 2 with gcds 3 and 5; F(a + s, b + 1) = F(a, b) and su + v ≡ 0 (mod r); peaks at multiples of N/d, 0, 4, 8 for d = 3 in Z₁₂; the S₃ weak Fourier odds 1/3, 0, 2/3 for every reflection subgroup; k = 3, l = 5 modulo 16 giving 8 and 14; 3² − 2 · 2² = 1 and the norm −1 unit 1 + √2; the residue 2² · 11⁰ = 4 with 4² ≡ 1 (mod 15); Grover sin²((2j + 1)θ) with sin²θ = 1/8, about 95% at j = 2 and about 33% at j = 3.
+- Found seven kid-level gaps, fixed on this branch (each kid level stays within the 150-word limit in `algorithms-coverage.test.ts`):
+  - P2 `regev-factoring.mdx:16`: the Scope lists fewer gates per run, about √n runs and later space and unconditional variants; the kid level had none of these. It now says each run is cheaper than Shor's, the run count grows like the square root of the number's length, and later versions use less memory or avoid an unproved guess.
+  - P2 `grover.mdx:16`: the Scope covers M marked items; the kid level covered one prize only. It now adds "With more prizes, fewer rounds are needed."
+  - P3 `iterative-qpe.mdx`, `order-finding.mdx`, `shor.mdx`, `discrete-log.mdx`, `non-abelian-hsp.mdx` (kid levels): none said where its picture breaks. Each now has one sentence saying so; order-finding drops two lab-guidance sentences to make room.
+- Every kid level now gives a picture and says where it breaks.
+- All 10 Guess answers match their questions.
+- After the fixes: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; all seven built pages show the new text. No em dashes in the 10 lessons.
+- Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above. The Häner et al. 2026 resource figures in discrete-log were not reopened here.

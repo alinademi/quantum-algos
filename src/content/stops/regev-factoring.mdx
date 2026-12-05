@@ -12,9 +12,7 @@ import { guess } from '../../lib/sims/regev-factoring.ts';
 import LatticeRelations from '../../components/tools/LatticeRelations.astro';
 
 <Depth level="kid">
-
-Instead of walking around one number clock, imagine several knobs that multiply the clock value in different ways. Each knob position is a number of turns. Some combinations bring the value back to one. Draw the knob positions on a sheet of squared paper: the combinations that return to one form a repeating pattern of points. Regev's idea uses many knobs and learns about that pattern with quantum experiments. A classical calculation then tries to find a useful point and split the original number. Change the bases and size of the little grid in the lab. You can see which pairs of knob turns yield special residues. The full method needs larger grids and more sophisticated processing; the real quantum samples are not an ordinary drawing of those points.
-
+Instead of walking around one number clock, imagine several knobs that multiply the clock value in different ways. Each knob position is a number of turns. Some combinations bring the value back to one. Draw the knob positions on squared paper: the combinations that return to one form a repeating pattern of points. Regev's idea learns about that pattern with quantum runs, then a classical calculation finds a useful point and splits the original number. Each run is cheaper than Shor's, and the number of runs grows only like the square root of the number's length in digits. Later versions use less memory or avoid an unproved guess. In the lab, see which knob turns give special numbers. The picture breaks because the quantum samples are not an ordinary drawing of those points.
 </Depth>
 
 <Depth level="student">
