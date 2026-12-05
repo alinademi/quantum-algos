@@ -22,6 +22,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Fourier helper contracts (#386): safe-integer parity, bounded dense allocations, exact signed phase reduction before symbolic Fourier support propagation, and finite-state validation. Derivation and scoped evidence: docs/audits/repairs/386.md.
+
 - One-shot entropy proof follow-up (#474): independent one-shot cq compression bounds with explicit smoothing/correctness/secrecy budgets, and finite-key extraction ingredients; not a complete QKD protocol proof. Evidence in docs/audits/batch-15-one-shot-proof.md.
 
 - One-shot entropy (#473): states the compression role of smooth max-entropy with its two-sided bound (Renes and Renner 2012, Theorem 1) instead of a generic recovery promise, and separates smoothing from total protocol error.
