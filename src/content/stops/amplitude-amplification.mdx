@@ -13,7 +13,7 @@ import GroverRotation from '../../components/tools/GroverRotation.astro';
 
 <Depth level="kid">
 
-Suppose a machine succeeds one time in ten. You could run it over and over until it succeeds. A quantum machine that can also run its steps backward has another option: amplitude amplification. Imagine two directions, one for good answers and one for bad ones. Its starting arrow leans a little toward the good direction. Two mirror-like operations turn that arrow a little farther toward good. Repeat, and it grows more likely that the final measurement will be useful. In the lab, change the starting chance and the number of turns. For a one-in-100 chance, it takes on the order of ten quantum turns rather than about 100 ordinary trials. Too many turns can spoil the gain. If the original chance is one half, ordinary mirror turns leave it at one half; repeated verified attempts can still make success likely. Zero starting chance cannot be amplified this way.
+Suppose a machine succeeds one time in ten. You could run it over and over until it succeeds. A quantum machine that can also run its steps backward has another option: amplitude amplification. Imagine two directions, one for good answers and one for bad ones. Its starting arrow leans a little toward the good direction. Two mirror-like operations turn that arrow a little farther toward good. Repeat, and it grows more likely that the final measurement will be useful. The arrow picture breaks: it is a drawing of amplitudes, not a real pointer. For a one-in-100 chance, it takes on the order of ten quantum turns rather than about 100 ordinary trials. Too many turns can spoil the gain. If the original chance is one half, ordinary mirror turns leave it at one half; repeated verified attempts can still make success likely. Zero starting chance cannot be amplified this way.
 
 </Depth>
 
@@ -21,7 +21,7 @@ Suppose a machine succeeds one time in ten. You could run it over and over until
 
 Amplitude amplification generalizes [Grover](/learn/grover/): it works even when a reversible preparation A has a nonuniform output with initial success chance p. Split its output into a good part and a bad part. If p is 1/4, imagine an arrow making a 30-degree angle with the bad direction. The good probability is the square of its vertical component.
 
-Flip the sign of the good part, then reflect about the starting state by using A and its inverse. Together they rotate the arrow by twice its initial angle. For p = 1/4, one round gives certain success. For p = 1/2, every ordinary round leaves probability 1/2. Try smaller p in the lab; the needed round count grows roughly like 1/√p. This requires coherent operations, not ordinary random samples. [Amplitude estimation](/learn/amplitude-estimation/) measures this rotation.
+Flip the sign of the good part, then reflect about the starting state by using A and its inverse. Together they rotate the arrow by twice its initial angle. For p = 1/4, one round gives certain success. For p = 1/2, every ordinary round leaves probability 1/2. Try smaller p in the lab; the needed round count grows roughly like 1/√p. Check each result and repeat if needed: verified repeats push overall success close to 1. This requires coherent operations, not ordinary random samples. [Amplitude estimation](/learn/amplitude-estimation/) measures this rotation.
 
 </Depth>
 
