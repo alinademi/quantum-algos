@@ -25,6 +25,13 @@ not a second issue tracker. No work is certified by this index alone.
    Do not create a separate duplicate audit ticket for a proof already required
    by a build ticket; an independent observer must actually check that evidence.
 
+## Public claim records (#340)
+
+The [record schema and author workflow](claims.md) define stable claim IDs and
+exact pinned evidence. The [sample catalogue](claims.json) and offline guard
+validate traceability, not truth or full lesson certification. Keep historical
+FALSE and UNRESOLVED records visible.
+
 ## Claim-by-claim ledger
 
 One row per distinct claim, including descriptions, answer, myth, all three

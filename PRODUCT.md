@@ -216,6 +216,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Evidence on Hand
 
+- Stable scientific claim record sample (#340): six precise, independently traceable claims with explicit evidence status, pinned anchors, dependencies and a structural CI guard. See docs/audits/claims.md. No learner UI or new audit certification.
+
 Lesson and post content in `src/content/`. No testimonials, customers, user counts or press exist. Do not invent them.
 
 ## Product Principles

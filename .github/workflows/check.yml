@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Claim records point to immutable historical commits.
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -32,6 +34,10 @@ jobs:
         run: python3 -B -m unittest discover -s scripts -p test_check_ref.py
       - name: Scientific audit evidence regression tests
         run: python3 -B -m unittest discover -s scripts -p test_check_audit_evidence.py
+      - name: Scientific claim record regression tests
+        run: python3 -B -m unittest discover -s scripts -p test_check_claim_records.py
+      - name: Scientific claim record anchors
+        run: python3 -B scripts/check_claim_records.py
       - name: Scientific audit evidence coverage and freshness
         run: python3 -B scripts/check_audit_evidence.py
       - name: References (ids, titles, years, link rules)
