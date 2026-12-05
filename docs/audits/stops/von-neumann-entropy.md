@@ -14,3 +14,16 @@ Schmidt decomposition via SVD of coefficient matrix; partial trace gives same no
 Two-by-two block trace 1, determinant p(1−p)(1−r²)≥0, quadratic roots (1±√(1−4det))/2. Other eigenvalues 0. Partial trace kills cross terms 00↔11; local p,1−p and joint Z odds p,0,0,1−p. Pure iff det=0, i.e. endpoints or r=1. p=.5,r=0 eigenvalues .5,.5, entropy1; r=1 pure entropy0. At .25,r=1 H=.811278124459...; displayed .811278 differs by 1.24459e−7, not ≤1e−10. #470 separates display 10^-6 and internal 10^-10 comparison. Independent determinant-based eigenvalues validate every row at 15 settings, exact endpoints and Guess 0; out-of-domain reject. The display error is not a numerical kernel defect. Given/When/Then test failed before and passed after repair.
 ## Sources/gates
 Aaronson lecture notes §11.2/§11.2.1 PDF p77, Preskill quantum Shannon theory 1604.07450v5 §10.2; Wilde 1106.1445v8 §11.1 and §11.2.1. Read author bodies; reference rows1673–1675 received 200. Historical 1932 work cited only in curriculum, not claimed original-body evidence. #411 suite and browser logs; baseline visits pass automated checks, no page overflow. #7/#9/#475 open. FIX precision wording, candidate #470 for independent review, release HOLD.
+
+
+## Follow-up under #519 and #526 (Claude, 2026-12-05)
+
+Candidate: `main` at `c93452b`. Lesson changes since the audited main `0c3830f`: #470 (the precision readout states only six-decimal rounding). Verdict: **PASS**, subject to the observer.
+
+Every ledger row above was read again against the candidate lesson, simulator and test:
+- The precision row was FALSE at the audited main (it named a test tolerance as the lab's); #470 fixed it, with a test that checks the shown value is within 5×10⁻⁷ of the exact one.
+- The entropy formulas and the Schmidt example are PROVEN above.
+
+**Sources.** All references this lesson uses are in the [batch 15 source manifest](../batch-15-sources.md) (aaronson-2018-qclec, preskill-2016-shannon, wilde-qit): fetched logged out, HTTP 200, version, SHA-256, license and the locations checked. The full `--links` replay is recorded under [#523](../reference-links-523.md); none of its 5 environment-blocked links is used by this lesson.
+
+**Gates on the candidate** (details in the [batch 15 index](../batch-15.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#475).
