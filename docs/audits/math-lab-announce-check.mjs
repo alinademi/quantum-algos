@@ -1,6 +1,6 @@
 // Smoke check for #524 on every lesson that uses the shared math lab: the page loads without console errors,
 // nothing is in the announcement line after load, and Calculate and Reset each put one "Result: ..." sentence
-// there that names every visible result row. Run after `npx astro build`; serves dist with `astro preview`.
+// there that contains every visible result label and value. Run after `npx astro build`; serves dist with `astro preview`.
 import {chromium} from 'playwright';
 import {spawn} from 'node:child_process';
 import fs from 'node:fs';
@@ -24,7 +24,7 @@ try {
     if (await lab.locator('[data-result]').getAttribute('aria-live')) problems.push('result table is still a live region');
     for (const button of ['Calculate', 'Reset']) {
       await lab.getByRole('button', {name: button}).click(); await page.waitForTimeout(250);
-      const text = await say.textContent(), rows = await lab.locator('[data-result] dt').allInnerTexts();
+      const text = await say.textContent(), rows = await lab.locator('[data-result] dt, [data-result] dd').allInnerTexts();
       if (!text.startsWith('Result: ')) problems.push(button + ': no result sentence');
       for (const r of rows) if (!text.includes(r.replace(/\s+/g, ' ').trim().replace(/\.+$/, ''))) problems.push(button + ': row missing: ' + r);
     }
