@@ -36,7 +36,7 @@ test('exhaustive deterministic classical encoders and decoders give uniform opti
    best=Math.max(best,right/8);
  }
  assert.equal(best,.75);
- for(const v of all())close(+out(v)['Optimal classical uniform average'],best);
+ for(const v of all())close(+out(v)['Optimal unassisted classical uniform average'],best);
 });
 
 test('3-to-1 code: Bloch vectors (±1,±1,±1)/√3 read by X, Y or Z give (1+1/√3)/2; classical 3-to-1 optimum is 3/4',()=>{
@@ -56,4 +56,10 @@ test('3-to-1 code: Bloch vectors (±1,±1,±1)/√3 read by X, Y or Z give (1+1/
   best=Math.max(best,right/24);
  }
  assert.equal(best,.75);
+});
+
+test('classical benchmark and Guess identify the unassisted resource model',()=>{
+  assert.match(guess.question,/without pre-shared entanglement/i);
+  assert.match(guess.why,/unassisted/i);
+  assert.ok(runMathLab(mathLab,defaults(mathLab)).some(r=>r.label==='Optimal unassisted classical uniform average'));
 });
