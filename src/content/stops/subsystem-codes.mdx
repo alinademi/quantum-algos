@@ -3,7 +3,7 @@ description: "Learn how a code can keep some of its qubits as free gauge qubits,
 answer: "A subsystem code adds a gauge group of Pauli operators that need not commute. The stabilizers come from its center: choose their signs to define the code space, leaving out scalar phases. They fix the code space. Errors that only turn the gauge qubits are harmless. The Bacon-Shor code on an m × m grid has k = 1, (m − 1)² gauge qubits and distance m. Its weight-2 gauge checks give the weight-2m stabilizers by multiplying outcomes."
 myth:
   claim: "A code with fewer stabilizer checks must protect the qubit less."
-  truth: "The 3 × 3 Bacon-Shor code has 4 independent stabilizers, and the Shor code has 8. Both encode one qubit with distance 3. Four of the independently encoded qubits are gauge qubits, and an X X error on two neighbouring qubits flips no check and leaves the encoded qubit unchanged."
+  truth: "The 3 × 3 Bacon-Shor code has 4 independent stabilizers, and the Shor code has 8. Both encode one qubit with distance 3. Four of the independently encoded qubits are gauge qubits, and an X X error on two horizontally neighbouring qubits flips no check and leaves the encoded qubit unchanged."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
