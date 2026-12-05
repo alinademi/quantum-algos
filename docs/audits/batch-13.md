@@ -67,3 +67,7 @@ Stops: bbbv, polynomial-method, adversary-method, speedup-needs-structure, oracl
 - `docs/audits/batch-13-check.mjs` failed on `main`: #428 renamed the dqc1 readouts to "Real normalized trace" and "Imaginary normalized trace", but the script still expected the old labels. Updated both labels; it again reports 108 settings, 82 invalid inputs and 10 Guess keys.
 - All 10 Guess answers match their questions. `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; both built pages show the new text. No em dashes in the 10 lessons.
 - Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links. The open proof tickets #430, #433 and #434 are separate.
+
+## Proof follow-up (#430), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Recorded in [the oracle-separations report](stops/oracle-separations.md#proof-follow-up-for-430-2026-12-05): the recursive Fourier sampling lower bound is PROVEN for any adaptive probabilistic machine, including the conditional-uniformity step Bernstein–Vazirani state without proof; the Raz–Tal distributional theorem is PROVEN by Wu's route given Tal 2017 Theorem 37, which is imported; the oracle A with BQPᴬ not in PHᴬ is PROVEN from it; P6 (IP = PSPACE) passes independent review. Still UNRESOLVED: the exact statement and location of Raz–Tal Theorem 7.4, whose primary body this runner could not retrieve (#9). No lesson change.
