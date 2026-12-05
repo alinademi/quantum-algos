@@ -3,7 +3,7 @@ description: "Learn why the number of runs that error mitigation needs grows exp
 answer: "Error mitigation estimates expectation values from many noisy runs. Probabilistic error cancellation has a worst-case shot overhead factor γ^(2nD) for n qubits and D layers, where γ is the cost factor per qubit per layer (γ = 1.0015 at noise 0.001). Proven lower bounds (Takagi et al. 2022, Quek et al. 2024) show that for local depolarizing noise every strategy in a broad class pays a cost that grows exponentially with depth, in the worst case. So mitigation extends what noisy devices can do. It does not replace error correction."
 myth:
   claim: "Error mitigation is a cheap substitute for error correction, at any circuit size."
-  truth: "With exact noise knowledge it can give the right answer in principle, but the shots needed grow exponentially with circuit size. In the lab, 100 qubits and 50 layers with depolarizing strength 0.001 per qubit per layer have a range-based overhead of about 3.3 million for probabilistic error cancellation. At 100 layers the factor is about 10^13."
+  truth: "With exact noise knowledge it can give the right answer in principle, but the range-based PEC overhead in this model grows exponentially with circuit size; the proven general bounds are worst-case. In the lab, 100 qubits and 50 layers with depolarizing strength 0.001 per qubit per layer have a range-based overhead of about 3.3 million for probabilistic error cancellation. At 100 layers the factor is about 10^13."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
