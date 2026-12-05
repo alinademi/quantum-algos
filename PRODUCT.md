@@ -126,6 +126,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 - Batch 06 review (#456): the swap-test lesson now says squared overlap where it gives 1, 0 and 1/2.
 - Batch 07 review (#457): the native-gates kid level now says each workshop can join only certain pairs of pieces.
 - Batch 07 review (#458): kid levels now name the scalar and the loose wire ends in zx-calculus, say where the qtm picture breaks, and say SWAP needs no fewer than three CNOTs.
+- Batch 08 review (#459): kid levels now link simon to Shor, name cv-model's finite energy, and say where the simon, hidden-shift, deutsch-jozsa and qft pictures break; the adiabatic readout says plotted, not sampled.
 - Theory audit follow-up: Corrected model equivalence, BQP-completeness, DQC1, QMA, guided local Hamiltonian precision, and postselection consequences; strengthened independent gate and spectrum tests.
 - Theory audit follow-up: Qualified PH collapse and average-case sampling hardness, added dated classical algorithms, corrected the prover’s Hadamard response and adaptive hardcore bit, clarified quantum pad key costs, blind computation and verification assumptions; fixed score and lab labels.
 - Theory audit follow-up: Fixed dequantization ties and length-square Guess; qualified linear-system hardness and sampling complexity; specified noisy computation models, fast-forwarding theorem, dated fault-tolerant cost estimates and advantage validation. Corrected Hoeffding independence.
