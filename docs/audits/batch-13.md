@@ -1,0 +1,53 @@
+# Batch 13: candidate evidence for review
+
+[Batch #409](https://github.com/alinademi/quantum-algos/issues/409), audited by GPT on 2026-12-04 against [53617f0e5751bc717311773f355cad38493e850a](https://github.com/alinademi/quantum-algos/commit/53617f0e5751bc717311773f355cad38493e850a). Every report below is a pinned candidate, not an independent review verdict. No issue is to be closed or merged before independent review, and the coverage inventory stays queued.
+
+| Stop | Issue | Pinned evidence | Disposition |
+|---|---|---|---|
+| bbbv | [#21](https://github.com/alinademi/quantum-algos/issues/21) | [Report](https://github.com/alinademi/quantum-algos/blob/10e7a480f1a56f4c4033930860038dcfc0787a0b/docs/audits/stops/bbbv.md) | Core proof; shared release gates |
+| polynomial-method | [#22](https://github.com/alinademi/quantum-algos/issues/22) | [Report](https://github.com/alinademi/quantum-algos/blob/7ff55054e2af4a3b910a7d7935a4eb1b21cb9b85/docs/audits/stops/polynomial-method.md) | FIX #426; parity proven; optional separation proof outstanding |
+| adversary-method | [#20](https://github.com/alinademi/quantum-algos/issues/20) | [Report](https://github.com/alinademi/quantum-algos/blob/a4ed06de2db149ab9c8770fffafef00b1fe9fdf8/docs/audits/stops/adversary-method.md) | FIX #431; signed adversary proven |
+| speedup-needs-structure | [#25](https://github.com/alinademi/quantum-algos/issues/25) | [Report](https://github.com/alinademi/quantum-algos/blob/db809f6df235f9834dcdccf7098aba2d22555724/docs/audits/stops/speedup-needs-structure.md) | Primary theorem proven; pointer tightness #433 |
+| oracle-separations | [#23](https://github.com/alinademi/quantum-algos/issues/23) | [Report](https://github.com/alinademi/quantum-algos/blob/fffb9dd36684993bb3e0e7138f4ba751714c4b48/docs/audits/stops/oracle-separations.md) | RFS and Raz–Tal proof #430 |
+| forrelation | [#24](https://github.com/alinademi/quantum-algos/issues/24) | [Report](https://github.com/alinademi/quantum-algos/blob/fc172fefe5af025bb4d01483643db5fc952734a4/docs/audits/stops/forrelation.md) | FIX #435; PH proof #430 |
+| model-equivalence | [#28](https://github.com/alinademi/quantum-algos/issues/28) | [Report](https://github.com/alinademi/quantum-algos/blob/eab913af237500e09a2364b55cc7f167ef443dba/docs/audits/stops/model-equivalence.md) | AQC, walks and topological proof #434 |
+| bqp-complete | [#26](https://github.com/alinademi/quantum-algos/issues/26) | [Report](https://github.com/alinademi/quantum-algos/blob/fc27d5d7c99d35c2bb6cf7e839e4ba9aea33d45c/docs/audits/stops/bqp-complete.md) | FIX #427; Jones/spectral sampling proof #434 |
+| dqc1 | [#27](https://github.com/alinademi/quantum-algos/issues/27) | [Report](https://github.com/alinademi/quantum-algos/blob/09f6e3fa6697ff287a14c564dc3e944a04f1c577/docs/audits/stops/dqc1.md) | FIX #428; all numerical settings proven |
+| qma | [#30](https://github.com/alinademi/quantum-algos/issues/30) | [Report](https://github.com/alinademi/quantum-algos/blob/689741bc96607ce0c65d8317000f147f5c5f4614/docs/audits/stops/qma.md) | Mathematics verified; historical source #429 |
+
+## Reproducible shared evidence
+
+- `node docs/audits/batch-13-check.mjs` checks all 108 settings, all output rows, 82 rejected inputs and 10 independently expected Guess keys on the pinned source tree.
+- Baseline `npm test`: 3268 passed; build: 345 pages; typecheck: 801 files, 0 errors/warnings, 181 hints.
+- `batch-13-browser.mjs` and `batch-13-browser-results.jsonl`: 80 Chromium visits, 240 depth renders, 144 control changes, no observed overflow, console errors or automated axe violations. Manual color-contrast and native AT are not certified (#432). Browser runner requires Playwright, axe-core and an accessible Chromium binary; see script environment variables. Run with the built site available.
+- `batch-13-link-results.txt`: 45 scoped reader links, 41 HTTP 200, four 406/503; alternate source bodies checked. Canonical reference checker invoked but no completed result, so #7 and #9 remain open.
+- All proof reconstructions and their limits are documented in the stop reports; source-body verification is not an independent proof. See #429, #430, #433, #434 for remaining proof/historical gates. Five concrete repairs #426, #427, #428, #431, #435 are separate branches/issues. Review the reports and separate fixes before merging or certifying any stop. This batch is offered for review, not closure; its child completion gate is outstanding.
+
+## Personal remediation candidates, not merged
+
+| Issue | Candidate commit | Change |
+|---|---|---|
+| [#426](https://github.com/alinademi/quantum-algos/issues/426) | [e3f7b21c1843](https://github.com/alinademi/quantum-algos/commit/e3f7b21c18430195e529858b80951ac594923ce7) | Parity approximation rationale and optional overstated ABK relation removed (preserved in original audit). |
+| [#427](https://github.com/alinademi/quantum-algos/issues/427) | [b60b19f3395a](https://github.com/alinademi/quantum-algos/commit/b60b19f3395a53f77faa71f271ad3782885bee0d) | Decision vs sampling/estimation reduction, explicit four-local promise decision, precise Jones normalization. |
+| [#428](https://github.com/alinademi/quantum-algos/issues/428) | [2f0781987827](https://github.com/alinademi/quantum-algos/commit/2f0781987827176879b2b7f416717780394d7107) | Dimension-normalized real/imaginary trace labels and failing-then-passing regression. |
+| [#431](https://github.com/alinademi/quantum-algos/issues/431) | [b88530355017](https://github.com/alinademi/quantum-algos/commit/b88530355017baf125fee516420101affb5cc6c2) | Boolean nonconstant restriction, zero constant-case bound and span-program witness explanation. |
+| [#435](https://github.com/alinademi/quantum-algos/issues/435) | [328ca14901cd](https://github.com/alinademi/quantum-algos/commit/328ca14901cd256717f03d354440404d9ea35126) | One-query acceptance-probability estimation, combined oracle and repeats. |
+
+All five were implemented and pushed by GPT on their own issue branches. Verified the remote source blob hashes against the combined local test tree. For #428, the new expected normalized trace labels failed on the original source and passed after the correction. A new test establishes raw trace 2 vs normalized trace 0.5 for the four-dimensional case. Focused tests: 11/11. Combined candidate: 3269/3269 full tests, 345-page build (rerun after final wording changes), typecheck 0 errors, 0 warnings, 181 pre-existing hints. Independent check repeated all 108 settings, 82 rejected inputs and 10 Guess keys. Final corrected build visited in Chromium 158 / axe 4.14.1: 80 visits, 240 level renders, 144 control changes, zero automated axe/console/overflow problems. All eight DQC1 visits also explicitly checked the two corrected readout labels, 0.500000000 and absence of ambiguous raw labels. [Raw candidate results](batch-13-repair-browser-results.jsonl).
+
+Reproduce on a temporary checkout of the pinned revision: copy only the exact changed source files from the five candidate commits, then copy the shared baseline scripts into docs/audits and apply [the two small candidate test adaptations](batch-13-repair-checks.patch) to those scripts. Run npm test, npm run build, npm run typecheck, the independent script and browser script (set QCE_BROWSER_EXECUTABLE). These are combined candidate source checks, not separate branch CI. Each branch must be independently reviewed and its applicable checks verified before any merge. PRODUCT updates are included individually on the five branches.
+
+Offline reference structural validation on the combined candidate: 908 sources, 1692 lesson links, zero issues. Full remote metadata checker has no completed result and the four direct access failures remain (#7/#9); no reference PASS. Native AT and manual contrast remain blocked (#432); historical KSV original access is blocked (#429). IP=PSPACE is reconstructed in #23 and awaits review; #430 retains RFS and Tal Fourier-growth proof. #433 retains pointer tightness, #434 retains AQC, scattering, braid and Jones/LHES/PES proof details. No unproved theorem is certified. The optional ABK claim was removed rather than widened or passed on.
+
+Owner requested review before closure. All 10 reports and five concrete repairs are separate candidates. Batch bookkeeping is ready for review of this evidence, not its closing acceptance criterion; child tickets remain open awaiting independent review. No coverage record promoted, no main merge or PR.
+
+## Independent review, 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Verdicts are on each issue.
+
+- All 10 stop reports: PASS. Key derivations were rechecked independently (BBBV hybrid bound, parity coefficients, adversary progress bound, D = O(Q⁴) via block sensitivity and spectral sensitivity, Simon rank and collision counts, Forrelation one-query test and E Φ ≥ 2/π, DQC1 reflection trace, clock transfer, Marriott–Watrous matching probability).
+- Reproduced `node docs/audits/batch-13-check.mjs` on this branch: 108 settings, 82 invalid inputs, 10 Guess keys.
+- Repairs: #426, #428, #431, #435 PASS. #427 failed review on three wording points, was fixed by Claude and passed.
+- Not rechecked by the reviewer: the browser and link result files. They remain GPT's recorded evidence.
+- Non-blocking: the reports label their proofs P1 to P6, which reuses the severity names P1 to P3 from AGENTS.md.
+- Still open: #429, #430, #432, #433, #434. Entries in `coverage.json` stay queued; promoting them to reviewed is separate work.
