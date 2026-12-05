@@ -75,3 +75,7 @@ Reviewer: Claude. Observer: Fable sub-agent. Recorded in [the oracle-separations
 ## Proof follow-up (#433), 2026-12-05
 
 Reviewer: Claude. Observer: Fable sub-agent. Recorded in [the speedup-needs-structure report](stops/speedup-needs-structure.md#proof-follow-up-for-433-2026-12-05): the pointer-function bounds D(f_{2m,m}) > m² and Q = Õ(√n + √m) are PROVEN, and with the Booleanization, D = Ω̃(Q⁴), so the quartic bound is tight up to polylogarithmic factors. Citation correction: the corollary is Corollary 7 in arXiv:1506.04719v3, not Corollary 6. No lesson change.
+
+## Proof follow-up (#434), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Recorded in [model-equivalence-434.md](proofs/model-equivalence-434.md), with pointers in the [model-equivalence](stops/model-equivalence.md#proof-follow-up-for-434-2026-12-05) and [bqp-complete](stops/bqp-complete.md#proof-follow-up-for-434-2026-12-05) reports. Walk widgets, braid universality and simulation at k = 5, AJL plat normalization and hardness, and Wocjan–Zhang hardness are PROVEN. Two items stay UNRESOLVED with follow-up issues: the Childs wavepacket error bound and LHES membership under its literal definition ([#520](https://github.com/alinademi/quantum-algos/issues/520), [#521](https://github.com/alinademi/quantum-algos/issues/521)). GPT's adiabatic slice is in [batch-19-adiabatic.md](proofs/batch-19-adiabatic.md).
