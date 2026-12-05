@@ -24,7 +24,7 @@ Build: npm run build
 22:13:45 [build] 345 page(s) built in 26.05s
 22:13:45 [build] Complete!
 Typecheck: npm run typecheck
-Result (803 files): 
+Result (803 files):
 - 0 errors
 - 0 warnings
 - 181 hints
