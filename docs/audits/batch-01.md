@@ -491,3 +491,16 @@ Re-audited base: main commit `8373b47f80b4cf948f0e8c2bdaf932b72c170577`, tree `6
 - Real Chromium with Playwright, widths 320, 390, 768 and 1280 px: 80 page views; 240 reading-level checks; 240 axe WCAG A/AA scans; 51 control actions, eight select actions, 49 invalid-input and recovery checks and 20 guesses; zero issues. Automated accessibility detection and supported interactions are test evidence, not proof of universal WCAG conformance. Final rebuilt-site smoke check loaded all 60 pages, matched all 157 rendered reading hrefs, and checked the three changed lesson texts with zero issues.
 
 **Scoped scientific verdict: PASS.** The historical FIX/HOLD is superseded for the required mathematical proofs and factual/reference verifications of the twenty assigned lessons, under their expressly stated mathematical and physical hypotheses. No unresolved required mathematical claim or restricted scoped reading link was found in this review. This is not an unconditional certification of arbitrary inputs, unrestricted device-independent security, a physical postulate or every runtime. **Full release sign-off: not certified** for the separate manual accessibility/deployed-state evidence above; the full registry verification has completed. Do not rewrite the historical claim verdicts at their pinned earlier revisions.
+
+## Independent review, part 1 of 2 (#445), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `a112b8f`, not the commits pinned above.
+
+Stops: binary, powers-and-logs, probability, stochastic-matrices, trigonometry, complex-numbers, euler-formula, roots-of-unity, vectors, vector-spaces.
+
+- Read every level, myth and answer of the 10 current lessons and rechecked each worked value: `101_2 = 5`, `101 ⊕ 110 = 011`, `11 · 11 = 0` over GF(2); `⌈log₂ 5⌉ = 3`; E X = 1, E X² = 3/2, variance 1/2, and the 00/11 bag breaks independence; M²p = (11/16, 5/16)ᵀ, NMp = (1/4, 3/4)ᵀ, MNp = (1/2, 1/2)ᵀ and both counterexample matrices; half-angle squares and cos(2π/2) = −1; (3+4i)(1+i) = −1+7i; 2i · i = −2 and principal arguments; the root-power sum rule and the periodic-input support at multiples of N/p when p divides N; vector norms including (1, i)ᵀ; the C² basis example, xu + (y − ix)v, determinant 1 and field-dependent independence.
+- All 10 Guess answers match their questions.
+- Spot-checked the B01-01, B01-05 and B01-08 parser fixes: "1 2" rejected, Unicode minus accepted, 720° accepted, 720.0000000000000001° and 9π/2 rad rejected.
+- `node --test` on the 10 lesson test files: 58 passed, 0 failed. No em dashes in the 10 lessons.
+- Observer finding, fixed here: the complex-numbers kid level only implied where its picture breaks (AGENTS.md asks for it). It now says so.
+- Verdict: PASS for the scoped mathematics of these 10 stops. No mathematical defect found. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
