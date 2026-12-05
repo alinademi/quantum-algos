@@ -1582,6 +1582,36 @@
       "detail": "PDF pages=37",
       "stderr": "",
       "sha256": "65f52538428cb4a4bbae6a7ec8379edc9327f1ea4df2024a7104794fe6acee29"
+    },
+    {
+      "url": "https://arxiv.org/abs/quant-ph/0411036",
+      "status": "200 https://arxiv.org/abs/quant-ph/0411036",
+      "returncode": 0,
+      "bytes": 40794,
+      "file": "7303af83f17b79",
+      "detail": "title=Improved magic states distillation for quantum universality",
+      "stderr": "",
+      "sha256": "51e5cf5ce3c714f869fdd9025858e6a7d175b37f5df8217814cccfbdd709e2ce"
+    },
+    {
+      "url": "https://arxiv.org/pdf/quant-ph/0411036",
+      "status": "200 https://arxiv.org/pdf/quant-ph/0411036",
+      "returncode": 0,
+      "bytes": 180624,
+      "file": "eb45e6bed6ba98",
+      "detail": "PDF pages=6",
+      "stderr": "",
+      "sha256": "cc106f38a69b8ee179677c3f7ff3d5950dccf7af8fd0d127ad5b6581369fcd51"
+    },
+    {
+      "url": "https://arxiv.org/pdf/quant-ph/0411036v1#page=2",
+      "status": "200 https://arxiv.org/pdf/quant-ph/0411036v1",
+      "returncode": 0,
+      "bytes": 180624,
+      "file": "2a19f194ee1ffc",
+      "detail": "PDF pages=6",
+      "stderr": "",
+      "sha256": "cc106f38a69b8ee179677c3f7ff3d5950dccf7af8fd0d127ad5b6581369fcd51"
     }
   ],
   "source_body_sha256_note": "Full PDFs/HTML retrieved to local papers21candidate; only URLs, checksums, sizes and HTTP status published; local copies are reproducible by the download script, not redistributed."
