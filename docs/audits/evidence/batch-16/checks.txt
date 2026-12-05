@@ -1,0 +1,170 @@
+tests.log
+ℹ tests 3269
+ℹ pass 3269
+ℹ fail 0
+
+build.log
+17:34:24 [build] 345 page(s) built in 23.30s
+
+typecheck.log
+Result (803 files): 
+- 0 errors
+- 0 warnings
+
+candidate-tests.log
+ℹ tests 3271
+ℹ pass 3271
+ℹ fail 0
+
+candidate-build.log
+17:42:13 [build] 345 page(s) built in 14.40s
+
+candidate-typecheck.log
+Result (806 files): 
+- 0 errors
+- 0 warnings
+
+fix-393-tests.log
+ℹ tests 3269
+ℹ pass 3269
+ℹ fail 0
+
+fix-393-build.log
+17:50:23 [build] 345 page(s) built in 15.51s
+
+fix-393-typecheck.log
+Result (803 files): 
+- 0 errors
+- 0 warnings
+
+fix-393-browser.log
+TOTAL problems 0
+
+fix-477-tests.log
+ℹ tests 3270
+ℹ pass 3270
+ℹ fail 0
+
+fix-477-build.log
+17:50:22 [build] 345 page(s) built in 15.56s
+
+fix-477-typecheck.log
+Result (803 files): 
+- 0 errors
+- 0 warnings
+
+fix-477-browser.log
+TOTAL problems 0
+
+fix-478-tests.log
+ℹ tests 3270
+ℹ pass 3270
+ℹ fail 0
+
+fix-478-build.log
+17:50:22 [build] 345 page(s) built in 15.56s
+
+fix-478-typecheck.log
+Result (803 files): 
+- 0 errors
+- 0 warnings
+
+fix-478-browser.log
+TOTAL problems 0
+
+fix-479-tests.log
+ℹ tests 3269
+ℹ pass 3269
+ℹ fail 0
+
+fix-479-build.log
+17:52:21 [build] 345 page(s) built in 16.47s
+
+fix-479-typecheck.log
+Result (803 files): 
+- 0 errors
+- 0 warnings
+
+fix-479-browser.log
+TOTAL problems 0
+
+fix-480-tests.log
+ℹ tests 3269
+ℹ pass 3269
+ℹ fail 0
+
+fix-480-build.log
+17:52:22 [build] 345 page(s) built in 15.43s
+
+fix-480-typecheck.log
+Result (803 files): 
+- 0 errors
+- 0 warnings
+
+fix-480-browser.log
+TOTAL problems 0
+
+fix-481-tests.log
+ℹ tests 3269
+ℹ pass 3269
+ℹ fail 0
+
+fix-481-build.log
+17:52:22 [build] 345 page(s) built in 14.77s
+
+fix-481-typecheck.log
+Result (803 files): 
+- 0 errors
+- 0 warnings
+
+fix-481-browser.log
+TOTAL problems 0
+
+fix-482-tests.log
+ℹ tests 3269
+ℹ pass 3269
+ℹ fail 0
+
+fix-482-build.log
+17:54:17 [build] 345 page(s) built in 16.15s
+
+fix-482-typecheck.log
+Result (803 files): 
+- 0 errors
+- 0 warnings
+
+fix-482-browser.log
+TOTAL problems 4
+
+fix-483-tests.log
+ℹ tests 3269
+ℹ pass 3269
+ℹ fail 0
+
+fix-483-build.log
+17:54:19 [build] 345 page(s) built in 16.98s
+
+fix-483-typecheck.log
+Result (803 files): 
+- 0 errors
+- 0 warnings
+
+fix-483-browser.log
+TOTAL problems 0
+
+fix-484-tests.log
+ℹ tests 3269
+ℹ pass 3269
+ℹ fail 0
+
+fix-484-build.log
+17:54:21 [build] 345 page(s) built in 16.57s
+
+fix-484-typecheck.log
+Result (803 files): 
+- 0 errors
+- 0 warnings
+
+fix-484-browser.log
+TOTAL problems 0
+

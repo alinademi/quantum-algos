@@ -1,0 +1,6 @@
+Exact PPT eigenvalues: 0×10, (2−sqrt(2))/4×4, (sqrt(2)−1)/2×2
+Exact equal Eve states and Bob two conditional spectra.
+5-use cat code at total Pauli error p=0.19: I_c= 0.0007773451040105073 I_c/5= 0.00015546902080210145 one-use mixed hashing= -0.0026143350209171246
+Exact positive lower coefficient k= 1 0.03061482640437375
+Exact positive lower coefficient k= 2 0.04024229117192942
+Rational log remainder bounds certify hashing < 0 and five-use coherent info > 0.

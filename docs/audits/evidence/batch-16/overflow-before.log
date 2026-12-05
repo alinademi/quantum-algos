@@ -1,0 +1,56 @@
+{
+  width: 320,
+  scroll: 613,
+  bad: [
+    [
+      'SPAN',
+      'katex',
+      613,
+      'ED(ρ)=sup⁡{r:some LOCC map takes ρ⊗n to ∣Φ+⟩⟨Φ+∣⊗⌊rn⌋ with fidelity→1}E_D(\\rho)=\\sup\\{r:\\text{some LOCC map takes }\\rho^{\\otimes n}\\text{ to }|\\Phi^+\\'
+    ],
+    [
+      'math',
+      '',
+      613,
+      'ED(ρ)=sup⁡{r:some LOCC map takes ρ⊗n to ∣Φ+⟩⟨Φ+∣⊗⌊rn⌋ with fidelity→1}E_D(\\rho)=\\sup\\{r:\\text{some LOCC map takes }\\rho^{\\otimes n}\\text{ to }|\\Phi^+\\'
+    ],
+    [
+      'semantics',
+      '',
+      613,
+      'ED(ρ)=sup⁡{r:some LOCC map takes ρ⊗n to ∣Φ+⟩⟨Φ+∣⊗⌊rn⌋ with fidelity→1}E_D(\\rho)=\\sup\\{r:\\text{some LOCC map takes }\\rho^{\\otimes n}\\text{ to }|\\Phi^+\\'
+    ],
+    [
+      'mrow',
+      '',
+      613,
+      'ED(ρ)=sup⁡{r:some LOCC map takes ρ⊗n to ∣Φ+⟩⟨Φ+∣⊗⌊rn⌋ with fidelity→1}'
+    ],
+    [ 'msup', '', 342, 'ρ⊗n' ],
+    [ 'mrow', '', 341, '⊗n' ],
+    [ 'mo', '', 332, '⊗' ],
+    [ 'mi', '', 341, 'n' ],
+    [ 'mtext', '', 368, ' to ' ],
+    [ 'mi', '', 373, '∣' ],
+    [ 'msup', '', 396, 'Φ+' ],
+    [ 'mi', '', 385, 'Φ' ],
+    [ 'mo', '', 395, '+' ],
+    [ 'mo', '', 402, '⟩' ],
+    [ 'mo', '', 409, '⟨' ],
+    [ 'msup', '', 431, 'Φ+' ],
+    [ 'mi', '', 421, 'Φ' ],
+    [ 'mo', '', 430, '+' ],
+    [ 'msup', '', 473, '∣⊗⌊rn⌋' ],
+    [ 'mi', '', 436, '∣' ],
+    [ 'mrow', '', 472, '⊗⌊rn⌋' ],
+    [ 'mo', '', 447, '⊗' ],
+    [ 'mo', '', 455, '⌊' ],
+    [ 'mi', '', 460, 'r' ],
+    [ 'mi', '', 467, 'n' ],
+    [ 'mo', '', 472, '⌋' ],
+    [ 'mtext', '', 570, ' with fidelity' ],
+    [ 'mo', '', 591, '→' ],
+    [ 'mn', '', 605, '1' ],
+    [ 'mo', '', 613, '}' ]
+  ]
+}

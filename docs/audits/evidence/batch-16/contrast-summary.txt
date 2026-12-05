@@ -1,0 +1,1 @@
+20 320px engineer views in light/dark themes; axe contrast incomplete nodes 450, simple foreground/background glyphs 360, minimum simple contrast 16.522070:1; 90 overlapping/gradient items not certified; shared navigation #350; native AT #487. Automated contrast violations: 0. Raw per-node evidence can be regenerated with batch-16-contrast.mjs.

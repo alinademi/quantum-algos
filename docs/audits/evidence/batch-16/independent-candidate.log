@@ -1,0 +1,11 @@
+holevo-bound 5 settings 30 row checks; Guess + invalid/missing/extra settings checked
+random-access-codes 8 settings 56 row checks; Guess + invalid/missing/extra settings checked
+schumacher 15 settings 126 row checks; Guess + invalid/missing/extra settings checked
+classical-capacity 5 settings 40 row checks; Guess + invalid/missing/extra settings checked
+quantum-capacity 20 settings 140 row checks; Guess + invalid/missing/extra settings checked
+ea-capacity 24 settings 360 row checks; Guess + invalid/missing/extra settings checked
+private-capacity 5 settings 45 row checks; Guess + invalid/missing/extra settings checked
+superactivation 3 settings 36 row checks; Guess + invalid/missing/extra settings checked
+entanglement-measures 12 settings 120 row checks; Guess + invalid/missing/extra settings checked
+entanglement-distillation 6 settings 36 row checks; Guess + invalid/missing/extra settings checked
+TOTAL 103 settings, failures []
