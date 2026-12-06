@@ -102,6 +102,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 - Science audit: Correct exact depolarizing capacity regimes.
 
+- Science audit #4: attribute the proposed refined S-unit gate and memory bounds, including the bounded prime-ideal input size and generating-set GRH condition.
+
 - Science audit QA-06: registered missing inline arXiv references and added source coverage validation.
 
 - Science audit follow-up: fresh-copy matching tests account for the shared first outcome; independent joint events tested.
