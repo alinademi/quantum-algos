@@ -9,7 +9,8 @@ const port=4900;
 const server=spawn(process.execPath,['node_modules/astro/bin/astro.mjs','preview','--ignore-lock','--host','127.0.0.1','--port',String(port)], {cwd:new URL('../../',import.meta.url),stdio:'ignore'});
 let browser;
 try{
-for(let i=0;i<100;i++){if(await fetch('http://127.0.0.1:'+port).then(r=>r.ok,()=>false))break;await new Promise(r=>setTimeout(r,100))}
+let ready=false;for(let i=0;i<600&&!ready;i++){ready=await fetch('http://127.0.0.1:'+port).then(r=>r.ok,()=>false);if(!ready)await new Promise(r=>setTimeout(r,100))}
+if(!ready)throw new Error('preview server not ready after 60 s');
 browser=await chromium.launch({executablePath:process.env.QCE_BROWSER_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage']});
 console.log('Chromium',browser.version(),'axe',axe.version);
 let issues=0;
