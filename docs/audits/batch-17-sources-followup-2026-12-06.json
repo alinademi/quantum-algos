@@ -1,0 +1,1331 @@
+[
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/0702225v2#page=44",
+    "uses": [
+      "bound-entanglement Learn more: horodecki-2009-entanglement Section XII.G, Bound entanglement: when distillability fails",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/quant-ph/0702225v2#page=44",
+    "sha256": "b2fd1c1dde109b7b33a8a93105064d20ec911e59e97752f9a572aa3b83975080",
+    "bytes": 2438489,
+    "version": "quant-ph/0702225v2",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=360",
+    "uses": [
+      "bound-entanglement Learn more: watrous-tqi Section 6.2.3, Bound entanglement and partial transposition",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=360",
+    "sha256": "c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325",
+    "bytes": 2459123,
+    "version": "hosted body retrieved 2026-12-06 UTC",
+    "redistribution": "Not established; no redistribution",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://cs.uwaterloo.ca/~watrous/TQI/",
+    "uses": [
+      "watrous-tqi registry"
+    ],
+    "result": "200 https://cs.uwaterloo.ca/~watrous/TQI/",
+    "sha256": "0cace603e4df0f2ad50355cdbaa57317d1d2e6dff0e2b7d5ff974314a74a04a7",
+    "bytes": 6007,
+    "version": "hosted body retrieved 2026-12-06 UTC",
+    "redistribution": "Not established; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/9801069v1",
+    "uses": [
+      "bound-entanglement Learn more: horodecki-1998-bound Full paper: bound entanglement",
+      "bound-entanglement:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/quant-ph/9801069v1",
+    "sha256": "c19c34c6a8d594ae0a75d2c323e03f93560af5e27312a39cb315132bdd8b05e0",
+    "bytes": 40236,
+    "version": "quant-ph/9801069v1",
+    "redistribution": "http://arxiv.org/licenses/assumed-1991-2003/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/9801069v1",
+    "uses": [
+      "bound-entanglement Learn more: horodecki-1998-bound Full paper: bound entanglement",
+      "bound-entanglement:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/quant-ph/9801069v1",
+    "sha256": "74f6ecd9cc663274432f1a94075537048d84b93cb8c52344ce2b2924e84cac55",
+    "bytes": 114656,
+    "version": "quant-ph/9801069v1",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://www.scottaaronson.com/qclec.pdf#page=108",
+    "uses": [
+      "tsirelson Learn more: aaronson-2018-qclec Section 14.1.3, Tsirelson's Inequality",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://www.scottaaronson.com/qclec.pdf#page=108",
+    "sha256": "81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f",
+    "bytes": 7190602,
+    "version": "hosted body retrieved 2026-12-06 UTC",
+    "redistribution": "Not established; no redistribution",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://www.scottaaronson.com/qclec.pdf",
+    "uses": [
+      "aaronson-2018-qclec registry"
+    ],
+    "result": "200 https://www.scottaaronson.com/qclec.pdf",
+    "sha256": "81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f",
+    "bytes": 7190602,
+    "version": "hosted body retrieved 2026-12-06 UTC",
+    "redistribution": "Not established; no redistribution",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/chsh-game#case-by-case-analysis",
+    "uses": [
+      "tsirelson Learn more: watrous-2025-understanding CHSH game, Case-by-case analysis (Tsirelson's inequality)",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/chsh-game#case-by-case-analysis",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "hosted body retrieved 2026-12-06 UTC",
+    "redistribution": "Not established; no redistribution",
+    "locations_checked": "BLOCKED; no body verification"
+  },
+  {
+    "url": "https://arxiv.org/abs/2507.11536v1",
+    "uses": [
+      "watrous-2025-understanding registry"
+    ],
+    "result": "200 https://arxiv.org/abs/2507.11536v1",
+    "sha256": "f91c8be8ea46f5a65429c88bd5f51cb62cd489ebfd20cbf7217e511c7f630431",
+    "bytes": 37637,
+    "version": "2507.11536v1",
+    "redistribution": "http://creativecommons.org/licenses/by-sa/4.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/2507.11536v1",
+    "uses": [
+      "watrous-2025-understanding registry"
+    ],
+    "result": "200 https://arxiv.org/pdf/2507.11536v1",
+    "sha256": "e09d60732742de25542b69b3ebaeded0b47615c2618060aade297aebe72f81cc",
+    "bytes": 2268851,
+    "version": "2507.11536v1",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/1303.2849v3",
+    "uses": [
+      "tsirelson Learn more: brunner-2014-bell Section V, Information-theoretic perspective on nonlocality (PR boxes)",
+      "tsirelson:52",
+      "tsirelson:72",
+      "tsirelson:72",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/1303.2849v3",
+    "sha256": "be01798ea18e958f0040ec5d3c11c00d1023c07ea37192e4a5a70e1806c71c5e",
+    "bytes": 40891,
+    "version": "1303.2849v3",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1303.2849v3",
+    "uses": [
+      "tsirelson Learn more: brunner-2014-bell Section V, Information-theoretic perspective on nonlocality (PR boxes)",
+      "tsirelson:52",
+      "tsirelson:72",
+      "tsirelson:72",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/1303.2849v3",
+    "sha256": "421c74c6caaf92333c8c69061fb1ff298f6717753d342d9cecbf09112478b38a",
+    "bytes": 1443854,
+    "version": "1303.2849v3",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/1903.06663v3",
+    "uses": [
+      "steering Learn more: uola-2020-steering Section I.B, Steering as a formalization of the EPR argument",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/1903.06663v3",
+    "sha256": "b94e58efc931aa241da8d74b165d68849b5feb5dc3eb5b2773bb3ed3b3f846da",
+    "bytes": 42271,
+    "version": "1903.06663v3",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1903.06663v3",
+    "uses": [
+      "steering Learn more: uola-2020-steering Section I.B, Steering as a formalization of the EPR argument",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/1903.06663v3",
+    "sha256": "b80c95e322e1ab4f2298cf45ff795a85237bde7c500d52c474e61239a29b3922",
+    "bytes": 2980312,
+    "version": "1903.06663v3",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/0612147v3",
+    "uses": [
+      "steering Learn more: wiseman-2007-steering Full paper: steering, entanglement and nonlocality",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/quant-ph/0612147v3",
+    "sha256": "252a7a6560b8f0d040fa33fbeee51abb1dc1ca9c53beb9a2ef9a3a8a3905cc17",
+    "bytes": 41223,
+    "version": "quant-ph/0612147v3",
+    "redistribution": "http://arxiv.org/licenses/assumed-1991-2003/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/0612147v3",
+    "uses": [
+      "steering Learn more: wiseman-2007-steering Full paper: steering, entanglement and nonlocality",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/quant-ph/0612147v3",
+    "sha256": "a83166b7d3511511ba77ae1622d43bb73bfae85bbeef9976b1bd838fed8264f9",
+    "bytes": 157983,
+    "version": "quant-ph/0612147v3",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/2309.09960",
+    "uses": [
+      "steering Learn more: zhang-2024-werner-steering Section I, Results: exact steering threshold for Werner states under general measurements",
+      "zhang-2024-werner-steering registry",
+      "steering:74",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/2309.09960",
+    "sha256": "35d5f77408249d1d69cba36ad1ed03b5ce4789296592f551c586465bc3deab87",
+    "bytes": 41158,
+    "version": "2309.09960v1",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/2309.09960v1",
+    "uses": [
+      "steering Learn more: zhang-2024-werner-steering Section I, Results: exact steering threshold for Werner states under general measurements",
+      "zhang-2024-werner-steering registry",
+      "steering:74",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/2309.09960v1",
+    "sha256": "df35971fd640771de835f9f954a4926d7e373128a777821fe514005fa226a108",
+    "bytes": 668822,
+    "version": "2309.09960v1",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://quantum-journal.org/papers/q-2020-09-30-337/pdf/",
+    "uses": [
+      "self-testing Learn more: supic-2020-selftesting Full paper: self-testing review",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://quantum-journal.org/papers/q-2020-09-30-337/pdf/",
+    "sha256": "9c058ac0fdfbf613c6d33a09521c746e0f5ce9d862da100c8ebcc2f7e8c973c1",
+    "bytes": 3678760,
+    "version": "hosted body retrieved 2026-12-06 UTC",
+    "redistribution": "Not established; no redistribution",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://quantum-journal.org/papers/q-2020-09-30-337/",
+    "uses": [
+      "supic-2020-selftesting registry"
+    ],
+    "result": "200 https://quantum-journal.org/papers/q-2020-09-30-337/",
+    "sha256": "2aaf40c15c700918d6b94bc9dd7fabdc807583a571a5de98895188713cdbe173",
+    "bytes": 336093,
+    "version": "hosted body retrieved 2026-12-06 UTC",
+    "redistribution": "https://creativecommons.org/licenses/by/4.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/0307205v3",
+    "uses": [
+      "self-testing Learn more: mayers-2003-selftesting Full paper: self testing quantum apparatus",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/quant-ph/0307205v3",
+    "sha256": "6644f8bbad0a78b65b6dd68633b9693441d471eaeeef4bae007faca625831ce4",
+    "bytes": 39098,
+    "version": "quant-ph/0307205v3",
+    "redistribution": "http://arxiv.org/licenses/assumed-1991-2003/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/0307205v3",
+    "uses": [
+      "self-testing Learn more: mayers-2003-selftesting Full paper: self testing quantum apparatus",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/quant-ph/0307205v3",
+    "sha256": "7c803791b0a672a2495337daff646fa57e083d312e826ec9c585b4175c3f6f18",
+    "bytes": 175808,
+    "version": "quant-ph/0307205v3",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://www.tomasz.paterek.info/physics/34_discord_review.pdf#page=3",
+    "uses": [
+      "discord Learn more: modi-2012-discord Section II.A, Quantum discord",
+      "discord:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://www.tomasz.paterek.info/physics/34_discord_review.pdf#page=3",
+    "sha256": "ad14687ee2cf0984e60b5563d7e3b5d434b19962c947d655c30485c2dccda5bc",
+    "bytes": 2218975,
+    "version": "hosted body retrieved 2026-12-06 UTC",
+    "redistribution": "Not established; no redistribution",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/0105072v3",
+    "uses": [
+      "discord Learn more: ollivier-2001-discord Full paper: introducing quantum discord",
+      "discord:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/quant-ph/0105072v3",
+    "sha256": "b21a7b1ec2a1d0108850c4bbeb6d4a5cc7e811131c7d41cb0e3bec2c1c13ea8a",
+    "bytes": 39527,
+    "version": "quant-ph/0105072v3",
+    "redistribution": "http://arxiv.org/licenses/assumed-1991-2003/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/0105072v3",
+    "uses": [
+      "discord Learn more: ollivier-2001-discord Full paper: introducing quantum discord",
+      "discord:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/quant-ph/0105072v3",
+    "sha256": "d07b0d53e0d1b60f1c531a7bf4462551e04280001a411ee812ddb92899f7b4eb",
+    "bytes": 164879,
+    "version": "quant-ph/0105072v3",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/0105028",
+    "uses": [
+      "discord Learn more: henderson-2001-correlations Full paper: classical correlation as a maximum over measurements",
+      "henderson-2001-correlations registry",
+      "discord:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/quant-ph/0105028",
+    "sha256": "4ee48c3c618706a7a535438632735a36a453228cdb400d0fbf33b941c00a4ce8",
+    "bytes": 38539,
+    "version": "quant-ph/0105028v1",
+    "redistribution": "http://arxiv.org/licenses/assumed-1991-2003/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/0105028v1",
+    "uses": [
+      "discord Learn more: henderson-2001-correlations Full paper: classical correlation as a maximum over measurements",
+      "henderson-2001-correlations registry",
+      "discord:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/quant-ph/0105028v1",
+    "sha256": "6fa7cff920ca54d950b1c65c2d6561e7d65898d1663a29464a11d1711e37587e",
+    "bytes": 110227,
+    "version": "quant-ph/0105028v1",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1806.06107v3#page=6",
+    "uses": [
+      "resource-theories Learn more: chitambar-2019-resource Section III, The general structure of quantum resource theories",
+      "resource-theories:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/1806.06107v3#page=6",
+    "sha256": "50b5ad9fe54e535aec7380e3afa783696995803ebb66e0765ae3023813099a77",
+    "bytes": 1837190,
+    "version": "1806.06107v3",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/9811053",
+    "uses": [
+      "resource-theories Learn more: nielsen-1999-conversion Full paper: majorization and LOCC conversion of pure states",
+      "nielsen-1999-conversion registry",
+      "resource-theories:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/quant-ph/9811053",
+    "sha256": "7ed26b470b1d8b15baca50cc8c22a25ff14168fbf2f5e8edc1cb673677d36f47",
+    "bytes": 41240,
+    "version": "quant-ph/9811053v2",
+    "redistribution": "http://arxiv.org/licenses/assumed-1991-2003/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/9811053v2",
+    "uses": [
+      "resource-theories Learn more: nielsen-1999-conversion Full paper: majorization and LOCC conversion of pure states",
+      "nielsen-1999-conversion registry",
+      "resource-theories:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/quant-ph/9811053v2",
+    "sha256": "1988b7495a4454eabba68dc012793693db50f0793913aab50f2e2f999546f21d",
+    "bytes": 120033,
+    "version": "quant-ph/9811053v2",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/1502.03149",
+    "uses": [
+      "resource-theories Learn more: brandao-2015-reversible Full paper: general structure of quantum resource theories",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/1502.03149",
+    "sha256": "c9ad91f644a1cbf2fe93cb309f1659c9e46b37df4b6bdd0cf3bb76cda80a8b3c",
+    "bytes": 42039,
+    "version": "1502.03149v2",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1502.03149v2",
+    "uses": [
+      "resource-theories Learn more: brandao-2015-reversible Full paper: general structure of quantum resource theories",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/1502.03149v2",
+    "sha256": "e6c9484b0fcaef16a894537dd69f49dbe788af6811347e6aeca63e16c1b125c8",
+    "bytes": 143196,
+    "version": "1502.03149v2",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1609.02439v3#page=3",
+    "uses": [
+      "coherence-resource Learn more: streltsov-2017-coherence Section II, Resource theories of quantum coherence",
+      "coherence-resource:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/1609.02439v3#page=3",
+    "sha256": "892f2b24d43fa846ddc31ac49ebad7c5c233bddf9ecac647dd806a4bc5436239",
+    "bytes": 1337391,
+    "version": "1609.02439v3",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/1311.0275v3",
+    "uses": [
+      "coherence-resource Learn more: baumgratz-2014-coherence Full paper: quantifying coherence",
+      "coherence-resource:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/1311.0275v3",
+    "sha256": "30d5a8110a30004d918acf05ff7fd5b718e7251cec50a78ed52a81ab694c4b70",
+    "bytes": 39893,
+    "version": "1311.0275v3",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1311.0275v3",
+    "uses": [
+      "coherence-resource Learn more: baumgratz-2014-coherence Full paper: quantifying coherence",
+      "coherence-resource:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/1311.0275v3",
+    "sha256": "c70b296ff2628a49bfb6ffd3e0abb02ad1aa50162dec040cf32047eb3a450825",
+    "bytes": 167322,
+    "version": "1311.0275v3",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/1506.07975",
+    "uses": [
+      "coherence-resource Learn more: winter-2016-coherence Full paper: distillable coherence and coherence cost",
+      "winter-2016-coherence registry",
+      "coherence-resource:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/1506.07975",
+    "sha256": "f35d88d27bd984aeae1d6b9b3dc421edf1d45cfc6a427902454ce477cc332c22",
+    "bytes": 43043,
+    "version": "1506.07975v3",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "See #500 source manifest: v3 PDF pp2–4 Defs5/7, Thms6/8/9, Appendix B pp10–11"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1506.07975v3",
+    "uses": [
+      "coherence-resource Learn more: winter-2016-coherence Full paper: distillable coherence and coherence cost",
+      "winter-2016-coherence registry",
+      "coherence-resource:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/1506.07975v3",
+    "sha256": "97e4631a2c263788e773c98b2d9badfdfe7133b9b051f82bae34c5421e2c4570",
+    "bytes": 272561,
+    "version": "1506.07975v3",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "See #500 source manifest: v3 PDF pp2–4 Defs5/7, Thms6/8/9, Appendix B pp10–11"
+  },
+  {
+    "url": "https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=188",
+    "uses": [
+      "magic Learn more: dewolf-notes Section 20.4, T-gates and magic states",
+      "magic:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=188",
+    "sha256": "b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1",
+    "bytes": 1432933,
+    "version": "hosted body retrieved 2026-12-06 UTC",
+    "redistribution": "Not established; no redistribution",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://homepages.cwi.nl/~rdewolf/qcnotes.pdf",
+    "uses": [
+      "dewolf-notes registry"
+    ],
+    "result": "200 https://homepages.cwi.nl/~rdewolf/qcnotes.pdf",
+    "sha256": "b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1",
+    "bytes": 1432933,
+    "version": "hosted body retrieved 2026-12-06 UTC",
+    "redistribution": "Not established; no redistribution",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/1307.7171v1",
+    "uses": [
+      "magic Learn more: veitch-2014-magic Full paper: resource theory of stabilizer computation",
+      "magic:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/1307.7171v1",
+    "sha256": "3a3c87dd28de3230922bddd22ee9f2998063d8b0d951ad8cb99ef37948a8c9cc",
+    "bytes": 40827,
+    "version": "1307.7171v1",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1307.7171v1",
+    "uses": [
+      "magic Learn more: veitch-2014-magic Full paper: resource theory of stabilizer computation",
+      "magic:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/1307.7171v1",
+    "sha256": "9b67289a01f655d54aaf8d8fb39b219eb9bbe9fc359745a723a15e61518bcf95",
+    "bytes": 846160,
+    "version": "1307.7171v1",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1505.07835v3#page=16",
+    "uses": [
+      "quantum-thermo Learn more: goold-2016-thermo Section III, Example 3: Landauer's principle",
+      "quantum-thermo:38",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/1505.07835v3#page=16",
+    "sha256": "055b7441287bccc7ff27a3a76363eac9344e2dd047db5142c6cd5ff4574d2498",
+    "bytes": 1536088,
+    "version": "1505.07835v3",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1505.07835v3#page=24",
+    "uses": [
+      "quantum-thermo Learn more: goold-2016-thermo Section VI, Quantum thermal machines",
+      "quantum-thermo:38",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/1505.07835v3#page=24",
+    "sha256": "055b7441287bccc7ff27a3a76363eac9344e2dd047db5142c6cd5ff4574d2498",
+    "bytes": 1536088,
+    "version": "1505.07835v3",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1306.4352v3#page=9",
+    "uses": [
+      "quantum-thermo Learn more: reeb-2014-landauer Theorem 3: heat and entropy identity",
+      "quantum-thermo:30",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/1306.4352v3#page=9",
+    "sha256": "18539e266db33cb8934113cfa423d861281b59f3235eb81c8d373d6397db2fba",
+    "bytes": 666485,
+    "version": "1306.4352v3",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/1306.4352",
+    "uses": [
+      "reeb-2014-landauer registry"
+    ],
+    "result": "200 https://arxiv.org/abs/1306.4352",
+    "sha256": "2a95fbf4ea05f513f33adfe563e5a4ca18029a0edb896afcfb942226651da920",
+    "bytes": 42202,
+    "version": "1306.4352v3",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1306.4352v3",
+    "uses": [
+      "reeb-2014-landauer registry"
+    ],
+    "result": "200 https://arxiv.org/pdf/1306.4352v3",
+    "sha256": "18539e266db33cb8934113cfa423d861281b59f3235eb81c8d373d6397db2fba",
+    "bytes": 666485,
+    "version": "1306.4352v3",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://quantum-journal.org/papers/q-2021-10-05-557/pdf/#page=9",
+    "uses": [
+      "process-tomography Learn more: nielsen-2021-gst Section 2.2, State, Process, and Measurement Tomography",
+      "process-tomography:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://quantum-journal.org/papers/q-2021-10-05-557/pdf/#page=9",
+    "sha256": "2be2de673b3e5c5006d6b6435a829eb80d247960b4390e9d696eda2b353d9bb2",
+    "bytes": 2292038,
+    "version": "hosted body retrieved 2026-12-06 UTC",
+    "redistribution": "Not established; no redistribution",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://quantum-journal.org/papers/q-2021-10-05-557/",
+    "uses": [
+      "nielsen-2021-gst registry"
+    ],
+    "result": "200 https://quantum-journal.org/papers/q-2021-10-05-557/",
+    "sha256": "740ea09cc8a3f35ee244c3a72828a059f35db24f39506ae135c72be317e0110c",
+    "bytes": 301789,
+    "version": "hosted body retrieved 2026-12-06 UTC",
+    "redistribution": "https://creativecommons.org/licenses/by/4.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1509.02921v1#page=19",
+    "uses": [
+      "process-tomography Learn more: greenbaum-2015-gst Section 3.2, Quantum process tomography",
+      "process-tomography:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/1509.02921v1#page=19",
+    "sha256": "b2083e0b241dff4df7ccf8ec0b4c0db8489315a6923c53d927ddda72c682cabd",
+    "bytes": 546207,
+    "version": "1509.02921v1",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/9611013",
+    "uses": [
+      "process-tomography Learn more: poyatos-1997-qpt Full paper: two-qubit gate process tomography",
+      "poyatos-1997-qpt registry",
+      "process-tomography:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/quant-ph/9611013",
+    "sha256": "98082facf660ba52215d59df18e87f4e6e8241ec98d96c5ae13538c7c73c7dac",
+    "bytes": 39448,
+    "version": "quant-ph/9611013v1",
+    "redistribution": "http://arxiv.org/licenses/assumed-1991-2003/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/9611013v1",
+    "uses": [
+      "process-tomography Learn more: poyatos-1997-qpt Full paper: two-qubit gate process tomography",
+      "poyatos-1997-qpt registry",
+      "process-tomography:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/quant-ph/9611013v1",
+    "sha256": "94170faaeac8cf4d519b676dbb9ce61272ad97c920ff66703ccf01cac20ae760",
+    "bytes": 340560,
+    "version": "quant-ph/9611013v1",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/2611.34921v1",
+    "uses": [
+      "bound-entanglement:22",
+      "bound-entanglement:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/2611.34921v1",
+    "sha256": "4cb443b8558d5bcdc3b3ad62484ac33eaa6c25836985bc987c0a6f529aa1d70e",
+    "bytes": 38740,
+    "version": "2611.34921v1",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/2611.34921v1",
+    "uses": [
+      "bound-entanglement:22",
+      "bound-entanglement:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/2611.34921v1",
+    "sha256": "8fdad7ca91a9ff8ab9b2c28a849f3d640904b07d08931bb705ad1199bb94f2a4",
+    "bytes": 404028,
+    "version": "2611.34921v1",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/9607009",
+    "uses": [
+      "bound-entanglement:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/quant-ph/9607009",
+    "sha256": "72dd2a01efd34f112cfab2d8cada7aea4e91faa670e8a5698822e03322832c97",
+    "bytes": 38076,
+    "version": "quant-ph/9607009v2",
+    "redistribution": "http://arxiv.org/licenses/assumed-1991-2003/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/9808030",
+    "uses": [
+      "bound-entanglement:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/quant-ph/9808030",
+    "sha256": "109a9aec13f685670702333e61d12a9e8032ba6515d1353ba13394c21fb32e8b",
+    "bytes": 42446,
+    "version": "quant-ph/9808030v2",
+    "redistribution": "http://arxiv.org/licenses/assumed-1991-2003/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/9808030v2",
+    "uses": [
+      "bound-entanglement:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/quant-ph/9808030v2",
+    "sha256": "633759d15f1b58de8dbfd3df512ec5051edbf5138bbf6ddeb26a6f07f7faceb0",
+    "bytes": 129661,
+    "version": "quant-ph/9808030v2",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/2609.10508v1",
+    "uses": [
+      "tsirelson:72"
+    ],
+    "result": "200 https://arxiv.org/abs/2609.10508v1",
+    "sha256": "0491e8ccc44beb1fb3fd5e9e2877837ec7e9f698d341d9cb184ee0d0f607bad3",
+    "bytes": 40297,
+    "version": "2609.10508v1",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/2609.10508v1",
+    "uses": [
+      "tsirelson:72"
+    ],
+    "result": "200 https://arxiv.org/pdf/2609.10508v1",
+    "sha256": "afe53608b67af130c34209790e93d0a98ad1fe1c089e3c044b8badc1d8b65f26",
+    "bytes": 421258,
+    "version": "2609.10508v1",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/1903.06663",
+    "uses": [
+      "steering:52",
+      "steering:60",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/1903.06663",
+    "sha256": "0c9cb4303eb8664e558168ada60416d58011b2ee054acdfbcec31508d2de7049",
+    "bytes": 42259,
+    "version": "1903.06663v3",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/abs/2409.03739",
+    "uses": [
+      "steering:72"
+    ],
+    "result": "200 https://arxiv.org/abs/2409.03739",
+    "sha256": "ebcdfd43a69d36f79c8b1926c3b4b5ba1b163195876d257b54b104ef441fcc92",
+    "bytes": 42823,
+    "version": "2409.03739v4",
+    "redistribution": "http://creativecommons.org/licenses/by/4.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/2409.03739v4",
+    "uses": [
+      "steering:72"
+    ],
+    "result": "200 https://arxiv.org/pdf/2409.03739v4",
+    "sha256": "8a7f0a225ce1139f4a61c3e9224865b50b9f8b0d0bca1147d9086de84f74d74d",
+    "bytes": 554864,
+    "version": "2409.03739v4",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/2309.12290",
+    "uses": [
+      "steering:74",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/2309.12290",
+    "sha256": "4ac7259fae56b9cef1500ef1159a1d965b513c0bda4006ff30cc3b724392e34f",
+    "bytes": 40682,
+    "version": "2309.12290v2",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/2309.12290v2",
+    "uses": [
+      "steering:74",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/2309.12290v2",
+    "sha256": "bd8265b55a5d3831ba544148ae8330218468eb8564faad76b8a26a919d89e736",
+    "bytes": 1482220,
+    "version": "2309.12290v2",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/1303.2849",
+    "uses": [
+      "steering:74",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/1303.2849",
+    "sha256": "9046339fd7a1c0fcf352b811d7f024b78a177d3ce3a39183458e33bc5a71972e",
+    "bytes": 42038,
+    "version": "1303.2849v3",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://quantum-journal.org/papers/q-2020-09-30-337/pdf/#page=7",
+    "uses": [
+      "self-testing:40",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://quantum-journal.org/papers/q-2020-09-30-337/pdf/#page=7",
+    "sha256": "9c058ac0fdfbf613c6d33a09521c746e0f5ce9d862da100c8ebcc2f7e8c973c1",
+    "bytes": 3678760,
+    "version": "hosted body retrieved 2026-12-06 UTC",
+    "redistribution": "Not established; no redistribution",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/1209.0449",
+    "uses": [
+      "self-testing:48",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/1209.0449",
+    "sha256": "287275cabaab5351deacc8cd91a082e1cebc33993038840abe3976ce2d74f77f",
+    "bytes": 40031,
+    "version": "1209.0449v1",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1209.0449v1",
+    "uses": [
+      "self-testing:48",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/1209.0449v1",
+    "sha256": "933719514a85f45c9841b04513fe741caf0836e2a3f5e44fee911d3768fa489d",
+    "bytes": 1163800,
+    "version": "1209.0449v1",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/1502.05876",
+    "uses": [
+      "coherence-resource:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/1502.05876",
+    "sha256": "2f27d39cf74e37c0507a30051ef87dc7867bfe45ed5289f35784d3da3a03f4d3",
+    "bytes": 44044,
+    "version": "1502.05876v4",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1502.05876v4",
+    "uses": [
+      "coherence-resource:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/1502.05876v4",
+    "sha256": "0c7e5fa10dc78d9d45da08dfe7659c2d333a4bc12849ee1282e1a15c10afc1a5",
+    "bytes": 594628,
+    "version": "1502.05876v4",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/0406196",
+    "uses": [
+      "magic:22",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/quant-ph/0406196",
+    "sha256": "5cb43e6b4ea46e7381353928676e3b02a015a4f23bf973ed9d9181b9ac926a81",
+    "bytes": 43193,
+    "version": "quant-ph/0406196v5",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/0406196v5",
+    "uses": [
+      "magic:22",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/quant-ph/0406196v5",
+    "sha256": "ef9e472536b380b60c365ca6a03b92680a43d725cfe5f8189a8325fc16bc11ef",
+    "bytes": 314174,
+    "version": "quant-ph/0406196v5",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/0403025",
+    "uses": [
+      "magic:28",
+      "magic:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/quant-ph/0403025",
+    "sha256": "7bccb2ea55ac444e16ec44fb21b421cf9643ac06d684bcc2f83ce5e0bf956b61",
+    "bytes": 43253,
+    "version": "quant-ph/0403025v2",
+    "redistribution": "http://arxiv.org/licenses/assumed-1991-2003/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/0403025v2",
+    "uses": [
+      "magic:28",
+      "magic:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/quant-ph/0403025v2",
+    "sha256": "10f50c4d23b916068cb5e0de5e77db100bbaf33b8355da61dfaddcd4d61f2a59",
+    "bytes": 306043,
+    "version": "quant-ph/0403025v2",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/0908.0836",
+    "uses": [
+      "magic:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/0908.0836",
+    "sha256": "23bab80ac9de2784b84924e4e7c5ca21e456669f5764377d05f13a4e4712b690",
+    "bytes": 41193,
+    "version": "0908.0836v3",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/0908.0836v3",
+    "uses": [
+      "magic:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/0908.0836v3",
+    "sha256": "01039817e04a16e265913f2c2cdc2f121538ccc78e1031039672bcd4b8644e15",
+    "bytes": 1381646,
+    "version": "0908.0836v3",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/1201.1256",
+    "uses": [
+      "magic:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/1201.1256",
+    "sha256": "8d5aaefcfebf3facbb6a8a386b8c7d2776d6ae5aefdd9419db8de775cd6ea84a",
+    "bytes": 42709,
+    "version": "1201.1256v4",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1201.1256v4",
+    "uses": [
+      "magic:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/1201.1256v4",
+    "sha256": "422cbf78428aca18d43563bf85a17c478d291aec64884962bc48c340bf0cd46f",
+    "bytes": 796189,
+    "version": "1201.1256v4",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/1601.07601",
+    "uses": [
+      "magic:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/1601.07601",
+    "sha256": "abf383d6d5e3aac8324ae37a9f89f9cf21f730ce60be22cbc95aa1b76324b3d0",
+    "bytes": 43552,
+    "version": "1601.07601v3",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1601.07601v3",
+    "uses": [
+      "magic:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/1601.07601v3",
+    "sha256": "9eec83e784f5a7fa9800ba5e21462c8776adf9f79796785e9614dd65dbb380ca",
+    "bytes": 615351,
+    "version": "1601.07601v3",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1306.4352v3#page=10",
+    "uses": [
+      "quantum-thermo:36",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/1306.4352v3#page=10",
+    "sha256": "18539e266db33cb8934113cfa423d861281b59f3235eb81c8d373d6397db2fba",
+    "bytes": 666485,
+    "version": "1306.4352v3",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1306.4352v3#page=13",
+    "uses": [
+      "quantum-thermo:36",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/1306.4352v3#page=13",
+    "sha256": "18539e266db33cb8934113cfa423d861281b59f3235eb81c8d373d6397db2fba",
+    "bytes": 666485,
+    "version": "1306.4352v3",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1306.4352v3#page=11",
+    "uses": [
+      "quantum-thermo:36",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/1306.4352v3#page=11",
+    "sha256": "18539e266db33cb8934113cfa423d861281b59f3235eb81c8d373d6397db2fba",
+    "bytes": 666485,
+    "version": "1306.4352v3",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1306.4352v3#page=21",
+    "uses": [
+      "quantum-thermo:36",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/1306.4352v3#page=21",
+    "sha256": "18539e266db33cb8934113cfa423d861281b59f3235eb81c8d373d6397db2fba",
+    "bytes": 666485,
+    "version": "1306.4352v3",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://www.cpt.univ-mrs.fr/~verga/pdfs/Landauer-1961uq.pdf#page=1",
+    "uses": [
+      "quantum-thermo:38",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://www.cpt.univ-mrs.fr/~verga/pdfs/Landauer-1961uq.pdf#page=1",
+    "sha256": "aca8682acbc592a2069ee525fec9c64499833c9b19902ba07720444e07b240cc",
+    "bytes": 833997,
+    "version": "hosted body retrieved 2026-12-06 UTC",
+    "redistribution": "Not established; no redistribution",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/1305.5278v4",
+    "uses": [
+      "quantum-thermo:38"
+    ],
+    "result": "200 https://arxiv.org/abs/1305.5278v4",
+    "sha256": "435ad1e6ad2ab9510864427d5cad35eadcd721510ce734cb3b703a598a870218",
+    "bytes": 46094,
+    "version": "1305.5278v4",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1305.5278v4",
+    "uses": [
+      "quantum-thermo:38"
+    ],
+    "result": "200 https://arxiv.org/pdf/1305.5278v4",
+    "sha256": "a1d8089c3751d956f4f316b44bfa6a3b50cd83dccd7e5eae3c0a9257682067f0",
+    "bytes": 1069746,
+    "version": "1305.5278v4",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/1111.3882",
+    "uses": [
+      "quantum-thermo:38",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/1111.3882",
+    "sha256": "6c42686cf45f402e2d88de9e04e2a5992a2d014c7d4c0022f13fe29217064203",
+    "bytes": 43199,
+    "version": "1111.3882v3",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1111.3882v3",
+    "uses": [
+      "quantum-thermo:38",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/1111.3882v3",
+    "sha256": "ac35cd8390596ee2c380ab8d4c1e2772c94ac6e2dd8c4201f645441f5ec481be",
+    "bytes": 463786,
+    "version": "1111.3882v3",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/9610001",
+    "uses": [
+      "process-tomography:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/quant-ph/9610001",
+    "sha256": "47aead3d0083cd16d3cdf2412358397a3d9ab6378231262d1c6293df1529314d",
+    "bytes": 40161,
+    "version": "quant-ph/9610001v1",
+    "redistribution": "http://arxiv.org/licenses/assumed-1991-2003/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/9610001v1",
+    "uses": [
+      "process-tomography:28",
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/pdf/quant-ph/9610001v1",
+    "sha256": "92e04ea4005b02dfad7d9c4fd083e9a3850abfa5718afad2ad05a9910ae845f5",
+    "bytes": 124249,
+    "version": "quant-ph/9610001v1",
+    "redistribution": "arXiv hosted; no redistribution assumed",
+    "locations_checked": "Body downloaded; full relevant passage not newly checked; prior stop evidence records previous body reading"
+  },
+  {
+    "url": "https://arxiv.org/abs/1305.5278",
+    "uses": [
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/1305.5278",
+    "sha256": "394a86381985fac0a4fc62df20428de289865d4b602cd18e1aa6a9703600114b",
+    "bytes": 47241,
+    "version": "1305.5278v4",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/abs/2609.10508",
+    "uses": [
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://arxiv.org/abs/2609.10508",
+    "sha256": "f1cbdd36fc1f43c3ac00824515744cba2de9303e890f1b63e4a167589d54ef4e",
+    "bytes": 41042,
+    "version": "2609.10508v1",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://iopscience.iop.org/article/10.1088/1367-2630/16/1/013009",
+    "uses": [
+      "prior batch 17 reader or proof source"
+    ],
+    "result": "200 https://iopscience.iop.org/article/10.1088/1367-2630/16/1/013009",
+    "sha256": "2edf29fe949c2df6d40d03c1a9c98466eba8a0d665fd33a6e245f9f3d0940705",
+    "bytes": 401675,
+    "version": "hosted body retrieved 2026-12-06 UTC",
+    "redistribution": "http://creativecommons.org/licenses/by/3.0; no redistribution",
+    "locations_checked": "Response downloaded; not a body-level theorem verification"
+  },
+  {
+    "url": "https://arxiv.org/abs/1506.07975v3",
+    "uses": [
+      "#500 source"
+    ],
+    "result": "200 https://arxiv.org/abs/1506.07975v3",
+    "sha256": "0ca2d67a607b85db9ff5c890c3651973346fd1dc60b67073a1eeb0846b7791eb",
+    "bytes": 41896,
+    "version": "1506.07975v3",
+    "redistribution": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/; no redistribution",
+    "locations_checked": "See #500 source manifest: v3 PDF pp2–4 Defs5/7, Thms6/8/9, Appendix B pp10–11"
+  },
+  {
+    "url": "https://arxiv.org/abs/2611.34921v2",
+    "uses": [
+      "faisal-2026-npt",
+      "#493"
+    ],
+    "result": "200",
+    "sha256": "073f9cf4f34865084e5dab155d8fe31bcc866b178ab08900ef3f218791f41162",
+    "bytes": 40809,
+    "version": "2611.34921v2",
+    "redistribution": "No redistribution assumed",
+    "locations_checked": "Version metadata, separate PDF body checked"
+  },
+  {
+    "url": "https://arxiv.org/pdf/2611.34921v2",
+    "uses": [
+      "faisal-2026-npt",
+      "#493"
+    ],
+    "result": "200",
+    "sha256": "1282b92080d0eaebf1ac5c10883be522e99754ce91ce55cc365d867555744151",
+    "bytes": 695358,
+    "version": "2611.34921v2",
+    "redistribution": "No redistribution assumed",
+    "locations_checked": "PDF pp1–3 Thms1–2, Table I"
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/9605038v2",
+    "uses": [
+      "horodecki-1996-ppt",
+      "#493"
+    ],
+    "result": "200",
+    "sha256": "2f691fb8dd40779e8020928345733ff962e4a67f16eb7d70c54ba3747bf226e7",
+    "bytes": 39923,
+    "version": "quant-ph/9605038v2",
+    "redistribution": "No redistribution assumed",
+    "locations_checked": "Version metadata, separate PDF body checked"
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/9605038v2",
+    "uses": [
+      "horodecki-1996-ppt",
+      "#493"
+    ],
+    "result": "200",
+    "sha256": "399e3bfe9d02e9279d1931968487bfd5312e0a7cc76e19b8b63b4b820acdde70",
+    "bytes": 129216,
+    "version": "quant-ph/9605038v2",
+    "redistribution": "No redistribution assumed",
+    "locations_checked": "PDF pp4–8 Thms1–3, Eq17"
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/9607009v2",
+    "uses": [
+      "horodecki-1997-distillability",
+      "#493"
+    ],
+    "result": "200",
+    "sha256": "77a18643898d11c7f1ea7d4cb829ee9e5ad0ec2ad8e547facd98e3a1b95166f0",
+    "bytes": 38088,
+    "version": "quant-ph/9607009v2",
+    "redistribution": "No redistribution assumed",
+    "locations_checked": "Version metadata, separate PDF body checked"
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/9607009v2",
+    "uses": [
+      "horodecki-1997-distillability",
+      "#493"
+    ],
+    "result": "200",
+    "sha256": "a3834ec8863b4c4bdf54901098febd6421fa4162d414f7b4f68dacf83d91e7ec",
+    "bytes": 105150,
+    "version": "quant-ph/9607009v2",
+    "redistribution": "No redistribution assumed",
+    "locations_checked": "PDF pp1–3 local filtering Eqs3–6"
+  }
+]

@@ -1,0 +1,41 @@
+{"id":"bound-entanglement","width":320,"problems":[],"consoleErrors":[]}
+{"id":"bound-entanglement","width":390,"problems":[],"consoleErrors":[]}
+{"id":"bound-entanglement","width":768,"problems":[],"consoleErrors":[]}
+{"id":"bound-entanglement","width":1280,"problems":[],"consoleErrors":[]}
+{"id":"tsirelson","width":320,"problems":[],"consoleErrors":[]}
+{"id":"tsirelson","width":390,"problems":["TimeoutError: locator.check: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[name=depth][value=student]')\u001b[22m\n\u001b[2m    - locator resolved to <input checked type=\"radio\" name=\"depth\" value=\"student\" data-astro-cid-jvrqxxq6=\"\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled a"],"consoleErrors":[]}
+{"id":"tsirelson","width":768,"problems":[],"consoleErrors":[]}
+{"id":"tsirelson","width":1280,"problems":[],"consoleErrors":[]}
+{"id":"steering","width":320,"problems":[],"consoleErrors":[]}
+{"id":"steering","width":390,"problems":[],"consoleErrors":[]}
+{"id":"steering","width":768,"problems":[],"consoleErrors":[]}
+{"id":"steering","width":1280,"problems":[],"consoleErrors":[]}
+{"id":"self-testing","width":320,"problems":[],"consoleErrors":[]}
+{"id":"self-testing","width":390,"problems":[],"consoleErrors":[]}
+{"id":"self-testing","width":768,"problems":[],"consoleErrors":[]}
+{"id":"self-testing","width":1280,"problems":[],"consoleErrors":[]}
+{"id":"discord","width":320,"problems":[],"consoleErrors":[]}
+{"id":"discord","width":390,"problems":[],"consoleErrors":[]}
+{"id":"discord","width":768,"problems":[],"consoleErrors":[]}
+{"id":"discord","width":1280,"problems":["TimeoutError: locator.check: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[name=depth][value=student]')\u001b[22m\n\u001b[2m    - locator resolved to <input checked type=\"radio\" name=\"depth\" value=\"student\" data-astro-cid-jvrqxxq6=\"\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabl"],"consoleErrors":[]}
+{"id":"resource-theories","width":320,"problems":[],"consoleErrors":[]}
+{"id":"resource-theories","width":390,"problems":[],"consoleErrors":[]}
+{"id":"resource-theories","width":768,"problems":["TimeoutError: locator.check: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[name=depth][value=student]')\u001b[22m\n\u001b[2m    - locator resolved to <input checked type=\"radio\" name=\"depth\" value=\"student\" data-astro-cid-jvrqxxq6=\"\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled a"],"consoleErrors":[]}
+{"id":"resource-theories","width":1280,"problems":[],"consoleErrors":[]}
+{"id":"coherence-resource","width":320,"problems":[],"consoleErrors":[]}
+{"id":"coherence-resource","width":390,"problems":[],"consoleErrors":[]}
+{"id":"coherence-resource","width":768,"problems":[],"consoleErrors":[]}
+{"id":"coherence-resource","width":1280,"problems":[],"consoleErrors":[]}
+{"id":"magic","width":320,"problems":[],"consoleErrors":[]}
+{"id":"magic","width":390,"problems":[],"consoleErrors":[]}
+{"id":"magic","width":768,"problems":[],"consoleErrors":[]}
+{"id":"magic","width":1280,"problems":[],"consoleErrors":[]}
+{"id":"quantum-thermo","width":320,"problems":[],"consoleErrors":[]}
+{"id":"quantum-thermo","width":390,"problems":[],"consoleErrors":[]}
+{"id":"quantum-thermo","width":768,"problems":[],"consoleErrors":[]}
+{"id":"quantum-thermo","width":1280,"problems":["TimeoutError: locator.check: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[name=depth][value=student]')\u001b[22m\n\u001b[2m    - locator resolved to <input checked type=\"radio\" name=\"depth\" value=\"student\" data-astro-cid-jvrqxxq6=\"\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled a"],"consoleErrors":[]}
+{"id":"process-tomography","width":320,"problems":[],"consoleErrors":[]}
+{"id":"process-tomography","width":390,"problems":[],"consoleErrors":[]}
+{"id":"process-tomography","width":768,"problems":[],"consoleErrors":[]}
+{"id":"process-tomography","width":1280,"problems":[],"consoleErrors":[]}
+TOTAL problems 4
