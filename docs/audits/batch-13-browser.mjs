@@ -6,7 +6,7 @@ import {spawn} from 'node:child_process';
 const ids=['bbbv','polynomial-method','adversary-method','speedup-needs-structure','oracle-separations','forrelation','model-equivalence','bqp-complete','dqc1','qma'];
 const keys=['0.500000000','2','2','5','7','1','1','Yes','0.75','Yes'];
 const port=4899;
-const server=spawn(process.execPath,['node_modules/astro/bin/astro.mjs','preview','--host','127.0.0.1','--port',String(port)], {cwd:new URL('../../',import.meta.url),stdio:'ignore'});
+const server=spawn(process.execPath,['node_modules/astro/bin/astro.mjs','preview','--ignore-lock','--host','127.0.0.1','--port',String(port)], {cwd:new URL('../../',import.meta.url),stdio:'ignore'});
 let browser;
 try{
 for(let i=0;i<100;i++){if(await fetch('http://127.0.0.1:'+port).then(r=>r.ok,()=>false))break;await new Promise(r=>setTimeout(r,100))}
