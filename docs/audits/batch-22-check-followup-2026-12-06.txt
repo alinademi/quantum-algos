@@ -1,0 +1,98 @@
+First contract attempt (guard also matched explanatory prose; not a simulator failure):
+qldpc 6 3
+logical-qubits 135 9
+error-suppression 63 7
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(!/\bNaN\b|\bundefined\b|\bInfinity\b/.test(r.value))
+
+    at file:///workspace/scratch/5a0dc5072eb3/candidate22/docs/audits/batch-22-contract-followup-2026-12-06.mjs:12:124 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
+Final numeric replay
+qldpc 6 all menus and Guess PASS
+logical-qubits 135 all menus and Guess PASS
+error-suppression 63 all menus and Guess PASS
+zne 144 all menus and Guess PASS
+pec 120 all menus and Guess PASS
+twirling 56 all menus and Guess PASS
+mitigation-limits 48 all menus and Guess PASS
+ft-algorithm-demos 20 all menus and Guess PASS
+advantage 24 all menus and Guess PASS
+mitigation-zoo 48 all menus and Guess PASS
+TOTAL 664 menus
+Final output contract
+qldpc 6 3
+logical-qubits 135 9
+error-suppression 63 7
+zne 144 9
+pec 120 9
+twirling 56 7
+mitigation-zoo 48 7
+mitigation-limits 48 7
+ft-algorithm-demos 20 5
+advantage 24 5
+All menu output shape and contract checks: 664 settings 6989 rows 68 invalid/missing/extra
+Proof witness replay
+10 legal faults; zero raw and final Z syndrome; X-read unchanged; nontrivial logical X: [6, 14, 21, 30, 62, 69, 73, 90, 97, 119, 138, 143] anticommuting Z: [0, 1, 2, 5, 19, 21, 36, 37, 38, 41, 55, 57]
+10 legal faults; zero raw and final Z syndrome; X-read unchanged; nontrivial logical X: [37, 44, 59, 60, 68, 72, 77, 94, 118, 119, 120, 134] anticommuting Z: [0, 1, 4, 5, 18, 20, 36, 37, 40, 41, 54, 56]
+BB C++ proof replay
+n=72 predicted k=12 ranks=30,30
+lower bound radius=5 searched nodes=171
+ witness weight 6: 0 2 18 19 22 23
+distance=6 PASS (upper witness found in 6 nodes)
+n=90 predicted k=8 ranks=41,41
+lower bound radius=9 searched nodes=29393
+ witness weight 10: 0 2 19 27 28 29 46 61 76 82
+distance=10 PASS (upper witness found in 42 nodes)
+n=108 predicted k=8 ranks=50,50
+lower bound radius=9 searched nodes=24102
+ witness weight 10: 0 1 15 22 31 39 57 80 95 96
+distance=10 PASS (upper witness found in 13279 nodes)
+n=144 predicted k=12 ranks=66,66
+lower bound radius=11 searched nodes=267229
+ witness weight 12: 0 22 23 38 39 40 105 111 114 117 120 129
+distance=12 PASS (upper witness found in 2879 nodes)
+n=288 predicted k=12 ranks=138,138
+lower bound radius=17 searched nodes=407905695
+ witness weight 18: 0 8 37 41 42 46 76 78 80 82 109 110 111 112 114 116 117 119
+distance=18 PASS (upper witness found in 18 nodes)
+n=72 predicted k=2 ranks=35,35
+lower bound radius=5 searched nodes=120
+ witness weight 6: 0 6 12 18 24 30
+distance=6 PASS (upper witness found in 6 nodes)
+Final npm test
+ℹ tests 3277
+ℹ pass 3277
+ℹ fail 0
+ℹ duration_ms 30975.564548
+Final build
+23:22:30 ✓ Completed in 5.70s.
+
+23:22:30 [build] ✓ Completed in 23.26s.
+23:22:30 [build] 345 page(s) built in 25.56s
+23:22:30 [build] Complete!
+Final exact no-flag check-ref: 124 after 120s, no stdout
+Functional replay before P1
+TOTAL problems 0
+Interrupted retry: seven OK visits before telemetry restriction
+{"id":"qldpc","width":320,"problems":[],"consoleErrors":[]}
+{"id":"qldpc","width":390,"problems":[],"consoleErrors":[]}
+{"id":"qldpc","width":768,"problems":[],"consoleErrors":[]}
+{"id":"qldpc","width":1280,"problems":[],"consoleErrors":[]}
+{"id":"logical-qubits","width":320,"problems":[],"consoleErrors":[]}
+{"id":"logical-qubits","width":390,"problems":[],"consoleErrors":[]}
+{"id":"logical-qubits","width":768,"problems":[],"consoleErrors":[]}
+Final safe functional replay
+TOTAL problems 0
