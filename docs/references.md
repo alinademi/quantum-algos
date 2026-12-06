@@ -1751,12 +1751,7 @@ Rules:
 | coherence-resource | winter-2016-coherence | Full paper: distillable coherence and coherence cost | https://arxiv.org/abs/1506.07975 |
 | magic | dewolf-notes | Section 20.4, T-gates and magic states | https://arxiv.org/pdf/1907.09415v6#page=188 |
 | magic | veitch-2014-magic | Full paper: resource theory of stabilizer computation | https://arxiv.org/abs/1307.7171v1 |
-| magic | aaronson-2004-stabilizer | Section III, signed tableau algorithm | https://arxiv.org/abs/quant-ph/0406196 |
 | magic | bravyi-2005-magic | Definition 1; Sections V–VII, distillation thresholds and open question | https://arxiv.org/abs/quant-ph/0403025 |
-| magic | campbell-2010-bound | Theorems 1–2, fixed finite-block protocols | https://arxiv.org/abs/0908.0836 |
-| magic | veitch-2012-negativity | Sections III–IV, Wigner positivity and bound magic | https://arxiv.org/abs/1201.1256 |
-| magic | bravyi-2016-clifford | Eqs. (2)–(4), probability estimation and sampling | https://arxiv.org/abs/1601.07601 |
-| magic | bravyi-2016-trading | Eq. (11), Fig. 3, exact seven-term decomposition | https://arxiv.org/abs/1506.01396 |
 | quantum-thermo | goold-2016-thermo | Section III, Example 3: Landauer's principle | https://arxiv.org/pdf/1505.07835v3#page=16 |
 | quantum-thermo | goold-2016-thermo | Section VI, Quantum thermal machines | https://arxiv.org/pdf/1505.07835v3#page=24 |
 | quantum-thermo | reeb-2014-landauer | Theorem 3: heat and entropy identity | https://arxiv.org/pdf/1306.4352v3#page=9 |
