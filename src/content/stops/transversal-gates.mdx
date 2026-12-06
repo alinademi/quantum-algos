@@ -25,7 +25,7 @@ The choir picture hides which changes can be split. It can suggest that any chan
 
 <Depth level="student">
 
-A gate on a code block is transversal when it is a tensor product of one-qubit gates, one on each qubit of the block. A two-block gate is transversal when it acts only between qubit j of one block and qubit j of the other, for each j. A fault on one qubit then touches at most one qubit per block afterwards, so the number of faults in a block does not grow. Error correction is still needed between gates. See [fault-tolerant circuits](/learn/fault-tolerance/).
+A gate on a code block is transversal when it is a tensor product of one-qubit gates, one on each qubit of the block. A two-block gate is transversal when it acts only between qubit j of one block and qubit j of the other, for each j. An error on qubit j can reach its partner in the other block but not another qubit in either block during this gate. For example, matching CNOTs can copy an X error from a control wire to its partner in a clean target block, increasing the target's error count from zero to one. A fault confined to one matching pair can create at most one affected qubit per block. Error correction is still needed between gates. See [fault-tolerant circuits](/learn/fault-tolerance/).
 
 Take the [Steane code](/learn/steane-code/). The S gate multiplies a 1 by i, and the T gate multiplies a 1 by e^(iπ/4). Applying X on all seven qubits is logical X, and Z on all seven is logical Z. H on all seven qubits is logical H. S on all seven qubits is logical S†, the inverse of S, so S† on all seven is logical S. CNOT between matching qubits of two blocks is logical CNOT. These generate the [Clifford group](/learn/clifford-group/), which a classical computer can simulate ([Gottesman-Knill](/learn/gottesman-knill/)), so it is not enough for a quantum advantage.
 
@@ -41,7 +41,7 @@ The five-qubit code does less. Of the gates in the lab, only X, Z, the order-thr
 
 <Depth level="engineer">
 
-A set of physical subsystems of finite dimension is partitioned into parts, each part holding one subsystem from every code block. A unitary is transversal if it is a product of unitaries acting within single parts ([Eastin and Knill 2009](https://arxiv.org/pdf/0811.4262v2#page=1)). A code is local-error-detecting if an arbitrary error $E$ on any single subsystem satisfies $PEP\propto P$, where $P$ projects onto the code. For qubit stabilizer codes this means distance at least 2. Faults stay in single parts under conjugation by a transversal unitary, so no block gains more than one fault per input fault ([Gottesman 2009, Sec. 4.3](https://arxiv.org/pdf/0904.2557v1#page=22)). The lab applies the same one-qubit gate $U$ to every qubit, a common special case.
+A set of physical subsystems of finite dimension is partitioned into parts, each part holding one subsystem from every code block. A unitary is transversal if it is a product of unitaries acting within single parts ([Eastin and Knill 2009](https://arxiv.org/pdf/0811.4262v2#page=1)). A code is local-error-detecting if an arbitrary error $E$ on any single subsystem satisfies $PEP\propto P$, where $P$ projects onto the code. For qubit stabilizer codes this means distance at least 2. Conjugation by a transversal unitary keeps an error supported on a set of parts within that same set. A fault confined to one part can therefore affect at most one subsystem per block. With incoming data errors in r distinct matched parts and s faulty locations each confined to one part, each output block has error support on at most r+s subsystems (not necessarily the number it had before) ([Gottesman 2009, Sec. 4.3](https://arxiv.org/pdf/0904.2557v1#page=22)). The lab applies the same one-qubit gate $U$ to every qubit, a common special case.
 
 **Theorem** (Eastin and Knill, 2009, [Corollary 1](https://arxiv.org/pdf/0811.4262v2#page=3)). For any nontrivial local-error-detecting code, the set of logical unitaries implemented by transversal unitaries is not universal: it cannot approximate every logical unitary as closely as we like.
 
@@ -49,10 +49,8 @@ The proof idea: the transversal logical unitaries form a compact Lie group $G$. 
 
 For diagonal gates the numbers are closed forms. Let $D=\mathrm{diag}(1,e^{i\varphi})$ on every qubit, and let $|j_L\rangle$ be the equal sum over a word set $W_j$ of size $N$. Then $\langle j_L|D^{\otimes n}|j_L\rangle=N^{-1}\sum_{w\in W_j}e^{i\varphi\,\mathrm{wt}(w)}$ and the cross overlap is 0.
 
-| code | $W_0$ weights | $W_1$ weights | $\varphi=\pi/4$ (T) | $\varphi=\pi/2$ (S) |
-|---|---|---|---|---|
-| Steane $[[7,1,3]]$ | 0 (1 word), 4 (7) | 7 (1), 3 (7) | overlaps of size $3/4$ on both, leakage $7/16$ | $1$ and $-i$: logical S† |
-| Reed-Muller $[[15,1,3]]$ | 0 (1), 8 (15) | 15 (1), 7 (15) | $1$ and $e^{-i\pi/4}$: logical T† | $1$ and $-i$: logical S† |
+- Steane $[[7,1,3]]$: $W_0$ has weights 0 (1 word) and 4 (7); $W_1$ has weights 7 (1) and 3 (7). For T ($\varphi=\pi/4$), both overlaps have size $3/4$, so leakage is $7/16$. For S ($\varphi=\pi/2$), the overlaps are 1 and $-i$: logical S†.
+- Reed-Muller $[[15,1,3]]$: $W_0$ has weights 0 (1 word) and 8 (15); $W_1$ has weights 15 (1) and 7 (15). For T, the overlaps are 1 and $e^{-i\pi/4}$: logical T†. For S, the overlaps are 1 and $-i$: logical S†.
 
 For H, the X-type and Z-type checks of the Steane code are the same strings, so $H^{\otimes7}$ swaps the two sets, keeps the stabilizer group, and is logical H. For the Reed-Muller code, $H^{\otimes15}$ sends the sum over the 16 words of the simplex code to a uniform sum over all 2048 Hamming words. Only 32 of them appear in $|0_L\rangle$ or $|1_L\rangle$, so the weight inside is $32/2048=1/64$. The lab results for the same-gate-on-every-qubit family, from X, Z, H, S, S†, SH, (SH)†, T and T†, are:
 
