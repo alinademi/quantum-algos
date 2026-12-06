@@ -1,0 +1,296 @@
+diff --git a/src/content/stops/error-mitigation.mdx b/src/content/stops/error-mitigation.mdx
+index d4085b3e..ca56c9fb 100644
+--- a/src/content/stops/error-mitigation.mdx
++++ b/src/content/stops/error-mitigation.mdx
+@@ -1,9 +1,9 @@
+ ---
+ description: "See how many noisy runs can be combined into a better estimate of one average, and why the cost grows with circuit size."
+-answer: "Error mitigation estimates an ideal average (expectation value) by post-processing many noisy runs. It uses no encoding and no syndrome feedback, so it does not correct qubits. Zero-noise extrapolation can be biased. Probabilistic error cancellation is unbiased if the noise model is exact, but its shot cost grows like γ^(2L) for L noisy layers, exponentially with circuit size."
++answer: "Error mitigation estimates an ideal average (expectation value) by post-processing many noisy runs. It does not require full fault-tolerant error correction. It may use encoded error detection, but its goal is an estimate, not a corrected quantum state. Zero-noise extrapolation can be biased. Probabilistic error cancellation is unbiased if the noise model is exact, but its worst-case sufficient shot-budget factor is γ^(2L) for L noisy layers inverted separately, where γ is the per-layer cancellation factor. For fixed γ > 1 this grows exponentially with depth. This is not a necessary shot count for each circuit."
+ myth:
+   claim: "Error mitigation is a cheap form of error correction that cleans up the qubits."
+-  truth: "No run is corrected. Many runs are combined into one estimate of one average, and the number of runs grows exponentially with circuit size. In the lab, probabilistic error cancellation at 1% noise per gate needs about 20 times the shots at 100 layers and about 410 times at 200."
++  truth: "The mitigation methods in this lab do not repair individual runs. Many runs are combined into one estimate of one average, and the worst-case shot budget can grow exponentially. In the lab, probabilistic error cancellation at 1% noise per gate has a sufficient budget factor of about 20 at 100 layers and 410 at 200. It is not a minimum number of shots."
+ ---
+ import Depth from '../../components/stop/Depth.astro';
+ import Lab from '../../components/stop/Lab.astro';
+@@ -13,31 +13,31 @@ import { mathLab, guess } from '../../lib/sims/error-mitigation.ts';
+ 
+ <Depth level="kid">
+ 
+-Imagine a kitchen scale that reads a bit low and jumps around. You want the true weight of a bag of flour. One trick: weigh the bag, then make the scale's error 2 times bigger and weigh again, then 3 times bigger. Plot the readings against the size of the error. Draw the line back to "no error". That guess is better than the first reading. Another trick: learn exactly how the scale lies, then mix in extra weighings with plus and minus signs, so the lie cancels on average. To tell the scale's lie from luck, you need many weighings.
++Imagine a kitchen scale that reads a bit low and jumps around. You want the true weight of a bag of flour. One trick: weigh the bag, then make the scale's error 2 times bigger and weigh again, then 3 times bigger. Plot the readings against the size of the error. Draw the line back to "no error". That guess may be better than the first reading, but can also be worse. Another trick: learn exactly how the scale lies, then mix in extra weighings with plus and minus signs, so the lie cancels on average. To tell the scale's lie from luck, you need many weighings.
+ 
+-Quantum computers can use both tricks. They run the same circuit again and again and mix the answers by a rule. What comes out is one better guess of one average, such as how often a qubit ends up as 1. The qubits themselves are no cleaner. No single run is repaired.
++Quantum computers can use both tricks. They run the same circuit again and again and mix the answers by a rule. The goal is a better guess of one average, such as how often a qubit ends up as 1. These two tricks do not repair a single run.
+ 
+-The picture breaks in two places. A quantum circuit has many steps, and each step can add its own noise, so the lie builds up step by step. And the more steps there are, the more weighings you need. That number can grow extremely fast.
++The picture breaks in two places. A quantum circuit has many steps, and each step can add its own noise, so the lie builds up step by step. And the more steps there are, the more weighings you may need. The number that is enough at a chosen confidence can grow extremely fast.
+ 
+ </Depth>
+ 
+ <Depth level="student">
+ 
+-Run a circuit many times and average a readout, such as the Z value, which is +1 for a result of 0 and −1 for a result of 1. Noise pulls that average away from the ideal one. **Error mitigation** estimates the ideal average by changing the circuit runs and combining the results afterwards. It does not encode the qubit and does not use [syndrome](/learn/syndrome/) feedback. This differs from [error correction](/learn/error-correction/), which protects the quantum state itself.
++Run a circuit many times and average a readout, such as the Z value, which is +1 for a result of 0 and −1 for a result of 1. Noise pulls that average away from the ideal one. **Error mitigation** estimates the ideal average by changing the circuit runs and combining the results afterwards. The two methods in this lab use no encoding or [syndrome](/learn/syndrome/) feedback. More general mitigation can encode qubits and discard or reweight runs using error-detection checks. Its goal is an improved estimate, not the state protection of [error correction](/learn/error-correction/).
+ 
+ Our toy has one qubit and L layers. Each layer is an X gate followed by depolarizing noise of size λ. With chance λ the qubit is replaced by a random state, so Z shrinks by a factor 1−λ per gate. With L even, the ideal circuit returns the start state and the ideal average Z is 1. Take L = 2 and λ = 10%. The noisy average is 0.9² = 0.81.
+ 
+ **Zero-noise extrapolation (ZNE).** Replace each X by X X X. The ideal answer stays the same, but there are three times as many noisy gates. Run with 1, 3 and 5 copies. The noisy averages are 0.9², 0.9⁶ and 0.9¹⁰, which are 0.81, 0.5314 and 0.3487. Fit a curve and read it off at zero noise. With the weights 15/8, −5/4 and 3/8 (a quadratic through three points) the estimate is 0.9852. The error is about −0.015, instead of −0.19 without mitigation. It is not exact, because the true curve is an exponential, not a quadratic.
+ 
+-**Probabilistic error cancellation (PEC).** Learn the noise, then write the inverse of the noise as a signed mix of Pauli gates. In each shot pick one of those gates at random and multiply the result by its sign and by a cost factor γ. For λ = 10%, γ = 1.167 per gate. The average over many shots equals the ideal value, so there is no bias in the model. The price is spread: each shot's result is stretched by up to γ per gate, so the results vary more and you need more shots to average the noise out. For 2 gates the shot overhead is γ⁴ ≈ 1.85.
++**Probabilistic error cancellation (PEC).** Learn the noise, then write the inverse of the noise as a signed mix of Pauli gates. In each shot pick one of those gates at random and multiply the result by its sign and by a cost factor γ. For λ = 10%, γ = 1.167 per gate. The average over many shots equals the ideal value, so there is no bias in the model. The price is spread: each shot's result is stretched by up to γ per gate, so a safe budget based on the range of the results grows. For 2 gates this budget factor, compared with the same noiseless range-based bound, is γ⁴ ≈ 1.85. The actual number of shots needed depends on how the results vary.
+ 
+-The limits matter. ZNE rests on a guess about the shape of the curve. PEC rests on a very accurate noise model. For deeper circuits the cost grows quickly: in the lab, λ = 1% needs about 1.8 times the shots at 20 layers and about 20 times at 100. A mitigated average can also be far off when the signal is nearly gone: at 1% noise and 100 layers the noisy value is 0.37 and this ZNE estimate is 0.63 instead of 1.
++The limits matter. ZNE rests on a guess about the shape of the curve. PEC rests on a very accurate noise model. For deeper circuits the cost grows quickly: in the lab, λ = 1% gives a sufficient shot-budget factor of about 1.8 at 20 layers and 20 at 100. A mitigated average can also be far off when the signal is nearly gone: at 1% noise and 100 layers the noisy value is 0.37 and this ZNE estimate is 0.63 instead of 1.
+ 
+ </Depth>
+ 
+ <Depth level="engineer">
+ 
+-Let $\rho_{\rm ideal}$ and $\rho_{\rm noisy}$ be the output of an ideal and a noisy circuit and $O$ a bounded observable. A mitigation method estimates $\langle O\rangle_{\rm ideal}=\mathrm{tr}(O\rho_{\rm ideal})$ from classical post-processing of measurements on several related noisy circuits. It uses no encoding and no adaptive correction, and it returns an estimate of an average, not a corrected state. See [Cai et al. (2023), Sec. II.A](https://arxiv.org/abs/2210.00921) for the taxonomy. Zero-noise extrapolation was introduced in [Li and Benjamin (2017)](https://arxiv.org/abs/1611.09301) and [Temme, Bravyi and Gambetta (2017)](https://arxiv.org/abs/1612.02058). Quasi-probability cancellation is from Temme et al. and [Endo, Benjamin and Li (2018)](https://arxiv.org/abs/1712.09271).
++Let $\rho_{\rm ideal}$ and $\rho_{\rm noisy}$ be the output of an ideal and a noisy circuit and $O$ a bounded observable. A mitigation method estimates $\langle O\rangle_{\rm ideal}=\mathrm{tr}(O\rho_{\rm ideal})$ from classical post-processing of measurements on several related noisy circuits. Full fault-tolerant correction is not required. Mitigation can include encoded symmetry verification: measure or estimate code-stabilizer checks to postselect or reweight the runs. It estimates an observable, rather than promising a corrected output state in each run. See [Cai et al. (2023), Sec. III.D](https://arxiv.org/pdf/2210.00921v3#page=13) and Sec. V.A for the distinction and overlap with error correction. Zero-noise extrapolation was introduced in [Li and Benjamin (2017)](https://arxiv.org/abs/1611.09301) and [Temme, Bravyi and Gambetta (2017)](https://arxiv.org/abs/1612.02058). Quasi-probability cancellation is from Temme et al. and [Endo, Benjamin and Li (2018)](https://arxiv.org/abs/1712.09271).
+ 
+ **Model of the lab.** A single-qubit depolarizing channel $\mathcal D_\lambda(\rho)=(1-\lambda)\rho+\lambda I/2$ follows each gate. It commutes with every unitary, so for $L$ gates $\langle Z\rangle_{\rm noisy}=(1-\lambda)^L\langle Z\rangle_{\rm ideal}$. Real devices are not this simple: noise differs between gates and qubits, may be non-Markovian and is not generally depolarizing. [Pauli twirling](/learn/twirling/) turns a channel into a Pauli channel with the same process fidelity, which makes the Pauli-noise assumption more reasonable ([Wallman and Emerson 2016](https://arxiv.org/abs/1512.01098)); it does not make the noise depolarizing or Markovian.
+ 
+@@ -49,15 +49,15 @@ $$
+ \gamma=\frac{3-f}{2f}=\frac{2+\lambda}{2(1-\lambda)}\approx1+\tfrac32\lambda .
+ $$
+ 
+-For $L$ layers $\gamma_{\rm tot}=\gamma^L$. By Hoeffding's inequality, $N\ge2\gamma_{\rm tot}^2\ln(2/\delta)/\epsilon^2$ shots give error at most $\epsilon$ with probability at least $1-\delta$ when $\|O\|\le1$. The factor $\gamma^{2L}$ is the overhead over a noiseless run. With $\lambda=1\%$ it is $\approx1.8$ at $L=20$, $\approx20$ at $L=100$ and $\approx410$ at $L=200$. PEC needs an accurate noise model. Errors in the learned model bias the result. [van den Berg et al. (2023)](https://arxiv.org/abs/2201.09866) demonstrated PEC on a superconducting processor by learning and inverting a sparse Pauli-Lindblad noise model that captures correlated noise. A sparse model keeps the learning step manageable; the sampling overhead $\gamma_{\rm tot}^2$ still applies.
++For $L$ layers $\gamma_{\rm tot}=\gamma^L$. For independent shots and $\|O\|\le1$, Hoeffding's inequality gives the sufficient budget $N\ge2\gamma_{\rm tot}^2\ln(2/\delta)/\epsilon^2$ for error at most $\epsilon$ with probability at least $1-\delta$. The ratio of these range-based budgets before rounding, compared with the same bound for noiseless shots, is $\gamma^{2L}$, not a necessary-shot ratio. For a measured Pauli with outcome $\pm1$, a PEC shot has second moment $\gamma_{\rm tot}^2$ and variance $\gamma_{\rm tot}^2-\mu^2$, where $\mu$ is the ideal mean. The noiseless variance is $1-\mu^2$, which is zero here. With $\lambda=1\%$ the budget factor is $\approx1.8$ at $L=20$, $\approx20$ at $L=100$ and $\approx410$ at $L=200$. PEC needs an accurate noise model. Errors in the learned model bias the result. [van den Berg et al. (2023)](https://arxiv.org/abs/2201.09866) demonstrated PEC on a superconducting processor by learning and inverting a sparse Pauli-Lindblad noise model that captures correlated noise. A sparse model keeps the learning step manageable; the corresponding range-based sufficient shot-budget factor is still $\gamma_{\rm tot}^2$.
+ 
+-**Limits.** For local depolarizing noise in layered circuits, [Takagi et al. (2022)](https://arxiv.org/abs/2109.04457) show that the sampling overhead of any mitigation protocol in their class needs to grow exponentially with depth to reach a fixed accuracy. [Quek et al. (2024, Theorem 1)](https://arxiv.org/abs/2210.11505) give a worst-case bound: for $n$ qubits, depth $D\ge\Omega(\log^2(n/s))$ and local depolarizing noise of strength $p$, mitigating some circuits built from unitary 2-designs needs at least $s^{-1}p^{-\Omega(nD/s)}$ copies of the noisy output. This is a worst-case bound over circuits, not a statement about every circuit or every observable. Particular circuits and observables can be cheaper, and the mitigation methods above are not proven optimal for them.
++**Limits.** For local depolarizing noise in layered circuits, [Takagi et al. (2022, Theorem 3)](https://arxiv.org/pdf/2109.04457v5#page=6) lower-bound the maximum estimator spread for their $(Q,K)$ class at fixed $n,Q,K$, fixed positive minimum noise fraction and fixed maximum bias below $1/2$. Its exponential growth with depth lower-bounds a range-based sufficient budget, not the necessary shot count. [Quek et al. (2024, Theorem 1)](https://arxiv.org/pdf/2210.11505v3#page=3) instead prove information-theoretic worst-case copy lower bounds for input-state-agnostic weak mitigation, even allowing collective measurements. For fixed depolarizing retention $0<p<1$, $s$ blocks of about $r=n/s$ data qubits and $\ell$ unitary 2-design layers, their hard family requires at least $s^{-1}p^{-\Omega_p(r\ell)}$ noisy output copies to estimate all $Z_i$ simultaneously to error below $1/2$ with constant success probability bounded away from zero. This is for sufficiently many design layers; the compiled elementary depth includes an $O(\log^2 r)$ factor and ancillary qubits. See [mitigation limits](/learn/mitigation-limits/). This is a worst-case bound, not a statement about every circuit or every observable. Particular circuits and observables can be cheaper, and the mitigation methods above are not proven optimal for them.
+ 
+ **Practice.** [Kim et al. (2023)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10266970/) reported expectation values from a noisy 127-qubit superconducting processor, using zero-noise extrapolation with noise amplified by probabilistic error amplification of a learned sparse Pauli–Lindblad model. They presented this as evidence for utility before fault tolerance. [Tindall et al. (2024)](https://arxiv.org/abs/2306.14887) then simulated the main observables classically with a tensor-network method, so a quantum speedup was not shown. Compare with the [threshold](/learn/threshold/) theorem: below threshold, error correction can reach any target error $\epsilon$ with qubit and time overhead $\mathrm{polylog}(|C|/\epsilon)$, where $|C|$ is the number of circuit locations ([Gottesman, Theorem 10](https://arxiv.org/abs/0904.2557)). Mitigation has no such guarantee. The cases of [zero-noise extrapolation](/learn/zne/), [probabilistic error cancellation](/learn/pec/), [readout mitigation](/learn/readout-mitigation/) and [other methods](/learn/mitigation-zoo/) follow.
+ 
+ </Depth>
+ 
+-<Lab title="Mitigation on one noisy qubit" intro="Choose the number of layers and the noise per gate. Compare the unmitigated value, the zero-noise extrapolated value and the shot cost of probabilistic error cancellation." model={["Exact simulation", "Math calculation"]} notShown="Real device noise, many qubits, shot noise and a learned noise model. Every number is an exact expected value for depolarizing noise after each gate, not a sampled run. PEC cost is the worst-case sample factor γ^(2L), not measured shots.">
++<Lab title="Mitigation on one noisy qubit" intro="Choose the number of layers and the noise per gate. Compare the unmitigated value, the zero-noise extrapolated value and the sufficient shot-budget factor of probabilistic error cancellation." model={["Exact simulation", "Math calculation"]} notShown="Real device noise, many qubits, shot noise and a learned noise model. Every number is an exact expected value for depolarizing noise after each gate, not a sampled run. PEC cost is the range-based sufficient shot-budget factor γ^(2L), not a necessary count or measured shots.">
+   <Guess {...guess} />
+   <MathLab id="error-mitigation" lab={mathLab} />
+ </Lab>
+diff --git a/src/content/stops/mitigation-limits.mdx b/src/content/stops/mitigation-limits.mdx
+index 99988b02..e2294da1 100644
+--- a/src/content/stops/mitigation-limits.mdx
++++ b/src/content/stops/mitigation-limits.mdx
+@@ -1,9 +1,9 @@
+ ---
+-description: "Learn why the number of runs that error mitigation needs grows exponentially with circuit size and noise, and what the proven bounds do and do not say."
+-answer: "Error mitigation estimates expectation values from many noisy runs. Probabilistic error cancellation needs about γ^(2nD) times more shots for n qubits and D layers, where γ is the cost factor per qubit per layer (γ = 1.0015 at noise 0.001). Proven lower bounds (Takagi et al. 2022, Quek et al. 2024) show that for local depolarizing noise every strategy in a broad class pays a cost that grows exponentially with depth, in the worst case. So mitigation extends what noisy devices can do. It does not replace error correction."
++description: "Learn why the worst-case sampling cost of error mitigation can grow exponentially with circuit size and noise, and what the proven bounds do and do not say."
++answer: "Error mitigation estimates expectation values from many noisy runs. The range-based sufficient shot-budget factor for probabilistic error cancellation is γ^(2nD) for n qubits and D layers, where γ is the cost factor per qubit per layer (γ ≈ 1.0015 at noise 0.001). Takagi et al. (2022) lower-bound estimator spread, not required shots. Quek et al. (2024) prove exponential worst-case copy lower bounds for input-state-agnostic weak mitigation under local depolarizing noise. So mitigation extends what noisy devices can do. It does not replace error correction."
+ myth:
+   claim: "Error mitigation is a cheap substitute for error correction, at any circuit size."
+-  truth: "With exact noise knowledge it can give the right answer in principle, but the shots needed grow exponentially with circuit size. In the lab, 100 qubits and 50 layers with depolarizing strength 0.001 per qubit per layer need about 3.3 million times more shots for probabilistic error cancellation. At 100 layers the factor is about 10^13."
++  truth: "With exact noise knowledge it can give the right answer in principle, but a sufficient shot budget can grow exponentially with circuit size. In the lab, 100 qubits and 50 layers with depolarizing strength 0.001 per qubit per layer give a range-based sufficient PEC budget factor of about 3.3 million. At 100 layers the factor is about 10^13. These are not required-shot ratios."
+ ---
+ import Depth from '../../components/stop/Depth.astro';
+ import Lab from '../../components/stop/Lab.astro';
+@@ -13,9 +13,9 @@ import { mathLab, guess } from '../../lib/sims/mitigation-limits.ts';
+ 
+ <Depth level="kid">
+ 
+-Think of a photocopier that fades every page a little. You copy a page, then copy the copy, again and again. After many copies you can still guess the page, if you look at a huge pile of them and know exactly how much each copy faded. Each extra copy in the chain makes the pile you need much bigger, and a longer chain makes it bigger much faster.
++Think of a photocopier that fades every page a little. You copy a page, then copy the copy, again and again. After many copies you can still guess the page, if you look at a huge pile of them and know exactly how much each copy faded. Each extra copy in the chain can make the pile needed for a reliable guess much bigger.
+ 
+-Error mitigation works like that pile. It does not fix the quantum computer. It runs the same job many times and uses arithmetic to guess what a perfect machine would have said. A short job with little noise needs only a few extra runs. A long job on many qubits can need more runs than anyone could ever do.
++Error mitigation works like that pile. It does not fix the quantum computer. It runs the same job many times and uses arithmetic to guess what a perfect machine would have said. A short job with little noise can need only a few extra runs. In the worst case, a long job on many qubits can need more runs than anyone could ever do.
+ 
+ The picture breaks in one place. A photocopy fades the same way every time, so a clever eye can sometimes guess a page from a few copies. The proven limits on mitigation are for the worst jobs. They do not say every job is hopeless. Some short or special jobs are cheap.
+ 
+@@ -27,11 +27,11 @@ So mitigation is a bridge, not the end goal. It helps while the machines are sma
+ 
+ **Error mitigation** runs noisy circuits many times and processes the results to estimate an average (an expectation value) of the ideal circuit. It does not give corrected qubits. [Error correction](/learn/fault-tolerance/) encodes the information and fixes errors while the computer runs. Mitigation can only make an estimate.
+ 
+-The price is the number of runs. Take the method in [probabilistic error cancellation](/learn/pec/). Each noisy layer has a cost factor γ slightly above 1, and the shots grow like γ squared for every layer and every qubit that is hit by noise.
++The price can be large. Take the method in [probabilistic error cancellation](/learn/pec/). Each noisy layer has a cost factor γ slightly above 1. A sufficient shot budget based on the range of the results grows by γ squared for every layer and every qubit that is hit by noise. This compares budgets, not the smallest possible number of shots.
+ 
+-Small example. Each qubit, in each layer, gets depolarizing noise of strength 0.001: with chance 0.001 the qubit is replaced by a fully random one. One qubit layer then costs γ = 1.0015. For 10 qubits and 10 layers that is 100 qubit layers, and the overhead is 1.0015 to the power 200, about 1.35. That is cheap. For 100 qubits and 50 layers it is 5000 qubit layers, and the overhead is 1.0015 to the power 10 000, about 3.3 million. At 100 layers it is about 10^13. In the lab the deepest circuit with an overhead of at most one million is 46 layers at 100 qubits, and 460 layers at 10 qubits.
++Small example. Each qubit, in each layer, gets depolarizing noise of strength 0.001: with chance 0.001 the qubit is replaced by a fully random one. One qubit layer then costs γ = 1.0015. For 10 qubits and 10 layers that is 100 qubit layers, and the sufficient budget factor is 1.0015 to the power 200, about 1.35. That is cheap. For 100 qubits and 50 layers it is 5000 qubit layers, and the factor is 1.0015 to the power 10 000, about 3.3 million. At 100 layers it is about 10^13. In the lab the deepest circuit with a sufficient budget factor of at most one million is 46 layers at 100 qubits, and 460 layers at 10 qubits.
+ 
+-This growth is not a flaw of one method. Proven bounds say that, for this noise, every method in a broad class pays a cost that grows exponentially with depth in the worst case. Lowering the noise helps a lot: with strength 0.0005 the 100 qubit, 50 layer overhead is about 1800. But for fixed noise, the cost still grows exponentially with size. That is why mitigation is a bridge for small and shallow circuits, not the end goal.
++The underlying difficulty is not limited to one method. A bound on estimator range is not a minimum number of runs. A separate theorem shows that some hard circuits require exponentially many copies for input-state-agnostic weak mitigation under this noise. Lowering the noise helps a lot: with strength 0.0005 the 100 qubit, 50 layer sufficient budget factor is about 1800. For fixed noise that factor still grows exponentially with size. That is why mitigation is a bridge for small and shallow circuits, not the end goal.
+ 
+ The limit has conditions. The bounds are worst case over circuits and observables. They apply to the classes of methods named in the theorems. They do not say that a particular circuit and observable cannot be estimated cheaply.
+ 
+@@ -47,23 +47,23 @@ $$
+ \gamma=q_I+3|q_P|=\frac{3-f}{2f}=\frac{2+\epsilon}{2(1-\epsilon)}\approx e^{3\epsilon/2}.
+ $$
+ 
+-The costs multiply over qubits and layers when each noisy layer is inverted separately, so $\gamma_{\rm tot}=\gamma^{nD}$ and the shot overhead is $\gamma^{2nD}\approx e^{3nD\epsilon}$. For accuracy $\pm0.01$ at 95% confidence, the Hoeffding bound is $2\gamma_{\rm tot}^2\ln(40)/0.01^2$ shots when $\|O\|\le1$ ([Temme, Bravyi and Gambetta 2017](https://arxiv.org/abs/1612.02058); [Cai et al. 2023, Sec. III.B](https://arxiv.org/abs/2210.00921)). The lab gives $3.28\times10^6$ for 100 qubits, 50 layers and $\epsilon=0.001$ (about $2.4\times10^{11}$ shots), and $1.08\times10^{13}$ at 100 layers. If the layers could be merged into one channel, the cost would be $(3-f^D)/(2f^D)$ per qubit, which is lower. The product form is the cost for layers that cannot be merged. It is an upper bound on what mitigation needs, so a lower bound must come from a separate argument.
++The costs multiply over qubits and layers when each noisy layer is inverted separately, so $\gamma_{\rm tot}=\gamma^{nD}$ and the ratio of the range-based sufficient shot budgets before rounding (PEC versus the same noiseless bound) is $\gamma^{2nD}\approx e^{3nD\epsilon}$, using $\ln\gamma\approx3\epsilon/2$ at small $\epsilon$. For accuracy $\pm0.01$ at 95% confidence, a sufficient Hoeffding budget is $\lceil 2\gamma_{\rm tot}^2\ln(40)/0.01^2\rceil$ independent shots when $\|O\|\le1$ ([Temme, Bravyi and Gambetta 2017](https://arxiv.org/abs/1612.02058); [Cai et al. 2023, Sec. III.B](https://arxiv.org/abs/2210.00921)). The lab gives $3.28\times10^6$ for 100 qubits, 50 layers and $\epsilon=0.001$ (about $2.4\times10^{11}$ shots), and $1.08\times10^{13}$ at 100 layers. If the layers could be merged into one channel, the cost would be $(3-f^D)/(2f^D)$ per qubit, which is lower. The product form is the cost for layers that cannot be merged. It is a sufficient upper bound on shots for this model, not the necessary shot count, so a necessary lower bound must come from a separate argument.
+ 
+-**Lower bound, any strategy of a class.** [Takagi, Endo, Minagawa and Gu (2022), Theorem 3](https://arxiv.org/abs/2109.04457) consider any $(Q,K)$-protocol. It runs $K$ experiments with noise strengths $\epsilon_k$, uses $Q$ copies of the noisy state each time, and has maximum bias $b_{\max}$. For $n$-qubit circuits with $L$ layers under local depolarizing noise, the maximum spread of its estimator obeys
++**Lower bound, any strategy of a class.** [Takagi, Endo, Minagawa and Gu (2022), Theorem 3](https://arxiv.org/pdf/2109.04457v5#page=6) consider any $(Q,K)$-protocol. It runs $K$ experiments with noise strengths $\epsilon_k$, uses $Q$ copies of the noisy state each time, and has maximum bias $b_{\max}$. For $n$-qubit circuits with $L$ layers under local depolarizing noise, the maximum spread of its estimator obeys
+ 
+ $$
+-\Delta e_{\max}\ \ge\ \frac{1-2b_{\max}}{\sqrt{2\ln 2\,nQK}}\Big(\frac{1}{\sqrt{1-\epsilon_{\min}}}\Big)^{L}.
++\Delta e_{\max}\ \ge\ \frac{1-2b_{\max}}{K\sqrt{2\ln 2\,nQ}}\Big(\frac{1}{1-\epsilon_{\min}}\Big)^{L}.
+ $$
+ 
+-The spread sets a range-based (worst-case) sample count of order its square (Hoeffding). That count is sufficient, not necessary: the paper notes that a low-variance estimator can need fewer samples. So the theorem shows that the estimator range must grow like $(1-\epsilon_{\min})^{-L/2}$, so the range-based sample count grows like $(1-\epsilon_{\min})^{-L}$, exponentially in depth; this is not by itself a proven sample count. The lab shows only this depth factor, with the constants dropped. For $\epsilon=0.001$ and $D=100$ it is 1.105: Takagi's bound alone is far below the cost of probabilistic error cancellation at fixed $n$. The paper also shows that probabilistic error cancellation is optimal among unbiased $(1,1)$-protocols for local dephasing noise.
++The theorem uses observables with spectrum in $[-1/2,1/2]$. With fixed $n,Q,K,b_{\max},\epsilon_{\min}$, with $b_{\max}<1/2$ and $0<\epsilon_{\min}<1$, this lower-bounds the range by an exponential in $L$. The range sets a sufficient number of independent estimator rounds of order its square (Hoeffding), not a necessary number: a low-variance estimator can need fewer rounds, and each round uses $QK$ circuit copies. The lab shows only the raw spread-depth factor $(1-\epsilon_{\min})^{-D}$, dropping the prefactor. For $\epsilon=0.001$ and $D=100$ it is 1.105; it is not a shot count. The paper also shows that probabilistic error cancellation is optimal among unbiased $(1,1)$-protocols for local dephasing noise.
+ 
+-**Tighter bounds.** [Quek, Stilck França, Khatri, Meyer and Eisert (2024)](https://arxiv.org/abs/2210.11505) model weak error mitigation as statistical inference. The algorithm gets a classical description of the noiseless circuit and an observable set, plus copies of the noisy output, and may measure collectively. For an $n$-qubit, $D$-layer circuit with local depolarizing noise that keeps the state with weight $p$, their Theorem 1 says that for some $s>0$ and depths $D\ge\Omega(\log^2(n/s))$ the algorithm needs at least $s^{-1}p^{-\Omega(nD/s)}$ copies. With $s=O(1)$ this is exponential in $n$ at poly-logarithmic depth. With $s=\Omega(n/\log^2 n)$ a superpolynomial number of samples is needed already at depth $\mathrm{poly}\log\log n$. The reason is that noise drives the output of some circuits close to the maximally mixed state at those depths, so the signal that remains is exponentially small. These worst-case circuits need all-to-all connections. For geometrically local circuits on a $d$-dimensional lattice the effects start at depth about $\tilde O(n^{1/d})$ (their supplement, Sec. II.E.1, geometrically local circuits). They cover virtual distillation, Clifford data regression, zero-noise extrapolation and probabilistic error cancellation in their framework.
++**Tighter bounds.** [Quek, Stilck França, Khatri, Meyer and Eisert (2024), Theorem 1](https://arxiv.org/pdf/2210.11505v3#page=3) model weak mitigation as statistical inference. The algorithm knows the circuit and the observable set, not the unknown input state, and gets copies of the noisy output; even collective measurements are allowed. Split $n$ data qubits into $s$ blocks of size about $r=n/s$. For fixed local depolarizing retention $0<p<1$, set $a=(1+3p^2)/4$. After $\ell$ independent unitary 2-design layers in each block, the expected squared nonidentity Pauli mass contracts by at most $a^r$ per layer. For a hard circuit family and sufficiently large $\ell$, estimating all ideal $Z_i$ simultaneously to additive error below $1/2$ with constant success probability bounded away from zero requires at least $s^{-1}a^{-\Omega(r\ell)}=s^{-1}p^{-\Omega_p(r\ell)}$ copies. Here $\ell$ is design-layer count; the all-to-all Clifford construction including its inverse has elementary depth $D_{\rm phys}=O(\ell\log^2 r)$ with additional ancillary qubits. For fixed $p$, the depth threshold is of order $\log^2 r$ for the compiled family, and the resulting exponent is $\Omega_p(rD_{\rm phys}/\log^2 r)$, not the raw design-layer exponent with $D_{\rm phys}$ substituted. Thus $s=O(1)$ gives exponential-in-$n$ worst-case samples at polylog depth; choosing block size of order $\log^2 n$ gives superpolynomial samples at depth polylogarithmic in $\log n$. This hard family uses all-to-all connections within blocks; geometrically local compilation needs additional routing depth (see [supplement, Theorem 4](https://arxiv.org/pdf/2210.11505v3#page=31)). These bounds apply when virtual distillation, Clifford data regression, zero-noise extrapolation or probabilistic error cancellation fit the stated weak-mitigation input model.
+ 
+-**What is and is not shown.** Both results are worst case over circuits and observables, for specific noise models (local depolarizing) and classes of strategies. They are not a proof that every useful circuit is out of reach. Zero-noise extrapolation is inside the framework of Quek et al. and also has its own problem: it is biased, and the lab of [ZNE](/learn/zne/) shows the bias. The bounds do not apply to error correction, which uses encoding and syndrome feedback and has overhead that grows only polylogarithmically below threshold ([threshold](/learn/threshold/)). Small examples here are not scaling results beyond the formulas above.
++**What is and is not shown.** Takagi bounds worst-case spread; Quek bounds necessary copies for hard circuits and simultaneous observables. Both have specific noise and protocol assumptions. They are not a proof that every useful circuit is out of reach. Zero-noise extrapolation is inside the framework of Quek et al. and also has its own problem: it is biased, and the lab of [ZNE](/learn/zne/) shows the bias. The bounds do not apply to error correction, which uses encoding and syndrome feedback and has overhead that grows only polylogarithmically below threshold ([threshold](/learn/threshold/)). Small examples here are not scaling results beyond the formulas above.
+ 
+ </Depth>
+ 
+-<Lab title="Cost of mitigation by size" intro="Choose the number of qubits, the number of layers and the noise strength. See what probabilistic error cancellation costs, and how far a circuit can go before the cost passes one million." model={["Resource model", "Math calculation"]} notShown="Real device noise, noise that differs from qubit to qubit, merging layers, shot noise and cheaper methods for special circuits. Every number is closed form for local depolarizing noise with every layer inverted separately. The depth growth row shows only the factor from Takagi et al. Theorem 3 and drops its constants, so it is a lower-bound trend and not a cost.">
++<Lab title="Cost of mitigation by size" intro="Choose the number of qubits, the number of layers and the noise strength. See the sufficient shot-budget factor of probabilistic error cancellation, and how far a circuit can go before that factor passes one million." model={["Resource model", "Math calculation"]} notShown="Real device noise, noise that differs from qubit to qubit, merging layers, shot noise and cheaper methods for special circuits. Every number is closed form for local depolarizing noise with every layer inverted separately. The depth growth row shows only the raw spread-depth factor from Takagi et al. Theorem 3 and drops its prefactor. It is not a shot budget or lower bound on required shots.">
+   <Guess {...guess} />
+   <MathLab id="mitigation-limits" lab={mathLab} />
+ </Lab>
+diff --git a/src/content/stops/noise-sources.mdx b/src/content/stops/noise-sources.mdx
+index a0700819..dcea8a40 100644
+--- a/src/content/stops/noise-sources.mdx
++++ b/src/content/stops/noise-sources.mdx
+@@ -74,7 +74,7 @@ Reported spectra, with the source and its limits. For superconducting qubits, Kr
+ 
+ Trapped ions. Electric-field noise heats a motional mode at a rate $\dot{\bar n}=\frac{q^2}{4m\hbar\omega}S_E(\omega)$, with ion charge $q$, mass $m$, mode angular frequency $\omega$ and one-sided classical field-noise spectrum $S_E(\omega)=2\int_{-\infty}^{\infty}\langle E(\tau)E(0)\rangle e^{+i\omega\tau}d\tau$ for $\omega>0$ (fluctuating field $E$ along the mode, with its mean removed). The factor 2 converts the two-sided convention above; using a two-sided field spectrum instead gives a denominator of $2m\hbar\omega$. This assumes a harmonic mode and weak noise, neglecting radio-frequency mixing (Brownnutt et al. 2015, §II.C.1, Eqs. 11 and 12; Bruzewicz et al. 2019, §VI.B.3, Eq. 10). Measured $S_E(\omega)$ falls as about $\omega^{-1}$ to $\omega^{-1.5}$, so $\dot{\bar n}$ falls as $\omega^{-2}$ to $\omega^{-2.5}$. For a fixed, commonly used motion-mediated two-qubit gate of duration $t_g$, the heating contribution to error is proportional to $\dot{\bar n}$ in the weak-heating limit $\dot{\bar n}t_g\ll1$ (Bruzewicz et al. 2019, §VI.B.3). In an ideal idle model where the internal qubit is decoupled from the motion, heating does not affect internal-state coherence. This is not general: for example, an idle Hamiltonian with a term $-\hbar\alpha\hat n Z/2$ has an angular frequency shift $\alpha$ per motional quantum, where $\hat n$ is the motional number operator. Fluctuations of the occupation can then cause phase fluctuations and dephasing. The heating rate above is not an internal-state decoherence rate. Laser phase noise dephases an optical qubit, because the laser is the phase reference. Magnetic-field noise dephases a Zeeman qubit, and a clock-state qubit has no first-order sensitivity to the field at the right field setting (Bruzewicz et al. 2019, §II.B).
+ 
+-Crosstalk is defined by Sarovar et al. (2020) as errors that break a model of a crosstalk-free processor; their detection protocol needs a number of experiments that grows at most cubically with qubit number.
++Crosstalk is an error that breaks a crosstalk-free model. [Sarovar et al. (2020, §§6.2–6.5)](https://quantum-journal.org/papers/q-2020-09-11-321/pdf/#page=16) partition $n$ qubits into disjoint one- and two-qubit regions. With fixed circuit depth, numbers of circuits and contexts per region, and partition-coverage failure probability, their analysis gives $O(n^3\log n)$ distinct circuit settings in the worst case, or $O(n^2\log n)$ for local couplings (such as nearest neighbours). The general count is $O(n^2\log n)$ partitions times $O(n)$ settings per partition. Each setting needs repeated shots. The conditional-independence tests target low-weight crosstalk and need circuits that expose the error, enough shots to distinguish the signal from noise, and dependencies that are not hidden by cancellation (faithfulness). The count is not a guarantee of detecting all errors or a bound on shots or runtime.
+ 
+ </Depth>
+ 
+diff --git a/src/lib/sims/error-mitigation.test.ts b/src/lib/sims/error-mitigation.test.ts
+index 80e23266..5e638ec1 100644
+--- a/src/lib/sims/error-mitigation.test.ts
++++ b/src/lib/sims/error-mitigation.test.ts
+@@ -94,12 +94,18 @@ test('PEC: exact enumeration of signed Pauli sequences is unbiased and bounded b
+       rho = conj(paulis[a], pauliDepol(conj(X, rho), lam));
+       rho = conj(paulis[b], pauliDepol(conj(X, rho), lam));
+       const prob = Math.abs(q[a] * q[b]) / gamma ** L, sign = Math.sign(q[a] * q[b]);
+-      const sample = gamma ** L * sign * zExp(rho);
+-      mean += prob * sample; mean2 += prob * sample * sample; maxAbs = Math.max(maxAbs, Math.abs(sample));
++      // A measured Z outcome is ±1, not its conditional mean.
++      for (const outcome of [1, -1]) {
++        const chance = (1 + outcome * zExp(rho)) / 2;
++        const sample = gamma ** L * sign * outcome;
++        mean += prob * chance * sample; mean2 += prob * chance * sample ** 2;
++        maxAbs = Math.max(maxAbs, Math.abs(sample));
++      }
+     }
+     near(mean, 1, 1e-10);
+     assert.ok(maxAbs <= gamma ** L + 1e-12);
+-    assert.ok(mean2 - mean * mean <= gamma ** (2 * L) + 1e-12);
++    near(mean2, gamma ** (2 * L), 1e-10);
++    near(mean2 - mean * mean, gamma ** (2 * L) - 1, 1e-10); // noiseless Z is deterministic, variance 0
+     near(mitigation(L, pct).pec, 1, 1e-10);
+   }
+ });
+@@ -135,9 +141,11 @@ test('guess answer is computed from the lab and matches an independent value', (
+   const g = 2.01 / 1.98;
+   const independent = g ** 200; // about 20.2
+   assert.equal(guess.choices[guess.answer], 'About 20 times');
++  assert.match(guess.question, /range-based sufficient shot budget/);
++  assert.match(guess.why, /not.*required shot/i);
+   assert.ok(independent > 19 && independent < 21);
+   const rows = out({ layers: '100', noise: '1' });
+-  assert.ok(Math.abs(Number(rows['PEC shot overhead γ^(2L)']) - independent) < 0.01);
++  assert.ok(Math.abs(Number(rows['PEC sufficient shot-budget factor γ^(2L)']) - independent) < 0.01);
+ });
+ 
+ test('lab rows parse for every setting and ZNE variance factor is 334/64', () => {
+diff --git a/src/lib/sims/error-mitigation.ts b/src/lib/sims/error-mitigation.ts
+index 298a2e1a..1ca85a0d 100644
+--- a/src/lib/sims/error-mitigation.ts
++++ b/src/lib/sims/error-mitigation.ts
+@@ -92,7 +92,7 @@ export const mathLab: MathLab = {
+       { label: 'PEC cost per gate γ', value: f6(r.gamma) },
+       { label: 'PEC mean of the estimator', value: f6(r.pec) },
+       { label: 'PEC total γ^L', value: sig(r.gammaTotal) },
+-      { label: 'PEC shot overhead γ^(2L)', value: sig(r.overhead) },
++      { label: 'PEC sufficient shot-budget factor γ^(2L)', value: sig(r.overhead) },
+       { label: 'Precision', value: 'Exact expected values, rounded to six decimal places. No shots are drawn.' },
+     ];
+   },
+@@ -103,9 +103,9 @@ const nominal = [1, 2, 20, 1000];
+ const ask = mitigation(100, '1').overhead;
+ const nearest = nominal.reduce((best, v, i) => (Math.abs(Math.log(ask / v)) < Math.abs(Math.log(ask / nominal[best])) ? i : best), 0);
+ export const guess = makeGuess({
+-  question: 'A circuit has 100 noisy layers with 1% depolarizing noise each. Probabilistic error cancellation removes the bias. About how many times more shots does it need than a noiseless run for the same precision?',
++  question: 'A circuit has 100 noisy layers with 1% depolarizing noise each. Probabilistic error cancellation removes the bias. By what factor does the range-based sufficient shot budget grow compared with the same noiseless bound?',
+   choices, answer: nearest,
+-  why: 'Set L = 100 and noise = 1%. The shot overhead γ^(2L) is about 20. At L = 200 it is about 410, so the cost grows exponentially with depth.',
++  why: 'Set L = 100 and noise = 1%. The sufficient shot-budget factor γ^(2L) is about 20. At L = 200 it is about 410. This is not a required shot ratio.',
+ });
+ 
+ export { defaults, runMathLab };
+diff --git a/src/lib/sims/mitigation-limits.test.ts b/src/lib/sims/mitigation-limits.test.ts
+index d36f2aba..348bcfec 100644
+--- a/src/lib/sims/mitigation-limits.test.ts
++++ b/src/lib/sims/mitigation-limits.test.ts
+@@ -88,7 +88,8 @@ test('Takagi Theorem 3 depth factor grows by 1/(1 - eps) per layer, checked for
+ test('printed values: the default setting', () => {
+   const o = out(defaults(mathLab));
+   assert.equal(o['Qubit layers n × D'], '5000');
+-  assert.equal(o['Shot overhead γ^(2nD) (layers inverted one by one)'], '3.28 × 10^6');
++  near(Number(o['Raw spread-depth factor (1 − ε)^(−D) (Takagi et al. Theorem 3, prefactor dropped)']), (1 - 0.001) ** -50, 0.0005);
++  assert.equal(o['Sufficient shot-budget factor γ^(2nD) (layers inverted one by one)'], '3.28 × 10^6');
+   assert.equal(o['Cancellation cost per qubit layer γ = (2 + ε) / (2(1 − ε))'], '1.001502');
+   assert.equal(o['Chance a run has no depolarizing event, (1 − ε)^(nD)'], '0.006721');
+   // independent: gamma = 2.001 / 1.998, overhead = gamma^10000
+@@ -97,6 +98,8 @@ test('printed values: the default setting', () => {
+ 
+ test('guess answer matches the lab and the largest overhead stays finite', () => {
+   assert.equal(guess.answer, 2);
++  assert.match(guess.question, /range-based sufficient shot budget/);
++  assert.match(guess.why, /not.*required shot/i);
+   const o = out({ qubits: '200', depth: '100', error: '0.002' });
+   assert.ok(Object.values(o).every(v => !v.includes('Infinity') && !v.includes('NaN')));
+ });
+diff --git a/src/lib/sims/mitigation-limits.ts b/src/lib/sims/mitigation-limits.ts
+index c0bca35a..bc553364 100644
+--- a/src/lib/sims/mitigation-limits.ts
++++ b/src/lib/sims/mitigation-limits.ts
+@@ -4,9 +4,9 @@
+ // One qubit: the channel is the Pauli mixture with weights p_I = (1 + 3f)/4 and p_X = p_Y = p_Z = (1 - f)/4.
+ // Its inverse has Pauli eigenvalues 1/f, so weights q_I = (1 + 3/f)/4, q_P = (1 - 1/f)/4, and cost
+ // gamma_1 = q_I + 3|q_P| = (3 - f)/(2 f) = (2 + eps)/(2 (1 - eps)). Costs multiply over qubits and layers: gamma_1^(n D).
+-// The sampling overhead is gamma^2 (Hoeffding: shots grow like the square of the spread of the estimator).
++// The range-based sufficient budget factor is gamma^2 (Hoeffding), not a necessary shot ratio.
+ // Strategy-independent lower bound (Takagi et al. 2022, Theorem 3): the maximum spread of any (Q, K)-protocol with maximum
+-// bias b grows at least like (1 - 2b)/sqrt(2 ln2 n Q K) times (1 - eps_min)^(-L/2). Only the depth factor is shown.
++// bias b grows at least like (1 - 2b)/(K sqrt(2 ln2 n Q)) times (1 - eps_min)^(-L). Only the raw spread-depth factor is shown.
+ import { makeGuess } from '../guess.ts';
+ import { defaults, runMathLab, InputError, type MathLab } from './math-lab.ts';
+ 
+@@ -57,23 +57,23 @@ export const mathLab: MathLab = {
+       { label: 'Chance a run has no depolarizing event, (1 − ε)^(nD)', value: p4(r.clean) },
+       { label: 'Cancellation cost per qubit layer γ = (2 + ε) / (2(1 − ε))', value: r.gamma1.toFixed(6) },
+       { label: 'Total cost γ^(nD)', value: sci(r.log10Total) },
+-      { label: 'Shot overhead γ^(2nD) (layers inverted one by one)', value: sci(r.log10Overhead) },
+-      { label: 'Shots for ±0.01 at 95% confidence (range-based worst-case count, Hoeffding)', value: sci(r.log10Shots) },
+-      { label: 'Depth growth of the squared spread bound, (1 − ε)^(−D) (Takagi et al. Theorem 3, constants dropped)', value: p4(r.depthFactor) },
+-      { label: 'Deepest circuit with shot overhead at most 10^6 at this n and ε', value: String(r.maxDepth) + ' layers' },
++      { label: 'Sufficient shot-budget factor γ^(2nD) (layers inverted one by one)', value: sci(r.log10Overhead) },
++      { label: 'Sufficient shot budget for ±0.01 at 95% confidence (Hoeffding, before rounding)', value: sci(r.log10Shots) },
++      { label: 'Raw spread-depth factor (1 − ε)^(−D) (Takagi et al. Theorem 3, prefactor dropped)', value: p4(r.depthFactor) },
++      { label: 'Deepest circuit with sufficient shot-budget factor at most 10^6 at this n and ε', value: String(r.maxDepth) + ' layers' },
+       { label: 'Precision', value: 'Closed-form costs from the Pauli decomposition, shown with four significant digits. No shots are drawn.' },
+     ];
+   },
+ };
+ 
+ const nominal = [3, 3e2, 3e6, 3e9];
+-const choices = ['About 3 times more shots', 'About 300 times more shots', 'About 3 million times more shots', 'About 3 billion times more shots'] as const;
++const choices = ['About 3 times', 'About 300 times', 'About 3 million times', 'About 3 billion times'] as const;
+ const target = limits('100', '50', '0.001').log10Overhead;
+ const nearest = nominal.reduce((best, v, i) => (Math.abs(Math.log10(v) - target) < Math.abs(Math.log10(nominal[best]) - target) ? i : best), 0);
+ export const guess = makeGuess({
+-  question: 'A 100-qubit circuit has 50 layers. Each qubit suffers depolarizing noise of strength 0.001 per layer. Probabilistic error cancellation inverts every layer. How many times more shots does it need than a noiseless run of the same accuracy?',
++  question: 'A 100-qubit circuit has 50 layers. Each qubit suffers depolarizing noise of strength 0.001 per layer. Probabilistic error cancellation inverts every layer. By what factor does the range-based sufficient shot budget grow compared with the same noiseless bound?',
+   choices, answer: nearest,
+-  why: 'Set 100 qubits, 50 layers and ε = 0.001. The cost per qubit layer is γ = 1.0015, which looks tiny, but it is raised to the power n × D = 5000 and then squared for shots. The overhead is about 3.3 × 10^6.',
++  why: 'Set 100 qubits, 50 layers and ε = 0.001. The cost per qubit layer is γ = 1.0015, which looks tiny, but it is raised to the power n × D = 5000 and then squared for the budget factor. It is about 3.3 × 10^6, not a required shot ratio.',
+ });
+ 
+ export { defaults, runMathLab };

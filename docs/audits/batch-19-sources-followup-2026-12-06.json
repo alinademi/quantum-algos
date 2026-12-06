@@ -1,0 +1,1254 @@
+[
+  {
+    "url": "https://arxiv.org/abs/1904.06560",
+    "uses": [
+      "registry pick line 2015 noise-sources",
+      "registry pick line 2020 qubit-control",
+      "registry pick line 2023 readout",
+      "qubit-control:44",
+      "readout:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1904.06560",
+    "sha256": "a4ec4413bae2289b84a4e97c9c7c1d83e0bd7e78d4ed979925981771ff022a2e",
+    "bytes": 42471,
+    "version": "1904.06560v5",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1904.06560v5",
+    "uses": [
+      "registry pick line 2015 noise-sources",
+      "registry pick line 2020 qubit-control",
+      "registry pick line 2023 readout",
+      "qubit-control:44",
+      "readout:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1904.06560v5",
+    "sha256": "7925f8e9ee45eac83142ec8862d12e2728e6913ac26b2f912f72ecdadca2f10d",
+    "bytes": 5205132,
+    "version": "1904.06560v5",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/1904.04178",
+    "uses": [
+      "registry pick line 2016 noise-sources",
+      "registry pick line 2021 qubit-control",
+      "registry pick line 2024 readout",
+      "qubit-control:44",
+      "readout:30",
+      "readout:78",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1904.04178",
+    "sha256": "e29e287b0f27b041a2eadb28231d0beb39cef6352bbbd9444e3d5fa55f52723b",
+    "bytes": 42006,
+    "version": "1904.04178v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1904.04178v1",
+    "uses": [
+      "registry pick line 2016 noise-sources",
+      "registry pick line 2021 qubit-control",
+      "registry pick line 2024 readout",
+      "qubit-control:44",
+      "readout:30",
+      "readout:78",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1904.04178v1",
+    "sha256": "120774f31a9ca8d6b0644ba7097d5e5ec40707dcdcf27b661825324fe2f60607",
+    "bytes": 7884880,
+    "version": "1904.04178v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://quantum-journal.org/papers/q-2020-09-11-321/pdf/",
+    "uses": [
+      "registry pick line 2017 noise-sources",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://quantum-journal.org/papers/q-2020-09-11-321/pdf/",
+    "sha256": "9a9434dae9e1f2a277b9e1513d3c2788dcbd8659ce2756cb2ef71d1c59678bfc",
+    "bytes": 2181542,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "CC BY 4.0; see #511 retained source manifest",
+    "locations_checked": "Newly read PDF p.16 (section 6.3.1 end): O(n^3 log n) settings, O(n^2 log n) local, not repetitions."
+  },
+  {
+    "url": "https://arxiv.org/abs/2005.12667",
+    "uses": [
+      "registry pick line 2022 qubit-control",
+      "registry pick line 2025 readout",
+      "readout:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/2005.12667",
+    "sha256": "a843632806109d65ecc4f2ff920e4c532704beefe6a64d4e7bb9011a5cc3bb0b",
+    "bytes": 44926,
+    "version": "2005.12667v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2005.12667v1",
+    "uses": [
+      "registry pick line 2022 qubit-control",
+      "registry pick line 2025 readout",
+      "readout:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2005.12667v1",
+    "sha256": "abb05ed2a9b721fd62273833d2a7bea638ddfbbbced78c082455c5263ddb6f95",
+    "bytes": 5609006,
+    "version": "2005.12667v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/1702.01852",
+    "uses": [
+      "registry pick line 2026 connectivity",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1702.01852",
+    "sha256": "dad7bee72e15cf9e950be6a0c05baad211d8bb32d12072d5998974eca9f619fe",
+    "bytes": 43225,
+    "version": "1702.01852v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1702.01852v1",
+    "uses": [
+      "registry pick line 2026 connectivity",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1702.01852v1",
+    "sha256": "bd5dad60ac0a366b527dea222e17efc82b7379c25d8f01c5b7812661b8f7a34d",
+    "bytes": 2909618,
+    "version": "1702.01852v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/2112.03923",
+    "uses": [
+      "registry pick line 2027 connectivity",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/2112.03923",
+    "sha256": "7671083bce2599a94a3b72ad4cb39ba505692ec582b4615dd7e5a51efd143537",
+    "bytes": 47898,
+    "version": "2112.03923v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2112.03923v1",
+    "uses": [
+      "registry pick line 2027 connectivity",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2112.03923v1",
+    "sha256": "3919736de8a1705bb4948959568642fca461ad90260b795ac2aa6a9e97434111",
+    "bytes": 18847004,
+    "version": "2112.03923v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/1907.09528",
+    "uses": [
+      "registry pick line 2028 connectivity",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1907.09528",
+    "sha256": "8a10b3c4103471233848cc100d68f8a3742563e7318f019b752c320a2804e117",
+    "bytes": 43746,
+    "version": "1907.09528v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1907.09528v2",
+    "uses": [
+      "registry pick line 2028 connectivity",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1907.09528v2",
+    "sha256": "96e01f3eeecf511711a4317e1b31d6221bb675e3ab71c07305313db8964b6356",
+    "bytes": 7223828,
+    "version": "1907.09528v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://quantum-journal.org/papers/q-2020-09-21-327/pdf/#page=4",
+    "uses": [
+      "registry pick line 2054 neutral-atoms",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://quantum-journal.org/papers/q-2020-09-21-327/pdf/#page=4",
+    "sha256": "05a6a117dd838acd2d52610770b0dd8beec3125a318fec82b7bd1798b40820ef",
+    "bytes": 8037218,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/0909.4777",
+    "uses": [
+      "registry pick line 2055 neutral-atoms",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/0909.4777",
+    "sha256": "503668f56306c66c77deed372f4c23d1e7686a30dedbc53019b2d3edbb91b614",
+    "bytes": 41817,
+    "version": "0909.4777v3",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/0909.4777v3",
+    "uses": [
+      "registry pick line 2055 neutral-atoms",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/0909.4777v3",
+    "sha256": "fc506bf193e9d1fcf433c4a5524fbc8a92568db3ce174f56f2c4d57d61fa0500",
+    "bytes": 2839979,
+    "version": "0909.4777v3",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/2403.12021",
+    "uses": [
+      "registry pick line 2056 neutral-atoms",
+      "nisq:44",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/2403.12021",
+    "sha256": "cf05c7750c45dd251c1e01473e5938c25dcc928a0cf24248de2f0eabf9ed1e6c",
+    "bytes": 46284,
+    "version": "2403.12021v4",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2403.12021v4",
+    "uses": [
+      "registry pick line 2056 neutral-atoms",
+      "nisq:44",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2403.12021v4",
+    "sha256": "abd0eef3e6be178d68037230a4e8ec8b43e88c93881d5771377cc825ea78bb70",
+    "bytes": 14686003,
+    "version": "2403.12021v4",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/0803.1554",
+    "uses": [
+      "registry pick line 2062 photonic",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/0803.1554",
+    "sha256": "3191603606cf781d2bf54304d4b1c0a59c941f0b840b1c63ae2fadc8ca53ba3d",
+    "bytes": 41547,
+    "version": "0803.1554v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/0803.1554v1",
+    "uses": [
+      "registry pick line 2062 photonic",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/0803.1554v1",
+    "sha256": "809f7a0c870a366f50d5c818257ff1a50bc8c52050632551a66c633716c282a3",
+    "bytes": 674768,
+    "version": "0803.1554v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/1907.06331",
+    "uses": [
+      "registry pick line 2063 photonic",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1907.06331",
+    "sha256": "419a26dcd5205f50b1ee03b3295ae332cbed8fe200b13c5f229ffa799e89e183",
+    "bytes": 43165,
+    "version": "1907.06331v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1907.06331v2",
+    "uses": [
+      "registry pick line 2063 photonic",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1907.06331v2",
+    "sha256": "05f15e504690e892a30bc06c6243cb3a60120ddcf4627d192d764b1fcb86e023",
+    "bytes": 1843370,
+    "version": "1907.06331v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/0006088",
+    "uses": [
+      "registry pick line 2064 photonic",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/quant-ph/0006088",
+    "sha256": "017675d253924173788944b1923c519d3c17b24f7283d1cb7239bfc7a78f0d36",
+    "bytes": 39684,
+    "version": "quant-ph/0006088v1",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/0006088v1",
+    "uses": [
+      "registry pick line 2064 photonic",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/quant-ph/0006088v1",
+    "sha256": "bc7bdf8a6a294b54a203ed6f74a0bd07033abce662a062c2c6236493acee6221",
+    "bytes": 153640,
+    "version": "quant-ph/0006088v1",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://www.scottaaronson.com/qclec.pdf#page=231",
+    "uses": [
+      "registry pick line 2081 annealing",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://www.scottaaronson.com/qclec.pdf#page=231",
+    "sha256": "81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f",
+    "bytes": 7190602,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://quantum-journal.org/papers/q-2018-08-06-79/pdf/#page=8",
+    "uses": [
+      "registry pick line 2082 annealing",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://quantum-journal.org/papers/q-2018-08-06-79/pdf/#page=8",
+    "sha256": "06fd0388985b6b9903ba585b07fb145b9ffe43a53f4e723f85e43fab93843d3b",
+    "bytes": 474551,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/1903.06559",
+    "uses": [
+      "registry pick line 2083 annealing",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1903.06559",
+    "sha256": "b75f986877c297e97d37a7ff93225f6733862585ff710f6a881df94a0f9b894a",
+    "bytes": 41528,
+    "version": "1903.06559v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1903.06559v1",
+    "uses": [
+      "registry pick line 2083 annealing",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1903.06559v1",
+    "sha256": "42253f015063ec65bf1c76207c134b04c4d8409109ecceefaec8cdd963727950",
+    "bytes": 2682220,
+    "version": "1903.06559v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://quantum-journal.org/papers/q-2018-08-06-79/pdf/#page=4",
+    "uses": [
+      "registry pick line 2099 nisq",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://quantum-journal.org/papers/q-2018-08-06-79/pdf/#page=4",
+    "sha256": "06fd0388985b6b9903ba585b07fb145b9ffe43a53f4e723f85e43fab93843d3b",
+    "bytes": 474551,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://plato.stanford.edu/entries/qt-quantcomp/#Real",
+    "uses": [
+      "registry pick line 2100 nisq",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://plato.stanford.edu/entries/qt-quantcomp/#Real",
+    "sha256": "d37c669232d38147fec5cc11d57dc7f1db512ab4febb1a97e9a1e351497d4783",
+    "bytes": 137136,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/2408.13687",
+    "uses": [
+      "registry pick line 2101 nisq",
+      "nisq:44",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/2408.13687",
+    "sha256": "d78c6031bc043e00d777d8eeb3cfb888dd90411c904cd6deeb2b9c4e12686dd2",
+    "bytes": 88750,
+    "version": "2408.13687v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2408.13687v1",
+    "uses": [
+      "registry pick line 2101 nisq",
+      "nisq:44",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2408.13687v1",
+    "sha256": "9ba05a64dfec13f5d733e0e22484e8f22db2482dc2a5a0d63e6f0766c9c3d368",
+    "bytes": 3825803,
+    "version": "2408.13687v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/use-a-qc-today/quantum-computing-context#error-correction-versus-error-mitigation",
+    "uses": [
+      "registry pick line 2102 error-mitigation",
+      "prior reader or proof source"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/use-a-qc-today/quantum-computing-context#error-correction-versus-error-mitigation",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED on direct fetch: HTTP 403; not a newly verified source body. Earlier PMC browser evidence remains if applicable."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-mitigation#overview-of-error-mitigation-techniques",
+    "uses": [
+      "registry pick line 2103 error-mitigation",
+      "prior reader or proof source"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-mitigation#overview-of-error-mitigation-techniques",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED on direct fetch: HTTP 403; not a newly verified source body. Earlier PMC browser evidence remains if applicable."
+  },
+  {
+    "url": "https://arxiv.org/abs/2210.00921",
+    "uses": [
+      "registry pick line 2104 error-mitigation",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/2210.00921",
+    "sha256": "ae57cd294616d8e794a87db03ca098f0c661bcc76299da77cafd220dcca7fe78",
+    "bytes": 41717,
+    "version": "2210.00921v3",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2210.00921v3",
+    "uses": [
+      "registry pick line 2104 error-mitigation",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2210.00921v3",
+    "sha256": "0e503485ad9d16c55e2880c0672315bf325711e0c7de9cbad7e62a7bf92957fe",
+    "bytes": 1365805,
+    "version": "2210.00921v3",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Newly read pp.13 and 25, Sections III.D/V.A and Table I context; encoded QEC symmetry checks, estimates. #507."
+  },
+  {
+    "url": "https://zoo.cs.yale.edu/classes/cs323/doc/Hamming.pdf#page=4",
+    "uses": [
+      "registry pick line 2105 classical-codes",
+      "registry source line 330 hamming-1950-codes",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://zoo.cs.yale.edu/classes/cs323/doc/Hamming.pdf#page=4",
+    "sha256": "913160af23a1b39eb71ff48923e4cc53679bd7c9af63a0fa3f93264f0c23de2a",
+    "bytes": 4168658,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=195",
+    "uses": [
+      "registry pick line 2106 classical-codes",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=195",
+    "sha256": "b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1",
+    "bytes": 1432933,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://www.scottaaronson.com/qclec.pdf#page=235",
+    "uses": [
+      "registry pick line 2107 classical-codes",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://www.scottaaronson.com/qclec.pdf#page=235",
+    "sha256": "81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f",
+    "bytes": 7190602,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://www.scottaaronson.com/qclec.pdf",
+    "uses": [
+      "registry source line 102 aaronson-2018-notes"
+    ],
+    "http": "200",
+    "result": "200 https://www.scottaaronson.com/qclec.pdf",
+    "sha256": "81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f",
+    "bytes": 7190602,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://homepages.cwi.nl/~rdewolf/qcnotes.pdf",
+    "uses": [
+      "registry source line 269 dewolf-notes"
+    ],
+    "http": "200",
+    "result": "200 https://homepages.cwi.nl/~rdewolf/qcnotes.pdf",
+    "sha256": "b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1",
+    "bytes": 1432933,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://plato.stanford.edu/entries/qt-quantcomp/",
+    "uses": [
+      "registry source line 328 hagar-2024-quantcomp"
+    ],
+    "http": "200",
+    "result": "200 https://plato.stanford.edu/entries/qt-quantcomp/",
+    "sha256": "d37c669232d38147fec5cc11d57dc7f1db512ab4febb1a97e9a1e351497d4783",
+    "bytes": 137136,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage",
+    "uses": [
+      "registry source line 368 ibm-course-toolsadvantage"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED on direct fetch: HTTP 403; not a newly verified source body. Earlier PMC browser evidence remains if applicable."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/use-a-qc-today",
+    "uses": [
+      "registry source line 369 ibm-course-useqc"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/use-a-qc-today",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED on direct fetch: HTTP 403; not a newly verified source body. Earlier PMC browser evidence remains if applicable."
+  },
+  {
+    "url": "https://arxiv.org/abs/0810.4729",
+    "uses": [
+      "noise-sources:60",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/0810.4729",
+    "sha256": "f1ee7bfd5fa565b3bedd082e0986922b440d145e9e7b7d1d676228b15980fe71",
+    "bytes": 42838,
+    "version": "0810.4729v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/0810.4729v2",
+    "uses": [
+      "noise-sources:60",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/0810.4729v2",
+    "sha256": "1cce1492df1940404923b55ff20a01d862d611d8f25f5f47b73e93d0abf0583d",
+    "bytes": 1576297,
+    "version": "0810.4729v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/0712.2225",
+    "uses": [
+      "noise-sources:62",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/0712.2225",
+    "sha256": "90afd107c823d9ca5fef61bacf8d9e0ad85f46343ad7bb94a8bef8617be3abbf",
+    "bytes": 42601,
+    "version": "0712.2225v2",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/0712.2225v2",
+    "uses": [
+      "noise-sources:62",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/0712.2225v2",
+    "sha256": "e855ea861258c7372062f8c0ec395b873a84c0fc00b0add8ef5ec65dc362d9b5",
+    "bytes": 445481,
+    "version": "0712.2225v2",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/cond-mat/0703002",
+    "uses": [
+      "noise-sources:73",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/cond-mat/0703002",
+    "sha256": "8db5388ae3dfb5d469a4024c577acbd5f0f758976f93f3de3e953deca122518b",
+    "bytes": 45653,
+    "version": "cond-mat/0703002v2",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/cond-mat/0703002v2",
+    "uses": [
+      "noise-sources:73",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/cond-mat/0703002v2",
+    "sha256": "d46c9a6a9e5a1c09d2026c1a8f7e289223d71882ac7e5203702dde4846bc2b77",
+    "bytes": 1239657,
+    "version": "cond-mat/0703002v2",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://quantum-journal.org/papers/q-2020-09-11-321/pdf/#page=16",
+    "uses": [
+      "noise-sources:77"
+    ],
+    "http": "200",
+    "result": "200 https://quantum-journal.org/papers/q-2020-09-11-321/pdf/#page=16",
+    "sha256": "9a9434dae9e1f2a277b9e1513d3c2788dcbd8659ce2756cb2ef71d1c59678bfc",
+    "bytes": 2181542,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "CC BY 4.0; see #511 retained source manifest",
+    "locations_checked": "Newly read PDF p.16 (section 6.3.1 end): O(n^3 log n) settings, O(n^2 log n) local, not repetitions."
+  },
+  {
+    "url": "https://arxiv.org/abs/2312.03982",
+    "uses": [
+      "readout:30",
+      "readout:42",
+      "readout:58",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/2312.03982",
+    "sha256": "fb5061b051263d42b45292a55db7046453241032b03436c0ae126b355f3aa3ef",
+    "bytes": 50993,
+    "version": "2312.03982v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2312.03982v1",
+    "uses": [
+      "readout:30",
+      "readout:42",
+      "readout:58",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2312.03982v1",
+    "sha256": "e6fb70bbc2fc6976a148fec30c592a336e60fe0e56f2b5ef54d26c6e1766acac",
+    "bytes": 15784126,
+    "version": "2312.03982v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/1701.06933",
+    "uses": [
+      "readout:40",
+      "readout:50",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1701.06933",
+    "sha256": "4ba050afc8fa3c44173fccac63a4748908240eea7c19d225108338f680eca9a4",
+    "bytes": 44830,
+    "version": "1701.06933v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1701.06933v2",
+    "uses": [
+      "readout:40",
+      "readout:50",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1701.06933v2",
+    "sha256": "bcc0ec2c85c64eafa54f3bbbf6daa9ddb5e5333e811b4f8558a77d47c9e89c26",
+    "bytes": 3260852,
+    "version": "1701.06933v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/cond-mat/0701078",
+    "uses": [
+      "readout:67",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/cond-mat/0701078",
+    "sha256": "d526d60a0421b3cf067c207a5478e90071e62fca40299da411f8412a188ac6bf",
+    "bytes": 45206,
+    "version": "cond-mat/0701078v2",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/cond-mat/0701078v2",
+    "uses": [
+      "readout:67",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/cond-mat/0701078v2",
+    "sha256": "32c027cd3f99de15d82e921b591cf6288183a5cf3c461e4faf28ac4ddacad7d7",
+    "bytes": 356894,
+    "version": "cond-mat/0701078v2",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/1606.05721",
+    "uses": [
+      "readout:69",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1606.05721",
+    "sha256": "bc0c011d57690006cfeca758f8490900fad4addc904bb4b3f7f580c33bf5bf89",
+    "bytes": 45244,
+    "version": "1606.05721v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1606.05721v2",
+    "uses": [
+      "readout:69",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1606.05721v2",
+    "sha256": "bb3edf88806f12373dcf542930b40378c84ef365748b2a0a927c5879d4222796",
+    "bytes": 2117491,
+    "version": "1606.05721v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/1403.1524",
+    "uses": [
+      "readout:78",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1403.1524",
+    "sha256": "9db98a5be0bc7dc8731ad4392bbd62cbe059eb13039a4159db5619e0749be919",
+    "bytes": 41893,
+    "version": "1403.1524v3",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1403.1524v3",
+    "uses": [
+      "readout:78",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1403.1524v3",
+    "sha256": "8d88e7612333ed801a1789ce37124973956686d77f87fa9312c56e12a5e70478",
+    "bytes": 550169,
+    "version": "1403.1524v3",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/cond-mat/9804280",
+    "uses": [
+      "annealing:38",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/cond-mat/9804280",
+    "sha256": "8a98fd9bf50e4ef35168b01fa554592bb314963fead234a498dcbc9f9cc76ba0",
+    "bytes": 43009,
+    "version": "cond-mat/9804280v1",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/cond-mat/9804280v1",
+    "uses": [
+      "annealing:38",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/cond-mat/9804280v1",
+    "sha256": "ac2d0a4f9cd693e7526b0b311e278baec43fcadc67a28bdbb9d2562be5bf42bd",
+    "bytes": 302889,
+    "version": "cond-mat/9804280v1",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/2401.07184",
+    "uses": [
+      "annealing:40",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/2401.07184",
+    "sha256": "d66386b6a668cbc066d491e991bf60e44684b705679dca2725b883b1ee8f417b",
+    "bytes": 44264,
+    "version": "2401.07184v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2401.07184v1",
+    "uses": [
+      "annealing:40",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2401.07184v1",
+    "sha256": "3668c41a48f7cb714b4ab8c18c3459dfb055697d63b56f0166962be38ce414b5",
+    "bytes": 1570424,
+    "version": "2401.07184v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://research.google/pubs/quantum-supremacy-using-a-programmable-superconducting-processor/",
+    "uses": [
+      "nisq:44",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://research.google/pubs/quantum-supremacy-using-a-programmable-superconducting-processor/",
+    "sha256": "9abc0f8c73641569e10e2d92e0cc904a1320ab8b32fcfd7a8f5c5c98a3e1741f",
+    "bytes": 177676,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2210.00921v3#page=13",
+    "uses": [
+      "error-mitigation:40"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2210.00921v3#page=13",
+    "sha256": "0e503485ad9d16c55e2880c0672315bf325711e0c7de9cbad7e62a7bf92957fe",
+    "bytes": 1365805,
+    "version": "2210.00921v3",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Newly read pp.13 and 25, Sections III.D/V.A and Table I context; encoded QEC symmetry checks, estimates. #507."
+  },
+  {
+    "url": "https://arxiv.org/abs/1611.09301",
+    "uses": [
+      "error-mitigation:40",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1611.09301",
+    "sha256": "d0cf69db56126e8b6b0e8a9dca6d8db322b0a26610c32350160803c2d9d99dd9",
+    "bytes": 41607,
+    "version": "1611.09301v5",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1611.09301v5",
+    "uses": [
+      "error-mitigation:40",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1611.09301v5",
+    "sha256": "da22e24754fe8215ce95e0ba9b9002155bf573d790feb5a174a8356be231a3c8",
+    "bytes": 2755312,
+    "version": "1611.09301v5",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/1612.02058",
+    "uses": [
+      "error-mitigation:40",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1612.02058",
+    "sha256": "a75443186e22b8531926b139fdb88ec93af29f1a3c5153548ffe0977196ab4aa",
+    "bytes": 43423,
+    "version": "1612.02058v3",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1612.02058v3",
+    "uses": [
+      "error-mitigation:40",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1612.02058v3",
+    "sha256": "1bb069492859f97df6674a403f0f1bbc0b7d979ad5cbb3483ac2eded787886e2",
+    "bytes": 577425,
+    "version": "1612.02058v3",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/1712.09271",
+    "uses": [
+      "error-mitigation:40",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1712.09271",
+    "sha256": "25ffd6c977d92c4d33e4cf081697337a8d763505c00bb5d5bbdc801dd960ba0b",
+    "bytes": 43013,
+    "version": "1712.09271v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1712.09271v2",
+    "uses": [
+      "error-mitigation:40",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1712.09271v2",
+    "sha256": "6911d403c4bf7ec58c8dade31dfb949dd3b31bdeee17d4a1f85bb8f80e504bb7",
+    "bytes": 6042188,
+    "version": "1712.09271v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/1512.01098",
+    "uses": [
+      "error-mitigation:42",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1512.01098",
+    "sha256": "06dfed0e0df464e097f8f1b23104a0aa906517b8568117fbe329eebdaa25da86",
+    "bytes": 43722,
+    "version": "1512.01098v3",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1512.01098v3",
+    "uses": [
+      "error-mitigation:42",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1512.01098v3",
+    "sha256": "3523cd63a507d09ae4c3ef49674b216e2fe5c26f7e4e841b76288e9e8b8509fb",
+    "bytes": 499973,
+    "version": "1512.01098v3",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/2201.09866",
+    "uses": [
+      "error-mitigation:52",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/2201.09866",
+    "sha256": "f314b3a7b793194282487e330a3f750128fe30576a5279d1296055f10d43af98",
+    "bytes": 41285,
+    "version": "2201.09866v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2201.09866v2",
+    "uses": [
+      "error-mitigation:52",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2201.09866v2",
+    "sha256": "8d2592b60d8ad60cd7f0845210cc4b2f8ba882af8e70277145aea4ee90ae0632",
+    "bytes": 4196408,
+    "version": "2201.09866v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2109.04457v5#page=6",
+    "uses": [
+      "error-mitigation:54"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2109.04457v5#page=6",
+    "sha256": "44266677a90d898c4af2c45998ed2dfe006726774fa7d2b12d781460261d7def",
+    "bytes": 5127168,
+    "version": "2109.04457v5",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "locations_checked": "Newly read PDF p.6 Theorem 3 Eq.9 maximum estimator spread; not necessary shots."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2210.11505v3#page=3",
+    "uses": [
+      "error-mitigation:54"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2210.11505v3#page=3",
+    "sha256": "de6ce80ffdedca13a02eb958b84e74529eb05759f1f40be5dff6bed4967446e0",
+    "bytes": 1751646,
+    "version": "2210.11505v3",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "locations_checked": "Newly read PDF p.3 Theorem 1 and immediate weak/input-agnostic caveat. Supplemental proof prior #509, not newly reconstructed."
+  },
+  {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10266970/",
+    "uses": [
+      "error-mitigation:56",
+      "prior reader or proof source"
+    ],
+    "http": "203",
+    "result": "203 https://pmc.ncbi.nlm.nih.gov/articles/PMC10266970/",
+    "sha256": "432cc346c130ee0d56f9efe210918596203972c0bd9bd592c33575a5fbef8898",
+    "bytes": 5581,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED on direct fetch: HTTP 203; not a newly verified source body. Earlier PMC browser evidence remains if applicable."
+  },
+  {
+    "url": "https://arxiv.org/abs/2306.14887",
+    "uses": [
+      "error-mitigation:56",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/2306.14887",
+    "sha256": "344817727bd222175bbf1cae51d2c261891ca2fd98d78c09eb7c4224565684bc",
+    "bytes": 43763,
+    "version": "2306.14887v3",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2306.14887v3",
+    "uses": [
+      "error-mitigation:56",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2306.14887v3",
+    "sha256": "eb93b5d42ffb80173fe618b431e35521be8feab2615800eb34113f8cc8d150a5",
+    "bytes": 1763209,
+    "version": "2306.14887v3",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/0904.2557",
+    "uses": [
+      "error-mitigation:56",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/0904.2557",
+    "sha256": "590b1f695d49f8de2bf7b2bfce792ded13d26937ad04a4bebde134ebbc53b67f",
+    "bytes": 40059,
+    "version": "0904.2557v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/0904.2557v1",
+    "uses": [
+      "error-mitigation:56",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/0904.2557v1",
+    "sha256": "2d53b60b7616defa1af51a1ad623c0febec565e583b7c1584212436226b3be29",
+    "bytes": 513193,
+    "version": "0904.2557v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/2109.04457",
+    "uses": [
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/2109.04457",
+    "sha256": "848bef76ad2bcd77f5e102e3a1bb4b6f79d9349d2e9d8d33edc849793fc9f967",
+    "bytes": 42979,
+    "version": "2109.04457v5",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2109.04457v5",
+    "uses": [
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2109.04457v5",
+    "sha256": "44266677a90d898c4af2c45998ed2dfe006726774fa7d2b12d781460261d7def",
+    "bytes": 5127168,
+    "version": "2109.04457v5",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "locations_checked": "Newly read PDF p.6 Theorem 3 Eq.9 maximum estimator spread; not necessary shots."
+  },
+  {
+    "url": "https://arxiv.org/abs/2210.11505",
+    "uses": [
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/2210.11505",
+    "sha256": "db495d5b51f0b4f402e41eff76fbc90e0849123af2b0bd51b798567ea7d1a276",
+    "bytes": 43781,
+    "version": "2210.11505v3",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2210.11505v3",
+    "uses": [
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2210.11505v3",
+    "sha256": "de6ce80ffdedca13a02eb958b84e74529eb05759f1f40be5dff6bed4967446e0",
+    "bytes": 1751646,
+    "version": "2210.11505v3",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "locations_checked": "Newly read PDF p.3 Theorem 1 and immediate weak/input-agnostic caveat. Supplemental proof prior #509, not newly reconstructed."
+  }
+]
