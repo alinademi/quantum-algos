@@ -93,7 +93,7 @@ for (const id of ids) {
   // Each formula's identifiers and numbers (mi, mn), without the LaTeX annotation.
   // Identifiers, numbers and words in math text (mtext, such as "mod") must be spoken; operators are not checked.
   const maths = await page.locator('[data-depth=engineer] math').evaluateAll(ms => ms.map(m => ({text: [...m.querySelectorAll('mi, mn, mo, mtext')].map(t => t.textContent).join(''),
-    tokens: [...m.querySelectorAll('mi, mn, mtext')].map(t => t.textContent.trim()).filter(t => /[\p{L}\p{N}]/u.test(t))})));
+    tokens: [...m.querySelectorAll('mi, mn, mtext')].map(t => ({t: t.textContent.trim(), word: t.localName === 'mtext'})).filter(x => /[\p{L}\p{N}]/u.test(x.t))})));
   const panelText = await page.locator('[data-depth=engineer]').innerText();
   await contentFocus();
   const readStart = await act(() => execSync('xdotool key h'), 1200);
@@ -128,9 +128,10 @@ for (const id of ids) {
   // Tokens are matched only against lines that carry math speech (structure words from Orca's math generator).
   const mathLines = heardLines.filter(l => /subscript|superscript|fraction|square root|root end|italic|underscript|overscript/.test(l));
   const heardWords = new Set(mathLines.join(' ').normalize('NFKC').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean));
-  const tokenHeard = t => { const w = t.normalize('NFKC').toLowerCase(); return w.split(/[^\p{L}\p{N}]+/u).filter(Boolean).every(x => heardWords.has(x) || [...x].every(ch => heardWords.has(ch))); };
+  // A math word (mtext) must be heard whole; identifiers may be read letter by letter.
+  const tokenHeard = ({t, word}) => { const w = t.normalize('NFKC').toLowerCase(); return w.split(/[^\p{L}\p{N}]+/u).filter(Boolean).every(x => heardWords.has(x) || (!word && [...x].every(ch => heardWords.has(ch)))); };
   out.reading = {lines: heardLines.filter(Boolean).length, panelWords: words.length, missingCount: missing.length, missingWords: missing.slice(0, 20),
-    math: maths.map(m => ({text: m.text, tokens: m.tokens.length, missing: m.tokens.filter(t => !tokenHeard(t)), heard: m.tokens.every(tokenHeard)})),
+    math: maths.map(m => ({text: m.text, tokens: m.tokens.length, missing: m.tokens.filter(t => !tokenHeard(t)).map(x => x.t), heard: m.tokens.every(tokenHeard)})),
     mathSpeech: heardLines.filter(l => /subscript|superscript|fraction|square root|italic/.test(l)).slice(0, 12), sample: heardLines.filter(Boolean).slice(0, 8)};
   if (missing.length > words.length * 0.05) out.problems.push('engineer text not read: ' + missing.length + ' of ' + words.length + ' words missing');
   for (const x of out.reading.math) if (!x.heard) out.problems.push('math tokens not spoken: ' + x.text.slice(0, 60) + ' missing ' + JSON.stringify(x.missing));
