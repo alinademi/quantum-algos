@@ -1770,7 +1770,7 @@ Rules:
 | teleportation | watrous-2025-understanding | Quantum teleportation, Protocol | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation#protocol |
 | teleportation | dewolf-notes | Section 1.5, Example: quantum teleportation | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=22 |
 | teleportation | bennett-1993-teleportation | Equation (5), Bell-basis decomposition and correction | https://people.umass.edu/~bvs/teleportation_paper.pdf#page=2 |
-| superdense | watrous-2025-understanding | Superdense coding, Protocol | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/superdense-coding#protocol |
+| superdense | watrous-2025-understanding | Superdense coding, Protocol | https://jhwatrous.github.io/UQIC.pdf#page=111 |
 | superdense | aaronson-2018-qclec | Section 9.1, Superdense Coding | https://www.scottaaronson.com/qclec.pdf#page=66 |
 | superdense | watrous-tqi | Proposition 6.54, dense coding: unitary operators averaging to the completely depolarizing channel | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=376 |
 | entanglement-swapping | aaronson-2018-qclec | Section 10.1.1, Multi-Qubit Teleportation and Entanglement Swapping | https://www.scottaaronson.com/qclec.pdf#page=71 |
