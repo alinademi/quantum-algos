@@ -247,3 +247,5 @@ Batch 11 follow-up VII: distinguish projected matrix entry counts from distinct 
 Batch 11 browser follow-up: move qPCA's long partial-SWAP identity to an accessible display-math block to prevent 320px engineer-level overflow.
 
 Batch 11 audit follow-up: make the local-design, SDP/LP access and precision assumptions explicit, qualify the TDA modeled count and recommendation recovery conditions, and serve the existing font families locally rather than depending on Google Fonts requests.
+
+Steering (#399): make the singlet anticorrelation and Bob outcome reversal explicit, distinguish spin-axis CHSH from general Bell locality, and date the rounded 2023 Bell bounds.
