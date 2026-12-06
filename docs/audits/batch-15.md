@@ -54,4 +54,39 @@ Baseline/candidate outputs in batch-15-evidence/. From repo root, with installed
 - [#476](https://github.com/alinademi/quantum-algos/issues/476) historical access: 1977 Uhlmann original cached §4 Prop14 and §5 Props17–18 Eq62; reader HTTP503. 1976 Lindblad original cached Thms2–3 pp127–128; GKS only reproduced first page, Hiai–Petz 1991, Lindblad 1975, exact original Lieb–Ruskai journal article remain original-body gates. Accessible later primary/authoritative theorem bodies and independent proofs establish the scientific results, not original-reader access. Downloaded 29 of 30 original source requests plus Renes–Renner 1008.0452v3; individual body sections and versions in reports. No false body/access PASS.
 - Review all ten ledgers, six repairs and #474; actual branch CI and integrated tests, resolve any challenged proof, source or defect. Coverage stays queued until independent review. All lessons release HOLD, audit work ready for review, no self-approval.
 
+## Re-verification under #519 and #526 (Claude, 2026-12-06)
 
+Candidate: `main` at `146b19a`, merged into this branch. The ten stop follow-ups were written on `main` at `c93452b`; no batch 15 lesson, simulator or test has changed since (later merges changed six batch 14 lessons in #530, audit records and audit scripts only). The ledgers above stay as history; each stop report has a dated follow-up.
+
+| Issue | Stop | Follow-up | Repairs merged | Verdict |
+|---|---|---|---|---|
+| #39 | no-go-theorems | [follow-up](stops/no-go-theorems.md) (branch commit `74c90cf`) | none | PASS, subject to the observer |
+| #42 | hypothesis-testing | [follow-up](stops/hypothesis-testing.md) (branch commit `113a596`) | #469 | PASS, subject to the observer |
+| #43 | shannon-entropy | [follow-up](stops/shannon-entropy.md) (branch commit `796bc81`) | none | PASS, subject to the observer |
+| #41 | von-neumann-entropy | [follow-up](stops/von-neumann-entropy.md) (branch commit `8d6990f`) | #470 | PASS, subject to the observer |
+| #46 | entropy-family | [follow-up](stops/entropy-family.md) (branch commit `2abd377`) | none | PASS, subject to the observer |
+| #45 | strong-subadditivity | [follow-up](stops/strong-subadditivity.md) (branch commit `3dd2a6a`) | #472 | PASS, subject to the observer |
+| #44 | data-processing | [follow-up](stops/data-processing.md) (branch commit `d6111db`) | #472 | PASS, subject to the observer |
+| #49 | one-shot-entropies | [follow-up](stops/one-shot-entropies.md) (branch commit `3af3540`) | #471, #473 | PASS, subject to the observer |
+| #48 | entropic-uncertainty | [follow-up](stops/entropic-uncertainty.md) (branch commit `fe6fd29`) | none | PASS, subject to the observer |
+| #47 | open-systems | [follow-up](stops/open-systems.md) (branch commit `6e1247e`) | #394 | PASS, subject to the observer |
+
+**Repairs and follow-ups merged:** #469 (Chernoff endpoints), #470 (von Neumann readout), #471 (one-shot display equation), #472 (Uhlmann reader links removed), #473 (compression bound sourced to Renes and Renner 2012, Theorem 1), #394 (T2 ≤ 2T1 scope), #474 ([one-shot proof follow-up](batch-15-one-shot-proof.md), supporting the reported bound), #476 ([historical originals](batch-15-historical.md): each credit backed by a primary source read here; originals recorded as gaps with legal routes).
+
+**Sources:** [batch 15 source manifest](batch-15-sources.md): 28 references fetched logged out with HTTP 200, with version, SHA-256, license and locations; none may be committed. Full `--links` replay: [#523 record](reference-links-523.md); after #472 no batch 15 lesson uses any of its 5 environment-blocked links. Issues #7 and #9 stay open for the rest of the registry; for batch 15 their purpose is met by the manifest and the #523 replay.
+
+**Gates on this branch (`main` at `146b19a` merged):**
+
+| Gate | Result |
+|---|---|
+| npm test | 3277 pass, 0 fail |
+| Build | 345 pages |
+| Type-check (CI) | CI `check` job on the branch head |
+| Offline reference check | 912 sources, 1693 lesson links, 0 problems |
+| Full `--links` replay | recorded under #523; after #472 no batch 15 lesson uses its 5 environment-blocked links; all 28 batch 15 bodies fetched with HTTP 200 ([manifest](batch-15-sources.md)) |
+| Independent checks (`batch-15-check.mjs`) | 125 lab settings, 115 invalid inputs, 10 Guess keys: all pass ([output](batch-15-evidence/independent-results-final.txt)) |
+| Browser (`batch-15-browser.mjs`, Chromium 158.0.8127.88, axe 4.14.1) | 80 visits, 240 depth levels, 440 controls, 125 setting combinations: 0 axe violations, 0 console errors, 0 problems ([results](batch-15-evidence/browser-final.jsonl)) |
+| Keyboard scroll and contrast (`batch-15-access-check.mjs`) | one-shot-entropies at 320 px, light and dark: the generalized-fidelity equation scrolls with ArrowRight, page width 320, 0 contrast violations ([output](batch-15-evidence/access-final.txt)) |
+| Native screen reader and manual WCAG (#475, observer PASS) | [record](batch-15-accessibility.md): Orca 48.9 native run 0 problems on all ten; manual checks 80 visits, 0 problems, including 36 equation keyboard-scroll checks |
+
+**Stale preview servers.** Astro 7.4 runs `astro preview` in the background, detached, when it detects an AI agent. The audit scripts killed only the process they spawned, so old servers kept running and could answer a later run. Some earlier runs read such an old server; they were withdrawn (see #410 and the [#475 record](batch-15-accessibility.md)). #540 fixed the batch 13 and 14 scripts, and this branch fixes the batch 15 ones, with `--ignore-lock` (a foreground server, as `scripts/browser.test.mjs` already did). The independent, browser and keyboard checks above were rerun after the fix on a fresh build, with no other preview running; each run's server was this branch's build, and none was left running after.
