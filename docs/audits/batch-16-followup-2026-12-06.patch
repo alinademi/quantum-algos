@@ -1,0 +1,277 @@
+diff --git a/docs/references.md b/docs/references.md
+index 0c3b24dc..c79df7ba 100644
+--- a/docs/references.md
++++ b/docs/references.md
+@@ -673,7 +673,7 @@ Rules:
+ | renes-2012-compression | Renes and Renner | 2012 | One-Shot Classical Data Compression With Quantum Side Information and the Distillation of Common Randomness or Secret Keys | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2011.2177589 | arXiv:1008.0452 | https://arxiv.org/abs/1008.0452 | - |
+ | poyatos-1997-qpt | Poyatos, Cirac and Zoller | 1997 | Complete Characterization of a Quantum Process: The Two-Bit Quantum Gate | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.78.390 | arXiv:quant-ph/9611013 | https://arxiv.org/abs/quant-ph/9611013 | arXiv title: "Complete Characterization of a Quantum Process: the Two-Bit Quantum Gate" |
+ | blume-kohout-2017-gst | Blume-Kohout et al. | 2017 | Demonstration of qubit operations below a rigorous fault tolerance threshold with gate set tomography | Nature Communications | Paper | Research | 10.1038/ncomms14485 | arXiv:1605.07674 | https://arxiv.org/abs/1605.07674 | - |
+-| cai-2004-wiretap | Cai, Winter and Yeung | 2004 | Quantum privacy and quantum wiretap channels | Problems of Information Transmission | Paper | Research | 10.1007/s11122-005-0002-x | - | - | No free copy found; cited by name in private-capacity, no link |
++| cai-2004-wiretap | Cai, Winter and Yeung | 2004 | Quantum privacy and quantum wiretap channels | Problems of Information Transmission | Paper | Research | 10.1007/s11122-005-0002-x | - | https://m.mathnet.ru/php/getFT.phtml?jrnid=ppi&option_lang=eng&paperid=148&what=fullt#page=15 | Original Russian text, §5 Theorem 3 Eqs. (24)–(25), PDF p15; Theorem 4 p17. Mobile publisher full text downloaded HTTP 200; desktop route returned 403. English DOI retained. |
+ | smith-2008-private | Smith | 2008 | Private classical capacity with a symmetric side channel and its application to quantum cryptography | Physical Review A | Paper | Research | 10.1103/PhysRevA.78.022306 | arXiv:0705.3838 | https://arxiv.org/abs/0705.3838 | arXiv title: "The private classical capacity with a symmetric side channel and its application to quantum cryptography" ; P=Q for degradable channels (abstract)|
+ | emerson-2005-twirl | Emerson, Alicki and Życzkowski | 2005 | Scalable noise estimation with random unitary operators | Journal of Optics B: Quantum and Semiclassical Optics | Paper | Research | 10.1088/1464-4266/7/10/021 | arXiv:quant-ph/0503243 | https://arxiv.org/abs/quant-ph/0503243 | arXiv title: "Scalable Noise Estimation with Random Unitary Operators" |
+ | magesan-2012-interleaved | Magesan et al. | 2012 | Efficient Measurement of Quantum Gate Error by Interleaved Randomized Benchmarking | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.109.080505 | arXiv:1203.4550 | https://arxiv.org/abs/1203.4550 | - |
+diff --git a/src/content/stops/ea-capacity.mdx b/src/content/stops/ea-capacity.mdx
+index 5f320ec2..b5ac14f0 100644
+--- a/src/content/stops/ea-capacity.mdx
++++ b/src/content/stops/ea-capacity.mdx
+@@ -1,5 +1,5 @@
+ ---
+-description: "Free shared entanglement raises the classical rate of a noisy quantum channel, and the best rate has a simple formula: the largest quantum mutual information."
++description: "Free shared entanglement can raise the classical rate of a noisy quantum channel. Its best rate is the largest quantum mutual information."
+ answer: "The entanglement-assisted classical capacity of a channel is C_E = max over inputs of the quantum mutual information I(A:B) between a reference and the channel output. It is a single-letter formula (Bennett, Shor, Smolin and Thapliyal 2002), and it is never below the unassisted classical capacity."
+ myth:
+   claim: "Free shared entanglement just doubles the bits a channel carries, as in superdense coding."
+@@ -13,13 +13,13 @@ import { mathLab, guess } from '../../lib/sims/ea-capacity.ts';
+ 
+ <Depth level="kid">
+ 
+-A phone line garbles part of what you say, so you can pass only a few bits per call. Now suppose the two friends hold linked magic coins from before. The same garbling line can then carry more bits per call, because the message can sit in how the two coins match each other, and a garbled line still passes part of that match. How much more depends on the line. A perfect quantum line carries twice as much, and so does a line that only loses some coins. A line that scrambles hard can carry more than twice as much. A line that is already an ordinary bit line gets no help at all. The best rate with linked coins also comes from one short rule: how much what comes out tells you about what went in. The usual best rate without coins has no rule that short. The picture breaks in two places. The linked coins are not a second phone line and carry no message. And each call uses up fresh coins, so they must be made and shared beforehand.
++A phone line garbles part of what you say, so you can pass only a few bits per call. Now suppose the two friends hold linked magic coins from before. The same garbling line can sometimes carry more bits per call, because the message can sit in how the two coins match each other, and a garbled line still passes part of that match. How much more depends on the line. A perfect quantum line carries twice as much, and so does a line that only loses some coins. A line that scrambles hard can carry more than twice as much. A line that is already an ordinary bit line gets no help at all. The best rate with linked coins also comes from one short rule: how much what comes out tells you about what went in. The usual best rate without coins has no rule that short. The picture breaks in two places. The linked coins are not a second phone line and carry no message. And the coding trick may consume shared coins, so the resource must be made and shared beforehand.
+ 
+ </Depth>
+ 
+ <Depth level="student">
+ 
+-Alice and Bob may share as many Bell pairs as they like for free, then use a noisy qubit channel many times to send classical bits. The best rate is the entanglement-assisted capacity C_E. Its rule: send half of a pure entangled state through the channel, and keep the other half as a reference. Then C_E is the largest value of I(A:B) = S(A) + S(B) − S(AB), where A is the reference, B the channel output and S is von Neumann entropy in bits. Take a qubit that flips with depolarizing error p = 1/2, meaning the state is replaced by X, Y or Z applied to it with chance p/3 each, and left alone with chance 1 − p. With a maximally mixed input, S(A) = S(B) = 1. The pair A,B ends with eigenvalues 1/2, 1/6, 1/6, 1/6, so S(AB) = 0.5 + 0.5·log₂6 ≈ 1.7925. Then I(A:B) ≈ 0.2075 bits per use. Without entanglement the best rate is about 0.0817, so entanglement helps by a factor of about 2.5. For a perfect qubit channel, S(AB) = 0 and C_E = 2: that is [superdense coding](/learn/superdense/). The limits: the count of entanglement is not charged, so this is the rate with free pairs. Pairs are used up. It is also a many-use limit with vanishing error, not a one-shot code.
++Alice and Bob may share as many Bell pairs as they like for free, then use a noisy qubit channel many times to send classical bits. The best rate is the entanglement-assisted capacity C_E. Its rule: send half of a pure entangled state through the channel, and keep the other half as a reference. Then C_E is the largest value of I(A:B) = S(A) + S(B) − S(AB), where A is the reference, B the channel output and S is von Neumann entropy in bits. Take a qubit that flips with depolarizing error p = 1/2, meaning the state is replaced by X, Y or Z applied to it with chance p/3 each, and left alone with chance 1 − p. With a maximally mixed input, S(A) = S(B) = 1. The pair A,B ends with eigenvalues 1/2, 1/6, 1/6, 1/6, so S(AB) = 0.5 + 0.5·log₂6 ≈ 1.7925. Then I(A:B) ≈ 0.2075 bits per use. Without entanglement the best rate is about 0.0817, so entanglement helps by a factor of about 2.5. For a perfect qubit channel, S(AB) = 0 and C_E = 2: that is [superdense coding](/learn/superdense/). The limits: the count of entanglement is not charged, so this is the rate with free pairs. The optimal rate may require consuming shared entanglement; it is not charged against the channel uses. It is also a many-use limit with vanishing error, not a one-shot code.
+ 
+ </Depth>
+ 
+diff --git a/src/content/stops/entanglement-distillation.mdx b/src/content/stops/entanglement-distillation.mdx
+index cf72744c..84910fe9 100644
+--- a/src/content/stops/entanglement-distillation.mdx
++++ b/src/content/stops/entanglement-distillation.mdx
+@@ -19,13 +19,13 @@ Alice and Bob have many linked coins, but noise has spoiled some links. Unlike c
+ 
+ <Depth level="student">
+ 
+-Distillation uses [LOCC](/learn/locc/): both sides operate on their own qubits, compare classical messages and discard failures. Start with two identical Bell-diagonal pairs with target fraction F=0.75 and the other three Bell states equally likely. A bilateral CNOT and comparison of the target bits passes with probability about 0.7222. The retained source pair then has target fraction about 0.7885. A further twirl restores the equal three error weights without changing its target fraction. This recurrence improves the fraction for 1/2 < F < 1, but costs pairs. Quantum repeaters can combine it with swapping; the model does not include loss or memory.
++Distillation uses [LOCC](/learn/locc/): both sides operate on their own qubits, compare classical messages and discard failures. Start with two independently prepared Bell-diagonal pairs with the same weights with target fraction F=0.75 and the other three Bell states equally likely. A bilateral CNOT and comparison of the target bits passes with probability about 0.7222. The retained source pair then has target fraction about 0.7885. A further twirl restores the equal three error weights without changing its target fraction. This recurrence improves the fraction for 1/2 < F < 1, but costs pairs. Quantum repeaters can combine it with swapping; the model does not include loss or memory.
+ 
+ </Depth>
+ 
+ <Depth level="engineer">
+ 
+-Recurrence is from [Bennett, Brassard, Popescu, Schumacher, Smolin and Wootters (1996)](https://arxiv.org/abs/quant-ph/9511027). [Deutsch et al. (1996)](https://arxiv.org/abs/quant-ph/9604039) give a more efficient variant that also works on states not of Werner form. [Bennett, DiVincenzo, Smolin and Wootters (1996)](https://arxiv.org/abs/quant-ph/9604024) add hashing and other protocols. For independently prepared pairs with Bell weights (F,q,q,q), q=(1−F)/3, label Bell errors by phase a and bit b. Bilateral CNOT maps source error $(a_1,b_1)$ to $(a_1\oplus a_2,b_1)$ and target error to $(a_2,b_1\oplus b_2)$. Keep the source if b₁=b₂, detected by equal computational-basis target outcomes. The pass probability is $P=(F+q)^2+(2q)^2$ and the conditional target fidelity is $F'=(F^2+q^2)/P$. The accepted-pair yield per input pair in one round is P/2. Twirling preserves F′. For F greater than 1/2, recurrence increases F towards 1. The distillable entanglement is $E_D(\rho)=\sup\{r:\text{some LOCC map takes }\rho^{\otimes n}\text{ to }|\Phi^+\rangle\langle\Phi^+|^{\otimes\lfloor rn\rfloor}\text{ with fidelity}\to1\}$. The recurrence yield tends to 0 as the target fidelity tends to 1, since each round discards at least half the pairs. One-way hashing gives $E_D(\rho)\ge1-S(\rho)$ for Bell-diagonal ρ (Bennett, DiVincenzo, Smolin and Wootters 1996, Sec. 3.2.3). [Horodecki et al. (1997)](https://arxiv.org/abs/quant-ph/9607009) prove every entangled two-qubit state is distillable with LOCC. Repeater rate also depends on losses, memory, gates and classical communication.
++Recurrence is from [Bennett, Brassard, Popescu, Schumacher, Smolin and Wootters (1996)](https://arxiv.org/abs/quant-ph/9511027). [Deutsch et al. (1996)](https://arxiv.org/abs/quant-ph/9604039) give a more efficient variant that also works on states not of Werner form. [Bennett, DiVincenzo, Smolin and Wootters (1996)](https://arxiv.org/abs/quant-ph/9604024) add hashing and other protocols. For independently prepared pairs with Bell weights (F,q,q,q), q=(1−F)/3, label Bell errors by phase a and bit b. Bilateral CNOT maps source error $(a_1,b_1)$ to $(a_1\oplus a_2,b_1)$ and target error to $(a_2,b_1\oplus b_2)$. Keep the source if b₁=b₂, detected by equal computational-basis target outcomes. The pass probability is $P=(F+q)^2+(2q)^2$ and the conditional target fidelity is $F'=(F^2+q^2)/P$. The accepted-pair yield per input pair in one round is P/2. Twirling preserves F′. For 1/2 < F < 1, recurrence increases F towards 1. At F=1 the pair is already perfect. The distillable entanglement $E_D(\rho)$ is the supremum of rates r for which LOCC converts $\rho^{\otimes n}$ into $\lfloor rn\rfloor$ Bell pairs with squared fidelity tending to 1 as n tends to infinity. Starting from a fixed imperfect F in (1/2,1), the recurrence-only yield tends to 0 as the target fidelity tends to 1, since each round consumes at least half the pairs. One-way hashing gives $E_D(\rho)\ge1-S(\rho)$ for Bell-diagonal ρ (Bennett, DiVincenzo, Smolin and Wootters 1996, Sec. 3.2.3). [Horodecki et al. (1997)](https://arxiv.org/abs/quant-ph/9607009) prove every entangled two-qubit state is distillable with LOCC. Repeater rate also depends on losses, memory, gates and classical communication.
+ 
+ </Depth>
+ 
+diff --git a/src/content/stops/entanglement-measures.mdx b/src/content/stops/entanglement-measures.mdx
+index 2cdbe3f2..8cb6ce8e 100644
+--- a/src/content/stops/entanglement-measures.mdx
++++ b/src/content/stops/entanglement-measures.mdx
+@@ -1,6 +1,6 @@
+ ---
+ description: "Compare five ways to quantify entanglement in pure and mixed states, including what each measure can and cannot tell you."
+-answer: "Entanglement measures are nonnegative numbers that vanish on separable states and do not increase under local operations and classical communication (LOCC). Pure bipartite states have an entropy of entanglement. Concurrence is used for two qubits, negativity uses the partial transpose, distillable entanglement counts extractable Bell pairs, and squashed entanglement optimizes conditional correlations over extensions."
++answer: "Entanglement measures are nonnegative numbers that vanish on separable states and do not increase under deterministic local operations and classical communication (LOCC). Pure bipartite states have an entropy of entanglement. Concurrence is used for two qubits, negativity uses the partial transpose, distillable entanglement counts extractable Bell pairs, and squashed entanglement optimizes conditional correlations over extensions."
+ myth:
+   claim: "The entropy of either qubit measures entanglement even when the pair is mixed."
+   truth: "The maximally mixed two-qubit state I/4 has one bit of entropy in each qubit but no entanglement. Mixed states require measures that distinguish entanglement from ordinary uncertainty."
+@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/entanglement-measures.ts';
+ 
+ <Depth level="kid">
+ 
+-Imagine two people sharing sets of puzzle pieces. They want to know how much of their shared collection is truly linked in a special quantum way, rather than just containing matching pictures from the same factory. A genuine entanglement score is zero for unlinked states and cannot increase by working separately and exchanging ordinary messages. One number is not enough to answer every question.
++Imagine two people sharing sets of puzzle pieces. They want to know how much of their shared collection is truly linked in a special quantum way, rather than just containing matching pictures from the same factory. A genuine entanglement score is zero for unlinked states and cannot increase if all outcomes are kept and the operation is deterministic. A chosen successful outcome can have a higher score, at the cost of failed outcomes. One number is not enough to answer every question.
+ 
+ If the whole pair is in one exact quantum state, the uncertainty in one part counts how strongly the two are linked. A perfectly linked pair counts as one Bell pair. Concurrence is another score for two qubits, going from zero for an unlinked pair to one for a perfectly linked pair. Negativity uses a mathematical test: it counts how far below zero some numbers go when we swap the row and column indices for just one part.
+ 
+@@ -27,14 +27,14 @@ For a Bell pair, the first score is one, concurrence is one and negativity is on
+ 
+ [Entropy of entanglement](/learn/von-neumann-entropy/) works for a pure pair: the von Neumann entropy of either reduced density matrix, in ebits. For $\sqrt{p}|00\rangle+\sqrt{1-p}|11\rangle$ it is the binary entropy $h_2(p)=-p\log_2 p-(1-p)\log_2(1-p)$, where zero terms are omitted. It is zero for a product and one ebit at p = 1/2. For mixed pairs a shared classical mixture can create local entropy with no entanglement.
+ 
+-An entanglement measure is zero on [separable states](/learn/separability/) and cannot increase under [local operations and classical communication (LOCC)](/learn/locc/). Here are four other measures:
++An entanglement measure is zero on [separable states](/learn/separability/) and cannot increase under deterministic [local operations and classical communication (LOCC)](/learn/locc/). For example, a local filter can turn a pure pair with Schmidt weights 0.9 and 0.1 into a Bell pair with probability 0.2. The successful outcome has more entanglement, but the average pure-state entropy does not increase. Here are four other measures:
+ 
+ - Concurrence C is a score from 0 to 1 for two qubits. For the pure pair above, $C=2\sqrt{p(1-p)}$. For an arbitrary mixed two-qubit state it is calculated using a spin-flipped copy of its density matrix. Zero means separable.
+ - Negativity measures the total magnitude of negative eigenvalues of the partial transpose. A positive value proves entanglement. For two qubits, zero also proves separability; in higher dimensions that converse can fail.
+ - Distillable entanglement is the best long-run yield of near-perfect Bell pairs per copy using local operations and ordinary messages. One Bell pair per copy gives one ebit.
+ - Squashed entanglement is half the smallest conditional quantum mutual information between the parties, when we allow any extra quantum system that extends their shared state. It upper-bounds the distillable yield and equals the local entropy on pure pairs.
+ 
+-For an ideal Bell pair, C = 1 and negativity is 1/2; entropy of entanglement, distillable entanglement and squashed entanglement are all one ebit. In the Bell-plus-white-noise family of the lab, a Bell fraction of 1/2 gives C = 1/4 and negativity = 1/8. At Bell fraction 1/4 both are zero even though either half has entropy one bit. The lab also gives entanglement of formation, a minimum average pure-state entanglement. Every entangled two-qubit state can be distilled at a positive rate, so its squashed entanglement is positive too. The lab does not solve the general mixed-state distillation and squashed optimizations.
++For an ideal Bell pair, C = 1 and negativity is 1/2; entropy of entanglement, distillable entanglement and squashed entanglement are all one ebit. In the Bell-plus-white-noise family of the lab, a Bell mixture weight of 1/2 gives C = 1/4 and negativity = 1/8. The target Bell fidelity is 5/8, not 1/2. At mixture weight 1/4 both are zero even though either half has entropy one bit. The lab also gives entanglement of formation, a minimum average pure-state entanglement. Every entangled two-qubit state can be distilled at a positive rate, so its squashed entanglement is positive too. The lab does not solve the general mixed-state distillation and squashed optimizations.
+ 
+ </Depth>
+ 
+@@ -81,7 +81,7 @@ $$
+ 
+ Strong subadditivity makes this nonnegative. The infimum is over quantum extensions, not merely classical labels for an ensemble. One has $E_D\le E_{\mathrm{sq}}\le E_F$; these measures are not generally equal for mixed states. On pure bipartite states $E_D=E_{\mathrm{sq}}=E_F=E$. For separable states all three vanish. See Plenio and Virmani for the general mixed-state measures and LOCC.
+ 
+-For the lab's mixed family $\rho(x)=x|\Phi^+\rangle\langle\Phi^+|+(1-x)I/4$, $0\le x\le1$, the Bell-basis eigenvalues are $(1+3x)/4$ once and $(1-x)/4$ three times. Spin flip leaves the Bell-diagonal state unchanged; therefore $C=\max(0,(3x-1)/2)$. The partial transpose has eigenvalues $(1+x)/4$ three times and $(1-3x)/4$ once, giving $\mathcal N=\max(0,(3x-1)/4)$. These two formulas, and the pure Schmidt formulas $C=2\sqrt{p(1-p)}$ and $\mathcal N=\sqrt{p(1-p)}$, are special to these families. In both families $\mathcal N=C/2$; do not use that equality for an arbitrary mixed state. The mixed family is separable for $x\le1/3$. For $x>1/3$, both distillable and squashed entanglement are positive, using the two-qubit distillability theorem and the upper-bound relation above. The lab reports their exact values for pure or separable states and reports positivity without computing their exact rates for other mixed states.
++For the lab's mixed family $\rho(x)=x|\Phi^+\rangle\langle\Phi^+|+(1-x)I/4$, $0\le x\le1$, the target Bell fidelity is $(1+3x)/4$, not x. The Bell-basis eigenvalues are $(1+3x)/4$ once and $(1-x)/4$ three times. Spin flip leaves the Bell-diagonal state unchanged; therefore $C=\max(0,(3x-1)/2)$. The partial transpose has eigenvalues $(1+x)/4$ three times and $(1-3x)/4$ once, giving $\mathcal N=\max(0,(3x-1)/4)$. These two formulas, and the pure Schmidt formulas $C=2\sqrt{p(1-p)}$ and $\mathcal N=\sqrt{p(1-p)}$, are special to these families. In both families $\mathcal N=C/2$; do not use that equality for an arbitrary mixed state. The mixed family is separable for $x\le1/3$. For $x>1/3$, both distillable and squashed entanglement are positive, using the two-qubit distillability theorem and the upper-bound relation above. The lab reports their exact values for pure or separable states and reports positivity without computing their exact rates for other mixed states.
+ 
+ </Depth>
+ 
+diff --git a/src/content/stops/private-capacity.mdx b/src/content/stops/private-capacity.mdx
+index 404553a2..1b377952 100644
+--- a/src/content/stops/private-capacity.mdx
++++ b/src/content/stops/private-capacity.mdx
+@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/private-capacity.ts';
+ 
+ <Depth level="kid">
+ 
+-Alice needs to send secret messages through a courier whose lost envelopes go to a spy. Bob needs to read the whole message and the spy should learn almost nothing. Codes can exploit the difference between what Bob and the spy receive. They may provide a secret key too. Letting Bob send public replies is a different game with different possible rates. Real quantum key lines have limits too: a lossy line caps how many secret bits each sent pulse can give. The picture breaks in two places: a quantum channel can carry fragile superpositions, not just letters, and the "spy" is the whole environment, which may hold everything Bob misses.
++Alice needs to send secret messages through a courier whose lost envelopes go to a spy. Bob needs to read the whole message and the spy should learn almost nothing. Codes can exploit the difference between what Bob and the spy receive. They may provide a secret key too. Letting Bob send public replies is a different game with different possible rates. Real quantum key lines have limits too: a lossy line caps how many secret bits each sent light mode can give. A pulse carrying several modes counts as several uses. The picture breaks in two places: a quantum channel can carry fragile superpositions, not just letters, and the "spy" is the whole environment, which may hold everything Bob misses.
+ 
+ </Depth>
+ 
+@@ -31,7 +31,7 @@ $$
+ P(\mathcal N)=\lim_{n\to\infty}\frac1n\max_{\{p_x,\rho_x\}}[I(X:B^n)-I(X:E^n)].
+ $$
+ 
+-The inputs can be mixed codewords across n uses, X is a classical label and the mutual informations refer to the channel outputs. The unassisted code has asymptotically vanishing decoding error and privacy leakage, no preshared secret key or entanglement. P is also the best secret-key rate when only forward public communication is allowed, not unrestricted interactive discussion. See [Wilde §23.2](https://arxiv.org/pdf/1106.1445v8#page=642). Q≤P≤C since faithful quantum transmission permits private bits and private transmission permits ordinary bits. For the qubit erasure channel ([Bennett, DiVincenzo and Smolin 1997](https://arxiv.org/abs/quant-ph/9701015)) with e≤1/2 it is degradable, so P=Q=1−2e ([Smith 2008](https://arxiv.org/abs/0705.3838): P=Q for every degradable channel), and e≥1/2 is antidegradable with P=Q=0. Alice's equiprobable orthogonal encoding has I(X:B)=1−e and I(X:E)=e; a negative difference is not a negative capacity. With two-way authenticated public discussion Alice and Bob can keep the independently flagged successful positions, producing secret bits at rate 1−e. This is not the unassisted capacity formula. For the erasure channel 1−e is the two-way capacity ([Bennett, DiVincenzo and Smolin 1997](https://arxiv.org/abs/quant-ph/9701015) for quantum, [Pirandola et al. 2017](https://arxiv.org/abs/1510.08863) for key). Two-way limits also bound QKD over a lossy link. For a pure-loss optical channel with transmissivity η (fraction of light that arrives), the two-way key capacity is −log₂(1−η), about 1.44η bits per use at high loss, and no repeaterless protocol beats it (proven; Pirandola et al. 2017).
++The inputs can be mixed codewords across n uses, X is a classical label and the mutual informations refer to the channel outputs. The unassisted code has asymptotically vanishing decoding error and privacy leakage, no preshared secret key or entanglement. P is also the best secret-key rate when only forward public communication is allowed, not unrestricted interactive discussion. See [Wilde §23.2](https://arxiv.org/pdf/1106.1445v8#page=642). Q≤P≤C since faithful quantum transmission permits private bits and private transmission permits ordinary bits. For the qubit erasure channel ([Bennett, DiVincenzo and Smolin 1997](https://arxiv.org/abs/quant-ph/9701015)) with e≤1/2 it is degradable, so P=Q=1−2e ([Smith 2008](https://arxiv.org/abs/0705.3838): P=Q for every degradable channel), and e≥1/2 is antidegradable with P=Q=0. Alice's equiprobable orthogonal encoding has I(X:B)=1−e and I(X:E)=e; a negative difference is not a negative capacity. With two-way authenticated public discussion Alice and Bob can keep the independently flagged successful positions, producing secret bits at rate 1−e. This is not the unassisted capacity formula. For the erasure channel 1−e is the two-way capacity ([Bennett, DiVincenzo and Smolin 1997](https://arxiv.org/abs/quant-ph/9701015) for quantum, [Pirandola et al. 2017](https://arxiv.org/abs/1510.08863) for key). Two-way limits also bound QKD over a lossy link. For a memoryless single-mode pure-loss optical channel with transmissivity η (fraction of light that arrives), the two-way key capacity with unlimited authenticated public communication and no energy constraint is −log₂(1−η), about 1.44η bits per optical mode at high loss. No repeaterless protocol on this model beats the bound (Pirandola et al. 2017). A pulse carrying several independent modes is several channel uses.
+ 
+ </Depth>
+ 
+diff --git a/src/content/stops/random-access-codes.mdx b/src/content/stops/random-access-codes.mdx
+index ff45bb41..399f27fa 100644
+--- a/src/content/stops/random-access-codes.mdx
++++ b/src/content/stops/random-access-codes.mdx
+@@ -1,9 +1,9 @@
+ ---
+ description: "See how two bits can be encoded into one qubit so either chosen bit can be read with good odds."
+-answer: "A quantum random access code encodes n classical bits into m qubits so a receiver can recover any one requested bit with specified success probability. A 2-to-1 code achieves cos²(π/8)≈0.854, exceeding the classical one-bit average bound of 3/4."
++answer: "A quantum random access code encodes n classical bits into m qubits so a receiver can recover any one requested bit with specified success probability. Without pre-shared entanglement, a 2-to-1 code achieves cos²(π/8)≈0.854, exceeding the classical one-bit average bound of 3/4."
+ myth:
+   claim: "A qubit has infinitely many states, so one qubit can store many bits and return any one of them on request."
+-  truth: "The receiver gets one chosen bit, and only with some probability p. Nayak's bound needs at least (1−h₂(p))n qubits for n bits. One qubit holds 2 bits at p≈0.854, 3 bits at p≈0.789, and no 4-bit code beats p=1/2 for every input and every index when Alice and Bob share no randomness (Hayashi et al. 2006). With shared randomness, codes with p>1/2 exist for every n (Ambainis, Leung, Mančinska and Ozols 2008)."
++  truth: "The receiver gets one chosen bit, and only with some probability p. For n uniform bits, an unassisted code with success at least p≥1/2 for each index needs at least (1−h₂(p))n qubits by Nayak's bound. One qubit holds 2 bits at p≈0.854, 3 bits at p≈0.789, and no 4-bit code beats p=1/2 for every input and every index when Alice and Bob share neither randomness nor entanglement (Hayashi et al. 2006). With shared randomness, codes with p>1/2 exist for every n (Ambainis, Leung, Mančinska and Ozols 2008)."
+ ---
+ import Depth from '../../components/stop/Depth.astro';
+ import Lab from '../../components/stop/Lab.astro';
+@@ -13,13 +13,13 @@ import { mathLab, guess } from '../../lib/sims/random-access-codes.ts';
+ 
+ <Depth level="kid">
+ 
+-Put two answers onto one quantum coin. Point it halfway between two reading directions, with a sign for each answer. The reader chooses which answer to ask about. Over many questions about random answers, the coin gets about 85 right in 100, while one ordinary bit gets at most 75 in 100. You still cannot read both answers perfectly. There is a limit to how much this trick can pack.
++Put two answers onto one quantum coin. Point it halfway between two reading directions, with a sign for each answer. The reader chooses which answer to ask about. Over many questions about random answers, the coin gets about 85 right in 100, while one ordinary bit gets at most 75 in 100 if they have no quantum link shared in advance. You still cannot read both answers perfectly. There is a limit to how much this trick can pack.
+ 
+ </Depth>
+ 
+ <Depth level="student">
+ 
+-For two uniform bits a,b, encode a pure qubit with Bloch vector x=(−1)^a/√2, z=(−1)^b/√2 and y=0. Measure X to guess a or Z to guess b, mapping eigenvalue +1 to 0. Either succeeds with probability (1+1/√2)/2≈0.854 (Ambainis, Nayak, Ta-Shma and Vazirani 1999). One classical bit has best average success 3/4 for uniformly chosen input and requested index, without pre-shared entanglement (shared randomness cannot improve the average). For three bits use the Bloch vector (±1,±1,±1)/√3 and measure X, Y or Z: each index succeeds with p=(1+1/√3)/2≈0.789, against 3/4 for one classical bit. For four bits, with no shared randomness, no one-qubit code has p>1/2 for every input and index ([Hayashi et al. 2006](https://arxiv.org/abs/quant-ph/0604061)). With shared randomness, one-qubit codes with p>1/2 exist for every n ([Ambainis, Leung, Mančinska and Ozols 2008](https://arxiv.org/abs/0810.2937)). For n uniform bits and success p≥1/2 for each index, Nayak's bound requires at least (1−h₂(p))n qubits.
++For two uniform bits a,b, encode a pure qubit with Bloch vector x=(−1)^a/√2, z=(−1)^b/√2 and y=0. Measure X to guess a or Z to guess b, mapping eigenvalue +1 to 0. Either succeeds with probability (1+1/√2)/2≈0.854 (Ambainis, Nayak, Ta-Shma and Vazirani 1999). One classical bit has best average success 3/4 for uniformly chosen input and requested index, without pre-shared entanglement (shared randomness cannot improve the average). For three bits use the Bloch vector (±1,±1,±1)/√3 and measure X, Y or Z: each index succeeds with p=(1+1/√3)/2≈0.789, against 3/4 for one classical bit. For four bits, with neither shared randomness nor shared entanglement, no one-qubit code has p>1/2 for every input and index ([Hayashi et al. 2006](https://arxiv.org/abs/quant-ph/0604061)). With shared randomness, one-qubit codes with p>1/2 exist for every n ([Ambainis, Leung, Mančinska and Ozols 2008](https://arxiv.org/abs/0810.2937)). For n uniform bits and unassisted success at least p≥1/2 for each index, Nayak's bound requires at least (1−h₂(p))n qubits.
+ 
+ </Depth>
+ 
+@@ -31,11 +31,11 @@ $$
+ \rho_{ab}=(I+(-1)^aX/\sqrt2+(-1)^bZ/\sqrt2)/2.
+ $$
+ 
+-Their Bloch vector has norm 1, hence each is pure. The Born probability of the desired sign in either basis is $p=(1+1/\sqrt2)/2=\cos^2(\pi/8)$. [Ambainis, Nayak, Ta-Shma and Vazirani (1999)](https://arxiv.org/abs/quant-ph/9804043) gave this code. The 3-to-1 code puts the Bloch vector $(\pm1,\pm1,\pm1)/\sqrt3$ on a cube vertex, measures X, Y or Z, and gets $p=(1+1/\sqrt3)/2\approx0.789$ ([Hayashi et al. 2006](https://arxiv.org/abs/quant-ph/0604061) credit Chuang). The same paper proves that no (4,1) code with $p>1/2$ for every input and index exists, even with general POVM decoding, when the parties share no randomness. With shared randomness, $(n,1,p)$ codes with $p>1/2$ exist for every $n$ ([Ambainis, Leung, Mančinska and Ozols 2008](https://arxiv.org/abs/0810.2937)). A classical 2-to-1 code partitions four inputs into two messages; choosing a best decoded bit for each message and index gives at most six correct input-index cases out of eight. Sending just one bit attains this uniform average; shared randomness symmetrizes the success. [Nayak (1999)](https://arxiv.org/abs/quant-ph/9904093v3) proves $m\ge (1-h_2(p))n$ when each index has success at least p on uniform inputs and the m-qubit encoding is unassisted. See [de Wolf §15.2](https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=141). The bound applies to recovering a selected bit, not jointly retrieving all n bits. The lab shows outcomes for the symmetric two-bit code and one-bit strategy that stores only a.
++Their Bloch vector has norm 1, hence each is pure. The Born probability of the desired sign in either basis is $p=(1+1/\sqrt2)/2=\cos^2(\pi/8)$. [Ambainis, Nayak, Ta-Shma and Vazirani (1999)](https://arxiv.org/abs/quant-ph/9804043) gave this code. The 3-to-1 code puts the Bloch vector $(\pm1,\pm1,\pm1)/\sqrt3$ on a cube vertex, measures X, Y or Z, and gets $p=(1+1/\sqrt3)/2\approx0.789$ ([Hayashi et al. 2006](https://arxiv.org/abs/quant-ph/0604061) credit Chuang). The same paper proves that no (4,1) code with $p>1/2$ for every input and index exists, even with general POVM decoding, when the parties share neither randomness nor entanglement. With shared randomness, $(n,1,p)$ codes with $p>1/2$ exist for every $n$ ([Ambainis, Leung, Mančinska and Ozols 2008](https://arxiv.org/abs/0810.2937)). An unassisted classical 2-to-1 code partitions four inputs into two messages; choosing a best decoded bit for each message and index gives at most six correct input-index cases out of eight. Sending just one bit attains this uniform average; shared randomness symmetrizes the success. [Nayak (1999)](https://arxiv.org/abs/quant-ph/9904093v3) proves $m\ge (1-h_2(p))n$ when each index has success at least p≥1/2 on uniform inputs and the m-qubit encoding is unassisted. See [de Wolf §15.2](https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=141). The bound applies to recovering a selected bit, not jointly retrieving all n bits. The lab shows outcomes for the symmetric two-bit code and one-bit strategy that stores only a.
+ 
+ </Depth>
+ 
+-<Lab title="Ask for one of two bits" intro="Choose the input and requested bit; compare the quantum readout with a classical strategy." model="Ideal probabilities" notShown="One fixed quantum code and one classical encoding (store a, guess b uniformly), no shots or decoding both bits.">
++<Lab title="Ask for one of two bits" intro="Choose the input and requested bit; compare the quantum readout with a classical strategy." model="Ideal probabilities" notShown="One fixed quantum code and one unassisted classical encoding (store a, guess b uniformly), no shots or decoding both bits.">
+   <Guess {...guess} />
+   <MathLab id="random-access-codes" lab={mathLab} />
+ </Lab>
+diff --git a/src/content/stops/superactivation.mdx b/src/content/stops/superactivation.mdx
+index ffac375a..240a806c 100644
+--- a/src/content/stops/superactivation.mdx
++++ b/src/content/stops/superactivation.mdx
+@@ -19,7 +19,7 @@ Two broken bridges each carry nothing across a river. Put them side by side and,
+ 
+ <Depth level="student">
+ 
+-The quantum capacity Q of a channel is the number of qubits per use it can carry with vanishing error. For ordinary channels capacities add: two channels used side by side carry the sum. Smith and Yard found, in 2008, that quantum capacity does not add. They found two channels with Q = 0 whose pair has Q above 0. This is called superactivation.
++The quantum capacity Q of a channel is the number of qubits per use it can carry with vanishing error. For independent memoryless classical stochastic channels, capacities add: two channels used side by side carry the sum. Classical capacity of quantum channels need not have this property, as Hastings showed. Smith and Yard found, in 2008, that quantum capacity does not add. They found two channels with Q = 0 whose pair has Q above 0. This is called superactivation.
+ 
+ The two channels fail in different ways. A_e is the 50% erasure channel on four levels: the input arrives half of the time, and otherwise Bob gets a flag saying "erased". What Bob gets and what the environment gets play symmetric roles, so any capacity would let both of them hold a copy of the same quantum state. No-cloning forbids that, so Q = 0. N_H is a four-level "private Horodecki" channel. Any entanglement it leaves between the receiver and a reference is PPT, so it cannot be distilled into Bell pairs, so Q = 0, although it can send secret bits.
+ 
+@@ -31,7 +31,7 @@ The lab compares one use of each, with a fixed input, using coherent information
+ 
+ Define $Q(\mathcal N)=\lim_{n\to\infty}\tfrac1n\max_\rho I_c(\rho,\mathcal N^{\otimes n})$, with $I_c=S(\text{output})-S(\text{environment})$ (see [Quantum capacity](/learn/quantum-capacity/)). Additivity would mean $Q(\mathcal N_1\otimes\mathcal N_2)=Q(\mathcal N_1)+Q(\mathcal N_2)$. [Smith and Yard (2008)](https://arxiv.org/abs/0807.4935) showed it fails: there are channels with $Q(\mathcal N_1)=Q(\mathcal N_2)=0$ and $Q(\mathcal N_1\otimes\mathcal N_2)>0$.
+ 
+-The two channels. A_e is a symmetric channel: the output and the environment receive the same state, so $Q=0$. N_H is a private Horodecki channel: its Choi state is PPT across the reference and output, so the channel is completely copositive. For any reference R and joint input state, the reference-output state is PPT across R:B, even across multiple uses. It cannot distribute distillable entanglement, hence $Q=0$, yet its private capacity is above 0. The key relation of the paper is $\tfrac12 P(\mathcal N)\le Q_A(\mathcal N)=Q(\mathcal N\otimes\mathcal A)$, where P is the private capacity, $Q_A$ the capacity assisted by symmetric channels of [Smith, Smolin and Winter (2008)](https://arxiv.org/abs/quant-ph/0607039) and $\mathcal A$ a symmetric channel of unbounded dimension. A finite example: for an ensemble $\{p_x,\rho_x\}$, the 50% erasure channel with input dimension equal to the sum of the ranks, and a mixed input $\rho_{AC}$ obtained by tracing out X from a pure ensemble purification on XAC, their Theorem gives
++The two channels. A_e is a symmetric channel: the output and the environment receive the same state, so $Q=0$. N_H is a private Horodecki channel: its Choi state is PPT across the reference and output, so the channel is completely copositive. For any reference R and joint input state, the reference-output state is PPT across R:B, even across multiple uses. It cannot distribute distillable entanglement, hence $Q=0$, yet its private capacity is above 0. The key relation of the paper is $\tfrac12 P(\mathcal N)\le Q_A(\mathcal N)$, where P is the private capacity, $Q_A$ the capacity assisted by symmetric channels of [Smith, Smolin and Winter (2008)](https://arxiv.org/abs/quant-ph/0607039) defined as the supremum of $Q(\mathcal N\otimes\mathcal A)$ over finite-dimensional symmetric helper channels $\mathcal A$. A finite example: for an ensemble $\{p_x,\rho_x\}$, the 50% erasure channel with input dimension equal to the sum of the ranks, and a mixed input $\rho_{AC}$ obtained by tracing out X from $|\psi\rangle_{XAC}=\sum_x\sqrt{p_x}|x\rangle_X|\psi_x\rangle_{AC}$. Here each $|\psi_x\rangle$ purifies $\rho_x$, with mutually orthogonal supports on C for different x. For this choice, their Theorem gives
+ 
+ $$
+ I_c(\mathcal N\otimes\mathcal A_e,\rho_{AC})=\tfrac12\,[\,I(X\!:\!B)-I(X\!:\!E)\,].
+diff --git a/src/lib/sims/entanglement-measures.test.ts b/src/lib/sims/entanglement-measures.test.ts
+index 3636ab6d..c8d13085 100644
+--- a/src/lib/sims/entanglement-measures.test.ts
++++ b/src/lib/sims/entanglement-measures.test.ts
+@@ -75,3 +75,12 @@ test('product, Bell, partial entanglement and PPT boundary; bounds are not claim
+   assert.throws(()=>measureStudy('pure',-1));assert.throws(()=>measureStudy('white',NaN));
+   assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),p:'2'}));
+ });
++
++test('the mixture weight is not the target Bell fidelity',()=>{
++  assert.match(mathLab.controls[1].label,/Bell mixture weight/);
++  assert.doesNotMatch(guess.why,/Bell fraction/);
++  // Direct overlap with the target Bell ket is 5/8, not the weight 1/2.
++  const phi=bell[0],rho=outer(phi).map((row,i)=>row.map((z,j)=>c(z.re/2+(i===j?1/8:0))));
++  close(inner(phi,matVec(rho,phi)).re,5/8);
++  close(measureStudy('white',.5).negativity,1/8);
++});
+diff --git a/src/lib/sims/entanglement-measures.ts b/src/lib/sims/entanglement-measures.ts
+index bd263c65..1fe8a877 100644
+--- a/src/lib/sims/entanglement-measures.ts
++++ b/src/lib/sims/entanglement-measures.ts
+@@ -26,7 +26,7 @@ export const mathLab:MathLab={
+   controls:[
+     {key:'family',label:'Two-qubit state family',initial:'white',options:[
+       {value:'pure',label:'Pure Schmidt pair'},{value:'white',label:'Bell pair plus white noise'}]},
+-    {key:'p',label:'Schmidt population or Bell fraction',initial:'0.25',options:weights},
++    {key:'p',label:'Schmidt population or Bell mixture weight',initial:'0.25',options:weights},
+   ],
+   run: v=>{
+     const p=v.p==='third'?1/3:Number(v.p);
+@@ -50,5 +50,5 @@ const answer=runMathLab(mathLab,defaults(mathLab)).find(r=>r.label==='Entangled?
+ export const guess=makeGuess({
+   question:'The starting Bell-plus-noise state has one bit of entropy in each half. Is it entangled?',
+   choices,answer:choices.findIndex(x=>x===answer),
+-  why:'At Bell fraction 1/4 the state is separable, even with one bit of local entropy. Increasing the Bell fraction past 1/3 makes the negativity and concurrence positive.',
++  why:'At Bell mixture weight 1/4 the state is separable, even with one bit of local entropy. Increasing the weight past 1/3 (target Bell fidelity past 1/2) makes the negativity and concurrence positive.',
+ });
+diff --git a/src/lib/sims/random-access-codes.test.ts b/src/lib/sims/random-access-codes.test.ts
+index 96d6c5a5..b42fe5fe 100644
+--- a/src/lib/sims/random-access-codes.test.ts
++++ b/src/lib/sims/random-access-codes.test.ts
+@@ -36,7 +36,7 @@ test('exhaustive deterministic classical encoders and decoders give uniform opti
+    best=Math.max(best,right/8);
+  }
+  assert.equal(best,.75);
+- for(const v of all())close(+out(v)['Optimal classical uniform average'],best);
++ for(const v of all())close(+out(v)['Optimal unassisted classical uniform average'],best);
+ });
+ 
+ test('3-to-1 code: Bloch vectors (±1,±1,±1)/√3 read by X, Y or Z give (1+1/√3)/2; classical 3-to-1 optimum is 3/4',()=>{
+@@ -57,3 +57,9 @@ test('3-to-1 code: Bloch vectors (±1,±1,±1)/√3 read by X, Y or Z give (1+1/
+  }
+  assert.equal(best,.75);
+ });
++
++test('classical benchmark and Guess identify the unassisted resource model',()=>{
++  assert.match(guess.question,/without pre-shared entanglement/i);
++  assert.match(guess.why,/unassisted/i);
++  assert.ok(runMathLab(mathLab,defaults(mathLab)).some(r=>r.label==='Optimal unassisted classical uniform average'));
++});
+diff --git a/src/lib/sims/random-access-codes.ts b/src/lib/sims/random-access-codes.ts
+index e4c2cbb4..ada7563a 100644
+--- a/src/lib/sims/random-access-codes.ts
++++ b/src/lib/sims/random-access-codes.ts
+@@ -8,12 +8,12 @@ export const mathLab:MathLab={
+     {key:"ask",label:"Requested bit",initial:"b",options:[{"value": "a", "label": "a"}, {"value": "b", "label": "b"}]}],
+   run:v=>{
+ const a=+v.ab[0],b=+v.ab[1],x=(1-2*a)/Math.SQRT2,z=(1-2*b)/Math.SQRT2,bit=v.ask==='a'?a:b,m=v.ask==='a'?x:z,p0=(1+m)/2,p=bit===0?p0:1-p0;
+-    return [row('Encoded Bloch vector (x,y,z)',[x,0,z].map(fmt).join(', ')),row('Measurement basis',v.ask==='a'?'X':'Z'),row('Probability of guessed bit 0',fmt(p0)),row('Quantum correct probability',fmt(p)),row('Classical correct probability (stores a)',v.ask==='a'?1:.5),row('Optimal classical uniform average',.75),row('Precision','Rounded to nine decimal places.')];
++    return [row('Encoded Bloch vector (x,y,z)',[x,0,z].map(fmt).join(', ')),row('Measurement basis',v.ask==='a'?'X':'Z'),row('Probability of guessed bit 0',fmt(p0)),row('Quantum correct probability',fmt(p)),row('Classical correct probability (stores a)',v.ask==='a'?1:.5),row('Optimal unassisted classical uniform average',.75),row('Precision','Rounded to nine decimal places.')];
+   },
+ };
+ const choices=["Yes", "No"] as const;
+ const starting=runMathLab(mathLab,defaults(mathLab));
+ export const guess=makeGuess({
+-  question:"Can the quantum code beat the best classical average success of 3/4?",choices,answer:+starting.find(r=>r.label==='Quantum correct probability')!.value>.75?0:1,
+-  why:"At any input and requested index the quantum probability is about 0.854. The optimal classical uniform average is 0.75.",
++  question:"Without pre-shared entanglement, can the quantum code beat the best classical average success of 3/4?",choices,answer:+starting.find(r=>r.label==='Quantum correct probability')!.value>.75?0:1,
++  why:"At any input and requested index the quantum probability is about 0.854. The optimal unassisted classical uniform average is 0.75.",
+ });
