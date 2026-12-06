@@ -30,3 +30,11 @@ Every ledger row above was read again against the candidate lesson, simulator an
 **Sources.** All references this lesson uses are in the [batch 15 source manifest](../batch-15-sources.md) (tomamichel-2016-finite, khatri-2020-principles, audenaert-2007-chernoff, nussbaum-2009-chernoff, ogawa-2000-stein): fetched logged out, HTTP 200, version, SHA-256, license and the locations checked. The full `--links` replay is recorded under [#523](../reference-links-523.md); none of its 5 environment-blocked links is used by this lesson.
 
 **Gates on the candidate** (details in the [batch 15 index](../batch-15.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#475).
+
+## Follow-up after the observer review (Claude, 2026-12-06)
+
+The observer (Fable sub-agent, #42) passed this lesson with one **P3**, `src/content/stops/hypothesis-testing.mdx:16`: the kid sentence did not say what each long-run limit measures. Repair: #541 commit `42baaaf`, with the observer's wording, merged to `main` in `fa02fc7`. Kid wording only; every ledger row stands.
+
+New candidate: `main` at `fa02fc7`. Verdict unchanged: **PASS**.
+
+**Gates** on `42baaaf`, the #541 candidate, whose lessons, simulators and components match `fa02fc7` exactly (empty `git diff` on the three lesson files, `src/lib` and `src/components`): npm test 3277 pass, 0 fail; build 345 pages; offline reference check 912 sources, 1693 lesson links, 0 problems; batch 15 browser check 80 runs (10 lessons, 320/390/768/1280 px, light and dark), 0 axe violations, 0 problems; Orca 48.9 on the three lessons #541 changed, 280/280 words heard and 20/20 formulas; manual keyboard and contrast pass, 24 visits, 0 problems. Results: [#541 comment](https://github.com/alinademi/quantum-algos/issues/541#issuecomment-7450639698). CI `gate` and `check` on `fa02fc7`: green.
