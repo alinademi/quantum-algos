@@ -1,9 +1,9 @@
 ---
-description: "n qubits need 2ⁿ amplitudes, one per bit string. Learn to write their state, and which bit belongs to which qubit."
-answer: "A pure state of n qubits is a list of 2ⁿ amplitudes, one for each string of n bits: 00, 01, 10 and 11 for two qubits. Measuring all of them in the standard way gives one string, with probability |amplitude|²."
+description: "A full pure-state vector for n qubits has 2ⁿ amplitudes, one per bit string. Learn what they mean and which bit belongs to each qubit."
+answer: "A full pure-state vector of n qubits has 2ⁿ amplitudes, one for each string of n bits: 00, 01, 10 and 11 for two qubits. A standard basis measurement gives one string, with probability |amplitude|². A mixed state is not one such vector."
 myth:
   claim: "50 qubits hold 2⁵⁰ numbers, so a quantum computer reads them all at once."
-  truth: "Writing down a general 50-qubit state takes 2⁵⁰ amplitudes, but measuring the 50 qubits gives just one string of 50 bits. The amplitudes are not read out; they set the odds."
+  truth: "A full pure-state vector for 50 qubits has 2⁵⁰ amplitude slots, but measuring the qubits in the standard basis gives just one string of 50 bits. Some pure states have shorter descriptions. The amplitudes set the odds; they are not read out."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
@@ -14,44 +14,46 @@ import QubitRegister from '../../components/tools/QubitRegister.astro';
 <Depth level="kid">
 Three coins can land in 8 patterns, from heads-heads-heads to tails-tails-tails. Add a fourth coin and there are 16. Each new coin doubles the count.
 
-Qubits have patterns too: 000, 001, 010 and so on, up to 111 for three qubits. In general, to describe three qubits you need 8 numbers called amplitudes, one for each pattern. Measure the qubits and you get just one pattern. The amplitudes set the odds.
+Qubits have patterns too: 000, 001, 010 and so on, up to 111 for three qubits. For a pure quantum state, the full list has 8 numbers called amplitudes, one for each pattern. Measure in the usual 0 and 1 basis and you get just one pattern. The squared sizes of the amplitudes set the odds. A mixed state needs a different description. Some pure states, such as qubits set separately in this lab, have a shorter description.
 
-People must also agree which qubit is written first. Think of a date: in some countries 3/4 means March 4, in others April 3. This site writes qubit 0 on the left. Qiskit, a kit for programming quantum computers, writes it on the right.
+People must also agree which qubit is written first. Think of a date: in some countries 3/4 means March 4, in others April 3. This site writes qubit 0 on the left. Qiskit, a kit for programming quantum computers, uses qubit 0 on the right in its basis strings.
 
-The coins are only a picture. Three coins are always in one of the 8 patterns. A coherent three-qubit state is not an ordinary probability mixture of those patterns: its amplitudes can interfere.
+The coins are only a picture. A coherent pure state is not the same as a random mix of bit patterns. For example, start two qubits at 0 and use a Hadamard on each. All four bit patterns have equal odds, just like a random choice of the four patterns. But use a Hadamard on each again before measuring: the pure state always gives 00, while the random mix still gives equal odds.
 </Depth>
 
 <Depth level="student">
-One qubit needs 2 amplitudes, for 0 and for 1. Two qubits need 4, for 00, 01, 10 and 11. Each new qubit doubles the count: a general state of n qubits needs 2ⁿ amplitudes. A general 30-qubit state needs over a billion.
+One pure qubit has 2 amplitude slots in its full vector, for 0 and for 1. Two pure qubits have 4, for 00, 01, 10 and 11. Each new qubit doubles the count: a full pure-state vector of n qubits has 2ⁿ slots. At 30 qubits that is over a billion. For three or more qubits, a product of separately prepared pure qubits has a shorter description: just two amplitudes per qubit. Other special pure states can also be written more compactly.
 
-Measuring every qubit gives one string, with chance |amplitude|². The chances add up to 1. Example: two qubits, each started as 0, then a Hadamard gate. All four amplitudes are 1/2, so each string has a 1 in 4 chance.
+Measuring a pure state in the standard basis gives one string, with chance |amplitude|². The chances add up to 1. Example: start two qubits at 0 and apply a Hadamard to each. All four amplitudes are 1/2, so each string has a 1 in 4 chance. An equal random mixture of the four basis states also has these odds, but it is not that pure state: applying a Hadamard to each before measurement sends the pure state to 00 with certainty and leaves the mixture uniform. A general mixed state is described by a [density matrix](/learn/density-matrix/), not one amplitude vector.
 
-Two rules fix the order. First, list the strings in counting order. A string read as a binary (base 2) number is then its place in the list, counting from 0: 10 is entry 2. Second, agree which qubit is which digit. This site, like Nielsen and Chuang, writes the first qubit on the left; Qiskit writes it on the right. Watrous's course in Learn more uses Qiskit's order. So "qubit 0 is 1, qubit 1 is 0" is 10 here, but 01 in Qiskit.
+Two rules fix the order. First, list the strings in counting order. A string read as a binary (base 2) number is then its place in the list, counting from 0: 10 is entry 2. Second, agree which qubit is which digit. This site writes qubit 0 on the left; Qiskit uses it on the right in statevectors and basis strings. Watrous's course in Learn more uses Qiskit's order. So "qubit 0 is 1, qubit 1 is 0" is 10 here, but 01 in Qiskit.
 </Depth>
 
 <Depth level="engineer">
-A pure $n$-qubit state is a unit vector with $2^n$ complex entries, one per bit string (a mixed state needs a density matrix instead):
+A pure $n$-qubit state is represented by a unit vector (up to global phase) with $D=2^n$ complex entries, one per bit string:
 
 $$
 |\psi\rangle = \sum_{x \in \{0,1\}^n} \alpha_x |x\rangle
 $$
 
-with $\sum_x |\alpha_x|^2 = 1$. An ideal measurement of every qubit in the standard basis gives the string $x$ with probability $|\alpha_x|^2$.
+with $\sum_x |\alpha_x|^2 = 1$. An ideal measurement of every qubit in the standard basis gives the string $x$ with probability $|\alpha_x|^2$. A general state is represented by a positive semidefinite, trace-one [density matrix](https://arxiv.org/pdf/2507.11536v1#page=262) $\rho$ of size $D$ by $D$, and the same measurement gives $p_x=\rho_{xx}$. A pure state has $\rho=|\psi\rangle\langle\psi|$ of rank 1; a mixed state has rank greater than 1.
+
+For example, $|+\rangle\otimes|+\rangle$ and the equal mixture $I/4$ both give standard-basis probabilities $1/4$ for every string. Applying $H\otimes H$ before measuring sends the pure state to $|00\rangle$ but leaves $I/4$ unchanged. The pure state has rank-one density matrix; the mixture has rank four. Equal probabilities in one basis do not mean equal states.
 
 **Basis order.** The strings are listed alphabetically. So $|x\rangle$, with $x = x_0 x_1 \cdots x_{n-1}$ read left to right, is entry $\sum_{j=0}^{n-1} x_j\, 2^{\,n-1-j}$: the string read as a binary number.
 
-**Qubit order** is a separate choice. Big-endian writes $|q_0 q_1 \cdots q_{n-1}\rangle$, so qubit $k$ has weight $2^{n-1-k}$; this site, like Nielsen and Chuang, writes the first qubit on the left. Little-endian (Qiskit) writes $|q_{n-1} \cdots q_1 q_0\rangle$, so qubit $k$ has weight $2^k$. One physical state gives two vectors that differ by reversing the bits of every index. Take $n = 3$ with qubit 0 in $|1\rangle$ and the rest in $|0\rangle$. Big-endian gives $|100\rangle$, entry 4. Little-endian gives $|001\rangle$, entry 1. The choice also fixes matrices: a gate $U$ on qubit $k$ is $I \otimes \cdots \otimes U \otimes \cdots \otimes I$, with $U$ in slot $k$ from the left (big-endian) or from the right (little-endian).
+**Qubit order** is a separate choice. Big-endian writes $|q_0 q_1 \cdots q_{n-1}\rangle$, so qubit $k$ has weight $2^{n-1-k}$; this site writes qubit 0 on the left. Little-endian ([Qiskit statevector and basis-string convention](https://arxiv.org/pdf/2507.11536v1#page=74)) writes $|q_{n-1} \cdots q_1 q_0\rangle$, so qubit $k$ has weight $2^k$. One physical state gives two vectors that differ by reversing the bits of every index. Take $n = 3$ with qubit 0 in $|1\rangle$ and the rest in $|0\rangle$. Big-endian gives $|100\rangle$, entry 4. Little-endian gives $|001\rangle$, entry 1. The choice also fixes matrices: a gate $U$ on qubit $k$ is $I \otimes \cdots \otimes U \otimes \cdots \otimes I$, with $U$ in zero-based slot $k$ from the left (big-endian) or from the right (little-endian). This relabels coordinates and matrices; it is not a physical SWAP.
 
-**Product states.** Qubits prepared each on its own give a tensor product, and amplitudes multiply. In big-endian order, $|\phi_0\rangle \otimes \cdots \otimes |\phi_{n-1}\rangle$ has
+**Product states.** Independently prepared pure qubits give a tensor product, and amplitudes multiply. In big-endian order, $|\phi_0\rangle \otimes \cdots \otimes |\phi_{n-1}\rangle$ has
 
 $$
 \alpha_x = \prod_{k=0}^{n-1} \langle x_k | \phi_k \rangle.
 $$
 
-That takes only $2n$ amplitudes, 2 per qubit, fewer than $2^n$ once $n \ge 3$. A general pure state needs all $2^n$; pure states that do not factor are [entangled](/learn/entanglement/). Some special families, such as stabilizer states, also have compact descriptions.
+The factors use only $2n$ complex coefficients, 2 per qubit, fewer than $2^n$ once $n \ge 3$. The full explicit pure-state vector always has $2^n$ entries; this is neither a minimum storage claim nor a count of independent parameters. Pure states that do not factor are [entangled](/learn/entanglement/). Some special families, such as [stabilizer states](https://www.scottaaronson.com/qclec.pdf#page=252), also have compact descriptions.
 </Depth>
 
-<Lab title="Set the qubits, flip the order" intro="Set each qubit, then flip the bit order. See the same 100 shots move to new entries of the vector." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Set the qubits, flip the order" intro="Set each pure qubit, then flip the bit order. See the same 100 shots move to new entries of the pure-state vector." notShown="Mixed or entangled state preparation; this lab uses pure product states only." model={["Exact simulation", "Sampled from ideal model"]}>
   <Guess {...guess} />
   <QubitRegister />
 </Lab>

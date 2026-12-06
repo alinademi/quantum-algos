@@ -1,9 +1,9 @@
 // Many qubits: the pure math behind the Register tool. No DOM.
 // A register of n qubits (1 to 4). Each qubit is set on its own to |0>, |1> or |+> (started as 0, then a Hadamard
-// gate), so the register is in a product state. Its state is a list of 2^n amplitudes, one per bit string.
+// gate), so the register is in a pure product state. Its full state vector has 2^n amplitudes, one per bit string.
 // Rule 1: the strings are listed in counting order, so a string read as a binary number is its entry number.
 // Rule 2: which qubit is which character is a choice (Watrous, Multiple systems, Classical information):
-// - 'left': qubit 0 is the leftmost character (this site's quantum.ts, like Nielsen and Chuang; big-endian).
+// - 'left': qubit 0 is the leftmost character (this site's quantum.ts; big-endian).
 // - 'right': qubit 0 is the rightmost character (Qiskit; little-endian).
 import { H, X, ket0, matVec, tensor, probs, type State } from '../quantum.ts';
 
@@ -22,7 +22,7 @@ const DUST = 1e-12;
 
 // ---- Counting
 
-/** n qubits need 2^n amplitudes: one per string of n bits. */
+/** A full n-qubit pure-state vector has 2^n amplitudes: one per string of n bits. */
 export const amplitudeCount = (n: number): number => 2 ** n;
 
 /** Every string of n bits in counting order: entry i is i written in binary with n digits. */
@@ -60,7 +60,7 @@ export const qubitState = (s: Setting): State => (s === '0' ? ket0() : matVec(s 
 export const probOne = (s: Setting): number => s === '+' ? 0.5 : s === '1' ? 1 : 0;
 
 /**
- * The register's 2^n amplitudes: the tensor product of each qubit's state, taken in the written order
+ * The pure product register's 2^n amplitudes: the tensor product of each qubit's state, taken in the written order
  * (leftmost factor first). Amplitudes multiply: entry x gets the product of each qubit's amplitude for its bit.
  */
 export const registerState = (settings: readonly Setting[], order: Order): State =>
@@ -148,7 +148,7 @@ export function readout(settings: readonly Setting[], order: Order, shotCounts: 
   const on = s.map((_, i) => i).filter((i) => !isZero(s[i]));
   const shots = shotCounts.reduce((t, x) => t + x, 0);
   const ket = (i: number) => `|${bitString(i, n)}⟩ (entry ${i})`;
-  const out = [`${n} ${n === 1 ? 'qubit' : 'qubits'}, so ${N} amplitudes.`];
+  const out = [`${n} ${n === 1 ? 'qubit' : 'qubits'}, pure-state vector: ${N} amplitudes.`];
 
   if (on.length === 1) out.push(`Only the amplitude on ${ket(on[0])} is not zero: it is 1.`);
   else if (on.length === N) out.push(`${N === 2 ? 'Both are' : `All ${N} are`} ${amp(s[0].re)}, so each string has a ${chance(p[0])} chance.`);
@@ -168,4 +168,4 @@ export function readout(settings: readonly Setting[], order: Order, shotCounts: 
 }
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "How many amplitudes are in a pure three-qubit state?", choices: ["3", "6", "8"], answer: registerState(["0","0","0"],"left").length===8 ? 2 : 1, why: "Each additional qubit doubles the dimension."});
+export const guess = makeGuess({question: "How many amplitude slots are in the full vector of a pure three-qubit state?", choices: ["3", "6", "8"], answer: registerState(["0","0","0"],"left").length===8 ? 2 : 1, why: "Each additional qubit doubles the dimension."});
