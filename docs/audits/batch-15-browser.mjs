@@ -6,7 +6,7 @@ import {spawn} from 'node:child_process';
 const ids=['no-go-theorems','hypothesis-testing','shannon-entropy','von-neumann-entropy','entropy-family','strong-subadditivity','data-processing','one-shot-entropies','entropic-uncertainty','open-systems'];
 const keys=['No','Yes','≈ 1.750000 bits','≈ 0.000000 bits','−1 bit','Exactly 1 bit','No','Yes','0 bits','4 time units'];
 const port=4900;
-const server=spawn(process.execPath,['node_modules/astro/bin/astro.mjs','preview','--host','127.0.0.1','--port',String(port)], {cwd:new URL('../../',import.meta.url),stdio:'ignore'});
+const server=spawn(process.execPath,['node_modules/astro/bin/astro.mjs','preview','--ignore-lock','--host','127.0.0.1','--port',String(port)], {cwd:new URL('../../',import.meta.url),stdio:'ignore'});
 let browser;
 try{
 for(let i=0;i<100;i++){if(await fetch('http://127.0.0.1:'+port).then(r=>r.ok,()=>false))break;await new Promise(r=>setTimeout(r,100))}
