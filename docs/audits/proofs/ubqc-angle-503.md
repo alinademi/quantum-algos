@@ -1,0 +1,16 @@
+# #503 dated claim follow-up (2026-12-06 UTC)
+
+Pinned original main fc4ef7e2987f2c49c44f43202b7465c601b72e53. Original stop ledger preserved on #78; original false/overbroad statement stays in history. Scoped FIX, not full stop PASS.
+
+| Location (candidate) | Claim | Status and evidence |
+|---|---|---|
+| blind-qc.mdx:2-6,16,22,28 | Blindness apart from graph dimensions, not verification | SOURCE-VERIFIED: BFK Definition 2 and Theorem 3, PDF p.7, p.8 (no acceptance-bit disclosure). Values and resources refer to the ideal protocol, not hardware. |
+| :22,28 | Intended and corrected angles on the eight-angle grid | PROVEN: put phi = j*pi/4 and parities x,z in {0,1}. Corrected index (-1)^x j+4z mod 8 is a grid member. Original omitted this hypothesis. Outside it, phi'=pi/8 gives disjoint sent-angle support from phi'=0, even with uniform masks. |
+| :22,28,35-37 | Masked instruction and conditional state | PROVEN: for fixed corrected j and sent index d, the only pairs (theta index,r) are (d-j,0) and (d-j-4,1) modulo 8, both probability 1/16. Thus p(d)=1/8 and conditional density is (|+_a><+_a|+|+_(a-pi)><+_(a-pi)|)/2=I/2 since off-diagonal phases cancel. Default: 90+45+180=315 degrees. |
+| :22,28 | Correcting returned bit | PROVEN: Z(theta) commutes with each CZ. Applying the measurement bra <(-1)^s_delta| after Z(theta) equals <(-1)^(s xor r)_phi'| because delta-theta=phi'+pi*r. At each honest round the same unnormalized remaining state and corrected outcome result; induct over previous corrected bits. |
+| :28 | Brickwork approximate universality, correctness, blindness | SOURCE-VERIFIED, reported research theorems under #526. BFK section 2 Definition 1 and Theorems 1,2,3, PDF pp.6-7, Protocol 1 pp.4-5. Theorem 1 requires angles 0,+/-pi/4,+/-pi/2 and layer order, with approximate universality stated immediately after. Theorem 2 requires both parties follow the protocol. Theorem 3 states blindness leaking at most (n,m), under its Definition 2. No claim that finite mask tests independently prove the full theorem. |
+| :28 | Input/output variants | SOURCE-VERIFIED: BFK section 3 PDF pp.8-10, Protocols 2/3 and Theorem 4. Quantum inputs add client pad and possible input memory, quantum output requires returned last layer and client Pauli corrections. The classical input/output variant needs only single-qubit preparations; neither variant asserts mere blindness is verification. |
+
+Source body manifest: https://arxiv.org/pdf/0807.4154v3#page=4, v3 revised 2009-12-12, HTTP 200, SHA256 c0246cc6a5bf14e4a3b6fea86b6a43465ba15e57a0e6f6c1e7b20fcdc015bad6, arXiv nonexclusive distribution license 1.0 (metadata on abs/0807.4154v3, not redistribution permission). Read PDF pp.4-10 for this follow-up. FOCS 2009 published result, not an independent gadget proof. #505 is separate.
+
+Checks: independent oracle ubqc-angle-503.mjs: 32 adaptive grid closures, 128 mask cases, 64 lab settings, 8 invalid/missing/extra cases, Guess 315. npm test 3277/3277, npx astro build 345 pages. Functional Chromium browser: all four widths 320,390,768,1280, reading depths/Guess/select/calculate/reset, no console errors or page overflow. Reference checker command started separately, final exit recorded in issue handoff. Live link replay and accessibility were not run.
