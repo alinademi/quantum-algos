@@ -102,6 +102,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 - Science audit: Correct exact depolarizing capacity regimes.
 
+- Science audit #539: contain wide engineer equations and a transversal-gate table within their own scroll boxes on narrow screens.
+
 - Science audit QA-06: registered missing inline arXiv references and added source coverage validation.
 
 - Science audit follow-up: fresh-copy matching tests account for the shared first outcome; independent joint events tested.

@@ -45,7 +45,13 @@ $$
 H_X=[A\,|\,B],\qquad H_Z=[B^{T}\,|\,A^{T}],\qquad H_XH_Z^{T}=AB+BA=0,
 $$
 
-with $n=2\ell m$ qubits, $n/2$ checks of each type, weight 6 for every check and six checks for every qubit. The dimension is $k=n-\mathrm{rank}\,H_X-\mathrm{rank}\,H_Z=2\dim(\ker A\cap\ker B)$ and $d=\min\{|v|:v\in\ker H_X\setminus\mathrm{rs}(H_Z)\}$ ([Bravyi et al. 2024, Sec. 4](https://arxiv.org/abs/2308.07915)). The gross code is $\ell=12$, $m=6$, $A=x^3+y+y^2$, $B=y^3+x+x^2$. The lab recomputes $n$, $k$, commutation and the weights for the paper's five examples ($[[72,12,6]]$, $[[90,8,10]]$, $[[108,8,10]]$, $[[144,12,12]]$, $[[288,12,18]]$) and for a toric code written in the same form ($A=1+x$, $B=1+y$). The distances are quoted from the paper's Table 1: finding them is a hard optimization and the lab does not redo it.
+with $n=2\ell m$ qubits, $n/2$ checks of each type, weight 6 for every check and six checks for every qubit. The dimension is
+
+$$
+k=n-\mathrm{rank}\,H_X-\mathrm{rank}\,H_Z=2\dim(\ker A\cap\ker B)
+$$
+
+and $d=\min\{|v|:v\in\ker H_X\setminus\mathrm{rs}(H_Z)\}$ ([Bravyi et al. 2024, Sec. 4](https://arxiv.org/abs/2308.07915)). The gross code is $\ell=12$, $m=6$, $A=x^3+y+y^2$, $B=y^3+x+x^2$. The lab recomputes $n$, $k$, commutation and the weights for the paper's five examples ($[[72,12,6]]$, $[[90,8,10]]$, $[[108,8,10]]$, $[[144,12,12]]$, $[[288,12,18]]$) and for a toric code written in the same form ($A=1+x$, $B=1+y$). The distances are quoted from the paper's Table 1: finding them is a hard optimization and the lab does not redo it.
 
 **Circuit, connectivity and performance.** A full syndrome cycle uses $n$ extra qubits and a depth-7 circuit of CNOTs between neighbours in the Tanner graph. That graph has degree 6 and is the union of two planar graphs, a thickness of 2. It cannot be laid out on one square grid without crossings, so the hardware needs two layers of couplers or an equivalent, see [connectivity](/learn/connectivity/). The authors use the BP-OSD decoder of Panteleev and Kalachev and report a pseudo-threshold near 0.7% for the 144 and 288-qubit codes (0.0065 and 0.0069 in their Table 1) and an error threshold of 0.8% for their circuit-level noise model. For physical error rate $p=0.001$ the simulated logical error rate per syndrome cycle of the gross code is about $2\times10^{-7}$ (extrapolated for lower $p$), and they argue that the same suppression for 12 logical qubits with the surface code needs nearly 3000 physical qubits against 288. The circuit-level distance of the gross code is bounded by 10 in their table, below the code distance 12.
 
