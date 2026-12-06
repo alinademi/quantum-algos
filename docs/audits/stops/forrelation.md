@@ -55,3 +55,7 @@ Core Forrelation promise, lower/upper bound and all numerical settings independe
 - Canonical full reference check invoked; no completed result as of this report. 45 scoped reader links tested by logged-out HTTP GET, 41 returned HTTP 200, 4 returned 406/503. Alternative bodies obtained for affected claims where noted; #7 metadata and #9 direct logged-out accessibility remain open. No blanket reference PASS.
 - Observer pre-work challenge covered precise query models, independent expected values, source bodies vs theorem proofs and separate review gates. The owner or independent observer must verify these arguments and checks before merging; no self-review.
 - Focused handoff(s): [#430](https://github.com/alinademi/quantum-algos/issues/430), [#435](https://github.com/alinademi/quantum-algos/issues/435).
+
+## Dated source follow-up, 2026-12-06 (#543)
+
+Raz–Tal's original STOC 2019 body and the Tal 2017 Fourier bound it imports are now SOURCE-VERIFIED at the precise theorem locations in the [source manifest and scoped claim ledger](../batch-13-sources-543-2026-12-06.md). **FIX P2:** `src/content/stops/forrelation.mdx:28` names Theorem 1.1 and Corollary 1.5 and distinguishes its distribution of signs from this lesson's fixed-gap problem. The Learn more link now opens the NSF-hosted conference PDF at p. 2. Existing P1–P4, lab and Guess are unchanged. The prior #430 primary-body gap is resolved for these two papers only; no completed lesson verdict.
