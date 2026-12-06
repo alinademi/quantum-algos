@@ -32,3 +32,7 @@ Every ledger row above was read again against the candidate lesson, simulator an
 **Sources.** All references this lesson uses are in the [batch 15 source manifest](../batch-15-sources.md) (watrous-tqi, wilde-qit, preskill-2016-shannon, and hayden-2004-ssa-equality for the credit line): fetched logged out, HTTP 200, version, SHA-256, license and the locations checked. The full `--links` replay is recorded under [#523](../reference-links-523.md); none of its 5 environment-blocked links is used by this lesson.
 
 **Gates on the candidate** (details in the [batch 15 index](../batch-15.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#475).
+
+## Coverage pin (Claude, 2026-12-06)
+
+Reviewed revision of `data-processing` for [coverage.json](../coverage.json): `eefefc765dc154f65a3e88c5f9357b238f1789dc`, the batch 15 candidate that passed the observer (#411). The inputs the checker tracks for this stop are the same there as on `main` at `1e5b8d3` (#542).

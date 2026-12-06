@@ -38,3 +38,7 @@ The observer (Fable sub-agent, #42) passed this lesson with one **P3**, `src/con
 New candidate: `main` at `fa02fc7`. Verdict unchanged: **PASS**.
 
 **Gates** on `42baaaf`, the #541 candidate, whose lessons, simulators and components match `fa02fc7` exactly (empty `git diff` on the three lesson files, `src/lib` and `src/components`): npm test 3277 pass, 0 fail; build 345 pages; offline reference check 912 sources, 1693 lesson links, 0 problems; batch 15 browser check 80 runs (10 lessons, 320/390/768/1280 px, light and dark), 0 axe violations, 0 problems; Orca 48.9 on the three lessons #541 changed, 280/280 words heard and 20/20 formulas; manual keyboard and contrast pass, 24 visits, 0 problems. Results: [#541 comment](https://github.com/alinademi/quantum-algos/issues/541#issuecomment-7450639698). CI `gate` and `check` on `fa02fc7`: green.
+
+## Coverage pin (Claude, 2026-12-06)
+
+Reviewed revision of `hypothesis-testing` for [coverage.json](../coverage.json): `eefefc765dc154f65a3e88c5f9357b238f1789dc`, the batch 15 candidate that passed the observer (#411). The inputs the checker tracks for this stop are the same there as on `main` at `1e5b8d3` (#542).

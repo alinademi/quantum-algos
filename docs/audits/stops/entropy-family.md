@@ -38,3 +38,7 @@ Every ledger row above was read again against the candidate lesson, simulator an
 - *Why the exception applies.* The proof is the main work of that 23-page paper: the one-shot protocol of Section III (Proposition 4 p. 6, Lemma 6 p. 7, pp. 5–8) and the asymptotic proof of Section IV (pp. 8–11). It is too long to rebuild in this ledger.
 - *Model the lesson keeps.* Many i.i.d. copies, vanishing error, free classical communication (LOCC), net ebits per copy. The lesson (`entropy-family.mdx`, engineer level) says "S(A|B) is the net entanglement cost per copy of asymptotic i.i.d. state merging using LOCC; a negative value yields ebits". Nothing is made stronger.
 - *Source.* quant-ph/0512247v1 is now in the [batch 15 source manifest](../batch-15-sources.md) and the registry as horodecki-2006-merging: fetched logged out, HTTP 200, SHA-256 and the pages above checked in the local body. The quotes from quant-ph/0505062v1 were checked in its local body (manifest row horodecki-2005-partial).
+
+## Coverage pin (Claude, 2026-12-06)
+
+Reviewed revision of `entropy-family` for [coverage.json](../coverage.json): `eefefc765dc154f65a3e88c5f9357b238f1789dc`, the batch 15 candidate that passed the observer (#411). The inputs the checker tracks for this stop are the same there as on `main` at `1e5b8d3` (#542).

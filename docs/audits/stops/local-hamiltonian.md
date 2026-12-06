@@ -36,3 +36,7 @@ Every ledger row above was read again against the candidate lesson, simulator an
 **Gates on the candidate** (details in the [batch 14 index](../batch-14.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#441).
 
 **Correction after review (#530, 2026-12-05).** The observer found the kid level missed the Scope item that constant precision and overlap can allow efficient classical estimation (P2). #530 adds: "With a good map, if a rough answer is enough, an ordinary computer can sometimes find it quickly too." This matches Gharibian–Le Gall Theorem 1.1 (constant precision, constant overlap, sampling access) in plain words; "sometimes" keeps its conditions. The native and manual checks were rerun on the changed lesson under #530.
+
+## Coverage pin (Claude, 2026-12-06)
+
+Reviewed revision of `local-hamiltonian` for [coverage.json](../coverage.json): `f0d29aa82480aeddd2c07936efbfb9a7cd927b5e`, the batch 14 candidate that passed the observer (#410). The inputs the checker tracks for this stop are the same there as on `main` at `1e5b8d3` (#542).

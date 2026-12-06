@@ -36,3 +36,7 @@ Every ledger row above was read again against the candidate lesson, simulator an
 **Gates on the candidate** (details in the [batch 14 index](../batch-14.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#441).
 
 **Correction after review (#530, 2026-12-05).** Row V4 ("Other protocols use a small quantum client or multiple provers", verification.mdx:22) no longer rests on the Gheorghiu–Kapourniotis–Kashefi review, which is not in the manifest. It is SOURCE-VERIFIED against Mahadev, arXiv:1804.01082v3, §1 p. 1, which names earlier verifiers with a small quantum computer and with two entangled, non-communicating provers; the manifest row now lists that location (#530). The duplicated curriculum Sources cell was tidied in #530. No lesson change.
+
+## Coverage pin (Claude, 2026-12-06)
+
+Reviewed revision of `verification` for [coverage.json](../coverage.json): `f0d29aa82480aeddd2c07936efbfb9a7cd927b5e`, the batch 14 candidate that passed the observer (#410). The inputs the checker tracks for this stop are the same there as on `main` at `1e5b8d3` (#542).
