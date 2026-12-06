@@ -1,0 +1,873 @@
+[
+  {
+    "url": "https://www.scottaaronson.com/qclec.pdf#page=238",
+    "uses": [
+      "registry pick line 2108 error-correction",
+      "error-correction prior ledger",
+      "repetition-code prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://www.scottaaronson.com/qclec.pdf#page=238",
+    "sha256": "81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f",
+    "bytes": 7190602,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=197",
+    "uses": [
+      "registry pick line 2109 error-correction",
+      "registry pick line 2111 physical-vs-logical",
+      "error-correction prior ledger",
+      "physical-vs-logical prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=197",
+    "sha256": "b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1",
+    "bytes": 1432933,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/0904.2557",
+    "uses": [
+      "registry pick line 2110 error-correction",
+      "registry pick line 2118 syndrome",
+      "registry pick line 2120 code-distance",
+      "registry pick line 2124 error-discretization",
+      "registry pick line 2132 stabilizers",
+      "registry pick line 2136 five-qubit-code"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/0904.2557",
+    "sha256": "590b1f695d49f8de2bf7b2bfce792ded13d26937ad04a4bebde134ebbc53b67f",
+    "bytes": 40059,
+    "version": "0904.2557v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/0904.2557v1",
+    "uses": [
+      "registry pick line 2110 error-correction",
+      "registry pick line 2118 syndrome",
+      "registry pick line 2120 code-distance",
+      "registry pick line 2124 error-discretization",
+      "registry pick line 2132 stabilizers",
+      "registry pick line 2136 five-qubit-code"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/0904.2557v1",
+    "sha256": "2d53b60b7616defa1af51a1ad623c0febec565e583b7c1584212436226b3be29",
+    "bytes": 513193,
+    "version": "0904.2557v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/quantum-business-foundations/quantum-technology#error-correction",
+    "uses": [
+      "registry pick line 2112 physical-vs-logical",
+      "physical-vs-logical prior ledger"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/quantum-business-foundations/quantum-technology#error-correction",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED direct fetch: HTTP 403; no newly verified source body, retry author copy or allowed reader."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes#encoding-qubits",
+    "uses": [
+      "registry pick line 2113 repetition-code"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes#encoding-qubits",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED direct fetch: HTTP 403; no newly verified source body, retry author copy or allowed reader."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes#modified-repetition-code-for-phase-flip-errors",
+    "uses": [
+      "registry pick line 2114 repetition-code",
+      "repetition-code prior ledger"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes#modified-repetition-code-for-phase-flip-errors",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED direct fetch: HTTP 403; no newly verified source body, retry author copy or allowed reader."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-correction-ii#12-a-worked-example-the-three-qubit-repetition-code",
+    "uses": [
+      "registry pick line 2115 repetition-code",
+      "repetition-code prior ledger"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-correction-ii#12-a-worked-example-the-three-qubit-repetition-code",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED direct fetch: HTTP 403; no newly verified source body, retry author copy or allowed reader."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/repetition-code-revisited#syndromes",
+    "uses": [
+      "registry pick line 2116 syndrome",
+      "syndrome prior ledger"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/repetition-code-revisited#syndromes",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED direct fetch: HTTP 403; no newly verified source body, retry author copy or allowed reader."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes#bit-flip-errors",
+    "uses": [
+      "registry pick line 2117 syndrome",
+      "syndrome prior ledger"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes#bit-flip-errors",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED direct fetch: HTTP 403; no newly verified source body, retry author copy or allowed reader."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes#distance-of-a-stabilizer-code",
+    "uses": [
+      "registry pick line 2119 code-distance",
+      "code-distance prior ledger"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes#distance-of-a-stabilizer-code",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED direct fetch: HTTP 403; no newly verified source body, retry author copy or allowed reader."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes#5-qubit-code",
+    "uses": [
+      "registry pick line 2121 code-distance",
+      "registry pick line 2134 five-qubit-code",
+      "five-qubit-code prior ledger"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes#5-qubit-code",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED direct fetch: HTTP 403; no newly verified source body, retry author copy or allowed reader."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/discretization-of-errors",
+    "uses": [
+      "registry pick line 2122 error-discretization",
+      "error-discretization prior ledger"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/discretization-of-errors",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED direct fetch: HTTP 403; no newly verified source body, retry author copy or allowed reader."
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/9604034",
+    "uses": [
+      "registry pick line 2123 error-discretization",
+      "registry source line 416 knill-1997-qec",
+      "error-discretization:56"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/quant-ph/9604034",
+    "sha256": "2eb9831a458581fefb4cdfb231ad64d22d018715f674bd7bac8b6a1c7c211066",
+    "bytes": 43060,
+    "version": "quant-ph/9604034v1",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/9604034v1",
+    "uses": [
+      "registry pick line 2123 error-discretization",
+      "registry source line 416 knill-1997-qec",
+      "error-discretization:56"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/quant-ph/9604034v1",
+    "sha256": "756239de9df3e2b29024248fe2681ecd9dd658f28f673a209a1ebd701b8c1950",
+    "bytes": 255382,
+    "version": "quant-ph/9604034v1",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/shor-code",
+    "uses": [
+      "registry pick line 2125 shor-code",
+      "shor-code prior ledger"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/shor-code",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED direct fetch: HTTP 403; no newly verified source body, retry author copy or allowed reader."
+  },
+  {
+    "url": "https://www.scottaaronson.com/qclec.pdf#page=242",
+    "uses": [
+      "registry pick line 2126 shor-code",
+      "shor-code prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://www.scottaaronson.com/qclec.pdf#page=242",
+    "sha256": "81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f",
+    "bytes": 7190602,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://www.cs.miami.edu/home/burt/learning/Csc670.052/pR2493_1.pdf#page=2",
+    "uses": [
+      "registry pick line 2127 shor-code",
+      "shor-code prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://www.cs.miami.edu/home/burt/learning/Csc670.052/pR2493_1.pdf#page=2",
+    "sha256": "7a4007aa1290fea550f8c79f3a0fcd8afd6145efa64c4246212726867cc1463d",
+    "bytes": 829810,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Publisher copyright; no redistribution assumed",
+    "locations_checked": "Newly read OCR PDF pp.2-3, printed R2494-R2495, section III and Eq.3.1-3.4. #517."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes#7-qubit-steane-code",
+    "uses": [
+      "registry pick line 2128 steane-code",
+      "steane-code prior ledger"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes#7-qubit-steane-code",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED direct fetch: HTTP 403; no newly verified source body, retry author copy or allowed reader."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/quantum-code-constructions/css-codes#example-the-743-hamming-code",
+    "uses": [
+      "registry pick line 2129 steane-code",
+      "steane-code prior ledger"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/quantum-code-constructions/css-codes#example-the-743-hamming-code",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED direct fetch: HTTP 403; no newly verified source body, retry author copy or allowed reader."
+  },
+  {
+    "url": "https://errorcorrectionzoo.org/c/steane#description",
+    "uses": [
+      "registry pick line 2130 steane-code",
+      "steane-code prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://errorcorrectionzoo.org/c/steane#description",
+    "sha256": "0b0898816d5bdcaef99df88ef70f59e1678f580752c0ebdbadb73fd6698ae8cf",
+    "bytes": 20626,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes#definition-of-stabilizer-codes",
+    "uses": [
+      "registry pick line 2131 stabilizers",
+      "stabilizers prior ledger"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes#definition-of-stabilizer-codes",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED direct fetch: HTTP 403; no newly verified source body, retry author copy or allowed reader."
+  },
+  {
+    "url": "https://www.scottaaronson.com/qclec.pdf#page=257",
+    "uses": [
+      "registry pick line 2133 stabilizers",
+      "stabilizers prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://www.scottaaronson.com/qclec.pdf#page=257",
+    "sha256": "81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f",
+    "bytes": 7190602,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://errorcorrectionzoo.org/c/stab_5_1_3#description",
+    "uses": [
+      "registry pick line 2135 five-qubit-code",
+      "five-qubit-code prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://errorcorrectionzoo.org/c/stab_5_1_3#description",
+    "sha256": "3b10526a7301ad16e3a6fdf34c853076b7615342598bd6eed2e984fd973d338c",
+    "bytes": 20541,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://www.scottaaronson.com/qclec.pdf",
+    "uses": [
+      "registry source line 102 aaronson-2018-notes"
+    ],
+    "http": "200",
+    "result": "200 https://www.scottaaronson.com/qclec.pdf",
+    "sha256": "81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f",
+    "bytes": 7190602,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://homepages.cwi.nl/~rdewolf/qcnotes.pdf",
+    "uses": [
+      "registry source line 269 dewolf-notes"
+    ],
+    "http": "200",
+    "result": "200 https://homepages.cwi.nl/~rdewolf/qcnotes.pdf",
+    "sha256": "b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1",
+    "bytes": 1432933,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://errorcorrectionzoo.org/",
+    "uses": [
+      "registry source line 281 eczoo"
+    ],
+    "http": "200",
+    "result": "200 https://errorcorrectionzoo.org/",
+    "sha256": "2807c9a63da7d86e13939b06c7891291121a96ed794025c21919620ded8530d0",
+    "bytes": 132445,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/quantum-business-foundations",
+    "uses": [
+      "registry source line 365 ibm-course-business"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/quantum-business-foundations",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED direct fetch: HTTP 403; no newly verified source body, retry author copy or allowed reader."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage",
+    "uses": [
+      "registry source line 368 ibm-course-toolsadvantage"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED direct fetch: HTTP 403; no newly verified source body, retry author copy or allowed reader."
+  },
+  {
+    "url": "https://www.cs.miami.edu/home/burt/learning/Csc670.052/pR2493_1.pdf#page=1",
+    "uses": [
+      "registry source line 580 shor-1995-memory",
+      "error-correction:51",
+      "error-correction prior ledger",
+      "shor-code prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://www.cs.miami.edu/home/burt/learning/Csc670.052/pR2493_1.pdf#page=1",
+    "sha256": "7a4007aa1290fea550f8c79f3a0fcd8afd6145efa64c4246212726867cc1463d",
+    "bytes": 829810,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Publisher copyright; no redistribution assumed",
+    "locations_checked": "Newly read OCR PDF pp.2-3, printed R2494-R2495, section III and Eq.3.1-3.4. #517."
+  },
+  {
+    "url": "https://arxiv.org/abs/2507.11536v1",
+    "uses": [
+      "registry source line 633 watrous-2025-understanding"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/2507.11536v1",
+    "sha256": "f91c8be8ea46f5a65429c88bd5f51cb62cd489ebfd20cbf7217e511c7f630431",
+    "bytes": 37637,
+    "version": "2507.11536v1",
+    "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2507.11536v1",
+    "uses": [
+      "registry source line 633 watrous-2025-understanding"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2507.11536v1",
+    "sha256": "e09d60732742de25542b69b3ebaeded0b47615c2618060aade297aebe72f81cc",
+    "bytes": 2268851,
+    "version": "2507.11536v1",
+    "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/1302.3428",
+    "uses": [
+      "physical-vs-logical:40"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1302.3428",
+    "sha256": "8078611ca167254231bbf8d7e9c7f4cc62fc0c47194ff63454bb2f13c79f73d8",
+    "bytes": 43005,
+    "version": "1302.3428v7",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1302.3428v7",
+    "uses": [
+      "physical-vs-logical:40"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1302.3428v7",
+    "sha256": "527ad18f17e6b85eb6dfc8e69403c77448e7eafbdadadcc386a7f1caa3984b2c",
+    "bytes": 1905577,
+    "version": "1302.3428v7",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/1208.0928",
+    "uses": [
+      "physical-vs-logical:42"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1208.0928",
+    "sha256": "f7e1006487f886a4261b19040d88bfe9ec981051b67ff18e33d88c0f75d72ddc",
+    "bytes": 41750,
+    "version": "1208.0928v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1208.0928v2",
+    "uses": [
+      "physical-vs-logical:42"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1208.0928v2",
+    "sha256": "eaeb6b9d1283fc0fe1040aebb8248a6ea2e7f514ed3981cd8bbfa9e1fb4d4000",
+    "bytes": 2552441,
+    "version": "1208.0928v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/2408.13687",
+    "uses": [
+      "physical-vs-logical:50"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/2408.13687",
+    "sha256": "d78c6031bc043e00d777d8eeb3cfb888dd90411c904cd6deeb2b9c4e12686dd2",
+    "bytes": 88750,
+    "version": "2408.13687v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2408.13687v1",
+    "uses": [
+      "physical-vs-logical:50"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2408.13687v1",
+    "sha256": "9ba05a64dfec13f5d733e0e22484e8f22db2482dc2a5a0d63e6f0766c9c3d368",
+    "bytes": 3825803,
+    "version": "2408.13687v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2308.07915v2#page=6",
+    "uses": [
+      "physical-vs-logical:52"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2308.07915v2#page=6",
+    "sha256": "dbcd5d770033291eebb999c53105ebdb2e1dae0194b3ecc0369cb4d3ec9fddbc",
+    "bytes": 857868,
+    "version": "2308.07915v2",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Newly read PDF pp.5-6 Table 1, Fig.2 and paragraph; §8 aggregate error definition. #518."
+  },
+  {
+    "url": "https://arxiv.org/abs/1905.09749",
+    "uses": [
+      "physical-vs-logical:54"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1905.09749",
+    "sha256": "9cf02a4059f69918323420c83f480718e40851d5c898c4b43e5abfea19dfb128",
+    "bytes": 45755,
+    "version": "1905.09749v3",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1905.09749v3",
+    "uses": [
+      "physical-vs-logical:54"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1905.09749v3",
+    "sha256": "297bfeafbc0705e915e2c886103e77676cd0b483699a79bb51ea75a077727912",
+    "bytes": 1285111,
+    "version": "1905.09749v3",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/2505.15917",
+    "uses": [
+      "physical-vs-logical:54"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/2505.15917",
+    "sha256": "2314b37de3c8fd5a977228b5e9b262b8a061f0b3d45ee6b7828a99376731e52b",
+    "bytes": 40277,
+    "version": "2505.15917v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2505.15917v1",
+    "uses": [
+      "physical-vs-logical:54"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2505.15917v1",
+    "sha256": "6a430815085bd029846ae7e6ebc96a147a78faf43f6286110f5a2a8f391fa3f9",
+    "bytes": 4175379,
+    "version": "2505.15917v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/9601029v3#page=17",
+    "uses": [
+      "steane-code:58",
+      "steane-code prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/quant-ph/9601029v3#page=17",
+    "sha256": "f82b8d09cb628d24b436bdb2ef2d947bbf4062395af9115c79257b74aeda2415",
+    "bytes": 310610,
+    "version": "quant-ph/9601029v3",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/0904.2557v1#page=11",
+    "uses": [
+      "steane-code:58",
+      "steane-code prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/0904.2557v1#page=11",
+    "sha256": "2d53b60b7616defa1af51a1ad623c0febec565e583b7c1584212436226b3be29",
+    "bytes": 513193,
+    "version": "0904.2557v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/9601029v3#page=18",
+    "uses": [
+      "steane-code:62"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/quant-ph/9601029v3#page=18",
+    "sha256": "f82b8d09cb628d24b436bdb2ef2d947bbf4062395af9115c79257b74aeda2415",
+    "bytes": 310610,
+    "version": "quant-ph/9601029v3",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/9704043v1#page=9",
+    "uses": [
+      "five-qubit-code:28",
+      "five-qubit-code prior ledger",
+      "Rains Corollary 10 #516"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/quant-ph/9704043v1#page=9",
+    "sha256": "ad906a12c2a5ac65e6efa575d72b94b7dd65bcb7d435145284ea8eb26dad3a4c",
+    "bytes": 150281,
+    "version": "quant-ph/9704043v1",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Newly read PDF p.2 local equivalence definition + pp.9-10 Corollary 10 and proof dependency Theorem 8/Corollary 9. #516 reported theorem under #526."
+  },
+  {
+    "url": "https://arxiv.org/pdf/0904.2557v1#page=12",
+    "uses": [
+      "five-qubit-code:48",
+      "five-qubit-code prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/0904.2557v1#page=12",
+    "sha256": "2d53b60b7616defa1af51a1ad623c0febec565e583b7c1584212436226b3be29",
+    "bytes": 513193,
+    "version": "0904.2557v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/9602019v1#page=2",
+    "uses": [
+      "five-qubit-code:62",
+      "five-qubit-code prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/quant-ph/9602019v1#page=2",
+    "sha256": "9bdfb28a5bfb69159c2db949befb00242d5e89c4fe3de0bd585feacee9b96c0f",
+    "bytes": 106436,
+    "version": "quant-ph/9602019v1",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/9604024v2#page=61",
+    "uses": [
+      "five-qubit-code:62",
+      "five-qubit-code prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/quant-ph/9604024v2#page=61",
+    "sha256": "425cdf3207761ede8d8e87d1b64194e9cbfa99dbf7007200d520f725096c9e3a",
+    "bytes": 600103,
+    "version": "quant-ph/9604024v2",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/9604034v1#page=24",
+    "uses": [
+      "five-qubit-code:62",
+      "five-qubit-code prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/quant-ph/9604034v1#page=24",
+    "sha256": "756239de9df3e2b29024248fe2681ecd9dd658f28f673a209a1ebd701b8c1950",
+    "bytes": 255382,
+    "version": "quant-ph/9604034v1",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/0904.2557v1#page=13",
+    "uses": [
+      "five-qubit-code:64",
+      "five-qubit-code prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/0904.2557v1#page=13",
+    "sha256": "2d53b60b7616defa1af51a1ad623c0febec565e583b7c1584212436226b3be29",
+    "bytes": 513193,
+    "version": "0904.2557v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/0904.2557",
+    "uses": [
+      "error-correction prior ledger",
+      "syndrome prior ledger",
+      "code-distance prior ledger",
+      "error-discretization prior ledger",
+      "shor-code prior ledger",
+      "stabilizers prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/0904.2557",
+    "sha256": "2d53b60b7616defa1af51a1ad623c0febec565e583b7c1584212436226b3be29",
+    "bytes": 513193,
+    "version": "0904.2557",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1302.3428",
+    "uses": [
+      "error-correction prior ledger",
+      "physical-vs-logical prior ledger",
+      "syndrome prior ledger",
+      "code-distance prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1302.3428",
+    "sha256": "527ad18f17e6b85eb6dfc8e69403c77448e7eafbdadadcc386a7f1caa3984b2c",
+    "bytes": 1905577,
+    "version": "1302.3428",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2408.13687",
+    "uses": [
+      "physical-vs-logical prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2408.13687",
+    "sha256": "9ba05a64dfec13f5d733e0e22484e8f22db2482dc2a5a0d63e6f0766c9c3d368",
+    "bytes": 3825803,
+    "version": "2408.13687",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2308.07915",
+    "uses": [
+      "physical-vs-logical prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2308.07915",
+    "sha256": "dbcd5d770033291eebb999c53105ebdb2e1dae0194b3ecc0369cb4d3ec9fddbc",
+    "bytes": 857868,
+    "version": "2308.07915",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1905.09749",
+    "uses": [
+      "physical-vs-logical prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1905.09749",
+    "sha256": "297bfeafbc0705e915e2c886103e77676cd0b483699a79bb51ea75a077727912",
+    "bytes": 1285111,
+    "version": "1905.09749",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2505.15917",
+    "uses": [
+      "physical-vs-logical prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2505.15917",
+    "sha256": "6a430815085bd029846ae7e6ebc96a147a78faf43f6286110f5a2a8f391fa3f9",
+    "bytes": 4175379,
+    "version": "2505.15917",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2507.11536",
+    "uses": [
+      "repetition-code prior ledger",
+      "syndrome prior ledger",
+      "code-distance prior ledger",
+      "error-discretization prior ledger",
+      "shor-code prior ledger",
+      "steane-code prior ledger",
+      "stabilizers prior ledger",
+      "five-qubit-code prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2507.11536",
+    "sha256": "e09d60732742de25542b69b3ebaeded0b47615c2618060aade297aebe72f81cc",
+    "bytes": 2268851,
+    "version": "2507.11536",
+    "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2102.06132",
+    "uses": [
+      "repetition-code prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2102.06132",
+    "sha256": "d296436979f11006368a4846ca0e5269be9771f4964f137ebd80d39e1318eb76",
+    "bytes": 10700330,
+    "version": "2102.06132",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/9705052",
+    "uses": [
+      "code-distance prior ledger",
+      "stabilizers prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/quant-ph/9705052",
+    "sha256": "80dcaa0545fd7510b02095b98306d9e24ef67dba766b4f8d2925a7c7e8147e6d",
+    "bytes": 847574,
+    "version": "quant-ph/9705052",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/9604034#page=13",
+    "uses": [
+      "error-discretization prior ledger"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/quant-ph/9604034#page=13",
+    "sha256": "756239de9df3e2b29024248fe2681ecd9dd658f28f673a209a1ebd701b8c1950",
+    "bytes": 255382,
+    "version": "quant-ph/9604034",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  }
+]
