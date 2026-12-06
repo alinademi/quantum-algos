@@ -31,3 +31,5 @@ Every ledger row above was read again against the candidate lesson, simulator an
 **Sources.** All references this lesson uses are in the [batch 15 source manifest](../batch-15-sources.md) (tomamichel-2016-finite, konig-2009-operational, renner-2005-thesis, renes-2012-compression): fetched logged out, HTTP 200, version, SHA-256, license and the locations checked. The full `--links` replay is recorded under [#523](../reference-links-523.md); none of its 5 environment-blocked links is used by this lesson.
 
 **Gates on the candidate** (details in the [batch 15 index](../batch-15.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#475).
+
+**Correction after observer review, 2026-12-06.** The compression bound is PROVEN (#474 §§1–3) and SOURCE-VERIFIED (Renes and Renner 2012, Theorem 1); it does not need the #526 exception. Tomamichel §6.2 starts on PDF page 97, not 98 as the ledger above says ("pp91,98"); the Learn more link in `docs/references.md` now opens `#page=97`.
