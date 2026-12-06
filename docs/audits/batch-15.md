@@ -90,3 +90,37 @@ Candidate: `main` at `146b19a`, merged into this branch. The ten stop follow-ups
 | Native screen reader and manual WCAG (#475, observer PASS) | [record](batch-15-accessibility.md): Orca 48.9 native run 0 problems on all ten; manual checks 80 visits, 0 problems, including 36 equation keyboard-scroll checks |
 
 **Stale preview servers.** Astro 7.4 runs `astro preview` in the background, detached, when it detects an AI agent. The audit scripts killed only the process they spawned, so old servers kept running and could answer a later run. Some earlier runs read such an old server; they were withdrawn (see #410 and the [#475 record](batch-15-accessibility.md)). #540 fixed the batch 13 and 14 scripts, and this branch fixes the batch 15 ones, with `--ignore-lock` (a foreground server, as `scripts/browser.test.mjs` already did). The independent, browser and keyboard checks above were rerun after the fix on a fresh build, with no other preview running; each run's server was this branch's build, and none was left running after.
+
+## Closure (Claude, 2026-12-06)
+
+Candidate: `main` at `eefefc7`, merged into this branch (`1d598a8`). Since `146b19a` the only lesson change is #541: three lines of wording and notation. Everything else is audit records, the registry and the audit scripts. The table above stays as history. Every stop then had an observer review (Fable sub-agent); this is the outcome.
+
+| Issue | Stop | Merged | Changes after the first observer review |
+|---|---|---|---|
+| #39 | no-go-theorems | `bbc9efc` | First verdict FAIL: kid level (line 16) gave no reason entanglement cannot send messages (P2), plus jargon (P3). Fixed by #541 `3b390cd`; dated follow-up in the stop report. PASS. |
+| #42 | hypothesis-testing | `80d5c31` | P3 at line 16 fixed by #541 `42baaaf`; follow-up. PASS. |
+| #43 | shannon-entropy | `5f878bd` | none. PASS. |
+| #41 | von-neumann-entropy | `5a4522f` | Manifest page for Wilde §11.1 corrected to p. 320. PASS. |
+| #46 | entropy-family | `eefefc7` | State-merging row moved to the #526 reported-theorem rule; ledger completed (source quote and place, why the exception applies, model kept); quant-ph/0512247v1 added as horodecki-2006-merging. PASS. |
+| #45 | strong-subadditivity | `4ff87e4` | none. PASS. |
+| #44 | data-processing | `6fa46b0` | hayden-2004-ssa-equality added to the report's Sources. PASS. |
+| #49 | one-shot-entropies | `c33ce84` | Tomamichel §6.2 page corrected to p. 97 in the registry and manifest. PASS. |
+| #48 | entropic-uncertainty | `cde6fad` | P3 at line 28 (S, not H, for conditional von Neumann entropy) fixed by #541 `e1f909f`; follow-up. PASS. |
+| #47 | open-systems | `925cfa5` | none. PASS. |
+
+**Sources:** the [manifest](batch-15-sources.md) now has 29 references (horodecki-2006-merging added for #46).
+
+**Gates on `1d598a8`** (the commit that adds this note changes only `docs/audits`):
+
+| Gate | Result |
+|---|---|
+| npm test | 3277 pass, 0 fail |
+| Build | 345 pages |
+| Type-check (CI) | CI `check` job on the branch head |
+| Offline reference check | 913 sources, 1693 lesson links, 0 problems |
+| Independent checks | 125 lab settings, 115 invalid inputs, 10 Guess keys: all pass ([output](batch-15-evidence/independent-results-closure.txt)) |
+| Browser (Chromium 158.0.8127.88, axe 4.14.1) | 80 visits, 240 depth levels, 440 controls, 125 setting combinations: 0 axe violations, 0 console errors, 0 problems ([results](batch-15-evidence/browser-closure.jsonl)) |
+| Keyboard scroll and contrast | one-shot-entropies at 320 px, light and dark: equation scrolls, page width 320, 0 contrast violations ([output](batch-15-evidence/access-closure.txt)) |
+| Native screen reader and manual WCAG | #475 (observer PASS) for all ten. The three lessons #541 changed were run again on `42baaaf`, whose lesson files match `eefefc7`: Orca 48.9 heard 280/280 words and 20/20 formulas; 6 unnamed stops, the same link and toggle cases #475 records; manual checks 24 visits, 0 problems ([native](batch-15-541-native-results.jsonl), [manual](batch-15-541-manual-results.jsonl), [browser](batch-15-evidence/browser-541.jsonl)) |
+
+**Server wait.** A cold `astro preview` took over 10 s to start once, and the first four browser jobs found the port closed. `6d85f22` makes the batch 15 browser and keyboard scripts wait up to 60 s, and stop with an error if the server never answers. All runs above use it, and no preview server was left running after any of them.
