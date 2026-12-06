@@ -3,7 +3,7 @@ description: "Send two classical bits by sending one qubit, if Alice and Bob alr
 answer: "Superdense coding sends 2 classical bits by transmitting one qubit, if sender and receiver already share a Bell pair. Alice applies one of four Pauli gates to her half; Bob measures both qubits in the Bell basis. The cost is 1 ebit plus 1 qubit, and it agrees with the Holevo bound."
 myth:
   claim: "Superdense coding breaks the Holevo bound, because it puts two bits into one qubit."
-  truth: "Bob holds two qubits, not one: his half of the pair arrived earlier. Two qubits can carry 2 bits. The qubit in transit alone carries nothing: its state is I/2 for all four messages."
+  truth: "Bob holds two qubits, not one: he already holds his half of the shared pair. Two qubits can carry 2 bits. The qubit in transit alone carries nothing: its state is I/2 for all four messages."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -19,7 +19,7 @@ Before they part, Alice and Bob make a pair of linked magic coins. Bob keeps one
 
 <Depth level="student">
 
-Alice and Bob share the Bell pair Φ+ = (|00⟩ + |11⟩)/√2. Alice holds the first qubit and Bob the second. To send the bits 1 0, Alice applies the Z gate to her qubit. The pair becomes Φ− = (|00⟩ − |11⟩)/√2. She sends her qubit to Bob. Bob now holds both qubits. He runs the Bell-state circuit backwards, as in [Bell states](/learn/bell-states/): a CNOT from the first qubit to the second gives (|00⟩ − |10⟩)/√2 = (|0⟩ − |1⟩)|0⟩/√2, and a Hadamard on the first qubit turns it into |1⟩|0⟩. He reads 1 0. The four gates I, X, Z and ZX (X first) make the four orthogonal Bell states Φ+, Ψ+, Φ−, Ψ−, so Bob can tell them apart with certainty. The sent qubit alone is the maximally mixed state I/2 for every message, so someone who intercepts it learns nothing. The limit: the pair must be shared first, so someone had to send one qubit of it earlier. The full cost is 1 ebit (one Bell pair) plus 1 qubit sent now, to get 2 bits. This fits the Holevo bound, since Bob measures two qubits, and two qubits hold at most 2 bits. With no shared pair, one qubit carries at most 1 bit.
+Alice and Bob share the Bell pair Φ+ = (|00⟩ + |11⟩)/√2. Alice holds the first qubit and Bob the second. To send the bits 1 0, Alice applies the Z gate to her qubit. The pair becomes Φ− = (|00⟩ − |11⟩)/√2. She sends her qubit to Bob. Bob now holds both qubits. He runs the Bell-state circuit backwards, as in [Bell states](/learn/bell-states/): a CNOT from the first qubit to the second gives (|00⟩ − |10⟩)/√2 = (|0⟩ − |1⟩)|0⟩/√2, and a Hadamard on the first qubit turns it into |1⟩|0⟩. He reads 1 0. The four gates I, X, Z and ZX (X first) make the four orthogonal Bell states Φ+, Ψ+, Φ−, Ψ−, so Bob can tell them apart with certainty. The sent qubit alone is the maximally mixed state I/2 for every message, so someone who intercepts it learns nothing. The limit: the pair must be shared first. One way is to send Bob his half earlier; other entanglement-distribution methods can establish the pair without sending either final pair member. The full cost is 1 ebit (one Bell pair) plus 1 qubit sent now, to get 2 bits. This fits the Holevo bound, since Bob measures two qubits, and two qubits hold at most 2 bits. With no shared pair, one qubit carries at most 1 bit.
 
 </Depth>
 
