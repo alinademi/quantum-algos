@@ -22,6 +22,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Oracle separations and Forrelation (#543): cite the freely readable STOC 2019 paper at the actual distributional theorem and oracle proof; record the primary Fourier-bound dependency separately.
+
 - Reference fetch safety (#532): rejected reading links are never fetched. Direct HTTPS validates and pins public DNS addresses on every hop; time, redirect, retry and compressed/decoded response budgets fail closed. Local/proxy-only sources cannot be verified by this transport; access failures remain reported.
 
 - One-shot entropy proof follow-up (#474): independent one-shot cq compression bounds with explicit smoothing/correctness/secrecy budgets, and finite-key extraction ingredients; not a complete QKD protocol proof. Evidence in docs/audits/batch-15-one-shot-proof.md.
