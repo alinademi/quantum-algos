@@ -1,0 +1,45 @@
+# No-go theorems (#39, batch 15)
+## Pinned claim ledger
+Base 0c3830f1f6071d7ce98d86317d57f4be246f0bbd; 2026-12-04. Curriculum row 296, Needs no-cloning and no-signaling, both built; partial trace explicitly used. All locations below are src/content/stops/no-go-theorems.mdx at base. Sim/test src/lib/sims/no-go-theorems{,.test}.ts, MathLab/Guess/Depth shared. Scope: four distinct impossibility statements and their limits, not a ban on communication or disposal. Original broad audit and seam QI notes checked; observer pre-work challenged broadcasting necessity and input fidelity.
+| Claim / locations | Hypotheses | Disposition and proof |
+|---|---|---|
+| 2–6,16,22,28: universal perfect unknown pure cloning impossible; known orthogonal basis can copy | distinct rays, fixed blank, deterministic output | PROVEN A |
+| 3,16,22,28: broadcast two mixed states iff commute; incompatible mixed families cannot broadcast | same CPTP channel, both marginals equal original for every input | PROVEN B |
+| 3,6,16,22,28: reversible deletion cannot erase duplicate without information transfer | fixed blank and final independent environment, unknown pure rays | PROVEN A |
+| 3,6,16,22,28: local deterministic choice cannot signal; conditioning and actual communication differ | CPTP on A, B marginal | PROVEN C |
+| 22,28,32–35: CNOT copies 0,1, entangles +, fidelity 1/2 | fixed target 0; squared fidelity | PROVEN D; verified finite lab |
+| 16: cannot always inspect unknown quantum state without changing it | universal nondisturbing information gain forbidden | PROVEN A (environment independence for nonorthogonal states) |
+## A. Inner products and reversibility
+For unitary on input+blank+ancilla, if both reduced outputs must be pure ψ and ψ, positivity of a pure marginal forces the joint output to factor ψψeψ. Preservation of inner-product magnitudes gives c=c²|<eψ|eφ>| ≤ c² for c=|<ψ|φ>|, hence c=0 or 1. Orthogonal basis copy is controlled permutation. For deletion ψψa→ψ0a' with independent a', c²=c; for a variable aψ, c²=c|<aψ|aφ>|, so the environment retains the missing input overlaps. Swapping second subsystem into environment is unitary; discarding environment is CPTP and not reversible on accessible system. Nondisturbing measurement dilation ψe0→ψeψ similarly requires c=c|<eψ|eφ>| and thus identical record rays for c>0.
+## B. Broadcast necessity as well as sufficiency
+For simultaneous diagonal states, measurement in common eigenbasis followed by preparation |jj><jj| gives each marginal input. For necessity suppose Γ broadcasts ρ0,ρ1. Let σ=(ρ0+ρ1)/2 and E=Tr_second Γ. Restrict to supp σ (invariant since positive Kraus terms sum to a state supported there). E fixes σ and both inputs. The fixed-state algebra lemma proved explicitly in #45 (issue-45-strong-subadditivity / report) gives ρ_i=⊕_j p_ij ω_i,j,L⊗τ_j,R, with τ fixed. For each j the extension Γ must leave arbitrary input L unchanged on this fixed block, so by the pure Choi marginal of the identity it has no information about L in its other output: Γ(x_L⊗τ_R) on block j equals x_L⊗ω_j,RC. Thus second marginal ρ_i=Σ_j p_ij θ_j. Block spectral additivity yields D(ρ_i||σ)=D(p_i||pbar)+Σ_j p_ij D(ω_i,j,L||ωbar_j,L). Preparation j→θ_j is a channel; apply the independently derived relative-entropy DPI in #44 to obtain D(ρ_i||σ)≤D(p_i||pbar). Each conditional relative entropy is nonnegative and zero only on equality (spectral KL proof #46). Therefore for each occupied block ω_i,j,L=ωbar_j,L. Both inputs commute because within each block they are scalar multiples of the same state; no assumption of full rank on original space. For a broadcast family every pair commutes, and finite-dimensional commuting Hermitian matrices admit common eigenbasis. The proof does not deduce necessity from the CNOT toy.
+## C. No signaling
+For arbitrary B observable M, Tr[(I⊗M)(E⊗id)ρ]=Tr[(E†I⊗M)ρ]=Tr[(I⊗M)ρ] by TP. Each local instrument outcome can steer the conditional B state, but the unconditioned sum is the same. To sort outcomes requires a flag. Transmitting a system is not local processing.
+## D. Exact CNOT
+Column ordering 00,01,10,11; output a00+b11; marginal diagonal (|a|²,|b|²). Fidelity of either to ψ is |a|⁴+|b|⁴; 0/1 inputs 1, +/- 1/2. Trace/norm 1, no other support. Independent matrix-vector and marginal scripts: 4/4, invalid custom menus rejected, Guess No.
+## Sources and gates
+Barnum, Caves, Fuchs, Jozsa, Schumacher, Noncommuting Mixed States Cannot Be Broadcast (1996 PRL, quant-ph/9511010v1), full argument; Kalev and Hen, No-broadcasting theorem and its classical counterpart (0704.1754v3), proof body; Pati and Braunstein, Quantum no-deleting principle (2000 Nature, quant-ph/9911090v2), inner-product argument. Aaronson lecture 6 PDF p46. Bodies retrieved 200 on date above. Pinned reference picks rows1664–1666. No quantitative hardware/speed claim. Tested scientific scope at all three levels. See group #411 for full logs: no baseline browser defect on this stop; all 3 depths both themes at 4 widths; MathML, keyboard, controls and Guess. Native AT/manual contrast #475, canonical metadata #7, all-reader replay #9 remain open. Scientific scope supported, release HOLD (audit ready for independent review, not lesson PASS).
+
+
+## Follow-up under #519 and #526 (Claude, 2026-12-05)
+
+Candidate: `main` at `c93452b`. Lesson changes since the audited main `0c3830f`: none. Verdict: **PASS**, subject to the observer.
+
+Every ledger row above was read again against the candidate lesson, simulator and test:
+- All six rows stand; the lesson, simulator and test are unchanged since the audited main. No-cloning, broadcasting (both directions, using the fixed-state lemma), no-deleting, no-signalling and the CNOT example are PROVEN in sections A–D above; Barnum et al., Kalev and Hen, and Pati and Braunstein are the matching published proofs.
+
+**Sources.** All references this lesson uses are in the [batch 15 source manifest](../batch-15-sources.md) (aaronson-2018-qclec, barnum-1996-broadcast, pati-2000-deleting, kalev-2008-broadcast): fetched logged out, HTTP 200, version, SHA-256, license and the locations checked. The full `--links` replay is recorded under [#523](../reference-links-523.md); none of its 5 environment-blocked links is used by this lesson.
+
+**Gates on the candidate** (details in the [batch 15 index](../batch-15.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#475).
+
+## Follow-up after the observer review (Claude, 2026-12-06)
+
+The 2026-12-05 PASS above missed two findings from the observer (Fable sub-agent, #39):
+- **P2**, `src/content/stops/no-go-theorems.mdx:16`: the Scope asks why entanglement cannot send messages; the kid level said only that it cannot.
+- **P3**, same line: "mixed states" and "broadcast" were not explained for a kid.
+
+Repair: #541 commit `3b390cd`, with the observer's wording, merged to `main` in `fa02fc7`. Kid wording only; no formula, simulator or test changed, so every ledger row stands.
+
+New candidate: `main` at `fa02fc7`. Verdict: **PASS**, subject to the observer.
+
+**Gates** on `42baaaf`, the #541 candidate, whose lessons, simulators and components match `fa02fc7` exactly (empty `git diff` on the three lesson files, `src/lib` and `src/components`): npm test 3277 pass, 0 fail; build 345 pages; offline reference check 912 sources, 1693 lesson links, 0 problems; batch 15 browser check 80 runs (10 lessons, 320/390/768/1280 px, light and dark), 0 axe violations, 0 problems; Orca 48.9 on the three lessons #541 changed, 280/280 words heard and 20/20 formulas; manual keyboard and contrast pass, 24 visits, 0 problems. Results: [#541 comment](https://github.com/alinademi/quantum-algos/issues/541#issuecomment-7450639698). CI `gate` and `check` on `fa02fc7`: green.
