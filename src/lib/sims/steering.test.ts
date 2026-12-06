@@ -140,11 +140,19 @@ test('Horodecki: for random settings on the Werner state, CHSH never exceeds 2 s
 
 test('status ladder: separable <= 1/3 < entangled only <= 1/2 < steerable; ordering of the published thresholds', () => {
   assert.ok(1 / 3 < STEER_ALL_PROJECTIVE && STEER_ALL_PROJECTIVE < BELL_LOCAL_UP_TO && BELL_LOCAL_UP_TO < BELL_VIOLATED_ABOVE && BELL_VIOLATED_ABOVE < Math.SQRT1_2);
-  // published values, entered by hand: 1/2 (Wiseman et al. 2007), 0.6875 and 0.6961 (Designolle et al. 2023, Table I)
-  assert.equal(STEER_ALL_PROJECTIVE, 0.5); assert.equal(BELL_LOCAL_UP_TO, 0.6875); assert.equal(BELL_VIOLATED_ABOVE, 0.6961);
-  const expect: Record<string, number> = { '0.2': 0, '1/3': 0, '0.4': 1, '0.5': 1, '0.6': 2, '0.7': 4, '0.75': 4, '1': 4 };
+  // Conservative cutoffs: published 2023 local model rounded down, checked 2026 preprint violation witness rounded up.
+  assert.equal(STEER_ALL_PROJECTIVE, 0.5); assert.equal(BELL_LOCAL_UP_TO, 0.6874); assert.equal(BELL_VIOLATED_ABOVE, 0.69505);
+  const expect: Record<string, number> = { '0.2': 0, '1/3': 0, '0.4': 1, '0.5': 1, '0.6': 2, '0.6874': 2, '0.69': 3, '0.69505': 3, '0.6951': 4, '0.7': 4, '0.75': 4, '1': 4 };
   for (const pv of P_OPTIONS) assert.equal(status(parseP(pv)), expect[pv], pv);
   assert.equal(status(0.69), 3);
+  assert.equal(status(0.6874), 2);
+  assert.equal(status(0.6874000000001), 3); // no EPS widening past the certified displayed cutoff
+  assert.equal(status(0.6875), 3); // historical roundup is not a certified local endpoint
+  assert.equal(status(0.69505), 3);
+  assert.equal(status(0.6950500000001), 4);
+  assert.equal(status(0.6951), 4);
+  const bound = out({p:'0.6',axes:'3'})['Bell nonlocality, projective measurements (conservative cutoffs)'];
+  assert.equal(bound, 'local model guaranteed for p ≤ 0.6874; violation guaranteed for p > 0.69505; exact threshold unknown');
   // the lab never says Bell nonlocal for p <= 1/sqrt2 by CHSH, yet knows a violation at 0.7
   assert.equal(out({ p: '0.7', axes: '3' })['CHSH above the local bound 2?'], 'no');
   assert.equal(status(0.7), 4);

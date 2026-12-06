@@ -123,7 +123,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 - Science audit P1-03: specifies the cat-controlled check, X parity readout and preparation verification; tests eigenspace coherence.
 - Science audit P1-02: distinguishes ideal Pauli twirling from noisy inserted gates and compiled-cycle noise tailoring.
 
-- Science audit P1-01: Werner steering has exact threshold 1/2 for arbitrary local POVMs; the Bell-local lower bound is updated.
+- Science audit P1-01: Werner steering has exact threshold 1/2 for arbitrary local POVMs. #491 distinguishes historical rounded Werner projective Bell bounds and uses conservative cutoffs 0.6874 and 0.69505 (the latter from an independently checked 2026 preprint computation); exact threshold remains open.
 
 - Curriculum (`docs/curriculum.md`): 12 regions, 62 lines, 530 planned stops.
 - Built: 340 stops. Foundations (51), Gates and circuits (52), Algorithms (90), Math toolkit (40), Complexity and theory (27), Quantum information (33, complete), Protocols and crypto (6), Hardware and machines (9), Error correction and fault tolerance (31), Industry and business (1). The other 190 show as planned on the map.
