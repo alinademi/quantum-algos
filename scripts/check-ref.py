@@ -19,23 +19,200 @@ Usage:
 
 DOIs are checked with Crossref, arXiv ids with the arXiv API.
 """
-import difflib, gzip, html, json, re, sys, time, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+import difflib, gzip, html, http.client, io, ipaddress, json, re, socket, ssl, sys, time, urllib.error, urllib.parse, xml.etree.ElementTree as ET, zlib
+from email.utils import parsedate_to_datetime
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from html.parser import HTMLParser
 import subprocess
 
-UA = {'User-Agent': 'qce-ref-check/1.1'}
+UA = {'User-Agent': 'qce-ref-check/1.1', 'Accept-Encoding': 'identity', 'Connection': 'close'}
+SOCKET_TIMEOUT = 15
+FETCH_TIMEOUT = 90
+MAX_REQUESTS = 10
+MAX_REDIRECTS = 5
+MAX_TRIES = 5
+MAX_RETRY_DELAY = 8
+MAX_WIRE_BYTES = 32 * 1024 * 1024
+MAX_DECODED_BYTES = 64 * 1024 * 1024
 
-def get(url, tries=5):
-    for i in range(tries):
+
+def safe_url(link):
+    """Transport policy, independent of the reader-facing source/anchor rules."""
+    try:
+        if not isinstance(link, str) or len(link) > 8192 or any(not 32 < ord(c) < 127 for c in link):
+            raise ValueError
+        url = urllib.parse.urlsplit(link)
+        host = url.hostname or ''
+        if (url.scheme != 'https' or url.username is not None or url.password is not None
+                or url.port not in (None, 443) or not host):
+            raise ValueError
+        # Public DNS names only; reject literals, local names and ambiguous authority syntax.
+        name = host.rstrip('.')
+        if ('.' not in name or not re.fullmatch(r'[a-z0-9.-]+', name)
+                or not any(c.isalpha() for c in name.split('.')[-1])
+                or any(not re.fullmatch(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?', label)
+                       for label in name.split('.'))
+                or name.endswith(('.localhost', '.local', '.internal', '.home.arpa'))
+                or not re.fullmatch(r'[a-zA-Z0-9.-]+(?::443)?', url.netloc)):
+            raise ValueError
+        return url
+    except (ValueError, TypeError):
+        raise urllib.error.URLError('link must be https with a public DNS host, port 443 and no credentials') from None
+
+
+def public_addresses(host):
+    # Resolve once and reject the entire answer if any destination is not public.
+    # Connect only to these numeric socket addresses, not to the name a second time.
+    addresses = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM, proto=socket.IPPROTO_TCP)
+    if not addresses:
+        raise urllib.error.URLError('no public DNS address')
+    for family, _, _, _, address in addresses:
+        ip = ipaddress.ip_address(address[0])
+        if isinstance(ip, ipaddress.IPv6Address):
+            ip = ip.ipv4_mapped or ip
+        if (family not in (socket.AF_INET, socket.AF_INET6) or not ip.is_global
+                or ip.is_multicast or ip.is_reserved
+                or isinstance(ip, ipaddress.IPv6Address) and (ip.sixtofour or ip.teredo
+                    or ip in ipaddress.ip_network('64:ff9b::/96') or ip in ipaddress.ip_network('64:ff9b:1::/48'))):
+            raise urllib.error.URLError('DNS returned a non-public address')
+    return addresses
+
+
+def open_https(url):
+    """Direct HTTPS only (no proxy or second DNS lookup); keep TLS hostname verification."""
+    addresses = public_addresses(url.hostname)
+    conn = http.client.HTTPSConnection(url.hostname, 443, timeout=SOCKET_TIMEOUT)
+    context = ssl.create_default_context()
+    for family, kind, proto, _, address in addresses:
+        sock = socket.socket(family, kind, proto)
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
-                body = r.read()
-                return gzip.decompress(body) if body[:2] == b'\x1f\x8b' else body  # some sites gzip even unasked
-        except urllib.error.HTTPError as e:
-            if e.code != 429 or i == tries - 1: raise
-            time.sleep(int(e.headers.get('Retry-After') or 2 ** i))  # rate limited: wait, then retry
+            sock.settimeout(SOCKET_TIMEOUT)
+            sock.connect(address)
+            conn.sock = context.wrap_socket(sock, server_hostname=url.hostname)
+            break
+        except OSError:
+            sock.close()
+    else:
+        raise urllib.error.URLError('could not establish verified HTTPS connection')
+    try:
+        target = urllib.parse.urlunsplit(('', '', url.path or '/', url.query, ''))
+        conn.request('GET', target, headers=UA)
+        return conn
+    except BaseException:
+        conn.close()
+        raise
+
+
+def read_body(response):
+    if response.length is not None and response.length > MAX_WIRE_BYTES:
+        raise urllib.error.URLError('response byte limit exceeded')
+    expected = response.length
+    body = response.read(MAX_WIRE_BYTES + 1)
+    if len(body) > MAX_WIRE_BYTES:
+        raise urllib.error.URLError('response byte limit exceeded')
+    if expected is not None and len(body) != expected:
+        raise urllib.error.URLError('incomplete response')
+    # Some servers gzip even when identity was requested. Bound inflation too.
+    encoding = response.getheader('Content-Encoding', '').strip().lower()
+    if encoding not in ('', 'identity', 'gzip'):
+        raise urllib.error.URLError('unsupported response encoding')
+    if body[:2] == b'\x1f\x8b' or encoding == 'gzip':
+        try:
+            with gzip.GzipFile(fileobj=io.BytesIO(body)) as stream:
+                body = stream.read(MAX_DECODED_BYTES + 1)
+        except (OSError, EOFError, zlib.error):
+            raise urllib.error.URLError('invalid gzip response') from None
+    if len(body) > MAX_DECODED_BYTES:
+        raise urllib.error.URLError('decoded response byte limit exceeded')
+    if not body:
+        raise urllib.error.URLError('empty response')
+    return body
+
+
+def retry_delay(value, attempt):
+    try:
+        if value is None:
+            delay = 2 ** (attempt - 1)
+        elif re.fullmatch(r'[0-9]{1,9}', value):
+            delay = int(value)
+        else:
+            delay = max(0, parsedate_to_datetime(value).timestamp() - time.time())
+        if not 0 <= delay <= MAX_RETRY_DELAY:
+            raise ValueError
+        return delay
+    except (ValueError, TypeError, OverflowError):
+        raise urllib.error.URLError('Retry-After invalid or exceeds retry budget') from None
+
+
+def fetch_url(link, tries=MAX_TRIES):
+    """Run inside a deadline-bound child. Every hop passes the same network policy."""
+    if not isinstance(tries, int) or not 1 <= tries <= MAX_TRIES:
+        raise urllib.error.URLError('invalid retry budget')
+    redirects = attempts = 0
+    for _ in range(MAX_REQUESTS):
+        url = safe_url(link)
+        conn = open_https(url)
+        try:
+            with conn.getresponse() as response:
+                code = response.status
+                if code in (301, 302, 303, 307, 308):
+                    redirects += 1
+                    location = response.getheader('Location')
+                    if redirects > MAX_REDIRECTS or not location:
+                        raise urllib.error.URLError('redirect limit exceeded or missing Location')
+                    if any(ord(c) <= 32 or ord(c) == 127 for c in location):
+                        raise urllib.error.URLError('invalid redirect Location')
+                    link = urllib.parse.urljoin(link, location)
+                    continue
+                if code == 200:
+                    return read_body(response)
+                attempts += 1
+                if code != 429 or attempts >= tries:
+                    raise urllib.error.HTTPError(link, code, 'HTTP status failure', {}, None)
+                delay = retry_delay(response.getheader('Retry-After'), attempts)
+        finally:
+            conn.close()
+        time.sleep(delay)
+    raise urllib.error.URLError('request budget exceeded')
+
+
+def get(url, tries=MAX_TRIES):
+    safe_url(url)  # Reject before starting even a worker.
+    # A per-fetch process deadline also bounds slow headers, DNS, TLS and trickle
+    # responses that could otherwise defeat a socket inactivity timeout.
+    try:
+        result = subprocess.run([sys.executable, str(Path(__file__).resolve()), '--fetch-worker'],
+                                input=json.dumps([url, tries]).encode(), capture_output=True,
+                                timeout=FETCH_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        raise urllib.error.URLError('fetch deadline exceeded') from None
+    if result.returncode:
+        try:
+            error = json.loads(result.stderr)
+        except (ValueError, UnicodeError):
+            raise urllib.error.URLError('fetch worker failed') from None
+        if error.get('status'):
+            raise urllib.error.HTTPError(url, error['status'], 'HTTP status failure', {}, None)
+        raise urllib.error.URLError(error['reason'])
+    return result.stdout
+
+
+def fetch_worker():
+    try:
+        link, tries = json.load(sys.stdin)
+        sys.stdout.buffer.write(fetch_url(link, tries))
+    except urllib.error.HTTPError as exc:
+        print(json.dumps({'status': exc.code}), file=sys.stderr)
+        return 1
+    except urllib.error.URLError as exc:
+        print(json.dumps({'reason': str(exc.reason)}), file=sys.stderr)
+        return 1
+    except (OSError, ValueError, EOFError, http.client.HTTPException) as exc:
+        # Do not echo destinations or remote response text into diagnostics.
+        print(json.dumps({'reason': f'fetch failed ({type(exc).__name__})'}), file=sys.stderr)
+        return 1
+    return 0
 
 def names(people):
     people = [p for p in people if p]
@@ -159,12 +336,10 @@ def beginner_reading(md, path):
 def external_link_problem(link):
     """Mechanical rules from docs/references.md, shared by picks and lesson links."""
     try:
-        url = urllib.parse.urlsplit(link)
-        host = (url.hostname or '').lower().removeprefix('www.')
-    except (ValueError, TypeError):
-        return 'invalid URL'
-    if url.scheme != 'https' or not host or url.username or url.password:
-        return 'link must be https with a host and no credentials'
+        url = safe_url(link)
+    except urllib.error.URLError as exc:
+        return str(exc.reason)
+    host = url.hostname.rstrip('.').removeprefix('www.')
     # A version-pinned arXiv PDF with a valid page anchor is a precise
     # destination for textbook/lecture material; bare PDFs remain disallowed.
     anchored_pdf = (host == 'arxiv.org' and
@@ -272,17 +447,20 @@ def check_inline_arxiv_sources(rows, sources):
 
 
 def check_picks(md, keys, open_links, path_of_md):
-    problems, per = [], {}
+    problems, per, permitted = [], {}, []
     for p in table(md, 'Learn more'):
         s, link, where = p['stop'], p['link'], f"{p['stop']} > {p['key']}"
         per[s] = per.get(s, 0) + 1
+        before = len(problems)
         if p['key'] not in keys: problems.append(f'{where}: unknown source key')
         if p['part'] in ('', '-'): problems.append(f'{where}: no Part (say where to look)')
         problem = external_link_problem(link)
         if problem: problems.append(f'{where}: {problem}')
+        if len(problems) == before and per[s] <= 3:
+            permitted.append(p)
     problems += [f'{s}: {n} picks, keep at most 3' for s, n in per.items() if n > 3]
     problems += beginner_reading(md, path_of_md)
-    if open_links: problems += check_links(table(md, 'Learn more'))
+    if open_links: problems += check_links(permitted)
     return problems
 
 def pdf_page_text(filename, page, ocr=False):
@@ -310,38 +488,58 @@ def pdf_page_text(filename, page, ocr=False):
     return (layer.strip() + '\n' if norm(layer).strip() else '') + result.stdout
 
 
-def check_links(picks):
+def check_link_body(p, body):
     import tempfile
-    pages, problems = {}, []
-    def fetch(url):
-        try: return url, get(url)
-        except Exception as e: return url, e
+    _, _, frag = p['link'].partition('#')
+    where = p.get('where') or f"{p['stop']} > {p['key']}"
+    if isinstance(body, Exception):
+        return f'{where}: link does not open ({body})'
+    page = re.fullmatch(r'page=(\d+)', frag)
+    if page:
+        if body[:4] != b'%PDF':
+            return f'{where}: page fragment points to a non-PDF'
+        words = norm(p['part'].split(',', 1)[-1]).split()
+        shown = lambda text: sum(w in norm(text) for w in words) >= 0.6 * len(words)
+        with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
+            f.write(body); f.flush()
+            try:
+                page_text = pdf_page_text(f.name, page[1])
+                if words and not shown(page_text):
+                    page_text = pdf_page_text(f.name, page[1], ocr=True)
+            except (OSError, ValueError, subprocess.SubprocessError) as e:
+                return f'{where}: could not verify PDF page {page[1]} ({e})'
+        if words and not shown(page_text):
+            return f'{where}: page {page[1]} does not show "{p["part"]}"'
+    elif frag:
+        anchor = re.escape(urllib.parse.unquote(frag)).encode()
+        if not re.search(rb'\b(?:id|name)\s*=\s*(["\'])' + anchor + rb'\1', body):
+            return f'{where}: no #{frag} on the page'
+    return None
+
+
+def check_links(picks):
+    groups, problems = {}, []
+    for i, p in enumerate(picks):
+        problem = external_link_problem(p['link'])
+        if problem:
+            where = p.get('where') or f"{p['stop']} > {p['key']}"
+            problems.append((i, f'{where}: {problem}'))
+        else:
+            groups.setdefault(p['link'].split('#')[0], []).append((i, p))
+
+    def check_group(base):
+        try:
+            body = get(base)
+        except Exception as e:
+            body = e
+        # Return only diagnostics, not bodies. At most four bodies are retained.
+        return [(i, problem) for i, p in groups[base] if (problem := check_link_body(p, body))]
+
     with ThreadPoolExecutor(4) as pool:
-        pages = dict(pool.map(fetch, sorted({p['link'].split('#')[0] for p in picks})))
-    for p in picks:
-        base, _, frag = p['link'].partition('#')
-        body, where = pages[base], p.get('where') or f"{p['stop']} > {p['key']}"
-        if isinstance(body, Exception): problems.append(f'{where}: link does not open ({body})'); continue
-        page = re.fullmatch(r'page=(\d+)', frag)
-        if page:
-            if body[:4] != b'%PDF':
-                problems.append(f'{where}: page fragment points to a non-PDF'); continue
-            words = norm(p['part'].split(',', 1)[-1]).split()
-            shown = lambda text: sum(w in norm(text) for w in words) >= 0.6 * len(words)
-            with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
-                f.write(body); f.flush()
-                try:
-                    page_text = pdf_page_text(f.name, page[1])
-                    if words and not shown(page_text):
-                        page_text = pdf_page_text(f.name, page[1], ocr=True)
-                except (OSError, ValueError, subprocess.SubprocessError) as e:
-                    problems.append(f'{where}: could not verify PDF page {page[1]} ({e})'); continue
-            if words and not shown(page_text): problems.append(f'{where}: page {page[1]} does not show "{p["part"]}"')
-        elif frag:
-            anchor = re.escape(urllib.parse.unquote(frag)).encode()
-            if not re.search(rb'\b(?:id|name)\s*=\s*(["\'])' + anchor + rb'\1', body):
-                problems.append(f'{where}: no #{frag} on the page')
-    return problems
+        for errors in pool.map(check_group, groups):
+            problems.extend(errors)
+    return [problem for _, problem in sorted(problems)]
+
 
 def check_file(path, open_links=False):
     md = open(path).read()
@@ -378,6 +576,8 @@ def check_file(path, open_links=False):
     return not problems
 
 if __name__ == '__main__':
+    if sys.argv[1:] == ['--fetch-worker']:
+        sys.exit(fetch_worker())
     if len(sys.argv) > 1 and sys.argv[1].endswith('.md'):
         sys.exit(0 if check_file(sys.argv[1], '--links' in sys.argv) else 1)
 
