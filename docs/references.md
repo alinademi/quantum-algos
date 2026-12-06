@@ -678,7 +678,7 @@ Rules:
 | emerson-2005-twirl | Emerson, Alicki and Życzkowski | 2005 | Scalable noise estimation with random unitary operators | Journal of Optics B: Quantum and Semiclassical Optics | Paper | Research | 10.1088/1464-4266/7/10/021 | arXiv:quant-ph/0503243 | https://arxiv.org/abs/quant-ph/0503243 | arXiv title: "Scalable Noise Estimation with Random Unitary Operators" |
 | magesan-2012-interleaved | Magesan et al. | 2012 | Efficient Measurement of Quantum Gate Error by Interleaved Randomized Benchmarking | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.109.080505 | arXiv:1203.4550 | https://arxiv.org/abs/1203.4550 | - |
 | hayashi-2006-qrac | Hayashi et al. | 2006 | (4,1)-Quantum random access coding does not exist—one qubit is not enough to recover one of four bits | New Journal of Physics | Paper | Research | 10.1088/1367-2630/8/8/129 | arXiv:quant-ph/0604061 | https://arxiv.org/abs/quant-ph/0604061 | arXiv title: "(4,1)-Quantum Random Access Coding Does Not Exist"; also credits Chuang for the 3-to-1 code |
-| winter-2016-coherence | Winter and Yang | 2016 | Operational Resource Theory of Coherence | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.116.120404 | arXiv:1506.07975 | https://arxiv.org/abs/1506.07975 | - |
+| winter-2016-coherence | Winter and Yang | 2016 | Operational Resource Theory of Coherence | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.116.120404 | arXiv:1506.07975 | https://arxiv.org/abs/1506.07975v3 | Theorems 6 and 8 (PDF pp. 3–4) |
 | streltsov-2015-entanglement | Streltsov et al. | 2015 | Measuring Quantum Coherence with Entanglement | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.115.020403 | arXiv:1502.05876 | https://arxiv.org/abs/1502.05876 | - |
 | koashi-2001-mixed | Koashi and Imoto | 2001 | Compressibility of Quantum Mixed-State Signals | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.87.017902 | arXiv:quant-ph/0103128 | https://arxiv.org/abs/quant-ph/0103128 | arXiv title: "Compressibility of Mixed-State Signals" |
 | reeb-2014-landauer | Reeb and Wolf | 2014 | An improved Landauer principle with finite-size corrections | New Journal of Physics | Paper | Research | 10.1088/1367-2630/16/10/103011 | arXiv:1306.4352 | https://arxiv.org/abs/1306.4352 | - |
@@ -1747,7 +1747,7 @@ Rules:
 | resource-theories | brandao-2015-reversible | Full paper: general structure of quantum resource theories | https://arxiv.org/abs/1502.03149 |
 | coherence-resource | streltsov-2017-coherence | Section II, Resource theories of quantum coherence | https://arxiv.org/pdf/1609.02439v3#page=3 |
 | coherence-resource | baumgratz-2014-coherence | Full paper: quantifying coherence | https://arxiv.org/abs/1311.0275v3 |
-| coherence-resource | winter-2016-coherence | Full paper: distillable coherence and coherence cost | https://arxiv.org/abs/1506.07975 |
+| coherence-resource | winter-2016-coherence | Theorems 6 and 8: distillable coherence and coherence cost | https://arxiv.org/abs/1506.07975v3 |
 | magic | dewolf-notes | Section 20.4, T-gates and magic states | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=188 |
 | magic | veitch-2014-magic | Full paper: resource theory of stabilizer computation | https://arxiv.org/abs/1307.7171v1 |
 | quantum-thermo | goold-2016-thermo | Section III, Example 3: Landauer's principle | https://arxiv.org/pdf/1505.07835v3#page=16 |
