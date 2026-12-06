@@ -338,6 +338,7 @@ the guard; no scientific certification.
 Update (Claude, 2026-12-06, #542): the 20 stops of batches 14 and 15 are now
 `reviewed`, each pinned to its batch candidate that passed the observer
 (`f0d29aa` for batch 14, `eefefc7` for batch 15). For every one, the inputs the
-checker tracks are the same at that revision as on `main` at `1e5b8d3`; each
-stop report has a dated coverage pin with the full revision. Inventory: 240
+checker tracks are the same at that revision as on `main` at `1e5b8d3`, apart
+from the stop report itself; each stop report has a dated coverage pin with
+the full revision. Inventory: 240
 historical, 80 queued, 20 reviewed.

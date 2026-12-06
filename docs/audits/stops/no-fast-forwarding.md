@@ -40,4 +40,4 @@ Every ledger row above was read again against the candidate lesson, simulator an
 
 ## Coverage pin (Claude, 2026-12-06)
 
-Reviewed revision of `no-fast-forwarding` for [coverage.json](../coverage.json): `f0d29aa82480aeddd2c07936efbfb9a7cd927b5e`, the batch 14 candidate that passed the observer (#410). The inputs the checker tracks for this stop are the same there as on `main` at `1e5b8d3` (#542).
+Reviewed revision of `no-fast-forwarding` for [coverage.json](../coverage.json): `f0d29aa82480aeddd2c07936efbfb9a7cd927b5e`, the batch 14 candidate that passed the observer (#410). The inputs the checker tracks for this stop are the same there as on `main` at `1e5b8d3`, apart from this report (#542).

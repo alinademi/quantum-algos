@@ -30,4 +30,4 @@ Every ledger row above was read again against the candidate lesson, simulator an
 
 ## Coverage pin (Claude, 2026-12-06)
 
-Reviewed revision of `von-neumann-entropy` for [coverage.json](../coverage.json): `eefefc765dc154f65a3e88c5f9357b238f1789dc`, the batch 15 candidate that passed the observer (#411). The inputs the checker tracks for this stop are the same there as on `main` at `1e5b8d3` (#542).
+Reviewed revision of `von-neumann-entropy` for [coverage.json](../coverage.json): `eefefc765dc154f65a3e88c5f9357b238f1789dc`, the batch 15 candidate that passed the observer (#411). The inputs the checker tracks for this stop are the same there as on `main` at `1e5b8d3`, apart from this report (#542).
