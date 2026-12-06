@@ -33,3 +33,7 @@ Every ledger row above was read again against the candidate lesson, simulator an
 **Gates on the candidate** (details in the [batch 15 index](../batch-15.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#475).
 
 **Correction after observer review, 2026-12-06.** The compression bound is PROVEN (#474 §§1–3) and SOURCE-VERIFIED (Renes and Renner 2012, Theorem 1); it does not need the #526 exception. Tomamichel §6.2 starts on PDF page 97, not 98 as the ledger above says ("pp91,98"); the Learn more link in `docs/references.md` now opens `#page=97`.
+
+## Coverage pin (Claude, 2026-12-06)
+
+Reviewed revision of `one-shot-entropies` for [coverage.json](../coverage.json): `eefefc765dc154f65a3e88c5f9357b238f1789dc`, the batch 15 candidate that passed the observer (#411). The inputs the checker tracks for this stop are the same there as on `main` at `1e5b8d3`, apart from this report (#542).
