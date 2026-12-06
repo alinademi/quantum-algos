@@ -247,3 +247,5 @@ Batch 11 follow-up VII: distinguish projected matrix entry counts from distinct 
 Batch 11 browser follow-up: move qPCA's long partial-SWAP identity to an accessible display-math block to prevent 320px engineer-level overflow.
 
 Batch 11 audit follow-up: make the local-design, SDP/LP access and precision assumptions explicit, qualify the TDA modeled count and recommendation recovery conditions, and serve the existing font families locally rather than depending on Google Fonts requests.
+
+Concatenated-code repair (#406): distinguish independent perfect-check bit-flip recursion from local stochastic joint fault-set bounds and overlap-safe level reduction; arbitrary correlations and hardware threshold claims excluded.
