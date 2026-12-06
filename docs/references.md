@@ -77,6 +77,7 @@ Rules:
 | reichardt-2011-reflections | Reichardt | 2011 | Reflections for quantum query algorithms | SODA | Paper | Research | 10.1137/1.9781611973082.44 | arXiv:1005.1601 | https://arxiv.org/abs/1005.1601 | First arXiv version 2010 |
 | hoyer-2006-weights | Hoyer, Lee and Spalek | 2006 | Negative weights make adversaries stronger | arXiv | Paper | Research | - | arXiv:quant-ph/0611054 | https://arxiv.org/abs/quant-ph/0611054 | - |
 | childs-2008-universalwalk | Childs | 2008 | Universal computation by quantum walk | arXiv | Paper | Research | - | arXiv:0806.1972 | https://arxiv.org/abs/0806.1972 | - |
+| childs-2013-multiparticle-walk | Childs, Gosset and Webb | 2013 | Universal Computation by Multiparticle Quantum Walk | Science | Paper | Research | 10.1126/science.1229957 | arXiv:1205.3782 | https://arxiv.org/abs/1205.3782v2 | arXiv title: "Universal computation by multi-particle quantum walk"; single-particle Theorem 1 and truncation Lemma 2, pp. 29–32, Appendix F/H |
 | yamakawa-2022-verifiable | Yamakawa and Zhandry | 2022 | Verifiable Quantum Advantage without Structure | arXiv | Paper | Research | - | arXiv:2204.02063 | https://arxiv.org/abs/2204.02063 | - |
 | fitzsimons-2012-verifiable | Fitzsimons and Kashefi | 2012 | Unconditionally verifiable blind computation | arXiv | Paper | Research | - | arXiv:1203.5217 | https://arxiv.org/abs/1203.5217 | - |
 | chen-2022-nisq | Chen et al. | 2022 | The Complexity of NISQ | arXiv | Paper | Research | - | arXiv:2210.07234 | https://arxiv.org/abs/2210.07234 | - |
