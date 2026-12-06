@@ -1,4 +1,6 @@
-"""Focused offline tests for the reference checker's lesson-link rules."""
+"""Focused offline tests for the reference checker and fetch policy."""
+import gzip
+import io
 import importlib.util
 from pathlib import Path
 import tempfile
@@ -6,11 +8,189 @@ import threading
 import time
 from subprocess import CompletedProcess
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 spec = importlib.util.spec_from_file_location('check_ref', Path(__file__).with_name('check-ref.py'))
 refs = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(refs)
+
+
+class FetchPolicy(unittest.TestCase):
+    def response(self, status=200, body=b'<h2 id="topic">Topic</h2>', headers=b''):
+        # Feed real HTTPResponse parsing with synthetic wire bytes only.
+        wire = b'HTTP/1.1 %d Test\r\n' % status + headers + b'\r\n' + body
+        sock = MagicMock()
+        sock.makefile.return_value = io.BytesIO(wire)
+        response = refs.http.client.HTTPResponse(sock)
+        response.begin()
+        conn = MagicMock()
+        conn.getresponse.return_value = response
+        return conn
+
+    def test_rejected_picks_never_fetch(self):
+        urls = [
+            ('file:///synthetic/never-read', 'k', 'Topic'),
+            ('https://example.org/unknown', 'unknown', 'Topic'),
+            ('https://example.org/empty', 'k', '-'),
+            ('https://example.org/excess', 'k', 'Topic'),
+        ]
+        picks = [dict(stop='s', key=key, part=part, link=url) for url, key, part in urls]
+        picks.append(dict(stop='valid', key='k', part='Topic', link='https://example.org/read#topic'))
+        with patch.object(refs, 'table', return_value=picks), patch.object(
+                refs, 'beginner_reading', return_value=[]), patch.object(
+                refs, 'get', return_value=b'<h2 id="topic">Topic</h2>') as get:
+            problems = refs.check_picks('', {'k'}, True, None)
+        self.assertEqual(len(problems), 4)
+        get.assert_called_once_with('https://example.org/read')
+
+    def test_direct_links_reject_before_get(self):
+        picks = [{'where': 's', 'part': '', 'link': url} for url in (
+            'file:///synthetic/never-read', 'https://@example.org/topic',
+            'https://doi.org/10.1/example', 'https://example.org/')]
+        with patch.object(refs, 'get') as get:
+            self.assertEqual(len(refs.check_links(picks)), 4)
+        get.assert_not_called()
+
+    def test_bad_urls_never_open_or_start_worker(self):
+        for url in ('file:///synthetic', 'http://example.org/topic', 'https://@example.org/topic',
+                    'https://user:secret@example.org/topic', 'https://localhost/topic',
+                    'https://x.local/topic', 'https://127.0.0.1/topic', 'https://[::1]/topic',
+                    'https://example.org:444/topic', 'https://example.org:bad/topic',
+                    'https://example.org\n/topic', 'https://example.org%40evil.example/topic',
+                    'https://example.org\\evil.example/topic'):
+            with self.subTest(url=url), patch.object(refs, 'open_https') as open_https, patch.object(
+                    refs.subprocess, 'run') as run:
+                with self.assertRaises(refs.urllib.error.URLError):
+                    refs.fetch_url(url)
+                with self.assertRaises(refs.urllib.error.URLError):
+                    refs.get(url)
+                open_https.assert_not_called()
+                run.assert_not_called()
+
+    def address(self, ip):
+        v6 = ':' in ip
+        return (refs.socket.AF_INET6 if v6 else refs.socket.AF_INET, refs.socket.SOCK_STREAM,
+                refs.socket.IPPROTO_TCP, '', (ip, 443, 0, 0) if v6 else (ip, 443))
+
+    def test_private_mixed_dns_never_connects(self):
+        for ip in ('127.1.2.3', '10.0.0.1', '169.254.169.254', '100.64.0.1', '::1',
+                   '::ffff:192.168.0.1', 'fc00::1', '224.0.0.1', '64:ff9b::7f00:1'):
+            with self.subTest(ip=ip), patch.object(refs.socket, 'getaddrinfo',
+                    return_value=[self.address('8.8.8.8'), self.address(ip)]), patch.object(
+                    refs.socket, 'socket') as connect:
+                with self.assertRaisesRegex(refs.urllib.error.URLError, 'non-public'):
+                    refs.fetch_url('https://example.org/topic')
+                connect.assert_not_called()
+
+    def test_connection_pins_dns_and_retains_tls_name(self):
+        addr = self.address('8.8.8.8')
+        with patch.object(refs.socket, 'getaddrinfo', return_value=[addr]) as dns, patch.object(
+                refs.socket, 'socket') as create, patch.object(refs.ssl, 'create_default_context') as context, patch.object(
+                refs.http.client, 'HTTPSConnection') as https:
+            conn = refs.open_https(refs.safe_url('https://example.org/read?x=y#topic'))
+        dns.assert_called_once_with('example.org', 443, type=refs.socket.SOCK_STREAM, proto=refs.socket.IPPROTO_TCP)
+        create.return_value.connect.assert_called_once_with(addr[-1])
+        context.return_value.wrap_socket.assert_called_once_with(create.return_value, server_hostname='example.org')
+        self.assertIs(conn.sock, context.return_value.wrap_socket.return_value)
+        https.return_value.request.assert_called_once_with('GET', '/read?x=y', headers=refs.UA)
+
+    def test_redirect_policy_and_limits(self):
+        for target in (b'http://example.org/read', b'https://@example.org/read',
+                       b'https://localhost/read', b'file:///synthetic'):
+            with self.subTest(target=target), patch.object(refs, 'open_https',
+                    return_value=self.response(302, b'', b'Location: ' + target + b'\r\n')) as open_https:
+                with self.assertRaises(refs.urllib.error.URLError):
+                    refs.fetch_url('https://example.org/start')
+                self.assertEqual(open_https.call_count, 1)
+        with patch.object(refs, 'open_https', side_effect=[
+                self.response(302, b'', b'Location: /read\r\n'), self.response()]) as open_https:
+            self.assertIn(b'id="topic"', refs.fetch_url('https://example.org/start'))
+            self.assertEqual(open_https.call_args.args[0].path, '/read')
+        with patch.object(refs, 'open_https', side_effect=lambda url:
+                self.response(302, b'', b'Location: /loop\r\n')) as open_https:
+            with self.assertRaisesRegex(refs.urllib.error.URLError, 'redirect limit'):
+                refs.fetch_url('https://example.org/start')
+            self.assertEqual(open_https.call_count, refs.MAX_REDIRECTS + 1)
+        # A new public-looking name on a redirect must undergo DNS validation too.
+        first = self.response(302, b'', b'Location: https://other.example/read\r\n')
+        real_open = refs.open_https
+        with patch.object(refs, 'open_https', side_effect=lambda u: first if u.hostname == 'example.org' else real_open(u)), patch.object(
+                refs.socket, 'getaddrinfo', return_value=[self.address('127.0.0.1')]) as dns, patch.object(
+                refs.socket, 'socket') as connect:
+            with self.assertRaisesRegex(refs.urllib.error.URLError, 'non-public'):
+                refs.fetch_url('https://example.org/start')
+            dns.assert_called_once_with('other.example', 443, type=refs.socket.SOCK_STREAM, proto=refs.socket.IPPROTO_TCP)
+            connect.assert_not_called()
+
+    def test_retry_budget_and_normal_retry(self):
+        for delay in (b'86400', b'-1', b'not-a-date'):
+            with self.subTest(delay=delay), patch.object(refs, 'open_https',
+                    return_value=self.response(429, b'', b'Retry-After: ' + delay + b'\r\n')) as open_https, patch.object(
+                    refs.time, 'sleep') as sleep:
+                with self.assertRaisesRegex(refs.urllib.error.URLError, 'retry budget'):
+                    refs.fetch_url('https://example.org/read')
+                sleep.assert_not_called()
+                self.assertEqual(open_https.call_count, 1)
+        with patch.object(refs, 'open_https', side_effect=[
+                self.response(429, b'', b'Retry-After: 2\r\n'), self.response()]), patch.object(
+                refs.time, 'sleep') as sleep:
+            self.assertIn(b'Topic', refs.fetch_url('https://example.org/read'))
+            sleep.assert_called_once_with(2)
+        with patch.object(refs, 'open_https', side_effect=lambda url:
+                self.response(429, b'', b'Retry-After: 0\r\n')) as open_https, patch.object(refs.time, 'sleep'):
+            with self.assertRaises(refs.urllib.error.HTTPError) as e:
+                refs.fetch_url('https://example.org/read')
+            self.assertEqual(e.exception.code, 429)
+            self.assertEqual(open_https.call_count, refs.MAX_TRIES)
+
+    def test_response_and_decompression_limits(self):
+        with patch.object(refs, 'MAX_WIRE_BYTES', 64), patch.object(refs, 'MAX_DECODED_BYTES', 128):
+            for body, headers, expected in (
+                    (b'x' * 65, b'', 'response byte limit'),
+                    (b'x', b'Content-Length: 65\r\n', 'response byte limit'),
+                    (b'x', b'Content-Length: 12\r\n', 'incomplete response'),
+                    (gzip.compress(b'x' * 129), b'', 'decoded response byte limit'),
+                    (gzip.compress(b'x' * 80) + gzip.compress(b'y' * 80), b'', 'decoded response byte limit')):
+                with self.subTest(expected=expected), patch.object(refs, 'open_https', return_value=self.response(200, body, headers)):
+                    with self.assertRaisesRegex(refs.urllib.error.URLError, expected):
+                        refs.fetch_url('https://example.org/read')
+            with patch.object(refs, 'open_https', return_value=self.response(200, gzip.compress(b'Topic'))):
+                self.assertEqual(refs.fetch_url('https://example.org/read'), b'Topic')
+
+    def test_unreadable_responses_fail_explicitly(self):
+        for status, body, headers in ((204, b'', b''), (206, b'Partial', b'')):
+            with patch.object(refs, 'open_https', return_value=self.response(status, body, headers)):
+                with self.assertRaises(refs.urllib.error.HTTPError) as e:
+                    refs.fetch_url('https://example.org/read')
+                self.assertEqual(e.exception.code, status)
+        for body, headers, message in (
+                (b'', b'', 'empty response'),
+                (gzip.compress(b''), b'', 'empty response'),
+                (gzip.compress(b'Topic')[:-3], b'', 'invalid gzip'),
+                (b'content', b'Content-Encoding: br\r\n', 'unsupported response encoding')):
+            with patch.object(refs, 'open_https', return_value=self.response(200, body, headers)):
+                with self.assertRaisesRegex(refs.urllib.error.URLError, message):
+                    refs.fetch_url('https://example.org/read')
+
+    def test_worker_rejects_unsafe_input_without_network(self):
+        result = refs.subprocess.run([refs.sys.executable, str(Path(refs.__file__)), '--fetch-worker'],
+                                     input=b'["file:///synthetic/never-read", 5]', capture_output=True,
+                                     timeout=5)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, b'')
+        self.assertIn(b'no credentials', result.stderr)
+
+    def test_worker_deadline_and_http_status(self):
+        with patch.object(refs.subprocess, 'run', side_effect=refs.subprocess.TimeoutExpired('worker', 90)) as run:
+            with self.assertRaisesRegex(refs.urllib.error.URLError, 'deadline'):
+                refs.get('https://example.org/read')
+            self.assertEqual(run.call_args.kwargs['timeout'], refs.FETCH_TIMEOUT)
+        with patch.object(refs.subprocess, 'run', return_value=CompletedProcess([], 1, b'', b'{"status":404}')):
+            with self.assertRaises(refs.urllib.error.HTTPError) as e:
+                refs.get('https://example.org/read')
+            self.assertEqual(e.exception.code, 404)
+        with patch.object(refs.subprocess, 'run', return_value=CompletedProcess([], 0, b'Topic', b'')):
+            self.assertEqual(refs.get('https://example.org/read'), b'Topic')
 
 
 class ArxivFallback(unittest.TestCase):
