@@ -31,3 +31,15 @@ Every ledger row above was read again against the candidate lesson, simulator an
 **Sources.** All references this lesson uses are in the [batch 15 source manifest](../batch-15-sources.md) (aaronson-2018-qclec, barnum-1996-broadcast, pati-2000-deleting, kalev-2008-broadcast): fetched logged out, HTTP 200, version, SHA-256, license and the locations checked. The full `--links` replay is recorded under [#523](../reference-links-523.md); none of its 5 environment-blocked links is used by this lesson.
 
 **Gates on the candidate** (details in the [batch 15 index](../batch-15.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#475).
+
+## Follow-up after the observer review (Claude, 2026-12-06)
+
+The 2026-12-05 PASS above missed two findings from the observer (Fable sub-agent, #39):
+- **P2**, `src/content/stops/no-go-theorems.mdx:16`: the Scope asks why entanglement cannot send messages; the kid level said only that it cannot.
+- **P3**, same line: "mixed states" and "broadcast" were not explained for a kid.
+
+Repair: #541 commit `3b390cd`, with the observer's wording, merged to `main` in `fa02fc7`. Kid wording only; no formula, simulator or test changed, so every ledger row stands.
+
+New candidate: `main` at `fa02fc7`. Verdict: **PASS**, subject to the observer.
+
+**Gates** on `42baaaf`, the #541 candidate, whose lessons, simulators and components match `fa02fc7` exactly (empty `git diff` on the three lesson files, `src/lib` and `src/components`): npm test 3277 pass, 0 fail; build 345 pages; offline reference check 912 sources, 1693 lesson links, 0 problems; batch 15 browser check 80 runs (10 lessons, 320/390/768/1280 px, light and dark), 0 axe violations, 0 problems; Orca 48.9 on the three lessons #541 changed, 280/280 words heard and 20/20 formulas; manual keyboard and contrast pass, 24 visits, 0 problems. Results: [#541 comment](https://github.com/alinademi/quantum-algos/issues/541#issuecomment-7450639698). CI `gate` and `check` on `fa02fc7`: green.
