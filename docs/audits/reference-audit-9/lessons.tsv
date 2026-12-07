@@ -19,16 +19,16 @@ eigen	2	0	3	2	PARTIAL: named prose and prior batch-01 SOURCE-VERIFIED claims inv
 unitary-matrices	3	0	2	3	PARTIAL: named prose and prior batch-01 SOURCE-VERIFIED claims inventoried; curriculum leads and further dependency reconciliation pending	Intermediate
 hermitian-matrices	2	0	1	2	PARTIAL: named prose and prior batch-01 SOURCE-VERIFIED claims inventoried; curriculum leads and further dependency reconciliation pending	Intermediate
 projectors	3	0	2	2	PARTIAL: named prose and prior batch-01 SOURCE-VERIFIED claims inventoried; curriculum leads and further dependency reconciliation pending	Intermediate
-spectral-theorem	3	0	2	3	UNCHECKED	Intermediate
-matrix-functions	2	0	1	2	UNCHECKED	Intermediate
-commutators	3	0	1	2	UNCHECKED	Intermediate
-trace	3	0	2	3	UNCHECKED	Intermediate
-tensor-product	3	0	3	3	UNCHECKED	Intermediate
-positive-matrices	2	0	2	2	UNCHECKED	Intermediate
-svd-polar	3	0	2	2	UNCHECKED	Advanced
-matrix-norms	3	0	2	2	UNCHECKED	Advanced
-spherical-coordinates	2	0	1	2	UNCHECKED	Intermediate
-su2	3	0	2	3	UNCHECKED	Advanced
+spectral-theorem	3	0	2	3	PARTIAL: Learn more and named prose audited; historical and prior proof-dependency records still require reconciliation	Intermediate
+matrix-functions	2	0	1	2	PARTIAL: Learn more and named prose audited; historical and prior proof-dependency records still require reconciliation	Intermediate
+commutators	3	0	1	2	PARTIAL: Learn more and named prose audited; historical and prior proof-dependency records still require reconciliation	Intermediate
+trace	3	0	2	3	PARTIAL: Learn more and named prose audited; historical and prior proof-dependency records still require reconciliation	Intermediate
+tensor-product	3	0	3	3	PARTIAL: Learn more and named prose audited; historical and prior proof-dependency records still require reconciliation	Intermediate
+positive-matrices	2	0	2	2	PARTIAL: Learn more and named prose audited; historical and prior proof-dependency records still require reconciliation	Intermediate
+svd-polar	3	0	2	2	PARTIAL: Learn more and named prose audited; historical and prior proof-dependency records still require reconciliation	Advanced
+matrix-norms	3	0	2	2	PARTIAL: Learn more and named prose audited; historical and prior proof-dependency records still require reconciliation	Advanced
+spherical-coordinates	2	0	1	2	PARTIAL: Learn more and named prose audited; historical and prior proof-dependency records still require reconciliation	Intermediate
+su2	3	0	2	3	PARTIAL: Learn more and named prose audited; historical and prior proof-dependency records still require reconciliation	Advanced
 modular-arithmetic	3	0	2	2	UNCHECKED	Intermediate
 groups	2	0	2	1	UNCHECKED	Intermediate
 gf2	3	0	2	3	UNCHECKED	Intermediate
