@@ -40,6 +40,8 @@ jobs:
         run: python3 -B scripts/check_claim_records.py
       - name: Scientific audit evidence coverage and freshness
         run: python3 -B scripts/check_audit_evidence.py
+      - name: Review gate regression tests
+        run: python3 -B -m unittest discover -s scripts -p test_check_review_gate.py
       - name: References (ids, titles, years, link rules)
         run: python3 scripts/check-ref.py docs/references.md
       - name: Open every Learn more link
