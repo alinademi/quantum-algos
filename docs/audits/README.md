@@ -185,10 +185,12 @@ decision. The independent observer challenges assumptions and test plan before
 work, then checks actual derivations, sources, code/diff and results before
 publication. The observer must not PASS an incomplete audit: no PASS based on
 report quality, linked fixes, partial science or unverified gates; return
-FAIL (in-progress) or blocked instead. The review gate workflow only checks
-for a `Review: <who>, PASS` comment, so that comment must follow this
-standard. A report must identify the audited commit and the correction
-commit(s) when known. Never self-approve. Reference issue numbers in surgical
+FAIL (in-progress) or blocked instead. The review gate workflow requires an exact
+`Review: <who>, PASS, <full SHA>` first line after the authenticated
+Unlock, with a distinct named observer and the reviewed tree merged into
+main. It cannot determine scientific truth or prove separate agent identity
+when agents share the owner account; follow the full standard above. A report
+must identify the audited commit and the correction commit(s) when known. Never self-approve. Reference issue numbers in surgical
 commits, update the issue with the evidence location, and close only when its
 own acceptance criteria are verified on main. Return to blocked or in-progress
 if a required gate fails. An audit, proof follow-up or batch never closes as
