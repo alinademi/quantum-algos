@@ -22,6 +22,10 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Operating Context
 
+- Reference fetch safety (#532): rejected reading links are never fetched. Direct HTTPS validates and pins public DNS addresses on every hop; time, redirect, retry and compressed/decoded response budgets fail closed. Local/proxy-only sources cannot be verified by this transport; access failures remain reported.
+
+- One-shot entropy proof follow-up (#474): independent one-shot cq compression bounds with explicit smoothing/correctness/secrecy budgets, and finite-key extraction ingredients; not a complete QKD protocol proof. Evidence in docs/audits/batch-15-one-shot-proof.md.
+
 - One-shot entropy (#473): states the compression role of smooth max-entropy with its two-sided bound (Renes and Renner 2012, Theorem 1) instead of a generic recovery promise, and separates smoothing from total protocol error.
 
 - Quantum hypothesis testing (#469): specifies finite-dimensional independent identical copies and support-projector endpoint powers in the Chernoff exponent.
@@ -35,6 +39,8 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 - Von Neumann entropy (#470): the precision readout states only the six-decimal rounding (within 5×10⁻⁷), not a test tolerance.
 
 - Scientific audit coverage (docs/audits/coverage.json) inventories each built stop against historical evidence or its assigned issue. CI detects invalid coverage and changed tracked inputs; historical and queued changes require review, and reviewed evidence must be refreshed after independent review or explicitly handed off. Fingerprints are not scientific or release certification.
+
+- Batch 14 observer findings (#530): local-hamiltonian and proving-advantage cover every Scope item at the kid level; postbqp, supremacy-arguments, proofs-of-quantumness and fine-print get precision fixes (PP strength in plain words, the 1 − δ fraction in Aharonov et al., an informal theorem, the lab's cost model).
 
 - Readable modular math (#529): `\bmod` and `\pmod` render "mod" as math text, so screen readers say "mod" (Orca skipped it before).
 

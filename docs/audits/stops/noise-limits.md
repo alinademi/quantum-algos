@@ -36,3 +36,9 @@ Every ledger row above was read again against the candidate lesson, simulator an
 **Sources.** All references this lesson uses are in the [batch 14 source manifest](../batch-14-sources.md) (stilckfranca-2021-limitations, aharonov-2022-noisyrcs, chen-2022-nisq): fetched logged out, HTTP 200, version, SHA-256, license and the locations checked. The full `--links` replay is recorded under [#523](../reference-links-523.md); none of its 5 environment-blocked links is used by this lesson.
 
 **Gates on the candidate** (details in the [batch 14 index](../batch-14.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#441).
+
+**Correction (#530, 2026-12-05).** This replaces the NL3 status above: Aharonov et al. Theorem 1 is a reported research theorem under #526, SOURCE-VERIFIED at p. 2 (source record: [batch 14 source manifest](../batch-14-sources.md), aharonov-2022-noisyrcs, Theorem 1 p. 2; the [residuals](../batch-14-residuals.md) R8, R9 and P3 cover the other results); the Pauli-path sketch above is supporting, not the basis of the status.
+
+## Coverage pin (Claude, 2026-12-06)
+
+Reviewed revision of `noise-limits` for [coverage.json](../coverage.json): `f0d29aa82480aeddd2c07936efbfb9a7cd927b5e`, the batch 14 candidate that passed the observer (#410). The inputs the checker tracks for this stop are the same there as on `main` at `1e5b8d3`, apart from this report (#542).

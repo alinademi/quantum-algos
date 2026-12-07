@@ -1,0 +1,11 @@
+local-hamiltonian 15 settings and Guess OK
+postbqp 12 settings and Guess OK
+supremacy-arguments 3 settings and Guess OK
+proofs-of-quantumness 8 settings and Guess OK
+verification 16 settings and Guess OK
+dequantization 9 settings and Guess OK
+noise-limits 16 settings and Guess OK
+no-fast-forwarding 6 settings and Guess OK
+fine-print 60 settings and Guess OK
+proving-advantage 12 settings and Guess OK
+TOTAL 157 settings; 86 invalid inputs; 10 Guess keys
