@@ -227,7 +227,7 @@ class CrossrefLimits(unittest.TestCase):
                 active[0] += 1; peak[0] = max(peak[0], active[0]); starts.append(time.monotonic())
             time.sleep(0.02)
             with lock: active[0] -= 1
-            return b'{"message":{"title":["T%s"],"issued":{"date-parts":[[2020]]}}}' % url[-1:].encode()
+            return b'{"message":{"DOI":"10.1/%s","title":["T%s"],"issued":{"date-parts":[[2020]]}}}' % (url[-1:].encode(), url[-1:].encode())
         with tempfile.TemporaryDirectory() as d, patch.object(refs, 'get', side_effect=get), \
                 patch.object(refs, 'check_picks', return_value=[]), patch.object(refs, 'lesson_link_rows', return_value=[]), \
                 patch.object(refs, 'check_lesson_links', return_value=[]), patch.object(refs, 'check_inline_arxiv_sources', return_value=[]):
@@ -389,6 +389,136 @@ class LessonLinks(unittest.TestCase):
         self.assertIn('no #absent', errors[0])
         self.assertIn('non-PDF', errors[1])
 
+
+
+class SourceCoverage(unittest.TestCase):
+    def test_http_200_block_pages_do_not_pass(self):
+        row = {'link': 'https://example.org/article', 'where': 'test', 'part': ''}
+        for body in (b'<html><title>Sign in to read</title><p>Purchase access</p></html>',
+                     b'<html><h1>Access denied</h1><p>Please log in</p></html>',
+                     b'<html><title>Just a moment...</title></html>',
+                     b'<html><title>404 Not Found</title></html>'):
+            with self.subTest(body=body):
+                self.assertIsNotNone(refs.check_link_body(row, body))
+        # A normal public article can have a login button in navigation.
+        self.assertIsNone(refs.check_link_body(row, b'<html><title>Quantum theorem</title><nav>Sign in</nav><article><h1>Quantum theorem</h1>Proof.</article></html>'))
+
+    def test_same_anchor_does_not_prove_relevance(self):
+        pick = {'link': 'https://example.org/article#theorem', 'where': 'test', 'part': 'Quantum theorem'}
+        self.assertIsNotNone(refs.check_link_body(pick, b'<html><h1>Different paper</h1><div id="theorem">Unrelated theorem</div></html>'))
+        self.assertIsNone(refs.check_link_body(pick, b'<html><h1>Quantum theorem</h1><div id="theorem">Quantum theorem</div></html>'))
+
+    def test_inactive_anchor_and_paywall_form_do_not_pass(self):
+        pick = {'link': 'https://example.org/article#theorem', 'where': 'test', 'part': 'Quantum theorem'}
+        for fake in (b'<!-- <h2 id="theorem">Not rendered</h2> -->',
+                     b"""<script>var html = '<h2 id="theorem">Not rendered</h2>';</script>""",
+                     b'<template><h2 id="theorem">Not rendered</h2></template>',
+                     b'<meta name="theorem" content="Not an anchor">'):
+            with self.subTest(fake=fake):
+                self.assertIsNotNone(refs.check_link_body(pick, b'<h1>Quantum theorem</h1>' + fake))
+        article = {'link': 'https://example.org/article', 'where': 'test', 'part': ''}
+        self.assertIsNotNone(refs.check_link_body(article, b'<h1>Quantum theorem</h1><p>Abstract.</p><form action="/checkout"><button>Purchase access to read full article</button></form>'))
+        self.assertIsNone(refs.check_link_body(article, b'<h1>Quantum theorem</h1><article>Proof.</article><nav><form><button>Sign in</button></form></nav>'))
+        self.assertIsNotNone(refs.check_link_body(article, b'<title>Quantum theorem</title><nav>Home</nav><div id="app"></div><script>render()</script>'))
+
+    def test_explicit_arxiv_versions_cannot_disagree(self):
+        row = {'link': 'https://arxiv.org/abs/2001.00550v2', 'where': 'test', 'part': ''}
+        for version, problem in (('v1', True), ('v2', False), ('', False)):
+            body = f'<meta name="citation_arxiv_id" content="2001.00550{version}"><h1>Quantum theorem</h1>'.encode()
+            self.assertEqual(refs.check_link_body(row, body) is not None, problem)
+
+    def test_explicit_arxiv_pdf_stamp_cannot_disagree(self):
+        row = {'link': 'https://arxiv.org/pdf/2001.00550v2#page=4', 'where': 'test', 'part': 'Quantum theorem'}
+        for version, problem in (('v1', True), ('v2', False)):
+            def page_text(filename, page, ocr=False):
+                return 'Quantum theorem' if page == '4' else f'arXiv:2001.00550{version} [quant-ph] 1 Jan 2020'
+            with patch.object(refs, 'pdf_page_text', side_effect=page_text):
+                self.assertEqual(refs.check_link_body(row, b'%PDF sample') is not None, problem)
+
+    def test_declared_identifiers_are_bound_to_reader_url_and_body(self):
+        source = {'key': 'paper', 'arxiv': 'arXiv:2001.00550', 'doi': '10.1234/paper', 'title': 'Quantum theorem'}
+        self.assertIsNotNone(refs.source_id_problem('https://arxiv.org/abs/2001.00551', source))
+        self.assertIsNotNone(refs.source_id_problem('https://example.org/doi/10.1234/other', source))
+        row = {'link': 'https://example.org/article', 'where': 'test', 'part': '', 'source': source}
+        wrong = b'<meta name="citation_doi" content="10.1234/other"><h1>Quantum theorem</h1>'
+        self.assertIsNotNone(refs.check_link_body(row, wrong))
+        correct = b'<meta name="citation_doi" content="10.1234/paper"><h1>Quantum theorem</h1>'
+        self.assertIsNone(refs.check_link_body(row, correct))
+        arxiv = {**row, 'link': 'https://arxiv.org/abs/2001.00550'}
+        self.assertIsNotNone(refs.check_link_body(arxiv, b'<meta name="citation_arxiv_id" content="2001.00551"><h1>Quantum theorem</h1>'))
+
+    def test_source_registry_urls_are_covered_deduplicated_and_blank_counted(self):
+        sources = [
+            {'key': 'a', 'url': 'https://example.org/topic', 'arxiv': '-', 'doi': '-'},
+            {'key': 'b', 'url': 'https://example.org/other', 'arxiv': '-', 'doi': '-'},
+            {'key': 'c', 'url': '-', 'arxiv': '-', 'doi': '10.1234/historical'},
+        ]
+        rows, blanks = refs.registry_links(sources)
+        self.assertEqual(blanks, 1)
+        self.assertEqual(len(rows), 2)
+        pick = {'link': 'https://example.org/topic#heading', 'where': 'pick', 'part': ''}
+        with patch.object(refs, 'get', return_value=b'<h2 id="heading">Topic</h2>') as get:
+            self.assertEqual(refs.check_links(rows + [pick]), [])
+        self.assertCountEqual([x.args[0] for x in get.call_args_list], ['https://example.org/topic', 'https://example.org/other'])
+
+    def test_global_replay_includes_registry_only_link(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / 'docs').mkdir()
+            (root / 'docs/curriculum.md').write_text('# Curriculum\n')
+            path = root / 'docs/references.md'
+            path.write_text("""# References
+
+## Sources
+| key | title | year | doi | arxiv | url | level |
+|---|---|---|---|---|---|---|
+| source-only | Article | 2020 | - | - | https://example.org/source | Research |
+| article | Article | 2020 | - | - | https://example.org/pick | Research |
+| historical | Old article | 1920 | 10.1234/old | - | - | Research |
+
+## Learn more
+| stop | key | part | link |
+|---|---|---|---|
+| s | article | Topic | https://example.org/pick#topic |
+""")
+            def get(url):
+                return b'<title>Access denied</title>' if url.endswith('/source') else b'<h2 id="topic">Topic</h2>'
+            with patch.object(refs, 'doi', return_value={'title': 'Old article', 'year': '1920'}), patch.object(
+                refs, 'lesson_link_rows', return_value=[{'where': 's.mdx:1', 'link': 'https://example.org/pick', 'kind': 'markdown'}]), patch.object(
+                refs, 'get', side_effect=get) as fetch:
+                self.assertFalse(refs.check_file(str(path), True))
+            self.assertCountEqual([x.args[0] for x in fetch.call_args_list], ['https://example.org/source', 'https://example.org/pick'])
+
+    def test_wrong_pick_identifier_never_fetched(self):
+        pick = dict(stop='s', key='paper', part='Topic', link='https://arxiv.org/abs/2001.00551')
+        source = {'arxiv': 'arXiv:2001.00550', 'doi': '-'}
+        with patch.object(refs, 'table', return_value=[pick]), patch.object(refs, 'beginner_reading', return_value=[]), patch.object(refs, 'get') as get:
+            self.assertTrue(refs.check_picks('', {'paper'}, True, None, {'paper': source}))
+        get.assert_not_called()
+
+    def test_catalogue_homepage_not_a_reader_pick(self):
+        self.assertIsNone(refs.external_link_problem('https://example.org/', catalogue=True))
+        self.assertIsNotNone(refs.external_link_problem('https://example.org/'))
+        self.assertIsNotNone(refs.external_link_problem('http://example.org/', catalogue=True))
+
+    def test_crossref_response_must_identify_requested_doi(self):
+        body = b'{"message":{"DOI":"10.1234/other","title":["Wrong paper"]}}'
+        with patch.object(refs, 'get', return_value=body):
+            with self.assertRaisesRegex(LookupError, 'different DOI'):
+                refs.doi('10.1234/paper')
+
+    def test_arxiv_abstract_requires_actual_pdf(self):
+        row = {'link': 'https://arxiv.org/abs/2001.00550v2', 'where': 'test', 'part': ''}
+        abstract = b'<meta name="citation_arxiv_id" content="2001.00550v2"><h1>Quantum theorem</h1>'
+        def fetch(url):
+            return abstract if '/abs/' in url else b'<title>Sign in</title>'
+        with patch.object(refs, 'get', side_effect=fetch) as get:
+            self.assertTrue(refs.check_links([row]))
+        self.assertIn('https://arxiv.org/pdf/2001.00550v2', [x.args[0] for x in get.call_args_list])
+        with patch.object(refs, 'get', side_effect=lambda url: abstract if '/abs/' in url else b'%PDF sample') as get, patch.object(
+            refs, 'pdf_page_text', return_value='Quantum theorem'):
+            self.assertEqual(refs.check_links([row, {**row, 'where': 'second use'}]), [])
+        self.assertCountEqual([x.args[0] for x in get.call_args_list], ['https://arxiv.org/abs/2001.00550v2', 'https://arxiv.org/pdf/2001.00550v2'])
 
 if __name__ == '__main__':
     unittest.main()

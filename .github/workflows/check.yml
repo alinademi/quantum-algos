@@ -1,5 +1,5 @@
 # Checks on every push and pull request: type-check, math tests, build, browser accessibility, audit evidence and references.
-# Once a week it also opens every Learn more link.
+# Once a week it also checks registry, reader and inline URLs, plus arXiv full text.
 name: Check
 
 on:
@@ -44,6 +44,6 @@ jobs:
         run: python3 -B -m unittest discover -s scripts -p test_check_review_gate.py
       - name: References (ids, titles, years, link rules)
         run: python3 scripts/check-ref.py docs/references.md
-      - name: Open every Learn more link
+      - name: Global mechanical reference link replay
         if: github.event_name == 'schedule'
-        run: sudo apt-get install -y poppler-utils && python3 scripts/check-ref.py docs/references.md --links
+        run: sudo apt-get install -y poppler-utils tesseract-ocr && python3 scripts/check-ref.py docs/references.md --links
