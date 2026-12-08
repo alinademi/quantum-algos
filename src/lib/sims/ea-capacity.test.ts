@@ -2,7 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mathLab, guess, kraus, jointState, entropies, bestInput, classicalCapacity } from './ea-capacity.ts';
 import { defaults, runMathLab, InputError } from './math-lab.ts';
-import { c, matMul, dagger, matVec, add, mul, type Matrix, type State } from '../quantum.ts';
+import { c, matMul, dagger, matVec, add, mul, kron, I, scale, type Matrix, type State } from '../quantum.ts';
+
+import { outer, eigenvalues } from './separability.ts';
+import { entropy } from './entanglement-entropy.ts';
 
 const close = (a: number, b: number, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol, a + ' != ' + b);
 const h = (p: number[]) => p.reduce((t, x) => (x > 1e-300 ? t - x * Math.log2(x) : t), 0);
@@ -144,4 +147,40 @@ test('lab: every setting runs, matches the closed forms and ends with the right 
 
 test('rejects settings outside the listed options', () => {
   for (const ctl of mathLab.controls) assert.throws(() => runMathLab(mathLab, { ...defaults(mathLab), [ctl.key]: 'invalid' }), InputError);
+});
+
+// Independent channel constructions for the equality counterexamples in #480.
+// For a dephaser, the Kraus projectors destroy the off-diagonal terms; for a
+// pure replacer, K_i = |0><i|. Neither construction calls the depolarizing sim.
+test('fully dephasing and constant channels need not gain any classical capacity from entanglement', () => {
+  const dephase = [[[c(1), c(0)], [c(0), c(0)]], [[c(0), c(0)], [c(0), c(1)]]];
+  const replace = [dephase[0], [[c(0), c(1)], [c(0), c(0)]]];
+  for (const q of [0, 0.2, 0.5, 0.8, 1]) {
+    const phi = [c(Math.sqrt(q)), c(0), c(0), c(Math.sqrt(1 - q))];
+    for (const [ks, expected] of [[dephase, h2(q)], [replace, 0]] as const) {
+      const J = ks.map(K => {
+        const v = matVec(kron(I, K), phi);
+        return outer(v);
+      }).reduce((A, B) => A.map((r, i) => r.map((x, j) => add(x, B[i][j]))));
+      const B = [0, 1].map(i => [0, 1].map(j => add(J[i][j], J[i + 2][j + 2])));
+      close(J.reduce((sum, r, i) => sum + r[i].re, 0), 1);
+      close(h2(q) + entropy(eigenvalues(B)) - entropy(eigenvalues(J)), expected);
+    }
+  }
+  // Unassisted orthogonal letters through dephasing are distinguishable;
+  // through the replacer, either letter yields exactly the same state.
+  for (const [ks, expected] of [[dephase, 1], [replace, 0]] as const) {
+    const outputs = [0, 1].map(i => ks.map(K => outer(matVec(K, [c(1 - i), c(i)])))
+      .reduce((A, B) => A.map((r, j) => r.map((x, k) => add(x, B[j][k])))));
+    const average = outputs[0].map((r, i) => r.map((x, j) => scale(add(x, outputs[1][i][j]), 0.5)));
+    close(entropy(eigenvalues(average)) - outputs.reduce((s, x) => s + entropy(eigenvalues(x))/2, 0), expected);
+  }
+});
+
+test('zero capacity boundaries: a completely depolarizing channel gives zero mutual information for any input', () => {
+  for (const q of [0, 0.2, 0.5, 0.8, 1]) {
+    close(entropies(0.75, q).mutual, 0);
+    close(entropies(0, q).mutual, 2 * h2(q));
+  }
+  assert.equal(out({ p: '0.75', q: '0.9' })['Ratio C_E / C'], 'undefined (C = 0)');
 });

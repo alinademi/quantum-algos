@@ -3,12 +3,12 @@
 //   C_E(N) = max over inputs rho of H(rho) + H(N(rho)) - H((N ⊗ I) Phi_rho), where Phi_rho purifies rho; the formula is
 //   concave in rho and additive, so it is a single-letter formula; Table 1: the noiseless qubit channel has C_E = 2,
 //   and the "2/3 depolarizing" qubit channel (with chance 2/3 the state is replaced by I/2, which is p = 1/2 here) has C_E = 0.2075 and C = 0.0817 (C proved by King); the 50% erasure channel has C = 1/2 and C_E = 1, and the 100% dephasing channel has C = C_E = 1; as the depolarizing
-//   probability goes to 1 the ratio C_E/C goes to 3 (BSST, after Table 1, Fig. 7 discussion).
+//   probability goes to 1 the ratio C_E/C goes to 3 (BSST, p. 35 discussion following Fig. 7).
 // King, "The capacity of the quantum depolarizing channel", IEEE TIT 49, 221 (2003), arXiv:quant-ph/0204172: the Holevo
 //   quantity of the depolarizing channel is additive, so its classical capacity C is single-letter.
-// DiVincenzo, Shor, Smolin, PRA 57, 830 (1998) and Smith and Smolin, PRL 98, 030501 (2007): coherent information is
+// DiVincenzo, Shor, Smolin, PRA 57, 830 (1998): coherent information is
 //   superadditive for the depolarizing channel. Leditzky, Leung and Smith (arXiv:1705.04335, p. 2): Q = 1 at p = 0,
-//   Q = 0 for p >= 1/4 (antidegradable); in general Q is unknown for 0 < p < 1/4.
+//   Q = 0 for p >= 1/4; antidegradability follows from the symmetric extension proof in the #480 audit; in general Q is unknown for 0 < p < 1/4.
 // Conventions (as in quantum.ts):
 // - Qubit depolarizing channel with error probability p: N(rho) = (1 - p) rho + (p/3)(X rho X + Y rho Y + Z rho Z).
 //   Kraus operators sqrt(1-p) I, sqrt(p/3) X, sqrt(p/3) Y, sqrt(p/3) Z. The same map is (1 - 4p/3) rho + (4p/3) I/2.

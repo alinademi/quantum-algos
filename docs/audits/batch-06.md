@@ -781,3 +781,30 @@ The original audit above is retained unchanged as evidence against its pinned re
 ### Remaining limits
 
 No invented PASS: the original pinned report remains the record of what was false or unresolved. The repaired finite-menu behavior and corrections above are verified by independent reviewer/test evidence. Complete manual WCAG 2.2 AA and ordinary-network font loading, exhaustive source-link availability/modern historical literature, stronger universality/entropy theorems not asserted by these lessons, arbitrary numerical input exactness, and hardware noise or physical-resource validation remain UNRESOLVED. No hardware experiments were run and no new experimental performance claim is made. Existing source-body proofs do not establish the physical postulates. Under the user's strict no-unresolved-PASS rule, do not label any of the 20 lessons PASS solely from this repair and test run.
+
+## Independent review, part 1 of 2 (#455), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `1a6ec62`, not the commits pinned above.
+
+Stops: circuits, bell-states, controlled-gates, toffoli, fredkin, multi-controlled, two-qubit-gates, circuit-identities, phase-kickback, mid-circuit.
+
+- Read every level, myth and answer of the 10 current lessons and rechecked each worked value and argument: CX·(H ⊗ I) on 00 giving equal 00 and 11, and |+⟩|0⟩ for the reversed order; the Bell circuit output (|0, b⟩ + (−1)^a|1, 1 ⊕ b⟩)/√2, Φ− agreeing in Z and disagreeing in X, and the CNOT-then-H decoder; CY = (I ⊗ S)CX(I ⊗ S†), the CP construction with total phase φ·ct, the Barenco A, B, C with ABC = I and AXBXC = V, and the |++⟩ test where C(−X) then H gives 1; Toffoli as t ⊕ ab with NAND at target 1, and the three-CNOT SWAP trace 10 → 11 → 01 → 01; the Fredkin construction giving new (a, b) = (a ⊕ c(a ⊕ b), b ⊕ c(a ⊕ b)) and |+⟩ with targets 01 giving 001 and 110; the clean ladder k − 2 helpers and 2k − 3 Toffolis, and the phase ladder 2^m − 1 phase gates and (m − 2)2^m + 2 CNOTs (15 and 34 at k = 3); RZZ(90°) on |++⟩ with concurrence 1 and equal odds, √SWAP eigenvalues 1 and i, the fSim block, ECR = (XI − YX)/√2 as Qiskit's (IX − XY)/√2 reordered, product on 00 and entangling on |+⟩|0⟩; (H ⊗ H)CX₀₁(H ⊗ H) = CX₁₀ and HXH = Z; the control X expectation 2Re(a*b⟨u|U|u⟩); the mid-circuit branches and the feed-forward reset.
+- Every kid level gives a picture and says where it breaks.
+- All 10 Guess answers match their questions.
+- Found one defect, fixed on this branch: P2 `multi-controlled.mdx:38`: the lab shows gate-count rows (helpers, Toffolis, CNOTs, phase gates, H gates) but the badge had no Resource model, unlike `connectivity`, which uses it for the same kind of counts. Badge now adds Resource model.
+- `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; the built page shows all three badges. The 10 lesson test files and the shared gate-lab-basic tests: 93 passed. No em dashes in the 10 lessons.
+- Verdict: PASS for the scoped science of these 10 stops after the fix. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+
+## Independent review, part 2 of 2 (#456), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `1a6ec62`, not the commits pinned above.
+
+Stops: deferred-measurement, parity-measurement, hadamard-test, swap-test, reversible, oracles, quantum-parallelism, ancillas, uncomputation, quantum-arithmetic.
+
+- Read every level, myth and answer of the 10 current lessons and rechecked each worked value and argument: CNOT on |++⟩ leaving |++⟩ so H on q0 gives 0, against 50/50 after early measurement, and XX expectation +1 for the Bell pair against 0 for the mixture; the parity projectors (I ± ZZ)/2 and the |++⟩ branches with XX expectation +1, against 0 after recording both Z values; the helper X and Y expectations Re z and Im z, data |1⟩ with U = P(90°) giving z = i, and the shot variance (1 − E²)/N; swap-test p(0) = (1 + |⟨ψ|φ⟩|²)/2, squared overlap (1 + r·s)/2 for qubits, and standard error √(1 − |⟨ψ|φ⟩|⁴)/√N; Fredkin (a, b, 0) ↦ (a, (1 − a)b, ab) and (a, 0, 1) ↦ (a, a, 1 − a), k_B T ln 2 ≈ 2.87 × 10⁻²¹ J at 300 K, and the AND loss 2 − H₂(1/4) ≈ 1.19 bits; the CZ amplitudes +½, +½, +½, −½ on the uniform input and the counting bound Ω(2^n/log n); one pair per shot at chance 2^−n and Deutsch's f(0) ⊕ f(1) from one query; the borrowed-helper target change (d ⊕ ab)c ⊕ dc = abc; P(00) = (3/4)² + (1/4)² = 5/8 without uncomputation; 1 + 1 = 010 and 3 + 1 = 100, and the three exclusive comparator conditions.
+- Every kid level gives a picture and says where it breaks.
+- All 11 Guess answers match their questions (uncomputation has two labs).
+- `node --test` on the 10 lesson test files and the shared gate-lab-basic tests: 87 passed, 0 failed. No em dashes in the 10 lessons.
+- Fable observer found one defect this review missed; fixed on this branch: P3 `swap-test.mdx:22, 34`: "Equal Bloch directions give overlap 1; ... perpendicular directions give 1/2" and the lab intro "estimate the overlap" hold only for the squared overlap (the overlap itself is 1/√2 at right angles). Both now say "squared overlap".
+- After the fix: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; the built page says "squared overlap 1".
+- Verdict: PASS for the scoped science of these 10 stops after the fix. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above. Out of scope, noted by the observer: reversible.mdx links Bennett 1973 at dna.caltech.edu, while uncomputation.mdx and docs/references.md use worrydream.com.
