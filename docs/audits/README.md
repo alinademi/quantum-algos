@@ -136,6 +136,9 @@ access or HTTP failure is recorded as blocked, not approved.
   of the inaccessible original.
 - Global replay: `python3 scripts/check-ref.py docs/references.md` fetches
   online DOI/arXiv metadata and checks link structure; it is not offline.
+  Use `--offline` for local registry and lesson link rules only, never as
+  new metadata or source-body evidence. CI may reuse a passed metadata check
+  when the registry and checker inputs match a verified green baseline.
   Add `--links` for the mechanical replay of every nonblank registry URL,
   pick and external lesson link, including arXiv full-text requests. Record
   the actual result, including failures, on the candidate or show that the
@@ -176,6 +179,10 @@ access or HTTP failure is recorded as blocked, not approved.
   for repairs; avoid new dependencies unless needed.
 - On the actual candidate revision record focused and full test results,
   build, the reference gate above and a real browser at 320/390/768/1280 px.
+  CI scope selection or exact-tree reuse avoids repeating unrelated checks,
+  not these lesson-level requirements. Record actual runs and their reused
+  baseline revision/run where applicable; process-only changes need no new
+  application runs when the applicable evidence checks pass.
   Start a fresh foreground preview using `astro preview --ignore-lock` on
   a dedicated port, verify the served content matches the candidate and stop
   the preview you started. Exercise controls, render every

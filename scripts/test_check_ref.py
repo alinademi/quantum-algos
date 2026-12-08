@@ -240,6 +240,41 @@ class CrossrefLimits(unittest.TestCase):
         self.assertGreaterEqual(min(b - a for a, b in zip(starts, starts[1:])), 0.199)
 
 
+class OfflineReferenceChecks(unittest.TestCase):
+    def test_offline_never_fetches_metadata_or_bodies_but_checks_link_rules(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            docs = root / 'docs'
+            docs.mkdir()
+            (docs / 'curriculum.md').write_text('')
+            path = docs / 'references.md'
+            path.write_text("""# References
+
+## Sources
+| key | title | year | doi | arxiv | url | level |
+|---|---|---|---|---|---|---|
+| paper | Article | 2020 | 10.1234/paper | arXiv:2001.00550 | https://arxiv.org/abs/2001.00550 | Research |
+
+## Learn more
+| stop | key | part | link |
+|---|---|---|---|
+| s | paper | Topic | https://arxiv.org/abs/2001.00550 |
+""")
+            links = [{'where': 's.mdx:1', 'file': 's.mdx', 'link': 'https://example.org/topic', 'kind': 'markdown'}]
+            with patch.object(refs, 'doi') as doi, patch.object(refs, 'arxiv') as arxiv, patch.object(
+                    refs, 'get') as get, patch.object(refs, 'lesson_link_rows', return_value=links):
+                self.assertTrue(refs.check_file(str(path), offline=True))
+                links[0]['link'] = 'https://doi.org/10.1234/paper'
+                self.assertFalse(refs.check_file(str(path), offline=True))
+                doi.assert_not_called()
+                arxiv.assert_not_called()
+                get.assert_not_called()
+
+    def test_offline_cannot_claim_live_replay(self):
+        with self.assertRaises(ValueError):
+            refs.check_file('unused.md', open_links=True, offline=True)
+
+
 class PdfReading(unittest.TestCase):
     def test_text_layer_does_not_need_ocr(self):
         with patch.object(refs.subprocess, 'run', return_value=CompletedProcess([], 0, 'Theorem 1', '')) as run:
