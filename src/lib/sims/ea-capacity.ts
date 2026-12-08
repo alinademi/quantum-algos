@@ -85,21 +85,21 @@ export const mathLab: MathLab = {
     const e = entropies(p, q), best = bestInput(p), C = classicalCapacity(p);
     const hashing = entropies(p, 0.5).coherent;
     return [
-      row('Channel', 'Qubit depolarizing: (1 − p) ρ + (p/3)(XρX + YρY + ZρZ), p = ' + p),
-      row('Input', 'diag(' + q + ', ' + fmt(1 - q) + '), purified by a reference qubit'),
+      row('Channel', 'Qubit depolarizing: (1−p)ρ + (p/3)(XρX+YρY+ZρZ); p = ' + p),
+      row('Input', 'diag(' + q + ', ' + fmt(1 - q) + '); purified with reference'),
       row('Input entropy S(A) (bits)', fmt(e.a)),
       row('Output entropy S(B) (bits)', fmt(e.b)),
-      row('Joint entropy S(AB), reference and output (bits)', fmt(e.ab)),
-      row('Mutual information I(A:B) for this input (bits per use)', fmt(e.mutual)),
-      row('Entanglement-assisted capacity C_E: best input population', best.value < 1e-9 ? 'any (every input gives 0)' : String(+best.q.toFixed(4))),
-      row('Entanglement-assisted capacity C_E (bits per use)', fmt(best.value)),
-      row('Classical capacity C, no shared entanglement (bits per use)', fmt(C)),
+      row('Joint entropy S(AB) (bits)', fmt(e.ab)),
+      row('Mutual information I(A:B) (bits/use)', fmt(e.mutual)),
+      row('Best input population q for C_E', best.value < 1e-9 ? 'any (every input gives 0)' : String(+best.q.toFixed(4))),
+      row('Entanglement-assisted capacity C_E (bits/use)', fmt(best.value)),
+      row('Unassisted classical capacity C (bits/use)', fmt(C)),
       row('Ratio C_E / C', C > 1e-12 ? fmt(best.value / C) : 'undefined (C = 0)'),
-      row('Coherent information S(B) − S(AB) for this input (bits)', fmt(e.coherent)),
-      row('Coherent information at the maximally mixed input (bits)', fmt(hashing)),
-      row('Achievable quantum rate lower bound (qubits per use)', fmt(Math.max(0, hashing))),
-      row('Quantum capacity Q of this channel', p === 0 ? '1 qubit/use (exact)' : p >= 0.25 ? '0 qubits/use (antidegradable; exact)' : 'not known exactly in general; the line above is only a lower bound'),
-      row('Precision', 'Entropies in bits, rounded to nine decimal places. The best input population is found by a search and shown to 4 decimals, accurate to about 1e-5; the capacity itself is accurate to the nine decimals shown.'),
+      row('Coherent information S(B) − S(AB) (bits)', fmt(e.coherent)),
+      row('Coherent information at q = 0.5 (bits)', fmt(hashing)),
+      row('Quantum rate lower bound (qubits/use)', fmt(Math.max(0, hashing))),
+      row('Quantum capacity Q', p === 0 ? '1 qubit/use (exact)' : p >= 0.25 ? '0 qubits/use (antidegradable; exact)' : 'not known exactly in general; see lower bound above'),
+      row('Precision', 'Entropies and rates rounded to 9 decimals; best q searched and rounded to 4 (error about 1e-5).'),
     ];
   },
 };
@@ -111,7 +111,7 @@ const choices = [
 ] as const;
 const startRows = runMathLab(mathLab, { ...defaults(mathLab), p: '0.5', q: '0.5' });
 const ce = +startRows.find((r) => r.label.startsWith('Entanglement-assisted capacity C_E (bits'))!.value;
-const cc = +startRows.find((r) => r.label.startsWith('Classical capacity C'))!.value;
+const cc = +startRows.find((r) => r.label.startsWith('Unassisted classical capacity C'))!.value;
 export const guess = makeGuess({
   question: 'A qubit channel flips with depolarizing error p = 0.5. Without entanglement it carries about 0.08 bit per use. With free shared entanglement, about how many bits per use?',
   choices,
