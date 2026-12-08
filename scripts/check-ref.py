@@ -730,21 +730,23 @@ def check_links(picks):
     return [problem for _, problem in sorted(problems)]
 
 
-def check_file(path, open_links=False):
-    md = open(path).read()
+def check_file(path, open_links=False, offline=False):
+    if offline and open_links:
+        raise ValueError('--offline cannot be combined with --links')
+    md = Path(path).read_text(encoding="utf-8")
     rows = table(md, 'Sources')
     dois = [r['doi'] for r in rows if r['doi'] != '-']
     def safe(d):
         try: return d, doi(d)
         except Exception as e: return d, e
-    found = dict(map(safe, dois))
-    ax = arxiv([bare(r['arxiv']) for r in rows if r['arxiv'] != '-'])
+    found = {} if offline else dict(map(safe, dois))
+    ax = {} if offline else arxiv([bare(r['arxiv']) for r in rows if r['arxiv'] != '-'])
     problems = []
     for r in rows:
         k, title = r['key'], r['title'].replace('\\|', '|')
         # A preprint can have another title than the journal version; the Note then says so: arXiv title: "..."
         ax_title = re.search(r'arXiv title: "([^"]+)"', r.get('note', ''))
-        for kind, rec in [('DOI', found.get(r['doi'])), ('arXiv', ax.get(bare(r['arxiv']), LookupError('no such arXiv id')) if r['arxiv'] != '-' else None)]:
+        for kind, rec in [('DOI', found.get(r['doi'])), ('arXiv', ax.get(bare(r['arxiv']), LookupError('no such arXiv id')) if not offline and r['arxiv'] != '-' else None)]:
             if rec is None: continue
             if isinstance(rec, Exception): problems.append(f'{k}: {kind} not found ({rec})'); continue
             want = ax_title[1] if kind == 'arXiv' and ax_title else title
@@ -768,6 +770,8 @@ def check_file(path, open_links=False):
         print(f'{len(rows) - blanks} Sources URL rows, {blanks} Sources rows without a catalogue URL; '
               f'{len(external)} external URL uses submitted for mechanical checking.')
         print('Manual logged-out body, provenance, exact location and claim verification still required.')
+    if offline:
+        print('Offline structure only; online metadata and source bodies not checked.')
     print(*problems, f'{len(rows)} sources, {len(links)} lesson links, {len(problems)} problems', sep='\n')
     return not problems
 
@@ -775,7 +779,9 @@ if __name__ == '__main__':
     if sys.argv[1:] == ['--fetch-worker']:
         sys.exit(fetch_worker())
     if len(sys.argv) > 1 and sys.argv[1].endswith('.md'):
-        sys.exit(0 if check_file(sys.argv[1], '--links' in sys.argv) else 1)
+        if '--offline' in sys.argv and '--links' in sys.argv:
+            sys.exit('--offline cannot be combined with --links')
+        sys.exit(0 if check_file(sys.argv[1], '--links' in sys.argv, '--offline' in sys.argv) else 1)
 
     for ref in sys.argv[1:]:
         try:

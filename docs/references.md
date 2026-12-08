@@ -11,7 +11,7 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 - Right level: beginner stops get beginner reading.
 - When the free arXiv copy has another title than the journal version, the Note says `arXiv title: "..."`.
 - Never from memory. Query registered identifiers and inspect the actual body, authoritative identity, version, and exact location. Older registry entries are not all verified; a dash in the Sources URL column means no catalogue URL, not verified access. A separate reader pick may exist.
-- `python3 scripts/check-ref.py docs/references.md` checks online identifier/title/DOI year metadata and reader link structure. Add `--links` to check nonblank Sources URLs, reader picks and inline lesson URLs, plus arXiv full-text availability. These are mechanical checks, not proof of authenticity, free access or scientific support.
+- `python3 scripts/check-ref.py docs/references.md` checks online identifier/title/DOI year metadata and reader link structure. Use `--offline` for local rules only (no network; not metadata or body verification). Add `--links` to check nonblank Sources URLs, reader picks and inline lesson URLs, plus arXiv full-text availability. These are mechanical checks, not proof of authenticity, free access or scientific support.
 - Approval, local copies, provenance, unresolved scoped failures and the distinct global replay are governed by the [audit reference gate](audits/README.md#reference-gate-and-local-source-copies-519). Use a lawful free equivalent if needed. Do not bypass access controls or claim that HTTP 200, an abstract or checksum verifies a source.
 
 ## Sources

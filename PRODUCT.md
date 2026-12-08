@@ -48,7 +48,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 - Free. No accounts or backend yet. Only the chosen reading level is saved, in localStorage.
 - Stack: Astro + MDX. Labs are plain web components with TypeScript math, no React.
-- CI installs locked dependencies with `npm ci`, then runs type-check, math tests, site build, representative Chromium checks on nine pages (four lessons) at four widths, evidence and review-gate tests, and online reference metadata checks. The global live-link replay runs on the weekly schedule; it is not proof of source authenticity. Manual source and accessibility gates remain in AGENTS.md and the audit standard. No deploy workflow in the repo yet.
+- CI uses a verified green baseline to select applicable checks. Runtime changes use locked dependencies, type-check, math tests, build, representative Chromium checks on nine pages at four widths and local reference rules. Registry/checker or uncertain changes run full CI; audit-only docs use evidence and review checks. Exact-tree main merges may reuse successful branch CI. Weekly CI runs the full suite and live-link replay, not proof of source authenticity. Manual source and accessibility gates remain in AGENTS.md. No deploy workflow yet.
 - Mobile first. SEO, AEO and GEO matter: all reading levels stay in the HTML.
 - The home page will later become a company page; courses become secondary. Sections stay self-contained.
 
