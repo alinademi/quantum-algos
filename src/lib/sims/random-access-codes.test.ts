@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mathLab, guess } from './random-access-codes.ts';
-import { fromBloch, inner, plus, minus, ket0, ket1, c, scale, abs2, type State } from '../quantum.ts';
+import { fromBloch, inner, plus, minus, ket0, ket1, c, scale, abs2, tensor, type State } from '../quantum.ts';
 import { defaults, runMathLab, InputError } from './math-lab.ts';
 const out=(v:Record<string,string>)=>Object.fromEntries(runMathLab(mathLab,v).map(r=>[r.label,r.value]));
 const close=(a:number,b:number,tol=1e-9)=>assert.ok(Math.abs(a-b)<=tol,a+' != '+b);
@@ -62,4 +62,31 @@ test('classical benchmark and Guess identify the unassisted resource model',()=>
   assert.match(guess.question,/without pre-shared entanglement/i);
   assert.match(guess.why,/unassisted/i);
   assert.ok(runMathLab(mathLab,defaults(mathLab)).some(r=>r.label==='Optimal unassisted classical uniform average'));
+});
+
+test('one classical bit with a shared Bell pair achieves the qubit RAC probability for every input and index',()=>{
+ const bell:State=[c(Math.SQRT1_2),c(0),c(0),c(Math.SQRT1_2)];
+ const eigen=(theta:number):State[]=>[[c(Math.cos(theta)),c(Math.sin(theta))],[c(-Math.sin(theta)),c(Math.cos(theta))]];
+ const A=[[ket0(),ket1()],[plus(),minus()]];
+ const B=[eigen(Math.PI/8),eigen(-Math.PI/8)];
+ let cases=0;
+ for(const settings of all()){
+  const a=+settings.ab[0],b=+settings.ab[1],j=settings.ask==='a'?0:1,x=a^b;
+  let total=0,correct=0;
+  for(let u=0;u<2;u++)for(let v=0;v<2;v++){
+   const p=abs2(inner(tensor(A[x][u],B[j][v]),bell));
+   assert.ok(p>=0&&p<=1);
+   total+=p;
+   const message=a^u,decoded=message^v;
+   if(decoded===(j===0?a:b))correct+=p;
+  }
+  close(total,1);
+  close(correct,Math.cos(Math.PI/8)**2);
+  const r=out(settings);
+  close(correct,+r['Quantum correct probability']);
+  close(+r['Optimal unassisted classical uniform average'],.75);
+  assert.ok(correct>+r['Optimal unassisted classical uniform average']);
+  cases++;
+ }
+ assert.equal(cases,8);
 });
