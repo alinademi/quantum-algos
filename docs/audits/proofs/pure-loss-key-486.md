@@ -89,3 +89,55 @@ Numerical diagnostic (Python 3.12.16): t in {.01,.1,.5,.9,.99}, N in {1,100,1000
 Observer pre-work and revision review: GPT independent observer challenged the binary DPI dependency and Haar commutant and public-transcript model. The candidate was corrected in Sections 1, 4, 5. Observer independently checked the finite-squeezed channel/peeling, Gaussian comparator and exact limit, private-state lifting/test, modular DPI, Haar projection, erasure, finite-energy truncation and reverse hashing. **Scientific disposition: all assigned mathematics passes independent observer review.** Not a full issue PASS; references and release gates are not certified. The lesson's #481 mode-wording repair remains separate.
 
 Actual current-tree checks (only this proof document added): `npm ci --ignore-scripts --no-audit --no-fund` succeeded; `npm test`: 3277 passed, 0 failed; `npx astro build`: 345 pages, exit 0; `npm run typecheck`: exit 0 (see diagnostics count in issue comment). `git diff --cached --check`: clean. Browser/native accessibility not rerun for proof-only change; no app/runtime modifications. Prior Batch 16 browser record is not represented as a current check.
+
+## 7. Current independent reconstruction and source gate, 2026-12-08
+
+Resumed exact historical proof 2f1b4a9d4c3d110042cebfa7f08188946c2a3dd5 on main 692d3ee6b848018a2ab4adbbf910d54db809ca15. Preserve its historical checks above rather than implying they ran on the new tree. This is the narrow mathematical follow-up #486; #481 owns the learner wording and actual lesson/accessibility checks. Two separate pre-work observers independently reconstructed the privacy test, finite-resource simulation, fixed-n true-input peeling, Gaussian comparator, relative entropy measurement, finite truncation and reverse-hashing proof from the actual sections. I re-derived the same steps, including the Schur complement (compressed inverse inequality) and covariance transform. No unresolved step identified. No original-input energy restriction is needed in the *fixed finite n* strong-convergence argument; an energy bound is needed for the stated uniform estimate. Do not assert uniform convergence of unconstrained identity simulation, exchange n and resource limits, assume ideal infinite-energy EPR states, or infer a finite-energy key capacity. Public transcript security and no preshared key/entanglement are explicit. Abort counts toward error. All rates count individual optical modes, not pulses.
+
+**Published-theorem exception.** Pirandola, Laurenza, Ottaviani and Banchi, Nature Communications 8, 15043 (2017), published result [Eq. (19), p.7, and Theorem 7, p.12](https://arxiv.org/pdf/1510.08863v9#page=7), Theorems 1 and 5 for the upper-bound framework. Only the exact pure-loss single-mode memoryless vacuum-environment, asymptotic repeaterless two-way key model is used. The full arbitrary-channel theorem and its extended network results are not claimed to be independently proved here; AGENTS.md permits reporting a deep published research theorem with the stated model and exact source body. Sections 1–5 nevertheless explicitly derive the narrower pure-loss converse, achievable rate and erasure case, not merely invoke that exception. At eta=0 capacity 0, eta→1 diverges without an energy constraint, eta=1 unbounded in that ideal model. The high-loss expansion follows from integrating 1/(1−x) on [0,eta]: eta ≤ −ln(1−eta) ≤ eta/(1−eta), so the difference from eta is O(eta²), and divide by ln 2. This checks the lesson consequence independently.
+
+### Current source manifest
+
+Exact logged-out HTTPS body downloads on 2026-12-08 UTC, status 200. Re-fetch the exact URLs with `curl -L --proto '=https' --proto-redir '=https' -o body URL`, verify hashes, and inspect actual pages with pdftotext. Working PDFs and reader responses retained outside Git; no redistribution assumed. Source titles, authors, versions and publication identities compared to title pages/stamps, arXiv HTML citation metadata and Crossref/official journal records. No abstract used as a theorem body. PLOB PDF and reader bytes match #9 and historical manifest; simulation v5 bytes exactly match old report. The Fuchs–van de Graaf source (already registered) independently supports the finite-dimensional bound, while Sec.1 proves its extension.
+
+| Registry key | Exact URL | Bytes | SHA-256 | Body/identity and locations |
+|---|---|---:|---|---|
+| pirandola-2017-limits | https://arxiv.org/abs/1510.08863 | 43492 | 1cd85d6c98ef79f126d02064b174a77b4c3f9851b4a73c91c6229dca71f58fdb | Reader metadata, PLOB four authors, DOI 10.1038/ncomms15043 |
+| pirandola-2017-limits | https://arxiv.org/pdf/1510.08863v9#page=7 | 1045410 | 0e88bff4c1ad6e2360512ba2a1f25dd9e47ab83c4a5a4ae93e2b1af90f852de2 | arXiv v9 61 pp, p7 Eqs19–20; pp25–28 key/private state weak converse; p12 Theorem7; p34 Eqs S108–110; pp35–36 S118–S134 comparator. Same SHA as #9 unversioned body. arXiv nonexclusive distribution |
+| pirandola-2018-teleportation-simulation | https://arxiv.org/abs/1712.01615v5 | 43772 | 0875275db60519da20be943ef5e6d8d53d836af3d567b9bd0336eae64ed70919 | Reader metadata, Pirandola/Laurenza/Braunstein; published EPJ D 72:162, September 2018 DOI 10.1140/epjd/e2018-90253-1 (Crossref same title/authors) |
+| pirandola-2018-teleportation-simulation | https://arxiv.org/pdf/1712.01615v5 | 456930 | 7936787e8bff382b8ae55138ecc88919021b1d92c331e768b57d158e99a257db | v5, 1 Aug 2018, 20 pp; pp6–8 Eqs48,67–70 (convergence), p12 Section VI.B Eqs136–149 (peeling). arXiv nonexclusive distribution |
+| fuchs-1999-distinguishability | https://arxiv.org/abs/quant-ph/9712042v2 | 40453 | d0c6e6f9d0f9094d7a861427be00050a7a5d1589c0e14701d757cf2d963c9bb8 | Reader metadata Fuchs, van de Graaf, DOI 10.1109/18.761271 |
+| fuchs-1999-distinguishability | https://arxiv.org/pdf/quant-ph/9712042v2 | 307120 | ab8a0efa881ef98eacbb347158254bfb96b85ec099914b1aec8ff10a715f4a21 | 28 pp preprint v2, Theorem 1 PDF pp17–18: fidelity/trace-distance relation. arXiv nonexclusive/assumed distribution, no redistribution |
+
+The supplemental simulation source is registered on this branch, with no learner pick or lesson app change. Global mechanical replay: reuse #9 checkpoint 21f41e12be02055515dcee5f294de0d326d44fa8 for pre-existing registry/external routes (913 sources, 1693 lesson links, 5716 problems, actual saved log SHA256 e931baac40ca616bf4995e09e10dac50509833bc753a0590ae6c31195e5507f3; 5715 environmental DNS failures plus unrelated MacKay catalogue). Inputs differ by exactly one registered source (no other URL changes); its exact abs/body routes are checked above. Run the unmodified canonical `--links` on current inputs and record actual result in issue, not a global pass. Online metadata full CI required on exact final branch because registry changed. No browser replay claimed for individually unchanged proof-only lesson content except representative CI; #481 owns an exact scoped run.
+
+### Reproducible independent finite-resource diagnostic
+
+Run this standard Python 3 script. It evaluates the finite-resource comparison, not an asymptotic proof; the analytic limit is in Sec.3. Decimal arithmetic keeps cancellation terms precise.
+
+```python
+from decimal import Decimal as D, getcontext
+getcontext().prec = 60
+ln2 = D(2).ln()
+def g(x):
+    return ((x + 1).ln() + x * (1 + 1 / x).ln()) / ln2 if x else D(0)
+max_residual = D(0)
+for t in map(D, ['.01','.1','.5','.9','.99']):
+    limit = -(1-t).ln()/ln2
+    for N in map(D, [1,100,1000000]):
+        L = (1-t)*N
+        disc = (L*L+2*(1+t)*N+1).sqrt()
+        y = ((2*(1+t)*N+1)/(disc+L)-1)/2
+        x = L+y
+        dec = (t.sqrt()/((1+1/N).sqrt()+1))*(2*t.sqrt()*N/disc)
+        xp, yp = x-dec, y-dec
+        assert x>0 and y>0 and xp>=0 and yp>=0
+        value = ((x+1).ln() + (y+1).ln()
+                 + xp*(1+1/x).ln() + yp*(1+1/y).ln())/ln2 - g(L)
+        assert value >= 0
+        assert g(N)-g(L) <= limit
+        if N == 1000000:
+            max_residual = max(max_residual, abs(value-limit))
+            assert abs(value-limit) < D('.001')
+print('15 comparisons; max residual at N=1e6:', max_residual)
+```
