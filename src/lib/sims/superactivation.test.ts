@@ -121,6 +121,7 @@ test('lab: three settings; only the joint channel is above 0; the identity row m
   assert.match(both['Reading'], /Above 0/);
   assert.doesNotMatch(nh['Reading'], /Above 0/);
   assert.equal(guess.choices[guess.answer], 'A small positive rate');
+  assert.equal(guess.choices[0], 'Nothing: zero plus zero is zero, as for independent classical stochastic channels');
 });
 
 test('rejects settings outside the listed options', () => {
