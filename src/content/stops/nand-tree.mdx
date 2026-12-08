@@ -13,7 +13,7 @@ import NandTree from '../../components/tools/NandTree.astro';
 
 <Depth level="kid">
 
-Imagine a tournament of yes-or-no choices. Pairs of choices feed a little gate: its result is no only when both children say yes. That result then feeds another gate above it, until just one answer remains at the top. If there are many leaves, finding that answer can be a large task. Sometimes you do not need to read every leaf to know a branch's result. A quantum method sends a wave along the tree; whether it passes or bounces back reveals the answer. For complete balanced trees it takes about the square root of the leaf count in questions, also useful for win-or-lose game trees. The wave must have low enough energy; the small picture does not time a full algorithm. In the lab, choose different leaf-bit patterns and watch answers travel up the tree. Lower the wave energy and see whether it passes or reflects.
+Imagine a tournament of yes-or-no choices. Pairs of choices feed a little gate: its result is no only when both children say yes. That result then feeds another gate above it, until just one answer remains at the top. If there are many leaves, finding that answer can be a large task. Sometimes you do not need to read every leaf to know a branch's result. A quantum method sends a wave along the tree; whether it passes or bounces back reveals the answer. For complete balanced trees it takes about the square root of the leaf count in questions, also useful for win-or-lose game trees. The wave must have low enough energy; the lab's small tree does not time a full algorithm. Other formulas need extra conditions or other methods. The tournament picture breaks: the wave meets every leaf at once instead of game by game.
 
 </Depth>
 
@@ -21,7 +21,7 @@ Imagine a tournament of yes-or-no choices. Pairs of choices feed a little gate: 
 
 A NAND gate returns 0 if both inputs are 1, and 1 otherwise. Arrange these gates in a complete binary tree. Its leaves are input bits; each internal node is the NAND of its children. The root gives the formula’s value.
 
-Four leaves equal to 1 produce two 0 gates, then root 1. Try changing leaf patterns and incident wave energy in the lab to compare logical evaluation with stationary scattering. In the query model, the input bits are hidden behind an oracle and only the root answer is needed. Quantum formula evaluation scatters a wave off the tree: reflection or transmission reveals the root. It uses [continuous-time quantum walks](/learn/ctqw/) or span programs. For a complete balanced NAND tree with N leaves, its bounded-error quantum query scale is Θ(√N). This is a query count, not a guarantee about total running time. Compare [backtracking](/learn/backtracking/) for another tree-based task.
+Four leaves equal to 1 produce two 0 gates, then root 1. Less balanced formulas need extra conditions or span-program methods. In the query model, the input bits are hidden behind an oracle and only the root answer is needed. Quantum formula evaluation scatters a wave off the tree: reflection or transmission reveals the root. It uses [continuous-time quantum walks](/learn/ctqw/) or span programs. For a complete balanced NAND tree with N leaves, its bounded-error quantum query scale is Θ(√N). This is a query count, not a guarantee about total running time. Compare [backtracking](/learn/backtracking/) for another tree-based task.
 
 </Depth>
 
