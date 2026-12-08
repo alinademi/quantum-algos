@@ -1,5 +1,5 @@
-# Checks on every push and pull request: type-check, math tests, build, browser accessibility, audit evidence and references.
-# Once a week it also opens every Learn more link.
+# Applicable checks against a verified green main baseline. Unknown scope runs all.
+# Weekly, run the complete suite and full mechanical reference replay.
 name: Check
 
 on:
@@ -8,34 +8,71 @@ on:
   schedule:
     - cron: '17 9 * * 1'
 
+permissions:
+  contents: read
+  actions: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Claim records and CI scope use immutable history.
+          persist-credentials: false
+      - name: Determine applicable CI scope
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/ci_scope.py
+      - name: CI scope regression tests
+        run: python3 -B -m unittest discover -s scripts -p test_ci_scope.py
       - uses: actions/setup-node@v4
+        if: steps.scope.outputs.mode != 'docs' && steps.scope.outputs.mode != 'reuse'
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+        if: steps.scope.outputs.mode != 'docs' && steps.scope.outputs.mode != 'reuse'
       - name: Astro and TypeScript type-check
+        if: steps.scope.outputs.mode != 'docs' && steps.scope.outputs.mode != 'reuse'
         run: npm run typecheck
       - name: Math and simulation tests
+        if: steps.scope.outputs.mode != 'docs' && steps.scope.outputs.mode != 'reuse'
         run: npm test
       - name: Build the site
+        if: steps.scope.outputs.mode != 'docs' && steps.scope.outputs.mode != 'reuse'
         run: npx astro build
       - name: Install Chromium
+        if: steps.scope.outputs.mode != 'docs' && steps.scope.outputs.mode != 'reuse'
         run: npx playwright install --with-deps chromium
       - name: Browser and automated accessibility checks
+        if: steps.scope.outputs.mode != 'docs' && steps.scope.outputs.mode != 'reuse'
         run: npm run test:browser
       - name: Reference checker tests
+        if: steps.scope.outputs.mode != 'docs' && steps.scope.outputs.mode != 'reuse'
         run: python3 -B -m unittest discover -s scripts -p test_check_ref.py
       - name: Scientific audit evidence regression tests
+        if: steps.scope.outputs.mode != 'reuse'
         run: python3 -B -m unittest discover -s scripts -p test_check_audit_evidence.py
+      - name: Scientific claim record regression tests
+        if: steps.scope.outputs.mode != 'reuse'
+        run: python3 -B -m unittest discover -s scripts -p test_check_claim_records.py
+      - name: Scientific claim record anchors
+        if: steps.scope.outputs.mode != 'reuse'
+        run: python3 -B scripts/check_claim_records.py
       - name: Scientific audit evidence coverage and freshness
+        if: steps.scope.outputs.mode != 'reuse'
         run: python3 -B scripts/check_audit_evidence.py
+      - name: Review gate regression tests
+        if: steps.scope.outputs.mode != 'reuse'
+        run: python3 -B -m unittest discover -s scripts -p test_check_review_gate.py
+      - name: References (local link rules only)
+        if: steps.scope.outputs.mode == 'app'
+        run: python3 scripts/check-ref.py docs/references.md --offline
       - name: References (ids, titles, years, link rules)
+        if: github.event_name != 'schedule' && steps.scope.outputs.mode != 'app' && steps.scope.outputs.mode != 'docs' && steps.scope.outputs.mode != 'reuse'
         run: python3 scripts/check-ref.py docs/references.md
-      - name: Open every Learn more link
+      - name: Global mechanical reference link replay
         if: github.event_name == 'schedule'
-        run: sudo apt-get install -y poppler-utils && python3 scripts/check-ref.py docs/references.md --links
+        run: sudo apt-get install -y poppler-utils tesseract-ocr && python3 scripts/check-ref.py docs/references.md --links
