@@ -127,3 +127,32 @@ test('lab: three settings; only the joint channel is above 0; the identity row m
 test('rejects settings outside the listed options', () => {
   for (const ctl of mathLab.controls) assert.throws(() => runMathLab(mathLab, { ...defaults(mathLab), [ctl.key]: 'invalid' }), InputError);
 });
+
+// Given equiprobable orthogonal A states and a 50% erasure helper,
+// When the purification label on C is shared rather than orthogonal,
+// Then the coherent information is 1 rather than the cq expression 1/2.
+// Separate labels restore the identity.
+test('erasure identity needs orthogonal purification supports, even for the identity channel', () => {
+  const id = [[c(1), c(0)], [c(0), c(1)]];
+  const s = Math.SQRT1_2;
+  // Independent 2-level erasure map to |0>, |1>, |erased>.
+  const erasure = [
+    [[s, 0], [0, s], [0, 0]],
+    [[0, 0], [0, 0], [s, 0]],
+    [[0, 0], [0, 0], [0, s]],
+  ].map(k => k.map(r => r.map(v => c(v))));
+  const ops = erasure.map(e => kron(id, e));
+  const ensemble = (indices: number[]) => Array.from({length: 4}, (_, i) =>
+    Array.from({length: 4}, (_, j) => c(i === j && indices.includes(i) ? 1 / 2 : 0)));
+  // Both examples have I(X:B)=1, I(X:E)=0 for the cq ensemble.
+  // Shared C=|0> gives product I/2 and pure C, hence I_c=1.
+  // Orthogonal C labels give receiver and environment entropies 2 and 3/2.
+  const shared = coherentInfo(ops, ensemble([0, 2]));
+  const orthogonal = coherentInfo(ops, ensemble([0, 3]));
+  close(shared.sOut, 2);
+  close(shared.sEnv, 1);
+  close(shared.ic, 1);
+  close(orthogonal.sOut, 2);
+  close(orthogonal.sEnv, 1.5);
+  close(orthogonal.ic, 0.5);
+});
