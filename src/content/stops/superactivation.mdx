@@ -1,6 +1,6 @@
 ---
 description: "Two channels that cannot send qubits alone can send them together, so quantum capacity is not additive. Minimum output entropy is not additive either."
-answer: "Superactivation (Smith and Yard 2008): two channels, each with zero quantum capacity, can have positive quantum capacity used together, so quantum capacity is not additive. Hastings (2009) showed a different failure: minimum output entropy, and so the Holevo capacity, is not additive."
+answer: "Superactivation (Smith and Yard 2008): two channels, each with zero quantum capacity, can have positive quantum capacity used together, so quantum capacity is not additive. Hastings (2009) showed a different failure: minimum output entropy, and so the maximum single-use Holevo quantity, is not additive."
 myth:
   claim: "If two channels each carry nothing, then used side by side they still carry nothing."
   truth: "For quantum capacity this is false. A four-level private Horodecki channel and a 50% erasure channel both have quantum capacity 0, yet one input to the pair gives coherent information of about 0.0107 bit per use of the pair."
@@ -19,7 +19,7 @@ Two broken bridges each carry nothing across a river. Put them side by side and,
 
 <Depth level="student">
 
-The quantum capacity Q of a channel is the number of qubits per use it can carry with vanishing error. For independent memoryless classical stochastic channels, capacities add: two channels used side by side carry the sum. Classical capacity of quantum channels need not have this property, as Hastings showed. Smith and Yard found, in 2008, that quantum capacity does not add. They found two channels with Q = 0 whose pair has Q above 0. This is called superactivation.
+The quantum capacity Q of a channel is the number of qubits per use it can carry with vanishing error. For independent memoryless classical stochastic channels, capacities add: two channels used side by side carry the sum. If each always gives the same output distribution regardless of the input, the pair also carries no information. Quantum channels are different: Hastings showed that the maximum single-use Holevo quantity for sending classical bits need not add. Classical capacity of quantum channels therefore generally requires regularization over many uses. Smith and Yard found, in 2008, that quantum capacity does not add. They found two channels with Q = 0 whose pair has Q above 0. This is called superactivation.
 
 The two channels fail in different ways. A_e is the 50% erasure channel on four levels: the input arrives half of the time, and otherwise Bob gets a flag saying "erased". What Bob gets and what the environment gets play symmetric roles, so any capacity would let both of them hold a copy of the same quantum state. No-cloning forbids that, so Q = 0. N_H is a four-level "private Horodecki" channel. Any entanglement it leaves between the receiver and a reference is PPT, so it cannot be distilled into Bell pairs, so Q = 0, although it can send secret bits.
 
@@ -43,7 +43,7 @@ A note on one sign. N_H is the channel whose Choi state is the PPT state of [Hor
 
 The same paper shows that Q is not convex and that Q⁽¹⁾, the best coherent information of one use, $Q^{(1)}(\mathcal N)=\max_\rho I_c(\rho,\mathcal N)$, can be far below Q. The effect is small in this example, and a complete characterization of zero-capacity channels is not known (Smith and Yard).
 
-A different failure: [Hastings (2009)](https://arxiv.org/abs/0809.3972) constructed, by a random argument, channels with $S_{\min}(\mathcal N_1\otimes\mathcal N_2)<S_{\min}(\mathcal N_1)+S_{\min}(\mathcal N_2)$, where $S_{\min}(\mathcal N)=\min_\psi S(\mathcal N(\psi))$ over pure inputs. By [Shor (2004)](https://arxiv.org/abs/quant-ph/0305035) this implies that the Holevo capacity χ is not additive. The channels are random unitary channels in large dimension and the violation is small. The proof gives no explicit pair, so the lab does not show it. So the Holevo quantity of several uses can exceed the sum of single uses, and the classical capacity in [Classical capacity](/learn/classical-capacity/) cannot in general be replaced by the one-use quantity.
+A different failure: [Hastings (2009)](https://arxiv.org/abs/0809.3972) constructed, by a random argument, channels with $S_{\min}(\mathcal N_1\otimes\mathcal N_2)<S_{\min}(\mathcal N_1)+S_{\min}(\mathcal N_2)$, where $S_{\min}(\mathcal N)=\min_\psi S(\mathcal N(\psi))$ over pure inputs. By [Shor (2004)](https://arxiv.org/abs/quant-ph/0305035) this implies that the maximum single-use Holevo quantity χ is not additive. This does not establish nonadditivity of the regularized classical capacity. The channels are random unitary channels in large dimension and the violation is small. The proof gives no explicit pair, so the lab does not show it. So the Holevo quantity of several uses can exceed the sum of single uses, and the classical capacity in [Classical capacity](/learn/classical-capacity/) cannot in general be replaced by the one-use quantity.
 
 Prerequisites: [Quantum capacity](/learn/quantum-capacity/), [Private capacity](/learn/private-capacity/).
 
