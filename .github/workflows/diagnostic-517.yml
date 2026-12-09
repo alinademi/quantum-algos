@@ -1,0 +1,30 @@
+name: Shor source verification 517
+on:
+  push:
+    branches: [diagnostic-517-source-replay]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fbc2ae4b40faa998d127718723372e6bb047ab1d
+          persist-credentials: false
+      - name: Install PDF tools
+        run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr
+      - name: Recover exact publisher scan
+        run: |
+          set -euo pipefail
+          cd "$(mktemp -d)"
+          curl -fLsS --retry 2 --max-time 90 -w 'Shor HTTP %{http_code}\n' 'https://www.cs.miami.edu/home/burt/learning/Csc670.052/pR2493_1.pdf#page=2' -o shor.pdf
+          wc -c shor.pdf
+          sha256sum shor.pdf
+          echo '7a4007aa1290fea550f8c79f3a0fcd8afd6145efa64c4246212726867cc1463d  shor.pdf' | sha256sum -c -
+          pdfinfo shor.pdf | grep Pages
+          pdftoppm -f 2 -l 2 -r 200 -png shor.pdf p
+          tesseract p-2.png stdout 2>/dev/null | grep -i -E 'ENCODING|3\.1|R2494'
+      - name: Full reference replay
+        if: always()
+        run: python3 scripts/check-ref.py docs/references.md --links
