@@ -29,7 +29,7 @@ jobs:
       - name: Install native accessibility tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y orca xvfb xauth xdotool dbus-x11 at-spi2-core gir1.2-atspi-2.0 speech-dispatcher speech-dispatcher-espeak-ng espeak-ng meson ninja-build libatspi2.0-dev libatk-bridge2.0-dev python-gi-dev python3-gi python3-speechd gettext itstool libglib2.0-dev
+          sudo apt-get install -y orca xvfb xauth xdotool openbox dbus-x11 at-spi2-core gir1.2-atspi-2.0 speech-dispatcher speech-dispatcher-espeak-ng espeak-ng meson ninja-build libatspi2.0-dev libatk-bridge2.0-dev python-gi-dev python3-gi python3-speechd gettext itstool libglib2.0-dev
           cd "$RUNNER_TEMP"
           curl --fail --location --retry 3 -o orca-48.9.tar.xz https://download.gnome.org/sources/orca/48/orca-48.9.tar.xz
           echo 'be0b2bd44f80a0799f1ff2f46427d4c80d7b34845a1e74ed5e5137639c01da69  orca-48.9.tar.xz' | sha256sum -c -
@@ -51,14 +51,17 @@ jobs:
           browser=$(node -e "console.log(require('playwright').chromium.executablePath())")
           printf '#!/bin/bash\nexec "%s" --class=chromium "$@"\n' "$browser" > "$D/chromium-native"
           chmod +x "$D/chromium-native"
+          export PYTHONUNBUFFERED=1
           export ORCA_PREFIX=/opt/orca48
           export ORCA_VERSION="$(/usr/bin/python3.12 -c 'import runpy; print(runpy.run_path("/opt/orca48/lib/python3/dist-packages/orca/orca_platform.py")["version"])')"
           test "$ORCA_VERSION" = 48.9
           echo "Orca $ORCA_VERSION; AT-SPI $(pkg-config --modversion atspi-2)"
           bash docs/audits/batch-13-native-session.sh "$D/session"
           source "$D/session/env.sh"
+          openbox > "$D/session/openbox.log" 2>&1 &
+          sleep 2
           export STOPS=private-capacity KEYS='{"private-capacity":"1/2 bit/use"}' QCE_BROWSER_EXECUTABLE="$D/chromium-native"
-          # The old version probe starts another Orca on the live bus and exits 137; only that probe is replaced.
+          # Probe software versions on the real browser; a short-lived about:blank window stalled Orca in AT-SPI.
           cp docs/audits/batch-13-native.mjs docs/audits/481-native-runtime.mjs
           python3 - <<'PY'
           from pathlib import Path
@@ -66,7 +69,13 @@ jobs:
           s=p.read_text()
           old=[l for l in s.splitlines() if l.startswith("console.log(JSON.stringify({chromium: browser.version(), orca: execSync(")]
           assert len(old)==1
-          p.write_text(s.replace(old[0], "console.log(JSON.stringify({chromium: browser.version(), orca: process.env.ORCA_VERSION}));"))
+          assert "let browser = await launch(), page;" in s
+          s=s.replace("let browser = await launch(), page;","let browser, page;",1).replace(old[0]+"\nawait browser.close();\n","",1)
+          hook="browser = await launch(); page = await browser.newPage"
+          assert hook in s
+          s=s.replace(hook,"browser = await launch(); console.log(JSON.stringify({chromium: browser.version(), orca: process.env.ORCA_VERSION})); page = await browser.newPage",1)
+          assert "Orca --version" not in s
+          p.write_text(s)
           PY
           diff -u docs/audits/batch-13-native.mjs docs/audits/481-native-runtime.mjs > "$D/harness.patch" || test "$?" = 1
           cat "$D/harness.patch"
@@ -107,3 +116,4 @@ jobs:
             ${{ runner.temp }}/evidence-481/session/orca.out
             ${{ runner.temp }}/evidence-481/session/atspi.log
             ${{ runner.temp }}/evidence-481/session/xvfb.log
+            ${{ runner.temp }}/evidence-481/session/openbox.log
