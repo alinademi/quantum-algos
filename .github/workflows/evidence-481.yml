@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  native-firefox:
+  native-and-manual:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -25,7 +25,13 @@ jobs:
           test "$(git rev-parse HEAD^{tree})" = ef99c2459a3d24be6613377bf16a2f5b4afc9c2b
       - run: npm ci
       - run: npx astro build
-      - run: npx playwright install --with-deps firefox
+      - run: npx playwright install --with-deps chromium
+      - name: Install previously validated Chromium 158
+        run: |
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/chrome158.zip" https://storage.googleapis.com/chrome-for-testing-public/158.0.8127.88/linux64/chrome-linux64.zip
+          sha256sum "$RUNNER_TEMP/chrome158.zip"
+          unzip -q "$RUNNER_TEMP/chrome158.zip" -d "$RUNNER_TEMP/chrome158"
+          "$RUNNER_TEMP/chrome158/chrome-linux64/chrome" --version
       - name: Install native accessibility tools
         run: |
           sudo apt-get update
@@ -48,7 +54,9 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4899/learn/private-capacity/ -o "$D/page.html" && break; sleep 2; done
           test -s "$D/page.html"
           grep -Fo 'per optical mode' "$D/page.html" | head -5
-          browser=$(node -e "console.log(require('playwright').firefox.executablePath())")
+          browser="$RUNNER_TEMP/chrome158/chrome-linux64/chrome"
+          printf '#!/bin/bash\nexec "%s" --class=chromium "$@"\n' "$browser" > "$D/chromium-native"
+          chmod +x "$D/chromium-native"
           export PYTHONUNBUFFERED=1
           export ORCA_PREFIX=/opt/orca48
           export ORCA_VERSION="$(/usr/bin/python3.12 -c 'import runpy; print(runpy.run_path("/opt/orca48/lib/python3/dist-packages/orca/orca_platform.py")["version"])')"
@@ -58,26 +66,33 @@ jobs:
           source "$D/session/env.sh"
           openbox > "$D/session/openbox.log" 2>&1 &
           sleep 2
-          export STOPS=private-capacity KEYS='{"private-capacity":"1/2 bit/use"}' QCE_BROWSER_EXECUTABLE="$browser" MOZ_ENABLE_WAYLAND=0 MOZ_ACCESSIBILITY_ATSPI=1 GTK_MODULES=gail:atk-bridge
+          bus=$(gdbus call --session --dest org.a11y.Bus --object-path /org/a11y/bus --method org.a11y.Bus.GetAddress)
+          export AT_SPI_BUS_ADDRESS="$(printf '%s' "$bus" | sed -E "s/^\\('([^' ]+)'[,]?\\)$/\\1/")" GTK_MODULES=gail:atk-bridge NO_AT_BRIDGE=0
+          echo "AT-SPI bus: $AT_SPI_BUS_ADDRESS"
+          export CHR_VERSION="$("$browser" --version)"
+          export STOPS=private-capacity KEYS='{"private-capacity":"1/2 bit/use"}' QCE_BROWSER_EXECUTABLE="$D/chromium-native"
           # Probe software versions on the real browser; a short-lived about:blank window stalled Orca in AT-SPI.
           cp docs/audits/batch-13-native.mjs docs/audits/481-native-runtime.mjs
           python3 - <<'PY'
           from pathlib import Path
           p=Path("docs/audits/481-native-runtime.mjs")
           s=p.read_text()
-          assert "import {chromium} from 'playwright';" in s
-          s=s.replace("import {chromium} from 'playwright';","import {firefox} from 'playwright';",1)
-          start=s.index("const launch = () => chromium.launch(")
-          end=s.index("let browser = await launch()",start)
-          s=s[:start]+"const launch = () => firefox.launch({headless: false, executablePath: process.env.QCE_BROWSER_EXECUTABLE, firefoxUserPrefs: {'accessibility.force_disabled': -1}});\n"+s[end:]
-          s=s.replace("--onlyvisible --class chromium","--onlyvisible --class firefox")
           old=[l for l in s.splitlines() if l.startswith("console.log(JSON.stringify({chromium: browser.version(), orca: execSync(")]
           assert len(old)==1
           assert "let browser = await launch(), page;" in s
           s=s.replace("let browser = await launch(), page;","let browser, page;",1).replace(old[0]+"\nawait browser.close();\n","",1)
           hook="browser = await launch(); page = await browser.newPage"
           assert hook in s
-          s=s.replace(hook,"browser = await launch(); console.log(JSON.stringify({firefox: browser.version(), orca: process.env.ORCA_VERSION})); page = await browser.newPage",1)
+          s=s.replace(hook,"browser = await launch(); console.log(JSON.stringify({chromium: browser.version(), orca: process.env.ORCA_VERSION})); page = await browser.newPage",1)
+          # One persistent browser/profile, one actual window; avoid CDP's second blank context.
+          assert "const launch = () => chromium.launch({" in s
+          s=s.replace("const launch = () => chromium.launch({","const launch = () => chromium.launchPersistentContext(fs.mkdtempSync('/tmp/qce-native-481-'), {viewport: {width: 1280, height: 900},",1)
+          begin=s.index("browser = await launch(); console.log")
+          finish=s.index("await wait(1500);",begin)
+          s=s[:begin]+"browser = await launch(); page = browser.pages()[0]; if (!page) throw Error('no native browser page'); await page.bringToFront(); console.log(JSON.stringify({chromium: process.env.CHR_VERSION, orca: process.env.ORCA_VERSION})); "+s[finish:]
+          assert "--onlyvisible --class chromium" in s
+          s=s.replace("--onlyvisible --class chromium","--onlyvisible --name 'Private and secret-key capacity'")
+          s=s.replace("ev.load = await act(() => page.goto(BASE + '/learn/' + id + '/'), 2500);","ev.load = await act(async () => { await page.goto(BASE + '/learn/' + id + '/'); await page.bringToFront(); }, 3000); console.log('NATIVE WINDOW', execSync('xdotool getwindowfocus getwindowname').toString().trim());",1)
           assert "Orca --version" not in s
           p.write_text(s)
           PY
@@ -111,7 +126,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: scoped-481-native-firefox
+          name: scoped-481-native
           path: |
             ${{ runner.temp }}/evidence-481/harness.patch
             ${{ runner.temp }}/evidence-481/native.jsonl
