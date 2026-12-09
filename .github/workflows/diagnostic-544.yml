@@ -12,6 +12,8 @@ jobs:
         with:
           ref: 87ecf5126746cf22b51cab6feeadd3b601f9c929
           persist-credentials: false
+      - name: Install PDF tools
+        run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr
       - name: Recover published bodies
         shell: bash
         run: |
@@ -26,5 +28,4 @@ jobs:
           pdfinfo shen.pdf | grep Pages
       - name: Full reference replay
         run: |
-          sudo apt-get install -y poppler-utils tesseract-ocr
           python3 scripts/check-ref.py docs/references.md --links
