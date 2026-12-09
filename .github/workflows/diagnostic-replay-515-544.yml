@@ -1,0 +1,33 @@
+name: Scoped evidence reference replay (515 and 544)
+on:
+  push:
+    branches:
+      - diag/replay-515-544-20261209
+permissions:
+  contents: read
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - issue: 515
+            sha: 6f239ab2b7c3b49aff7c287ebde0679a4aa1ff1a
+          - issue: 544
+            sha: a780abfbce71714d567ac91291ec75cee96c8c9c
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr
+      - name: Confirm exact candidate
+        run: test "$(git rev-parse HEAD)" = "${{ matrix.sha }}"
+      - name: Replay all registered and lesson references
+        run: python3 scripts/check-ref.py docs/references.md --links
