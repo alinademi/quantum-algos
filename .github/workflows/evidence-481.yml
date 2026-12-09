@@ -26,6 +26,12 @@ jobs:
       - run: npm ci
       - run: npx astro build
       - run: npx playwright install --with-deps chromium
+      - name: Install previously validated Chromium 158
+        run: |
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/chrome158.zip" https://storage.googleapis.com/chrome-for-testing-public/158.0.8127.88/linux64/chrome-linux64.zip
+          sha256sum "$RUNNER_TEMP/chrome158.zip"
+          unzip -q "$RUNNER_TEMP/chrome158.zip" -d "$RUNNER_TEMP/chrome158"
+          "$RUNNER_TEMP/chrome158/chrome-linux64/chrome" --version
       - name: Install native accessibility tools
         run: |
           sudo apt-get update
@@ -48,7 +54,7 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4899/learn/private-capacity/ -o "$D/page.html" && break; sleep 2; done
           test -s "$D/page.html"
           grep -Fo 'per optical mode' "$D/page.html" | head -5
-          browser=$(node -e "console.log(require('playwright').chromium.executablePath())")
+          browser="$RUNNER_TEMP/chrome158/chrome-linux64/chrome"
           printf '#!/bin/bash\nexec "%s" --class=chromium "$@"\n' "$browser" > "$D/chromium-native"
           chmod +x "$D/chromium-native"
           export PYTHONUNBUFFERED=1
@@ -58,8 +64,6 @@ jobs:
           echo "Orca $ORCA_VERSION; AT-SPI $(pkg-config --modversion atspi-2)"
           bash docs/audits/batch-13-native-session.sh "$D/session"
           source "$D/session/env.sh"
-          openbox > "$D/session/openbox.log" 2>&1 &
-          sleep 2
           export STOPS=private-capacity KEYS='{"private-capacity":"1/2 bit/use"}' QCE_BROWSER_EXECUTABLE="$D/chromium-native"
           # Probe software versions on the real browser; a short-lived about:blank window stalled Orca in AT-SPI.
           cp docs/audits/batch-13-native.mjs docs/audits/481-native-runtime.mjs
@@ -116,4 +120,3 @@ jobs:
             ${{ runner.temp }}/evidence-481/session/orca.out
             ${{ runner.temp }}/evidence-481/session/atspi.log
             ${{ runner.temp }}/evidence-481/session/xvfb.log
-            ${{ runner.temp }}/evidence-481/session/openbox.log
