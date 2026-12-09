@@ -1,0 +1,28 @@
+name: Scope verification 515
+on:
+  push:
+    branches: [diagnostic-515-source-replay]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 95698a11bc81d46a6abac6d1b0f9af30cfee7b37
+          persist-credentials: false
+      - name: Source bodies
+        run: |
+          set -euo pipefail
+          dir="$(mktemp -d)"
+          curl -fLsS --max-time 90 -w 'Knill-Laflamme HTTP %{http_code}\n' 'https://arxiv.org/pdf/quant-ph/9604034v1' -o "$dir/knill.pdf"
+          curl -fLsS --max-time 90 -w 'Gottesman HTTP %{http_code}\n' 'https://arxiv.org/pdf/0904.2557v1' -o "$dir/gottesman.pdf"
+          curl -fLsS --max-time 90 -w 'Watrous HTTP %{http_code}\n' 'https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/discretization-of-errors' -o "$dir/watrous.html" || true
+          wc -c "$dir"/*
+          sha256sum "$dir"/*
+      - name: Full reference replay
+        if: always()
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr
+          python3 scripts/check-ref.py docs/references.md --links
