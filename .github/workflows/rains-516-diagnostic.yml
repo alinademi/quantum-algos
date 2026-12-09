@@ -1,0 +1,72 @@
+name: Rains 516 source and link verification
+on:
+  push:
+    branches: [diagnostic-516-source-replay]
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 84e56cce38b5e4664d7cee65d8f6140708b9d1dd
+          persist-credentials: false
+      - name: Verify exact candidate
+        run: |
+          test "$(git rev-parse HEAD)" = "84e56cce38b5e4664d7cee65d8f6140708b9d1dd"
+          git rev-parse HEAD^{tree}
+      - name: Retrieve primary sources without credentials
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rains516"
+          cd "$RUNNER_TEMP/rains516"
+          fetch() {
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 90 --retry 2 --retry-delay 3 --output "$1" --write-out '%{http_code} %{size_download} %{url_effective}\n' "$2"
+            sha256sum "$1"
+          }
+          fetch distance.html 'https://arxiv.org/abs/quant-ph/9704043v1'
+          fetch distance-reader.html 'https://arxiv.org/abs/quant-ph/9704043'
+          fetch distance.pdf 'https://arxiv.org/pdf/quant-ph/9704043v1#page=9'
+          fetch invariants.html 'https://arxiv.org/abs/quant-ph/9704042v1'
+          fetch invariants.pdf 'https://arxiv.org/pdf/quant-ph/9704042v1'
+          fetch published.pdf 'https://authors.library.caltech.edu/records/v0a29-75k22/files/00817508.pdf?download=1'
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          for f in distance invariants published; do
+            pdfinfo "$f.pdf" | grep -E '^(Title|Author|Pages|File size):' || true
+            pdftotext -layout "$f.pdf" "$f.txt"
+          done
+          grep -n -E 'Corollary 10|Theorem 8' distance.txt
+          grep -n -E 'Theorem 6|Lemma 4|Lemma 5' invariants.txt
+          grep -n -E 'Theorem 6|THEOREM 6' published.txt
+          echo "Primary bodies locally retrieved on runner; verify exact version hashes against historical manifest; no PDFs uploaded."
+  global-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 84e56cce38b5e4664d7cee65d8f6140708b9d1dd
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr
+      - name: Full mechanical replay (unmodified checker)
+        run: |
+          test "$(git rev-parse HEAD)" = "84e56cce38b5e4664d7cee65d8f6140708b9d1dd"
+          set -o pipefail
+          python3 scripts/check-ref.py docs/references.md --links 2>&1 | tee "$RUNNER_TEMP/rains516-replay.log"
+      - name: Record log hash
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/rains516-replay.log"; then sha256sum "$RUNNER_TEMP/rains516-replay.log"; tail -n 15 "$RUNNER_TEMP/rains516-replay.log"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rains516-replay-log
+          path: ${{ runner.temp }}/rains516-replay.log
