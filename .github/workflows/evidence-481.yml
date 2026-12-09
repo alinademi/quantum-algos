@@ -1,0 +1,124 @@
+name: Scoped evidence 481
+on:
+  push:
+    branches: [evidence/481-native-c674fe8]
+    paths: [.github/workflows/evidence-481.yml]
+permissions:
+  contents: read
+jobs:
+  native-and-manual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c674fe8a8db54c05823b2f077228738aa134b873
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Verify exact candidate
+        run: |
+          git log -1 --format='%H %T'
+          test "$(git rev-parse HEAD)" = c674fe8a8db54c05823b2f077228738aa134b873
+          test "$(git rev-parse HEAD^{tree})" = ef99c2459a3d24be6613377bf16a2f5b4afc9c2b
+      - run: npm ci
+      - run: npx astro build
+      - run: npx playwright install --with-deps chromium
+      - name: Install native accessibility tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y orca xvfb xauth xdotool dbus-x11 at-spi2-core gir1.2-atspi-2.0 speech-dispatcher speech-dispatcher-espeak-ng espeak-ng meson ninja-build libatspi2.0-dev libatk-bridge2.0-dev python3-gi-dev python3-gi python3-speechd gettext itstool libglib2.0-dev
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 -o orca-48.9.tar.xz https://download.gnome.org/sources/orca/48/orca-48.9.tar.xz
+          echo 'be0b2bd44f80a0799f1ff2f46427d4c80d7b34845a1e74ed5e5137639c01da69  orca-48.9.tar.xz' | sha256sum -c -
+          tar xf orca-48.9.tar.xz
+          cd orca-48.9
+          PATH=/usr/bin:/bin meson setup build --prefix=/opt/orca48
+          sudo ninja -C build install
+          find /opt/orca48 -name orca.py
+          PYTHONPATH=/opt/orca48/lib/python3/dist-packages /usr/bin/python3.12 /opt/orca48/bin/orca --version
+      - name: Run scoped native and manual checks
+        run: |
+          D="$RUNNER_TEMP/evidence-481"
+          mkdir -p "$D"
+          npx astro preview --ignore-lock --host 127.0.0.1 --port 4899 > "$D/preview.log" 2>&1 &
+          preview=$!
+          trap 'kill "$preview" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4899/learn/private-capacity/ -o "$D/page.html" && break; sleep 2; done
+          test -s "$D/page.html"
+          grep -Fo 'per optical mode' "$D/page.html" | head -5
+          browser=$(node -e "console.log(require('playwright').chromium.executablePath())")
+          printf '#!/bin/bash\nexec "%s" --class=chromium "$@"\n' "$browser" > "$D/chromium-native"
+          chmod +x "$D/chromium-native"
+          export ORCA_PREFIX=/opt/orca48
+          bash docs/audits/batch-13-native-session.sh "$D/session"
+          source "$D/session/env.sh"
+          export STOPS=private-capacity KEYS='{"private-capacity":"1/2 bit/use"}' QCE_BROWSER_EXECUTABLE="$D/chromium-native"
+          set +e
+          node docs/audits/batch-13-native.mjs 2>&1 | tee "$D/native.jsonl"
+          native_status=${PIPESTATUS[0]}
+          node docs/audits/batch-13-manual.mjs 2>&1 | tee "$D/manual.jsonl"
+          manual_status=${PIPESTATUS[0]}
+          set -e
+          grep 'SPEECH OUTPUT:' "$D/session/orca.log" > "$D/speech.txt" || true
+          echo "native exit=$native_status manual exit=$manual_status"
+          sha256sum "$D/native.jsonl" "$D/manual.jsonl" "$D/speech.txt"
+          test "$native_status" = 0
+          test "$manual_status" = 0
+          python3 - "$D" <<'PY'
+          import json,sys,pathlib
+          d=pathlib.Path(sys.argv[1])
+          def rows(name):
+              return [json.loads(l) for l in (d/name).read_text().splitlines() if l.startswith('{')]
+          native=[r for r in rows('native.jsonl') if r.get('id')]
+          manual=[r for r in rows('manual.jsonl') if r.get('id')]
+          assert len(native)==1 and native[0]['id']=='private-capacity', native
+          n=native[0]
+          assert n['tabs'] and n['depth'] and n['guess'] and n['lab'] and n['reading']['lines'] and n['reading']['math'], n
+          assert n['problems']==[], n['problems']
+          assert (d/'speech.txt').stat().st_size>0
+          assert {(r['id'],r['width'],r['scheme']) for r in manual}=={('private-capacity',w,s) for w in (320,390,768,1280) for s in ('light','dark')}
+          assert len(manual)==8 and all(r['problems']==[] and r['text'] and r['targets'] and r['focusStops'] for r in manual), manual
+          print('PASS: one native visit, eight manual visits, no reported problems')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scoped-481-native-manual
+          path: |
+            ${{ runner.temp }}/evidence-481/native.jsonl
+            ${{ runner.temp }}/evidence-481/manual.jsonl
+            ${{ runner.temp }}/evidence-481/speech.txt
+            ${{ runner.temp }}/evidence-481/preview.log
+            ${{ runner.temp }}/evidence-481/session/orca.out
+            ${{ runner.temp }}/evidence-481/session/atspi.log
+            ${{ runner.temp }}/evidence-481/session/xvfb.log
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c674fe8a8db54c05823b2f077228738aa134b873
+          persist-credentials: false
+      - name: Verify exact candidate
+        run: |
+          git log -1 --format='%H %T'
+          test "$(git rev-parse HEAD)" = c674fe8a8db54c05823b2f077228738aa134b873
+          test "$(git rev-parse HEAD^{tree})" = ef99c2459a3d24be6613377bf16a2f5b4afc9c2b
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr
+      - name: Mechanical reference replay
+        run: |
+          set +e
+          timeout 28m python3 -u scripts/check-ref.py docs/references.md --links 2>&1 | tee "$RUNNER_TEMP/global-replay.txt"
+          code=${PIPESTATUS[0]}
+          echo "replay exit=$code" | tee -a "$RUNNER_TEMP/global-replay.txt"
+          sha256sum "$RUNNER_TEMP/global-replay.txt"
+          exit "$code"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: global-replay-481
+          path: ${{ runner.temp }}/global-replay.txt
