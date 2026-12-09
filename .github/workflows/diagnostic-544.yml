@@ -1,0 +1,30 @@
+name: Source verification 544
+on:
+  push:
+    branches: [diagnostic-544-source-replay]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 87ecf5126746cf22b51cab6feeadd3b601f9c929
+          persist-credentials: false
+      - name: Recover published bodies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$(mktemp -d)"
+          curl --retry 2 --max-time 90 -fLsS -w 'Shamir HTTP %{http_code}\n' 'https://crypto.cs.mcgill.ca/~crepeau/COMP647/2007/TOPIC01/Shamir-IP%3DPSPACE.pdf' -o shamir.pdf
+          curl --retry 2 --max-time 90 -fLsS -w 'Shen HTTP %{http_code}\n' 'https://www.lirmm.fr/~ashen/mathtext/ip/1992/ip-pspace-simplified.pdf' -o shen.pdf
+          wc -c *.pdf
+          sha256sum *.pdf
+          printf '%s\n' '64e55264e8386142cd8821ddccb435579ecd13a50658047d488011145d5a405f  shamir.pdf' 'b85fe64767faba984a409e109b3a5ea2a7cbc63fd191c2f58211aca68a9d1ef4  shen.pdf' | sha256sum -c -
+          pdfinfo shamir.pdf | grep Pages
+          pdfinfo shen.pdf | grep Pages
+      - name: Full reference replay
+        run: |
+          sudo apt-get install -y poppler-utils tesseract-ocr
+          python3 scripts/check-ref.py docs/references.md --links
