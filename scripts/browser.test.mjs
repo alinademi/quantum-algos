@@ -209,3 +209,19 @@ for (const width of widths) {
     await checkAxe(page, `${width}px ${lesson} after lab interaction`);
   }));
 }
+
+for (const width of widths) for (const colorScheme of ['light', 'dark']) for (const route of routes) test(`enlarged text ${width}px ${colorScheme} ${route}`, { timeout: 180_000 }, () => visit(width, route, async page => {
+  await page.emulateMedia({ colorScheme });
+  await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+  await page.evaluate(() => document.fonts.ready);
+  await checkLayout(page);
+  if (route === '/map/') {
+    await page.locator('[name="view"][value="region"]').focus();
+    await page.keyboard.press('ArrowRight');
+    assert(await page.locator('[name="view"][value="line"]').isChecked());
+    await checkLayout(page);
+    await page.getByRole('searchbox', { name: 'Search stops' }).fill('Grover');
+    await checkLayout(page);
+  }
+  await checkAxe(page, `enlarged text ${width} ${colorScheme} ${route}`);
+}));
