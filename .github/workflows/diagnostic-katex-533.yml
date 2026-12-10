@@ -1,0 +1,29 @@
+name: KaTeX lockfile diagnostic 533
+on:
+  push:
+    branches:
+      - diag/katex-533-20261210
+permissions:
+  contents: read
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8c72a26ab5562595d44fb1d81cdc58561e174ad6
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Generate lockfile
+        run: |
+          npm view katex@0.19.1 version engines dependencies dist.integrity --json
+          npm pkg set overrides.katex=0.19.1
+          npm install --package-lock-only --ignore-scripts
+          git diff -- package.json package-lock.json
+      - name: Verify install
+        run: |
+          npm ci
+          npm ls katex --all
+          npm audit --json
