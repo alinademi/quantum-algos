@@ -238,3 +238,53 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`d
     await checkLayout(page);
   }, { colorScheme });
 });
+
+for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`double slit lesson pause ${width}px ${colorScheme}`, { timeout: 180_000 }, async () => {
+  const route = '/learn/double-slit/';
+  await visit(width, route, async page => {
+    await checkLevels(page, width, 'double-slit');
+    const tool = page.locator('qce-double-slit');
+    const canvas = tool.locator('canvas');
+    const count = () => tool.locator('[data-n]').evaluate(e => Number(e.textContent.replaceAll(',', '')));
+    const pause = tool.locator('[data-pause]');
+    const mark = tool.getByRole('switch', { name: 'Mark which slit' });
+    const slider = tool.getByRole('slider', { name: 'Slit spacing' });
+    await canvas.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => Number(document.querySelector('qce-double-slit [data-n]').textContent.replaceAll(',', '')) > 0);
+    await pause.press('Enter');
+    assert.equal(await pause.innerText(), 'Resume sampling');
+    const focused = await pause.evaluate(el => ({ focus: el === document.activeElement, style: getComputedStyle(el).outlineStyle, width: parseFloat(getComputedStyle(el).outlineWidth) }));
+    assert(focused.focus && focused.style !== 'none' && focused.width > 0, 'Pause button has visible keyboard focus');
+    await canvas.scrollIntoViewIfNeeded();
+    const paused = await count();
+    const pixels = await canvas.evaluate(el => el.toDataURL());
+    await delay(5200);
+    assert.equal(await count(), paused, 'Lesson sampling stays paused');
+    assert.equal(await canvas.evaluate(el => el.toDataURL()), pixels, 'Lesson canvas stays frozen');
+    await mark.press('Space');
+    assert(await mark.isChecked());
+    assert.equal(await count(), 0);
+    const spacing = await slider.inputValue();
+    await slider.press('ArrowRight');
+    assert.notEqual(await slider.inputValue(), spacing);
+    assert.equal(await pause.innerText(), 'Resume sampling');
+    await tool.getByRole('button', { name: 'Sample 1,000 more' }).press('Enter');
+    await canvas.scrollIntoViewIfNeeded();
+    await delay(800);
+    assert.equal(await count(), 0, 'Marker, spacing and manual queue preserve pause');
+    await pause.press('Enter');
+    await canvas.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => Number(document.querySelector('qce-double-slit [data-n]').textContent.replaceAll(',', '')) > 0);
+    await checkLayout(page);
+    await checkAxe(page, `double slit lesson pause ${width} ${colorScheme}`);
+  }, { reducedMotion: 'no-preference', colorScheme });
+  await visit(width, route, async page => {
+    const tool = page.locator('qce-double-slit');
+    await tool.locator('canvas').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('qce-double-slit [data-n]').textContent === '5,000');
+    await tool.getByRole('button', { name: 'Sample 1,000 more' }).press('Enter');
+    await tool.locator('canvas').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('qce-double-slit [data-n]').textContent === '6,000');
+    await checkLayout(page);
+  }, { colorScheme });
+});
