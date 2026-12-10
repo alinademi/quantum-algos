@@ -14,8 +14,10 @@ jobs:
           - issue: 515
             sha: 6f239ab2b7c3b49aff7c287ebde0679a4aa1ff1a
           - issue: 544
-            sha: a780abfbce71714d567ac91291ec75cee96c8c9c
+            sha: 0ccca22287c3c45c04e1b65bfd62bdb9bc0d8a1a
     runs-on: ubuntu-latest
+    env:
+      OMP_THREAD_LIMIT: '1'
     steps:
       - uses: actions/checkout@v4
         with:
