@@ -1,0 +1,73 @@
+name: Final focused diagnostics
+on:
+  push:
+    branches: ['diag/final-accessibility-20261210']
+permissions:
+  contents: read
+jobs:
+  contrast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 74a13988fdb5ebbcd9f7b4172b432b6c99287823
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - run: npm ci && npx astro build && npx playwright install --with-deps chromium
+      - name: Capture map boundaries and focus for visual review
+        run: |
+          cat > .diag-contrast.mjs <<'EOF'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          const b=await chromium.launch();
+          try {
+           for(const colorScheme of ['light','dark']) for(const width of [320,390,768,1280]){
+            const p=await b.newPage({viewport:{width,height:900},colorScheme,reducedMotion:'reduce'});
+            await p.goto('http://127.0.0.1:4899/map/');
+            await p.evaluate(()=>document.fonts.ready);
+            const f=p.locator('.finder');
+            await f.scrollIntoViewIfNeeded();
+            console.log('VISUAL '+width+' '+colorScheme+' '+(await f.screenshot({type:'jpeg',quality:45})).toString('base64'));
+            await p.locator('#q').focus();
+            console.log('FOCUSED '+width+' '+colorScheme+' '+(await f.screenshot({type:'jpeg',quality:45})).toString('base64'));
+            await p.close();
+           }
+          } finally {await b.close();}
+          
+          EOF
+          npx astro preview --ignore-lock --host 127.0.0.1 --port 4899 >/tmp/preview.log 2>&1 &
+          p=$!
+          trap 'kill "$p" || true' EXIT
+          for i in {1..100}; do curl -fsS http://127.0.0.1:4899/map/ >/dev/null && break; sleep 1; done
+          node .diag-contrast.mjs
+  sources:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bc392f9d0d196ca9f5ea6782e9a9aa56581c932e
+          persist-credentials: false
+      - name: Diagnose existing scoped URL replay failures
+        run: |
+          set -eux
+          curl --compressed -fLsS --max-time 90 https://errorcorrectionzoo.org/c/concatenated -o /tmp/ecz.html
+          python3 -c 'import re; s=open("/tmp/ecz.html").read(); print(re.findall(r"<title>.*?</title>",s)); print("description anchor", bool(re.search(r"id=[\x22\x27]description[\x22\x27]",s))); print("bytes",len(s))'
+          curl -fLsS --max-time 120 --max-filesize 60000000 https://arxiv.org/pdf/2409.13025 -o /tmp/putterman.pdf
+          sha256sum /tmp/putterman.pdf
+          pdfinfo /tmp/putterman.pdf | head -20
+          pdftotext -f 1 -l 2 /tmp/putterman.pdf /tmp/putterman.txt
+          head -65 /tmp/putterman.txt
+  katex-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ac7847f9e9941d2c402503538096b5cc223188d2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - run: npm ci && sudo apt-get install -y poppler-utils tesseract-ocr
+      - run: OMP_THREAD_LIMIT=1 python3 scripts/check-ref.py docs/references.md --links
