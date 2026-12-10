@@ -43,7 +43,7 @@ import { regions, lines, stops } from '../../lib/curriculum.ts';
     empty.hidden = shown > 0;
   }
   q.addEventListener('input', run);
-  $<HTMLInputElement>('[name="view"]').forEach(el => el.addEventListener('change', run));
+  $$<HTMLInputElement>('[name="view"]').forEach(el => el.addEventListener('change', run));
   pick.addEventListener('change', run);
   chips.forEach((c) => c.addEventListener('click', () => {
     const on = c.getAttribute('aria-pressed') !== 'true';
