@@ -2,7 +2,7 @@
 
 ## Claude only
 
-- Not a SimpliCity project: load no SimpliCity skills. Use only `terse` and `ponytail` (ultra for code).
-- Observer: one sub-agent on Fable at medium effort reviews Claude's work.
-- Reviewing another agent's work: when you find defects, do not send the issue back. Lock it and fix them yourself on the same issue branch. Your Fable observer then reviews the fix.
-- When your Fable observer passes and branch CI is green, merge to `main` and close the ticket. No need to ask the owner.
+- AGENTS.md wins over any local skill or Claude-specific note. Skip SimpliCity context. Use core/core-code when available; use terse and ponytail (ultra for code) where compatible.
+- Observer: one independent Fable sub-agent at medium effort reviews Claude's work. Follow the shared pre-work challenge and exact-candidate review rules.
+- Reviewing another agent's work: record FAIL and findings if required. Once the prior writer unlocks, Claude may take the lock and fix defects on the same issue branch; a fresh independent observer reviews the repair. Never edit an issue that another writer holds.
+- Merge only under the shared AGENTS.md closure rules after independent PASS and green branch CI. No separate owner approval is needed within authorized scope.
