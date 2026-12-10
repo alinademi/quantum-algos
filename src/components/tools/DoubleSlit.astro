@@ -21,6 +21,7 @@ const d0 = SPACING_UM.start / 1000;
 
   <p class="count"><span class="doto" data-n>0</span> detections in window</p>
   <div class="tool-controls">
+    <button class="btn btn-line" type="button" data-pause>Pause sampling</button>
     <button class="btn btn-line" type="button" data-fire>Sample 1,000 more</button>
     <label class="switch"><input type="checkbox" role="switch" data-mark /><span class="track" aria-hidden="true"></span>Mark which slit</label>
   </div>
@@ -44,6 +45,7 @@ const d0 = SPACING_UM.start / 1000;
     connectedCallback() {
       const canvas = this.querySelector('canvas')!, count = this.querySelector('[data-n]')!;
       const fire = this.querySelector<HTMLButtonElement>('[data-fire]')!, mark = this.querySelector<HTMLInputElement>('[data-mark]')!;
+      const pause = this.querySelector<HTMLButtonElement>('[data-pause]')!;
       const slider = this.querySelector<HTMLInputElement>('input[type="range"]')!, out = this.querySelector('output')!;
       const readout = this.querySelector('.tool-readout')!;
       const start = Number(this.dataset.start) || 5000;
@@ -53,7 +55,7 @@ const d0 = SPACING_UM.start / 1000;
       const base = document.createElement('canvas'), bctx = base.getContext('2d')!;
       let ctx = canvas.getContext('2d')!, w = 0, h = 0, pal = palette();
       let d = Number(slider.value) / 1000, marked = false, probs = binProbs(d, 1, BINS);
-      let n = 0, drawn = 0, queue = 0, acc = 0, raf = 0, last = 0, seen = false, busy = false;
+      let n = 0, drawn = 0, queue = 0, acc = 0, raf = 0, last = 0, seen = false, busy = false, paused = false;
 
       const histH = () => Math.round(Math.min(96, h * 0.26));
       const plateH = () => h - histH() - AXIS;
@@ -132,6 +134,7 @@ const d0 = SPACING_UM.start / 1000;
       // With reduced motion, all queued photons land at once and the end state is drawn.
       const step = (now: number) => {
         raf = 0;
+        if (paused || !seen) { last = 0; return; }
         const dt = last ? Math.min(now - last, 50) : 16;
         last = now;
         if (queue > 0) {
@@ -145,7 +148,7 @@ const d0 = SPACING_UM.start / 1000;
         paint(now);
         if (seen && (queue > 0 || drawn < n)) raf = requestAnimationFrame(step); else last = 0;
       };
-      const kick = () => { if (!raf && seen) raf = requestAnimationFrame(step); };
+      const kick = () => { if (!raf && seen && !paused) raf = requestAnimationFrame(step); };
 
       // A new setup is a new experiment: clear the screen and fire again.
       const reset = () => {
@@ -166,6 +169,16 @@ const d0 = SPACING_UM.start / 1000;
         paint(); kick();
       };
 
+      pause.addEventListener('click', () => {
+        paused = !paused;
+        pause.textContent = paused ? 'Resume sampling' : 'Pause sampling';
+        if (paused) {
+          cancelAnimationFrame(raf); raf = 0; last = 0;
+          // Settle the last dots immediately, so neither sampling nor fading continues.
+          bake(n); paint();
+          readout.textContent = describe(d, marked, n);
+        } else kick();
+      });
       fire.addEventListener('click', () => {
         queue += Math.min(1000, CAP - n - queue);
         busy = true; controls(); kick();
