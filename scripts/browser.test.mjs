@@ -237,4 +237,4 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`d
     await page.waitForFunction(() => document.querySelector('qce-double-slit [data-n]').textContent === '10,000');
     await checkLayout(page);
   }, { colorScheme });
-}));
+});
