@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci && npx astro build && npx playwright install --with-deps chromium
-      - run: sudo apt-get update && sudo apt-get install -y orca xvfb xdotool dbus-x11 at-spi2-core speech-dispatcher
+      - run: sudo apt-get update && sudo apt-get install -y orca xvfb xdotool dbus-x11 at-spi2-core speech-dispatcher openbox python3-pyatspi
       - name: Focused map-native verification
         run: |
           npx astro preview --ignore-lock --host 127.0.0.1 --port 4899 >/tmp/preview.log 2>&1 &
@@ -26,6 +26,8 @@ jobs:
           export PLAYWRIGHT_BROWSERS_PATH="$HOME/.cache/ms-playwright"
           bash docs/audits/batch-13-native-session.sh /tmp/qce-at
           source /tmp/qce-at/env.sh
+          openbox >/tmp/openbox.log 2>&1 &
+          sleep 2
           cat > .diag-native.mjs <<'EOF'
           import { chromium } from 'playwright';
           import { execSync } from 'node:child_process';
@@ -35,16 +37,17 @@ jobs:
           try{
            const p=await b.newPage({viewport:{width:1280,height:900}});
            await p.goto('http://127.0.0.1:4899/map/');
-           await wait(2200);
+           await p.bringToFront(); await wait(2200);
            const h=p.locator('main h1').first(); await h.scrollIntoViewIfNeeded(); const rect=await h.boundingBox();
            const off=await p.evaluate(()=>({x:screenX+(outerWidth-innerWidth)/2,y:screenY+outerHeight-innerHeight}));
-           execSync('xdotool search --onlyvisible --class chromium | head -1 | xargs -r xdotool windowfocus --sync');
-           execSync('xdotool mousemove '+Math.round(off.x+rect.x+5)+' '+Math.round(off.y+rect.y+rect.height/2)+' click 1');
+           console.log(execSync('xdotool search --onlyvisible --name ".*" | xargs -r -n1 xdotool getwindowname').toString());
+            execSync('xdotool search --onlyvisible --name "Quantum" | tail -1 | xargs -r xdotool windowactivate --sync');
+           await h.click(); await wait(1000); console.log('ACTUAL WINDOW '+execSync('xdotool getactivewindow getwindowname').toString());
            const math=p.locator('.chips [data-region="math"]');
-           await math.focus(); await p.keyboard.press('Enter'); await wait(1200);
-           await p.locator('[name="view"][value="region"]').focus(); await p.keyboard.press('ArrowRight'); await wait(1200);
+           await math.focus(); await wait(600); execSync('xdotool key Return'); await wait(1200);
+           await p.locator('[name="view"][value="region"]').focus(); await wait(500); execSync('xdotool key Right'); await wait(1200);
            const q=p.getByRole('searchbox',{name:'Search stops'});
-           await q.focus(); await p.keyboard.type('Grover',{delay:100}); await wait(2000);
+           await q.focus(); await wait(500); execSync('xdotool type --delay 100 Grover'); await wait(2000);
            console.log('VISIBLE GROVER '+await p.locator('#found').innerText());
            await p.keyboard.press('Control+a'); await p.keyboard.type('zzzzzzzzzz',{delay:70}); await wait(1800);
            console.log('VISIBLE EMPTY '+await p.locator('#found').innerText());
@@ -53,7 +56,7 @@ jobs:
            const log=fs.readFileSync(process.env.ORCA_LOG,'utf8');
            const speech=log.split('\n').filter(l=>l.includes('SPEECH OUTPUT:'));
            console.log('ORCA SPEECH\n'+speech.slice(-100).join('\n'));
-           if (!speech.length) throw Error('No actual Orca speech captured');
+           if (!speech.some(l=>/2 of 530|3 line entries|No stop matches/i.test(l)) || !speech.some(l=>/0 of 530|No stop matches/i.test(l))) throw Error('No matching native live-result announcement captured');
           }finally{await b.close();}
           EOF
           node .diag-native.mjs || { tail -100 /tmp/qce-at/orca.out; tail -100 /tmp/qce-at/atspi.log; exit 1; }
