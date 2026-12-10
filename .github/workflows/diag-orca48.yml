@@ -1,0 +1,137 @@
+name: Native Orca 48.9 compatibility verification
+on:
+  push:
+    branches: ['diag/orca48-20261210']
+permissions:
+  contents: read
+jobs:
+  map-native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b36dafd80cb4e40275edc7d197ab57bd56210bc9
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - run: npm ci && npx astro build && npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y orca xvfb xdotool dbus-x11 at-spi2-core speech-dispatcher openbox python3-pyatspi meson ninja-build gettext itstool liblouis-dev python3-gi
+      - name: Build known working Orca 48.9
+        run: |
+          curl -fLsS https://download.gnome.org/sources/orca/48/orca-48.9.tar.xz -o /tmp/orca.tar.xz
+          echo 'be0b2bd44f80a0799f1ff2f46427d4c80d7b34845a1e74ed5e5137639c01da69  /tmp/orca.tar.xz' | sha256sum -c -
+          tar -xf /tmp/orca.tar.xz -C /tmp
+          cd /tmp/orca-48.9
+          meson setup build --prefix=/opt/orca48
+          ninja -C build
+          sudo ninja -C build install
+      - name: Focused map-native verification
+        run: |
+          npx astro preview --ignore-lock --host 127.0.0.1 --port 4899 >/tmp/preview.log 2>&1 &
+          p=$!
+          trap 'kill "$p" || true' EXIT
+          for i in {1..100}; do curl -fsS http://127.0.0.1:4899/ >/dev/null && break; sleep 1; done
+          export PLAYWRIGHT_BROWSERS_PATH="$HOME/.cache/ms-playwright"
+          export ORCA_PREFIX=/opt/orca48 NO_AT_BRIDGE=0
+          bash docs/audits/batch-13-native-session.sh /tmp/qce-at
+          source /tmp/qce-at/env.sh
+          openbox >/tmp/openbox.log 2>&1 &
+          sleep 2
+          cat > .diag-native.mjs <<'EOF'
+          import { chromium } from 'playwright';
+          import { execSync } from 'node:child_process';
+          import fs from 'node:fs';
+          const wait=ms=>new Promise(r=>setTimeout(r,ms));
+          const b=await chromium.launch({headless:false,executablePath:fs.existsSync('/usr/bin/google-chrome')?'/usr/bin/google-chrome':undefined,args:['--no-sandbox','--force-renderer-accessibility=complete','--window-size=1280,1000','--window-position=0,0']});
+          try{
+           const p=await b.newPage({viewport:{width:1280,height:900}});
+           await p.goto('http://127.0.0.1:4899/map/');
+           await p.bringToFront(); await wait(2200);
+           const h=p.locator('main h1').first(); await h.scrollIntoViewIfNeeded(); const rect=await h.boundingBox();
+           const off=await p.evaluate(()=>({x:screenX+(outerWidth-innerWidth)/2,y:screenY+outerHeight-innerHeight}));
+           console.log(execSync('xdotool search --onlyvisible --name ".*" | xargs -r -n1 xdotool getwindowname').toString());
+            execSync('xdotool search --onlyvisible --name "Quantum" | tail -1 | xargs -r xdotool windowactivate --sync');
+           await h.click(); await wait(1000); console.log('ACTUAL WINDOW '+execSync('xdotool getactivewindow getwindowname').toString());
+           const math=p.locator('.chips [data-region="math"]');
+           await math.focus(); await wait(600); execSync('xdotool key Return'); await wait(1200);
+           await p.locator('[name="view"][value="region"]').focus(); await wait(500); execSync('xdotool key Right'); await wait(1200);
+           const q=p.getByRole('searchbox',{name:'Search stops'});
+           await q.focus(); await wait(500); execSync('xdotool type --delay 100 Grover'); await wait(2000);
+           console.log('VISIBLE GROVER '+await p.locator('#found').innerText());
+           await p.keyboard.press('Control+a'); await p.keyboard.type('zzzzzzzzzz',{delay:70}); await wait(1800);
+           console.log('VISIBLE EMPTY '+await p.locator('#found').innerText());
+           await p.keyboard.press('Control+a'); await p.keyboard.press('Backspace'); await wait(1800);
+           console.log('VISIBLE RECOVERY '+await p.locator('#found').innerText());
+           const log=fs.readFileSync(process.env.ORCA_LOG,'utf8');
+           const speech=log.split('\n').filter(l=>l.includes('SPEECH OUTPUT:'));
+           console.log('ORCA SPEECH\n'+speech.slice(-100).join('\n'));
+           if (!speech.some(l=>/2 of 530|3 line entries|No stop matches/i.test(l)) || !speech.some(l=>/0 of 530|No stop matches/i.test(l))) throw Error('No matching native live-result announcement captured');
+          }finally{await b.close();}
+          EOF
+          node .diag-native.mjs || { tail -100 /tmp/qce-at/orca.out; tail -100 /tmp/qce-at/atspi.log; exit 1; }
+
+
+  math-native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bc392f9d0d196ca9f5ea6782e9a9aa56581c932e
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - run: npm ci && npx astro build && npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y orca xvfb xdotool dbus-x11 at-spi2-core speech-dispatcher openbox python3-pyatspi meson ninja-build gettext itstool liblouis-dev python3-gi
+      - name: Build known working Orca 48.9
+        run: |
+          curl -fLsS https://download.gnome.org/sources/orca/48/orca-48.9.tar.xz -o /tmp/orca.tar.xz
+          echo 'be0b2bd44f80a0799f1ff2f46427d4c80d7b34845a1e74ed5e5137639c01da69  /tmp/orca.tar.xz' | sha256sum -c -
+          tar -xf /tmp/orca.tar.xz -C /tmp
+          cd /tmp/orca-48.9
+          meson setup build --prefix=/opt/orca48
+          ninja -C build
+          sudo ninja -C build install
+      - run: |
+          npx astro preview --ignore-lock --host 127.0.0.1 --port 4899 >/tmp/preview.log 2>&1 &
+          p=$!
+          trap 'kill "$p" || true' EXIT
+          for i in {1..100}; do curl -fsS http://127.0.0.1:4899/ >/dev/null && break; sleep 1; done
+          export PLAYWRIGHT_BROWSERS_PATH="$HOME/.cache/ms-playwright"
+          export ORCA_PREFIX=/opt/orca48 NO_AT_BRIDGE=0
+          bash docs/audits/batch-13-native-session.sh /tmp/qce-at
+          source /tmp/qce-at/env.sh
+          openbox >/tmp/openbox.log 2>&1 &
+          sleep 2
+          cat > .diag-scroll.mjs <<'EOF'
+          import {chromium} from 'playwright';
+          import {execSync} from 'node:child_process';
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          const ids=['concatenated-codes','error-suppression','mitigation-zoo','qldpc','transversal-gates'];
+          const b=await chromium.launch({headless:false,executablePath:fs.existsSync('/usr/bin/google-chrome')?'/usr/bin/google-chrome':undefined,args:['--no-sandbox','--force-renderer-accessibility=complete','--window-size=640,1000','--window-position=0,0']});
+          try{
+           for(const id of ids){
+            const p=await b.newPage({viewport:{width:320,height:900},reducedMotion:'reduce'});
+            await p.goto('http://127.0.0.1:4899/learn/'+id+'/'); await p.bringToFront(); await sleep(1500); await p.locator('main h1').first().click(); await sleep(600);
+            await p.locator('[name="depth"][value="engineer"]').focus();await p.keyboard.press('Space');await sleep(800);
+            const boxes=p.locator('[data-depth="engineer"] [aria-label^="Scrollable"]');
+            const overflow=await boxes.evaluateAll(es=>es.map(e=>({name:e.getAttribute('aria-label'),width:e.clientWidth,scroll:e.scrollWidth})));
+            assert(overflow.length>0);
+            for(const box of await boxes.all()){
+             await box.focus();await sleep(1000);
+             await p.keyboard.press('ArrowRight');await p.waitForFunction(e=>e.scrollLeft>0,await box.elementHandle());
+             console.log('NATIVE_SCROLL '+id+' '+await box.getAttribute('aria-label'));
+            }
+            await p.close();await sleep(500);
+           }
+           await sleep(2000);
+           const speech=fs.readFileSync(process.env.ORCA_LOG,'utf8').split('\n').filter(l=>l.includes('SPEECH OUTPUT:'));
+           console.log(speech.filter(l=>/scrollable (equation|table)/i.test(l)).join('\n'));
+           assert(speech.some(l=>/scrollable equation/i.test(l))&&speech.some(l=>/scrollable table/i.test(l)),'Native names were not spoken');
+          }finally{await b.close();}
+          
+          EOF
+          node .diag-scroll.mjs || { tail -100 /tmp/qce-at/orca.out; tail -100 /tmp/qce-at/atspi.log; exit 1; }
