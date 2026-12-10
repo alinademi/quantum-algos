@@ -1,0 +1,37 @@
+name: Verify existing #539 source access
+on:
+  push:
+    branches: ['diag/539-source-confirmation-20261210']
+permissions:
+  contents: read
+jobs:
+  direct:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bc392f9d0d196ca9f5ea6782e9a9aa56581c932e
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: |
+          set -euxo pipefail
+          curl --compressed -fLsS --max-time 90 https://errorcorrectionzoo.org/ -o /tmp/ecz-root.html
+          curl --compressed -fLsS --max-time 90 https://errorcorrectionzoo.org/c/concatenated -o /tmp/ecz.html
+          python3 -c 'import re; root=open("/tmp/ecz-root.html").read(); s=open("/tmp/ecz.html").read(); print(re.findall(r"<title>.*?</title>",root)); print(re.findall(r"<title>.*?</title>",s)); print("description anchor", bool(re.search(r"id=[\x22\x27]description[\x22\x27]",s))); print("bytes",len(s))'
+          curl -fLsS --max-time 120 --max-filesize 60000000 https://arxiv.org/pdf/2409.13025 -o /tmp/putterman.pdf
+          sha256sum /tmp/putterman.pdf
+          pdfinfo /tmp/putterman.pdf
+          pdftotext -f 1 -l 2 /tmp/putterman.pdf /tmp/putterman.txt
+          head -65 /tmp/putterman.txt
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bc392f9d0d196ca9f5ea6782e9a9aa56581c932e
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - run: npm ci && sudo apt-get install -y poppler-utils tesseract-ocr
+      - run: OMP_THREAD_LIMIT=1 python3 scripts/check-ref.py docs/references.md --links
