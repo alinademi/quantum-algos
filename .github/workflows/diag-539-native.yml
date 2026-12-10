@@ -1,0 +1,71 @@
+name: Final 539 functional and native checks
+on:
+  push:
+    branches: ['diag/539-final-native-20261210']
+permissions:
+  contents: read
+jobs:
+  functional:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bc392f9d0d196ca9f5ea6782e9a9aa56581c932e
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - run: npm ci && npx astro build && npx playwright install --with-deps chromium
+      - run: node docs/audits/overflow-539-browser.mjs
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bc392f9d0d196ca9f5ea6782e9a9aa56581c932e
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - run: npm ci && npx astro build && npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y orca xvfb xdotool dbus-x11 at-spi2-core speech-dispatcher
+      - run: |
+          npx astro preview --ignore-lock --host 127.0.0.1 --port 4899 >/tmp/preview.log 2>&1 &
+          p=$!
+          trap 'kill "$p" || true' EXIT
+          for i in {1..100}; do curl -fsS http://127.0.0.1:4899/ >/dev/null && break; sleep 1; done
+          export PLAYWRIGHT_BROWSERS_PATH="$HOME/.cache/ms-playwright"
+          bash docs/audits/batch-13-native-session.sh /tmp/qce-at
+          source /tmp/qce-at/env.sh
+          cat > .diag-scroll.mjs <<'EOF'
+          import {chromium} from 'playwright';
+          import {execSync} from 'node:child_process';
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          const ids=['concatenated-codes','error-suppression','mitigation-zoo','qldpc','transversal-gates'];
+          const b=await chromium.launch({headless:false,args:['--no-sandbox','--force-renderer-accessibility','--window-size=640,1000','--window-position=0,0']});
+          try{
+           for(const id of ids){
+            const p=await b.newPage({viewport:{width:320,height:900},reducedMotion:'reduce'});
+            await p.goto('http://127.0.0.1:4899/learn/'+id+'/');await sleep(1500);
+            await p.locator('[name="depth"][value="engineer"]').focus();await p.keyboard.press('Space');await sleep(800);
+            const boxes=p.locator('[data-depth="engineer"] [aria-label^="Scrollable"]');
+            const overflow=await boxes.evaluateAll(es=>es.map(e=>({name:e.getAttribute('aria-label'),width:e.clientWidth,scroll:e.scrollWidth})));
+            assert(overflow.length>0);
+            for(const box of await boxes.all()){
+             await box.focus();await sleep(1000);
+             await p.keyboard.press('ArrowRight');await p.waitForFunction(e=>e.scrollLeft>0,await box.elementHandle());
+             console.log('NATIVE_SCROLL '+id+' '+await box.getAttribute('aria-label'));
+            }
+            await p.close();await sleep(500);
+           }
+           await sleep(2000);
+           const speech=fs.readFileSync(process.env.ORCA_LOG,'utf8').split('\n').filter(l=>l.includes('SPEECH OUTPUT:'));
+           console.log(speech.filter(l=>/scrollable (equation|table)/i.test(l)).join('\n'));
+           assert(speech.some(l=>/scrollable equation/i.test(l))&&speech.some(l=>/scrollable table/i.test(l)),'Native names were not spoken');
+          }finally{await b.close();}
+          
+          EOF
+          node .diag-scroll.mjs || { tail -100 /tmp/qce-at/orca.out; tail -100 /tmp/qce-at/atspi.log; exit 1; }
