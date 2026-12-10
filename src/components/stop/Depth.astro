@@ -11,21 +11,20 @@ const { level } = Astro.props;
   .depth :global(p), .depth :global(ul), .depth :global(ol) { max-width: var(--read) }
   .depth :global(ul) { list-style: disc; padding-left: 1.2rem }
   .depth :global(ol) { list-style: decimal; padding-left: 1.2rem }
-  .depth :global(.lesson-table-scroll) { max-width: 100%; overflow-x: auto }
   :global(main:has([name="depth"][value="kid"]:checked)) [data-depth="kid"],
   :global(main:has([name="depth"][value="student"]:checked)) [data-depth="student"],
   :global(main:has([name="depth"][value="engineer"]:checked)) [data-depth="engineer"] { display: block }
 </style>
 
 <script>
-  // Display equations and explicitly wrapped wide tables can scroll on small screens. Give only overflowing ones
+  // Display equations can scroll on small screens. Give only overflowing ones
   // a keyboard stop, including when a different reading level is shown.
-  const scrollBoxes = document.querySelectorAll<HTMLElement>('.depth .katex:has(> math[display="block"]), .depth .lesson-table-scroll');
+  const equations = document.querySelectorAll<HTMLElement>('.depth .katex:has(> math[display="block"])');
   const update = (el: HTMLElement) => {
     if (el.clientWidth > 0 && el.scrollWidth > el.clientWidth) {
       el.tabIndex = 0;
       el.setAttribute('role', 'region');
-      el.setAttribute('aria-label', el.classList.contains('lesson-table-scroll') ? 'Scrollable table' : 'Scrollable equation');
+      el.setAttribute('aria-label', 'Scrollable equation');
     } else {
       el.removeAttribute('tabindex');
       el.removeAttribute('role');
@@ -33,6 +32,6 @@ const { level } = Astro.props;
     }
   };
   const resize = new ResizeObserver(entries => entries.forEach(({ target }) => update(target as HTMLElement)));
-  scrollBoxes.forEach(el => { resize.observe(el); update(el); });
-  document.fonts.ready.then(() => scrollBoxes.forEach(update));
+  equations.forEach(el => { resize.observe(el); update(el); });
+  document.fonts.ready.then(() => equations.forEach(update));
 </script>
