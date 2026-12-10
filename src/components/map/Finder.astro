@@ -32,10 +32,18 @@ import { regions, lines, stops } from '../../lib/curriculum.ts';
     regs.forEach((r) => r.classList.toggle('off', !r.querySelector('.tile:not(.off)')));
     items.forEach((el) => el.classList.toggle('off', !!t && !el.dataset.q!.includes(t)));
     tracks.forEach((tr) => tr.classList.toggle('off', (line !== '-1' && tr.dataset.line !== line) || !tr.querySelector('li:not(.off)')));
-    found.textContent = `${shown} of ${tiles.length} stops`;
+    const byLine = $<HTMLInputElement>('[name="view"][value="line"]').checked;
+    if (byLine) {
+      const visible = items.filter(el => !el.classList.contains('off') && !el.closest<HTMLElement>('.track')!.classList.contains('off'));
+      shown = new Set(visible.map(el => el.dataset.stop)).size;
+      found.textContent = `${shown} of ${tiles.length} stops (${visible.length} line entries)`;
+    } else {
+      found.textContent = `${shown} of ${tiles.length} stops`;
+    }
     empty.hidden = shown > 0;
   }
   q.addEventListener('input', run);
+  $<HTMLInputElement>('[name="view"]').forEach(el => el.addEventListener('change', run));
   pick.addEventListener('change', run);
   chips.forEach((c) => c.addEventListener('click', () => {
     const on = c.getAttribute('aria-pressed') !== 'true';
@@ -44,6 +52,7 @@ import { regions, lines, stops } from '../../lib/curriculum.ts';
     region = on ? c.dataset.region! : null;
     run();
   }));
+  run();
 </script>
 
 <style>
