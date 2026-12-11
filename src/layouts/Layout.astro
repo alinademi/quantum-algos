@@ -34,5 +34,10 @@ const full = title ? `${title} · ${site}` : site;
     <SiteHeader />
     <main id="main"><slot /></main>
     <SiteFooter />
+    <script>
+      import { keyboardScroll } from '../lib/scroll-regions.ts';
+      // Inline math only: Depth.astro gives display equations their keyboard stop and label.
+      keyboardScroll('.katex:not(:has(> math[display="block"]))');
+    </script>
   </body>
 </html>
