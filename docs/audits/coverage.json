@@ -669,8 +669,8 @@
       "id": "dequantization",
       "kind": "reviewed",
       "report": "docs/audits/stops/dequantization.md",
-      "revision": "937de9e53e8674d279ec087ccc6af3248116c2bb",
-      "fingerprint": "3b369ba7a13839309679719b2b48dd3639c2ed996f7f8521f4f5d80cc5e63e0f"
+      "revision": "fc7c729647ac5a044e6469653fc300d8df64a2bc",
+      "fingerprint": "4b48bdec10e50e3bc56cfa778ec768372c6b60293cdb86dd521b14f5b505f5b1"
     },
     {
       "id": "derivatives",
