@@ -419,6 +419,23 @@ for (const width of [320, 390, 1280]) test(`default text magic-square sheets do 
   await checkLayout(page);
 }));
 
+// At default text inline math in a table must not make a scroll box scroll (either axis), or the browser adds a Tab stop (#549).
+// Only at 320px the weights table is wider than the screen, as on main: it scrolls sideways with its own labeled stop.
+for (const width of [320, 390, 1280]) test(`default text transversal-gates scroll boxes ${width}px`, { timeout: 180_000 }, () => visit(width, '/learn/transversal-gates/', async page => {
+  await pickLevel(page, 'engineer');
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+  const boxes = await page.evaluate(() => [...document.querySelectorAll('main *')].filter(el => {
+    const cs = getComputedStyle(el);
+    return el.getClientRects().length && /auto|scroll/.test(`${cs.overflowX} ${cs.overflowY}`);
+  }).map(el => ({ cls: el.className, text: el.textContent.trim().slice(0, 30), v: el.scrollHeight - el.clientHeight, h: el.scrollWidth - el.clientWidth, stop: el.matches('.lesson-table-scroll[tabindex="0"][role="region"]') })));
+  for (const box of boxes) {
+    assert(box.v <= 0, `Box scrolls up and down: ${JSON.stringify(box)}`);
+    assert(box.h <= 0 || (width === 320 && box.stop && box.text.includes('weights')), `Box scrolls sideways: ${JSON.stringify(box)}`);
+  }
+  assert.equal(boxes.filter(box => box.h > 0).length, width === 320 ? 1 : 0, 'Only the weights table scrolls, at 320px only');
+  await checkLayout(page);
+}));
+
 // Short values (readouts, counts, tool labels, table headers) must not split mid-token at default text size.
 // Cases are pages where a body-wide overflow-wrap: anywhere once split them.
 const atomic = '.tool output, .tool .val, .tool label, .doto, .count, main th';
