@@ -1,8 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { c, norm2, type State } from '../quantum.ts';
 import { reflect, searchSteps } from './algorithm-search.ts';
 import { graph, vertex, evolve } from './algorithm-walks.ts';
+
+// Stops whose sim, tool or page imports algorithm-search.ts or algorithm-walks.ts.
+// Naming them makes this a grouped test, so the audit evidence checker attaches it
+// only to these stops, not to every stop that uses quantum.ts.
+const consumers=['amplitude-amplification','amplitude-estimation','analog-simulation','collision-finding',
+ 'condensed-matter','ctqw','element-distinctness','glued-trees','graph-queries','grover','mc-speedup',
+ 'minimum-finding','option-pricing','phase-estimation','qpca','quantum-counting','quantum-walks',
+ 'simulation','spatial-search','triangle-finding'];
+
+test('every named consumer is a built stop',()=>{
+ for(const id of consumers)assert.ok(existsSync(`src/content/stops/${id}.mdx`),id);
+});
 
 const close=(a:number,b:number,tol=1e-12)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<=tol, `${a} != ${b}`);
 const same=(actual:State,expected:State,tol=1e-12)=>{
