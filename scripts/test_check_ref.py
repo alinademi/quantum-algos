@@ -216,6 +216,18 @@ class ArxivFallback(unittest.TestCase):
                 refs.arxiv_abstract('2001.00550')
 
 
+class DoiTitleDiscrepancy(unittest.TestCase):
+    def test_shen_metadata_typo_is_narrow(self):
+        doi = '10.1145/146585.146613'
+        printed = 'IP = PSPACE: Simplified Proof'
+        self.assertFalse(refs.same_title('IP = SPACE', printed))
+        self.assertTrue(refs.doi_title_matches(doi, 'IP = SPACE', printed))
+        self.assertTrue(refs.doi_title_matches(doi, printed, printed))
+        self.assertFalse(refs.doi_title_matches('10.1145/146585.146609', 'IP = SPACE', printed))
+        self.assertFalse(refs.doi_title_matches(doi, 'Unrelated paper', printed))
+        self.assertFalse(refs.doi_title_matches(doi, 'IP = SPACE', 'A different result'))
+
+
 class CrossrefLimits(unittest.TestCase):
     def test_doi_lookups_one_at_a_time_and_paced(self):
         # Given several DOIs and Crossref's public pool: 5 requests/s, 1 at a time
