@@ -1,0 +1,53 @@
+✖ exact phase roots and X projection (1.930252ms)
+✔ rejects settings outside the listed options (0.560413ms)
+✖ Given a whole-period evolution, when calculating, then no nonzero-angle RZ is needed (0.404678ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 205.223148
+
+✖ failing tests:
+
+test at src/lib/sims/no-fast-forwarding.test.ts:12:1
+✖ exact phase roots and X projection (1.930252ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  NaN !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/ecac38297b31/repo14/src/lib/sims/no-fast-forwarding.test.ts:12:307)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: NaN,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/sims/no-fast-forwarding.test.ts:17:1
+✖ Given a whole-period evolution, when calculating, then no nonzero-angle RZ is needed (0.404678ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== '0'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/ecac38297b31/repo14/src/lib/sims/no-fast-forwarding.test.ts:17:150)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: '0',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

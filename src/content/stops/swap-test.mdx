@@ -19,7 +19,7 @@ Imagine two wave shapes entering a device. An extra helper switch controls wheth
 
 <Depth level="student">
 
-Prepare a helper in |0⟩, apply [H](/learn/hadamard/), perform a controlled [SWAP](/learn/fredkin/) of two independent pure states, then H and measure the helper. If they are identical up to global phase, the helper is always 0. If their [inner product](/learn/inner-product/) is zero, both helper outcomes occur with equal probability. In general twice the fraction of zeros minus one estimates the squared size of their inner product. A 0 result alone proves nothing about equality. Every shot requires a fresh pair of input states and a fresh helper; the test measures the helper, not the individual state descriptions. Equal Bloch directions give overlap 1; opposite directions give 0, and perpendicular directions give 1/2. A finite-shot estimate can be slightly negative because of sampling noise.
+Prepare a helper in |0⟩, apply [H](/learn/hadamard/), perform a controlled [SWAP](/learn/fredkin/) of two independent pure states, then H and measure the helper. If they are identical up to global phase, the helper is always 0. If their [inner product](/learn/inner-product/) is zero, both helper outcomes occur with equal probability. In general twice the fraction of zeros minus one estimates the squared size of their inner product. A 0 result alone proves nothing about equality. Every shot requires a fresh pair of input states and a fresh helper; the test measures the helper, not the individual state descriptions. Equal Bloch directions give squared overlap 1; opposite directions give 0, and perpendicular directions give 1/2. A finite-shot estimate can be slightly negative because of sampling noise.
 
 </Depth>
 
@@ -31,7 +31,7 @@ The controlled [SWAP](/learn/fredkin/) is what correlates the symmetric and anti
 
 </Depth>
 
-<Lab title="Compare two states" intro="Choose the first state and the Bloch angles of the second, then run fresh shots at the final measurement to estimate the overlap." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Compare two states" intro="Choose the first state and the Bloch angles of the second, then run fresh shots at the final measurement to estimate the squared overlap." model={["Exact simulation", "Sampled from ideal model"]}>
   <Guess {...guess} />
   <GateLab id="swap-test" lab={lab} />
 </Lab>
