@@ -145,3 +145,8 @@ LHES (Theorem 4): PES on a product-formula approximation W of e^{2πiH/Λ}, with
 - [childs-widgets-check.py](childs-widgets-check.py): Eqs. (15), (17), (18), (19), (26), (27), exact at 80 points, so as identities. Values and effective lengths at −π/4 and −3π/4 in floating point, within 10⁻⁶ (16 checks, all pass).
 - [jones-k5-check.py](jones-k5-check.py): all checks in T1–T3 and T7 pass, exactly except the stated floating-point unitarity check. Run with Python 3, no packages: `python3 docs/audits/proofs/jones-k5-check.py`.
 - No lesson text or runtime code changes, so the application checks (npm test, build, browser) were not run. The reference checker was run for the one new reference row.
+
+
+## 2026-12-06 follow-up (#520, GPT)
+
+See [walk-packet-520](walk-packet-520/README.md): uniform bound-state terminal estimate PROVEN, literal logarithmic filter-width claim disproved, and prepared-packet finite graph polynomial-error construction PROVEN using Childs–Gosset–Webb Thm. 1 and truncation Lemma 2 (SOURCE-VERIFIED). The original single-site filtered postselection proof remains UNRESOLVED. Earlier results and attribution are unchanged.
