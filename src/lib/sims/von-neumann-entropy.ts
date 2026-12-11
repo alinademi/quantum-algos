@@ -37,7 +37,7 @@ export const mathLab:MathLab={
       {label:'Eigenvalues of either reduced state',value:'['+s.localSpectrum.join(', ')+']'},
       {label:'Entropy of either reduced state',value:bits(s.localEntropy)},
       {label:'Entropy of entanglement',value:s.entanglement===null?'Not defined by the marginal entropy for a mixed pair.':fmt(s.entanglement)+' ebits'},
-      {label:'Precision',value:'Rounded to six decimal places. Absolute numerical tolerance 10⁻¹⁰.'},
+      {label:'Precision',value:'Rounded to six decimal places, so each shown value is within 5×10⁻⁷ of the exact one.'},
     ];
   },
 };

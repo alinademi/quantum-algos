@@ -14,7 +14,7 @@ import { lab } from '../../lib/sims/xeb.ts';
 
 <Depth level="kid">
 
-Imagine a chip that claims to produce results from a random quantum circuit, like a special set of dice. You have a trusted chart of how often the ideal dice give each result. Cross-entropy benchmarking (XEB) gives it more credit when samples land on likely results. This helps test claims that quantum chips can sample these circuits. If every output were equally likely in the chart, there would be nothing for this score to distinguish. In the lab, choose an ideal circuit and a mixture of its distribution with uniform noise. Notice how both the mixture and the ideal chart affect the score. A high score is useful information about the outputs, but it is not automatically the same as knowing how close the quantum state is to the ideal state.
+Imagine a chip that claims to produce results from a random quantum circuit, like a special set of dice. You have a trusted chart of how often the ideal dice give each result. Cross-entropy benchmarking (XEB) gives it more credit when samples land on likely results. This helps test claims that quantum chips can sample these circuits. If every output were equally likely in the chart, there would be nothing for this score to distinguish. In the lab, choose an ideal circuit and a mixture of its distribution with uniform noise. Notice how both the mixture and the ideal chart affect the score. A high score is useful information about the outputs, but it is not automatically the same as knowing how close the quantum state is to the ideal state. The dice picture breaks: the chip's outputs come from a quantum state, and the score sees only the strings.
 
 </Depth>
 
