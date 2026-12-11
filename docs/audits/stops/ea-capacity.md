@@ -36,3 +36,28 @@ BSST 2002 arXiv:quant-ph/0106052v2 Theorem 1 (eq7) PDF p8, Table I p3; King quan
 Independent finite-menu oracle: 24 settings, 360 row validations, computed Guess key matched; invalid, missing and extra settings rejected. Baseline full npm test 3269/3269, 345-page build, 0 type errors/warnings. Actual 4-width × light/dark × 3-depth Chromium checks on all 10 pages; combined candidate 80 visits, 240 level renders, 103 option combinations, no console or automated axe violations, no overflow. Original distillation has four narrow failures; fix #484 separately checked. Browser uses keyboard Guess and Calculate/Reset and checks MathML. See parent for exact logs. Audio/native screen-reader not available (#487); canonical full registry command timed out (#7); source link access and exact parts remain tracked #9. No coverage fingerprint promotion.
 
 Observer: independent pre-work challenge from GPT sub-agent, no edits. GPT personally derived, ran or checked proofs, counterexamples and simulator evidence; independent final reviewer must evaluate same candidate and checks. All corrections kept separately as issue branches, no merges or closures.
+
+## Follow-up, 2026-12-11 (Claude, #55)
+
+Base: `main` at `06fc972fcc2d1b7694715bf1afff72a72cc03e4c`, merged into this branch. The original ledger above stays as written, including FALSE rows 1 and 5 against pinned `67b0a3f`. Its proof links point at the moving branch `issue-412-batch-16-audit`; read them at its head [`30bdd111bcc0c3c1c6c06ae5ea8a2d48a4cdba3a`](https://github.com/alinademi/quantum-algos/blob/30bdd111bcc0c3c1c6c06ae5ea8a2d48a4cdba3a/docs/audits/batch-16-proofs.md) (P6).
+
+**Repair merged.** #480 (closed; lesson commits `117a97a5` and `767a0ace`, record [batch-16-fix-480.md](../batch-16-fix-480.md)). These are the only commits to `ea-capacity.mdx`, `.ts` or `.test.ts` since `67b0a3f`.
+
+**Re-verified on the candidate (current lesson lines):**
+
+| Row | Current text and lines | Status | Check |
+|---|---|---|---|
+| 1 | `mdx:2` "Free shared entanglement can raise the classical rate"; `mdx:6` "A fully dephasing channel gains nothing, and a channel with a fixed output has zero capacity either way" | PROVEN | Fully dephasing qubit channel: output is a classical bit, so I(A:B) ≤ H(B) ≤ 1 for any input including entangled ones; uniform Z letters reach 1, and C = 1 too. Constant channel: output independent of input, both rates 0. So "can raise", not "raises". |
+| 5 | `mdx:16,22` coding "may consume" shared entanglement; `mdx:48` no shared pairs consumed in the lab | PROVEN | The optimal fully dephasing code uses no entanglement, so consumption is optional, not required by every protocol. |
+| new | `mdx:42` ratio undefined at e = 1 and at p = 3/4; C_E/C → 3 as p → 3/4 | PROVEN | Both rates are 0 at those points (division undefined). Near p = 3/4 the 15 sim tests and the earlier ledger values (p = 1/2: C_E = 0.207519, C = 0.081704) are unchanged. |
+
+**Source manifest.** The scoped manifest [batch-16-ea-capacity-sources.txt](../batch-16-ea-capacity-sources.txt) (on `main`, retrieved 2026-12-08) covers every external link on this page (checked: no lesson link is missing from it). I re-fetched all 18 body and reader URLs it lists logged out on 2026-12-11 (`curl -L`, no cookies): all HTTP 200, all bytes and SHA-256 identical, including BSST quant-ph/0106052v2 PDF `2805e6c2…`, King quant-ph/0204172 `f7e098a1…`, Leditzky et al. 1705.04335 `2a335c2a…`, BDS quant-ph/9701015v2 `47afc642…`, DSS quant-ph/9706061v3 `ef2c0745…`, Wilde 1106.1445v8 `2f5f5fee…` and Watrous TQI `c8f30116…`.
+
+**Checks on this candidate.** `python3 scripts/check-ref.py docs/references.md --offline`: 929 sources, 1733 lesson links, 0 problems. `python3 -B scripts/check_audit_evidence.py`: exit 0. `node --test src/lib/sims/ea-capacity.test.ts`: 15/15 pass. `npx astro build`: 345 pages, exit 0 (on the #50 candidate tree; this lesson is byte-identical to `main` and to this branch). Real browser: repo gate `scripts/browser.test.mjs` (scratch copy, lesson list set to the batch 16 pages) at 320/390/768/1280 px: levels render, no overflow, axe 0 violations (contrast to manual review); local Chromium 148 headless shell (Playwright cache 1223; expected 1255 not installed).
+
+**Not run or still open.**
+
+- Full registry `--links` replay: blocked on #548 (on `main` it stalls, exit 124), then #9. This is the only open gate for this stop.
+- Native screen reader: not run; tracked in batch issue #487 (AGENTS.md, Done means, #547).
+- Shared site shell contrast: #350, outside this stop.
+- coverage.json stays `queued` until an independent PASS.
