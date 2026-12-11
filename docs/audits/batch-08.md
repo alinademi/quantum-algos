@@ -1005,3 +1005,44 @@ The pinned repaired lesson revision is unchanged by this proof-only supplement. 
 Independent reviewer checked all six supplementary arguments, including the final adjusted fixed-width Gaussian, rationalized LLL, mixed-oracle bump construction, geometric covering bound, precision circuit, compact generators, complex Hecke logarithmic derivative, and analytic zero detector. The reviewer identified no remaining concrete gap for the lesson-level theorems under their explicitly listed foundational inputs. All previously listed lesson-level mathematical proof gaps are closed, subject to the explicit conditions in the ledger. GRH is not independently proved or treated as an unconditional result. The earlier audit's warnings about open research problems and limitations of the claims remain in force. The exact stronger source-specific theorems not needed for these lesson claims are not given a blanket PASS. No proof is claimed Lean-formalized.
 
 This is a proof-only report update: no lesson, test or simulator code was modified, so no new executable regression claim is made.
+
+## Independent review, part 1 of 2 (#459), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `3d9e4e2`, not the commits pinned above.
+
+Stops: adiabatic, topological-model, cv-model, deutsch, deutsch-jozsa, bernstein-vazirani, simon, hidden-shift, qft, phase-estimation.
+
+- Read every level, myth and answer of the 10 current lessons, checked each kid level against its Scope, and rechecked each worked value and argument: the −(1 − s)X − sZ gap 2√((1 − s)² + s²) with minimum √2, and the (2s − 1)Z − gX gap with minimum 2g and ‖∂_s H‖ = 2, so halving g quadruples the rough time scale; Ising R = diag(e^{−iπ/8}, e^{3iπ/8}) and F = H giving B₁ = R_Z(π/2), B₂ = R_X(π/2), the braid relation, and 1–2–1 from |0⟩ giving ½, ½; squeezing r = ln 2 with variances 1/8 and 2, and the displaced, rotated means (0, 1) with swapped variances; Deutsch's f(0) ⊕ f(1); the Deutsch-Jozsa zero amplitude 1 − 2w/N, 2^{n−1} + 1 = 5 classical queries at n = 3, error 2^{1−k} = 1/4 at k = 3, and 9/16 off promise; s = 101 with x = 110 giving parity 1, and the 2^{k−n} randomized bound; Simon pairs 011 and 110 under 101, and the clues 010 and 101 fixing s = 101; the hidden-shift signs +, −, +, + for f = x₀x₁ at shift 10; the QFT peaks 00 and 10 at ½ each for period 2 on two qubits, n(n − 1)/2 controlled phases; phase 0.25 giving 1 on two bits, 0.7 favoring 3, the 4/π² bound and t = n + ⌈log₂(2 + 1/(2ε))⌉.
+- Found two gaps, fixed on this branch:
+  - P2 `simon.mdx:17`: the Scope calls Simon the seed of Shor, but the kid level did not say so, and it never said where the lock-box picture breaks. It now says "This clue idea later grew into Shor's method for factoring." and where the picture breaks, trimmed to stay within the 150-word kid limit that `algorithms-coverage.test.ts` checks.
+  - P3 `hidden-shift.mdx:17`: the kid level did not say where the sliding-picture breaks. It now says so, with the rest tightened to stay within the 150-word limit.
+- Fable observer found four more this review missed; fixed on this branch:
+  - P2 `cv-model.mdx:16`: the Scope includes finite-energy limits, but the kid level never said so. It now adds "Real light has limited energy, so no squeeze is perfect".
+  - P3 `deutsch-jozsa.mdx:17`: no explicit picture break. It now says "The picture breaks here: a real machine answers one press at a time."
+  - P3 `qft.mdx:17`: the break was only implied. The last sentence now reads "The music picture breaks at the end: you hear every note, but measuring gives only one sample, not every frequency."
+  - P3 `AdiabaticPath.astro:21`: the readout said "smallest sampled probability" for a plotted ideal value, not drawn shots. It now says "smallest plotted probability".
+- Every kid level now gives a picture and says where it breaks.
+- All 11 Guess answers match their questions (adiabatic has two labs).
+- `node --test` on the lesson test files (adiabatic, topological-model, cv-model, deutsch, algorithms-fourier, algorithms-round3-b3) and the shared gate-lab-basic tests: 100 passed, 0 failed. No em dashes in the 10 lessons.
+- After all fixes: `npm test` 3,269 passed, 0 failed (including the 150-word kid limit in `algorithms-coverage.test.ts`); `npx astro build` 345 pages; the built pages show the new text.
+- Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+
+## Independent review, part 2 of 2 (#460), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `ef42f48`, not the commits pinned above.
+
+Stops: iterative-qpe, order-finding, shor, discrete-log, abelian-hsp, non-abelian-hsp, kuperberg, pell-number-fields, regev-factoring, grover.
+
+- Read every level, myth and answer of the 10 current lessons, checked each kid level against its Scope, and rechecked each worked value and argument: 0.375 = 0.011 in binary read as 1, 1, 0 in time order, and the round chance sin²(π(2^j φ − l/2^{r+1})); the orbit 1, 2, 4, 8 of 2 modulo 15 with order 4, and t = 2n giving error at most 1/(2 · 2^{2n}) < 1/(2N²); x = 4 for N = 15, a = 2 with gcds 3 and 5; F(a + s, b + 1) = F(a, b) and su + v ≡ 0 (mod r); peaks at multiples of N/d, 0, 4, 8 for d = 3 in Z₁₂; the S₃ weak Fourier odds 1/3, 0, 2/3 for every reflection subgroup; k = 3, l = 5 modulo 16 giving 8 and 14; 3² − 2 · 2² = 1 and the norm −1 unit 1 + √2; the residue 2² · 11⁰ = 4 with 4² ≡ 1 (mod 15); Grover sin²((2j + 1)θ) with sin²θ = 1/8, about 95% at j = 2 and about 33% at j = 3.
+- Found seven kid-level gaps, fixed on this branch (each kid level stays within the 150-word limit in `algorithms-coverage.test.ts`):
+  - P2 `regev-factoring.mdx:16`: the Scope lists fewer gates per run, about √n runs and later space and unconditional variants; the kid level had none of these. It now says each run is cheaper than Shor's, the run count grows like the square root of the number's length, and later versions use less memory or avoid an unproved guess.
+  - P2 `grover.mdx:16`: the Scope covers M marked items; the kid level covered one prize only. It now adds "With more prizes, fewer rounds are needed."
+  - P3 `iterative-qpe.mdx`, `order-finding.mdx`, `shor.mdx`, `discrete-log.mdx`, `non-abelian-hsp.mdx` (kid levels): none said where its picture breaks. Each now has one sentence saying so; order-finding drops two lab-guidance sentences to make room.
+- Fable observer found three more this review missed; fixed on this branch:
+  - P2 `regev-factoring.mdx` (student): the Scope items (fewer gates per run, about √n runs, lattice reduction, later space and unconditional variants) were missing. It now says "classical lattice reduction" and "Each run uses fewer gates than Shor's; about √n runs suffice for n-bit N under an unproved assumption. Later variants save qubits or remove the assumption."
+  - P2 `non-abelian-hsp.mdx` (student): it never said few queries suffice or that no efficient general algorithm is known. It now says "Few queries suffice in principle, but no efficient general algorithm is known.", with four phrases tightened to stay within 150 words.
+  - P3 `pell-number-fields.mdx:16` (kid): the last sentence now reads "The ruler picture breaks: equal steps on it are equal multiplications, not equal gaps between the whole numbers."
+- Every kid level now gives a picture and says where it breaks.
+- All 10 Guess answers match their questions.
+- After the fixes: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; all seven built pages show the new text. No em dashes in the 10 lessons.
+- Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above. The Häner et al. 2026 resource figures in discrete-log were not reopened here.

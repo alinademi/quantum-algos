@@ -1,0 +1,11 @@
+no-go-theorems 4 settings and Guess OK
+hypothesis-testing 12 settings and Guess OK
+shannon-entropy 28 settings and Guess OK
+von-neumann-entropy 15 settings and Guess OK
+entropy-family 5 settings and Guess OK
+strong-subadditivity 25 settings and Guess OK
+data-processing 6 settings and Guess OK
+one-shot-entropies 5 settings and Guess OK
+entropic-uncertainty 5 settings and Guess OK
+open-systems 20 settings and Guess OK
+TOTAL 125 settings; 115 invalid inputs; 10 Guess keys
