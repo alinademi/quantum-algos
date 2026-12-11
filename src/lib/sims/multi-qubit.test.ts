@@ -16,7 +16,7 @@ const every = (fn: (s: Setting[], order: Order, n: number) => void) => {
 
 // ---- Counting: 2^n amplitudes
 
-test('n qubits need 2^n amplitudes: known values, and each qubit doubles the count', () => {
+test('full n-qubit pure-state vector has 2^n amplitudes: known values, and each qubit doubles the count', () => {
   assert.deepEqual([1, 2, 3, 4].map(m.amplitudeCount), [2, 4, 8, 16]);
   assert.equal(m.amplitudeCount(10), 1024);
   assert.equal(m.amplitudeCount(30), 1_073_741_824);
@@ -257,24 +257,24 @@ test('readout: known sentences for the default register in both orders', () => {
   const s: Setting[] = ['1', '0', '+'];
   const L = [0, 0, 0, 0, 47, 53, 0, 0], R = [0, 47, 0, 0, 0, 53, 0, 0];
   assert.equal(m.readout(s, 'left', L),
-    '3 qubits, so 8 amplitudes. Not zero: 0.71 on |100⟩ (entry 4) and 0.71 on |101⟩ (entry 5), a 1 in 2 chance each. ' +
+    '3 qubits, pure-state vector: 8 amplitudes. Not zero: 0.71 on |100⟩ (entry 4) and 0.71 on |101⟩ (entry 5), a 1 in 2 chance each. ' +
     'Qubit 0 is the leftmost bit, worth 4 in the entry number. Of 100 shots, 47 gave 100 and 53 gave 101. None gave a string with amplitude 0.');
   assert.equal(m.readout(s, 'right', R),
-    '3 qubits, so 8 amplitudes. Not zero: 0.71 on |001⟩ (entry 1) and 0.71 on |101⟩ (entry 5), a 1 in 2 chance each. ' +
+    '3 qubits, pure-state vector: 8 amplitudes. Not zero: 0.71 on |001⟩ (entry 1) and 0.71 on |101⟩ (entry 5), a 1 in 2 chance each. ' +
     'Qubit 0 is the rightmost bit, worth 1 in the entry number. Of 100 shots, 47 gave 001 and 53 gave 101. None gave a string with amplitude 0.');
 });
 
 test('readout: one string, all strings, one qubit, and many strings', () => {
   const one = new Array(8).fill(0); one[4] = 100;
   assert.equal(m.readout(['1', '0', '0'], 'left', one),
-    '3 qubits, so 8 amplitudes. Only the amplitude on |100⟩ (entry 4) is not zero: it is 1. Qubit 0 is the leftmost bit, worth 4 in the entry number. All 100 shots gave the string 100. None gave a string with amplitude 0.');
+    '3 qubits, pure-state vector: 8 amplitudes. Only the amplitude on |100⟩ (entry 4) is not zero: it is 1. Qubit 0 is the leftmost bit, worth 4 in the entry number. All 100 shots gave the string 100. None gave a string with amplitude 0.');
   assert.equal(m.readout(['+', '+'], 'right', [23, 27, 24, 26]),
-    '2 qubits, so 4 amplitudes. All 4 are 0.50, so each string has a 1 in 4 chance. Qubit 0 is the rightmost bit, worth 1 in the entry number. Of 100 shots, 23 gave 00, 27 gave 01, 24 gave 10 and 26 gave 11.');
+    '2 qubits, pure-state vector: 4 amplitudes. All 4 are 0.50, so each string has a 1 in 4 chance. Qubit 0 is the rightmost bit, worth 1 in the entry number. Of 100 shots, 23 gave 00, 27 gave 01, 24 gave 10 and 26 gave 11.');
   assert.equal(m.readout(['+'], 'left', [52, 48]),
-    '1 qubit, so 2 amplitudes. Both are 0.71, so each string has a 1 in 2 chance. With one qubit, both orders are the same. Of 100 shots, 52 gave 0 and 48 gave 1.');
+    '1 qubit, pure-state vector: 2 amplitudes. Both are 0.71, so each string has a 1 in 2 chance. With one qubit, both orders are the same. Of 100 shots, 52 gave 0 and 48 gave 1.');
   const many = [7, 5, 6, 8, 4, 9, 6, 5, 11, 2, 7, 6, 8, 5, 6, 5];
   assert.equal(m.readout(['+', '+', '+', '+'], 'left', many),
-    '4 qubits, so 16 amplitudes. All 16 are 0.25, so each string has a 1 in 16 chance. Qubit 0 is the leftmost bit, worth 8 in the entry number. Of 100 shots, each of these 16 strings got between 2 and 11.');
+    '4 qubits, pure-state vector: 16 amplitudes. All 16 are 0.25, so each string has a 1 in 16 chance. Qubit 0 is the leftmost bit, worth 8 in the entry number. Of 100 shots, each of these 16 strings got between 2 and 11.');
   const some = new Array(16).fill(0); [0, 1, 2, 3, 8, 9, 10, 11].forEach((i, j) => { some[i] = 10 + j; });
   assert.match(m.readout(['+', '0', '+', '+'], 'left', some), /8 are 0\.35, so each of those strings has a 1 in 8 chance\. The other 8 are 0\..*between 10 and 17\. None gave a string with amplitude 0\.$/);
 });
@@ -283,7 +283,7 @@ test('readout always states the right number of amplitudes, and says "None gave"
   const us = m.newDraws(q.rng(2));
   every((s, o, n) => {
     const st = m.registerState(s, o), k = m.counts(m.landing(m.measureAll(us, s), o), n), t = m.readout(s, o, k);
-    assert.ok(t.startsWith(`${n} qubit${n > 1 ? 's' : ''}, so ${2 ** n} amplitudes.`));
+    assert.ok(t.startsWith(`${n} qubit${n > 1 ? 's' : ''}, pure-state vector: ${2 ** n} amplitudes.`));
     assert.equal(t.includes('None gave'), st.some((a) => m.isZero(a)));
     assert.ok(!/NaN|undefined|Infinity/.test(t));
   });
@@ -291,3 +291,27 @@ test('readout always states the right number of amplitudes, and says "None gave"
 
 import { guess as auditGuess } from "./multi-qubit.ts";
 test("audit: prediction has an independent expected answer", () => assert.equal(auditGuess.choices[auditGuess.answer], "8"));
+
+// Independent Walsh-Hadamard oracle: uniform pure amplitudes do not describe a uniform mixture.
+test('uniform pure vector and maximally mixed density have equal basis odds but different Hadamard outcomes', () => {
+  for (const n of NS) {
+    const d = 2 ** n, psi = m.registerState(Array<Setting>(n).fill('+'), 'left');
+    const matrix = (f: (i: number, j: number) => number): q.Matrix =>
+      Array.from({length: d}, (_, i) => Array.from({length: d}, (_, j) => q.c(f(i, j))));
+    const pure = matrix(() => 1/d), mixed = matrix((i,j) => i === j ? 1/d : 0);
+    const h = matrix((i,j) => (-1) ** ((i & j).toString(2).split('1').length - 1) / Math.sqrt(d));
+    const purity = (rho: q.Matrix) => rho.flat().reduce((sum, a) => sum + q.abs2(a), 0);
+    close(purity(pure), 1); close(purity(mixed), 1/d);
+    const transform = (rho: q.Matrix) => q.matMul(q.matMul(h, rho), q.dagger(h));
+    const p1 = transform(pure), p2 = transform(mixed), v = q.matVec(h, psi);
+    for (let i = 0; i < d; i++) {
+      close(psi[i].re, 1/Math.sqrt(d)); close(psi[i].im, 0);
+      close(q.abs2(psi[i]), mixed[i][i].re);
+      close(q.abs2(v[i]), i === 0 ? 1 : 0);
+      for (let j = 0; j < d; j++) {
+        close(p1[i][j].re, i === 0 && j === 0 ? 1 : 0); close(p1[i][j].im, 0);
+        close(p2[i][j].re, mixed[i][j].re); close(p2[i][j].im, 0);
+      }
+    }
+  }
+});

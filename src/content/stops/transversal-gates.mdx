@@ -6,6 +6,7 @@ myth:
   truth: "No code that detects every single-qubit error can. The Steane code does H, S and CNOT qubit by qubit, but T on all seven qubits sends 7/16 of the state out of the code. The 15-qubit Reed-Muller code does T on all 15 qubits, but not H."
 ---
 import Depth from '../../components/stop/Depth.astro';
+import ScrollTable from '../../components/stop/ScrollTable.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
@@ -27,7 +28,7 @@ The choir picture hides which changes can be split. It can suggest that any chan
 
 A gate on a code block is transversal when it is a tensor product of one-qubit gates, one on each qubit of the block. A two-block gate is transversal when it acts only between qubit j of one block and qubit j of the other, for each j. An error on qubit j can reach its partner in the other block but not another qubit in either block during this gate. For example, matching CNOTs can copy an X error from a control wire to its partner in a clean target block, increasing the target's error count from zero to one. A fault confined to one matching pair can create at most one affected qubit per block. Error correction is still needed between gates. See [fault-tolerant circuits](/learn/fault-tolerance/).
 
-Take the [Steane code](/learn/steane-code/). The S gate multiplies a 1 by i, and the T gate multiplies a 1 by e^(iπ/4). Applying X on all seven qubits is logical X, and Z on all seven is logical Z. H on all seven qubits is logical H. S on all seven qubits is logical S†, the inverse of S, so S† on all seven is logical S. CNOT between matching qubits of two blocks is logical CNOT. These generate the [Clifford group](/learn/clifford-group/), which a classical computer can simulate ([Gottesman-Knill](/learn/gottesman-knill/)), so it is not enough for a quantum advantage.
+Take the [Steane code](/learn/steane-code/). The S gate multiplies a 1 by i, and the T gate multiplies a 1 by e^(iπ/4). Applying X on all seven qubits is logical X, and Z on all seven is logical Z. H on all seven qubits is logical H. S on all seven qubits is logical S†, the inverse of S, so S† on all seven is logical S. CNOT between matching qubits of two blocks is logical CNOT. These generate the [Clifford group](/learn/clifford-group/), whose circuits with stabilizer preparations and Pauli measurements a classical computer can simulate efficiently ([Gottesman-Knill](/learn/gottesman-knill/)), so these operations alone are not universal.
 
 Try T. The logical state 0 is the equal sum of eight words: the all-zero word and seven words with four 1s. T on every qubit multiplies a word by e^(iπ/4) for each 1 in it. The all-zero word gets 1. A word with four 1s gets e^(iπ) = −1. So the state becomes (|0000000⟩ − the seven other words) / √8. Its overlap with logical 0 is (1 − 7)/8 = −3/4, and its overlap with logical 1 is 0. Only (3/4)² = 9/16 of the weight stays in the code. Then 7/16 = 0.4375 leaves it. T on all seven qubits is not a logical gate. The lab shows 0.4375.
 
@@ -45,12 +46,18 @@ A set of physical subsystems of finite dimension is partitioned into parts, each
 
 **Theorem** (Eastin and Knill, 2009, [Corollary 1](https://arxiv.org/pdf/0811.4262v2#page=3)). For any nontrivial local-error-detecting code, the set of logical unitaries implemented by transversal unitaries is not universal: it cannot approximate every logical unitary as closely as we like.
 
-The proof idea: the transversal logical unitaries form a compact Lie group $G$. Its Lie algebra consists of sums of single-subsystem Hermitian operators $H_j$, and $PH_jP\propto P$ makes the identity component act trivially on the code. So $G$ gives only finitely many distinct logical gates, which cannot approximate every logical unitary. The result was proved first for GF(4)-additive stabilizer codes by [Zeng, Cross and Chuang (2007)](https://arxiv.org/abs/0706.1382). It does not forbid a non-unitary step such as measurement with feed-forward, a non-transversal fault-tolerant gate, a code that misses some single-qubit errors, or a change of code between gates. These are the exits the theorem leaves open.
+For one block, the physical product unitaries preserving the code form a closed subgroup $G$ of a compact product of unitary groups. Its infinitesimal generators are sums of single-subsystem Hermitian operators $H_j$. Local error detection gives $PH_jP\propto P$, so the identity component acts only by global phase on the code. A compact Lie group has finitely many components; its projective logical image is finite and cannot approximate all logical unitaries. For a fixed number of blocks, the same argument applies to each part containing one subsystem per block: expand a part operator in tensor products, then compress each factor using its block projector. The result was proved first for GF(4)-additive stabilizer codes by [Zeng, Cross and Chuang (2007)](https://arxiv.org/abs/0706.1382). It does not forbid a non-unitary step such as measurement with feed-forward, a non-transversal fault-tolerant gate, a code that misses some single-qubit errors, or a change of code between gates. These are the exits the theorem leaves open.
 
 For diagonal gates the numbers are closed forms. Let $D=\mathrm{diag}(1,e^{i\varphi})$ on every qubit, and let $|j_L\rangle$ be the equal sum over a word set $W_j$ of size $N$. Then $\langle j_L|D^{\otimes n}|j_L\rangle=N^{-1}\sum_{w\in W_j}e^{i\varphi\,\mathrm{wt}(w)}$ and the cross overlap is 0.
 
-- Steane $[[7,1,3]]$: $W_0$ has weights 0 (1 word) and 4 (7); $W_1$ has weights 7 (1) and 3 (7). For T ($\varphi=\pi/4$), both overlaps have size $3/4$, so leakage is $7/16$. For S ($\varphi=\pi/2$), the overlaps are 1 and $-i$: logical S†.
-- Reed-Muller $[[15,1,3]]$: $W_0$ has weights 0 (1 word) and 8 (15); $W_1$ has weights 15 (1) and 7 (15). For T, the overlaps are 1 and $e^{-i\pi/4}$: logical T†. For S, the overlaps are 1 and $-i$: logical S†.
+<ScrollTable>
+
+| code | $W_0$ weights | $W_1$ weights | $\varphi=\pi/4$ (T) | $\varphi=\pi/2$ (S) |
+|---|---|---|---|---|
+| Steane $[[7,1,3]]$ | 0 (1 word), 4 (7) | 7 (1), 3 (7) | overlaps of size $3/4$ on both, leakage $7/16$ | $1$ and $-i$: logical S† |
+| Reed-Muller $[[15,1,3]]$ | 0 (1), 8 (15) | 15 (1), 7 (15) | $1$ and $e^{-i\pi/4}$: logical T† | $1$ and $-i$: logical S† |
+
+</ScrollTable>
 
 For H, the X-type and Z-type checks of the Steane code are the same strings, so $H^{\otimes7}$ swaps the two sets, keeps the stabilizer group, and is logical H. For the Reed-Muller code, $H^{\otimes15}$ sends the sum over the 16 words of the simplex code to a uniform sum over all 2048 Hamming words. Only 32 of them appear in $|0_L\rangle$ or $|1_L\rangle$, so the weight inside is $32/2048=1/64$. The lab results for the same-gate-on-every-qubit family, from X, Z, H, S, S†, SH, (SH)†, T and T†, are:
 
