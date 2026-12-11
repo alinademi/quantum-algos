@@ -1,6 +1,6 @@
 # Scientific audit standard and evidence index
 
-Apply this with [AGENTS.md](../../AGENTS.md), [the curriculum](../curriculum.md),
+Apply this under [AGENTS.md](../../AGENTS.md) (master instructions), [the curriculum](../curriculum.md),
 [PRODUCT.md](../../PRODUCT.md) and [the reference rules](../references.md).
 GitHub Issues are the work queue. This directory is the scientific evidence,
 not a second issue tracker. No work is certified by this index alone.
@@ -24,6 +24,13 @@ not a second issue tracker. No work is certified by this index alone.
 4. New lessons use the same standard before their builder can request review.
    Do not create a separate duplicate audit ticket for a proof already required
    by a build ticket; an independent observer must actually check that evidence.
+
+## Public claim records (#340)
+
+The [record schema and author workflow](claims.md) define stable claim IDs and
+exact pinned evidence. The [sample catalogue](claims.json) and offline guard
+validate traceability, not truth or full lesson certification. Keep historical
+FALSE and UNRESOLVED records visible.
 
 ## Claim-by-claim ledger
 
@@ -86,9 +93,15 @@ Statuses describe evidence, not confidence:
 ### Primary sources, experimental data and access
 
 - Read the actual source body, not an abstract, metadata, press release or
-  search snippet in place of a theorem or measured result. Record exact
-  title, authors, publication/preprint date and version, DOI/arXiv,
-  section/page/table/figure, and the date checked.
+  search snippet in place of a theorem or measured result. Establish provenance:
+  match title, authors, publication/preprint date, identifier and version to
+  the original publisher, official archive or author/institutional repository.
+  For a mirror, confirm it is the same work and version from authoritative
+  metadata and the body; record the identity evidence and any discrepancies.
+  Read the exact section/page/table/figure and verify it actually supports
+  the claim. A SHA-256 identifies bytes, not authenticity or scientific truth.
+  If identity, version, access or support cannot be established, mark the
+  dependency unresolved, not verified.
 - Check each reported number against its original units, denominator,
   protocol, sample size, device/model, error bar or confidence level,
   statistical assumptions and limitations. Recompute any arithmetic using
@@ -114,26 +127,40 @@ No lesson, audit, proof follow-up or batch is approved until every reference
 it uses passes this gate on the candidate revision. A genuinely unresolved
 access or HTTP failure is recorded as blocked, not approved.
 
-- Scope: every reference the work uses, including registry rows, Learn more
-  picks, inline lesson citations, data sources and proof dependencies.
-- Open each exact reader-facing URL while logged out. Check that it is free
-  to read (no payment, subscription or login), that it shows the stated
-  content at the stated section or page, and that the registry metadata
-  matches the source. Run `python3 scripts/check-ref.py docs/references.md
-  --links` and record the actual output; metadata-only or sampled checks do
-  not count. No unresolved HTTP error (including 403, 404, 429 and server
-  errors), timeout, dead redirect or missing anchor. Retry legitimate access,
-  diagnose scanner and network problems, and replace an inaccessible link with
-  a legal free equivalent. A search snippet or cached metadata never turns a
-  failed URL into a pass.
+- Scoped gate: every source the work relies on, including registry URLs,
+  Learn more picks, inline citations, data and proof dependencies. Open each
+  exact reader-facing URL logged out, retrieve the free full body, establish
+  identity and inspect the exact location and claim. A historical attribution
+  with no reader link may be recorded as unread only if the actual claim and
+  attribution are supported by accessible sources; it is not body verification
+  of the inaccessible original.
+- Global replay: `python3 scripts/check-ref.py docs/references.md` fetches
+  online DOI/arXiv metadata and checks link structure; it is not offline.
+  Use `--offline` for local registry and lesson link rules only, never as
+  new metadata or source-body evidence. CI may reuse a passed metadata check
+  when the registry and checker inputs match a verified green baseline.
+  Add `--links` for the mechanical replay of every nonblank registry URL,
+  pick and external lesson link, including arXiv full-text requests. Record
+  the actual result, including failures, on the candidate or show that the
+  relevant inputs match a recorded replay. This does not establish free
+  access, authenticity or support by itself. Manual source-body evidence
+  remains required. #7 and #9 track full-registry validation; unrelated
+  failures stay there, explicitly identified, and do not invalidate a
+  verified scoped lesson. Never describe a scoped pass as a global pass.
+- No unresolved in-scope HTTP error (including 403, 404, 429 or server
+  errors), timeout, dead redirect, missing anchor, inaccessible body or
+  uncertain identity. Retry legitimate access, diagnose scanner/network
+  problems, and replace an inaccessible link with a lawful free equivalent.
+  A snippet or cached metadata never turns a failed URL into a pass.
 - Retrieve every reference body locally for independent checking. Commit a
   copy only where its license allows redistribution (for example public
   domain or CC BY), under `docs/audits/sources/<issue>/`. Otherwise keep a
   lawfully obtained working copy outside Git. Either way, record a source
   manifest in the audit report with, per reference: registry key, exact URL
   opened, version (arXiv version, edition or DOI), date retrieved, SHA-256 of
-  the local body, license or redistribution status, HTTP result and the exact
-  locations checked. Never bypass access controls, publish an unauthorized
+  the local body, license or redistribution status, HTTP result, identity
+  evidence and the exact locations checked. State how a reviewer can obtain or
+  re-fetch the lawful copy; a checksum without the bytes does not suffice. Never bypass access controls, publish an unauthorized
   copy or claim an unavailable body was checked.
 
 ### Simulation, pedagogy and verification
@@ -151,11 +178,19 @@ access or HTTP failure is recorded as blocked, not approved.
   must agree. Use the existing runner and Given/When/Then red-green workflow
   for repairs; avoid new dependencies unless needed.
 - On the actual candidate revision record focused and full test results,
-  build, reference checker (including logged-out link checks when needed)
-  and a real browser at 320/390/768/1280 px. Exercise controls, render every
+  build, the reference gate above and a real browser at 320/390/768/1280 px.
+  CI scope selection or exact-tree reuse avoids repeating unrelated checks,
+  not these lesson-level requirements. Record actual runs and their reused
+  baseline revision/run where applicable; process-only changes need no new
+  application runs when the applicable evidence checks pass.
+  Start a fresh foreground preview using `astro preview --ignore-lock` on
+  a dedicated port, verify the served content matches the candidate and stop
+  the preview you started. Exercise controls, render every
   level, inspect math, keyboard and focus, reduced motion, contrast, labels
   and live announcements. Automated axe or AX trees are not a substitute for
   native assistive-technology/manual checks. Record unrun checks and why.
+  Native assistive-technology checks are tracked in the batch accessibility
+  issues, not on each ticket (AGENTS.md, Done means).
 - Keep distinct scientific, source-access, implementation and release
   dispositions. A claim ledger is not a release certificate. No lesson PASS
   while a required asserted claim or required verification gate remains
@@ -178,10 +213,12 @@ decision. The independent observer challenges assumptions and test plan before
 work, then checks actual derivations, sources, code/diff and results before
 publication. The observer must not PASS an incomplete audit: no PASS based on
 report quality, linked fixes, partial science or unverified gates; return
-FAIL (in-progress) or blocked instead. The review gate workflow only checks
-for a `Review: <who>, PASS` comment, so that comment must follow this
-standard. A report must identify the audited commit and the correction
-commit(s) when known. Never self-approve. Reference issue numbers in surgical
+FAIL (in-progress) or blocked instead. The review gate workflow requires an exact
+`Review: <who>, PASS, <full SHA>` first line after the authenticated
+Unlock, with a distinct named observer and the reviewed tree merged into
+main. It cannot determine scientific truth or prove separate agent identity
+when agents share the owner account; follow the full standard above. A report
+must identify the audited commit and the correction commit(s) when known. Never self-approve. Reference issue numbers in surgical
 commits, update the issue with the evidence location, and close only when its
 own acceptance criteria are verified on main. Return to blocked or in-progress
 if a required gate fails. An audit, proof follow-up or batch never closes as
@@ -189,22 +226,21 @@ completed while a required finding, proof, gate or reference check is open; it
 stays in progress or blocked. A batch closes only when every lesson in it
 meets this standard.
 
-## Re-verification under #519 (2026-12-05)
+## Historical re-verification under #519 (2026-12-05 to 2026-12-06)
 
 The rules above replace the earlier permission to complete an audit after
 verified handoffs. Audits reviewed before this change keep their evidence and
 review comments as history; none is promoted, demoted or rewritten here.
-These need re-verification before they count as complete under the new rule:
+This is historical evidence, not a live status tracker. Use the linked issues for current work. The [original table](https://github.com/alinademi/quantum-algos/blob/d88bd2a824250565870addf944d621617d5c5bc7/docs/audits/README.md#L201-L218) is preserved. Earlier reviews need re-verification before they count as complete under the new rule:
 
 | Audit | Why it is incomplete under #519 |
 |---|---|
 | Every audit before 2026-12-05 | No source manifest with local bodies and checksums, and no recorded full `--links` replay on its candidate. |
 | Batches 01–12 (reviews #445–#468 closed) | Certification tickets #330, #332–#339 and #341–#343 are still blocked on recorded gates (manual and native accessibility, historical source bodies and others). |
-| Batch 13 (#409 closed; #512 closed) | #429 and #432 closed (native and manual checks recorded in batch-13.md). Closed proof follow-ups with UNRESOLVED parts: #430 (Raz–Tal Theorem 7.4 source body not obtained, no follow-up ticket yet) and #434 (#520, #521). |
-| Batches 14–18 (#410–#414, in review, no observer verdict yet) | Open linked gates, including #437, #441 (14); #475, #476 (15); #485, #487 (16); #496 (17); #502 (18). Do not close them until every lesson passes. |
-| Batches 19–20 (#415, #416, observer scoped PASS) | Open linked gates, including #510 (19) and #513–#518 (20). Do not close them until every lesson passes. |
-| Batch 21 (#417) | Reviewed FAIL; blocked. |
-| Batch 22 (#418) | Not started; the new rule applies from the start. |
+| Batch 13 (#409 closed; #512 closed) | #429 and #432 closed (native and manual checks recorded in batch-13.md). Closed proof follow-ups with UNRESOLVED parts: #430 (Raz–Tal Theorem 7.4 source body not obtained; follow-up #543) and #434 (#520, #521). |
+| Batch 14 (#410) | Re-verified under #519 and #526 on 2026-12-05 and closed: see [batch-14.md](batch-14.md). |
+| Batch 15 (#411) | Re-verified under #519 and #526 on 2026-12-05 and 2026-12-06; all ten stops passed the observer and closed: see [batch-15.md](batch-15.md). |
+| Batches 16–22 ([#412](https://github.com/alinademi/quantum-algos/issues/412), [#413](https://github.com/alinademi/quantum-algos/issues/413), [#414](https://github.com/alinademi/quantum-algos/issues/414), [#415](https://github.com/alinademi/quantum-algos/issues/415), [#416](https://github.com/alinademi/quantum-algos/issues/416), [#417](https://github.com/alinademi/quantum-algos/issues/417), [#418](https://github.com/alinademi/quantum-algos/issues/418)) | Evidence and linked repairs are on their issue branches; use the issues for live status. All seven were blocked on 2026-12-07; work had started on batch 22. Do not close a batch before every lesson passes. |
 
 ## Historical coverage index
 
@@ -230,6 +266,8 @@ Ranges below refer to the pinned curriculum, not future shifted line numbers.
 | [Batch 11](batch-11.md) | 226–245 | Full current-lesson claim inventory and corrections complete; native/manual AT and canonical online-command limitations recorded; removed TDA estimate not a current theorem |
 | [Batch 12](batch-12.md) | 246–258, 264–270 | 18/20 PASS, two historical original-body access gates remain; full registry replay and native Orca scope passed |
 | [Batch 13](batch-13.md) | 271–280 | 10 stop reports independently reviewed (#409); repairs #426, #427, #428, #431, #435; gates #429, #430, #432, #433, #434 closed (#430 and #434 with UNRESOLVED parts, see the re-verification table) |
+| [Batch 14](batch-14.md) | 281–290 | 10 stop reports re-verified under #519 and #526 (#410); repairs #438–#444, #527, #528, #529, #530; gates #437, #441, #523 closed |
+| [Batch 15](batch-15.md) | 296–305 | 10 stop reports re-verified under #519 and #526 (#411); repairs #469–#473, #394, #541; gates #474, #475, #476 closed (#476 records the original-article gaps and legal routes) |
 
 Additional starting evidence: [older adversarial audit](../adversarial-science-audit-2026-11-30.md),
 [core independent proof audit](../independent-proof-audit.md),
@@ -278,7 +316,7 @@ the inventory and every changed fingerprint by kind:
 
 Missing, duplicate or unknown stop IDs, invalid local report links, malformed
 or duplicate queued issue URLs, inconsistent historical assignments, malformed
-revisions/fingerprints or missing tracked dependencies are CI errors. Local
+revisions/fingerprints, non-existent reviewed commit SHAs or missing tracked dependencies are CI errors. A full-history checkout is required for reviewed pins. Local
 report links must identify an existing stop-related Markdown evidence file.
 Queued URLs are checked offline for shape/repository and uniqueness, **not**
 live existence, title, state or correctness of the audit. The immutable
@@ -313,7 +351,7 @@ provenance; leave them intact as records evolve.
 5. Rerun the checker and `python3 -B -m unittest discover -s scripts -p test_check_audit_evidence.py`,
    other applicable checks, and report actual results to the issue.
 
-Limitations: fingerprinting is deterministic change detection, not a proof,
+Limitations: the guard checks that a reviewed SHA resolves to a Git commit and is named in the report, not that the pinned commit has the same inputs as the present tree. The observer must compare the exact candidate inputs. Fingerprinting is deterministic change detection, not a proof,
 source-body verifier, release or accessibility certification. The simple
 import/test discovery covers current repository conventions; it is not a
 complete JS module parser or a proof dependency graph. Dynamic imports,
@@ -330,3 +368,11 @@ ran all 14 mutation tests and the actual inventory. The real pinned-tree
 claim edit marked one stop stale, shared quantum kernel edit marked 283
 dependent stops stale, and unrelated PRODUCT edit marked none. Approved
 the guard; no scientific certification.
+
+Update (Claude, 2026-12-06, #542): the 20 stops of batches 14 and 15 are now
+`reviewed`, each pinned to its batch candidate that passed the observer
+(`f0d29aa` for batch 14, `eefefc7` for batch 15). For every one, the inputs the
+checker tracks are the same at that revision as on `main` at `1e5b8d3`, apart
+from the stop report itself; each stop report has a dated coverage pin with
+the full revision. Inventory: 240
+historical, 80 queued, 20 reviewed.

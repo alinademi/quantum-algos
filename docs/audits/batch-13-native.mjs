@@ -2,13 +2,14 @@
 // Needs a private session from batch-13-native-session.sh (Xvfb, D-Bus, AT-SPI, Orca with a debug log),
 // a built site served by `astro preview` on 127.0.0.1:4899, and QCE_BROWSER_EXECUTABLE.
 // Evidence is the text Orca's speech generator actually emitted (SPEECH OUTPUT lines in its debug log).
+// Other stops (batch 14, #441): STOPS=id,id,... and KEYS={"id":"right Guess label",...}.
 import {chromium} from 'playwright';
 import fs from 'node:fs';
 import {execSync} from 'node:child_process';
 const LOG = process.env.ORCA_LOG;
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4899';
 const ids = (process.env.STOPS || 'bbbv,polynomial-method,adversary-method,speedup-needs-structure,oracle-separations,forrelation,model-equivalence,bqp-complete,dqc1,qma').split(',');
-const keys = {'bbbv':'0.500000000','polynomial-method':'2','adversary-method':'2','speedup-needs-structure':'5','oracle-separations':'7','forrelation':'1','model-equivalence':'1','bqp-complete':'Yes','dqc1':'0.75','qma':'Yes'};
+const keys = process.env.KEYS ? JSON.parse(process.env.KEYS) : {'bbbv':'0.500000000','polynomial-method':'2','adversary-method':'2','speedup-needs-structure':'5','oracle-separations':'7','forrelation':'1','model-equivalence':'1','bqp-complete':'Yes','dqc1':'0.75','qma':'Yes'};
 // Orca writes its debug log with buffering, so speech is matched to actions by Orca's own timestamps afterwards.
 const msOfDay = d => ((d.getHours() * 60 + d.getMinutes()) * 60 + d.getSeconds()) * 1000 + d.getMilliseconds();
 function speechLog() {
@@ -90,8 +91,9 @@ for (const id of ids) {
   // 5. Reading in Orca browse mode at the engineer level: jump to the next heading, then read line by line.
   await page.locator('input[name=depth][value=engineer]').focus(); await page.keyboard.press('Space'); await wait(600);
   // Each formula's identifiers and numbers (mi, mn), without the LaTeX annotation.
-  const maths = await page.locator('[data-depth=engineer] math').evaluateAll(ms => ms.map(m => ({text: [...m.querySelectorAll('mi, mn, mo')].map(t => t.textContent).join(''),
-    tokens: [...m.querySelectorAll('mi, mn')].map(t => t.textContent.trim()).filter(t => /[\p{L}\p{N}]/u.test(t))})));
+  // Identifiers, numbers and words in math text (mtext, such as "mod") must be spoken; operators are not checked.
+  const maths = await page.locator('[data-depth=engineer] math').evaluateAll(ms => ms.map(m => ({text: [...m.querySelectorAll('mi, mn, mo, mtext')].map(t => t.textContent).join(''),
+    tokens: [...m.querySelectorAll('mi, mn, mtext')].map(t => ({t: t.textContent.trim(), word: t.localName === 'mtext'})).filter(x => /[\p{L}\p{N}]/u.test(x.t))})));
   const panelText = await page.locator('[data-depth=engineer]').innerText();
   await contentFocus();
   const readStart = await act(() => execSync('xdotool key h'), 1200);
@@ -126,9 +128,10 @@ for (const id of ids) {
   // Tokens are matched only against lines that carry math speech (structure words from Orca's math generator).
   const mathLines = heardLines.filter(l => /subscript|superscript|fraction|square root|root end|italic|underscript|overscript/.test(l));
   const heardWords = new Set(mathLines.join(' ').normalize('NFKC').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean));
-  const tokenHeard = t => { const w = t.normalize('NFKC').toLowerCase(); return w.split(/[^\p{L}\p{N}]+/u).filter(Boolean).every(x => heardWords.has(x) || [...x].every(ch => heardWords.has(ch))); };
+  // A math word (mtext) must be heard whole; identifiers may be read letter by letter.
+  const tokenHeard = ({t, word}) => { const w = t.normalize('NFKC').toLowerCase(); return w.split(/[^\p{L}\p{N}]+/u).filter(Boolean).every(x => heardWords.has(x) || (!word && [...x].every(ch => heardWords.has(ch)))); };
   out.reading = {lines: heardLines.filter(Boolean).length, panelWords: words.length, missingCount: missing.length, missingWords: missing.slice(0, 20),
-    math: maths.map(m => ({text: m.text, tokens: m.tokens.length, missing: m.tokens.filter(t => !tokenHeard(t)), heard: m.tokens.every(tokenHeard)})),
+    math: maths.map(m => ({text: m.text, tokens: m.tokens.length, missing: m.tokens.filter(t => !tokenHeard(t)).map(x => x.t), heard: m.tokens.every(tokenHeard)})),
     mathSpeech: heardLines.filter(l => /subscript|superscript|fraction|square root|italic/.test(l)).slice(0, 12), sample: heardLines.filter(Boolean).slice(0, 8)};
   if (missing.length > words.length * 0.05) out.problems.push('engineer text not read: ' + missing.length + ' of ' + words.length + ' words missing');
   for (const x of out.reading.math) if (!x.heard) out.problems.push('math tokens not spoken: ' + x.text.slice(0, 60) + ' missing ' + JSON.stringify(x.missing));
