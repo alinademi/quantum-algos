@@ -3,6 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { cnot, type State } from '../quantum.ts';
 
+// Consumer stop. Naming it makes this a grouped test, so the audit evidence checker
+// attaches it only to this stop, not to every stop that uses quantum.ts.
+const consumer = 'transversal-gates';
+
 // Independent bit-map and phase oracle, q0 is the high bit. Use every
 // computational-basis input, so equality is an operator equality, not one state.
 const n = 6, N = 1 << n;
@@ -60,7 +64,7 @@ test('matched CNOT conjugates all 16 signed pair Paulis within the same matched 
 });
 
 test('transversality prose describes per-part support, not nonincrease of every block count', () => {
-  const lesson = readFileSync(new URL('../../content/stops/transversal-gates.mdx', import.meta.url), 'utf8');
+  const lesson = readFileSync(new URL(`../../content/stops/${consumer}.mdx`, import.meta.url), 'utf8');
   assert.doesNotMatch(lesson, /the number of faults in a block does not grow|no block gains more than one fault per input fault/);
   assert.match(lesson, /clean target block/);
   assert.match(lesson, /at most one affected qubit per block/);
