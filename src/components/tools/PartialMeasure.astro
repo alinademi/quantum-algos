@@ -2,6 +2,7 @@
 // Measure one qubit of three: its odds are the summed |amplitude|² of the strings that agree, and the state left is those
 // strings divided by √P. Each dot is one simulated copy: that qubit is drawn first, then the rest from the state it left.
 import { PRESETS, QUBITS, branch, intro, ketText, restNames } from '../../lib/sims/partial-measurement.ts';
+import ScrollTable from '../stop/ScrollTable.astro';
 const uid = 'pm-' + Math.random().toString(36).slice(2, 8);
 const START = PRESETS.find((p) => p.id === 'signed')!, K = 0;
 const cards = ([0, 1] as const).map((r) => branch(START.state, K, r));
@@ -33,14 +34,14 @@ const marked = (t: string) => [...t].map((ch, i) => (i === K ? { ch, m: true } :
     {cards.map((b) => (
       <section class="branch" data-branch={b.r} aria-labelledby={`${uid}-b${b.r}`}>
         <h3 id={`${uid}-b${b.r}`}>If <span data-q>q{K}</span> gives {b.r} <span class="tag" data-tag hidden>last copy</span></h3>
-        <table>
+        <ScrollTable><table>
           <thead><tr><th scope="col">String</th><th scope="col">Amplitude</th><th scope="col">Chance</th><th scope="col">After<span class="visually-hidden"> the measurement</span></th></tr></thead>
           <tbody data-rows>
             {b.rows.map((x) => (
               <tr><th scope="row">{marked(x.string).map((c) => (c.m ? <b>{c.ch}</b> : c.ch))}</th><td>{x.amp}</td><td>{x.chance}</td><td>{x.after}</td></tr>
             ))}
           </tbody>
-        </table>
+        </table></ScrollTable>
         <p data-sum>Chance (rounded): {b.sum}</p>
         <p data-keep>Keep these strings and divide each amplitude by {b.root}.</p>
         <p data-left>Left behind: <span data-rest>{restNames(K, QUBITS)}</span> in <code>{b.left}</code></p>

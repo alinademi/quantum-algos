@@ -2,6 +2,7 @@
 // Two ideal qubits in one real pure state. The reader turns A's measuring basis and B's, and each pair of Born rule results lands as a
 // dot in one of four cells. Where A and B never differ, the bases are Schmidt bases and the state is a short sum of matched pairs.
 import { makeState, schmidt, jointChances, turnedBasis, amplitudeMatrix, amplitudesIn, entropy, amp, lambdaText, basisText, readout, type Kind } from '../../lib/sims/schmidt.ts';
+import ScrollTable from '../stop/ScrollTable.astro';
 const uid = 'sb-' + Math.random().toString(36).slice(2, 8);
 const kind: Kind = 'lopsided', state = makeState(kind), sd = schmidt(state), ch = jointChances(state, turnedBasis(0), turnedBasis(0));
 const show = (m: { re: number }[][]) => m.map((row) => row.map((x) => amp(x.re)));
@@ -52,22 +53,22 @@ const choices: [Kind, string][] = [
   </p>
 
   <div class="tables">
-    <table data-amps="std">
+    <ScrollTable><table data-amps="std">
       <caption>The state's amplitudes with the 0/1 basis on both qubits (row: A's bit, column: B's bit)</caption>
       <thead><tr><td></td><th scope="col">B: 0</th><th scope="col">B: 1</th></tr></thead>
       <tbody>
         <tr><th scope="row">A: 0</th><td data-s="0">{C[0][0]}</td><td data-s="1">{C[0][1]}</td></tr>
         <tr><th scope="row">A: 1</th><td data-s="2">{C[1][0]}</td><td data-s="3">{C[1][1]}</td></tr>
       </tbody>
-    </table>
-    <table data-amps="you">
+    </table></ScrollTable>
+    <ScrollTable><table data-amps="you">
       <caption>The same state in your two bases (row: A's result, column: B's result)</caption>
       <thead><tr><td></td><th scope="col">B: 0</th><th scope="col">B: 1</th></tr></thead>
       <tbody>
         <tr><th scope="row">A: 0</th><td data-y="0">{Y[0][0]}</td><td data-y="1">{Y[0][1]}</td></tr>
         <tr><th scope="row">A: 1</th><td data-y="2">{Y[1][0]}</td><td data-y="3">{Y[1][1]}</td></tr>
       </tbody>
-    </table>
+    </table></ScrollTable>
   </div>
 
   <dl class="score">
@@ -290,7 +291,7 @@ const choices: [Kind, string][] = [
   @media (min-width: 40rem) {
     .picks { grid-template-columns: repeat(2, minmax(0, 1fr)) }
     .turns { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-    .tables { grid-template-columns: repeat(2, max-content); gap: var(--s5) }
+    .tables { grid-template-columns: repeat(2, minmax(0, max-content)); gap: var(--s5) }
     canvas { height: 22rem }
   }
 </style>

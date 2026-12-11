@@ -4,6 +4,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pairState, pairKet, sourceText, splitText, readout, tally, amp, percent, scoreText, agreeChance, score, UNENTANGLED_MAX } from '../../lib/sims/entanglement.ts';
+import ScrollTable from '../stop/ScrollTable.astro';
 const uid = 'lp-' + Math.random().toString(36).slice(2, 8);
 const P0 = 50, p = P0 / 100, s = pairState(p), none = tally([]);
 // Link CNOT like the markdown stop-links plugin: to its stop once written, else to its tile on The Map.
@@ -32,14 +33,14 @@ const presets = [[0, 'Quantum pair |00⟩, or a coin that always picks |00⟩'],
 
   <div class="state">
     <p><code data-ket>|ψ⟩ ≈ {pairKet(p)}</code></p>
-    <table data-amps>
+    <ScrollTable><table data-amps>
       <caption>Amplitudes: A's bit by row, B's bit by column</caption>
       <thead><tr><td></td><th scope="col">B = 0</th><th scope="col">B = 1</th></tr></thead>
       <tbody>
         <tr><th scope="row">A = 0</th><td data-amp="0">{amp(s[0].re)}</td><td data-amp="1">{amp(s[1].re)}</td></tr>
         <tr><th scope="row">A = 1</th><td data-amp="2">{amp(s[2].re)}</td><td data-amp="3">{amp(s[3].re)}</td></tr>
       </tbody>
-    </table>
+    </table></ScrollTable>
     <p data-source>{sourceText('quantum', p).split('CNOT').flatMap((t, i) => (i ? [<a href={cnot}>CNOT</a>, t] : [t]))}</p>
     <p data-split>{splitText('quantum', p)}</p>
   </div>
