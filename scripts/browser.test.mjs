@@ -13,7 +13,7 @@ import axe from 'axe-core';
 const widths = [320, 390, 768, 1280];
 const levels = ['kid', 'student', 'engineer'];
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-const routes = ['/', '/map/', '/words/', '/blog/', '/blog/why-learn-quantum-now/'];
+const routes = ['/', '/map/', '/words/', '/timeline/', '/blog/', '/blog/why-learn-quantum-now/'];
 const lessons = ['binary', 'cnot', 'hadamard', 'measurement', 'private-capacity'];
 let preview, browser, origin;
 

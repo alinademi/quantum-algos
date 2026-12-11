@@ -6,7 +6,7 @@ export const GET: APIRoute = async ({ site }) => {
   const stops = await getCollection('stops');
   const posts = await getCollection('posts');
   const paths = [
-    '/', '/map/', '/words/', '/blog/',
+    '/', '/map/', '/words/', '/blog/', '/timeline/',
     ...posts.map((p) => `/blog/${p.id}/`),
     ...stops.map((s) => `/learn/${s.id}/`),
   ].sort();
