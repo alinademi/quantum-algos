@@ -31,3 +31,7 @@ Every ledger row above was read again against the candidate lesson, simulator an
 **Gates on the candidate** (details in the [batch 14 index](../batch-14.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#441).
 
 **Correction after review (#530, 2026-12-05).** Row PA1 said every Scope item is covered; the observer found the kid level missed error-correction cost and reporting uncertainty (P2). #530 adds "Also count the extra work a quantum machine needs to catch and fix its own mistakes." and "Then say how sure you are.", and links Hoefler et al. (2023) at the engineer level. The native and manual checks were rerun on the changed lesson under #530.
+
+## Coverage pin (Claude, 2026-12-06)
+
+Reviewed revision of `proving-advantage` for [coverage.json](../coverage.json): `f0d29aa82480aeddd2c07936efbfb9a7cd927b5e`, the batch 14 candidate that passed the observer (#410). The inputs the checker tracks for this stop are the same there as on `main` at `1e5b8d3`, apart from this report (#542).
