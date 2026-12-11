@@ -87,3 +87,16 @@ test('Given extra spaces inside a label or value, When announced, Then they are 
   assert.equal(resultAnnouncement([{ label: 'Leading-order estimate 21 p²  (k = 1 only)', value: ' shown\n for k = 1 ' }]),
     'Result: Leading-order estimate 21 p² (k = 1 only), shown for k = 1.');
 });
+
+test('Given sparse author configuration, When validating, Then reject every absent row, control and option',()=>{
+  const valid=[{label:'Answer',value:'6'}];
+  for(const rows of [Array(1),[valid[0], ,],Array(2).fill(undefined)])
+    assert.throws(()=>runMathLab({...lab,run:()=>rows},defaults(lab)),/did not return results/);
+  const inheritedRows=Array(1);Object.setPrototypeOf(inheritedRows,Object.assign(Object.create(Array.prototype),{0:valid[0]}));
+  assert.throws(()=>runMathLab({...lab,run:()=>inheritedRows},defaults(lab)),/did not return results/);
+  assert.throws(()=>defaults({...lab,controls:Array(1)}),/control/);
+  const option={value:'double',label:'Double'};
+  for(const options of [Array(1),[option, ,], [{...option,label:''}], [{...option,label:' \t\n'}], [{...option,value:42}] as unknown as typeof lab.controls[1]['options']])
+    assert.throws(()=>defaults({...lab,controls:[{...lab.controls[1],options}]}),/choices/);
+  assert.deepEqual(runMathLab({...lab,run:()=>[{label:'Valid empty readout',value:''}]},defaults(lab)),[{label:'Valid empty readout',value:''}]);
+});

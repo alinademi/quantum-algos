@@ -370,3 +370,25 @@ test('computed Guess and exact qutrit phase discrimination (orthogonal clock sta
     }
   }
 });
+
+test('Given equal initial basis odds, a coherent pure qudit and a maximally mixed qudit interfere differently',()=>{
+  for(const d of ALL){
+    // Matrices independently constructed from their entries, not from the simulator's state preparation.
+    const pure:q.Matrix=Array.from({length:d},()=>Array.from({length:d},()=>q.c(1/d)));
+    const mixed:q.Matrix=Array.from({length:d},(_,i)=>Array.from({length:d},(_,j)=>q.c(i===j?1/d:0)));
+    const zero:q.Matrix=Array.from({length:d},(_,i)=>Array.from({length:d},(_,j)=>q.c(i===0&&j===0?1:0)));
+    const independentF:q.Matrix=Array.from({length:d},(_,j)=>Array.from({length:d},(_,k)=>{
+      const angle=2*Math.PI*j*k/d;return q.c(Math.cos(angle)/Math.sqrt(d),Math.sin(angle)/Math.sqrt(d));
+    }));
+    closeM(s.fourier(d),independentF);
+    const diagonal=(rho:q.Matrix)=>rho.map((row,j)=>row[j].re);
+    const purity=(rho:q.Matrix)=>rho.flat().reduce((sum,z)=>sum+q.abs2(z),0);
+    assert.deepEqual(diagonal(pure),diagonal(mixed));
+    close(purity(pure),1);close(purity(mixed),1/d);
+    closeM(q.matMul(pure,pure),pure);
+    closeM(q.matMul(mixed,mixed),mixed.map(row=>row.map(z=>q.scale(z,1/d))));
+    const F=s.fourier(d);
+    closeM(q.matMul(q.matMul(q.dagger(F),pure),F),zero);
+    closeM(q.matMul(q.matMul(q.dagger(F),mixed),F),mixed);
+  }
+});
