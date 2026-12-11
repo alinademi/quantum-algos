@@ -1,0 +1,482 @@
+{
+  "date": "2026-12-06 UTC",
+  "scope": "Exact versioned bodies and title/license metadata; source-verification of named research results, not a new proof of their full geometric construction. No redistribution.",
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/1501.03332",
+      "result": "200 https://arxiv.org/abs/1501.03332",
+      "exit": 0,
+      "error": "",
+      "sha256": "abc413ce7c21c091c9d00b536a2eaa7a257d617feeb5b2ca4d59a0c47e2a465c",
+      "bytes": 41621,
+      "pdf": false,
+      "arxiv_version": "1501.03332v3",
+      "uses": [
+        "#492 primary theorem"
+      ],
+      "title": [
+        "Inequivalence of entanglement, steering, and Bell nonlocality for general measurements"
+      ],
+      "authors": [
+        "Quintino, Marco Túlio",
+        "Vértesi, Tamás",
+        "Cavalcanti, Daniel",
+        "Augusiak, Remigiusz",
+        "Demianowicz, Maciej",
+        "Acín, Antonio",
+        "Brunner, Nicolas"
+      ],
+      "date": [
+        "2015/01/14"
+      ],
+      "doi": [
+        "10.1103/PhysRevA.92.032107"
+      ],
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "locations": "official arXiv metadata and license link",
+      "version": "1501.03332v3"
+    },
+    {
+      "url": "https://arxiv.org/pdf/1501.03332v3",
+      "result": "200 https://arxiv.org/pdf/1501.03332v3",
+      "exit": 0,
+      "error": "",
+      "sha256": "3def1fabb1029dc3ad0a0368705400880b31780de4b63d1cde2b2a3d2d0c3ad0",
+      "bytes": 345415,
+      "pdf": true,
+      "uses": [
+        "#492 primary theorem"
+      ],
+      "title": [
+        "Inequivalence of entanglement, steering, and Bell nonlocality for general measurements"
+      ],
+      "authors": [
+        "Quintino, Marco Túlio",
+        "Vértesi, Tamás",
+        "Cavalcanti, Daniel",
+        "Augusiak, Remigiusz",
+        "Demianowicz, Maciej",
+        "Acín, Antonio",
+        "Brunner, Nicolas"
+      ],
+      "date": [
+        "2015/01/14"
+      ],
+      "doi": [
+        "10.1103/PhysRevA.92.032107"
+      ],
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "locations": "PDF pp.2–5, Lemmas 1–3, Eqs.5,7,10–15; Appendix C p.6",
+      "version": "1501.03332v3"
+    },
+    {
+      "url": "https://arxiv.org/abs/quant-ph/9502005",
+      "result": "200 https://arxiv.org/abs/quant-ph/9502005",
+      "exit": 0,
+      "error": "",
+      "sha256": "3b472a944c0d8929f3434b861c3b201136cd1bf5639e942a59f3954a8aca5b44",
+      "bytes": 41902,
+      "pdf": false,
+      "arxiv_version": "quant-ph/9502005v1",
+      "uses": [
+        "#492 primary theorem"
+      ],
+      "title": [
+        "Bell's inequalities and density matrices. Revealing hidden nonlocality."
+      ],
+      "authors": [
+        "Popescu, Sandu"
+      ],
+      "date": [
+        "1995/02/05"
+      ],
+      "doi": [
+        "10.1103/PhysRevLett.74.2619"
+      ],
+      "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+      "locations": "official arXiv metadata and license link",
+      "version": "quant-ph/9502005v1"
+    },
+    {
+      "url": "https://arxiv.org/pdf/quant-ph/9502005v1",
+      "result": "200 https://arxiv.org/pdf/quant-ph/9502005v1",
+      "exit": 0,
+      "error": "",
+      "sha256": "72daf4a0e1f9dd7223bf964fa567b172ead71a44535256fc32513c45189b4a06",
+      "bytes": 78635,
+      "pdf": true,
+      "uses": [
+        "#492 primary theorem"
+      ],
+      "title": [
+        "Bell's inequalities and density matrices. Revealing hidden nonlocality."
+      ],
+      "authors": [
+        "Popescu, Sandu"
+      ],
+      "date": [
+        "1995/02/05"
+      ],
+      "doi": [
+        "10.1103/PhysRevLett.74.2619"
+      ],
+      "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+      "locations": "PDF pp.5–10, projections Eqs.3–7 and conditional CHSH",
+      "version": "quant-ph/9502005v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2309.09960",
+      "result": "200 https://arxiv.org/abs/2309.09960",
+      "exit": 0,
+      "error": "",
+      "sha256": "35d5f77408249d1d69cba36ad1ed03b5ce4789296592f551c586465bc3deab87",
+      "bytes": 41158,
+      "pdf": false,
+      "arxiv_version": "2309.09960v1",
+      "uses": [
+        "#492 primary theorem"
+      ],
+      "title": [
+        "Exact Steering Bound for Two-Qubit Werner States"
+      ],
+      "authors": [
+        "Zhang, Yujie",
+        "Chitambar, Eric"
+      ],
+      "date": [
+        "2023/09/18"
+      ],
+      "doi": [
+        "10.1103/PhysRevLett.132.250201"
+      ],
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "locations": "official arXiv metadata and license link",
+      "version": "2309.09960v1"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2309.09960v1",
+      "result": "200 https://arxiv.org/pdf/2309.09960v1",
+      "exit": 0,
+      "error": "",
+      "sha256": "df35971fd640771de835f9f954a4926d7e373128a777821fe514005fa226a108",
+      "bytes": 668822,
+      "pdf": true,
+      "uses": [
+        "#492 primary theorem"
+      ],
+      "title": [
+        "Exact Steering Bound for Two-Qubit Werner States"
+      ],
+      "authors": [
+        "Zhang, Yujie",
+        "Chitambar, Eric"
+      ],
+      "date": [
+        "2023/09/18"
+      ],
+      "doi": [
+        "10.1103/PhysRevLett.132.250201"
+      ],
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "locations": "PDF pp.2–5 Lemma 1, Theorems 1–2",
+      "version": "2309.09960v1"
+    },
+    {
+      "url": "https://arxiv.org/abs/2309.12290",
+      "result": "200 https://arxiv.org/abs/2309.12290",
+      "exit": 0,
+      "error": "",
+      "sha256": "4ac7259fae56b9cef1500ef1159a1d965b513c0bda4006ff30cc3b724392e34f",
+      "bytes": 40682,
+      "pdf": false,
+      "arxiv_version": "2309.12290v2",
+      "uses": [
+        "#492 primary theorem"
+      ],
+      "title": [
+        "Compatibility of Generalized Noisy Qubit Measurements"
+      ],
+      "authors": [
+        "Renner, Martin J."
+      ],
+      "date": [
+        "2023/09/21"
+      ],
+      "doi": [
+        "10.1103/PhysRevLett.132.250202"
+      ],
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "locations": "official arXiv metadata and license link",
+      "version": "2309.12290v2"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2309.12290v2",
+      "result": "200 https://arxiv.org/pdf/2309.12290v2",
+      "exit": 0,
+      "error": "",
+      "sha256": "bd8265b55a5d3831ba544148ae8330218468eb8564faad76b8a26a919d89e736",
+      "bytes": 1482220,
+      "pdf": true,
+      "uses": [
+        "#492 primary theorem"
+      ],
+      "title": [
+        "Compatibility of Generalized Noisy Qubit Measurements"
+      ],
+      "authors": [
+        "Renner, Martin J."
+      ],
+      "date": [
+        "2023/09/21"
+      ],
+      "doi": [
+        "10.1103/PhysRevLett.132.250202"
+      ],
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "locations": "PDF pp.2–5 parent POVM Eqs.7–9, local model Eqs.21–22",
+      "version": "2309.12290v2"
+    },
+    {
+      "url": "https://arxiv.org/abs/quant-ph/0612147",
+      "result": "200 https://arxiv.org/abs/quant-ph/0612147",
+      "exit": 0,
+      "error": "",
+      "sha256": "3f72937a6e879d15e985aa23777a41a42d8a174e860922d57cb34d75857a1cb2",
+      "bytes": 42370,
+      "pdf": false,
+      "arxiv_version": "quant-ph/0612147v3",
+      "uses": [
+        "#492 primary theorem"
+      ],
+      "title": [
+        "Steering, Entanglement, Nonlocality, and the EPR Paradox"
+      ],
+      "authors": [
+        "Wiseman, H. M.",
+        "Jones, S. J.",
+        "Doherty, A. C."
+      ],
+      "date": [
+        "2006/12/18"
+      ],
+      "doi": [
+        "10.1103/PhysRevLett.98.140402"
+      ],
+      "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+      "locations": "official arXiv metadata and license link",
+      "version": "quant-ph/0612147v3"
+    },
+    {
+      "url": "https://arxiv.org/pdf/quant-ph/0612147v3",
+      "result": "200 https://arxiv.org/pdf/quant-ph/0612147v3",
+      "exit": 0,
+      "error": "",
+      "sha256": "a83166b7d3511511ba77ae1622d43bb73bfae85bbeef9976b1bd838fed8264f9",
+      "bytes": 157983,
+      "pdf": true,
+      "uses": [
+        "#492 primary theorem"
+      ],
+      "title": [
+        "Steering, Entanglement, Nonlocality, and the EPR Paradox"
+      ],
+      "authors": [
+        "Wiseman, H. M.",
+        "Jones, S. J.",
+        "Doherty, A. C."
+      ],
+      "date": [
+        "2006/12/18"
+      ],
+      "doi": [
+        "10.1103/PhysRevLett.98.140402"
+      ],
+      "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+      "locations": "PDF pp.2–3 Eqs.8–11, higher-dimensional Werner threshold",
+      "version": "quant-ph/0612147v3"
+    },
+    {
+      "url": "https://arxiv.org/abs/1903.06663",
+      "result": "200 https://arxiv.org/abs/1903.06663",
+      "exit": 0,
+      "error": "",
+      "sha256": "0c9cb4303eb8664e558168ada60416d58011b2ee054acdfbcec31508d2de7049",
+      "bytes": 42259,
+      "pdf": false,
+      "arxiv_version": "1903.06663v3",
+      "uses": [
+        "#492 primary theorem"
+      ],
+      "title": [
+        "Quantum Steering"
+      ],
+      "authors": [
+        "Uola, Roope",
+        "Costa, Ana C. S.",
+        "Nguyen, H. Chau",
+        "Gühne, Otfried"
+      ],
+      "date": [
+        "2019/03/15"
+      ],
+      "doi": [
+        "10.1103/RevModPhys.92.015001"
+      ],
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "locations": "official arXiv metadata and license link",
+      "version": "1903.06663v3"
+    },
+    {
+      "url": "https://arxiv.org/pdf/1903.06663v3",
+      "result": "200 https://arxiv.org/pdf/1903.06663v3",
+      "exit": 0,
+      "error": "",
+      "sha256": "b80c95e322e1ab4f2298cf45ff795a85237bde7c500d52c474e61239a29b3922",
+      "bytes": 2980312,
+      "pdf": true,
+      "uses": [
+        "#492 primary theorem"
+      ],
+      "title": [
+        "Quantum Steering"
+      ],
+      "authors": [
+        "Uola, Roope",
+        "Costa, Ana C. S.",
+        "Nguyen, H. Chau",
+        "Gühne, Otfried"
+      ],
+      "date": [
+        "2019/03/15"
+      ],
+      "doi": [
+        "10.1103/RevModPhys.92.015001"
+      ],
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "locations": "PDF pp.18–20 Sec.III.D one-way steering review",
+      "version": "1903.06663v3"
+    },
+    {
+      "url": "https://arxiv.org/abs/1402.3607",
+      "result": "200 https://arxiv.org/abs/1402.3607",
+      "exit": 0,
+      "error": "",
+      "sha256": "fa1e459c90ce1dbc0533bc90cf6d306e79234c4028c5ad5e5d18a9ca9bd9eb5b",
+      "bytes": 40066,
+      "pdf": false,
+      "arxiv_version": "1402.3607v3",
+      "uses": [
+        "#492 primary proof dependency"
+      ],
+      "title": [
+        "One-way Einstein-Podolsky-Rosen Steering"
+      ],
+      "authors": [
+        "Bowles, Joseph",
+        "Vértesi, Tamás",
+        "Quintino, Marco Túlio",
+        "Brunner, Nicolas"
+      ],
+      "date": [
+        "2014/02/14"
+      ],
+      "doi": [
+        "10.1103/PhysRevLett.112.200402"
+      ],
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "locations": "official arXiv metadata and license link",
+      "version": "1402.3607v3"
+    },
+    {
+      "url": "https://arxiv.org/pdf/1402.3607v3",
+      "result": "200 https://arxiv.org/pdf/1402.3607v3",
+      "exit": 0,
+      "error": "",
+      "sha256": "e19b1237fa186cc84e2d81482898a2149d76c7031d841d278153a3ae741d3022",
+      "bytes": 115418,
+      "pdf": true,
+      "uses": [
+        "#492 primary proof dependency"
+      ],
+      "title": [
+        "One-way Einstein-Podolsky-Rosen Steering"
+      ],
+      "authors": [
+        "Bowles, Joseph",
+        "Vértesi, Tamás",
+        "Quintino, Marco Túlio",
+        "Brunner, Nicolas"
+      ],
+      "date": [
+        "2014/02/14"
+      ],
+      "doi": [
+        "10.1103/PhysRevLett.112.200402"
+      ],
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "locations": "PDF pp.2–4 Eq.3, projective LHS model and 13-setting appendix reference; not re-executed SDP",
+      "version": "1402.3607v3"
+    },
+    {
+      "url": "https://arxiv.org/abs/1307.4404",
+      "result": "200 https://arxiv.org/abs/1307.4404",
+      "exit": 0,
+      "error": "",
+      "sha256": "03299d8290b380d53e0dcb7125952a831036873f3f55b05a1247e1c3ef116be6",
+      "bytes": 41961,
+      "pdf": false,
+      "arxiv_version": "1307.4404v2",
+      "uses": [
+        "#492 primary proof dependency"
+      ],
+      "title": [
+        "Genuine hidden quantum nonlocality"
+      ],
+      "authors": [
+        "Hirsch, Flavien",
+        "Quintino, Marco Túlio",
+        "Bowles, Joseph",
+        "Brunner, Nicolas"
+      ],
+      "date": [
+        "2013/07/16"
+      ],
+      "doi": [
+        "10.1103/PhysRevLett.111.160402"
+      ],
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "locations": "official arXiv metadata and license link",
+      "version": "1307.4404v2"
+    },
+    {
+      "url": "https://arxiv.org/pdf/1307.4404v2",
+      "result": "200 https://arxiv.org/pdf/1307.4404v2",
+      "exit": 0,
+      "error": "",
+      "sha256": "cd9e8bf50b37e31e7e60dab47bbb939dd018cc8490f031cd9d44451a9c384ebc",
+      "bytes": 100014,
+      "pdf": true,
+      "uses": [
+        "#492 primary proof dependency"
+      ],
+      "title": [
+        "Genuine hidden quantum nonlocality"
+      ],
+      "authors": [
+        "Hirsch, Flavien",
+        "Quintino, Marco Túlio",
+        "Bowles, Joseph",
+        "Brunner, Nicolas"
+      ],
+      "date": [
+        "2013/07/16"
+      ],
+      "doi": [
+        "10.1103/PhysRevLett.111.160402"
+      ],
+      "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "locations": "PDF pp.2–3 Protocol 2 Eq.7 local-model extension and conditional CHSH",
+      "version": "1307.4404v2"
+    }
+  ]
+}

@@ -115,6 +115,7 @@ const n = (x: number) => x.toLocaleString('en');
   figcaption span { white-space: nowrap }
   figcaption .doto { font-size: 1.75rem; color: var(--ink) }
   .tool-readout { font-size: 1.125rem; font-weight: 600 }
+  @container (max-width: 10em) { .cols { grid-template-columns: minmax(0, 1fr) } }
   @media (min-width: 40rem) {
     .opts { grid-template-columns: repeat(4, minmax(0, 1fr)) }
     canvas { height: 220px }
