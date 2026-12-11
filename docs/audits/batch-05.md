@@ -1041,3 +1041,33 @@ No required retained theorem is merely source-verified in place of an independen
 Explicit limits: assumptions and quantum postulates are stated above; binary64 calculations have stated tolerances/ill-conditioning and do not certify arbitrary symbolic inputs. The optional underqualified NP-hardness sentence was removed; the exact source theorem and independent core reduction are documented, with its external weak-membership/weak-validity oracle theorem and CLIQUE complexity foundations not independently reconstructed. Newly reported results outside the curricula (including the unconfirmed NPT-bound-entanglement preprint) are not certified. Original historical full scans are read through public indexed bodies when direct retrieval is unreliable; no such direct origin is required of learners. Automated axe scans and keyboard/click checks are evidence for the tested viewports and controls, not exhaustive manual screen-reader or assistive-device certification. No hardware experiment was executed. These limitations do not create a required proof or retained lesson-reference gap.
 
 **Release disposition:** Final scoped automated browser checks, entire test suite, production build and source metadata/link checks passed. Commit directly to main using the owner's explicitly authorized connector author waiver.
+
+## Independent review, part 1 of 2 (#453), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `fb0c9bf`, not the commits pinned above.
+
+Stops: schmidt, purification, entanglement-entropy, separability, monogamy, locc, povm, channels, channel-representations, distance-measures.
+
+- Read every level, myth and answer of the 10 current lessons and rechecked each worked value and argument: 0.8|0⟩|+⟩ + 0.6|1⟩|−⟩ with amplitudes about 0.57, 0.57, 0.42, −0.42, ρ_B = MᵀM*, and entropy h(0.64) ≈ 0.94; the purification of 80/20, the Hadamard and R_Y(90°) partner outcomes √0.8|0⟩ ∓ √0.2|1⟩ at chance ½ each, and the unitary-freedom proof; h(0.1) ≈ 0.47 and the mixed-pair counterexample; ρ_x^Γ eigenvalues (1 + x)/4 three times and (1 − 3x)/4, the six-pair mix at x = 1/3, the rotated witness (1 − x(1 + 2cos β))/4, and the coin-noise eigenvalues ±x/2, ½, ½ with witness ½ − (1 + x)cos²(β/2)/2; at 45° the 75% and about 85% matches, tangles ½ and ½, entanglement of formation about 0.601 each, W tangles 4/9; the majorization counterexample (0.4, 0.4, 0.2) at E ≈ 1.52 against (0.5, 0.25, 0.25) at 1.5, and the Kraus pair diag(⅓, 1), diag(√8/3, 0) giving a Bell pair with chance 0.2, the optimum; trine chances 2/3, 1/6, 1/6, the isometry amplitudes about (0.82, −0.41, −0.41), and the two-outcome bound (1 + √3/2)/3 ≈ 62%; the depolarizing-scale Choi eigenvalues (1 + 3λ)/4 and (1 − λ)/4, with λ = −1 equal to the transpose then Y; the bit-flip Choi matrix at p = 0.2 and the 45° workspace turn for the p = ½ phase flip; T = 1/√2, F = ½ and ½ + ½T ≈ 85% for |0⟩ against |+⟩, and the myth pairs at T = ½ with F = 0.75 and 0.50.
+- Every kid level gives a picture and says where it breaks.
+- All 10 Guess answers match their questions.
+- `node --test` on the 10 lesson test files: 442 passed, 0 failed. No em dashes in the 10 lessons.
+- Fable observer found three defects this review missed; fixed on this branch:
+  - P3 `channel-representations.mdx:20`: the kid level said "the notes" and "Without them", but no notes were introduced. It now says "the helper".
+  - P2 `locc.mdx:56`: the badge said sampled only, but PairConverter also shows the calculated majorization test and ebit counts. Badge now adds Math calculation.
+  - P2 `distance-measures.mdx:68`: the badge said sampled only, but TwoStatesApart shows calculated T, F, ideal gap and ideal right-guess chance. Badge now adds Math calculation.
+- After the fixes: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; both built pages show both badges.
+- Verdict: PASS for the scoped science of these 10 stops after the three fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+
+## Independent review, part 2 of 2 (#454), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `fb0c9bf`, not the commits pinned above.
+
+Stops: tomography, classical-gates, gates, pauli, hadamard, phase-gates, rotations, single-qubit-unitary, shots, cnot.
+
+- Read every level, myth and answer of the 10 current lessons and rechecked each worked value and argument: shot variance (1 − r_k²)/n with standard deviation 0.1 for the Y and Z piles of |+⟩ at n = 100, mean squared error (3 − r²)/n, the projection to the ball, and the tetrahedron inversion r = 3Σ p_k n_k; NAND completeness and the reversible embedding (a, b, t ⊕ f(a, b)); H sending (1, ±1)/√2 to |0⟩ and |1⟩; XY = iZ, R_P(π) = −iP and the three Pauli half turns of the Bloch vector; HYH = −Y, the map (x, y, z) ↦ (z, −y, x) and H = i · (−i(X + Z)/√2); P(φ) = e^{iφ/2}R_Z(φ), the H-then-Z chance of 1 (1 − 2Re(a*e^{iφ}b))/2, and the controlled-R_Z phase e^{−iφ/2}; R_X(90°)|0⟩ = (|0⟩ − i|1⟩)/√2 at −Y and R_Y(90°)|0⟩ at +X; U(90°, 0°, 180°) = H exactly, the Euler angles φ = arg b − arg a and λ = −arg a − arg b, and the pole cases fixed modulo 4π; standard errors 0.05 and 0.025 at p = 0.5 for 100 and 400 shots, and the Hoeffding shot count; the CNOT output (au, av, bv, bu), concurrence 2|ab(u² − v²)| and the kickback |+⟩|−⟩ ↦ |−⟩|−⟩.
+- The single-qubit-unitary claim that the published OpenQASM 3 specification defines its built-in U with an extra factor e^{iθ/2} was checked against the specification source, `source/language/gates.rst` at tags `spec/v3.0.0` and `spec/v3.1.0` of github.com/openqasm/openqasm: its matrix ½((1 + e^{iθ}, −ie^{iλ}(1 − e^{iθ})), (ie^{iφ}(1 − e^{iθ}), e^{i(φ+λ)}(1 + e^{iθ}))) equals e^{iθ/2} times the lesson's U entry by entry, and is 2π-periodic in all three parameters.
+- Every kid level gives a picture and says where it breaks.
+- All 10 Guess answers match their questions.
+- `node --test` on the 10 lesson test files and the shared gate-lab-basic tests: 161 passed, 0 failed. No em dashes in the 10 lessons.
+- Verdict: PASS for the scoped science of these 10 stops. No defect found. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.

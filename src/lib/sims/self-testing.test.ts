@@ -137,6 +137,29 @@ test('the lab rows agree with the sim for every device', () => {
   assert.ok(out({ device: 'partial' })['What the CHSH value says'].startsWith('S is above 2 but below'));
 });
 
+test('exact self-testing verdict distinguishes theorem assumptions from finite-data estimation in all five devices', () => {
+  for (const d of DEVICES) {
+    const verdict = out({ device: d.id })['What the CHSH value says'];
+    if (['textbook', 'singlet', 'junk'].includes(d.id)) {
+      assert.match(verdict, /exact CHSH self-test applies to these true probabilities/);
+      assert.match(verdict, /quantum tensor-product realization, separate devices that cannot communicate, and free inputs/);
+      assert.match(verdict, /No i\.i\.d\. rounds are required for the exact theorem; they can help estimate a fixed distribution from finite data/);
+      assert.match(verdict, /anticommuting measurement actions on the state/);
+    } else {
+      assert.doesNotMatch(verdict, /exact CHSH self-test applies|i\.i\.d\./);
+      assert.match(verdict, d.id === 'partial' ? /self-test does not apply/ : /score alone cannot certify entanglement/);
+    }
+  }
+});
+
+test('partial-pair verdict says the score alone does not identify the state, without claiming other devices match its table', () => {
+  // Given the cos 30°|00⟩ + sin 30°|11⟩ device, whose full table self-tests that state (tilted CHSH, #499 ledger §4–§5)
+  // When the lab runs, Then the verdict limits only what the CHSH value alone shows.
+  const verdict = out({ device: 'partial' })['What the CHSH value says'];
+  assert.equal(verdict, 'S is above 2 but below 2√2: the exact maximal-score self-test does not apply. The CHSH value alone does not identify the state; the full table of probabilities can carry more information.');
+  assert.doesNotMatch(verdict, /other devices might give them/);
+});
+
 test('guess: the answer is "up to local isometries"', () => {
   assert.equal(guess.choices[guess.answer], 'One maximally entangled qubit pair, but only up to local isometries (relabelled answers, rotations, unused extras)');
 });
