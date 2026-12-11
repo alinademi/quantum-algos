@@ -2,7 +2,7 @@
 title: Why learn quantum computing now?
 description: The hardware is getting better and encryption is already changing. Here is why now is a good time to start.
 date: 2026-11-22
-author: Quantum Computing Era
+author: Quantum Computing Central
 ---
 
 ## The hardware got serious
