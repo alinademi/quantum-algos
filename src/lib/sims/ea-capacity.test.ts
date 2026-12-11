@@ -1,8 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mathLab, guess, kraus, jointState, entropies, bestInput, classicalCapacity } from './ea-capacity.ts';
-import { defaults, runMathLab, InputError } from './math-lab.ts';
-import { c, matMul, dagger, matVec, add, mul, type Matrix, type State } from '../quantum.ts';
+import { defaults, runMathLab, resultAnnouncement, InputError } from './math-lab.ts';
+import { c, matMul, dagger, matVec, add, mul, kron, I, scale, type Matrix, type State } from '../quantum.ts';
+
+import { outer, eigenvalues } from './separability.ts';
+import { entropy } from './entanglement-entropy.ts';
 
 const close = (a: number, b: number, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol, a + ' != ' + b);
 const h = (p: number[]) => p.reduce((t, x) => (x > 1e-300 ? t - x * Math.log2(x) : t), 0);
@@ -119,29 +122,80 @@ test('ratio C_E / C at p = 1/2 is about 2.5, from the closed forms; the erasure 
 });
 
 test('lab: best input is shown rounded, and as "any" when every input gives 0', () => {
-  assert.equal(out({ p: '0.5', q: '0.5' })['Entanglement-assisted capacity C_E: best input population'], '0.5');
-  assert.equal(out({ p: '0.75', q: '0.5' })['Entanglement-assisted capacity C_E: best input population'], 'any (every input gives 0)');
+  assert.equal(out({ p: '0.5', q: '0.5' })['Best input population q for C_E'], '0.5');
+  assert.equal(out({ p: '0.75', q: '0.5' })['Best input population q for C_E'], 'any (every input gives 0)');
 });
 
 test('lab: every setting runs, matches the closed forms and ends with the right guess', () => {
   for (const p of mathLab.controls[0].options!.map((o) => o.value)) for (const q of mathLab.controls[1].options!.map((o) => o.value)) {
     const r = out({ p, q }), f = closedForm(+p, +q);
-    close(+r['Mutual information I(A:B) for this input (bits per use)'], f.mutual);
-    close(+r['Entanglement-assisted capacity C_E (bits per use)'], 2 - h2(+p) - +p * Math.log2(3));
-    close(+r['Classical capacity C, no shared entanglement (bits per use)'], 1 - h2(2 * +p / 3));
-    close(+r['Coherent information S(B) − S(AB) for this input (bits)'], f.b - f.ab);
+    close(+r['Mutual information I(A:B) (bits/use)'], f.mutual);
+    close(+r['Entanglement-assisted capacity C_E (bits/use)'], 2 - h2(+p) - +p * Math.log2(3));
+    close(+r['Unassisted classical capacity C (bits/use)'], 1 - h2(2 * +p / 3));
+    close(+r['Coherent information S(B) − S(AB) (bits)'], f.b - f.ab);
     const hashing = 1 - h2(+p) - +p * Math.log2(3);
-    close(+r['Coherent information at the maximally mixed input (bits)'], hashing);
-    close(+r['Achievable quantum rate lower bound (qubits per use)'], Math.max(0, hashing));
-    const status = r['Quantum capacity Q of this channel'];
+    close(+r['Coherent information at q = 0.5 (bits)'], hashing);
+    close(+r['Quantum rate lower bound (qubits/use)'], Math.max(0, hashing));
+    const status = r['Quantum capacity Q'];
     if (+p === 0) assert.equal(status, '1 qubit/use (exact)');
     else if (+p >= 0.25) assert.equal(status, '0 qubits/use (antidegradable; exact)');
     else assert.match(status, /not known exactly/);
-    assert.ok(+r['Mutual information I(A:B) for this input (bits per use)'] <= +r['Entanglement-assisted capacity C_E (bits per use)'] + 1e-9);
+    assert.ok(+r['Mutual information I(A:B) (bits/use)'] <= +r['Entanglement-assisted capacity C_E (bits/use)'] + 1e-9);
   }
   assert.equal(guess.choices[guess.answer], 'About 0.21 bit per use: more than double');
 });
 
 test('rejects settings outside the listed options', () => {
   for (const ctl of mathLab.controls) assert.throws(() => runMathLab(mathLab, { ...defaults(mathLab), [ctl.key]: 'invalid' }), InputError);
+});
+
+// Independent channel constructions for the equality counterexamples in #480.
+// For a dephaser, the Kraus projectors destroy the off-diagonal terms; for a
+// pure replacer, K_i = |0><i|. Neither construction calls the depolarizing sim.
+test('fully dephasing and constant channels need not gain any classical capacity from entanglement', () => {
+  const dephase = [[[c(1), c(0)], [c(0), c(0)]], [[c(0), c(0)], [c(0), c(1)]]];
+  const replace = [dephase[0], [[c(0), c(1)], [c(0), c(0)]]];
+  for (const q of [0, 0.2, 0.5, 0.8, 1]) {
+    const phi = [c(Math.sqrt(q)), c(0), c(0), c(Math.sqrt(1 - q))];
+    for (const [ks, expected] of [[dephase, h2(q)], [replace, 0]] as const) {
+      const J = ks.map(K => {
+        const v = matVec(kron(I, K), phi);
+        return outer(v);
+      }).reduce((A, B) => A.map((r, i) => r.map((x, j) => add(x, B[i][j]))));
+      const B = [0, 1].map(i => [0, 1].map(j => add(J[i][j], J[i + 2][j + 2])));
+      close(J.reduce((sum, r, i) => sum + r[i].re, 0), 1);
+      close(h2(q) + entropy(eigenvalues(B)) - entropy(eigenvalues(J)), expected);
+    }
+  }
+  // Unassisted orthogonal letters through dephasing are distinguishable;
+  // through the replacer, either letter yields exactly the same state.
+  for (const [ks, expected] of [[dephase, 1], [replace, 0]] as const) {
+    const outputs = [0, 1].map(i => ks.map(K => outer(matVec(K, [c(1 - i), c(i)])))
+      .reduce((A, B) => A.map((r, j) => r.map((x, k) => add(x, B[j][k])))));
+    const average = outputs[0].map((r, i) => r.map((x, j) => scale(add(x, outputs[1][i][j]), 0.5)));
+    close(entropy(eigenvalues(average)) - outputs.reduce((s, x) => s + entropy(eigenvalues(x))/2, 0), expected);
+  }
+});
+
+test('zero capacity boundaries: a completely depolarizing channel gives zero mutual information for any input', () => {
+  for (const q of [0, 0.2, 0.5, 0.8, 1]) {
+    close(entropies(0.75, q).mutual, 0);
+    close(entropies(0, q).mutual, 2 * h2(q));
+  }
+  assert.equal(out({ p: '0.75', q: '0.9' })['Ratio C_E / C'], 'undefined (C = 0)');
+});
+
+// The long result text was silent during native Orca Calculate and Reset (#480).
+// Keep the full rows but avoid an overlong announcement in every setting.
+test('all settings expose a concise complete screen-reader result', () => {
+  for (const p of mathLab.controls[0].options!) for (const q of mathLab.controls[1].options!) {
+    const rows = runMathLab(mathLab, { p: p.value, q: q.value });
+    const speech = resultAnnouncement(rows);
+    assert.ok(speech.length <= 900, 'overlong result: ' + speech.length + ' characters');
+    assert.equal(rows.length, 15);
+    for (const row of rows) {
+      assert.ok(speech.includes(row.label));
+      assert.ok(speech.includes(row.value.replace(/\.+$/, '')));
+    }
+  }
 });
