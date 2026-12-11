@@ -1,9 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { c, norm2, type State } from '../quantum.ts';
 import * as f from './algorithm-fourier.ts';
 import { exactFourierSupport } from './fourier-support.ts';
 import { sequence } from './gate-lab.ts';
+
+// Stops whose sim, tool or page imports algorithm-fourier.ts or fourier-support.ts.
+// Naming them makes this a grouped test, so the audit evidence checker attaches it
+// only to these stops, not to every stop that uses quantum.ts.
+const consumers=['abelian-hsp','amplitude-amplification','amplitude-estimation','analog-simulation',
+ 'bernstein-vazirani','collision-finding','condensed-matter','ctqw','deutsch-jozsa','discrete-log',
+ 'dqi','element-distinctness','glued-trees','gradient-estimation','graph-queries','grover',
+ 'iterative-qpe','mc-speedup','minimum-finding','nand-tree','option-pricing','order-finding',
+ 'phase-estimation','qft','qpca','quantum-counting','quantum-walks','regev-factoring','shor','simon',
+ 'simon-attacks','simulation','spatial-search','szegedy-walk','triangle-finding'];
+
+test('every named consumer is a built stop',()=>{
+ for(const id of consumers)assert.ok(existsSync(`src/content/stops/${id}.mdx`),id);
+});
 
 const close=(a:number,b:number,t=1e-12)=>assert.ok(Math.abs(a-b)<=t,`${a} != ${b}`);
 test('range and equal positive dimension enforce finite integer allocation domains',()=>{
