@@ -1,6 +1,6 @@
 ---
 description: "Use min-entropy and max-entropy to describe finite-data tasks and the role of smoothing."
-answer: "Min- and max-entropies replace asymptotic entropy in one-shot quantum information tasks. Conditional min-entropy controls guessing and randomness extraction, conditional max-entropy relates to recovery and compression, and smoothing allows a stated small error."
+answer: "Min- and max-entropies replace asymptotic entropy in one-shot quantum information tasks. Conditional min-entropy controls guessing and randomness extraction, smooth conditional max-entropy bounds the length of one-shot compression of classical data with quantum side information, and smoothing allows a stated small state perturbation."
 myth:
   claim: "Shannon or von Neumann entropy alone gives an exact secret key length for a single sample."
   truth: "A finite-key bound uses smooth entropies, security error, leakage and protocol assumptions; the asymptotic entropy alone is not enough. A bit that is 0 with probability 3/4 has Shannon entropy about 0.811 bits, but a guesser wins with probability 3/4, so its min-entropy is only about 0.415 bits."
@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/one-shot-entropies.ts';
 
 <Depth level="kid">
 
-A biased coin lands heads most often. A friend guessing just one toss should guess heads. The best guessing odds tell how much surprise you can safely use in one try. A different score tells how spread out the possibilities are and helps set how much room a short message needs. For a short secret key, it matters whether you allow a tiny chance of the promise failing; long-run averages alone are not enough. If a spy keeps a quantum memory linked to the coin, the odds must count it.
+A biased coin lands heads most often. A friend guessing just one toss should guess heads. The best guessing odds tell how much surprise you can safely use in one try. A different score tells how spread out the possibilities are and helps set how much room a short message needs. For a short secret key, it matters how much you let the described coin differ from the real one, and how much error the whole process allows; long-run averages alone are not enough. If a spy keeps a quantum memory linked to the coin, the odds must count it.
 
 </Depth>
 
@@ -37,7 +37,13 @@ $$
 F_*=\big(\|\sqrt\rho\sqrt\sigma\|_1+\sqrt{(1-\operatorname{tr}\rho)(1-\operatorname{tr}\sigma)}\big)^2.
 $$
 
-See Tomamichel §3.3.1, Def. 3.12 for F*, and §3.4, Def. 3.15 for P. For normalized states $F_*=F$, the squared fidelity. ε bounds the allowed state perturbation, not by itself the whole protocol's failure probability. See [Tomamichel §§6.1–6.2](https://arxiv.org/pdf/1504.00233v5#page=91). Smooth conditional min-entropy appears in finite privacy-amplification bounds, with leakage and security terms; smooth max-entropy governs conditional compression/recovery tasks. For i.i.d. copies and fixed smoothing $0<\epsilon<1$, the smooth entropy per copy tends to von Neumann conditional entropy under the asymptotic equipartition property. The lab only calculates unsmoothed entropies of a binary distribution without side information.
+See Tomamichel §3.3.1, Def. 3.12 for F*, and §3.4, Def. 3.15 for P. For normalized states $F_*=F$, the squared fidelity. ε bounds the allowed state perturbation, not by itself the whole protocol's failure probability. See [Tomamichel §§6.1–6.2](https://arxiv.org/pdf/1504.00233v5#page=91). Smooth conditional min-entropy appears in finite privacy-amplification bounds, with leakage and security terms; smooth max-entropy sets the shortest message $\ell^\epsilon_{\mathrm{enc}}(X|B)$, in bits, for compressing classical X so that a decoder holding quantum side information B recovers X with average error at most ε ([Renes and Renner (2012), Theorem 1](https://arxiv.org/abs/1008.0452)):
+
+$$
+H_{\max}^{\sqrt{2\epsilon}}(X|B)\le\ell^\epsilon_{\mathrm{enc}}(X|B)\le H_{\max}^{\epsilon_1}(X|B)+2\log_2\tfrac{1}{\epsilon_2}+4,\qquad \epsilon=\epsilon_1+\epsilon_2.
+$$
+
+For i.i.d. copies and fixed smoothing $0<\epsilon<1$, the smooth entropy per copy tends to von Neumann conditional entropy under the asymptotic equipartition property. The lab only calculates unsmoothed entropies of a binary distribution without side information.
 
 </Depth>
 
