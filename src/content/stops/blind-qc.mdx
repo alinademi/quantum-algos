@@ -13,13 +13,13 @@ import { mathLab, guess } from '../../lib/sims/blind-qc.ts';
 
 <Depth level="kid">
 
-A cook follows recipe cards whose letters have been scrambled. A secret rule makes the kitchen produce the right dish without knowing the recipe. In the quantum protocol the client can hide the input and result, though the server sees the size of the graph. The picture breaks because the real instructions are measurements on quantum states, not ordinary cooking.
+A cook follows recipe cards whose letters have been scrambled. A secret rule makes the kitchen produce the right dish without knowing the recipe. In the quantum protocol the client can hide the input and result, though the server sees the size of the graph, and whether the input and result are ordinary notes or sealed boxes. Hiding the recipe does not check the cook: a cook who cheats can still hand back a wrong dish, and that needs a separate check. The picture breaks because the real instructions are measurements on quantum states, not ordinary cooking.
 
 </Depth>
 
 <Depth level="student">
 
-In universal blind computing, a client sends randomly rotated single qubits. The server entangles them in a fixed graph and follows masked measurement angles, as in [measurement-based quantum computation](/learn/mbqc/): single-qubit measurements on a prepared entangled graph perform the computation. The intended angles and random rotations are multiples of 45°. The client adapts an intended angle using sign flips and half turns based on previous corrected bits, which keep it on that grid. For an intended angle 90°, a random rotation 45° and a hidden bit 1 give instruction angle 315°. The client removes the bit mask. For a fixed corrected intended angle, the sent angle is uniform on the eight-angle grid, and the corresponding two possible preparation states average to I/2. The full adaptive protocol also hides the joint transcript. This extends the [quantum one-time pad](/learn/quantum-one-time-pad/) idea. The protocol can leak graph size; blindness alone does not guarantee honest execution.
+In universal blind computing, a client sends randomly rotated single qubits. The server entangles them in a fixed graph and follows masked measurement angles, as in [measurement-based quantum computation](/learn/mbqc/): single-qubit measurements on a prepared entangled graph perform the computation. The intended angles and random rotations are multiples of 45°. The client adapts an intended angle using sign flips and half turns based on previous corrected bits, which keep it on that grid. For an intended angle 90°, a random rotation 45° and a hidden bit 1 give instruction angle 315°. The client removes the bit mask. For a fixed corrected intended angle, the sent angle is uniform on the eight-angle grid, and the corresponding two possible preparation states average to I/2. The full adaptive protocol also hides the joint transcript. This extends the [quantum one-time pad](/learn/quantum-one-time-pad/) idea. The protocol can leak graph size and whether the input and output are classical or quantum; blindness alone does not guarantee honest execution.
 
 </Depth>
 

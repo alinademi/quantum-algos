@@ -75,7 +75,7 @@ For quantum output, use unrotated |+> on all last-column qubits as BFK Protocol 
 
 | Candidate location | Result |
 |---|---|
-| blind-qc.mdx:2–6,16,22,28; curriculum.md:368 | PROVEN §2–5. P2: input/program/output privacy should state allowed dimensions, public I/O mode, ideal preparation/communication/no extra feedback. FIX. Myth correctly separates blindness from verification. |
+| blind-qc.mdx:2–6,16,22,28; curriculum.md:368 | PROVEN §2–5. P2: input/program/output privacy should state allowed dimensions, public I/O mode, ideal preparation/communication/no extra feedback. FIX. Myth correctly separates blindness from verification. P2 (observer FAIL on 7542dee): kid level lacked the public input/output mode and blindness-is-not-verification Scope items; student level named only graph size. Fixed: kid line 16 now names whether input and result are ordinary notes or sealed boxes and that hiding the recipe does not check the cook; student line 22 now says the protocol can leak graph size and whether the input and output are classical or quantum. Awaits independent review. |
 | blind-qc.mdx:22,28,31 | PROVEN one-bit teleportation, explicit gate tiles and layer-wise Pauli frame §1–2; source BFK §2/Appendix B. Needs teleportation, universal, quantum-one-time-pad, mbqc all built; links student/engineer. |
 | blind-qc.mdx:22,28 | PROVEN true-bit mask formula, uniform eight-angle alphabet and joint adaptive correctness §3. |
 | blind-qc.mdx:28 | PROVEN malicious joint classical/quantum transcript from unnormalized CP maps §4, not just a conditional single-qubit mixture. |
