@@ -1,0 +1,13 @@
+---
+// A local scroll region for wide lesson tables.
+---
+<div class="lesson-table-scroll"><slot /></div>
+<style>
+  .lesson-table-scroll { position: relative; max-width: 100%; overflow-x: auto }
+  /* In a lab tool the table was a stretched grid item; keep that width. */
+  :global(.tool) .lesson-table-scroll { display: grid }
+</style>
+<script>
+  import { keyboardScroll } from '../../lib/scroll-regions.ts';
+  keyboardScroll('.lesson-table-scroll', { role: 'region', 'aria-label': 'Scrollable table' });
+</script>

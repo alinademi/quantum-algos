@@ -2,6 +2,7 @@
 // Runs two real copy machines (gate circuits) on an input you set, then reads both outputs with Born rule odds, beside the counts two true copies would give, so each machine's failure shows up in measured shots.
 import { PRESETS, OUTCOMES, predict, amp, degrees, inputText, idleText } from '../../lib/sims/no-cloning.ts';
 import { pct } from '../../lib/draw.ts';
+import ScrollTable from '../stop/ScrollTable.astro';
 
 const START = 90; // turned 90°: |+⟩
 const p = predict(START, 'z', 'read');
@@ -55,13 +56,13 @@ const said: Record<string, string> = { '|0⟩': 'zero', '|+⟩': 'plus', '|−�
 
   <div class="state">
     <p>Input: <code data-in>{inputText(START)}</code></p>
-    <table>
+    <ScrollTable><table>
       <caption>Out of the machine, before the check</caption>
       <thead><tr><th scope="col">Outcome</th><th scope="col">Machine gives</th><th scope="col">Two true copies</th></tr></thead>
       <tbody>
         {OUTCOMES.map((o, i) => <tr><th scope="row">|{o}⟩</th><td data-o={i}>{amp(p.out[i].re)}</td><td data-t={i}>{amp(p.two[i].re)}</td></tr>)}
       </tbody>
-    </table>
+    </table></ScrollTable>
     <p class="match">Squared overlap with two true copies <b class="doto" data-match>{pct(p.match)}</b></p>
     <p class="hint">Each number is an amplitude. Squared overlap is |⟨ψψ|out⟩|², which is also the chance that “Undo, then read” gives 00.</p>
   </div>
