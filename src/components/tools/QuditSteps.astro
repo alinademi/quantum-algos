@@ -47,7 +47,7 @@ const uid = 'qd-' + Math.random().toString(36).slice(2, 8);
       The thick blue arrow with a big dot at its tip is the amplitude for that result. After the inverse Fourier gate it is the sum of d thin contributions, drawn head to tail.
       Each dot in the piles below is one fresh copy, measured once, with Born-rule odds |amplitude|². Under each pile: the result, then how many copies gave it.
       The dashed line marks the Born-rule prediction for {SHOTS} copies. Each copy keeps its own random draw, so a dot moves only when the odds change.
-      This tool makes only states with equal-size amplitudes and evenly stepped phases. A qudit can hold any d amplitudes whose |amplitude|² add to 1.
+      Before the inverse Fourier gate, this tool prepares only pure states with equal-size amplitudes and evenly stepped phases. A pure qudit state can have any d amplitudes whose |amplitude|² add to 1.
     </figcaption>
   </figure>
 

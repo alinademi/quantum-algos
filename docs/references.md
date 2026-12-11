@@ -636,7 +636,7 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | whitfield-2011-simulation | Whitfield, Biamonte and Aspuru-Guzik | 2011 | Simulation of electronic structure Hamiltonians using quantum computers | Molecular Physics | Paper | Research | 10.1080/00268976.2011.552441 | arXiv:1001.3855 | - | - |
 | wilde-qit | Wilde | 2016 | Quantum Information Theory | Cambridge University Press (free arXiv copy) | Textbook (free) | Graduate | 10.1017/9781316809976 | arXiv:1106.1445 | https://arxiv.org/abs/1106.1445 | arXiv title: "From Classical to Quantum Shannon Theory" |
 | wiseman-2007-steering | Wiseman, Jones and Doherty | 2007 | Steering, Entanglement, Nonlocality, and the Einstein-Podolsky-Rosen Paradox | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.98.140402 | arXiv:quant-ph/0612147 | - | arXiv title: "Steering, Entanglement, Nonlocality, and the EPR Paradox" |
-| wocjan-2006-bqpcomplete | Wocjan and Zhang | 2006 | Several natural BQP-Complete problems | arXiv | Paper | Research | - | arXiv:quant-ph/0606179 | https://arxiv.org/abs/quant-ph/0606179 | - |
+| wocjan-2006-bqpcomplete | Wocjan and Zhang | 2006 | Several natural BQP-Complete problems | arXiv | Paper | Research | - | arXiv:quant-ph/0606179 | https://arxiv.org/abs/quant-ph/0606179v1 | Version 1, §§2.1, 3–4; LHES membership caveat in #521 |
 | wocjan-2008-sampling | Wocjan and Abeyesinghe | 2008 | Speedup via quantum sampling | Physical Review A | Paper | Research | 10.1103/PhysRevA.78.042336 | arXiv:0804.4259 | https://arxiv.org/abs/0804.4259 | - |
 | wu-2022-erasure | Wu et al. | 2022 | Erasure conversion for fault-tolerant quantum computing in alkaline earth Rydberg atom arrays | Nature Communications | Paper | Research | 10.1038/s41467-022-32094-6 | arXiv:2201.03540 | - | - |
 | xu-2020-realistic | Xu et al. | 2020 | Secure quantum key distribution with realistic devices | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.92.025002 | arXiv:1903.09051 | - | - |
@@ -1640,7 +1640,7 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | model-equivalence | childs-2008-universalwalk | Full paper: Universal continuous-time quantum walks | https://arxiv.org/abs/0806.1972 |
 | model-equivalence | aharonov-2007-adiabatic | Full paper: adiabatic equals circuit model | https://arxiv.org/abs/quant-ph/0405098 |
 | bqp-complete | lloyd-1996-simulation | Efficient simulation of local quantum systems | https://fab.cba.mit.edu/classes/862.22/notes/computation/Lloyd-1996.pdf#page=1 |
-| bqp-complete | wocjan-2006-bqpcomplete | Full paper: several natural BQP-complete problems | https://arxiv.org/abs/quant-ph/0606179 |
+| bqp-complete | wocjan-2006-bqpcomplete | Sections 2.1, 3–4, spectral sampling and estimation | https://arxiv.org/abs/quant-ph/0606179v1 |
 | bqp-complete | aharonov-2009-jones | Full paper: Jones polynomial algorithm | https://arxiv.org/abs/quant-ph/0511096 |
 | dqc1 | complexity-zoo | DQC1: Deterministic Quantum Computing with 1 Clean Bit | https://complexityzoo.net/Complexity_Zoo:D#dqc1 |
 | dqc1 | knill-1998-dqc1 | Full paper: the power of one bit of quantum information | https://arxiv.org/abs/quant-ph/9802037 |
