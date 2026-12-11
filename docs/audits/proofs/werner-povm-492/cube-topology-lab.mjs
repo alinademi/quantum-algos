@@ -20,25 +20,24 @@ function bound(vs){
 }
 const fmt=x=>String(Number(x.toFixed(9))).replace('-','−');
 const yes=x=>x?'yes':'no';
-const weights=['0.2','1/3','0.4','0.5','0.6','0.7','0.75','1'];
-let cases=0,rows=0,scope=0;
+const weights=['0.2','1/3','0.4','0.5','0.6','0.6874','0.69','0.69505','0.6951','0.7','0.75','1'];
+let cases=0,rows=0;
 assert.deepEqual(mathLab.controls.map(x=>x.options.map(y=>y.value)),[weights,['2','3','6','10']]);
 for(const w of weights)for(const n of [2,3,6,10]){
   const p=w==='1/3'?1/3:Number(w),L=bound(families[n]),spin=2*Math.sqrt(2)*p;
   assert.equal(families[n].length,n);
-  const st=p<=1/3?'Separable: no entanglement.':p<=1/2?'Entangled, but not steerable with projective measurements (a local hidden state model exists). No Bell violation either.':p<=0.6875?'Steerable, yet a local hidden variable model reproduces every projective-measurement Bell test.':p<=0.6961?'Steerable. Whether some Bell inequality is violated with projective measurements is not settled for this p.':'Steerable and Bell nonlocal: a Bell inequality violation with projective measurements is known.';
+  const st=p<=1/3?'Separable: no entanglement.':p<=1/2?'Entangled, but not steerable with projective measurements (a local hidden state model exists). No Bell violation either.':p<=0.6874?'Steerable, yet a local hidden variable model reproduces every projective-measurement Bell test.':p<=0.69505?'Steerable. The displayed projective Bell bounds do not classify this p.':p<=0.6961?'Steerable. A 2026 preprint reports a Bell violation here; not yet peer reviewed.':'Steerable and Bell nonlocal: a Bell inequality violation with projective measurements is known.';
   const expected=[
     'ρ = p|ψ−⟩⟨ψ−| + (1 − p) I/4, singlet |ψ−⟩ = (|01⟩ − |10⟩)/√2, p = '+fmt(p),
     fmt((1-3*p)/4),yes(p>1/3),fmt(n*p),fmt(L),yes(n*p>L+1e-12),fmt(L/n),
     '0.5',yes(p>1/2),fmt(spin),yes(spin>2+1e-9),
-    'local model known for p up to about 0.6875; violation known for p above about 0.6961; exact threshold unknown',
-    st,'Matrix calculation, no shots, rounded to nine decimal places. Projective measurements only; the two thresholds just above are published values, not calculated here.'
+    'local model guaranteed for p ≤ 0.6874; violation for p > 0.69505 from a 2026 preprint (not peer reviewed; its exact search was rerun here); peer-reviewed bound: p above about 0.6961; exact threshold unknown',
+    st,'Matrix calculation, no shots, rounded to nine decimal places. Projective measurements only; the Bell cutoffs use the 2023 published local model, the published violation bounds (2023, 2026) and a 2026 preprint violation bound (not peer reviewed), not calculated here.'
   ];
   const actual=runMathLab(mathLab,{p:w,axes:String(n)});
   assert.deepEqual(actual.map(x=>x.value),expected,`${w},${n}`);
-  // The spin-observable optimum is not the all-binary optimum. Do not count
-  // this misleading legacy label as correct (#489 has an earlier lock).
-  if(spin<2){assert.match(actual[9].label,/no settings do better/);scope++;}
+  // #489 relabelled this row to the spin-axis CHSH value (no all-binary optimum claimed).
+  assert.equal(actual[9].label,'CHSH value with the best nontrivial spin axes',`${w},${n}`);
   cases++;rows+=actual.length;
 }
 const invalid=[{}, {p:'0.6'}, {axes:'3'}, {p:'0.6',axes:'3',extra:'0'},
@@ -49,4 +48,4 @@ for(const input of invalid)assert.throws(()=>runMathLab(mathLab,input),InputErro
 assert.equal(guess.answer,2);
 assert.match(guess.choices[guess.answer],/^Steerable, yet a local model/);
 console.log(`${cases} settings, ${rows} displayed values checked, ${invalid.length} invalid inputs rejected, Guess key 2.`);
-console.log(`${scope} legacy CHSH label overclaims: spin-only values correct, wider all-binary optimum not claimed. Tracked #489. Historical Bell-bound constants checked as displayed, not re-certified current.`);
+console.log('CHSH row label is the spin-axis label in every setting. Bell-cutoff constants checked as displayed, not re-certified here.');
