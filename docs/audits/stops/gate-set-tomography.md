@@ -40,3 +40,54 @@ Checked 2026-12-04. Versions/locations below are actual body evidence, not abstr
 - Scoped reader links: [batch link log](https://github.com/alinademi/quantum-algos/blob/issue-414-audit-batch-18/docs/audits/batch-18-link-results.txt); 38/42 GET 200, four IBM course URLs returned 403 via curl but their body was accessible via public web retrieval; global reader-access [#9](https://github.com/alinademi/quantum-algos/issues/9) and canonical registry replay [#7](https://github.com/alinademi/quantum-algos/issues/7) remain separate. No uninterrupted full reference command completion observed at report time. Neither status nor body access is a scientific proof.
 
 **Disposition:** The scoped identities and example hold; methodological and reported experimental claims body-verified. No new scientific defect; do not infer full reconstruction from the toy. Audit evidence ready for independent review; no unconditional lesson PASS, no self-approval. The native/manual gate and global registry checks remain open.
+
+## Follow-up, 2026-12-11 (Claude, #70)
+
+Base: `main` at `28fde4af7bed548eccb8465dd353f9dc0f5ca255`, merged into this branch. The original ledger above stays as written against pinned `5d178f41`. Its batch checker, browser and link-log links point at the moving `issue-414-audit-batch-18` branch; read them at its head [`0c98c00a049756a4c2ae3dffe1998db48ff5931d`](https://github.com/alinademi/quantum-algos/tree/0c98c00a049756a4c2ae3dffe1998db48ff5931d/docs/audits).
+
+**Repairs merged: none touching this stop.** `git log 5d178f41..28fde4af` on `gate-set-tomography.mdx`, `.ts` and `.test.ts` is empty, and the files are byte-identical to the pin. The curriculum row (`docs/curriculum.md:326`) and the registry rows for this stop are unchanged.
+
+**Review finding: the experimental threshold claim needs an actual error-distance comparison and a retained source body.** Done here. Blume-Kohout et al. 1605.07674v2 (hash below, same bytes as the 12-06 fetch):
+
+- PDF p. 5, Eq. (3): the threshold quantity is the diamond-norm distance ‖G − G₀‖⋄ between the real and the ideal gate, not a norm of the channel itself.
+- PDF p. 5, text: "diamond norm error rates (with 95% confidence intervals)" of (1.58 ± 0.15)×10⁻⁴, (1.39 ± 0.22)×10⁻⁴ and (1.62 ± 0.27)×10⁻⁴ for G_I, G_X and G_Y (30 March 2015). Upper ends 1.73, 1.61 and 1.89 ×10⁻⁴, all below 6.7×10⁻⁴ and below the older 1.94×10⁻⁴ threshold, as the paper says. Same page: 6.7×10⁻⁴ is "the highest (currently) proven threshold against general noise", following 2.3×10⁻⁵ / ∼10⁻⁵ and 1.94×10⁻⁴; only Clifford operations were shown.
+- PDF p. 3, Fig. 2 caption: panel (b) "Diamond norm distance from estimated gates to targets"; March 2015 surpasses 6.7×10⁻⁴ with 95% confidence. Panel (c): non-Markovianity tracked in standard deviations.
+- PDF p. 1: abstract (">95%" confidence, "diamond norm ≤6.7 ×10−4"; single trapped Yb⁺ ion qubit) and "This is not a demonstration of FTQEC" (needs two-qubit gates, repeatable measurement and more qubits).
+- PDF p. 3: gauge transformation Eqs. (1)–(2), G_k → M G_k M⁻¹, matching `mdx:28`.
+
+`mdx:28` says GST showed "trapped-ion qubit operations below the fault-tolerance threshold diamond norm ≤ 6.7×10⁻⁴ (with over 95% confidence)". The numbers and confidence level match the body. **P3 wording (not changed here, parent decision):** "the" threshold and "qubit operations" do not say that it is one proven threshold for one construction, that only three single-qubit gates were tested, or that the quantity is the distance to the ideal gate. Exact fix: replace that clause with "used GST to show that three single-qubit trapped-ion gates had diamond-norm distance to their ideal gates below a proven fault-tolerance threshold of 6.7×10⁻⁴ (with over 95% confidence); this is not a demonstration of fault tolerance".
+
+**Re-verified on the candidate (current lesson lines, same as the pin).** Independent pure-Python script (2×2 Liouville subspace matrices, explicit B and B⁻¹, not the sim).
+
+| Ledger row | Current text and lines | Status | Check |
+|---|---|---|---|
+| 01, 02 | `mdx:3`, `mdx:16`, `mdx:22`, `mdx:28` joint fit, process tomography assumes known SPAM | SOURCE-VERIFIED | Nielsen et al. QJ PDF p. 8 (§2.1.4, "M is any invertible superoperator", "gauge freedom"), p. 11 (§2.3 calibration); Greenbaum PDF p. 19 (§3.3). |
+| 03, 04 | `mdx:6`, `mdx:28` simultaneous similarity leaves probabilities invariant; not every gauge keeps positivity | PROVEN | Adjacent B⁻¹B cancel; max |Δp| over all 15 settings 1.1×10⁻¹⁶ (rounding). B = diag(1, 2) maps z = 0.8 to 1.6, outside the Bloch ball. |
+| 05 | `mdx:22` 0.8, 0.6, 0.9, two gates → 0.6944; swap gives same odds | PROVEN | p = (1 + s m gⁿ)/2: n = 0, 1, 2, 5, 10 → 0.740000000, 0.716000000, 0.694400000, 0.641717600, 0.583682826 for every k ∈ {0.75, 1, 1.25}; gauged s′ = 0.6, 0.8, 1 and m′ = 0.8, 0.6, 0.48 stay in [0, 1]. |
+| 06 | `mdx:28` long repetitions, likelihood fit, Markov model, gauge optimization | SOURCE-VERIFIED | Nielsen QJ §4 pp. 16–20, §6.1 p. 25, §6.2.1 p. 27. |
+| 07 | `mdx:28` 2017 trapped-ion result | SOURCE-VERIFIED, P3 wording | See above. |
+| 08 | `mdx:32` lab badge Math calculation, notShown; Guess "No" | PROVEN | Gauge difference is exactly 0 up to rounding, so Guess answer is choice 0. Focused tests 2/2. |
+
+**Source manifest (scoped).** Fetched logged out on 2026-12-11 with `curl -sSL`, default client, no cookies. Bodies kept outside Git (arXiv non-exclusive licence; Quantum is CC BY 4.0 but not committed); re-fetch from the URL. Text read with macOS PDFKit. Every PDF hash equals the 12-06 JSON on the batch evidence branch except Nielsen arXiv v2, which the 12-06 JSON did not fetch.
+
+| Key | URL opened | Version | HTTP, bytes | SHA-256 | Identity | Locations checked |
+|---|---|---|---|---|---|---|
+| nielsen-2021-gst (lesson link, pick) | https://quantum-journal.org/papers/q-2021-10-05-557/pdf/ | Quantum 5, 557, published PDF (arXiv 2009.07301v2 stamp, CC BY 4.0) | 200, 2292038 | `2be2de673b3e5c5006d6b6435a829eb80d247960b4390e9d696eda2b353d9bb2` | Title "Gate Set Tomography", p. 1 | §2.1.4 p. 8; §2.3 p. 11; §4 pp. 16–20; §6.1 p. 25; §6.2.1 p. 27 |
+| nielsen-2021-gst (registry URL) | https://quantum-journal.org/papers/q-2021-10-05-557/ | landing page | 200, 302989 | `d572475fbc3bc1bd7bf5301ba397cf40183200a56d3168739f34e915de1fbdf9` | Article page | Metadata only |
+| nielsen-2021-gst (report source) | https://arxiv.org/pdf/2009.07301v2 | arXiv v2 | 200, 2287579 | `d49400a6635eb6fb6d1aa19f5df25e72cfadeeb60254edc039833e0d71943648` | arXiv id, title | Same text as the QJ PDF; QJ PDF used for pages |
+| greenbaum-2015-gst (lesson link, pick) | https://arxiv.org/pdf/1509.02921v1#page=19 | arXiv v1 | 200, 546207 | `b2083e0b241dff4df7ccf8ec0b4c0db8489315a6923c53d927ddda72c682cabd` | arXiv id, "Introduction to Quantum Gate Set Tomography" | PDF p. 19, §3.2 and §3.3 start; p. 20 §3.4 |
+| blume-kohout-2017-gst (lesson link, pick) | https://arxiv.org/abs/1605.07674 | abstract page, latest v2 | 200, 43566 | `794a5ca766d1029b4ee96afb5fec2e8386c9d8ab17a681c66303c73c1776d809` | Title matches registry | Metadata only |
+| blume-kohout-2017-gst (body) | https://arxiv.org/pdf/1605.07674v2 | arXiv v2 | 200, 6254776 | `cedd5a8460e4433b1ce8f930f231f4a39dd9f4f55e5f414294e92626aa110f28` | arXiv id, title | PDF p. 1 abstract and FTQEC caveat; p. 3 Eqs. (1)–(2), Fig. 2; p. 5 Eq. (3), intervals, threshold history |
+
+No paywalled original is needed: every claim rests on the free bodies above. The DOI 10.1038/ncomms14485 version (open access in Nat. Commun.) was not separately fetched.
+
+**Checks on this candidate.** `python3 scripts/check-ref.py docs/references.md --offline`: 929 sources, 1733 lesson links, 0 problems. `python3 -B scripts/check_audit_evidence.py`: exit 0. `node --test src/lib/sims/gate-set-tomography.test.ts`: 2/2 pass. Lesson, sim and tests are byte-identical to `main` `28fde4af` and to the pin, so no new build or browser run here; the 12-06 functional browser run on the batch branch covered the current shared MathLab.
+
+**Not run or still open.**
+
+- P3 wording at `mdx:28` above: parent decision; a lesson change would need build and a 4-width browser check.
+- Full registry `--links` replay: blocked on #548 (on `main` it stalls, exit 124), then #9.
+- Native screen reader and manual contrast: not run; batch issue #502 (AGENTS.md, Done means, #547).
+- Shared site shell contrast: #350, outside this stop.
+- Branch CI on this exact candidate must be green before merge.
+- coverage.json stays `queued` until an independent PASS.
