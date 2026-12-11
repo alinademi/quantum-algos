@@ -2218,8 +2218,8 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | mitigation-zoo | cai-2023-mitigation | Section III.D, Symmetry constraints | https://arxiv.org/abs/2210.00921 |
 | mitigation-zoo | huggins-2021-virtual | Full paper: virtual distillation | https://arxiv.org/abs/2011.07064 |
 | mitigation-zoo | czarnik-2021-cdr | Full paper: Clifford data regression | https://quantum-journal.org/papers/q-2021-11-26-592/pdf/ |
-| mitigation-limits | takagi-2022-limits | Full paper: limits of mitigation | https://arxiv.org/abs/2109.04457 |
-| mitigation-limits | quek-2024-limits | Full paper: tighter limits | https://arxiv.org/abs/2210.11505 |
+| mitigation-limits | takagi-2022-limits | Theorem 3 | https://arxiv.org/pdf/2109.04457v5#page=6 |
+| mitigation-limits | quek-2024-limits | Theorem 1 | https://arxiv.org/pdf/2210.11505v3#page=3 |
 | mitigation-limits | cai-2023-mitigation | Section II.D, Exponential scaling of the sampling overhead | https://arxiv.org/abs/2210.00921 |
 | ft-algorithm-demos | bluvstein-2023-logical | Full paper: algorithms on 48 logical qubits | https://arxiv.org/abs/2312.03982 |
 | ft-algorithm-demos | perlin-2026-ft | Abstract: QAOA and HHL on up to 12 logical qubits, near break-even (Phys. Rev. X 2026) | https://arxiv.org/abs/2603.04584 |

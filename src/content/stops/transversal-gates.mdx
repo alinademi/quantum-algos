@@ -6,6 +6,7 @@ myth:
   truth: "No code that detects every single-qubit error can. The Steane code does H, S and CNOT qubit by qubit, but T on all seven qubits sends 7/16 of the state out of the code. The 15-qubit Reed-Muller code does T on all 15 qubits, but not H."
 ---
 import Depth from '../../components/stop/Depth.astro';
+import ScrollTable from '../../components/stop/ScrollTable.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
@@ -49,10 +50,14 @@ The proof idea: the transversal logical unitaries form a compact Lie group $G$. 
 
 For diagonal gates the numbers are closed forms. Let $D=\mathrm{diag}(1,e^{i\varphi})$ on every qubit, and let $|j_L\rangle$ be the equal sum over a word set $W_j$ of size $N$. Then $\langle j_L|D^{\otimes n}|j_L\rangle=N^{-1}\sum_{w\in W_j}e^{i\varphi\,\mathrm{wt}(w)}$ and the cross overlap is 0.
 
+<ScrollTable>
+
 | code | $W_0$ weights | $W_1$ weights | $\varphi=\pi/4$ (T) | $\varphi=\pi/2$ (S) |
 |---|---|---|---|---|
 | Steane $[[7,1,3]]$ | 0 (1 word), 4 (7) | 7 (1), 3 (7) | overlaps of size $3/4$ on both, leakage $7/16$ | $1$ and $-i$: logical S† |
 | Reed-Muller $[[15,1,3]]$ | 0 (1), 8 (15) | 15 (1), 7 (15) | $1$ and $e^{-i\pi/4}$: logical T† | $1$ and $-i$: logical S† |
+
+</ScrollTable>
 
 For H, the X-type and Z-type checks of the Steane code are the same strings, so $H^{\otimes7}$ swaps the two sets, keeps the stabilizer group, and is logical H. For the Reed-Muller code, $H^{\otimes15}$ sends the sum over the 16 words of the simplex code to a uniform sum over all 2048 Hamming words. Only 32 of them appear in $|0_L\rangle$ or $|1_L\rangle$, so the weight inside is $32/2048=1/64$. The lab results for the same-gate-on-every-qubit family, from X, Z, H, S, S†, SH, (SH)†, T and T†, are:
 
