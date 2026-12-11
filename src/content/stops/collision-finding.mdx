@@ -14,7 +14,7 @@ import { guess } from '../../lib/sims/collision-finding.ts';
 
 <Depth level="kid">
 
-Find two drawers with the same hidden label. Labels are paired, but you do not know the pairing. One plan is to open a small group of drawers and keep their labels on a list. If there is already a match, you are done. Otherwise look for any other drawer with one of those labels. Building a longer list costs more but makes the second search easier. The Brassard–Høyer–Tapp method balances those costs with quantum search. For a million paired drawers, the number of label checks grows on the scale of a hundred, the cube root of a million. No quantum method improves that growth in the worst case when labels are only available by queries and you need a fixed high chance of success. A special pairing rule can make the task easier; the lab already knows its pairing. Try changing the list size in the lab.
+Find two drawers with the same hidden label. Labels are paired, but you do not know the pairing. There are at least as many possible labels as drawers. One plan is to open a small group of drawers and keep their labels on a list. If there is already a match, you are done. Otherwise look for any other drawer with one of those labels. Building a longer list costs more but makes the second search easier. The Brassard–Høyer–Tapp method balances those costs with quantum search. For a million paired drawers, the number of label checks grows on the scale of a hundred, the cube root of a million. No quantum method improves that growth in the worst case when labels are only available by queries and you need a fixed high chance of success. The picture breaks: quantum search never opens drawers one by one.
 
 </Depth>
 
