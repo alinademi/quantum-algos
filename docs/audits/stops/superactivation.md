@@ -37,3 +37,28 @@ Smith & Yard arXiv:0807.4935v2 main result pp3–7; supplement PDF pp16–20 the
 Independent finite-menu oracle: 3 settings, 36 row validations, computed Guess key matched; invalid, missing and extra settings rejected. Baseline full npm test 3269/3269, 345-page build, 0 type errors/warnings. Actual 4-width × light/dark × 3-depth Chromium checks on all 10 pages; combined candidate 80 visits, 240 level renders, 103 option combinations, no console or automated axe violations, no overflow. Original distillation has four narrow failures; fix #484 separately checked. Browser uses keyboard Guess and Calculate/Reset and checks MathML. See parent for exact logs. Audio/native screen-reader not available (#487); canonical full registry command timed out (#7); source link access and exact parts remain tracked #9. No coverage fingerprint promotion.
 
 Observer: independent pre-work challenge from GPT sub-agent, no edits. GPT personally derived, ran or checked proofs, counterexamples and simulator evidence; independent final reviewer must evaluate same candidate and checks. All corrections kept separately as issue branches, no merges or closures.
+
+## Follow-up, 2026-12-11 (Claude, #56)
+
+Base: `main` at `06fc972fcc2d1b7694715bf1afff72a72cc03e4c`, merged into this branch. The original ledger above stays as written, including FALSE rows 2, 4 and 5 against pinned `67b0a3f`. Its proof links point at the moving branch `issue-412-batch-16-audit`; read them at its head [`30bdd111bcc0c3c1c6c06ae5ea8a2d48a4cdba3a`](https://github.com/alinademi/quantum-algos/blob/30bdd111bcc0c3c1c6c06ae5ea8a2d48a4cdba3a/docs/audits/batch-16-proofs.md) (P4, P8).
+
+**Repairs merged.** #479 (closed; lesson commit `9eb5c085`, record [batch-16-fix-479.md](../batch-16-fix-479.md)) and #483 (closed; commit `6b199059`, record [batch-16-fix-483.md](../batch-16-fix-483.md)). These are the only commits to `superactivation.mdx`, `.ts` or `.test.ts` since `67b0a3f`.
+
+**Re-verified on the candidate (current lesson lines):**
+
+| Row | Current text and lines | Status | Check |
+|---|---|---|---|
+| 2 | `mdx:22` "For independent memoryless classical stochastic channels, capacities add ... Quantum channels are different: Hastings showed that the maximum single-use Holevo quantity ... need not add"; `mdx:48` "This does not establish nonadditivity of the regularized classical capacity" | PROVEN | The additivity claim is now limited to classical stochastic channels (product inputs and the chain rule give I(X₁X₂:Y₁Y₂) ≤ I(X₁:Y₁) + I(X₂:Y₂), P4). Hastings 0809.3972 gives nonadditive minimum output entropy, hence nonadditive χ* via Shor quant-ph/0305035 Theorem 1; the lesson claims no more than that. |
+| 4 | `mdx:34` "each |ψ_x⟩ purifies ρ_x, with mutually orthogonal supports on C for different x. The space C is the direct sum of those purifying spaces"; `mdx:40` identity proved "for this input, not for arbitrary purifications" | PROVEN | Without orthogonal supports the identity fails: N = identity, two equiprobable orthogonal pure states purified by the same vector on C gives I_c = 1 but half the private information 0.5. With orthogonal supports C carries the label, so the input reduces to a cq state and the flag entropy relation holds (P8; Smith–Yard supplement PDF p. 17). |
+| 5 | `mdx:34` Q_A "defined as the supremum of Q(N⊗A) over finite-dimensional symmetric helper channels A" | PROVEN / SOURCE-VERIFIED | Matches Smith, Smolin and Winter quant-ph/0607039; the earlier "unbounded dimension" wording is gone. |
+
+**Source manifest.** The scoped manifest [batch-16-superactivation-sources.txt](../batch-16-superactivation-sources.txt) (on `main`, retrieved 2026-12-08) covers every external link on this page (checked: none missing). I re-fetched all 18 body and reader URLs it lists logged out on 2026-12-11 (`curl -L`, no cookies): all HTTP 200, all bytes and SHA-256 identical, including Smith–Yard 0807.4935v2 PDF `4d787840…`, Hastings 0809.3972 `b303560e…`, Shor quant-ph/0305035 `300a9766…`, Horodecki et al. quant-ph/0506203 `c6ab4d48…`, Smith–Smolin–Winter quant-ph/0607039 `d5e91199…`, Wilde 1106.1445v8 `2f5f5fee…` and Watrous TQI `c8f30116…`.
+
+**Checks on this candidate.** `python3 scripts/check-ref.py docs/references.md --offline`: 929 sources, 1733 lesson links, 0 problems. `python3 -B scripts/check_audit_evidence.py`: exit 0. `node --test src/lib/sims/superactivation.test.ts`: 12/12 pass. `npx astro build`: 345 pages, exit 0 (on the #50 candidate tree on 2026-12-11; this lesson is byte-identical to `main` and to this branch). Real browser: repo gate `scripts/browser.test.mjs` (scratch copy, lesson list set to the batch 16 pages) at 320/390/768/1280 px: levels render, no overflow, axe 0 violations (contrast to manual review); local Chromium 148 headless shell (Playwright cache 1223; expected 1255 not installed).
+
+**Not run or still open.**
+
+- Full registry `--links` replay: blocked on #548 (on `main` it stalls, exit 124), then #9. This is the only open gate for this stop.
+- Native screen reader: not run; tracked in batch issue #487 (AGENTS.md, Done means, #547).
+- Shared site shell contrast: #350, outside this stop.
+- coverage.json stays `queued` until an independent PASS.
