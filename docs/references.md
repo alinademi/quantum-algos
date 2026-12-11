@@ -1663,7 +1663,7 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | verification | fitzsimons-2012-verifiable | Full paper: Trap-based verification | https://arxiv.org/abs/1203.5217 |
 | dequantization | tang-2019-recommendation | Full paper: quantum-inspired recommendation algorithm | https://arxiv.org/abs/1807.04271 |
 | dequantization | chia-2022-dequantizing | Full paper: sampling framework for dequantizing QML | https://arxiv.org/abs/1910.06151 |
-| dequantization | dewolf-notes | Section 19.4.2, Some provable quantum speed-ups for optimization (dequantization) | https://arxiv.org/pdf/1907.09415v6#page=181 |
+| dequantization | dewolf-notes | Section 19.4.2, recommendation-system dequantization | https://arxiv.org/pdf/1907.09415v6#page=182 |
 | noise-limits | stilckfranca-2021-limitations | Full paper: limits of optimization on noisy devices | https://arxiv.org/abs/2009.05532 |
 | noise-limits | aharonov-2022-noisyrcs | Full paper: Classical noisy circuit sampling | https://arxiv.org/abs/2211.03999 |
 | noise-limits | chen-2022-nisq | Full paper: NISQ complexity under explicit noise assumptions | https://arxiv.org/abs/2210.07234 |
