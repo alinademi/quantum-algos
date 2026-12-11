@@ -33,3 +33,30 @@ Ambainis et al. 1999 arXiv:quant-ph/9804043 sections on quantum random access en
 Independent finite-menu oracle: 8 settings, 56 row validations, computed Guess key matched; invalid, missing and extra settings rejected. Baseline full npm test 3269/3269, 345-page build, 0 type errors/warnings. Actual 4-width × light/dark × 3-depth Chromium checks on all 10 pages; combined candidate 80 visits, 240 level renders, 103 option combinations, no console or automated axe violations, no overflow. Original distillation has four narrow failures; fix #484 separately checked. Browser uses keyboard Guess and Calculate/Reset and checks MathML. See parent for exact logs. Audio/native screen-reader not available (#487); canonical full registry command timed out (#7); source link access and exact parts remain tracked #9. No coverage fingerprint promotion.
 
 Observer: independent pre-work challenge from GPT sub-agent, no edits. GPT personally derived, ran or checked proofs, counterexamples and simulator evidence; independent final reviewer must evaluate same candidate and checks. All corrections kept separately as issue branches, no merges or closures.
+
+## Follow-up, 2026-12-11 (Claude, #51)
+
+Base: `main` at `06fc972fcc2d1b7694715bf1afff72a72cc03e4c`, merged into this branch. The original ledger above stays as written, including its FALSE rows 2, 3 and 5 against pinned `67b0a3f`. Its proof links point at the moving branch `issue-412-batch-16-audit`; read them at its head [`30bdd111bcc0c3c1c6c06ae5ea8a2d48a4cdba3a`](https://github.com/alinademi/quantum-algos/blob/30bdd111bcc0c3c1c6c06ae5ea8a2d48a4cdba3a/docs/audits/batch-16-proofs.md) (P2).
+
+**Repair merged.** #478 (closed; lesson commit `5bb48066`, record [batch-16-fix-478.md](../batch-16-fix-478.md), observer PASS on `93d8eae6`). The only commit to `random-access-codes.mdx`, `.ts` or `.test.ts` since `67b0a3f` is `5bb48066`.
+
+**Re-verified on the candidate (current lesson lines):**
+
+| Row | Current text and lines | Status | Check |
+|---|---|---|---|
+| 2 | `mdx:3` "Without pre-shared entanglement ... exceeding the classical one-bit average bound of 3/4"; `mdx:22` "One classical bit has best average success 3/4 ... without pre-shared entanglement (shared randomness cannot improve the average)"; `mdx:34` "shared randomness symmetrizes the success" | PROVEN | Every level now scopes 3/4 to no shared entanglement. Exhaustive deterministic count (test line 28) gives 6/8; shared randomness is a convex mixture of deterministic strategies, so it cannot raise the average. With a Bell pair and one bit the success is cos²(π/8) for every input and index (I checked: joint outcome probability cos²(α−β)/2 when u = v, with α = (a⊕b)π/4 and β = (−1)ʲπ/8; the decoded bit is right exactly when u⊕v = x_j; total 0.853553…). Test line 67 builds this from the Bell state and tensor overlaps. |
+| 3 | `mdx:6,22,34` Nayak's bound for unassisted codes with success at least p ≥ 1/2 on uniform inputs | PROVEN / SOURCE-VERIFIED | The p ≥ 1/2 hypothesis is needed (p = 0 needs zero qubits). Nayak quant-ph/9904093v3 Theorem 2.3, PDF p. 2, proof pp. 6–7 (manifest row R0017). |
+| 5 | `mdx:6,22,34` no (4,1) code with p > 1/2 for every input and index when the parties share neither randomness nor entanglement; with shared randomness such codes exist for every n | PROVEN / SOURCE-VERIFIED | Both resources are now excluded in the impossibility; the shared-randomness case is a different model credited to Ambainis, Leung, Mančinska and Ozols 2008 (PDF pp. 4–5, 19–22). Hayashi et al. quant-ph/0604061 PDF pp. 2–5. |
+
+Guess and lab: unchanged unassisted model; the classical-benchmark test (line 61) still identifies the unassisted resource model.
+
+**Source manifest.** The scoped manifest [batch-16-rac-sources.txt](../batch-16-rac-sources.txt) (on `main`, retrieved 2026-12-08) lists every reader use on this page (rows R0008–R0018, R0403–R0404) with URL, HTTP, bytes, SHA-256, identity, licence and exact PDF pages. The lesson's 5 distinct external links are exactly the manifest's. I re-fetched the 5 bodies logged out on 2026-12-11 (`curl -L`, no cookies); all HTTP 200 with the same bytes and SHA-256: qcnotes.pdf `b797f416…`, quant-ph/9804043 `a7618921…`, quant-ph/9904093v3 `fc9bf1cc…`, quant-ph/0604061 `df4b54f2…`, 0810.2937 `c52d2704…`.
+
+**Checks on this candidate.** `python3 scripts/check-ref.py docs/references.md --offline`: 929 sources, 1733 lesson links, 0 problems. `python3 -B scripts/check_audit_evidence.py`: exit 0. `node --test src/lib/sims/random-access-codes.test.ts`: 6/6 pass. Build and browser: `npx astro build`: 345 pages, exit 0 (run on the #50 candidate tree; this lesson, its sim and tests are byte-identical to `main` and to this branch). Real browser: the repo gate `scripts/browser.test.mjs` (scratch copy, not committed, with its lesson list set to the batch 16 pages and the per-lesson lab script made optional) at 320, 390, 768 and 1280 px: all three levels render, no overflow, axe 0 violations (colour contrast left to manual review, #350/#487). Chromium 148 headless shell from the local Playwright cache (build 1223; Playwright 1.65.2 expects 1255, not installed here).
+
+**Not run or still open.**
+
+- Full registry `--links` replay: blocked on #548 (on `main` it stalls, exit 124), then #9. This is the only open gate for this stop.
+- Native screen reader: not run; tracked in batch issue #487 (AGENTS.md, Done means, #547).
+- Shared site shell contrast: #350, outside this stop.
+- coverage.json stays `queued` until an independent PASS.
