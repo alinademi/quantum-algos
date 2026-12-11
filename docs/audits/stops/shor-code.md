@@ -20,3 +20,44 @@ Audited revision: `9900a05529e32cf134fd66b57f45181ec5eb1f60`. [Curriculum](https
 ## Verification and disposition
 
 Independent oracle: [batch-20-check.mjs](https://github.com/alinademi/quantum-algos/blob/89a6f0624a9005e58a961a03adbf6e532b5b75a7/docs/audits/batch-20-check.mjs), independently written using explicit complex matrices, binary symplectic algebra, and logical-Pauli comparisons, not using implementation helpers as oracle. [Raw results](https://github.com/alinademi/quantum-algos/blob/89a6f0624a9005e58a961a03adbf6e532b5b75a7/docs/audits/batch-20-results.txt); [browser script](https://github.com/alinademi/quantum-algos/blob/89a6f0624a9005e58a961a03adbf6e532b5b75a7/docs/audits/batch-20-browser.mjs), [80 visit records](https://github.com/alinademi/quantum-algos/blob/89a6f0624a9005e58a961a03adbf6e532b5b75a7/docs/audits/batch-20-browser-results.jsonl), [source-check evidence](https://github.com/alinademi/quantum-algos/blob/89a6f0624a9005e58a961a03adbf6e532b5b75a7/docs/audits/batch-20-source-results.txt). Shared evidence pinned to the immutable artifact commit 89a6f0624a9005e58a961a03adbf6e532b5b75a7. All tests 3,269/3,269, build 345 pages, typecheck 803 files, 0 errors/0 warnings/181 hints. Each stop exercised at 320/390/768/1280 pixels × light/dark × 3 depths in real Chromium 158.0.8127.0; keyboard incorrect/correct Guess, select/input Calculate and Reset, MathML namespace, page overflow, targets ≥24px, reduced motion and axe WCAG tagged rules. 0 automated violations or browser errors. Axe reported contrast incomplete; no native screen reader/display/speech tool found. NOT certification: #514 native/manual contrast/AT; #513 direct reference replay (see exact source failures, no broken-link inference). No lesson/sim modifications, no lesson/release PASS, no closure. P1 none established; P2 claim/scope gaps specified below; P3 source/access verification where applicable.
+
+## Follow-up, 2026-12-11 (Claude, #94)
+
+Base: `main` at `e168ef2390c3e338e4dc5208de5c068651bbcf23`, merged into this branch. The original ledger above stays as written against pinned `9900a055`. Its shared checker, browser and source-result links are already pinned to the immutable commit `89a6f0624a9005e58a961a03adbf6e532b5b75a7`. The 12-06 continuation and its source JSON are read at the batch evidence branch head [`3e784b88ac76d791abd17fc6fb9d857646b01685`](https://github.com/alinademi/quantum-algos/tree/3e784b88ac76d791abd17fc6fb9d857646b01685/docs/audits).
+
+**Repairs merged.** #517 closed (merge `cb7bab85`): the pick `shor-code | shor-1995-memory` moved from `#page=1` to `#page=2`. `shor-code.mdx`, `.ts` and `.test.ts` were byte-identical between `9900a055` and `e168ef23`.
+
+**Fix in this candidate (source rule).** The #517 target is `www.cs.miami.edu/home/burt/learning/Csc670.052/pR2493_1.pdf`, a course-folder scan of the APS article. Under the reference gate and the owner rule (#504 decision, 2026-12-11; applied as in #399), a course-site copy is not lawful evidence. Fixed: the pick is removed (two lawful picks remain: Watrous on IBM Quantum Learning and Aaronson §27.2.1), and the registry row `shor-1995-memory` has URL `-` with the note "Paid; body not read from a lawful copy (none found, 2026-12-11; a course-site scan is not used)" (same row edit as the #89 candidate). The original ledger's OCR reading of that scan and the #517 source record are withdrawn as evidence. Legal route: APS abstract page HTTP 200; the PDF URL returns 401 logged out.
+
+Because the original is no longer read, the lesson's three "first code" lines now rest on free sources, which support a narrower wording. Aaronson §27.2.1 PDF p. 242: "In 1995 Peter Shor proposed the first quantum error correction code able to correct against arbitrary single-qubit errors." Narrowed to match (P3): `mdx:3` "the first quantum error-correcting code for an arbitrary error on one qubit"; `mdx:26` "the first quantum error-correcting code that corrects an arbitrary error on one qubit"; `mdx:43` "the first quantum error-correcting code able to correct an arbitrary single-qubit error (Shor, 1995; credited in Aaronson §27.2.1)", replacing the page cite "p. R2493" of the unread original. The kid line `mdx:16` already says "the first recipe for fixing both kinds of damage to a single quantum bit". Gottesman 2009 §2.1 PDF p. 2 (ref. [43], PDF p. 45) and Watrous §13.2 PDF p. 391 describe the same construction.
+
+**Review check (FAIL 2026-12-08).** Orthonormal g±⊗3 codewords; X flips adjacent Z checks in its block, Z flips the two X checks touching its block, Y both; Zs in one block act the same on the code; tests cover all single-fault pairs and KL. Confirmed on the current lines `mdx:35`, `:43-66`.
+
+**Re-verified on the candidate.** Independent pure-Python script: encoder built from explicit CNOT and H matrices on 9 qubits (CNOT 0→3, 0→6, H on 0, 3, 6, then CNOTs inside each block), Pauli action on basis states, check outcomes as ⟨ψ|g|ψ⟩. It does not use the sim's symplectic rule.
+
+| Ledger row | Current text and lines | Status | Check |
+|---|---|---|---|
+| Codewords | `mdx:26-33`, `:43-50` | PROVEN | Circuit output equals g+⊗3 and g−⊗3 exactly; overlap 0. |
+| Syndromes, classes | `mdx:35`, `:62-64` | PROVEN | X4 → 00110000, Z1 → 00000010, Y4 → 00110011; 28 faults give 22 distinct syndromes, with exactly three classes of three (the Z faults of one block). |
+| KL, any one-qubit error | `mdx:3`, `:43`, `:64` | PROVEN | All 28 × 28 = 784 pairs: ⟨k_a|E†F|k_b⟩ = c δ_ab, 0 violations. |
+| Distance 3, logicals | `mdx:66` | PROVEN | Z0Z3Z6 maps 0_L to 1_L; X0X1X2 fixes 0_L and negates 1_L (logical Z), weight 3. |
+| Lab and Guess | `mdx:72-75` | PROVEN | All 168 settings (6 inputs × 28 faults): syndrome and equivalence class equal the sim in 168/168; F = 1 within 1.4e-15. Guess "3" (Z on q1 shares its syndrome with Z on q0 and q2). |
+
+**Source manifest (scoped).** Fetched logged out on 2026-12-11 with `curl -sSL`, default client, no cookies. Bodies kept outside Git; re-fetch from the URL. PDF text read with macOS PDFKit. Every PDF hash equals the 12-06 JSON on `3e784b88`.
+
+| Key | URL opened | Version | HTTP, bytes | SHA-256 | Identity | Locations checked |
+|---|---|---|---|---|---|---|
+| watrous-2025-understanding (pick) | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/shor-code | IBM Quantum Learning page | 200, 569434 | `af5f9baf81fdf5c175d691f6f18abb49a154dcfe7eac17cf4a589fb7dda3fa23` | Title "The 9-qubit Shor code \| IBM Quantum Learning" | Ids `code-description`, `correcting-bit-flip-errors`, `correcting-phase-flip-errors`, `simultaneous-bit--and-phase-flip-errors` (12-06: 403) |
+| watrous-2025-understanding (author copy) | https://arxiv.org/pdf/2507.11536v1 | arXiv v1 | 200, 2268851 | `e09d60732742de25542b69b3ebaeded0b47615c2618060aade297aebe72f81cc` | arXiv id, title | §13.2 PDF p. 391; Fig. 13.11 p. 392 encoding circuit; pp. 395–397 phase flips and both errors |
+| aaronson-2018-notes (pick) | https://www.scottaaronson.com/qclec.pdf#page=242 | author PDF | 200, 7190602 | `81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f` | Lecture 27 header | PDF p. 242 §27.2.1 credit and Eq. (27.11) codewords |
+| gottesman-2009-intro (background) | https://arxiv.org/pdf/0904.2557v1 | arXiv v1 | 200, 513193 | `2d53b60b7616defa1af51a1ad623c0febec565e583b7c1584212436226b3be29` | arXiv id, title | PDF p. 2 §2.1 Eqs. (9)–(10); p. 3 Eqs. (11)–(13); p. 45 ref. [43] |
+| shor-1995-memory (gap, legal route) | https://journals.aps.org/pra/abstract/10.1103/PhysRevA.52.R2493 | APS abstract page | 200, 80081 | `d985f2ac7ffc75e95c2524cce774419bb032e8b1d1261f7ae9f2850d0fee25b7` | Title "Scheme for reducing decoherence in quantum computer memory" | Abstract page only; PDF URL 401. Body not read. |
+
+**Checks on this candidate.** `python3 scripts/check-ref.py docs/references.md --offline`: 929 sources, 1733 lesson links, 0 problems. `python3 -B scripts/check_audit_evidence.py`: exit 0. `node --test src/lib/sims/shor-code.test.ts`: 3/3 pass. `npm test`: 3356/3356. `npx astro build`: 345 pages. Real browser (Chrome 159.0.8154.59, Playwright, fresh `astro preview --ignore-lock` on port 48732, stopped after): `/learn/shor-code/` at 320, 390, 768 and 1280 px, HTTP 200, all three levels, Guess by keyboard, lab Calculate and Reset, no console errors, no horizontal overflow, no control under 24 px, axe WCAG 2.2 AA tags 0 violations; the served page has no `cs.miami.edu` link, two Learn more picks and the narrowed wording.
+
+**Not run or still open.**
+
+- Full registry `--links` replay: blocked on #548, then #9.
+- Native screen reader and manual contrast: not run; batch issue #514 (AGENTS.md, Done means, #547).
+- Branch CI on this exact candidate must be green before merge.
+- coverage.json stays `queued` until an independent PASS.
