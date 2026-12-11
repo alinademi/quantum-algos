@@ -1,0 +1,28 @@
+Baseline:
+== tests.log ==
+ℹ tests 3268
+ℹ pass 3268
+ℹ fail 0
+== build.log ==
+16:50:41 [build] 345 page(s) built in 22.99s
+== typecheck-retry.log ==
+Result (802 files): 
+- 0 errors
+- 0 warnings
+- 181 hints
+Combined candidate:
+== candidate-tests.log ==
+ℹ tests 3269
+ℹ pass 3269
+ℹ fail 0
+== candidate-build.log ==
+17:05:31 [build] 345 page(s) built in 21.92s
+== candidate-typecheck.log ==
+Result (803 files): 
+- 0 errors
+- 0 warnings
+- 181 hints
+908 sources, 1695 lesson links, 0 offline structural problems
+Candidate offline structural check: 908 sources, 1695 lesson links, 0 offline structural problems.
+Canonical online baseline: timeout 240s exit 124; no full metadata result. Candidate full online command not rerun; #7.
+Baseline Astro check concurrent generated-store error; sequential retry passed. Native AT and manual contrast not complete; #441.
