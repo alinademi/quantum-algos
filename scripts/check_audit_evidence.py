@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import subprocess
 
 MANIFEST = "docs/audits/coverage.json"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -213,6 +214,7 @@ def verify(inventory, manifest):
         return ["invalid historical batch assignments"], stale, counts
     seen = set()
     issues = set()
+    checked_revisions = {}
     for record in manifest["records"]:
         if not isinstance(record, dict) or not isinstance(record.get("id"), str):
             errors.append("invalid coverage record / stop ID")
@@ -245,9 +247,20 @@ def verify(inventory, manifest):
                 continue
             if kind == "historical" and assignments.get(id) != report:
                 errors.append(f"{id}: historical report does not match original batch assignment")
-            if kind == "reviewed" and (not REVISION.fullmatch(str(record.get("revision", "")))
-                                       or record["revision"] not in inventory.read(report)):
-                errors.append(f"{id}: reviewed evidence needs its pinned revision in the report")
+            if kind == "reviewed":
+                revision = record.get("revision", "")
+                if not REVISION.fullmatch(str(revision)) or revision not in inventory.read(report):
+                    errors.append(f"{id}: reviewed evidence needs its pinned revision in the report")
+                else:
+                    if revision not in checked_revisions:
+                        try:
+                            result = subprocess.run(["git", "-C", str(inventory.root), "cat-file", "-t", revision],
+                                                    capture_output=True, text=True, timeout=10)
+                            checked_revisions[revision] = result.returncode == 0 and result.stdout.strip() == "commit"
+                        except (OSError, subprocess.TimeoutExpired):
+                            checked_revisions[revision] = False
+                    if not checked_revisions[revision]:
+                        errors.append(f"{id}: reviewed revision is not a Git commit; fetch full history")
         extras = record.get("extra_files", [])
         if not inputs_valid(extras) or any(not (inventory.root / p).resolve().is_relative_to(inventory.root) for p in extras):
             errors.append(f"{id}: invalid explicit dependencies")

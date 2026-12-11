@@ -13,7 +13,7 @@ import { mathLab, guess } from '../../lib/sims/proving-advantage.ts';
 
 <Depth level="kid">
 
-Pick a real job and race the fastest available ordinary method, not a slow rival. Two runners race carrying the same bag on the same course. Include the time to pack and unpack, not just running. Repeat the race: one result may be lucky. The picture breaks because computing methods can have different errors, so the answers must be judged too.
+Pick a real job and race the fastest available ordinary method, not a slow rival. Two runners race carrying the same bag on the same course. Include the time to pack and unpack, not just running. Also count the extra work a quantum machine needs to catch and fix its own mistakes. Repeat the race: one result may be lucky. Then say how sure you are. The picture breaks because computing methods can have different errors, so the answers must be judged too.
 
 </Depth>
 
@@ -25,7 +25,7 @@ Choose a real problem and a required accuracy. Compare quantum with the best ava
 
 <Depth level="engineer">
 
-Define the task, instance distribution, accuracy and success probability first. Benchmark the strongest applicable classical baselines and report full resource cost, data loading, compilation, error correction, repetitions, readout and amortization assumptions. Prefer reproducible independent trials or paired instances, with raw results, uncertainty and scaling evidence. [Lanes et al. (2025 preprint)](https://arxiv.org/abs/2506.20658) §II require two things: rigorously validated output and a demonstrated separation in efficiency, cost or accuracy over classical computation alone, and Hoefler et al. 2023 discuss end-to-end comparison. For independent paired savings Dᵢ in [−10,10] units, Hoeffding gives Pr(|mean−E D|≥h)≤2exp(−2mh²/20²), so a 95% confidence radius is $h=20\sqrt{\ln(40)/(2m)}$. This requires the known bound and independence, not identical distributions: for differing means the target is the average of E Dᵢ; it does not establish that any measured quantum algorithm is faster. The lab uses a fictional observed paired mean and known bound, never real hardware data.
+Define the task, instance distribution, accuracy and success probability first. Benchmark the strongest applicable classical baselines and report full resource cost, data loading, compilation, error correction, repetitions, readout and amortization assumptions. Prefer reproducible independent trials or paired instances, with raw results, uncertainty and scaling evidence. [Lanes et al. (2025 preprint)](https://arxiv.org/abs/2506.20658) §II require two things: rigorously validated output and a demonstrated separation in efficiency, cost or accuracy over classical computation alone, and [Hoefler et al. (2023)](https://arxiv.org/abs/2307.00523) discuss end-to-end comparison. For independent paired savings Dᵢ in [−10,10] units, Hoeffding gives Pr(|mean−E D|≥h)≤2exp(−2mh²/20²), so a 95% confidence radius is $h=20\sqrt{\ln(40)/(2m)}$. This requires the known bound and independence, not identical distributions: for differing means the target is the average of E Dᵢ; it does not establish that any measured quantum algorithm is faster. The lab uses a fictional observed paired mean and known bound, never real hardware data.
 
 
 Decimal lab readouts round to the digits shown (absolute rounding error at most half a unit in the last displayed place).
