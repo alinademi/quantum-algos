@@ -23,7 +23,7 @@ test('CHSH value from the closed form E = v cos 2(a - b), with Bob dials delta/2
     const d = +v.delta, w = vOf(v.v), r = out(v);
     const b0 = d / 2, b1 = d / 2 - 45;
     const S = E(0, b0, w) + E(0, b1, w) + E(d, b0, w) - E(d, b1, w);
-    close(num(r['CHSH value S for this pair']), S);
+    close(num(r['CHSH value S for this pair (spin axes)']), S);
     close(num(r['Chance to win the CHSH game, 1/2 + S/8']), 0.5 + S / 8);
     // closed form for the best state: 2 sqrt(1 + sin 2 delta), reached by the ideal pair
     close(num(r['Largest S any state can give with these four dials (largest eigenvalue of the CHSH operator)']), 2 * Math.sqrt(1 + Math.sin(2 * d * RAD)));
@@ -127,7 +127,7 @@ test('PR box: normalized, no signaling, CHSH value 4 (the largest any four corre
 
 test('Tsirelson bound row and key values', () => {
   const r = out({ delta: '45', v: '1' });
-  close(num(r['CHSH value S for this pair']), 2 * Math.SQRT2);
+  close(num(r['CHSH value S for this pair (spin axes)']), 2 * Math.SQRT2);
   close(num(r['Chance to win the CHSH game, 1/2 + S/8']), (2 + Math.SQRT2) / 4);
   close(num(r['Tsirelson bound 2√2']), 2.828427125);
   // noise: S = 2 sqrt2 v is above 2 exactly when v > 1/sqrt2

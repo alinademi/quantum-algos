@@ -52,3 +52,37 @@ Definition, containment, POVM, strong amplification and every finite setting ind
 - Canonical full reference check invoked; no completed result as of this report. 45 scoped reader links tested by logged-out HTTP GET, 41 returned HTTP 200, 4 returned 406/503. Alternative bodies obtained for affected claims where noted; #7 metadata and #9 direct logged-out accessibility remain open. No blanket reference PASS.
 - Observer pre-work challenge covered precise query models, independent expected values, source bodies vs theorem proofs and separate review gates. The owner or independent observer must verify these arguments and checks before merging; no self-review.
 - Focused handoff(s): [#429](https://github.com/alinademi/quantum-algos/issues/429).
+
+## Follow-up for #429, 2026-12-05
+
+Author: Claude. Observer: Fable sub-agent. Base: `main` at `778cf74`. The ledger above is unchanged.
+
+| Claim (qma.mdx:28) | Status |
+|---|---|
+| The class is also called BQNP, was first studied by Knill and by Kitaev (published in Kitaev, Shen and Vyalyi 2002), and was named QMA by Watrous | SOURCE-VERIFIED in Kempe, Kitaev and Regev, [arXiv:quant-ph/0406180v2](https://arxiv.org/abs/quant-ph/0406180) §1, p. 2: "This class, which is also called BQNP, was first studied in [Kni96, KSV02]; the name QMA was given to it by Watrous [Wat00]." Kitaev is a co-author, so this is author-approved open material. Which work uses the name BQNP is not verified: the sentence does not say, and the book was not read. (Watrous, arXiv:cs/0009002 p. 2, says Kitaev called the class BQNP, citing Kitaev's 1999 AQIP talk, not the book.) |
+| The lesson's thresholds 2/3 and 1/3 fit Kitaev's original definition | SOURCE-VERIFIED in the same paper, §2, p. 4: "in the original definition ε was defined to be 2^{−Ω(\|x\|)} ≤ ε ≤ 1/3", with equivalence over that range shown in [KSV02]. The definition itself is PROVEN equivalent in P1–P3 above. |
+| "§14.2" of the 2002 book | Removed from the lesson. The book body was not read, so the lesson no longer gives a section of it. Marriott and Watrous, [arXiv:cs/0506068v1](https://arxiv.org/abs/cs/0506068) §3, p. 8, say Kitaev's amplification theorem (their Theorem 3.2) "appears in Section 14.2 of [KSV02]"; that is their citation, not our reading. |
+
+Lesson change: "(Kitaev, Shen and Vyalyi 2002, §14.2, originally called BQNP; …)" became "(published in Kitaev, Shen and Vyalyi 2002; the class is also called BQNP and was first studied by Knill and by Kitaev, and the name QMA is due to Watrous: [Kempe, Kitaev and Regev 2006, §1](https://arxiv.org/abs/quant-ph/0406180); …)". The same line also had a typo, "E=yes=|Φ⁺⟩⟨Φ⁺| or E=no=0", found when Orca read the page aloud for #432; it now reads "E_yes=|Φ⁺⟩⟨Φ⁺| or E_no=0". The book is named as the historical place of publication only; the reader link and the evidence are the free paper. The registry note for `kitaev-2002-computation` now says the body was not read.
+
+Attempts at the original body: the publisher's free 1999 Russian edition (listed at mccme.ru/free-books) could not be fetched from this environment, and the 2002 English edition is paid. No lesson claim depends on either any more.
+
+### Source manifest (#519)
+
+Local working copies are kept outside Git; none of these licenses allows redistribution. All were fetched logged out on 2026-12-05 with no redirect.
+
+| Key | URL opened | Version | HTTP | SHA-256 of local body | License | Locations checked |
+|---|---|---|---|---|---|---|
+| kempe-2006-local | https://arxiv.org/abs/quant-ph/0406180 and /pdf/quant-ph/0406180v2 | arXiv v2, 2 Oct 2005 | 200, 200 | 6a38cefb1a1beb397fa7e90d62818aab6de9c21adfa6505426e9eec9fbf2e0fd | arXiv "assumed 1991–2003" license as shown on the abstract page | §1 p. 2; §2 Definition 1 and remark p. 4 |
+| marriott-2005-amplify | https://arxiv.org/abs/cs/0506068 and /pdf/cs/0506068v1 | arXiv v1 | 200, 200 | 8c41b42e397c33de3d011528eaf21baa4766e7960710fb856bc3fc8eef1f2e2c | arXiv "assumed 1991–2003" license as shown on the abstract page | §3: Theorem 3.2 and its source remark p. 8; Theorem 3.3 from p. 9 |
+| dewolf-notes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=127 | arXiv:1907.09415v6, 27 Aug 2026 | 200 | b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1 | arXiv non-exclusive | p. 127, §14.1 Quantum Merlin-Arthur (QMA) |
+| watrous-2006-qcnotes | https://cs.uwaterloo.ca/~watrous/QC-notes/QC-notes.22.pdf#page=6 | Lecture 22, 7 pages | 200 | e893949a1d8e1d784fde47b7e90296624a8704eebfa4ffc8a98bf4cfcd5df45d | none stated | p. 6, "Quantum proofs: QMA" and the formal definition |
+| complexity-zoo | https://complexityzoo.net/Complexity_Zoo:Q#qma | live page | 200 | 69bcac909639d76f9246b0a1c568ee1fb3dbf1e71f4c6f27aaf305b4bd16b77f | none stated | anchor `id="qma"` present |
+| kitaev-2002-computation | (no reader link; paid book) | 2002 | not opened | none | paid | body not read; named only as the place of publication |
+
+### Checks on the candidate
+
+- `npm test`: 3269 passed, 0 failed. `npx astro build`: 345 pages.
+- `python3 scripts/check-ref.py docs/references.md`: 911 sources, 1693 lesson links, 0 problems.
+- `docs/audits/batch-13-browser.mjs` (Chromium 1243 headless, axe-core 4.14.1), all 10 batch 13 stops at 320/390/768/1280 px in light and dark: 0 problems, 0 axe violations, no console errors, no overflow; correct and wrong Guess verdicts and every control exercised. axe leaves `color-contrast` for manual review on qma, which is #432.
+- `python3 scripts/check-ref.py docs/references.md --links`: 911 sources, 1693 lesson links, 101 problems, none on a qma reference (an observer rerun got 109: the same items plus 8 transient read timeouts, also not qma; the count varies with timeouts). 97 are links this environment's network blocks (60 hosts), and 4 are page mismatches on other stops (fredkin, bernstein-vazirani, superdense, grover-symmetric). All are tracked in [#523](https://github.com/alinademi/quantum-algos/issues/523).

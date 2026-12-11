@@ -33,15 +33,16 @@ const initial = runMathLab(lab, defaults(lab));
   <div class="panel">
     <p class="label">Result</p>
     <p data-error role="status" class="tool-readout"></p>
-    <dl data-result aria-live="polite" aria-atomic="true">
+    <dl data-result>
       {initial.map(row => <div><dt>{row.label}</dt><dd>{row.value}</dd></div>)}
     </dl>
+    <p data-announce class="visually-hidden" role="status" aria-live="polite" aria-atomic="false"></p>
   </div>
   <noscript><p>Enable JavaScript to calculate with your own inputs. The starting example is shown above.</p></noscript>
 </qce-math-lab>
 
 <script>
-  import { defaults, runMathLab, calculationError, type MathLab, type MathRow } from '../../lib/sims/math-lab.ts';
+  import { defaults, runMathLab, calculationError, resultAnnouncement, type MathLab, type MathRow } from '../../lib/sims/math-lab.ts';
   // Only load the selected calculator on the client. The list limits this bundle
   // to lessons that use the shared calculator.
   const modules = import.meta.glob<{ mathLab: MathLab }>([
@@ -56,7 +57,12 @@ const initial = runMathLab(lab, defaults(lab));
       const connection = new AbortController();
       this.connection = connection;
       const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
-      const error = $<HTMLElement>('[data-error]'), result = $<HTMLDListElement>('[data-result]');
+      const error = $<HTMLElement>('[data-error]'), result = $<HTMLDListElement>('[data-result]'), announce = $<HTMLElement>('[data-announce]');
+      let announceTimer = 0;
+      // Speak a result as one text node, set a moment after clearing so a repeated result is spoken again.
+      const say = (text: string) => { window.clearTimeout(announceTimer); announce.textContent = '';
+        if (text) announceTimer = window.setTimeout(() => { announce.textContent = text; }, 100); };
+      connection.signal.addEventListener('abort', () => window.clearTimeout(announceTimer));
       const form = $<HTMLFormElement>('form'), run = $<HTMLButtonElement>('[data-run]'), reset = $<HTMLButtonElement>('[data-reset]');
       const inputs = [...this.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-control]')];
       run.disabled = reset.disabled = true;
@@ -83,33 +89,36 @@ const initial = runMathLab(lab, defaults(lab));
         }
         result.replaceChildren(fragment);
       };
-      const calculate = () => {
+      const calculate = (speak: boolean) => {
         const values = Object.fromEntries(inputs.map(input => [input.dataset.control!, input.value]));
         try {
           const rows = runMathLab(lab, values);
           error.textContent = '';
           render(rows);
+          if (speak) say(resultAnnouncement(rows));
         } catch (e) {
           result.replaceChildren();
+          say('');
           error.textContent = calculationError(e);
         }
       };
       const listener = { signal: connection.signal };
       form.addEventListener('submit', event => {
         event.preventDefault();
-        calculate();
+        calculate(true);
       }, listener);
       form.addEventListener('input', () => {
         result.replaceChildren();
+        say('');
         error.textContent = 'Choose Calculate to update the result.';
       }, listener);
       form.addEventListener('reset', event => {
         event.preventDefault(); // Restore our starting values before calculating.
         for (const input of inputs) input.value = starting[input.dataset.control!];
-        calculate();
+        calculate(true);
       }, listener);
       run.disabled = reset.disabled = false;
-      calculate(); // Also refresh values restored by the browser.
+      calculate(false); // Also refresh values restored by the browser; nothing is announced on load.
     }
 
     disconnectedCallback() {
