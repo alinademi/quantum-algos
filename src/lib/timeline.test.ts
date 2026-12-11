@@ -51,6 +51,6 @@ test('Given events out of order, when checked, then the order rule fails', () =>
 test('Given each event, when its sources are read, then a source row has the event year, or the line names its journal-version year', () => {
   for (const e of events) {
     const years = e.sources.map((s) => reg.get(s)!.year);
-    assert(years.some((y) => Number(y) === e.year || (Number(y) > e.year && e.line.includes(`journal version ${y}`) || e.line.includes(`Journal version ${y}`))), `${e.title}: no source with year ${e.year}`);
+    assert(years.some((y) => Number(y) === e.year || (Number(y) > e.year && (e.line.includes(`journal version ${y}`) || e.line.includes(`Journal version ${y}`)))), `${e.title}: no source with year ${e.year}`);
   }
 });
