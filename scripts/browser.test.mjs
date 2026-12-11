@@ -210,6 +210,40 @@ for (const width of widths) {
   }));
 }
 
+for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`map view counts ${width}px ${colorScheme}`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
+  await page.emulateMedia({ colorScheme });
+  const search = page.getByRole('searchbox', { name: 'Search stops' });
+  const math = page.locator('.chips [data-region="math"]');
+  await math.press('Enter');
+  assert.equal(await math.getAttribute('aria-pressed'), 'true');
+  await page.locator('[name="view"][value="region"]').focus();
+  await page.keyboard.press('ArrowRight');
+  assert(await page.locator('[name="view"][value="line"]').isChecked());
+  await search.fill('Grover');
+  const entries = page.locator('.track:visible li:visible');
+  const ids = await entries.evaluateAll(es => es.map(e => e.dataset.stop));
+  assert(ids.length > 0);
+  const unique = new Set(ids).size;
+  const total = await page.locator('.tile').count();
+  assert.equal(await page.locator('#found').innerText(), `${unique} of ${total} stops (${ids.length} line entries)`);
+  assert.equal(await page.locator('.empty').isVisible(), false);
+  await search.fill('definitely-not-a-quantum-stop-63');
+  assert.equal(await entries.count(), 0);
+  assert.equal(await page.locator('.empty').isVisible(), true);
+  assert.match(await page.locator('#found').innerText(), /^0 of /);
+  await search.fill('');
+  assert.equal(await page.locator('.empty').isVisible(), false);
+  await page.locator('[name="view"][value="line"]').focus();
+  await page.keyboard.press('ArrowLeft');
+  assert(await page.locator('[name="view"][value="region"]').isChecked());
+  assert.equal(await math.getAttribute('aria-pressed'), 'true');
+  const visible = await page.locator('.tile:visible').count();
+  assert(visible > 0 && visible < total);
+  assert.equal(await page.locator('#found').innerText(), `${visible} of ${total} stops`);
+  await checkLayout(page);
+  await checkAxe(page, `map filtering ${width} ${colorScheme}`);
+}));
+
 for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`map control contrast ${width}px ${colorScheme}`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
   await page.emulateMedia({ colorScheme });
   const ratios = await page.evaluate(() => {
