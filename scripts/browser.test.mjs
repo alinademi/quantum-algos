@@ -13,7 +13,7 @@ const widths = [320, 390, 768, 1280];
 const levels = ['kid', 'student', 'engineer'];
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const routes = ['/', '/map/', '/words/', '/blog/', '/blog/why-learn-quantum-now/'];
-const lessons = ['binary', 'cnot', 'hadamard', 'measurement'];
+const lessons = ['binary', 'cnot', 'hadamard', 'measurement', 'private-capacity'];
 let preview, browser, origin;
 
 before(async () => {
@@ -49,8 +49,8 @@ after(async () => {
   }
 });
 
-async function visit(width, route, body) {
-  const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+async function visit(width, route, body, options = {}) {
+  const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce', ...options });
   page.setDefaultTimeout(10_000);
   const errors = [];
   page.on('pageerror', error => errors.push(String(error)));
@@ -61,7 +61,7 @@ async function visit(width, route, body) {
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('main').count(), 1, 'One main landmark');
     assert.equal(await page.locator('h1').count(), 1, 'One page title');
-    assert(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches));
+    assert.equal(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches), options.reducedMotion !== 'no-preference');
     await page.addScriptTag({ content: axe.source });
     await body(page);
     assert.deepEqual(errors, [], 'Browser errors');
@@ -181,7 +181,42 @@ async function measurementLab(page) {
   await tool.getByRole('button', { name: 'Clear', exact: true }).press('Enter');
   assert.equal(await tool.locator('[data-m]').innerText(), '0 of 0');
 }
-const labChecks = { binary: mathLab, cnot: gateLab, hadamard: hadamardLab, measurement: measurementLab };
+async function privateCapacityLab(page) {
+  // #481: a pulse can carry several independent optical modes, each a use.
+  const kid = await page.locator('[data-depth="kid"]').textContent();
+  assert.match(kid, /two independent light modes/);
+  assert.doesNotMatch(kid, /each sent pulse/);
+  const engineer = await page.locator('[data-depth="engineer"]').innerText();
+  assert.match(engineer, /bits per optical mode \(channel use\)/);
+  assert.match(engineer, /vacuum environment/);
+  assert.match(engineer, /unlimited authenticated public discussion/);
+  assert.match(engineer, /no energy constraint/);
+  const guess = page.locator('qce-guess');
+  for (const [choice, verdict] of [['3/4 bit/use', /^Not quite\./], ['1/2 bit/use', /^Right\./]]) {
+    await guess.getByRole('radio', { name: choice, exact: true }).focus();
+    await page.keyboard.press('Space');
+    await guess.getByRole('button', { name: 'Check my guess' }).press('Enter');
+    assert.match(await guess.getByRole('status').innerText(), verdict);
+  }
+  const lab = page.locator('qce-math-lab');
+  await page.waitForFunction(() => customElements.get('qce-math-lab'));
+  const input = lab.getByRole('combobox', { name: 'Erasure probability' });
+  for (const [i, e] of [0, .25, .5, .75, 1].entries()) {
+    await input.focus();
+    await page.keyboard.press('Home');
+    for (let j = 0; j < i; j++) await page.keyboard.press('ArrowDown');
+    assert.equal(await input.inputValue(), String(e));
+    await lab.getByRole('button', { name: 'Calculate' }).press('Enter');
+    const values = await lab.locator('[data-result] dd').allInnerTexts();
+    // Independently count Bob's and Eve's flagged successful positions.
+    const bob = 1 - e, eve = e, privateRate = Math.max(0, bob - eve);
+    assert.deepEqual(values.slice(1, 8).map(Number), [bob, eve, bob - eve, privateRate, privateRate, bob, bob]);
+    await page.waitForFunction(() => document.querySelector('qce-math-lab [data-announce]').textContent.includes('Unassisted private capacity'));
+  }
+  await lab.getByRole('button', { name: 'Reset' }).press('Enter');
+  assert.equal(await input.inputValue(), '0.25');
+}
+const labChecks = { binary: mathLab, cnot: gateLab, hadamard: hadamardLab, measurement: measurementLab, 'private-capacity': privateCapacityLab };
 
 for (const width of widths) {
   for (const route of routes) test(`${width}px ${route}`, { timeout: 180_000 }, () => visit(width, route, async page => {
@@ -209,3 +244,183 @@ for (const width of widths) {
     await checkAxe(page, `${width}px ${lesson} after lab interaction`);
   }));
 }
+
+for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`double slit pause ${width}px ${colorScheme}`, { timeout: 180_000 }, async () => {
+  await visit(width, '/', async page => {
+    const tool = page.locator('qce-double-slit');
+    const count = () => tool.locator('[data-n]').evaluate(e => Number(e.textContent.replaceAll(',', '')));
+    await tool.locator('canvas').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => Number(document.querySelector('qce-double-slit [data-n]').textContent.replaceAll(',', '')) > 0);
+    await tool.getByRole('button', { name: 'Pause sampling' }).press('Enter');
+    const paused = await count();
+    assert(paused > 0 && paused < 9000);
+    await tool.locator('canvas').scrollIntoViewIfNeeded();
+    await delay(5200);
+    assert.equal(await count(), paused, 'No sampling while paused, even on screen');
+    await tool.getByRole('button', { name: 'Resume sampling' }).press('Enter');
+    await tool.locator('canvas').scrollIntoViewIfNeeded();
+    await page.waitForFunction(n => Number(document.querySelector('qce-double-slit [data-n]').textContent.replaceAll(',', '')) > n, paused);
+    await checkLayout(page);
+    await checkAxe(page, `double slit pause ${width} ${colorScheme}`);
+  }, { reducedMotion: 'no-preference', colorScheme });
+  await visit(width, '/', async page => {
+    const tool = page.locator('qce-double-slit');
+    await tool.locator('canvas').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('qce-double-slit [data-n]').textContent === '9,000');
+    await tool.getByRole('button', { name: 'Sample 1,000 more' }).press('Enter');
+    await tool.locator('canvas').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('qce-double-slit [data-n]').textContent === '10,000');
+    await checkLayout(page);
+  }, { colorScheme });
+});
+
+for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`double slit lesson pause ${width}px ${colorScheme}`, { timeout: 180_000 }, async () => {
+  const route = '/learn/double-slit/';
+  await visit(width, route, async page => {
+    await checkLevels(page, width, 'double-slit');
+    const tool = page.locator('qce-double-slit');
+    const canvas = tool.locator('canvas');
+    const count = () => tool.locator('[data-n]').evaluate(e => Number(e.textContent.replaceAll(',', '')));
+    const pause = tool.locator('[data-pause]');
+    const mark = tool.getByRole('switch', { name: 'Mark which slit' });
+    const slider = tool.getByRole('slider', { name: 'Slit spacing' });
+    await canvas.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => Number(document.querySelector('qce-double-slit [data-n]').textContent.replaceAll(',', '')) > 0);
+    await pause.press('Enter');
+    assert.equal(await pause.innerText(), 'Resume sampling');
+    const focused = await pause.evaluate(el => ({ focus: el === document.activeElement, style: getComputedStyle(el).outlineStyle, width: parseFloat(getComputedStyle(el).outlineWidth) }));
+    assert(focused.focus && focused.style !== 'none' && focused.width > 0, 'Pause button has visible keyboard focus');
+    await canvas.scrollIntoViewIfNeeded();
+    const paused = await count();
+    const pixels = await canvas.evaluate(el => el.toDataURL());
+    await delay(5200);
+    assert.equal(await count(), paused, 'Lesson sampling stays paused');
+    assert.equal(await canvas.evaluate(el => el.toDataURL()), pixels, 'Lesson canvas stays frozen');
+    await mark.press('Space');
+    assert(await mark.isChecked());
+    assert.equal(await count(), 0);
+    const spacing = await slider.inputValue();
+    await slider.press('ArrowRight');
+    assert.notEqual(await slider.inputValue(), spacing);
+    assert.equal(await pause.innerText(), 'Resume sampling');
+    await tool.getByRole('button', { name: 'Sample 1,000 more' }).press('Enter');
+    await canvas.scrollIntoViewIfNeeded();
+    await delay(800);
+    assert.equal(await count(), 0, 'Marker, spacing and manual queue preserve pause');
+    await pause.press('Enter');
+    await canvas.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => Number(document.querySelector('qce-double-slit [data-n]').textContent.replaceAll(',', '')) > 0);
+    await checkLayout(page);
+    await checkAxe(page, `double slit lesson pause ${width} ${colorScheme}`);
+  }, { reducedMotion: 'no-preference', colorScheme });
+  await visit(width, route, async page => {
+    const tool = page.locator('qce-double-slit');
+    await tool.locator('canvas').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('qce-double-slit [data-n]').textContent === '5,000');
+    await tool.getByRole('button', { name: 'Sample 1,000 more' }).press('Enter');
+    await tool.locator('canvas').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('qce-double-slit [data-n]').textContent === '6,000');
+    await checkLayout(page);
+  }, { colorScheme });
+});
+
+for (const width of widths) for (const colorScheme of ['light', 'dark']) for (const route of [...routes, '/learn/double-slit/']) test(`enlarged text ${width}px ${colorScheme} ${route}`, { timeout: 180_000 }, () => visit(width, route, async page => {
+  await page.emulateMedia({ colorScheme });
+  await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+  await page.evaluate(() => document.fonts.ready);
+  await checkLayout(page);
+  if (route === '/map/') {
+    await page.locator('[name="view"][value="region"]').focus();
+    await page.keyboard.press('ArrowRight');
+    assert(await page.locator('[name="view"][value="line"]').isChecked());
+    await checkLayout(page);
+    await page.getByRole('searchbox', { name: 'Search stops' }).fill('Grover');
+    await checkLayout(page);
+  }
+  await checkAxe(page, `enlarged text ${width} ${colorScheme} ${route}`);
+}));
+
+// Short values (readouts, counts, tool labels, table headers) must not split mid-token at default text size.
+// Cases are pages where a body-wide overflow-wrap: anywhere once split them.
+const atomic = '.tool output, .tool .val, .tool label, .doto, .count, main th';
+const atomicCases = [
+  ['/learn/entanglement-entropy/', 1280], ['/learn/entanglement-entropy/', 390], ['/learn/entanglement-entropy/', 320],
+  ['/learn/state-discrimination/', 320], ['/learn/mixed-states/', 320], ['/learn/entanglement/', 390],
+  ['/learn/interference/', 320], ['/learn/mach-zehnder/', 320], ['/map/', 320], ['/map/', 390],
+  ['/learn/no-cloning/', 320], ['/learn/postulates/', 320], ['/learn/ghz-paradox/', 320], ['/learn/partial-measurement/', 320],
+];
+for (const [route, width] of atomicCases) test(`default text keeps short values whole ${width}px ${route}`, { timeout: 180_000 }, () => visit(width, route, async page => {
+  const els = page.locator(atomic);
+  assert(await els.count() > 0, `No short values matched on ${route}`);
+  const split = await els.evaluateAll(list => list.flatMap(el => {
+    const out = [];
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walker.nextNode());) for (const m of n.data.matchAll(/\S+/g)) {
+      const r = document.createRange();
+      r.setStart(n, m.index);
+      r.setEnd(n, m.index + m[0].length);
+      if (new Set([...r.getClientRects()].filter(b => b.width > 0).map(b => Math.round(b.top))).size > 1) out.push(m[0]);
+    }
+    return out;
+  }));
+  assert.deepEqual(split, [], `Split short values on ${route}`);
+  await checkLayout(page);
+}));
+
+for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`map view counts ${width}px ${colorScheme}`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
+  await page.emulateMedia({ colorScheme });
+  const search = page.getByRole('searchbox', { name: 'Search stops' });
+  const math = page.locator('.chips [data-region="math"]');
+  await math.press('Enter');
+  assert.equal(await math.getAttribute('aria-pressed'), 'true');
+  await page.locator('[name="view"][value="region"]').focus();
+  await page.keyboard.press('ArrowRight');
+  assert(await page.locator('[name="view"][value="line"]').isChecked());
+  await search.fill('Grover');
+  const entries = page.locator('.track:visible li:visible');
+  const ids = await entries.evaluateAll(es => es.map(e => e.dataset.stop));
+  assert(ids.length > 0);
+  const unique = new Set(ids).size;
+  const total = await page.locator('.tile').count();
+  assert.equal(await page.locator('#found').innerText(), `${unique} of ${total} stops (${ids.length} line entries)`);
+  assert.equal(await page.locator('.empty').isVisible(), false);
+  await search.fill('definitely-not-a-quantum-stop-63');
+  assert.equal(await entries.count(), 0);
+  assert.equal(await page.locator('.empty').isVisible(), true);
+  assert.match(await page.locator('#found').innerText(), /^0 of /);
+  await search.fill('');
+  assert.equal(await page.locator('.empty').isVisible(), false);
+  await page.locator('[name="view"][value="line"]').focus();
+  await page.keyboard.press('ArrowLeft');
+  assert(await page.locator('[name="view"][value="region"]').isChecked());
+  assert.equal(await math.getAttribute('aria-pressed'), 'true');
+  const visible = await page.locator('.tile:visible').count();
+  assert(visible > 0 && visible < total);
+  assert.equal(await page.locator('#found').innerText(), `${visible} of ${total} stops`);
+  await checkLayout(page);
+  await checkAxe(page, `map filtering ${width} ${colorScheme}`);
+}));
+
+for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`map control contrast ${width}px ${colorScheme}`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
+  await page.emulateMedia({ colorScheme });
+  const ratios = await page.evaluate(() => {
+    const luminance = rgb => {
+      const v = rgb.match(/[\d.]+/g).slice(0, 3).map(Number).map(x => x / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4);
+      return .2126*v[0] + .7152*v[1] + .0722*v[2];
+    };
+    const ratio = (a,b) => (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+    const plate = luminance(getComputedStyle(document.querySelector('.finder')).backgroundColor);
+    return [...document.querySelectorAll('#q, #line-pick, .view div, .chips button')].map(el => {
+      const s = getComputedStyle(el);
+      return { name: el.id || el.textContent.trim(), ratio: ratio(luminance(s.borderTopColor), plate) };
+    });
+  });
+  assert(ratios.length > 3);
+  for (const entry of ratios) assert(entry.ratio >= 3, JSON.stringify(entry));
+  console.log(colorScheme, width, 'minimum boundary contrast', Math.min(...ratios.map(x => x.ratio)));
+  const search = page.locator('#q');
+  await search.focus();
+  assert.equal(await search.evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
+  await checkLayout(page);
+  await checkAxe(page, `map contrast ${width} ${colorScheme}`);
+}));
