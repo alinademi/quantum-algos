@@ -13,7 +13,7 @@ bbbv:[v=>{let N=+v.N,T=+v.t,s=Array(N).fill(1/Math.sqrt(N)),a=s.slice();for(let 
 forrelation:[v=>{let n=+v.n;let a=[1,1,1,-1];for(let k=2;k<n;k+=2)a=a.flatMap(x=>[x,x,x,-x]);let b=a.map((x,i)=>v.g==='orthogonal'&&i>=a.length/2?-x:x),h=a.slice();for(let step=1;step<a.length;step*=2)for(let i=0;i<a.length;i+=2*step)for(let j=i;j<i+step;j++){let x=h[j],y=h[j+step];h[j]=(x+y)/Math.SQRT2;h[j+step]=(x-y)/Math.SQRT2}let phi=h.reduce((x,y,i)=>x+y*b[i],0)/a.length;return [['Forrelation',phi],['Zero probability',phi**2],['Promise side',v.g==='aligned'?'High':'Near zero']]},'1'],
 'model-equivalence':[v=>{let a=+v.a,m=+v.m;let p=(1+Math.sin(2*a*Math.PI/180))/2;return [['Branch probability',.5],['Raw zero probability',m?1-p:p],['Corrected zero probability',p],['Correction',m?'X':'I']]},'1'],
 'bqp-complete':[v=>{let p={0:0,60:1/4,90:1/2,120:3/4,180:1}[v.theta];return [['Acceptance probability',p],['Promise',p>=2/3?'Yes':p<=1/3?'No':'Outside promise']]},'Yes'],
-dqc1:[v=>{let d=2**+v.n,[re,im]=({0:[1,0],90:[0,1],180:[-1,0],270:[0,-1]})[v.phase],r=(d-1+re)/d,i=im/d;return [['Real trace',r],['Imaginary trace',i],['X plus probability',(1+r)/2],['Y plus probability',(1+i)/2]]},'0.75'],
+dqc1:[v=>{let d=2**+v.n,[re,im]=({0:[1,0],90:[0,1],180:[-1,0],270:[0,-1]})[v.phase],r=(d-1+re)/d,i=im/d;return [['Real normalized trace',r],['Imaginary normalized trace',i],['X plus probability',(1+r)/2],['Y plus probability',(1+i)/2]]},'0.75'],
 qma:[v=>{let yes=v.instance==='yes',p=yes?({bell:1,minus:0,zero:.5,one:0})[v.w]:0;return [['Acceptance probability',p],['Maximum over witnesses',yes?1:0],['Passes completeness threshold',p>=2/3?'Yes':'No']]},'Yes']
 };
 let total=0,invalid=0;
