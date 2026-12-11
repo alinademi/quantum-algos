@@ -288,3 +288,77 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`d
     await checkLayout(page);
   }, { colorScheme });
 });
+
+for (const width of widths) for (const colorScheme of ['light', 'dark']) for (const route of routes) test(`enlarged text ${width}px ${colorScheme} ${route}`, { timeout: 180_000 }, () => visit(width, route, async page => {
+  await page.emulateMedia({ colorScheme });
+  await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+  await page.evaluate(() => document.fonts.ready);
+  await checkLayout(page);
+  if (route === '/map/') {
+    await page.locator('[name="view"][value="region"]').focus();
+    await page.keyboard.press('ArrowRight');
+    assert(await page.locator('[name="view"][value="line"]').isChecked());
+    await checkLayout(page);
+    await page.getByRole('searchbox', { name: 'Search stops' }).fill('Grover');
+    await checkLayout(page);
+  }
+  await checkAxe(page, `enlarged text ${width} ${colorScheme} ${route}`);
+}));
+
+for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`map view counts ${width}px ${colorScheme}`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
+  await page.emulateMedia({ colorScheme });
+  const search = page.getByRole('searchbox', { name: 'Search stops' });
+  const math = page.locator('.chips [data-region="math"]');
+  await math.press('Enter');
+  assert.equal(await math.getAttribute('aria-pressed'), 'true');
+  await page.locator('[name="view"][value="region"]').focus();
+  await page.keyboard.press('ArrowRight');
+  assert(await page.locator('[name="view"][value="line"]').isChecked());
+  await search.fill('Grover');
+  const entries = page.locator('.track:visible li:visible');
+  const ids = await entries.evaluateAll(es => es.map(e => e.dataset.stop));
+  assert(ids.length > 0);
+  const unique = new Set(ids).size;
+  const total = await page.locator('.tile').count();
+  assert.equal(await page.locator('#found').innerText(), `${unique} of ${total} stops (${ids.length} line entries)`);
+  assert.equal(await page.locator('.empty').isVisible(), false);
+  await search.fill('definitely-not-a-quantum-stop-63');
+  assert.equal(await entries.count(), 0);
+  assert.equal(await page.locator('.empty').isVisible(), true);
+  assert.match(await page.locator('#found').innerText(), /^0 of /);
+  await search.fill('');
+  assert.equal(await page.locator('.empty').isVisible(), false);
+  await page.locator('[name="view"][value="line"]').focus();
+  await page.keyboard.press('ArrowLeft');
+  assert(await page.locator('[name="view"][value="region"]').isChecked());
+  assert.equal(await math.getAttribute('aria-pressed'), 'true');
+  const visible = await page.locator('.tile:visible').count();
+  assert(visible > 0 && visible < total);
+  assert.equal(await page.locator('#found').innerText(), `${visible} of ${total} stops`);
+  await checkLayout(page);
+  await checkAxe(page, `map filtering ${width} ${colorScheme}`);
+}));
+
+for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`map control contrast ${width}px ${colorScheme}`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
+  await page.emulateMedia({ colorScheme });
+  const ratios = await page.evaluate(() => {
+    const luminance = rgb => {
+      const v = rgb.match(/[\d.]+/g).slice(0, 3).map(Number).map(x => x / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4);
+      return .2126*v[0] + .7152*v[1] + .0722*v[2];
+    };
+    const ratio = (a,b) => (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+    const plate = luminance(getComputedStyle(document.querySelector('.finder')).backgroundColor);
+    return [...document.querySelectorAll('#q, #line-pick, .view div, .chips button')].map(el => {
+      const s = getComputedStyle(el);
+      return { name: el.id || el.textContent.trim(), ratio: ratio(luminance(s.borderTopColor), plate) };
+    });
+  });
+  assert(ratios.length > 3);
+  for (const entry of ratios) assert(entry.ratio >= 3, JSON.stringify(entry));
+  console.log(colorScheme, width, 'minimum boundary contrast', Math.min(...ratios.map(x => x.ratio)));
+  const search = page.locator('#q');
+  await search.focus();
+  assert.equal(await search.evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
+  await checkLayout(page);
+  await checkAxe(page, `map contrast ${width} ${colorScheme}`);
+}));
