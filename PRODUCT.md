@@ -14,7 +14,7 @@ Curious beginners up to developers, learning quantum computing on their own, on 
 
 ## Product Purpose
 
-Quantum Computing Era teaches quantum computing from A to Z: principles, algorithms and terms. Success: a visitor understands a concept by playing with it, then moves to the next stop.
+Quantum Computing Central teaches quantum computing from A to Z: principles, algorithms and terms. Success: a visitor understands a concept by playing with it, then moves to the next stop.
 
 ## Positioning
 
@@ -54,7 +54,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Brand Commitments
 
-- Name: Quantum Computing Era.
+- Name: Quantum Computing Central.
 - Voice: plain, short, small words. No em dashes.
 
 ## Evidence on Hand
