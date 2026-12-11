@@ -38,3 +38,43 @@ Checked 2026-12-04. Versions/locations below are actual body evidence, not abstr
 - Scoped reader links: [batch link log](https://github.com/alinademi/quantum-algos/blob/issue-414-audit-batch-18/docs/audits/batch-18-link-results.txt); 38/42 GET 200, four IBM course URLs returned 403 via curl but their body was accessible via public web retrieval; global reader-access [#9](https://github.com/alinademi/quantum-algos/issues/9) and canonical registry replay [#7](https://github.com/alinademi/quantum-algos/issues/7) remain separate. No uninterrupted full reference command completion observed at report time. Neither status nor body access is a scientific proof.
 
 **Disposition:** Ideal circuit, complex corrections, no-signalling and resources verified. No new science defect; reader-access and manual gates separate. Audit evidence ready for independent review; no unconditional lesson PASS, no self-approval. The native/manual gate and global registry checks remain open.
+
+## Follow-up, 2026-12-11 (Claude, #75)
+
+Base: `main` at `28fde4af7bed548eccb8465dd353f9dc0f5ca255`, merged into this branch. The original ledger above stays as written against pinned `5d178f41`. Its batch checker, browser and link-log links point at the moving `issue-414-audit-batch-18` branch; read them at its head [`0c98c00a049756a4c2ae3dffe1998db48ff5931d`](https://github.com/alinademi/quantum-algos/tree/0c98c00a049756a4c2ae3dffe1998db48ff5931d/docs/audits) ([checker](https://github.com/alinademi/quantum-algos/blob/0c98c00a049756a4c2ae3dffe1998db48ff5931d/docs/audits/batch-18-check.mjs), [browser results](https://github.com/alinademi/quantum-algos/blob/0c98c00a049756a4c2ae3dffe1998db48ff5931d/docs/audits/batch-18-browser-results.jsonl), [link log](https://github.com/alinademi/quantum-algos/blob/0c98c00a049756a4c2ae3dffe1998db48ff5931d/docs/audits/batch-18-link-results.txt), [12-06 source JSON](https://github.com/alinademi/quantum-algos/blob/0c98c00a049756a4c2ae3dffe1998db48ff5931d/docs/audits/batch-18-sources-followup-2026-12-06.json)).
+
+**Repairs merged: none touching this stop.** `git log 5d178f41..28fde4af` on `teleportation.mdx`, `teleportation.ts` and `teleportation.test.ts` is empty; the three files are byte-identical to `main`. The review's science check (each outcome 1/4, Bob branch X^b Z^a|ψ⟩/2, inverse Z^a X^b, Pauli average I/2) found no defect, and none is found here.
+
+**Re-verified on the candidate (current lesson lines, same as pinned).** Independent pure-Python script with explicit 8-dimensional kets (q0 leftmost, CNOT q0→q1 then H on q0, Kronecker products), not the sim: 26 inputs (|0⟩, |1⟩, |+⟩, |−⟩, |+i⟩, (3|0⟩+4i|1⟩)/5 and 20 random complex unit kets) × 4 outcomes, max deviation 3.9e-16.
+
+| Ledger row | Current text and lines | Status | Check |
+|---|---|---|---|
+| 01, 06 | `mdx:3`, `mdx:6`, `mdx:20`, `mdx:34`, `mdx:54-60`: one ebit + two classical bits, consumes the pair, no copy, Bob's state I/2 before the bits for every input | PROVEN | Unread Bob state = (1/4)Σ X^bZ^a ρ (X^bZ^a)† computed for all 26 inputs: I/2 within 4e-16. Z average removes off-diagonals; X average equalizes the diagonal. Alice's outcomes uniform and input-independent (next row). |
+| 02, 03 | `mdx:28-30`, `mdx:40-50`: each outcome 1/4; branch X^bZ^a\|ψ⟩; inverse Z^aX^b; lab Z then X gives (−1)^{ab}\|ψ⟩ | PROVEN | Every branch slice equals X^bZ^a\|ψ⟩/2 (norm² exactly 1/4); Z^aX^b restores \|ψ⟩ exactly; X^bZ^a gives (−1)^{ab}\|ψ⟩, from XZ = −ZX. |
+| 04 | `mdx:32`: \|0⟩, outcome 11 → \|1⟩ → −\|1⟩ → −\|0⟩; `mdx:52`: (3\|0⟩+4i\|1⟩)/5, ab = 11 → (−4i\|0⟩+3\|1⟩)/5 → −\|ψ⟩, F = 1 | PROVEN | Script: branch 11 = (−0.8i, 0.6); corrected (−0.6, −0.8i) = −ψ; F = \|⟨ψ\|φ⟩\|² = 1.0. \|0⟩ branch 11 = (0, 1) → (−1, 0). |
+| 05 | `mdx:52`: correction is the identity channel, keeps correlations with another system | PROVEN | Input q0 maximally entangled with a reference R: after each outcome and Z^aX^b on q2, the R–q2 ket equals the original R–q0 ket (deviation 1.1e-16). |
+| 07 | `mdx:62`: Bouwmeester 1997 conditioned on one Bell outcome; Bennett 1993 Eq. (5) singlet derivation; Watrous Protocol/Analysis for the Φ+ circuit | SOURCE-VERIFIED | Bouwmeester PDF p. 2 (printed p. 576): coincidence in f1 and f2 identifies \|ψ−⟩12, "only one of four" Bell states, 25%. Bennett PDF p. 2 (printed p. 1896): Bell operator basis, Eq. (5), each outcome probability 1/4, Bob's states Eq. (6) related by 180° rotations about z, x, y. IBM page `#protocol` section: CNOT (Q control, A target), H on Q, measure, classical X and Z corrections. de Wolf v6 §1.5 PDF pp. 22–23: same Φ+ circuit, Bob's ab = 11 state α0\|1⟩−α1\|0⟩ = XZ\|ψ⟩, entanglement preserved. |
+| 08 | `mdx:66` Lab "Exact simulation", notShown; Guess "equally likely" | PROVEN | Lab enumerates ideal branches, no shots; focused tests 3/3. Branch probabilities 1/4 each (above). |
+
+**IBM reader link now opens.** The 12-06 fetch got HTTP 403 for the IBM teleportation page. On 2026-12-11 the same URL returned HTTP 200 (1,021,309 bytes), page title "Quantum teleportation | IBM Quantum Learning", with element ids `protocol` and `analysis` present and the Protocol text above. This clears the transport item for this stop; the full registry replay is still #548/#9.
+
+**Originals.** Both originals are readable free and logged out at the registry URLs (publisher scans on university course pages; not committed here): Bennett et al. 1993 at UMass and Bouwmeester et al. 1997 at ETH. No owner-rule gap.
+
+**Source manifest (scoped).** Fetched logged out on 2026-12-11 with `curl -sSL`, default client, no cookies. Bodies kept outside Git; re-fetch from the URL. Text read with macOS PDFKit. Every PDF hash equals the 12-06 JSON.
+
+| Key | URL opened | Version | HTTP, bytes | SHA-256 | Identity | Locations checked |
+|---|---|---|---|---|---|---|
+| bennett-1993-teleportation (lesson link, pick) | https://people.umass.edu/~bvs/teleportation_paper.pdf | PRL 70, 1895 (1993) scan, 5 pp. | 200, 367054 | `09906b2d1df08b89f60049f679d5e5c5929cfaac85b319e3b0a6b5c84942951b` | Title and authors on PDF p. 1 | PDF p. 2 (printed 1896): Bell basis, Eq. (5), probability 1/4, Eq. (6) |
+| bouwmeester-1997-teleportation (lesson link) | https://qudev.phys.ethz.ch/static/website-2008-2015/content/courses/QSIT11/pdfs/Bouwmeester1997.pdf | Nature 390, 575 (1997) scan, 5 pp. | 200, 334326 | `f30f940c5f395b0d4d6b067fe4dd0a4c2a3af5a6b73491c239c27186a0449ebd` | Title "Experimental quantum teleportation", authors, PDF p. 1 | PDF p. 2 (printed 576): \|ψ−⟩12 coincidence, one of four Bell states, 25% |
+| watrous-2025-understanding (pick) | https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation | Live page 2026-12-11 | 200, 1021309 | `1b4aedfb6166bfe0c5dc6acd60430678bfac4b9f6551f009e263a1a4dfa289d5` (live HTML, changes) | Title "Quantum teleportation \| IBM Quantum Learning" | ids `protocol`, `analysis`; Protocol section text |
+| dewolf-notes (pick) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf | arXiv:1907.09415v6, 27 Aug 2026 | 200, 1432933 | `b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1` | Version line PDF p. 1 | §1.5 PDF pp. 22–23 |
+
+**Checks on this candidate.** `python3 scripts/check-ref.py docs/references.md --offline`: 929 sources, 1733 lesson links, 0 problems. `python3 -B scripts/check_audit_evidence.py`: exit 0. `node --test src/lib/sims/teleportation.test.ts`: 3/3 pass. Lesson, sim and tests are byte-identical to `main` `28fde4af`, so no new build or browser run here; the 12-06 functional browser run (4 widths) on the batch is in the pinned evidence above.
+
+**Not run or still open.**
+
+- Full registry `--links` replay: blocked on #548 (on `main` it stalls, exit 124), then #9.
+- Native screen reader and manual contrast: not run; batch issue #502 (AGENTS.md, Done means, #547).
+- Shared site shell contrast: #350, outside this stop.
+- Branch CI on this exact candidate must be green before merge.
+- coverage.json stays `queued` until an independent PASS.
