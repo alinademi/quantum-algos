@@ -6,7 +6,7 @@
 //   I_c(N ⊗ A_e, rho_AC) = (1/2) [I(X;B) − I(X;E)] for an ensemble {p_x, rho_x} and the matching purified input rho_AC,
 //   and the bound Q(N_H ⊗ A_e) >= I_c > 0.01 (PDF p. 16) for the ensemble rho_x = |x><x| ⊗ I/2.
 //   Hastings, Nature Physics 5, 255 (2009), arXiv:0809.3972: a different effect, a random construction of a channel pair
-//   that breaks additivity of minimum output entropy, and so of the classical capacity (via Shor 2004). It is not computed here.
+//   that breaks additivity of minimum output entropy, and so of the maximum single-use Holevo quantity (via Shor 2004). It is not computed here.
 // A NOTE ON ONE SIGN. N_H is the channel whose Choi state is the PPT state of Horodecki, Pankowski, Horodecki and
 //   Horodecki (IEEE Trans. Inf. Theory 54, 2621 (2008), arXiv:quant-ph/0506203, eq. 15), so M1 = (1/2) diag(√(2−√2),
 //   −√(2+√2)). The arXiv v2 supporting material of Smith and Yard prints no minus sign. With a plus sign the Kraus set is
@@ -171,7 +171,7 @@ export const mathLab: MathLab = {
 };
 
 const choices = [
-  'Nothing: zero plus zero is zero, as for classical capacity',
+  'Nothing: zero plus zero is zero, as for independent classical stochastic channels',
   'A small positive rate',
   'Close to one qubit per use',
 ] as const;
@@ -180,5 +180,5 @@ export const guess = makeGuess({
   question: 'The private Horodecki channel N_H cannot send any qubits, however it is used. Neither can the 50% erasure channel A_e. What can they send used side by side as one channel?',
   choices,
   answer: together > 0.5 ? 2 : together > 1e-9 ? 1 : 0,
-  why: 'Choose "Both together". The coherent information is about 0.0107 bit, above 0, so qubits can be sent at a positive rate (at least the unrounded coherent information). Each channel alone gives 0 or less. Capacities do not simply add.',
+  why: 'Choose "Both together". The coherent information is about 0.0107 bit, above 0, so qubits can be sent at a positive rate (at least the unrounded coherent information). Each channel alone gives 0 or less. Quantum capacities do not simply add.',
 });
