@@ -1867,9 +1867,9 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | position-verification | buhrman-2014-position | Full paper: position-based quantum cryptography | https://arxiv.org/abs/1009.2490v4 |
 | digital-signatures | pirandola-2020-advances | Section XV, Quantum Digital Signatures | https://arxiv.org/abs/1906.01645v1 |
 | digital-signatures | amiri-2016-signatures | Full paper: secure quantum signatures with insecure channels | https://arxiv.org/abs/1507.02975v2 |
-| blind-qc | fitzsimons-2017-private | Full paper: introduction to blind quantum computing | https://arxiv.org/abs/1611.10107v1 |
+| blind-qc | fitzsimons-2017-private | Sections II and III: security and UBQC, pp. 2–3 and 6–8 | https://arxiv.org/abs/1611.10107v1 |
 | blind-qc | broadbent-2015-beyond | Section 3.5, Delegated Quantum Computation | https://arxiv.org/abs/1510.06120v2 |
-| blind-qc | broadbent-2009-blind | Full paper: universal blind quantum computation | https://arxiv.org/abs/0807.4154v3 |
+| blind-qc | broadbent-2009-blind | Protocols 1–3, Theorems 1–3 and Appendix B: universality and blindness | https://arxiv.org/abs/0807.4154v3 |
 | fingerprinting | dewolf-notes | Section 16.6, Example 4: Quantum fingerprinting | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=151 |
 | fingerprinting | buhrman-2001-fingerprinting | Full paper: quantum fingerprinting | https://arxiv.org/abs/quant-ph/0102001v1 |
 | rsa | aaronson-2018-qclec | Section 19.1, RSA Encryption | https://www.scottaaronson.com/qclec.pdf#page=151 |
