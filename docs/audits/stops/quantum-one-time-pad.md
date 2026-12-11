@@ -61,9 +61,9 @@ Base: `main` at `28fde4af7bed548eccb8465dd353f9dc0f5ca255`, merged into this bra
 | Key | URL opened | Version | HTTP, bytes | SHA-256 | Identity | Locations checked |
 |---|---|---|---|---|---|---|
 | ambainis-2000-private (lesson link) | https://homepages.cwi.nl/~rdewolf/publ/qc/AMTW00.pdf | FOCS 2000 author copy, 7 pp. | 200, 127225 | `d9b9626de1c7f3d9396d9696ce15b5a47b9b1ee95c17ce613591d9ceb00412c9` | Title "Private Quantum Channels", four authors, PDF p. 1 | PDF p. 3 Theorem 4.1; PDF p. 5 Theorem 5.2 |
-| mosca-2000-private (pick, abs) | https://arxiv.org/abs/quant-ph/0003101 | quant-ph/0003101v2 | 200, 39121 | `18d58bca6aaa2ecf48047711f6049c8f96161e7b5eaeec2a1cef697d8ff97ff0` | Abstract page (metadata only) | — |
+| mosca-2000-private (pick, abs) | https://arxiv.org/abs/quant-ph/0003101 | quant-ph/0003101v2 | 200, 39121 | `18d58bca6aaa2ecf48047711f6049c8f96161e7b5eaeec2a1cef697d8ff97ff0` | Abstract page (metadata only) | n/a |
 | mosca-2000-private (body) | https://arxiv.org/pdf/quant-ph/0003101v2 | arXiv v2, 27 Mar 2000 | 200, 148494 | `af0b3211689e8f4a9d828fad63fcd6b7bbd388b7f21c34bc7e2a9fdfc5f14cbd` | arXiv id and title PDF p. 1 | PDF p. 1 abstract; p. 5 Theorems 4.1–4.3; p. 6 Theorems 5.1–5.2 |
-| boykin-2003-encryption (pick, abs) | https://arxiv.org/abs/quant-ph/0003059v2 | quant-ph/0003059v2 | 200, 40925 | `66c34aa2a256ec62fb63f3d3174b465d57f13f989f8c99dc8d0ed2fdbd72f705` | Abstract page (metadata only) | — |
+| boykin-2003-encryption (pick, abs) | https://arxiv.org/abs/quant-ph/0003059v2 | quant-ph/0003059v2 | 200, 40925 | `66c34aa2a256ec62fb63f3d3174b465d57f13f989f8c99dc8d0ed2fdbd72f705` | Abstract page (metadata only) | n/a |
 | boykin-2003-encryption (body) | https://arxiv.org/pdf/quant-ph/0003059v2 | arXiv v2, 21 Mar 2000 | 200, 134678 | `a09f5404f6a48f33d086c2909353ebfdb0f0106c23e1bd77c4b86766aab474b4` | Title "Optimal Encryption of Quantum Bits", PDF p. 1 | PDF p. 1 abstract (2n bits minimum) |
 | dewolf-notes (pick) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf | arXiv:1907.09415v6, 27 Aug 2026 | 200, 1432933 | `b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1` | Version line PDF p. 1 | Chapter 18 Exercise 5, PDF pp. 173–174 |
 
