@@ -2,5 +2,6 @@
 export const nav = [
   { href: '/map/', label: 'The Map' },
   { href: '/words/', label: 'Words' },
+  { href: '/timeline/', label: 'Timeline' },
   { href: '/blog/', label: 'Blog' },
 ];
