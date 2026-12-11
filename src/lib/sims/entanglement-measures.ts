@@ -26,7 +26,7 @@ export const mathLab:MathLab={
   controls:[
     {key:'family',label:'Two-qubit state family',initial:'white',options:[
       {value:'pure',label:'Pure Schmidt pair'},{value:'white',label:'Bell pair plus white noise'}]},
-    {key:'p',label:'Schmidt population or Bell fraction',initial:'0.25',options:weights},
+    {key:'p',label:'Schmidt population or Bell mixture weight',initial:'0.25',options:weights},
   ],
   run: v=>{
     const p=v.p==='third'?1/3:Number(v.p);
@@ -50,5 +50,5 @@ const answer=runMathLab(mathLab,defaults(mathLab)).find(r=>r.label==='Entangled?
 export const guess=makeGuess({
   question:'The starting Bell-plus-noise state has one bit of entropy in each half. Is it entangled?',
   choices,answer:choices.findIndex(x=>x===answer),
-  why:'At Bell fraction 1/4 the state is separable, even with one bit of local entropy. Increasing the Bell fraction past 1/3 makes the negativity and concurrence positive.',
+  why:'At Bell mixture weight 1/4 the state is separable, even with one bit of local entropy. Increasing the weight past 1/3 (target Bell fidelity past 1/2) makes the negativity and concurrence positive.',
 });

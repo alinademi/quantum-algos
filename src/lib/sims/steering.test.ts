@@ -114,7 +114,7 @@ test('steering detected by the test exactly when p > L/n; thresholds 1/sqrt2, 1/
   for (let i = 1; i < th.length; i++) assert.ok(th[i] < th[i - 1]);
 });
 
-test('CHSH with the best settings is 2 sqrt2 p (hand formula E = -p a.b), above 2 exactly when p > 1/sqrt2', () => {
+test('CHSH with the best nontrivial spin axes is 2 sqrt2 p (hand formula E = -p a.b), above 2 exactly when p > 1/sqrt2', () => {
   for (const pv of P_OPTIONS) {
     const p = parseP(pv), r = out({ p: pv, axes: '3' });
     // Alice z and x, Bob -(z + x)/sqrt2 and -(z - x)/sqrt2: each correlator is p/sqrt2 with sign (+, +, +, -) -> 2 sqrt2 p
@@ -122,7 +122,7 @@ test('CHSH with the best settings is 2 sqrt2 p (hand formula E = -p a.b), above 
     const a0 = [0, 0, 1], a1 = [1, 0, 0], b0 = [-Math.SQRT1_2, 0, -Math.SQRT1_2], b1 = [Math.SQRT1_2, 0, -Math.SQRT1_2];
     const S = -p * (dot(a0, b0) + dot(a0, b1) + dot(a1, b0) - dot(a1, b1));
     close(S, 2 * Math.SQRT2 * p);
-    close(num(r['CHSH value with the best settings (no settings do better for this state)']), S);
+    close(num(r['CHSH value with the best nontrivial spin axes']), S);
     assert.equal(r['CHSH above the local bound 2?'], S > 2 + 1e-9 ? 'yes' : 'no');
   }
 });
