@@ -38,3 +38,46 @@ Checked 2026-12-04. Versions/locations below are actual body evidence, not abstr
 - Scoped reader links: [batch link log](https://github.com/alinademi/quantum-algos/blob/issue-414-audit-batch-18/docs/audits/batch-18-link-results.txt); 38/42 GET 200, four IBM course URLs returned 403 via curl but their body was accessible via public web retrieval; global reader-access [#9](https://github.com/alinademi/quantum-algos/issues/9) and canonical registry replay [#7](https://github.com/alinademi/quantum-algos/issues/7) remain separate. No uninterrupted full reference command completion observed at report time. Neither status nor body access is a scientific proof.
 
 **Disposition:** Missing intended-angle restriction #503 and full independent graph/adaptive proof #505. The local mask and all lab settings pass; no claim of verified universal delegated computation. Audit evidence ready for independent review; no unconditional lesson PASS, no self-approval. The native/manual gate and global registry checks remain open.
+
+## Follow-up, 2026-12-11 (Claude, #78)
+
+Base: `main` at `28fde4af7bed548eccb8465dd353f9dc0f5ca255`, merged into this branch. The original ledger above stays as written against pinned `5d178f41`, including the FALSE row blind-qc-03 and the UNRESOLVED row blind-qc-05. Its batch-evidence links (`blob/issue-414-audit-batch-18/...`) move; read them at that branch head [`0c98c00a049756a4c2ae3dffe1998db48ff5931d`](https://github.com/alinademi/quantum-algos/tree/0c98c00a049756a4c2ae3dffe1998db48ff5931d/docs/audits). The 2026-12-06 #505 comment on #78 links proof commit `d011bdc9`; the final record is the one on `main` below.
+
+**Repairs merged.** These are the only commits to `blind-qc.mdx` since `5d178f41`; `blind-qc.ts` and `blind-qc.test.ts` did not change.
+
+- #503 (closed; `1c84342c76997a9c72a1100c08c8f7827fc2c2e0`, `2d6ab2f568b36c5f1407ca5a02e17e307ce37f39`, merge `a8a8f946e65c0d4b8ac4e8210d189e1cfd03ce48`; observer PASS on `a229339b`; [proofs/ubqc-angle-503.md](https://github.com/alinademi/quantum-algos/blob/28fde4af7bed548eccb8465dd353f9dc0f5ca255/docs/audits/proofs/ubqc-angle-503.md)): intended and corrected angles on the eight-angle grid; BFK link at PDF p. 5.
+- #505 (closed; `d011bdc96e735f96f760796983201a34be88a5d2`, `1ea74dc4a46558ac2a8afcea77fa4f8da7a7e2a6`, `f562d745e54d8febb44c60666c0631471b01bfb2`, merges `9c26379cce776fe07c09178e8e56b53e692e9d31` and `21c35f25c6d1272ea04fb8783717c47c4eb38414`; observer 505c PASS on `f562d745`; [proofs/ubqc-505](https://github.com/alinademi/quantum-algos/blob/28fde4af7bed548eccb8465dd353f9dc0f5ca255/docs/audits/proofs/ubqc-505/README.md) §§1–5 PROVEN): one-bit teleportation and Pauli frame, explicit brickwork tiles, honest adaptive correctness, malicious adaptive blindness, quantum input/output variants. Lesson: leakage is graph dimensions and public input/output mode (description, answer, kid, student), blindness is not verification, brickwork with H, T, CNOT, quantum-input phase order, Appendix B Theorem 8.
+
+Ledger rows now: blind-qc-03 FIXED by #503 (grid stated at `mdx:22`, `mdx:28`); blind-qc-05 PROVEN by #505 §§1–4 (BFK Theorems 1–3 also reported under the #526 exception); blind-qc-01 and -06 PROVEN by #505 §§4–5 and SOURCE-VERIFIED.
+
+**Re-verified on the candidate (current lesson lines).** Independent pure-Python script with explicit 2×2 and 4×4 matrices (not the sim, not the #503/#505 scripts); all checks pass.
+
+| Ledger row | Current text and lines | Status | Check |
+|---|---|---|---|
+| 03 (was FALSE) | `mdx:22` "intended angles and random rotations are multiples of 45° ... sign flips and half turns ... keep it on that grid"; `mdx:28` "φ′ = (−1)^s_X φ + πs_Z (modulo 2π) ... stays on it" | PROVEN | All 32 (φ, s_X, s_Z) give a grid angle. The original counterexample still holds off the grid: φ′ = π/8 and φ′ = 0 give disjoint δ supports. |
+| 02, 04, 07 | `mdx:22`, `mdx:28` δ = φ′+θ+πr, s ⊕ r, default 90+45+180 = 315 | PROVEN | For each of the 8 grid φ′: each δ has exactly two (θ, r) pairs, so p(δ) = 1/8, and the two conditional states are antipodal (off-diagonal sum 0), average I/2. Honest round, 50 random inputs and keys: the measured qubit holds P(θ)ψ; measuring at δ and flipping by r gives exactly the branch of measuring ψ at φ′, and that branch is X^t J(φ′)ψ/√2 with J(φ) = H P(−φ). |
+| 05 (tiles) | `mdx:28` "brickwork graph ... can implement H, T and CNOT by equatorial measurements and outcome-dependent Pauli corrections (so approximate universality)" | PROVEN | Tile U = CZ[J(α₄)J(α₃) ⊗ J(β₄)J(β₃)]CZ[J(α₂)J(α₁) ⊗ J(β₂)J(β₁)] with the #505 §2 angles equals I⊗I, H⊗I, T⊗I and CNOT up to global phase; every angle is on the grid. Density of ⟨H, T⟩ is the #505 §2 argument (not re-done numerically). |
+| 06 (quantum input) | `mdx:28` "prepare P(θ)X^a\|ψ⟩ ... φ′ = (−1)^a φ on the input measurement. This phase order is important." | PROVEN | 50 random inputs with a = 1: the branch equals the ideal branch at φ up to the tracked byproduct Z (J(−φ)X ∝ Z J(φ)). The reverse order X^a P(θ), which is how BFK Protocol 2 step 1 (PDF p. 10) reads, matches no Pauli frame in 23 of 50 random cases (all with θ ∉ {0, π}). So the lesson's order is the one that works with δ = φ′+θ+πr, as #505 §5 records. |
+| 01, 06 (leakage, not verification) | `mdx:2`, `mdx:3`, `mdx:5-6`, `mdx:16`, `mdx:22`, `mdx:28` | PROVEN (#505 §4) / SOURCE-VERIFIED | BFK Definition 2 and Theorem 3 (leaking at most (n, m)), PDF p. 8; Theorem 2 needs both parties to follow Protocol 1, PDF p. 7. Public input/output mode is the protocol choice (Protocols 1–3, PDF pp. 5, 10–11). |
+| link | `mdx:28` "BFK, section 2, Protocol 1 and Theorems 1–3" at `#page=5`; "Appendix B the universality proof for the brickwork state (Theorem 8)" | SOURCE-VERIFIED | Protocol 1 PDF pp. 5–6; Theorems 1–2 PDF p. 7; Theorem 3 PDF p. 8; Protocol 2 PDF p. 10; Theorem 8 PDF p. 19. |
+
+**Source manifest (scoped).** Fetched logged out on 2026-12-11 with `curl -sSL`, default client, no cookies. Bodies kept outside Git (arXiv non-exclusive licence); re-fetch from the URL. Text read with macOS PDFKit. All six responses are byte-identical to the #505 [sources.md](https://github.com/alinademi/quantum-algos/blob/28fde4af7bed548eccb8465dd353f9dc0f5ca255/docs/audits/proofs/ubqc-505/sources.md) record; the BFK PDF hash also equals the #503 record. No paywalled original is relied on.
+
+| Key | URL opened | Version | HTTP, bytes | SHA-256 | Identity | Locations checked |
+|---|---|---|---|---|---|---|
+| broadbent-2009-blind (lesson link, pick) | https://arxiv.org/pdf/0807.4154v3 | arXiv v3 (revised 2009-12-12) | 200, 305535 | `c0246cc6a5bf14e4a3b6fea86b6a43465ba15e57a0e6f6c1e7b20fcdc015bad6` | Title "Universal blind quantum computation" | Protocol 1 PDF pp. 5–6; Thms 1–2 p. 7; Def. 2, Thm 3 p. 8; Protocol 2 p. 10; Protocol 3 p. 11; Appendix B Thm 8 p. 19 |
+| broadbent-2009-blind (abs, pick URL) | https://arxiv.org/abs/0807.4154v3 | v3 | 200, 44059 | `0fa8733209895ac0cd57a976d7b0b78162c47048bb84e4a02902361c50f51019` | arXiv id | Metadata only |
+| fitzsimons-2017-private (pick) | https://arxiv.org/pdf/1611.10107v1 | arXiv v1 | 200, 2660639 | `1bfe4feee7095be08bcef39751862c3079918843cbaaf01fceb6f91aadb4f7b5` | arXiv id | Title PDF p. 1; §II Security PDF pp. 2–3; UBQC and Fig. 5 PDF pp. 6–8 |
+| fitzsimons-2017-private (abs) | https://arxiv.org/abs/1611.10107v1 | v1 | 200, 38729 | `902316a220c3de5ab0d3073810142cc29ec1d21c28a090e9200649ef5909446e` | arXiv id | Metadata only |
+| broadbent-2015-beyond (pick) | https://arxiv.org/pdf/1510.06120v2 | arXiv v2 | 200, 525495 | `b1f38c435e3414eb0dfef963fea7adbd0d614b400af0d9ec77448d942ea1a1f8` | arXiv id | Contents PDF p. 2; §3.5 Delegated Quantum Computation PDF p. 16 |
+| broadbent-2015-beyond (abs) | https://arxiv.org/abs/1510.06120v2 | v2 | 200, 40914 | `beefa50c8e19b59afdd1d5ec7a8876c29f0341b2fbbab91a051b8b70f74141a3` | arXiv id | Metadata only |
+
+**Checks on this candidate.** `python3 scripts/check-ref.py docs/references.md --offline`: 929 sources, 1733 lesson links, 0 problems. `python3 -B scripts/check_audit_evidence.py`: exit 0. `node --test src/lib/sims/blind-qc.test.ts`: 2/2 pass. Lesson, sim and tests are byte-identical to `main` `28fde4af`, so no new build or browser run here; #503 and #505 recorded 4-width browser checks on their lesson changes.
+
+**Not run or still open.**
+
+- Full registry `--links` replay: blocked on #548 (on `main` it stalls, exit 124), then #9.
+- Native screen reader and manual contrast: not run; batch issue #502 (AGENTS.md, Done means, #547).
+- Shared site shell contrast: #350, outside this stop.
+- Branch CI on this exact candidate must be green before merge.
+- coverage.json stays `queued` until an independent PASS.
