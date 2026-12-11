@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "id": "no-cloning-distinct-rays",
+      "version": 1,
+      "date": "2026-12-05",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "One deterministic quantum channel can perfectly clone a given set of distinct normalized pure-state rays only if they are pairwise orthogonal.",
+      "assumptions": [
+        "Finite-dimensional quantum mechanics; deterministic CPTP map with the same fixed auxiliary preparation, exact pure two-copy outputs. Global phases do not distinguish rays."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "c93452b387a4e657e5f469da622b9c4bbd4de7fa",
+        "path": "src/content/stops/no-cloning.mdx",
+        "start": 44,
+        "end": 44,
+        "sha256": "5946cc28494cda5286f554ff8072a551888efa41e2e5197c406539a4cac661db"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "c93452b387a4e657e5f469da622b9c4bbd4de7fa",
+          "path": "docs/audits/batch-04.md",
+          "start": 217,
+          "end": 219,
+          "sha256": "f1ddd747a6244d461a7f30f2bd5463f1a5b61b3a3f27f9350f912657babf054e"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "id": "no-cloning-universal",
+      "version": 1,
+      "date": "2026-12-05",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "No deterministic quantum channel perfectly clones every normalized pure state in finite dimension at least two.",
+      "assumptions": [
+        "Finite dimension at least two; exact deterministic cloning. The pair |0>, |+> is nonorthogonal."
+      ],
+      "depends_on": [
+        "no-cloning-distinct-rays"
+      ],
+      "claim": {
+        "revision": "c93452b387a4e657e5f469da622b9c4bbd4de7fa",
+        "path": "src/content/stops/no-cloning.mdx",
+        "start": 40,
+        "end": 44,
+        "sha256": "73f22267cf5ea6993d34a68c8aeed802d17384029eae0d3a0e19334147838869"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "c93452b387a4e657e5f469da622b9c4bbd4de7fa",
+          "path": "docs/audits/batch-04.md",
+          "start": 217,
+          "end": 219,
+          "sha256": "f1ddd747a6244d461a7f30f2bd5463f1a5b61b3a3f27f9350f912657babf054e"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "id": "bell-hensen-2015-chsh",
+      "version": 1,
+      "date": "2026-12-05",
+      "type": "experiment",
+      "status": "SOURCE-VERIFIED",
+      "statement": "Hensen et al. reported S = 2.42 ± 0.20 in 245 event-ready CHSH trials using electron spins separated by 1.3 km.",
+      "assumptions": [
+        "A reported statistical observation under the experiment's specified locality and measurement assumptions; not 245 attempted pairs or a mathematical proof of local realism's impossibility without assumptions."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "c93452b387a4e657e5f469da622b9c4bbd4de7fa",
+        "path": "docs/audits/batch-03.md",
+        "start": 585,
+        "end": 585,
+        "sha256": "a52d0bb7967aef32cf84aceae57e95056564eb2f98271a31c9d784d76e71f6b9"
+      },
+      "evidence": [
+        {
+          "role": "source-report",
+          "revision": "c93452b387a4e657e5f469da622b9c4bbd4de7fa",
+          "path": "docs/audits/batch-03.md",
+          "start": 585,
+          "end": 585,
+          "sha256": "a52d0bb7967aef32cf84aceae57e95056564eb2f98271a31c9d784d76e71f6b9"
+        }
+      ],
+      "sources": [
+        {
+          "key": "hensen-2015-loophole",
+          "version": "arXiv:1508.05949v1 (24 Aug 2015); journal DOI 10.1038/nature15759",
+          "url": "https://arxiv.org/pdf/1508.05949v1#page=1",
+          "locator": "PDF p. 1, abstract; event-ready trial count, CHSH S and separation; PDF p. 6, Fig. 4 (independent observer checked CHSH value and trials)",
+          "accessed_on": "2026-12-05",
+          "access": "Logged-out HTTP 200; exact PDF checked as a catalogue example",
+          "sha256": "c4acd5fca880cdc64fd3273f6d80e0c7d3055954b4522f1aa89111891f212d06",
+          "license": "arXiv nonexclusive distribution; no redistribution permission established; link only",
+          "registry": {
+            "revision": "c93452b387a4e657e5f469da622b9c4bbd4de7fa",
+            "path": "docs/references.md",
+            "start": 342,
+            "end": 342,
+            "sha256": "c813c3066e3d69bbba0745876ef482d77af6b15f4b8dc7d139ecbae3833defcc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "np-in-bqp",
+      "version": 1,
+      "date": "2026-12-05",
+      "type": "open-question",
+      "status": "UNRESOLVED",
+      "statement": "NP is contained in BQP.",
+      "assumptions": [
+        "Ordinary unrelativized language classes with their standard definitions. Neither an inclusion proof nor an unconditional separation is supplied; oracle evidence does not settle this proposition. The pinned lesson describes it as open."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "c93452b387a4e657e5f469da622b9c4bbd4de7fa",
+        "path": "src/content/stops/bqp-vs-np.mdx",
+        "start": 3,
+        "end": 3,
+        "sha256": "6819ec6005fe9b66401db1663bcc8d4e191e49347ad460f7383ec609a9494a45"
+      },
+      "evidence": [
+        {
+          "role": "gap",
+          "revision": "c93452b387a4e657e5f469da622b9c4bbd4de7fa",
+          "path": "docs/audits/batch-12.md",
+          "start": 752,
+          "end": 755,
+          "sha256": "d53bae50848c8e1ad20bb6eaa13dc0962a84033bb5f16cf1f087580b7275b5d4"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "id": "low-rank-unrestricted-normalized-sampling",
+      "version": 1,
+      "date": "2026-12-05",
+      "type": "theorem",
+      "status": "FALSE",
+      "statement": "Under sample-and-query access, length-square sampling of the normalized nonzero pseudoinverse solution A⁺b for arbitrary b can be done in poly(rank, condition number, Frobenius norm, inverse precision) polylog(m,n) time without a lower bound on the projection of b onto the column space of A.",
+      "assumptions": [
+        "Historical overbroad lesson claim #438; even fixed rank 2, condition number 1 and Frobenius norm sqrt(2) admit the counterexample. Not current teaching."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "53617f0e5751bc717311773f355cad38493e850a",
+        "path": "src/content/stops/dequantization.mdx",
+        "start": 28,
+        "end": 28,
+        "sha256": "8714ff9fbbf570044d4e242ea3f03545b6892a626f73d594a660cab16bd1c4da"
+      },
+      "evidence": [
+        {
+          "role": "counterexample",
+          "revision": "c93452b387a4e657e5f469da622b9c4bbd4de7fa",
+          "path": "docs/audits/stops/dequantization.md",
+          "start": 12,
+          "end": 18,
+          "sha256": "df830983f8e49f447448d7bf82face2aa3322598fba73e8c703e2e3a16f1d5fb"
+        }
+      ],
+      "sources": [],
+      "superseded_by": "low-rank-column-space-normalized-sampling"
+    },
+    {
+      "id": "low-rank-column-space-normalized-sampling",
+      "version": 1,
+      "date": "2026-12-05",
+      "type": "theorem",
+      "status": "PROVEN",
+      "statement": "For A of rank r with operator norm 1 and nonzero singular values at least 1/κ, and b of norm 1 in the column space of A, an approximate length-square sample of the normalized pseudoinverse solution A⁺b to total variation error at most ε can be computed with fixed bounded failure probability in poly(r,κ,1/ε) polylog(m,n) sample/query and arithmetic cost (not bit complexity).",
+      "assumptions": [
+        "Sample-and-query access to A and entry-query access to b, each operation costing polylog(m,n); 0 < ε ≤ 1; Frobenius norm ≤ sqrt(r). Bound concerns sampling (not full solution output)."
+      ],
+      "depends_on": [],
+      "claim": {
+        "revision": "c93452b387a4e657e5f469da622b9c4bbd4de7fa",
+        "path": "src/content/stops/dequantization.mdx",
+        "start": 28,
+        "end": 28,
+        "sha256": "1f70d23d786aa8ad87e9bbd8580136f5f59f736a1bab777aa72ebe3be1e43f2c"
+      },
+      "evidence": [
+        {
+          "role": "proof",
+          "revision": "c93452b387a4e657e5f469da622b9c4bbd4de7fa",
+          "path": "docs/audits/batch-14-residuals.md",
+          "start": 32,
+          "end": 40,
+          "sha256": "088b91ba38a570f9ddd66fc7ec4fa450f221a550659140f622ddfba2e1ccc510"
+        }
+      ],
+      "sources": []
+    }
+  ]
+}
