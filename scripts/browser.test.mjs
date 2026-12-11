@@ -202,10 +202,9 @@ async function privateCapacityLab(page) {
   const lab = page.locator('qce-math-lab');
   await page.waitForFunction(() => customElements.get('qce-math-lab'));
   const input = lab.getByRole('combobox', { name: 'Erasure probability' });
-  for (const [i, e] of [0, .25, .5, .75, 1].entries()) {
-    await input.focus();
-    await page.keyboard.press('Home');
-    for (let j = 0; j < i; j++) await page.keyboard.press('ArrowDown');
+  for (const e of [0, .25, .5, .75, 1]) {
+    // shortcut: a closed native select ignores Home/ArrowDown on macOS Chrome, so choose the option directly; the browser owns select keyboard use.
+    await input.selectOption(String(e));
     assert.equal(await input.inputValue(), String(e));
     await lab.getByRole('button', { name: 'Calculate' }).press('Enter');
     const values = await lab.locator('[data-result] dd').allInnerTexts();
