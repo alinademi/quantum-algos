@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as q from '../quantum.ts';
-import { mathLab, guess, status, unsteerableBound, AXES, werner, STEER_ALL_PROJECTIVE, BELL_LOCAL_UP_TO, BELL_VIOLATED_ABOVE } from './steering.ts';
+import { mathLab, guess, status, unsteerableBound, AXES, werner, run, STEER_ALL_PROJECTIVE, BELL_LOCAL_UP_TO, BELL_VIOLATED_ABOVE } from './steering.ts';
 import { defaults, runMathLab, InputError } from './math-lab.ts';
 
 const out = (v: Record<string, string>) => Object.fromEntries(runMathLab(mathLab, v).map(r => [r.label, r.value]));
@@ -41,7 +41,7 @@ test('the linear steering score equals n p, from Pauli correlators of the single
     const axes = AXES[ax];
     // singlet: <(m.sigma) (x) (n.sigma)> = -m.n, so <(m.sigma) (x) (m.sigma)> = -p for a unit m
     const score = axes.reduce((t) => t + p, 0);
-    close(num(r['Linear steering test with ' + ax + ' axes: quantum value of the sum']), score);
+    close(num(r['Linear steering test with ' + ax + ' axes: score with Bob’s outcomes reversed']), score);
   }
 });
 
@@ -114,7 +114,7 @@ test('steering detected by the test exactly when p > L/n; thresholds 1/sqrt2, 1/
   for (let i = 1; i < th.length; i++) assert.ok(th[i] < th[i - 1]);
 });
 
-test('CHSH with the best settings is 2 sqrt2 p (hand formula E = -p a.b), above 2 exactly when p > 1/sqrt2', () => {
+test('CHSH with the best nontrivial spin axes is 2 sqrt2 p (hand formula E = -p a.b), above 2 exactly when p > 1/sqrt2', () => {
   for (const pv of P_OPTIONS) {
     const p = parseP(pv), r = out({ p: pv, axes: '3' });
     // Alice z and x, Bob -(z + x)/sqrt2 and -(z - x)/sqrt2: each correlator is p/sqrt2 with sign (+, +, +, -) -> 2 sqrt2 p
@@ -122,7 +122,7 @@ test('CHSH with the best settings is 2 sqrt2 p (hand formula E = -p a.b), above 
     const a0 = [0, 0, 1], a1 = [1, 0, 0], b0 = [-Math.SQRT1_2, 0, -Math.SQRT1_2], b1 = [Math.SQRT1_2, 0, -Math.SQRT1_2];
     const S = -p * (dot(a0, b0) + dot(a0, b1) + dot(a1, b0) - dot(a1, b1));
     close(S, 2 * Math.SQRT2 * p);
-    close(num(r['CHSH value with the best settings (no settings do better for this state)']), S);
+    close(num(r['CHSH value with the best nontrivial spin axes']), S);
     assert.equal(r['CHSH above the local bound 2?'], S > 2 + 1e-9 ? 'yes' : 'no');
   }
 });
@@ -157,10 +157,10 @@ test('status ladder: separable <= 1/3 < entangled only <= 1/2 < steerable; order
   assert.equal(out({ p: '0.7', axes: '3' })['CHSH above the local bound 2?'], 'no');
   assert.equal(status(0.7), 4);
   // 'steerable with all projective measurements' agrees with p > 1/2
-  for (const pv of P_OPTIONS) assert.equal(out({ p: pv, axes: '3' })['Steerable with all projective measurements?'], parseP(pv) > 0.5 + 1e-12 ? 'yes' : 'no');
+  for (const pv of P_OPTIONS) assert.equal(out({ p: pv, axes: '3' })['Steerable when arbitrary projective choices are allowed?'], parseP(pv) > 0.5 + 1e-12 ? 'yes' : 'no');
   // boundary states: p = 1/3 is separable, p = 1/2 is not steerable
   assert.equal(out({ p: '1/3', axes: '3' })['Entangled? (PPT test, exact for two qubits)'], 'no');
-  assert.equal(out({ p: '0.5', axes: '3' })['Steerable with all projective measurements?'], 'no');
+  assert.equal(out({ p: '0.5', axes: '3' })['Steerable when arbitrary projective choices are allowed?'], 'no');
 });
 
 test('p = 0.6 with 3 axes: steering shown (0.6 > 0.577) but CHSH is not violated', () => {
@@ -177,4 +177,27 @@ test('guess: p = 0.6 is steerable yet Bell local', () => {
 
 test('rejects settings outside the listed options', () => {
   for (const c of mathLab.controls) assert.throws(() => runMathLab(mathLab, { ...defaults(mathLab), [c.key]: 'invalid' }), InputError);
+});
+
+// Independent trace oracle for the sign seam, including white noise and the pure singlet.
+test('matching-axis singlet correlations are negative and Bob reversal makes the steering score positive', () => {
+  for (const p of [0, .6, 1]) {
+    const a = (1+p)/4, b = (1-p)/4, w = -p/2;
+    const rho = [[b,0,0,0],[0,a,w,0],[0,w,a,0],[0,0,0,b]].map(r=>r.map(x=>q.c(x)));
+    const correlation = (P:q.Matrix, Q:q.Matrix) => {
+      const prod=q.matMul(rho,q.kron(P,Q));
+      const tr=prod.reduce((sum,row,i)=>q.add(sum,row[i]),q.c(0));
+      close(tr.im,0,1e-15);
+      return tr.re;
+    };
+    let raw=0,reversed=0;
+    for (const P of [q.X,q.Y,q.Z]) {
+      const same=correlation(P,P), opposite=correlation(P,P.map(r=>r.map(z=>q.scale(z,-1))));
+      close(same,-p); close(opposite,p); raw+=same;reversed+=opposite;
+      close((1+same)/2,(1-p)/2); // match probability from outcomes ±1
+    }
+    close(raw,-3*p); close(reversed,3*p);
+    close(run(p,AXES['3']).score,reversed);
+    close(run(p,AXES['3']).chsh,2*Math.SQRT2*p);
+  }
 });
