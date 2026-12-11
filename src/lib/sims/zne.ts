@@ -152,7 +152,7 @@ export const mathLab: MathLab = {
       { label: 'Std dev of the ZNE estimate (N shots per scale)', value: r.stdEst === null ? 'n/a' : f6(r.stdEst) },
       { label: 'Root mean square error, unmitigated', value: f6(r.rawRms) },
       { label: 'Root mean square error, ZNE', value: r.rms === null ? 'n/a' : f6(r.rms) },
-      { label: 'Precision', value: 'Exact expected values and exact standard deviations of the linear fits, rounded to six decimal places. The exponential fit uses a first-order (delta method) standard deviation. No shots are drawn.' },
+      { label: 'Precision', value: 'Exact expected values and exact standard deviations of the linear fits, rounded to six decimal places. For the exponential fit, bias is the population-fit offset and the standard deviation and RMSE are first-order proxies; a finite-shot ratio may be biased or undefined. No shots are drawn.' },
     ];
   },
 };

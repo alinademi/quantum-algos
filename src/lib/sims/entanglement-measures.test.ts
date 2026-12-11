@@ -75,3 +75,12 @@ test('product, Bell, partial entanglement and PPT boundary; bounds are not claim
   assert.throws(()=>measureStudy('pure',-1));assert.throws(()=>measureStudy('white',NaN));
   assert.throws(()=>runMathLab(mathLab,{...defaults(mathLab),p:'2'}));
 });
+
+test('the mixture weight is not the target Bell fidelity',()=>{
+  assert.match(mathLab.controls[1].label,/Bell mixture weight/);
+  assert.doesNotMatch(guess.why,/Bell fraction/);
+  // Direct overlap with the target Bell ket is 5/8, not the weight 1/2.
+  const phi=bell[0],rho=outer(phi).map((row,i)=>row.map((z,j)=>c(z.re/2+(i===j?1/8:0))));
+  close(inner(phi,matVec(rho,phi)).re,5/8);
+  close(measureStudy('white',.5).negativity,1/8);
+});
