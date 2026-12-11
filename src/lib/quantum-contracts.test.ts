@@ -1,6 +1,54 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import * as q from './quantum.ts';
+
+// Stops whose sim, tool or page imports quantum.ts (found with the audit evidence
+// checker's import closure). Naming them makes this a grouped test, so the checker
+// attaches it only to these stops, not to a stop that reaches quantum.ts only via tests.
+const consumers=['abelian-hsp','adapt-vqe','adiabatic','adiabatic-optimization','amplitude-amplification',
+ 'amplitude-estimation','analog-simulation','ancillas','ansatz','backtracking','barren-plateaus',
+ 'bases','bell-states','bell-test','bernstein-vazirani','bloch','block-encoding','bomb-tester',
+ 'boson-sampling','calculus-odes','channel-representations','channels','circuit-cost',
+ 'circuit-identities','circuit-languages','circuits','classical-gates','classical-shadows',
+ 'classical-simulation','clifford-group','clifford-t','cnot','coherence-resource',
+ 'collision-finding','condensed-matter','contextuality','controlled-gates','ctqw','cv-model',
+ 'data-encoding','decoherence','decomposition','deferred-measurement','density-matrix','deutsch',
+ 'deutsch-jozsa','differential-equations','discord','discrete-fourier','discrete-log',
+ 'distance-measures','double-slit','dqi','ea-capacity','early-ft-qpe','electronic-structure',
+ 'element-distinctness','entanglement','entanglement-entropy','entanglement-measures',
+ 'entropic-uncertainty','entropy-family','epr','error-correction','error-discretization',
+ 'error-mitigation','expectation-values','femoco','fermion-mapping','five-qubit-code','fredkin',
+ 'gate-teleportation','gates','gbs','ghz-paradox','ghz-w','gibbs-sampling','glued-trees',
+ 'gottesman-knill','gradient-estimation','graph-queries','ground-state-prep','grover','hadamard',
+ 'hadamard-test','hamiltonian-learning','hhl','hidden-shift','holevo-bound','imaginary-time',
+ 'interference','interpretations','iqp','iterative-qpe','jones-polynomial','kuperberg',
+ 'lattice-gauge','lcu','limits','linear-solvers','locc','mach-zehnder','markov-speedup',
+ 'matrix-functions','matrix-norms','mbqc','mc-speedup','measurement','measurement-problem',
+ 'mid-circuit','minimum-finding','mitigation-zoo','mixed-states','monogamy','multi-controlled',
+ 'multi-qubit','nand-tree','native-gates','no-cloning','no-go-theorems','no-signaling',
+ 'noise-channels','non-abelian-hsp','observables','one-shot-entropies','option-pricing','oracles',
+ 'order-finding','otoc-echoes','parameter-shift','parity-measurement','partial-measurement',
+ 'partial-trace','pauli','pauli-rotations','pauli-strings','pec','pell-number-fields','phase',
+ 'phase-estimation','phase-gates','phase-kickback','pictures','polarization','positive-matrices',
+ 'postulates','povm','probabilistic-bits','purification','qaoa','qaoa-variants','qdrift','qft','qnn',
+ 'qpca','qram','qsp','qsvt','qtm','quantum-arithmetic','quantum-capacity','quantum-counting',
+ 'quantum-data-advantage','quantum-generative','quantum-kernels','quantum-parallelism',
+ 'quantum-random','quantum-thermo','quantum-walks','quantum-zeno','qubit','qubit-routing',
+ 'qubitization','qudits','query-model','rcs','recommendation','regev-factoring','repetition-code',
+ 'resource-theories','reversible','roots-of-unity','rotations','schmidt','schumacher','sdp-solvers',
+ 'self-testing','separability','shor','shor-code','shots','simon','simon-attacks','simulation',
+ 'single-qubit-unitary','solovay-kitaev','spatial-search','spectral-theorem','stabilizer-states',
+ 'state-discrimination','state-prep','steane-code','steering','stern-gerlach','strong-subadditivity',
+ 'su2','subspace-methods','superactivation','superdense','superposition','svd-polar','swap-test',
+ 'syndrome','szegedy-walk','tda','teleportation','time-evolution','toffoli','tomography',
+ 'topological-model','transpilation','transversal-gates','triangle-finding','trotter','tsirelson',
+ 'twirling','two-qubit-gates','two-qubit-synthesis','uncertainty','uncomputation','universal',
+ 'variational','von-neumann-entropy','vqd','vqe','xeb','zne','zx-calculus'];
+
+test('every named consumer is a built stop',()=>{
+ for(const id of consumers)assert.ok(existsSync(`src/content/stops/${id}.mdx`),id);
+});
 
 const close=(a:number,b:number,tol=1e-13)=>assert.ok(Math.abs(a-b)<=tol,`${a} != ${b}`);
 
