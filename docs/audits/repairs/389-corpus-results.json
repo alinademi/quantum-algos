@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "guess": 343,
+    "models": 344,
+    "math": 147,
+    "rows": 1224,
+    "bad": 327,
+    "valid": 996,
+    "reject": 3
+  },
+  "rejects": [
+    [
+      "connectivity",
+      "start",
+      "6"
+    ],
+    [
+      "connectivity",
+      "end",
+      "0"
+    ],
+    [
+      "trigonometry",
+      "unit",
+      "radians"
+    ]
+  ]
+}
