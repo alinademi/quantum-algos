@@ -7,6 +7,8 @@ body:
     attributes:
       value: |
         Your report is a claim. We check it against the source and the proof. If it is wrong, we may close this issue and say why.
+
+        Give the exact words, where they are, and a source at the exact place or a proof. Reports without these, or copied from a tool without a person checking them, may be closed without a full answer.
   - type: input
     id: lesson
     attributes:
