@@ -10,9 +10,12 @@ import '../styles/base.css';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 
-interface Props { title?: string; description: string; type?: 'website' | 'article' }
-const { title, description, type = 'website' } = Astro.props;
+interface Props { title?: string; description: string; type?: 'website' | 'article'; jsonLd?: Record<string, unknown>[] }
+const { title, description, type = 'website', jsonLd = [] } = Astro.props;
 const site = 'Quantum Computing Central';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const organization = { '@context': 'https://schema.org', '@type': 'Organization', name: site, url: new URL('/', Astro.site).href };
+const blocks = [organization, ...jsonLd.map((d) => ({ '@context': 'https://schema.org', ...d }))];
 const full = title ? `${title} · ${site}` : site;
 ---
 <!doctype html>
@@ -25,8 +28,11 @@ const full = title ? `${title} · ${site}` : site;
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={site} />
+    <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {blocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b).replaceAll('<', '\\u003c')} />)}
     <slot name="head" />
   </head>
   <body>
