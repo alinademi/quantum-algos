@@ -8,7 +8,7 @@
   --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --dots: "Doto", var(--mono);
-  --max: 78rem; --read: 40rem; --gut: 1rem;
+  --max: 78rem; --read: 40rem; --gut: min(1rem, 5vw);
   --s1: .25rem; --s2: .5rem; --s3: 1rem; --s4: 1.5rem; --s5: 2.5rem; --s6: 4rem; --s7: 6rem;
   --r: 10px;
   color-scheme: light;

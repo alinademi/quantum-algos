@@ -336,7 +336,7 @@ const entries = [
   }
   .chips button:hover { border-color: var(--ink) }
   .chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper) }
-  .mat-row { display: flex; align-items: center; gap: var(--s3); font: 500 1rem var(--mono) }
+  .mat-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); font: 500 1rem var(--mono) }
   .mat { display: inline-grid; grid-template-columns: repeat(2, minmax(2.5rem, auto)); gap: .15rem var(--s3); padding: .3rem .7rem; border-inline: 2px solid var(--ink); border-radius: .5rem; text-align: right }
   .mat [data-cell="b"] { text-decoration: underline 2px var(--signal); text-underline-offset: .25em }
   .slider { display: grid; gap: var(--s1) }

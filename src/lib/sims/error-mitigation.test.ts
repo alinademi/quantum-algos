@@ -94,12 +94,18 @@ test('PEC: exact enumeration of signed Pauli sequences is unbiased and bounded b
       rho = conj(paulis[a], pauliDepol(conj(X, rho), lam));
       rho = conj(paulis[b], pauliDepol(conj(X, rho), lam));
       const prob = Math.abs(q[a] * q[b]) / gamma ** L, sign = Math.sign(q[a] * q[b]);
-      const sample = gamma ** L * sign * zExp(rho);
-      mean += prob * sample; mean2 += prob * sample * sample; maxAbs = Math.max(maxAbs, Math.abs(sample));
+      // A measured Z outcome is ±1, not its conditional mean.
+      for (const outcome of [1, -1]) {
+        const chance = (1 + outcome * zExp(rho)) / 2;
+        const sample = gamma ** L * sign * outcome;
+        mean += prob * chance * sample; mean2 += prob * chance * sample ** 2;
+        maxAbs = Math.max(maxAbs, Math.abs(sample));
+      }
     }
     near(mean, 1, 1e-10);
     assert.ok(maxAbs <= gamma ** L + 1e-12);
-    assert.ok(mean2 - mean * mean <= gamma ** (2 * L) + 1e-12);
+    near(mean2, gamma ** (2 * L), 1e-10);
+    near(mean2 - mean * mean, gamma ** (2 * L) - 1, 1e-10); // noiseless Z is deterministic, variance 0
     near(mitigation(L, pct).pec, 1, 1e-10);
   }
 });
@@ -135,9 +141,11 @@ test('guess answer is computed from the lab and matches an independent value', (
   const g = 2.01 / 1.98;
   const independent = g ** 200; // about 20.2
   assert.equal(guess.choices[guess.answer], 'About 20 times');
+  assert.match(guess.question, /range-based sufficient shot budget/);
+  assert.match(guess.why, /not.*required shot/i);
   assert.ok(independent > 19 && independent < 21);
   const rows = out({ layers: '100', noise: '1' });
-  assert.ok(Math.abs(Number(rows['PEC shot overhead γ^(2L)']) - independent) < 0.01);
+  assert.ok(Math.abs(Number(rows['PEC sufficient shot-budget factor γ^(2L)']) - independent) < 0.01);
 });
 
 test('lab rows parse for every setting and ZNE variance factor is 334/64', () => {

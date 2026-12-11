@@ -181,3 +181,26 @@ test('rejects settings outside the listed options', () => {
   for (const control of mathLab.controls) assert.throws(() => runMathLab(mathLab, { ...defaults(mathLab), [control.key]: 'invalid' }), InputError);
   assert.throws(() => zne('depol', '0.8', 'linear', '1000'), InputError);
 });
+
+// #402: hand-computed Lagrange weights and exact rational exponential values.
+// The implementation was already correct; these counterexamples refute the lesson's old monotonic claim.
+test('Richardson spacing can lower the squared weight norm while increasing model bias', () => {
+  const cases = [
+    { nodes: [1, 2], weights: [2, -1], norm2: 5 },
+    { nodes: [1, 3], weights: [3 / 2, -1 / 2], norm2: 5 / 2 },
+    { nodes: [1, 2, 3], weights: [3, -3, 1], norm2: 19 },
+    { nodes: [1, 3, 5], weights: [15 / 8, -5 / 4, 3 / 8], norm2: 334 / 64 },
+  ];
+  for (const { nodes, weights, norm2 } of cases) {
+    const got = richardsonWeights(nodes);
+    got.forEach((w, j) => near(w, weights[j]));
+    near(got.reduce((t, w) => t + w * w, 0), norm2);
+    for (let k = 0; k < nodes.length; k++) near(got.reduce((t, w, j) => t + w * nodes[j] ** k, 0), k === 0 ? 1 : 0);
+  }
+  const estimate = (nodes: number[]) => richardsonWeights(nodes).reduce((t, w, j) => t + w * (7 / 10) ** nodes[j], 0);
+  near(estimate([1, 2]) - 1, -9 / 100);
+  near(estimate([1, 3]) - 1, -243 / 2000);
+  const varianceNumerator = (nodes: number[]) => richardsonWeights(nodes).reduce((t, w, j) => t + w * w * (1 - (7 / 10) ** (2 * nodes[j])), 0);
+  near(varianceNumerator([1, 2]), 27999 / 10000);
+  near(varianceNumerator([1, 3]), 136808775 / 100000000);
+});
