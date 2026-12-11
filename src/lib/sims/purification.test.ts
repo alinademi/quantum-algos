@@ -53,6 +53,19 @@ test('the partial trace is right on a product state and on the Bell pair', () =>
   closeM(reducedR(q.tensor(q.ket0(), q.plus())), dyad(q.plus()));
 });
 
+test('changing the first rotation sets Schmidt weights; changing only the local basis cannot',()=>{
+  const start=q.basis(2,0);
+  const prepare=(p:number)=>q.cnot(q.apply1(start,q.RY(2*Math.acos(Math.sqrt(p))),0),0,1);
+  // Independent partial trace contraction on A,R slots, not reducedA().
+  const trace=(s:q.State)=>Array.from({length:2},(_,i)=>Array.from({length:2},(_,j)=>q.add(q.mul(s[2*i],q.conj(s[2*j])),q.mul(s[2*i+1],q.conj(s[2*j+1])))));
+  const w=q.matMul(q.S,q.H),bell=q.cnot(q.apply1(start,q.H,0),0,1);
+  closeM(trace(bell),rho(.5));closeM(trace(q.apply1(bell,w,0)),rho(.5));
+  const unequal=prepare(.8);closeM(trace(unequal),rho(.8));closeM(reducedA(purify(.8)),trace(unequal));
+  closeM(trace(q.apply1(unequal,q.H,0)),[[q.c(.5),q.c(.3)],[q.c(.3),q.c(.5)]]);
+  closeM(trace(q.apply1(unequal,w,0)),[[q.c(.5),q.c(0,-.3)],[q.c(0,.3),q.c(.5)]]);
+  closeM(trace(prepare(1)),rho(1));
+});
+
 test('purity: tr rho^2 = l0^2 + l1^2; 1/2 for the fully mixed qubit, 1 for a pure one', () => {
   for (const o of odds) { const l0 = fromPercent(o); close(purity(reducedA(purify(l0))), l0 * l0 + (1 - l0) ** 2); }
   close(purity(reducedA(purify(0.5))), 0.5);
