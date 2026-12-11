@@ -80,8 +80,8 @@ export const mathLab: MathLab = {
     return [
       row('Pair', 'ρ = v|Φ+⟩⟨Φ+| + (1 − v) I/4 with |Φ+⟩ = (|00⟩ + |11⟩)/√2, v = ' + fmt(v)),
       row("Alice's dials (degrees)", '0 and ' + delta),
-      row("Bob's dials, best for hers (degrees)", fmt(r.b[0]) + ' and ' + fmt(r.b[1])),
-      row('CHSH value S for this pair', fmt(r.S)),
+      row("Bob's spin-axis dials, best for hers (degrees)", fmt(r.b[0]) + ' and ' + fmt(r.b[1])),
+      row('CHSH value S for this pair (spin axes)', fmt(r.S)),
       row('Chance to win the CHSH game, 1/2 + S/8', fmt(0.5 + r.S / 8)),
       row('Above the local bound 2?', r.S > 2 + 1e-9 ? 'yes' : 'no'),
       row('Largest S any state can give with these four dials (largest eigenvalue of the CHSH operator)', fmt(r.best)),
@@ -101,7 +101,7 @@ const scores = [0, 45, 90].map(d => chsh({ delta: d, v: 1 }).S);
 const starting = runMathLab(mathLab, defaults(mathLab));
 if (starting.length === 0) throw new Error('lab did not run');
 export const guess = makeGuess({
-  question: "Alice keeps her first dial at 0° and turns her second dial. With an ideal pair and Bob's best dials, which second dial gives the highest CHSH value?",
+  question: "Alice keeps her first dial at 0° and turns her second dial. With an ideal pair and Bob's best spin-axis dials, which second dial gives the highest CHSH value?",
   choices,
   answer: scores.indexOf(Math.max(...scores)),
   why: 'At 0° and at 90° her two measurements are the same measurement up to swapping the answers, so S is at most 2. At 45° they clash as much as two measurements can, and S reaches 2√2. Set the second dial to 45° and compare the commutator sizes.',
