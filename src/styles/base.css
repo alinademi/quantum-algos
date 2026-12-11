@@ -16,9 +16,9 @@ code { font: 500 .92em var(--mono) }
 /* Math never wraps, so a formula too wide for its line scrolls inside its own box, never the page. */
 .katex:has(> math[display="block"]) { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden }
 /* Inline math scrolls only where its first line can keep the text baseline (no Safari yet; there it can still overflow).
-   The padding gives sub- and superscripts room inside the clip; the negative margin keeps the line height. */
+   The padding gives italic overhang and sub- and superscripts room inside the clip; the negative margin keeps line height and position. */
 @supports (baseline-source: first) {
-  .katex:not(:has(> math[display="block"])) { display: inline-block; baseline-source: first; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .3em; margin-block: -.3em }
+  .katex:not(:has(> math[display="block"])) { display: inline-block; baseline-source: first; max-width: calc(100% + .55em); overflow-x: auto; overflow-y: hidden; padding: .5em .275em; margin: -.5em -.275em }
 }
 math[display="block"] { padding-block: var(--s2); font-size: 1.2em }
 
