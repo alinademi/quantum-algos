@@ -1,7 +1,39 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { c, basis, X, type State, type Matrix } from '../quantum.ts';
 import * as g from './gate-lab.ts';
+
+// Stops whose sim, tool or page imports gate-lab.ts.
+// Naming them makes this a grouped test, so the audit evidence checker attaches it
+// only to these stops, not to every stop that uses quantum.ts.
+const consumers=['abelian-hsp','adapt-vqe','adiabatic','adiabatic-optimization','amplitude-amplification',
+ 'amplitude-estimation','analog-simulation','ancillas','ansatz','backtracking','barren-plateaus',
+ 'bell-states','bernstein-vazirani','block-encoding','boson-sampling','circuit-cost',
+ 'circuit-identities','circuit-languages','circuits','classical-gates','classical-shadows',
+ 'classical-simulation','clifford-group','clifford-t','cnot','collision-finding','condensed-matter',
+ 'controlled-gates','ctqw','cv-model','data-encoding','decomposition','deferred-measurement',
+ 'deutsch','deutsch-jozsa','differential-equations','discrete-log','dqi','early-ft-qpe',
+ 'electronic-structure','element-distinctness','femoco','fermion-mapping','fredkin',
+ 'gate-teleportation','gates','gbs','gibbs-sampling','glued-trees','gottesman-knill',
+ 'gradient-estimation','graph-queries','ground-state-prep','grover','hadamard-test',
+ 'hamiltonian-learning','hhl','hidden-shift','imaginary-time','iqp','iterative-qpe',
+ 'jones-polynomial','kuperberg','lattice-gauge','lcu','linear-solvers','markov-speedup','mbqc',
+ 'mc-speedup','mid-circuit','minimum-finding','multi-controlled','nand-tree','native-gates',
+ 'non-abelian-hsp','option-pricing','oracles','order-finding','otoc-echoes','parameter-shift',
+ 'parity-measurement','pauli','pauli-rotations','pauli-strings','pell-number-fields',
+ 'phase-estimation','phase-gates','phase-kickback','qaoa','qaoa-variants','qdrift','qft','qnn',
+ 'qpca','qram','qsp','qsvt','qtm','quantum-arithmetic','quantum-counting','quantum-data-advantage',
+ 'quantum-generative','quantum-kernels','quantum-parallelism','quantum-walks','qubit-routing',
+ 'qubitization','rcs','recommendation','regev-factoring','reversible','rotations','sdp-solvers',
+ 'shor','shots','simon','simon-attacks','simulation','single-qubit-unitary','solovay-kitaev',
+ 'spatial-search','stabilizer-states','state-prep','subspace-methods','swap-test','szegedy-walk',
+ 'tda','toffoli','topological-model','transpilation','triangle-finding','trotter','two-qubit-gates',
+ 'two-qubit-synthesis','uncomputation','universal','variational','vqd','vqe','xeb','zx-calculus'];
+
+test('every named consumer is a built stop',()=>{
+ for(const id of consumers)assert.ok(existsSync(`src/content/stops/${id}.mdx`),id);
+});
 
 const close = (actual: number, expected: number, tol = 1e-13) =>
   assert.ok(Math.abs(actual - expected) <= tol, `${actual} != ${expected}`);
