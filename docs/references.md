@@ -2,19 +2,17 @@
 
 Learn more links for every stop in `docs/curriculum.md`: Sources, then the picks for each stop, best first.
 
-Rules:
+Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference-gate-and-local-source-copies-519)):
 
 - Free to read: no paywall, no login, no paid books.
 - Each link opens at the topic: a chapter, section or lecture page, a PDF at `#page=N`, or a paper about exactly that stop. `Part` says where to look.
-- arXiv papers link to the abstract page (it offers HTML and PDF). A version-pinned textbook or lecture PDF may link directly to a verified positive page number. Never a doi.org landing page or a site home page.
+- arXiv papers normally link to the abstract page (it offers HTML and PDF); the actual free body must also be verified. A version-pinned paper, textbook or lecture PDF may link directly to a verified positive page number. Never a doi.org landing page or a site home page for a reader pick or inline citation. A Sources row may identify an official catalogue homepage; use its exact part in the reader link.
 - University level or better: lecture notes, free textbooks, encyclopedias, peer-reviewed papers, standards. Official docs only for software stops.
 - Right level: beginner stops get beginner reading.
 - When the free arXiv copy has another title than the journal version, the Note says `arXiv title: "..."`.
-- Never from memory. Ids and metadata come from `python3 scripts/check-ref.py <doi or arXiv id>`; every link was opened and its heading found.
-- `python3 scripts/check-ref.py docs/references.md` checks the ids, titles, years and these rules. Add `--links` to open every link.
-- Approval gate: no lesson, audit, proof follow-up or batch is approved until every reference it uses passes these rules on the candidate revision. Run `python3 scripts/check-ref.py docs/references.md --links` and record the actual result; metadata-only or sampled checks are not enough.
-- No unresolved HTTP error (including 403, 404, 429 and server errors), timeout, dead redirect or missing anchor. Retry legitimate access, diagnose scanner or network problems, and replace an inaccessible link with a legal free equivalent. A search snippet or cached metadata does not turn a failed URL into a pass.
-- Local copy: retrieve the body of every reference for review. Commit a copy only where its license allows redistribution; otherwise keep a lawful working copy outside Git and record provenance, version, SHA-256 and the exact locations checked (`docs/audits/README.md`, Reference gate). Never bypass access controls or publish an unauthorized copy.
+- Never from memory. Query registered identifiers and inspect the actual body, authoritative identity, version, and exact location. Older registry entries are not all verified; a dash in the Sources URL column means no catalogue URL, not verified access. A separate reader pick may exist.
+- `python3 scripts/check-ref.py docs/references.md` checks online identifier/title/DOI year metadata and reader link structure. Use `--offline` for local rules only (no network; not metadata or body verification). Add `--links` to check nonblank Sources URLs, reader picks and inline lesson URLs, plus arXiv full-text availability. These are mechanical checks, not proof of authenticity, free access or scientific support.
+- Approval, local copies, provenance, unresolved scoped failures and the distinct global replay are governed by the [audit reference gate](audits/README.md#reference-gate-and-local-source-copies-519). Use a lawful free equivalent if needed. Do not bypass access controls or claim that HTTP 200, an abstract or checksum verifies a source.
 
 ## Sources
 
@@ -27,18 +25,18 @@ Rules:
 | knill-2008-rb | Knill et al. | 2008 | Randomized Benchmarking of Quantum Gates | Physical Review A | Paper | Research | 10.1103/PhysRevA.77.012307 | arXiv:0707.0963 | https://arxiv.org/abs/0707.0963 | - |
 | lloyd-1997-capacity | Lloyd | 1997 | The capacity of the noisy quantum channel | Physical Review A | Paper | Research | 10.1103/PhysRevA.55.1613 | arXiv:quant-ph/9604015 | https://arxiv.org/abs/quant-ph/9604015 | - |
 | chuang-1997-qpt | Chuang and Nielsen | 1997 | Prescription for experimental determination of the dynamics of a quantum black box | Journal of Modern Optics | Paper | Research | 10.1080/09500349708231894 | arXiv:quant-ph/9610001 | https://arxiv.org/abs/quant-ph/9610001 | - |
-| gorini-1976-semigroups | Gorini, Kossakowski and Sudarshan | 1976 | Completely positive dynamical semigroups of N-level systems | Journal of Mathematical Physics | Paper | Research | 10.1063/1.522979 | - | - | Derivation in Lidar §IX |
-| lindblad-1976-generator | Lindblad | 1976 | On the generators of quantum dynamical semigroups | Communications in Mathematical Physics | Paper | Research | 10.1007/BF01608499 | - | - | Derivation in Lidar §IX |
+| gorini-1976-semigroups | Gorini, Kossakowski and Sudarshan | 1976 | Completely positive dynamical semigroups of N-level systems | Journal of Mathematical Physics | Paper | Research | 10.1063/1.522979 | - | - | Paid; body not read here. manzano-2020-lindblad p. 1 names the GKSL equation; derivation in Lidar §IX. See docs/audits/batch-15-historical.md |
+| lindblad-1976-generator | Lindblad | 1976 | On the generators of quantum dynamical semigroups | Communications in Mathematical Physics | Paper | Research | 10.1007/BF01608499 | - | - | Body not read here (listed as free on Project Euclid; not reachable from the audit environment). manzano-2020-lindblad p. 1 names the GKSL equation; derivation in Lidar §IX. See docs/audits/batch-15-historical.md |
 | ogawa-2000-stein | Ogawa and Nagaoka | 2000 | Strong converse and Stein’s lemma in quantum hypothesis testing | IEEE Transactions on Information Theory | Paper | Research | 10.1109/18.887855 | arXiv:quant-ph/9906090 | https://arxiv.org/abs/quant-ph/9906090 | arXiv title: "Strong Converse and Stein’s Lemma in the Quantum Hypothesis Testing" |
-| hiai-1991-stein | Hiai and Petz | 1991 | The proper formula for relative entropy and its asymptotics in quantum probability | Communications in Mathematical Physics | Paper | Research | 10.1007/BF02100287 | - | - | See Tomamichel §7.1 |
+| hiai-1991-stein | Hiai and Petz | 1991 | The proper formula for relative entropy and its asymptotics in quantum probability | Communications in Mathematical Physics | Paper | Research | 10.1007/BF02100287 | - | - | Body not read here (listed as free on Project Euclid; not reachable from the audit environment). ogawa-2000-stein p. 1 credits Hiai and Petz; see Tomamichel §7.1. See docs/audits/batch-15-historical.md |
 | schumacher-1997-classical | Schumacher and Westmoreland | 1997 | Sending classical information via noisy quantum channels | Physical Review A | Paper | Research | 10.1103/PhysRevA.56.131 | - | - | Proof available in Watrous §8.1.2 |
 | bennett-1997-erasure | Bennett, DiVincenzo and Smolin | 1997 | Capacities of Quantum Erasure Channels | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.78.3217 | arXiv:quant-ph/9701015 | https://arxiv.org/abs/quant-ph/9701015 | - |
 | barnum-1996-broadcast | Barnum et al. | 1996 | Noncommuting Mixed States Cannot Be Broadcast | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.76.2818 | arXiv:quant-ph/9511010 | https://arxiv.org/abs/quant-ph/9511010 | - |
 | holevo-1998-capacity | Holevo | 1998 | The capacity of the quantum channel with general signal states | IEEE Transactions on Information Theory | Paper | Research | 10.1109/18.651037 | arXiv:quant-ph/9611023 | https://arxiv.org/abs/quant-ph/9611023 | arXiv title: "The Capacity of Quantum Channel with General Signal States" |
 | faisal-2026-npt | Faisal | 2026 | Bound Entanglement with Negative Partial Transpose Exists | arXiv | Preprint | Research | - | arXiv:2611.34921 | https://arxiv.org/abs/2611.34921v1 | Posted 25 November 2026; unconfirmed claim |
 | maassen-1988-uncertainty | Maassen and Uffink | 1988 | Generalized entropic uncertainty relations | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.60.1103 | - | https://www.math.ru.nl/~maassen/papers/EntrUncert.pdf#page=1 | - |
-| lindblad-1975-entropy | Lindblad | 1975 | Completely positive maps and entropy inequalities | Communications in Mathematical Physics | Paper | Research | 10.1007/BF01609396 | - | - | Monotonicity proof in Watrous §5.2.3 |
-| uhlmann-1977-entropy | Uhlmann | 1977 | Relative entropy and the Wigner-Yanase-Dyson-Lieb concavity in an interpolation theory | Communications in Mathematical Physics | Paper | Research | 10.1007/BF01609834 | - | - | Historical original; author PDF returned HTTP 503 on 2026-12-04. Accessible exact monotonicity proof in Watrous §5.2.3, Theorem 5.35. |
+| lindblad-1975-entropy | Lindblad | 1975 | Completely positive maps and entropy inequalities | Communications in Mathematical Physics | Paper | Research | 10.1007/BF01609396 | - | - | Body not read here (listed as free on Project Euclid; not reachable from the audit environment). hayden-2004-ssa-equality p. 3 credits Lindblad for finite dimensions; monotonicity proof in Watrous §5.2.3. See docs/audits/batch-15-historical.md |
+| uhlmann-1977-entropy | Uhlmann | 1977 | Relative entropy and the Wigner-Yanase-Dyson-Lieb concavity in an interpolation theory | Communications in Mathematical Physics | Paper | Research | 10.1007/BF01609834 | - | - | Body not read here: the author PDF returned HTTP 503 on 2026-12-04 and reset connections from the audit environment on 2026-12-05. hayden-2004-ssa-equality p. 3 credits Uhlmann; proof in Watrous §5.2.3, Theorem 5.35. See docs/audits/batch-15-historical.md |
 | holevo-1973-bound | Holevo | 1973 | Bounds for the Quantity of Information Transmitted by a Quantum Communication Channel | Problems of Information Transmission | Paper | Research | - | - | https://m.mathnet.ru/php/getFT.phtml?jrnid=ppi&option_lang=eng&paperid=903&what=fullt#page=7 | Russian original, section 3 theorem; English proof in Watrous §5.3.3 |
 | berta-2010-memory | Berta et al. | 2010 | The uncertainty principle in the presence of quantum memory | Nature Physics | Paper | Research | 10.1038/nphys1734 | arXiv:0909.0950 | https://arxiv.org/abs/0909.0950 | - |
 | bennett-1999-upb | Bennett et al. | 1999 | Unextendible Product Bases and Bound Entanglement | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.82.5385 | arXiv:quant-ph/9808030 | https://arxiv.org/abs/quant-ph/9808030 | - |
@@ -59,6 +57,7 @@ Rules:
 | freedman-2002-universal | Freedman, Larsen and Wang | 2002 | A modular functor which is universal for quantum computation | Communications in Mathematical Physics | Paper | Research | 10.1007/s002200200645 | arXiv:quant-ph/0001108 | https://arxiv.org/abs/quant-ph/0001108 | Published 2002 |
 | freedman-2002-tqft | Freedman, Kitaev and Wang | 2002 | Simulation of topological field theories by quantum computers | Communications in Mathematical Physics | Paper | Research | 10.1007/s002200200635 | arXiv:quant-ph/0001071 | https://arxiv.org/abs/quant-ph/0001071 | Published 2002 |
 | shamir-1992-ip | Shamir | 1992 | IP = PSPACE | Journal of the ACM | Paper | Research | 10.1145/146585.146609 | - | https://crypto.cs.mcgill.ca/~crepeau/COMP647/2007/TOPIC01/Shamir-IP%3DPSPACE.pdf#page=1 | - |
+| shen-1992-ip-simplified | Shen | 1992 | IP = PSPACE: Simplified Proof | Journal of the ACM | Paper | Research | 10.1145/146585.146613 | - | https://www.lirmm.fr/~ashen/mathtext/ip/1992/ip-pspace-simplified.pdf#page=1 | Sections 1–2, degree-reduction proof; Crossref title typo: IP = SPACE (printed title verified on p. 1; DBLP Shen92 confirms DOI) |
 | fortnow-1988-conp | Fortnow and Sipser | 1988 | Are there interactive protocols for co-NP languages? | Information Processing Letters | Paper | Research | 10.1016/0020-0190(88)90199-8 | - | https://lance.fortnow.com/papers/files/conpipl.pdf#page=1 | - |
 | baker-1975-relativizations | Baker, Gill and Solovay | 1975 | Relativizations of the P =? NP Question | SIAM Journal on Computing | Paper | Research | 10.1137/0204037 | - | https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P%3DNP%20Question%20%28Original%29.pdf#page=1 | - |
 | bravyi-2021-forrelation | Bravyi et al. | 2021 | Classical algorithms for Forrelation | arXiv | Paper | Research | - | arXiv:2102.06963 | https://arxiv.org/abs/2102.06963 | - |
@@ -352,6 +351,7 @@ Rules:
 | hoefler-2023-disentangling | Hoefler, Häner and Troyer | 2023 | Disentangling Hype from Practicality: On Realistically Achieving Quantum Advantage | Communications of the ACM | Paper | University | 10.1145/3571725 | arXiv:2307.00523 | https://arxiv.org/abs/2307.00523 | - |
 | horodecki-1998-bound | Horodecki, Horodecki and Horodecki | 1998 | Mixed-State Entanglement and Distillation: Is there a “Bound” Entanglement in Nature? | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.80.5239 | arXiv:quant-ph/9801069 | - | - |
 | horodecki-2005-partial | Horodecki, Oppenheim and Winter | 2005 | Partial quantum information | Nature | Paper | Research | 10.1038/nature03909 | arXiv:quant-ph/0505062 | - | arXiv title: "Quantum information can be negative" |
+| horodecki-2006-merging | Horodecki, Oppenheim and Winter | 2006 | Quantum state merging and negative information | Communications in Mathematical Physics | Paper | Research | 10.1007/s00220-006-0118-x | arXiv:quant-ph/0512247 | https://arxiv.org/abs/quant-ph/0512247v1 | Theorem 2 p. 4: the merging cost is S(A|B), and a negative value gives ebits by LOCC; full proof in Sections III and IV, pp. 5–11 |
 | horodecki-2009-entanglement | Horodecki et al. | 2009 | Quantum entanglement | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.81.865 | arXiv:quant-ph/0702225 | - | - |
 | horsman-2012-surgery | Horsman et al. | 2012 | Surface code quantum computing by lattice surgery | New Journal of Physics | Paper | Research | 10.1088/1367-2630/14/12/123011 | arXiv:1111.4022 | - | - |
 | huang-2019-assertions | Huang and Martonosi | 2019 | Statistical assertions for validating patterns and finding bugs in quantum programs | Proceedings of the 46th International Symposium on Computer Architecture | Paper | Research | 10.1145/3307650.3322213 | arXiv:1905.09721 | - | - |
@@ -533,6 +533,7 @@ Rules:
 | pezze-2018-metrology | Pezzè et al. | 2018 | Quantum metrology with nonclassical states of atomic ensembles | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.90.035005 | arXiv:1609.01609 | - | - |
 | pino-2021-qccd | Pino et al. | 2021 | Demonstration of the trapped-ion quantum CCD computer architecture | Nature | Paper | Research | 10.1038/s41586-021-03318-4 | arXiv:2003.01293 | - | - |
 | pirandola-2017-limits | Pirandola et al. | 2017 | Fundamental limits of repeaterless quantum communications | Nature Communications | Paper | Research | 10.1038/ncomms15043 | arXiv:1510.08863 | - | - |
+| pirandola-2018-teleportation-simulation | Pirandola, Laurenza and Braunstein | 2018 | Teleportation simulation of bosonic Gaussian channels: strong and uniform convergence | The European Physical Journal D | Paper | Research | 10.1140/epjd/e2018-90253-1 | arXiv:1712.01615v5 | https://arxiv.org/abs/1712.01615v5 | Sections III–IV and VI.B: strong/bounded-uniform simulation and adaptive peeling; proof follow-up #486, no learner pick. |
 | pirandola-2020-advances | Pirandola et al. | 2020 | Advances in quantum cryptography | Advances in Optics and Photonics | Review | Graduate | 10.1364/AOP.361502 | arXiv:1906.01645 | - | - |
 | pironio-2010-random | Pironio et al. | 2010 | Random numbers certified by Bell’s theorem | Nature | Paper | Research | 10.1038/nature09008 | arXiv:0911.3427 | - | - |
 | plenio-2005-measures | Plenio and Virmani | 2005 | An introduction to entanglement measures | arXiv | Review | Graduate | - | arXiv:quant-ph/0504163 | - | - |
@@ -669,9 +670,10 @@ Rules:
 | divincenzo-1998-noisy | DiVincenzo, Shor and Smolin | 1998 | Quantum-channel capacity of very noisy channels | Physical Review A | Paper | Research | 10.1103/PhysRevA.57.830 | arXiv:quant-ph/9706061 | https://arxiv.org/abs/quant-ph/9706061 | arXiv title: "Quantum Channel Capacity of Very Noisy Channels" |
 | devetak-2005-simultaneous | Devetak and Shor | 2005 | The Capacity of a Quantum Channel for Simultaneous Transmission of Classical and Quantum Information | Communications in Mathematical Physics | Paper | Research | 10.1007/s00220-005-1317-6 | arXiv:quant-ph/0311131 | https://arxiv.org/abs/quant-ph/0311131 | Degradable channels: Appendix B |
 | renner-2005-thesis | Renner | 2005 | Security of Quantum Key Distribution | PhD thesis, ETH Zurich | Paper | Research | - | arXiv:quant-ph/0512258 | https://arxiv.org/abs/quant-ph/0512258 | Min- and max-entropy: Section 3.1; H_max is log rank |
+| renes-2012-compression | Renes and Renner | 2012 | One-Shot Classical Data Compression With Quantum Side Information and the Distillation of Common Randomness or Secret Keys | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2011.2177589 | arXiv:1008.0452 | https://arxiv.org/abs/1008.0452 | - |
 | poyatos-1997-qpt | Poyatos, Cirac and Zoller | 1997 | Complete Characterization of a Quantum Process: The Two-Bit Quantum Gate | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.78.390 | arXiv:quant-ph/9611013 | https://arxiv.org/abs/quant-ph/9611013 | arXiv title: "Complete Characterization of a Quantum Process: the Two-Bit Quantum Gate" |
 | blume-kohout-2017-gst | Blume-Kohout et al. | 2017 | Demonstration of qubit operations below a rigorous fault tolerance threshold with gate set tomography | Nature Communications | Paper | Research | 10.1038/ncomms14485 | arXiv:1605.07674 | https://arxiv.org/abs/1605.07674 | - |
-| cai-2004-wiretap | Cai, Winter and Yeung | 2004 | Quantum privacy and quantum wiretap channels | Problems of Information Transmission | Paper | Research | 10.1007/s11122-005-0002-x | - | - | No free copy found; cited by name in private-capacity, no link |
+| cai-2004-wiretap | Cai, Winter and Yeung | 2004 | Quantum privacy and quantum wiretap channels | Problems of Information Transmission | Paper | Research | 10.1007/s11122-005-0002-x | - | https://m.mathnet.ru/php/getFT.phtml?jrnid=ppi&option_lang=eng&paperid=148&what=fullt#page=15 | Original Russian text (Problemy Peredachi Informatsii 40(4), printed pp. 26–47), §5 Theorem 3 Eqs. (24)–(25), PDF p15 (printed p. 40); Theorem 4, PDF p17 (printed p. 42). Mobile publisher full text downloaded HTTP 200; desktop route returned 403. English DOI retained. |
 | smith-2008-private | Smith | 2008 | Private classical capacity with a symmetric side channel and its application to quantum cryptography | Physical Review A | Paper | Research | 10.1103/PhysRevA.78.022306 | arXiv:0705.3838 | https://arxiv.org/abs/0705.3838 | arXiv title: "The private classical capacity with a symmetric side channel and its application to quantum cryptography" ; P=Q for degradable channels (abstract)|
 | emerson-2005-twirl | Emerson, Alicki and Życzkowski | 2005 | Scalable noise estimation with random unitary operators | Journal of Optics B: Quantum and Semiclassical Optics | Paper | Research | 10.1088/1464-4266/7/10/021 | arXiv:quant-ph/0503243 | https://arxiv.org/abs/quant-ph/0503243 | arXiv title: "Scalable Noise Estimation with Random Unitary Operators" |
 | magesan-2012-interleaved | Magesan et al. | 2012 | Efficient Measurement of Quantum Gate Error by Interleaved Randomized Benchmarking | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.109.080505 | arXiv:1203.4550 | https://arxiv.org/abs/1203.4550 | - |
@@ -687,7 +689,7 @@ Rules:
 | veitch-2012-negativity | Veitch et al. | 2012 | Negative quasi-probability as a resource for quantum computation | New Journal of Physics | Paper | Research | 10.1088/1367-2630/14/11/113011 | arXiv:1201.1256 | https://arxiv.org/abs/1201.1256 | arXiv title: "Negative Quasi-Probability as a Resource for Quantum Computation" |
 | bennett-1992-superdense | Bennett and Wiesner | 1992 | Communication via one- and two-particle operators on Einstein-Podolsky-Rosen states | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.69.2881 | - | - | No free copy; the lesson cites it by name and links the free course that states the protocol |
 | king-2003-depolarizing | King | 2003 | The capacity of the quantum depolarizing channel | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2002.806153 | arXiv:quant-ph/0204172 | https://arxiv.org/abs/quant-ph/0204172 | First arXiv version 2002; additivity of the Holevo quantity for the depolarizing channel |
-| lieb-1973-ssa | Lieb and Ruskai | 1973 | Proof of the strong subadditivity of quantum-mechanical entropy | Journal of Mathematical Physics | Paper | Research | 10.1063/1.1666274 | - | - | No free copy; a proof is in Watrous 5.2.3 and in nielsen-2004-ssa |
+| lieb-1973-ssa | Lieb and Ruskai | 1973 | Proof of the strong subadditivity of quantum-mechanical entropy | Journal of Mathematical Physics | Paper | Research | 10.1063/1.1666274 | - | - | Paid; body not read here. nielsen-2004-ssa p. 2 credits the original proof to Lieb and Ruskai; a proof is in Watrous §5.2.3 and in nielsen-2004-ssa. See docs/audits/batch-15-historical.md |
 | hayden-2004-ssa-equality | Hayden, Jozsa, Petz and Winter | 2004 | Structure of states which satisfy strong subadditivity of quantum entropy with equality | Communications in Mathematical Physics | Paper | Research | 10.1007/s00220-004-1049-z | arXiv:quant-ph/0304007 | https://arxiv.org/abs/quant-ph/0304007 | Theorem 6: equality iff the system B splits as a direct sum of tensor products (quantum Markov chain); eq. 6 writes the gap as a relative-entropy difference |
 | shor-2004-additivity | Shor | 2004 | Equivalence of additivity questions in quantum information theory | Communications in Mathematical Physics | Paper | Research | 10.1007/s00220-003-0981-7 | arXiv:quant-ph/0305035 | https://arxiv.org/abs/quant-ph/0305035 | First arXiv version 2003 |
 | smith-2008-symmetric | Smith, Smolin and Winter | 2008 | The quantum capacity with symmetric side channels | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2008.928269 | arXiv:quant-ph/0607039 | https://arxiv.org/abs/quant-ph/0607039 | First arXiv version 2006; assisted capacity Q_A |
@@ -701,6 +703,7 @@ Rules:
 | cavalcanti-2010-ml | Cavalcanti, Salles and Scarani | 2010 | Macroscopically local correlations can violate information causality | Nature Communications | Paper | Research | 10.1038/ncomms1138 | arXiv:1008.2624 | - | - |
 | gachechiladze-2026-ic | Gachechiladze and Miklin | 2026 | Information Causality Characterizes the Set of Quantum Correlations in the Simplest Bell Scenario | arXiv | Preprint | Research | - | arXiv:2609.10508 | https://arxiv.org/abs/2609.10508 | Posted 9 September 2026; not peer reviewed |
 | horodecki-1995-chsh | Horodecki, Horodecki and Horodecki | 1995 | Violating Bell inequality by mixed states: necessary and sufficient condition | Physics Letters A | Paper | Research | 10.1016/0375-9601(95)00214-N | - | - | Two-qubit CHSH criterion; also used by steering |
+| hall-cheng-2022-chsh | Hall and Cheng | 2022 | Generalising the Horodecki criterion to nonprojective qubit observables | Journal of Physics A | Paper | Research | 10.1088/1751-8121/ac44ee | arXiv:2109.09890 | https://arxiv.org/abs/2109.09890v3 | arXiv title: "Generalising the Horodecki criterion to nonprojective qubit measurements"; Eq. 9: all binary observables can attain max(2, H(T)). |
 | mckague-2012-singlet | McKague, Yang and Scarani | 2012 | Robust self-testing of the singlet | Journal of Physics A: Mathematical and Theoretical | Paper | Research | 10.1088/1751-8113/45/45/455304 | arXiv:1203.2976 | - | - |
 | kaniewski-2016-bounds | Kaniewski | 2016 | Analytic and Nearly Optimal Self-Testing Bounds for the Clauser-Horne-Shimony-Holt and Mermin Inequalities | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.117.070402 | arXiv:1604.08176 | - | - |
 | coladangelo-2017-pure | Coladangelo, Goh and Scarani | 2017 | All pure bipartite entangled states can be self-tested | Nature Communications | Paper | Research | 10.1038/ncomms15485 | arXiv:1611.08062 | - | - |
@@ -737,6 +740,7 @@ Rules:
 | carr-1954-purcell | Carr and Purcell | 1954 | Effects of Diffusion on Free Precession in Nuclear Magnetic Resonance Experiments | Physical Review | Paper | Research | 10.1103/PhysRev.94.630 | - | - | Cited in error-suppression for the pi refocusing pulse; paywalled, no Learn more link |
 | yoder-2016-twist | Yoder and Kim | 2016 | The surface code with a twist | arXiv | Paper | Research | - | arXiv:1612.04795 | - | Cited in fault-tolerance: first two-extra-qubit scheme for the Steane code (credited in Chao and Reichardt Table I) |
 | rains-1999-distance-two | Rains | 1999 | Quantum codes of minimum distance two | IEEE Transactions on Information Theory | Paper | Research | 10.1109/18.746807 | arXiv:quant-ph/9704043 | https://arxiv.org/abs/quant-ph/9704043 | Lesson links arXiv v1 page 9 (Corollary 10: every ((5,2,3)) code is locally equivalent to the [[5,1,3]]) |
+| rains-2000-polynomial-invariants | Rains | 2000 | Polynomial invariants of quantum codes | IEEE Transactions on Information Theory | Paper | Research | 10.1109/18.817508 | arXiv:quant-ph/9704042 | https://arxiv.org/abs/quant-ph/9704042v1 | Theorem 6, PDF pp. 8–9: quartic commutator used in #516 proof follow-up |
 | endo-2018-practical | Endo, Benjamin and Li | 2018 | Practical Quantum Error Mitigation for Near-Future Applications | Physical Review X | Paper | Research | 10.1103/PhysRevX.8.031027 | arXiv:1712.09271 | - | - |
 | kandala-2019-mitigation | Kandala et al. | 2019 | Error mitigation extends the computational reach of a noisy quantum processor | Nature | Paper | Research | 10.1038/s41586-019-1040-7 | arXiv:1805.04492 | - | arXiv title: "Extending the computational reach of a noisy superconducting quantum processor" |
 | giurgica-tiron-2020-zne | Giurgica-Tiron et al. | 2020 | Digital zero noise extrapolation for quantum error mitigation | 2020 IEEE International Conference on Quantum Computing and Engineering (QCE) | Paper | Research | 10.1109/QCE49297.2020.00045 | arXiv:2005.10921 | - | - |
@@ -1689,7 +1693,7 @@ Rules:
 | data-processing | wilde-qit | Section 11.9.2, Quantum Data Processing | https://arxiv.org/pdf/1106.1445v8#page=351 |
 | data-processing | preskill-2016-shannon | Section 10.2.4, Monotonicity of mutual information | https://arxiv.org/pdf/1604.07450v5#page=25 |
 | one-shot-entropies | tomamichel-2016-finite | Section 6.1, Min- and Max-Entropy | https://arxiv.org/pdf/1504.00233v5#page=91 |
-| one-shot-entropies | tomamichel-2016-finite | Section 6.2, Smooth min- and max-entropies | https://arxiv.org/pdf/1504.00233v5#page=98 |
+| one-shot-entropies | tomamichel-2016-finite | Section 6.2, Smooth Entropies | https://arxiv.org/pdf/1504.00233v5#page=97 |
 | one-shot-entropies | konig-2009-operational | Full paper: operational meaning of min- and max-entropy | https://arxiv.org/abs/0807.1338v2 |
 | entropic-uncertainty | preskill-2016-shannon | Section 10.2.7, Entropic uncertainty relations | https://arxiv.org/pdf/1604.07450v5#page=28 |
 | entropic-uncertainty | coles-2017-entropic | Section IV, Uncertainty given a memory system | https://qutech.nl/wp-content/uploads/2017/03/Entropic-uncertainty-relations-and-their-applications-1.pdf#page=21 |
@@ -2356,7 +2360,7 @@ Rules:
 
 ## Gaps
 
-From the curators, November 2026. Stops with no pick: `network-milestones`, `atomic-clocks`, `quantum-standards`, `cuda-q`, `braket`, `who-builds`, `roadmaps`, `investment`, `national-programs`, `supply-chain`.
+Historical curator notes from November 2026, not a live issue list or proof of current access. Consult the current picks and #9 for live verification. Stops recorded with no pick: `network-milestones`, `atomic-clocks`, `quantum-standards`, `cuda-q`, `braket`, `who-builds`, `roadmaps`, `investment`, `national-programs`, `supply-chain`.
 
 ### Math, foundations, circuits
 
@@ -2364,8 +2368,8 @@ No stop is left empty. Weak spots:
 
 - `multi-controlled`, `pauli-rotations`: only one section of a research paper. No free source at Intermediate level found.
 - `topological-model`: Nayak et al. and the Freedman–Larsen–Wang research proof; no introductory pick.
-- `single-qubit-unitary`: only the OpenQASM 2 paper (U(θ,φ,λ) = Rz(φ)Ry(θ)Rz(λ)).
-- `decomposition`: no free pick shows the split into two-level gates.
+- `single-qubit-unitary`: current picks include OpenQASM 2, OpenQASM 3 and its official specification; the original one-pick gap is obsolete.
+- `decomposition`: current Barenco pick names Section VIII, two-level decomposition; the old missing-pick note is obsolete.
 - One pick only: `mach-zehnder`, `quantum-zeno`, `ghz-paradox`, `no-signaling`, `fredkin`, `zx-calculus`.
 
 ### Algorithms, theory
@@ -2398,12 +2402,12 @@ Partial or weak cover:
 - `topological`: picks explain the Majorana route; no free source found for Majorana 1 (2025) or the 2026 critique.
 - `ft-algorithm-demos`: built from Bluvstein 2023, He et al. 2025 and Perlin et al. 2026 (Phys. Rev. X 16, 041048; arXiv 2603.04584).
 - `cryogenics`, `spin-qubits`, `sdk-zoo`: no pick at Beginner level. Picks are a research paper (Krinner), a graduate review (Burkard) and software papers (Killoran, Smith).
-- One pick only: `silicon-fab`, `tket`, `open-systems-sim`, `optimal-control`, `ft-algorithm-demos`, `nobel-prizes`, `geopolitics`.
+- One pick only: `silicon-fab`, `tket`, `open-systems-sim`, `optimal-control`, `nobel-prizes`, `geopolitics`. (The current ft-algorithm-demos row has three picks.)
 - Many papers have an open journal copy on nature.com, journals.aps.org, iopscience, pnas.org or springeropen, all blocked here. Those picks link the arXiv PDF instead (for example Linke, Bonilla Ataides, Wu, Kubica, Breuckmann, Babbush, Nation, Takagi, Lee, Fox, Tindall, Krinner).
 
 ## Could not verify
 
-Good free sources the curators could not open from the build machine (blocked or Cloudflare). Not used until checked.
+Historical November 2026 attempted sources, not current access verdicts. Some now have accessible equivalents in the current registry. Do not assume availability or unavailability from this list; check the actual URL and body in scope. The [original curator list](https://github.com/alinademi/quantum-algos/blob/d88bd2a824250565870addf944d621617d5c5bc7/docs/references.md#L2359-L2503) is preserved.
 
 ### Math, foundations, circuits
 
@@ -2418,7 +2422,7 @@ Good free sources the curators could not open from the build machine (blocked or
 
 ### Algorithms, theory
 
-These are open access, so the arXiv copy is not allowed, but the host blocked me. URLs come from Crossref.
+These journal URLs were inaccessible to the curator. A lawful free arXiv copy is allowed if its identity, version and exact location support the claim. URLs below are historical alternatives, not current reader picks.
 
 | stop | Source | URL | Why |
 |---|---|---|---|
@@ -2436,11 +2440,7 @@ These are open access, so the arXiv copy is not allowed, but the host blocked me
 | linear-solvers | Costa et al. 2022, discrete adiabatic linear solver (PRX Quantum) | https://link.aps.org/doi/10.1103/PRXQuantum.3.040303 | APS blocks scripts |
 | differential-equations | Babbush et al. 2023, coupled classical oscillators (PRX) | https://link.aps.org/doi/10.1103/PhysRevX.13.041041 | APS blocks scripts |
 | qaoa-variants | Hadfield et al. 2019, Quantum alternating operator ansatz (Algorithms) | https://www.mdpi.com/1999-4893/12/2/34 | host refused by proxy |
-| adapt-vqe | grimsley-2018-adapt | Section II.B, adaptive algorithm | https://arxiv.org/abs/1812.11173 |
-| imaginary-time | mcardle-2018-imaginary | Equations 1–7, variational imaginary time | https://arxiv.org/abs/1804.03023 |
 | quantum-generative | benedetti-2019-generative | Methods, generative modeling and circuit training | https://arxiv.org/abs/1801.07686 |
-| tda | lloyd-2014-tda | Equations 5–10, Laplacian kernel | https://arxiv.org/abs/1408.3106 |
-| tda | berry-2022-tda | Section IV A and Appendix F, graph family | https://arxiv.org/abs/2209.13581 |
 | boson-sampling | Aaronson and Arkhipov 2013 (Theory of Computing) | https://theoryofcomputing.org/articles/v009a004 | host refused by proxy |
 | boson-sampling | Brod et al. 2019, boson sampling review (Advanced Photonics, CC BY) | https://www.spiedigitallibrary.org/journals/advanced-photonics/volume-1/issue-03/034001/Photonic-implementation-of-boson-sampling-a-review/10.1117/1.AP.1.3.034001.full | host refused by proxy |
 | regev-factoring | Pilatte 2026 (Forum of Mathematics, Pi, CC BY) | https://www.cambridge.org/core/product/identifier/S2050508625100231/type/journal_article | cambridge.org blocks scripts |

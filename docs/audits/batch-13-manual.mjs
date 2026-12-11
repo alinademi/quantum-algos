@@ -7,6 +7,8 @@
 // 2.5.8 target size: 24x24 CSS px, or the spacing exception (24px circles do not meet other targets or their circles),
 //   or the inline exception (a link inside a sentence). These are scripted checks, not a person's review.
 // Reduced motion (AGENTS.md; WCAG 2.3.3 is AAA): no running CSS animations or nonzero transitions under prefers-reduced-motion.
+// 2.1.1 keyboard: every overflowing display equation scrolls with ArrowRight once focused.
+// Pixel method: closed <details> opened, all page text transparent, only pixels under the element's own text sampled.
 // 2.4.7 / 2.4.11: every Tab stop shows a visible focus change and is not fully hidden by fixed or sticky content.
 import {chromium} from 'playwright';
 const ids = (process.env.STOPS || 'bbbv,polynomial-method,adversary-method,speedup-needs-structure,oracle-separations,forrelation,model-equivalence,bqp-complete,dqc1,qma').split(',');
@@ -48,21 +50,40 @@ for (const id of ids) for (const width of [320, 390, 768, 1280]) for (const sche
       return {items, unsure};
     });
     for (const r of res.items) { out.text++; const c = ratio(r.fg, r.bg); if (c < r.need) out.problems.push(`${level} text contrast ${c.toFixed(2)} < ${r.need}: "${r.text}"`); }
+    // Text inside a closed <details> is not painted; open them for the pixel pass, then close them again.
+    // All text on the page is made transparent during the pass, so neighbouring or nested text is never read as background.
+    await page.evaluate(() => { document.querySelectorAll('details:not([open])').forEach(d => { d.open = true; d.dataset.ccOpened = '1'; });
+      const st = document.createElement('style'); st.id = 'cc-hide'; st.textContent = '*, *::before, *::after { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important }'; document.head.append(st); });
     for (const r of res.unsure) {
-      // Pixel method: screenshot the element with its text transparent, take the worst background pixel.
+      // Pixel method: screenshot the element with all text transparent; take the worst common pixel under the element's own text.
       const loc = page.locator(`[data-cc="${r.id}"]`); await loc.scrollIntoViewIfNeeded().catch(() => {}); const box = await loc.boundingBox(); if (!box || box.width < 1 || box.height < 1 || box.y < 0 || box.y + box.height > 900) { out.pixelSkipped = (out.pixelSkipped || 0) + 1; continue; }
-      await loc.evaluate(e => { e.dataset.oldColor = e.style.color; e.style.setProperty('color', 'transparent', 'important'); e.style.setProperty('text-shadow', 'none', 'important'); });
       // Element screenshot waits until the box is stable; retry if late layout (lazy content above) moved it.
-      let png; for (let t = 0; t < 3; t++) { const a = await loc.boundingBox(); png = await loc.screenshot({animations: 'disabled'}); const b = await loc.boundingBox(); if (a && b && Math.abs(a.y - b.y) < 0.5 && Math.abs(a.x - b.x) < 0.5) break; if (t === 2) out.pixelMoved = (out.pixelMoved || 0) + 1; }
-      await loc.evaluate(e => { e.style.removeProperty('color'); e.style.removeProperty('text-shadow'); if (e.dataset.oldColor) e.style.color = e.dataset.oldColor; });
-      const px = await page.evaluate(async b64 => { const img = new Image(); img.src = 'data:image/png;base64,' + b64; await img.decode();
+      let png; for (let t = 0; t < 3; t++) { const a = await loc.boundingBox(); png = await loc.screenshot({animations: 'disabled', timeout: 5000}).catch(() => null); if (!png) break; const b = await loc.boundingBox(); if (a && b && Math.abs(a.y - b.y) < 0.5 && Math.abs(a.x - b.x) < 0.5) break; if (t === 2) out.pixelMoved = (out.pixelMoved || 0) + 1; }
+      if (!png) { out.pixelSkipped = (out.pixelSkipped || 0) + 1; (out.skippedText ||= []).push(level + ': ' + r.text); continue; }
+      // The boxes of the element's own text, relative to its box (a wrapped link has one per line).
+      const rects = await loc.evaluate(e => { const b = e.getBoundingClientRect(), q = [];
+        for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { const g = document.createRange(); g.selectNodeContents(n); for (const c of g.getClientRects()) if (c.width > 0 && c.height > 0) q.push([c.left - b.left, c.top - b.top, c.width, c.height]); }
+        return {w: b.width, q}; });
+      const px = await page.evaluate(async ([b64, rects]) => { const img = new Image(); img.src = 'data:image/png;base64,' + b64; await img.decode();
         const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0);
-        const d = x.getImageData(0, 0, c.width, c.height).data, seen = new Map();
-        for (let i = 0; i < d.length; i += 4) { const k = d[i] + ',' + d[i + 1] + ',' + d[i + 2]; seen.set(k, (seen.get(k) || 0) + 1); }
-        const common = [...seen.entries()].filter(([, v]) => v >= 4); return (common.length ? common : [...seen.entries()]).map(([k]) => k.split(',').map(Number)); }, png.toString('base64'));
+        const d = x.getImageData(0, 0, c.width, c.height).data, seen = new Map(), k0 = img.width / rects.w;
+        for (const [rx, ry, rw, rh] of rects.q) for (let y = Math.max(0, Math.floor(ry * k0)); y < Math.min(c.height, Math.ceil((ry + rh) * k0)); y++) for (let xx = Math.max(0, Math.floor(rx * k0)); xx < Math.min(c.width, Math.ceil((rx + rw) * k0)); xx++) {
+          const i = (y * c.width + xx) * 4, k = d[i] + ',' + d[i + 1] + ',' + d[i + 2]; seen.set(k, (seen.get(k) || 0) + 1); }
+        const common = [...seen.entries()].filter(([, v]) => v >= 4); return (common.length ? common : [...seen.entries()]).map(([k]) => k.split(',').map(Number)); }, [png.toString('base64'), rects]);
+      if (!px.length) { out.pixelSkipped = (out.pixelSkipped || 0) + 1; (out.skippedText ||= []).push(level + ': ' + r.text); continue; }
       out.pixelChecked++;
       const worst = Math.min(...px.map(p => ratio(r.fg, p)));
       if (worst < r.need) out.problems.push(`${level} pixel contrast ${worst.toFixed(2)} < ${r.need}: "${r.text}"`);
+    }
+    await page.evaluate(() => document.getElementById('cc-hide')?.remove());
+    await page.evaluate(() => document.querySelectorAll('details[data-cc-opened]').forEach(d => { d.open = false; delete d.dataset.ccOpened; }));
+    // Keyboard scroll: every overflowing display equation (a "Scrollable equation" stop) moves with ArrowRight.
+    for (const eq of await page.locator(`[data-depth="${level}"] .katex[tabindex="0"]`).all()) {
+      await eq.scrollIntoViewIfNeeded().catch(() => {}); await eq.focus().catch(() => {}); const before = await eq.evaluate(e => e.scrollLeft);
+      for (let k = 0; k < 5; k++) await page.keyboard.press('ArrowRight');
+      await page.waitForTimeout(400); // keyboard scrolling is animated
+      const after = await eq.evaluate(e => e.scrollLeft); out.eqScroll = (out.eqScroll || 0) + 1;
+      if (!(after > before)) out.problems.push(`${level} scrollable equation did not move with ArrowRight`);
     }
   }
   // Non-text contrast and target size, at the engineer level with the lab visible.
@@ -98,14 +119,20 @@ for (const id of ids) for (const width of [320, 390, 768, 1280]) for (const sche
   for (const x of seg.filter(x => x.checked)) { const c = ratio(x.label, x.track); out.controls++; if (c < 3) out.problems.push(`selected segment contrast ${c.toFixed(2)} < 3: "${x.name}"`); }
   // Visible native radio buttons: worst rendered ring pixel against the background behind them.
   for (const r of await page.locator('input[type=radio]').all()) { if (+(await r.evaluate(e => getComputedStyle(e).opacity)) === 0) continue;
-    await r.scrollIntoViewIfNeeded().catch(() => {}); const b = await r.boundingBox(); if (!b || b.y < 2) continue;
-    const png = await page.screenshot({clip: {x: b.x - 2, y: b.y - 2, width: b.width + 4, height: b.height + 4}});
+    await r.scrollIntoViewIfNeeded().catch(() => {}); let b = await r.boundingBox(); if (!b || b.y < 2) continue;
+    // Retry if late layout moved the radio between measuring its box and the screenshot.
+    let png, ok = true; for (let t = 0; t < 3; t++) { png = await page.screenshot({clip: {x: b.x - 2, y: b.y - 2, width: b.width + 4, height: b.height + 4}});
+      const a = await r.boundingBox(); if (a && Math.abs(a.y - b.y) < 0.5 && Math.abs(a.x - b.x) < 0.5) break;
+      if (t === 2) { out.pixelMoved = (out.pixelMoved || 0) + 1; ok = false; break; }
+      await r.scrollIntoViewIfNeeded().catch(() => {}); b = await r.boundingBox();
+      if (!b || b.y < 2 || b.y + b.height + 2 > 900) { ok = false; break; } }
+    if (!ok) { out.ringsSkipped = (out.ringsSkipped || 0) + 1; continue; }
     const best = await page.evaluate(async b64 => { const img = new Image(); img.src = 'data:image/png;base64,' + b64; await img.decode();
       const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0);
       const d = x.getImageData(0, 0, c.width, c.height).data; const corner = [d[0], d[1], d[2]];
       const L = ([r, g, b]) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
       let m = 1; for (let i = 0; i < d.length; i += 4) { const p = [d[i], d[i + 1], d[i + 2]]; const a = L(p), q = L(corner); m = Math.max(m, (Math.max(a, q) + 0.05) / (Math.min(a, q) + 0.05)); } return m; }, png.toString('base64'));
-    if (best < 3) out.problems.push(`radio ring contrast ${best.toFixed(2)} < 3`); }
+    out.rings = (out.rings || 0) + 1; if (best < 3) out.problems.push(`radio ring contrast ${best.toFixed(2)} < 3`); }
   // Focus visible and not obscured, for every Tab stop.
   await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0, 0); });
   let first = null;
