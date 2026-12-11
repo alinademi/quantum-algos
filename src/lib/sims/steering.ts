@@ -78,7 +78,7 @@ export function run(p: number, axes: number[][]): Result {
   // quantum value of sum_k <a_k (x) B_k> with B_k = -(m_k . sigma): the singlet is anticorrelated
   const score = axes.reduce((t, m) => t - expect(rho, kron(along(m), along(m))), 0);
   const bound = unsteerableBound(axes);
-  // CHSH with the best settings: Alice Z and X, Bob -(Z + X)/sqrt2 and -(Z - X)/sqrt2
+  // CHSH with the best nontrivial spin axes: Alice Z and X, Bob -(Z + X)/sqrt2 and -(Z - X)/sqrt2
   const r = Math.SQRT1_2, B0 = lin(-r, Z, -r, X), B1 = lin(-r, Z, r, X);
   const chsh = expect(rho, kron(Z, lin(1, B0, 1, B1))) + expect(rho, kron(X, lin(1, B0, -1, B1)));
   return { negativity, score, bound, n: axes.length, chsh };
@@ -108,7 +108,7 @@ export const mathLab: MathLab = {
       row('This test shows steering when p is above', fmt(r.bound / r.n)),
       row('All projective measurements: steerable exactly when p is above (Wiseman, Jones, Doherty 2007, published)', fmt(STEER_ALL_PROJECTIVE)),
       row('Steerable with all projective measurements?', yes(p > STEER_ALL_PROJECTIVE + EPS)),
-      row('CHSH value with the best settings (no settings do better for this state)', fmt(r.chsh)),
+      row('CHSH value with the best nontrivial spin axes', fmt(r.chsh)),
       row('CHSH above the local bound 2?', yes(r.chsh > 2 + 1e-9)),
       row('Bell nonlocality, projective measurements (Designolle et al. 2023, published bounds)', 'local model known for p up to about ' + fmt(BELL_LOCAL_UP_TO) + '; violation known for p above about ' + fmt(BELL_VIOLATED_ABOVE) + '; exact threshold unknown'),
       row('Where this state sits', STATUS_TEXT[st]),
