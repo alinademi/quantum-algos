@@ -92,7 +92,7 @@ export const mathLab: MathLab = {
       { label: 'PEC cost per gate γ', value: f6(r.gamma) },
       { label: 'PEC mean of the estimator', value: f6(r.pec) },
       { label: 'PEC total γ^L', value: sig(r.gammaTotal) },
-      { label: 'PEC shot overhead γ^(2L)', value: sig(r.overhead) },
+      { label: 'PEC sufficient shot-budget factor γ^(2L)', value: sig(r.overhead) },
       { label: 'Precision', value: 'Exact expected values, rounded to six decimal places. No shots are drawn.' },
     ];
   },
@@ -103,9 +103,9 @@ const nominal = [1, 2, 20, 1000];
 const ask = mitigation(100, '1').overhead;
 const nearest = nominal.reduce((best, v, i) => (Math.abs(Math.log(ask / v)) < Math.abs(Math.log(ask / nominal[best])) ? i : best), 0);
 export const guess = makeGuess({
-  question: 'A circuit has 100 noisy layers with 1% depolarizing noise each. Probabilistic error cancellation removes the bias. About how many times more shots does it need than a noiseless run for the same precision?',
+  question: 'A circuit has 100 noisy layers with 1% depolarizing noise each. Probabilistic error cancellation removes the bias. By what factor does the range-based sufficient shot budget grow compared with the same noiseless bound?',
   choices, answer: nearest,
-  why: 'Set L = 100 and noise = 1%. The shot overhead γ^(2L) is about 20. At L = 200 it is about 410, so the cost grows exponentially with depth.',
+  why: 'Set L = 100 and noise = 1%. The sufficient shot-budget factor γ^(2L) is about 20. At L = 200 it is about 410. This is not a required shot ratio.',
 });
 
 export { defaults, runMathLab };
