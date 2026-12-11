@@ -12,13 +12,16 @@ import { defaults, runMathLab } from './math-lab.ts';
 //   Proof: for a hidden state with Bloch vector r (|r| <= 1) and Alice's answers a_k = +-1, the sum is
 //   -(sum_k a_k m_k) . r <= |sum_k a_k m_k|. Bob uses the anti-aligned observable -(m_k . sigma) (the singlet is
 //   anticorrelated), so the quantum value is n p.
-// - Certified thresholds, all for projective measurements, are constants here, not calculated:
+// - Thresholds, all for projective measurements, are constants here, not calculated:
 //   steerable exactly when p > 1/2 (Wiseman, Jones, Doherty 2007); Bell-local model known through
-//   0.6874 (rounded down from Designolle et al. 2023); violation above 0.69505
-//   (rounded up from the independently checked Márton et al. 2026 preprint witness).
+//   0.6874 (rounded down from Designolle et al. 2023); peer-reviewed violation above 0.6961
+//   (rounded up from Designolle et al. 2023, L/Q = 0.69606..., and 2026, 1/1.43670 = 0.69604...);
+//   violation above 0.69505 only from the Márton et al. 2026 preprint (not peer reviewed; its vector
+//   witness checked with exact arithmetic and its exact search rerun, rounded up).
 export const STEER_ALL_PROJECTIVE = 1 / 2;
 export const BELL_LOCAL_UP_TO = 0.6874;
 export const BELL_VIOLATED_ABOVE = 0.69505;
+export const BELL_VIOLATED_PUBLISHED_ABOVE = 0.6961;
 const EPS = 1e-12;
 const phi = (1 + Math.sqrt(5)) / 2;
 const unit = (v: number[]): number[] => { const l = Math.hypot(...v); return v.map(x => x / l); };
@@ -54,22 +57,24 @@ export function werner(p: number): Matrix {
 const tr = (m: Matrix): number => m.reduce((t, row, i) => t + row[i].re, 0);
 const expect = (rho: Matrix, op: Matrix): number => tr(matMul(rho, op));
 
-export type Status = 0 | 1 | 2 | 3 | 4;
+export type Status = 0 | 1 | 2 | 3 | 4 | 5;
 export const STATUS_TEXT: Record<Status, string> = {
   0: 'Separable: no entanglement.',
   1: 'Entangled, but not steerable with projective measurements (a local hidden state model exists). No Bell violation either.',
   2: 'Steerable, yet a local hidden variable model reproduces every projective-measurement Bell test.',
   3: 'Steerable. The displayed projective Bell bounds do not classify this p.',
-  4: 'Steerable and Bell nonlocal: a Bell inequality violation with projective measurements is known.',
+  4: 'Steerable. A 2026 preprint reports a Bell violation here; not yet peer reviewed.',
+  5: 'Steerable and Bell nonlocal: a Bell inequality violation with projective measurements is known.',
 };
-/** Where p sits: 0 separable, 1 entangled only, 2 steerable with a Bell-local model, 3 steerable and not classified by displayed Bell cutoffs, 4 Bell nonlocal. */
+/** Where p sits: 0 separable, 1 entangled only, 2 steerable with a Bell-local model, 3 steerable and not classified by displayed Bell cutoffs, 4 Bell violation from the preprint only, 5 Bell nonlocal (peer reviewed). */
 export function status(p: number): Status {
   const negativity = (1 - 3 * p) / 4; // smallest eigenvalue of the partial transpose
   if (negativity >= -EPS) return 0;
   if (p <= STEER_ALL_PROJECTIVE + EPS) return 1;
   if (p <= BELL_LOCAL_UP_TO) return 2;
   if (p <= BELL_VIOLATED_ABOVE) return 3;
-  return 4;
+  if (p <= BELL_VIOLATED_PUBLISHED_ABOVE) return 4;
+  return 5;
 }
 
 export type Result = { negativity: number; score: number; bound: number; n: number; chsh: number };
@@ -111,9 +116,9 @@ export const mathLab: MathLab = {
       row('Steerable when arbitrary projective choices are allowed?', yes(p > STEER_ALL_PROJECTIVE + EPS)),
       row('CHSH value with the best nontrivial spin axes', fmt(r.chsh)),
       row('CHSH above the local bound 2?', yes(r.chsh > 2 + 1e-9)),
-      row('Bell nonlocality, projective measurements (conservative cutoffs)', 'local model guaranteed for p ≤ ' + fmt(BELL_LOCAL_UP_TO) + '; violation guaranteed for p > ' + fmt(BELL_VIOLATED_ABOVE) + '; exact threshold unknown'),
+      row('Bell nonlocality, projective measurements (conservative cutoffs)', 'local model guaranteed for p ≤ ' + fmt(BELL_LOCAL_UP_TO) + '; violation for p > ' + fmt(BELL_VIOLATED_ABOVE) + ' from a 2026 preprint (not peer reviewed; its exact search was rerun here); peer-reviewed bound: p above about ' + fmt(BELL_VIOLATED_PUBLISHED_ABOVE) + '; exact threshold unknown'),
       row('Where this state sits', STATUS_TEXT[st]),
-      row('Precision', 'Matrix calculation, no shots, rounded to nine decimal places. Projective measurements only; the Bell cutoffs use the 2023 published local model and a checked 2026 preprint violation bound, not calculated here.'),
+      row('Precision', 'Matrix calculation, no shots, rounded to nine decimal places. Projective measurements only; the Bell cutoffs use the 2023 published local model, the published violation bounds (2023, 2026) and a 2026 preprint violation bound (not peer reviewed), not calculated here.'),
     ];
   },
 };
@@ -124,9 +129,10 @@ const choices = [
   'Steerable, yet a local model reproduces every projective-measurement Bell test',
   'Bell nonlocal: some Bell inequality is violated',
 ] as const;
-// Status 3 (p above 0.6874 through 0.69505) has no choice: the conservative displayed cutoffs do not classify it.
-const toChoice: Record<Status, number | null> = { 0: 0, 1: 1, 2: 2, 3: null, 4: 3 };
-const answerFor = (p: number): number => { const k = toChoice[status(p)]; if (k === null) throw new RangeError('no guess answer in the unclassified interval'); return k; };
+// Status 3 (p above 0.6874 through 0.69505) has no choice: the displayed cutoffs do not classify it.
+// Status 4 (p above 0.69505 through 0.6961) has no choice either: only a preprint classifies it.
+const toChoice: Record<Status, number | null> = { 0: 0, 1: 1, 2: 2, 3: null, 4: null, 5: 3 };
+const answerFor = (p: number): number => { const k = toChoice[status(p)]; if (k === null) throw new RangeError('no guess answer where peer-reviewed bounds do not classify p'); return k; };
 const starting = runMathLab(mathLab, defaults(mathLab));
 if (starting.length === 0) throw new Error('lab did not run');
 export const guess = makeGuess({
