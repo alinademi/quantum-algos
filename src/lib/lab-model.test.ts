@@ -22,3 +22,10 @@ test('missing, empty, undefined, unknown and repeated models are rejected',()=>{
   for(const m of [undefined,'',[],['Exact simulation','Exact simulation'],'Quantum']) assert.equal(validLabModels(m),false);
   assert.ok(validLabModels(['Exact simulation','Sampled from ideal model']));
 });
+
+test('Given a sparse Lab model array, When validating, Then no absent or inherited badge is accepted',()=>{
+  for(const models of [Array(1),['Exact simulation', ,],['Exact simulation', undefined]])assert.equal(validLabModels(models),false);
+  const inherited=Array(1);Object.setPrototypeOf(inherited,Object.assign(Object.create(Array.prototype),{0:'Exact simulation'}));
+  assert.equal(validLabModels(inherited),false);
+  assert.equal(validLabModels(['Exact simulation','Ideal probabilities']),true);
+});
