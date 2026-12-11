@@ -102,4 +102,4 @@ Why these: each topic has built lessons that cover the idea in depth, and each c
 
 1. Approve one post every two weeks, or choose another pace.
 2. Approve, change or reorder the 10 topics.
-3. The existing post `why-learn-quantum-now.md` lists the author as "Quantum Computing Era", which is another site's name. Decide the author name for posts (ties to the brand rename in #555).
+3. Post author: the existing post will read "Quantum Computing Central" once #555 merges. Keep that as the author for all posts unless the owner picks a person.
