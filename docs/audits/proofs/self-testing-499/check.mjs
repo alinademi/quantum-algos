@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
-// Run from repository root. Optional root points at the separately published #495 tree.
+// Run from repository root. Optional QCE_CHECK_ROOT points at another tree to check.
 const root=process.env.QCE_CHECK_ROOT||process.cwd();
 const {mathLab,guess}=await import(pathToFileURL(resolve(root,'src/lib/sims/self-testing.ts')));
 const {runMathLab,defaults,InputError}=await import(pathToFileURL(resolve(root,'src/lib/sims/math-lab.ts')));
@@ -20,7 +20,6 @@ const texts=[
  'Pair cos 30°|00⟩ + sin 30°|11⟩. Alice: Z and X. Bob: the two dials that score best for this state.',
  'Pair |00⟩, a product state. Everyone always measures Z.'
 ];
-let wrongVerdicts=0;
 for(const [i,device] of ids.entries()){
  const E=i<3?[r,r,r,-r]:i===3?[q,q,k*z,-k*z]:[1,1,1,1];
  const A=i<3?[0,0]:i===3?[.5,0]:[1,1];
@@ -49,19 +48,18 @@ for(const [i,device] of ids.entries()){
  const verdict=actual['What the CHSH value says'];
  if(i<3){
   assert.match(verdict,/^S = 2√2/);assert.match(verdict,/local isometries/);
-  if(verdict.includes('free inputs, i.i.d. rounds')) wrongVerdicts++;
-  if(process.env.QCE_CHECK_ROOT) assert.match(verdict,/No i.i.d. rounds are required/);
- } else if(i===3) assert.match(verdict,/above 2 but below 2√2/);
- else assert.match(verdict,/at most 2/);
- if(process.env.QCE_CHECK_ROOT) {
-  assert.ok(!verdict.includes('free inputs, i.i.d. rounds'));
-  if(i===3) assert.match(verdict,/above 2 but below 2√2/);
-  if(i===4) assert.match(verdict,/score alone cannot certify entanglement/);
+  assert.match(verdict,/No i.i.d. rounds are required/);
+ } else if(i===3) {
+  assert.equal(verdict,'S is above 2 but below 2√2: the exact maximal-score self-test does not apply. The CHSH value alone does not identify the state; the full table of probabilities can carry more information.');
+  assert.ok(!verdict.includes('other devices might give them'));
+ } else {
+  assert.match(verdict,/at most 2/);
+  assert.match(verdict,/score alone cannot certify entanglement/);
  }
+ assert.ok(!verdict.includes('free inputs, i.i.d. rounds'));
 }
 for(const input of [{},{device:'invalid'},{device:'textbook',extra:'0'},{device:''},{device:1}])
  assert.throws(()=>runMathLab(mathLab,input),InputError);
 assert.deepEqual(defaults(mathLab),{device:'textbook'});
 assert.match(guess.choices[guess.answer],/^One maximally entangled qubit pair, but only up to local isometries/);
-console.log('Five settings, 80 probabilities, 70 displayed non-verdict row comparisons (including grouped probability rows), five verdict checks, 5 invalids, Guess index 1.');
-console.log('Exact-score i.i.d. verdict defects:',wrongVerdicts,'(known separate #495; fixed candidate requires zero).');
+console.log('Five settings, 80 probabilities, 70 displayed non-verdict row comparisons (including grouped probability rows), five verdict checks (no i.i.d. premise; exact partial-pair verdict), 5 invalids, Guess index 1.');
