@@ -3,7 +3,7 @@ description: "Learn continuous-time quantum noise through the Markovian Lindblad
 answer: "With constant coefficients, the Gorini–Kossakowski–Sudarshan–Lindblad equation generates a time-homogeneous Markovian completely positive trace-preserving semigroup. Its dissipative terms describe effects such as energy relaxation (T1) and coherence loss (T2)."
 myth:
   claim: "Coherence cannot outlast population, so T2 ≤ T1."
-  truth: "The true bound is T2 ≤ 2T1, because 1/T2 = 1/(2T1) + 1/Tφ. With no pure dephasing T2 = 2T1; the lab shows T1 = 2 and T2 = 4."
+  truth: "In the fixed-rate exponential model with independent relaxation and pure dephasing, T2 ≤ 2T1, because 1/T2 = 1/(2T1) + 1/Tφ. With no pure dephasing T2 = 2T1; the lab shows T1 = 2 and T2 = 4."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -25,7 +25,7 @@ An open qubit interacts with its environment. In fixed-rate zero-temperature rel
 
 <Depth level="engineer">
 
-For time-independent H and Lindblad operators Lⱼ, the GKSL generator (Gorini, Kossakowski and Sudarshan 1976; Lindblad 1976) is
+For a time-independent Hermitian Hamiltonian H and Lindblad operators Lⱼ, the GKSL generator (Gorini, Kossakowski and Sudarshan 1976; Lindblad 1976) is
 
 $$
 \dot\rho=-i[H,\rho]+\sum_j\left(L_j\rho L_j^\dagger-\tfrac12\{L_j^\dagger L_j,\rho\}\right).
