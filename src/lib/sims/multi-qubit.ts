@@ -168,4 +168,4 @@ export function readout(settings: readonly Setting[], order: Order, shotCounts: 
 }
 
 import { makeGuess } from "../guess.ts";
-export const guess = makeGuess({question: "How many amplitude slots are in the full vector of a pure three-qubit state?", choices: ["3", "6", "8"], answer: registerState(["0","0","0"],"left").length===8 ? 2 : 1, why: "Each additional qubit doubles the dimension."});
+export const guess = makeGuess({question: "How many amplitude slots are in the full vector of a pure three-qubit state?", choices: ["3", "6", "8"], answer: registerState(["0","0","0"],"left").length===8 ? 2 : 1, why: "Set the lab to 3 qubits: the pure-state vector has 8 rows. Each additional qubit doubles the dimension."});

@@ -14,7 +14,7 @@ import QubitRegister from '../../components/tools/QubitRegister.astro';
 <Depth level="kid">
 Three coins can land in 8 patterns, from heads-heads-heads to tails-tails-tails. Add a fourth coin and there are 16. Each new coin doubles the count.
 
-Qubits have patterns too: 000, 001, 010 and so on, up to 111 for three qubits. For a pure quantum state, the full list has 8 numbers called amplitudes, one for each pattern. Measure in the usual 0 and 1 basis and you get just one pattern. The squared sizes of the amplitudes set the odds. A mixed state needs a different description. Some pure states, such as qubits set separately in this lab, have a shorter description.
+Qubits have patterns too: 000, 001, 010 and so on, up to 111 for three qubits. For a pure state (one definite quantum state, not a random mix of several), the full list has 8 numbers called amplitudes, one for each pattern. Measure each qubit as 0 or 1 and you get just one pattern. The squared sizes of the amplitudes set the odds. A random mix of states, called a mixed state, needs a different description. Some pure states, such as qubits set separately in this lab, have a shorter description.
 
 People must also agree which qubit is written first. Think of a date: in some countries 3/4 means March 4, in others April 3. This site writes qubit 0 on the left. Qiskit, a kit for programming quantum computers, uses qubit 0 on the right in its basis strings.
 
