@@ -1,8 +1,8 @@
 // Cost of throwing shots away. Toy model of an error-DETECTING scheme: a run has G physical two-qubit gates, each fails
 // independently with chance p, and every fault is detected (assumption: this gives the lowest kept fraction, the worst case for it, and the best accuracy for kept runs). A run is kept
 // only when no fault happened, so the kept fraction is (1 - p)^G and the shots needed per kept shot are (1 - p)^(-G).
-// Real detection codes of distance 2 detect any single fault but can miss two faults; error correction (distance 3 or more)
-// does not discard runs for detected faults. G = 1132 and 2132 are the numbers of physical two-qubit gates in the two
+// Real distance-2 codes detect single-qubit data Pauli errors with ideal checks, not every circuit fault.
+// Correcting codes can keep runs with correctable errors but may reject other runs. G = 1132 and 2132 are the numbers of physical two-qubit gates in the two
 // portfolio-optimization QAOA circuits of Perlin et al. 2026 (arXiv 2603.04584); this lab does not use their error rates.
 import { makeGuess } from '../guess.ts';
 import { InputError, type MathLab } from './math-lab.ts';
