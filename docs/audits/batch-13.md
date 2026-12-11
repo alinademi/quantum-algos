@@ -129,3 +129,21 @@ Candidate: branch `issue-432-batch-13-native` at `1e6520a`, which is `main` at `
 Text buttons are identified by their text, so 1.4.11 is not applied to their borders. An earlier run flagged 9 "This stop" and "Learn first" labels at contrast near 1.0; the page had shifted between measuring the box and the screenshot, so the shot showed the dark button below. Taking the element's own screenshot once its box is stable removed them, and no box moved in the recorded run.
 
 **Not covered.** 1.4.1 (use of color), 1.4.4 (resize text), 1.4.12 (text spacing), 1.4.13 (content on hover or focus) and 2.4.3 (focus order), which need a person's judgement; contrast in hover, focus and disabled states; text inside MathML and SVG; the text of a select's chosen value; the contrast of focus rings; motion driven by JavaScript or canvas. Also other screen readers (NVDA, JAWS, VoiceOver, TalkBack) and other platforms, and audio. This is a scoped check of one setup, not universal accessibility certification.
+
+## Dated primary-source follow-up, 2026-12-06 (#543)
+
+Candidate production commit [1c4d760dc40dc825e889d683f7085a3d02c84848](https://github.com/alinademi/quantum-algos/commit/1c4d760dc40dc825e889d683f7085a3d02c84848), parent fc4ef7e2987f2c49c44f43202b7465c601b72e53. A new focused issue records the previously unresolved primary bodies from #430; the closed historical issue and old ledger are left intact. [Source manifest and claim ledger](batch-13-sources-543-2026-12-06.md) records two HTTP 200 primary PDFs, exact versions, SHA-256 hashes, licenses, pages, and both failed old alternatives. The imported bound is source-verified under #526, with the independent F2/F3 derivation's depth-one and constant clarified.
+
+| Stop | Finding and disposition |
+|---|---|
+| oracle-separations | FIX P2: `docs/references.md:86,1630` and `src/content/stops/oracle-separations.mdx:28` replace the failed ECCC reader link with the STOC 2019 Appendix A proof and name Corollary 1.5. No changes to the lab or established finite mathematics. |
+| forrelation | FIX P2: `docs/references.md:86,1633` and `src/content/stops/forrelation.mdx:28` cite Theorem 1.1 and Corollary 1.5 and distinguish the different sign distribution. No changes to the lab or fixed-gap claim. |
+
+Actual check results on this candidate (no live external links followed by the browser):
+
+- `npm test`: 3277 passed, 0 failed; `npx astro build`: 345 pages; `npx astro check`: 815 files, 0 errors, 0 warnings, 183 hints.
+- `node docs/audits/batch-13-check.mjs`: 108 independent settings, 82 invalid inputs, 10 Guess keys, all passed. Includes all 20 oracle-separations and 6 forrelation settings.
+- `node docs/audits/batch-13-543-browser.mjs`: Chromium 158.0.8127.0, 16 real page visits (two stops, four widths 320/390/768/1280, both light/dark), 48 level renders, 208 full legal lab combinations, both correct/incorrect Guess outcomes and Reset each visit; new inline and Learn more URLs in DOM, no obsolete ECCC link, zero console errors or page overflow. Preview used `--ignore-lock` and was stopped. [Actual output](batch-13-543-browser-results.txt).
+- `python3 scripts/check-ref.py docs/references.md` (without `--links`): 180-second timeout, exit 124, no checker output. The two individual DOI metadata checks returned DNS failures, not a pass.
+- Separate offline structural subset of the canonical checker (`check_picks`, `check_lesson_links`, `check_inline_arxiv_sources` with link opening disabled): 914 registered sources, 1695 lesson links, 0 structural problems. This is not a metadata pass.
+- Not run: live replay `python3 scripts/check-ref.py docs/references.md --links`; accessibility checks (axe, native screen reader, keyboard and contrast). Waiting for the live link replay and accessibility checks (Claude). Still blocked on checker completion and full batch certification; no claim of whole-lesson or batch PASS.
