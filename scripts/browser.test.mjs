@@ -210,7 +210,7 @@ for (const width of widths) {
   }));
 }
 
-for (const width of widths) for (const colorScheme of ['light', 'dark']) for (const route of routes) test(`enlarged text ${width}px ${colorScheme} ${route}`, { timeout: 180_000 }, () => visit(width, route, async page => {
+for (const width of widths) for (const colorScheme of ['light', 'dark']) for (const route of [...routes, '/learn/double-slit/']) test(`enlarged text ${width}px ${colorScheme} ${route}`, { timeout: 180_000 }, () => visit(width, route, async page => {
   await page.emulateMedia({ colorScheme });
   await page.evaluate(() => document.documentElement.style.fontSize = '200%');
   await page.evaluate(() => document.fonts.ready);
@@ -224,6 +224,33 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) for (co
     await checkLayout(page);
   }
   await checkAxe(page, `enlarged text ${width} ${colorScheme} ${route}`);
+}));
+
+// Short values (readouts, counts, tool labels, table headers) must not split mid-token at default text size.
+// Cases are pages where a body-wide overflow-wrap: anywhere once split them.
+const atomic = '.tool output, .tool .val, .tool label, .doto, .count, main th';
+const atomicCases = [
+  ['/learn/entanglement-entropy/', 1280], ['/learn/entanglement-entropy/', 390], ['/learn/entanglement-entropy/', 320],
+  ['/learn/state-discrimination/', 320], ['/learn/mixed-states/', 320], ['/learn/entanglement/', 390],
+  ['/learn/interference/', 320], ['/learn/mach-zehnder/', 320], ['/map/', 320], ['/map/', 390],
+  ['/learn/no-cloning/', 320], ['/learn/postulates/', 320], ['/learn/ghz-paradox/', 320], ['/learn/partial-measurement/', 320],
+];
+for (const [route, width] of atomicCases) test(`default text keeps short values whole ${width}px ${route}`, { timeout: 180_000 }, () => visit(width, route, async page => {
+  const els = page.locator(atomic);
+  assert(await els.count() > 0, `No short values matched on ${route}`);
+  const split = await els.evaluateAll(list => list.flatMap(el => {
+    const out = [];
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walker.nextNode());) for (const m of n.data.matchAll(/\S+/g)) {
+      const r = document.createRange();
+      r.setStart(n, m.index);
+      r.setEnd(n, m.index + m[0].length);
+      if (new Set([...r.getClientRects()].filter(b => b.width > 0).map(b => Math.round(b.top))).size > 1) out.push(m[0]);
+    }
+    return out;
+  }));
+  assert.deepEqual(split, [], `Split short values on ${route}`);
+  await checkLayout(page);
 }));
 
 for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`map view counts ${width}px ${colorScheme}`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
