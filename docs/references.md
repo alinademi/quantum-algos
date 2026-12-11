@@ -84,7 +84,8 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | aharonov-2022-noisyrcs | Aharonov et al. | 2022 | A polynomial-time classical algorithm for noisy random circuit sampling | arXiv | Paper | Research | - | arXiv:2211.03999 | https://arxiv.org/abs/2211.03999 | - |
 | atia-2016-fastforward | Atia and Aharonov | 2016 | Fast-forwarding of Hamiltonians and Exponentially Precise Measurements | arXiv | Paper | Research | - | arXiv:1610.09619 | https://arxiv.org/abs/1610.09619 | - |
 | mosca-2000-private | Mosca, Tapp and de Wolf | 2000 | Private Quantum Channels and the Cost of Randomizing Quantum Information | arXiv | Paper | Research | - | arXiv:quant-ph/0003101 | https://arxiv.org/abs/quant-ph/0003101 | - |
-| raz-2018-oracle | Raz and Tal | 2018 | Oracle Separation of BQP and PH | ECCC TR18-107 | Paper | Research | - | - | https://eccc.weizmann.ac.il/report/2018/107/download/ | Conference version 2019 |
+| raz-2018-oracle | Raz and Tal | 2019 | Oracle Separation of BQP and PH | STOC 2019 | Paper | Research | 10.1145/3313276.3316315 | - | https://par.nsf.gov/servlets/purl/10121211#page=2 | First version ECCC TR18-107 (2018); NSF-hosted conference version |
+| tal-2017-fourier | Tal | 2017 | Tight Bounds on the Fourier Spectrum of AC0 | CCC 2017 | Paper | Research | 10.4230/LIPIcs.CCC.2017.15 | - | https://drops.dagstuhl.de/storage/00lipics/lipics-vol079-ccc2017/LIPIcs.CCC.2017.15/LIPIcs.CCC.2017.15.pdf#page=15 | Theorem 37(3), proof dependency for #430 and #543 |
 | wu-2020-stochastic | Wu | 2020 | A stochastic calculus approach to the oracle separation of BQP and PH | arXiv | Paper | Research | - | arXiv:2007.02431 | https://arxiv.org/abs/2007.02431 | Audit source for #430 |
 | tal-2019-optimal | Tal | 2019 | Towards Optimal Separations between Quantum and Randomized Query Complexities | arXiv | Paper | Research | - | arXiv:1912.12561 | https://arxiv.org/abs/1912.12561 | Audit source for #430 |
 | aharonov-1996-threshold | Aharonov and Ben-Or | 1996 | Fault Tolerant Quantum Computation with Constant Error | arXiv | Paper | Research | - | arXiv:quant-ph/9611025 | https://arxiv.org/abs/quant-ph/9611025 | STOC version 1997 |
@@ -1637,10 +1638,10 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | adversary-method | dewolf-notes | Section 12.1, The generalized adversary bound | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=111 |
 | speedup-needs-structure | beals-2001-polynomials | Section 5, Polynomial relation between classical and quantum complexity | https://arxiv.org/abs/quant-ph/9802049 |
 | oracle-separations | bernstein-1997-complexity | Section 8.4, Fourier Sampling and the power of QTMs | https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=45 |
-| oracle-separations | raz-2018-oracle | Full paper: BQP versus PH oracle separation | https://eccc.weizmann.ac.il/report/2018/107/download/ |
+| oracle-separations | raz-2018-oracle | Appendix A: proof of Corollary 1.5 (oracle separation of BQP and PH) | https://par.nsf.gov/servlets/purl/10121211#page=10 |
 | oracle-separations | dewolf-notes | Section 3.3.2, Lower bound (classical algorithms for Simon's problem) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=37 |
 | forrelation | aaronson-2018-forrelation | Full paper: Forrelation | https://arxiv.org/abs/1411.5729 |
-| forrelation | raz-2018-oracle | Full paper: BQP versus PH oracle separation | https://eccc.weizmann.ac.il/report/2018/107/download/ |
+| forrelation | raz-2018-oracle | Theorem 1.1 and Corollary 1.5: distributional bound and oracle separation | https://par.nsf.gov/servlets/purl/10121211#page=2 |
 | model-equivalence | raussendorf-2001-oneway | Full paper: one-way quantum computing | https://arxiv.org/abs/quant-ph/0010033 |
 | model-equivalence | childs-2008-universalwalk | Full paper: Universal continuous-time quantum walks | https://arxiv.org/abs/0806.1972 |
 | model-equivalence | aharonov-2007-adiabatic | Full paper: adiabatic equals circuit model | https://arxiv.org/abs/quant-ph/0405098 |
