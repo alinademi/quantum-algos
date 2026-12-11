@@ -1,0 +1,40 @@
+name: Science mistake
+description: Report a claim in a lesson that may be wrong. We check it. We do not promise a fix.
+title: "Science: "
+labels: ["status:backlog", "type:bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Your report is a claim. We check it against the source and the proof. If it is wrong, we may close this issue and say why.
+
+        Give the exact words, where they are, and a source at the exact place or a proof. Reports without these, or copied from a tool without a person checking them, may be closed without a full answer.
+  - type: input
+    id: lesson
+    attributes:
+      label: Lesson
+      description: The page URL or the lesson id.
+      placeholder: "https://quantumcomputingcentral.com/..."
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: The claim and where it is
+      description: Copy the exact words. Say where they are (section, level, lab, or quiz).
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why you think it is wrong
+      description: Give a source at the exact place (section, theorem, page), or a proof or counterexample.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Proposed fix
+      description: Optional.
+    validations:
+      required: false
