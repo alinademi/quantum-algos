@@ -13,8 +13,14 @@ a:hover { text-decoration-thickness: 2px }
 :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 4px }
 img, svg, canvas { display: block; max-width: 100% }
 code { font: 500 .92em var(--mono) }
-/* Display math scrolls inside its own box on small screens, never the page. */
+/* Math never wraps, so a formula too wide for its line scrolls inside its own box, never the page. */
 .katex:has(> math[display="block"]) { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden }
+/* Inline math scrolls only where its first line can keep the text baseline (no Safari yet; there it can still overflow).
+   The padding gives italic overhang and sub- and superscripts room inside the clip; the negative margin keeps line height and position.
+   Not in a table: the table box scrolls instead, and the padding would make it scroll up and down. */
+@supports (baseline-source: first) {
+  .katex:not(:has(> math[display="block"]), .lesson-table-scroll *) { display: inline-block; baseline-source: first; max-width: calc(100% + .55em); overflow-x: auto; overflow-y: hidden; padding: .5em .275em; margin: -.5em -.275em }
+}
 math[display="block"] { padding-block: var(--s2); font-size: 1.2em }
 
 .wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--gut)); margin-inline: auto; padding-left: max(var(--gut), env(safe-area-inset-left, 0px)); padding-right: max(var(--gut), env(safe-area-inset-right, 0px)) }
@@ -34,7 +40,7 @@ math[display="block"] { padding-block: var(--s2); font-size: 1.2em }
 .btn-line:hover { background: var(--ink); color: var(--paper) }
 
 /* Live tools: the shared frame every tool uses. Each tool adds its own scoped styles. */
-.tool { display: grid; gap: var(--s4); min-width: 0 }
+.tool { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); min-width: 0; container-type: inline-size }
 .tool canvas { width: 100% }
 .tool-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3) }
 .tool-readout { min-height: 1.6em; font-size: 1.0625rem; max-width: var(--read) }
@@ -43,10 +49,17 @@ math[display="block"] { padding-block: var(--s2); font-size: 1.2em }
 .tool output { font: 500 1rem var(--mono) }
 /* Long text wraps anywhere (body); short values, labels and table headers stay whole. */
 .tool output, .tool .val, .tool label, .doto, main th { overflow-wrap: normal }
+/* Under 10em of line (enlarged text on a phone): a value drops below its label, fieldsets may shrink,
+   and a long word in a label or table header may break. Values stay whole. Default text never gets here. */
+@container (max-width: 10em) {
+  .tool .row { flex-wrap: wrap }
+  .tool fieldset { min-inline-size: 0 }
+  .tool label, .tool th { overflow-wrap: anywhere }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important }
 }
 @media (min-width: 40rem) {
-  :root { --gut: 2rem }
+  :root { --gut: min(2rem, 5vw) }
 }

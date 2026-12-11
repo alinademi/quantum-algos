@@ -3,22 +3,11 @@
 ---
 <div class="lesson-table-scroll"><slot /></div>
 <style>
-  .lesson-table-scroll { max-width: 100%; overflow-x: auto }
+  .lesson-table-scroll { position: relative; max-width: 100%; overflow-x: auto }
+  /* In a lab tool the table was a stretched grid item; keep that width. */
+  :global(.tool) .lesson-table-scroll { display: grid }
 </style>
 <script>
-  const boxes = document.querySelectorAll<HTMLElement>('.lesson-table-scroll');
-  const update = (el: HTMLElement) => {
-    if (el.clientWidth > 0 && el.scrollWidth > el.clientWidth) {
-      el.tabIndex = 0;
-      el.setAttribute('role', 'region');
-      el.setAttribute('aria-label', 'Scrollable table');
-    } else {
-      el.removeAttribute('tabindex');
-      el.removeAttribute('role');
-      el.removeAttribute('aria-label');
-    }
-  };
-  const resize = new ResizeObserver(entries => entries.forEach(({ target }) => update(target as HTMLElement)));
-  boxes.forEach(el => { resize.observe(el); update(el); });
-  document.fonts.ready.then(() => boxes.forEach(update));
+  import { keyboardScroll } from '../../lib/scroll-regions.ts';
+  keyboardScroll('.lesson-table-scroll', { role: 'region', 'aria-label': 'Scrollable table' });
 </script>
