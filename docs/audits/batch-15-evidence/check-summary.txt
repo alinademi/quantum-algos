@@ -1,0 +1,50 @@
+Baseline npm test
+✔ Hypercube 32: every edge clears unrelated node disks and stays within the picture (255.032822ms)
+ℹ tests 3268
+ℹ suites 0
+ℹ pass 3268
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31081.390745
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+Candidate npm test
+✔ Hypercube 32: every edge clears unrelated node disks and stays within the picture (306.802859ms)
+ℹ tests 3269
+ℹ suites 0
+ℹ pass 3269
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29498.144457
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+Baseline build
+17:11:24 [build] 345 page(s) built in 25.47s
+17:11:24 [build] Complete!
+Candidate build
+17:19:58 [build] 345 page(s) built in 21.70s
+17:19:58 [build] Complete!
+Baseline typecheck
+
+Result (801 files): 
+- 0 errors
+- 0 warnings
+- 181 hints
+
+Candidate typecheck
+
+Result (804 files): 
+- 0 errors
+- 0 warnings
+- 183 hints
+

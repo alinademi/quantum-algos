@@ -735,3 +735,28 @@ Output: GHZ Z: (1/2,0) each; GHZ X: (1/2,1) each; W Z: (2/3,1), (1/3,0); W X: (1
 **Scientific verdict: PASS for all 20 corrected lessons, within the explicitly stated model and curriculum scope.** Every required mathematical theorem claimed by these lessons has an independent derivation in this report; every required nonmathematical or empirical claim has a verified free source or explicit postulate/interpretive scope. No required scientific proof or reference verification remains UNRESOLVED. The original pinned version was FIX, not retroactively PASS. Findings classified P1, P2 and P3 are tracked individually above and repaired in the content-addressed correction tree. All tested integration and browser gates passed with the limits stated above.
 
 The measurement problem, physical axioms, comparisons of interpretations beyond their modeled operational predictions and the truth or falsity of objective collapse are not settled by this audit. The models are not experimental demonstrations. They are deliberately identified as physical assumptions or open questions, not unresolved verification of a theorem that the lessons assert. No source requiring paid access or login is retained for Batch 04. No claim is made that these 20 lessons establish every theorem or every fact across the rest of the course.
+
+## Independent review, part 1 of 2 (#451), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `fb0c9bf`, not the commits pinned above.
+
+Stops: ghz-w, ghz-paradox, contextuality, no-signaling, no-cloning, state-discrimination, postulates, observables, expectation-values, uncertainty.
+
+- Read every level, myth and answer of the 10 current lessons and rechecked each worked value and argument: W after Carol's 0 with chance 2/3 leaving Ψ⁺, ρ_AB of GHZ and of W (2/3 Ψ⁺ + 1/3 |00⟩), the X-basis route from GHZ to a Bell pair with a Z correction, the product-term count argument; XXX = +1 and XYY = YXY = YYX = −1 on GHZ, the parity argument for 3/4 and the white-noise score (1 + v)/2 above 3/4 exactly when v > 1/2; all six magic-square lines (I, I, I by rows; −I, −I, −I by columns), XYZ = iI and XZY = −iI, the 8/9 sheets differing only bottom-right, and the singlet agreement; ρ_B = I/2 unchanged by any local CPTP map on A and the conjugate-state remark; CNOT cloning, (a³ + b³)² = 1/2 for |+⟩ and 0 for |−⟩, and |x| ≤ |x|² with workspace; Helstrom ½(1 + √(1 − 4p₀p₁c²)) ≈ 85% against 75% at c = 1/√2, the R_Y(90° − γ) basis, and the IDP 1 − c ≈ 29%; the non-unitary |+⟩ ↦ √2|0⟩ example and the product test; ((1, 2), (2, −2)) with eigenvalues 2, −3, odds 4/5 and 1/5, the Bloch form −½ ± 5/2, and the non-Hermitian 3/2 sum; R_Y(60°): ⟨Z⟩ = 1/2, ⟨X⟩ = √3/2, spreads about 0.09 and 0.009; [Z, X] = 2iY, |+i⟩ = SH|0⟩ with both spreads 1, the diag(0, 1, −1) and 0 ⊕ X counterexample, and (ΔZ)² + (ΔX)² ≥ 1.
+- Every kid level gives a picture and says where it breaks.
+- All 10 Guess answers match their questions.
+- `node --test` on the 10 lesson test files: 315 passed, 0 failed. No em dashes in the 10 lessons.
+- Verdict: PASS for the scoped science of these 10 stops. No defect found. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+
+## Independent review, part 2 of 2 (#452), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `fb0c9bf`, not the commits pinned above.
+
+Stops: time-evolution, pictures, mixed-states, density-matrix, noise-channels, decoherence, qudits, measurement-problem, interpretations, partial-trace.
+
+- Read every level, myth and answer of the 10 current lessons and rechecked each worked value and argument: U(t) = cos(ωt/2)I − i sin(ωt/2)n̂·σ, P₁ = sin²α sin²(ωt/2) with 0, 50%, 100%, 50%, 0 at quarter periods, −i|1⟩ at T/2, U(T) = −I, the Larmor sign ωn̂ = −γB; Z_H = cos ωt Z + sin ωt Y, P(0) = 3/4 at 60° in both pictures, SXS† = Y and S†XS = −Y; the |ψ±⟩ ensembles giving diag(1 − p, p) and the +/− test ½ + √(p(1 − p)); ½|0⟩⟨0| + ½|+⟩⟨+| = ((3/4, 1/4), (1/4, 1/4)), ρ₁₀ = ½(x + iy), eigenvalues ½(1 ± r), purity ½(1 + r²), d² − 1 = 8 for a qutrit; the four channel Bloch maps, phase damping 1 − 2p = √(1 − λ), the depolarizing p and q = 3p/4 conventions, |+⟩ at p = 0.1 giving 90%; decoherence r = cosᴺ(θ/2) with cos¹⁰(π/8) ≈ 0.45 and about 0.02 at 50, V = r and V² + D² = 1; qudit F² and F⁴ = I, ZX = ωXZ, F†Z F = X and 2(d − 1) parameters; the pre-measurement entanglement and the trace distance |ab⟨E₀|E₁⟩|; GRW 1/λ ≈ 3 × 10⁸ years, 1 − e⁻¹ ≈ 63%, coherence e⁻¹ ≈ 37% far apart and about 80% at D = r_C, and the pilot-wave equivariance; tr_B on Φ⁺ giving I/2 and diag(1 − p, p) for the tool's pair.
+- Every kid level gives a picture and says where it breaks, after the fix below.
+- All 10 Guess answers match their questions.
+- `node --test` on the 10 lesson test files: 383 passed, 0 failed. No em dashes in the 10 lessons.
+- Fixed here (P3): the mixed-states kid level only implied where its coin picture breaks (AGENTS.md asks for it). It now says so at the Bell-pair example.
+- Verdict: PASS for the scoped science of these 10 stops. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.

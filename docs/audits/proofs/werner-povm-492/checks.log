@@ -1,0 +1,27 @@
+Current-main proof-only branch (no application edits)
+ℹ tests 3277
+ℹ pass 3277
+ℹ fail 0
+ℹ duration_ms 29902.869245
+
+23:33:25 [build] ✓ Completed in 21.86s.
+23:33:25 [build] 345 page(s) built in 24.08s
+23:33:25 [build] Complete!
+Application candidate (#413 prior fixes) batch replay
+bound-entanglement 2 settings; 4 rejected invalid inputs; Guess key 0
+tsirelson 35 settings; 7 rejected invalid inputs; Guess key 1
+steering 32 settings; 7 rejected invalid inputs; Guess key 2
+self-testing 5 settings; 4 rejected invalid inputs; Guess key 1
+discord 10 settings; 7 rejected invalid inputs; Guess key 0
+resource-theories 16 settings; 7 rejected invalid inputs; Guess key 0
+coherence-resource 20 settings; 7 rejected invalid inputs; Guess key 0
+magic 6 settings; 4 rejected invalid inputs; Guess key 0
+quantum-thermo 45 settings; 10 rejected invalid inputs; Guess key 0
+process-tomography 10 settings; 7 rejected invalid inputs; Guess key 0
+TOTAL 181 settings 64 invalid inputs, 10 Guess keys
+Proof-only current-main browser
+{"id":"steering","width":320,"problems":[],"consoleErrors":[]}
+{"id":"steering","width":390,"problems":[],"consoleErrors":[]}
+{"id":"steering","width":768,"problems":[],"consoleErrors":[]}
+{"id":"steering","width":1280,"problems":[],"consoleErrors":[]}
+TOTAL problems 0
