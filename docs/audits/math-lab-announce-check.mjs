@@ -8,7 +8,7 @@ const port = +(process.env.PORT || 4896);
 const up = () => fetch('http://127.0.0.1:' + port).then(r => r.ok, () => false);
 const ids = fs.readdirSync(new URL('../../dist/learn/', import.meta.url)).filter(id => {
   try { return fs.readFileSync(new URL(`../../dist/learn/${id}/index.html`, import.meta.url), 'utf8').includes('<qce-math-lab'); } catch { return false; } });
-const server = (await up()) ? null : spawn(process.execPath, ['node_modules/astro/bin/astro.mjs', 'preview', '--host', '127.0.0.1', '--port', String(port)], {cwd: new URL('../../', import.meta.url), stdio: 'ignore'});
+const server = (await up()) ? null : spawn(process.execPath, ['node_modules/astro/bin/astro.mjs', 'preview', '--ignore-lock', '--host', '127.0.0.1', '--port', String(port)], {cwd: new URL('../../', import.meta.url), stdio: 'ignore'});
 let browser, failures = 0;
 try {
   for (let i = 0; i < 100; i++) { if (await up()) break; await new Promise(r => setTimeout(r, 100)); }

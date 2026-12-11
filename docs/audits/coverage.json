@@ -636,9 +636,10 @@
     },
     {
       "id": "data-processing",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/44",
-      "fingerprint": "53ecb8389028526a83ddfc8dd58edb4a06d232dd73dde3c16f4bafa484bed8a5"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/data-processing.md",
+      "revision": "eefefc765dc154f65a3e88c5f9357b238f1789dc",
+      "fingerprint": "da349fd3eef324effafeddfc078a74be18c55042bbaeafc6b85d81c751a02f3f"
     },
     {
       "id": "decoherence",
@@ -666,9 +667,10 @@
     },
     {
       "id": "dequantization",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/37",
-      "fingerprint": "e51b2ac21312d741c04031d54c2716c4468c89dd00139fe103ab70c1d7d814e6"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/dequantization.md",
+      "revision": "f0d29aa82480aeddd2c07936efbfb9a7cd927b5e",
+      "fingerprint": "4c9da559f88255021fabc6a1312c20ab6327654f2c6922f958d8c65b334f6129"
     },
     {
       "id": "derivatives",
@@ -798,15 +800,17 @@
     },
     {
       "id": "entropic-uncertainty",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/48",
-      "fingerprint": "0697975b586a7210127cacc64d467ddf26ad1ac1d29a357c64096f9fd2efafe1"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/entropic-uncertainty.md",
+      "revision": "53a84f2d962f126e3cd1ae50b54fc568e038beeb",
+      "fingerprint": "b5a46227fc4a89e4a6d3c576677f22b355439b5a49b4b6d17e91806df68360e4"
     },
     {
       "id": "entropy-family",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/46",
-      "fingerprint": "1122b82d6de199523d6964ffbf8cff5ec6b5540f86544888e70c3e424eee8bd4"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/entropy-family.md",
+      "revision": "53a84f2d962f126e3cd1ae50b54fc568e038beeb",
+      "fingerprint": "5671f91e1c9ef3b39dfd2de99f0e35c2dd193e9d2294a926c1c22b864ed536e5"
     },
     {
       "id": "epr",
@@ -876,9 +880,10 @@
     },
     {
       "id": "fine-print",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/38",
-      "fingerprint": "b6333c68bf88eef165ec770125c5fa7abed474f8f67ffe7e49ed5c83fa7479c7"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/fine-print.md",
+      "revision": "f0d29aa82480aeddd2c07936efbfb9a7cd927b5e",
+      "fingerprint": "7dae58aee64b9ef08d1db36cfd4673e9505e7edd046b0f187f045ff01155ed7d"
     },
     {
       "id": "five-qubit-code",
@@ -1044,9 +1049,10 @@
     },
     {
       "id": "hypothesis-testing",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/42",
-      "fingerprint": "c437bcf754d521ef6d906ef76451087b84f0a19cfbd582f37cfe983d9daa7d6e"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/hypothesis-testing.md",
+      "revision": "eefefc765dc154f65a3e88c5f9357b238f1789dc",
+      "fingerprint": "517df97809b31a4a99da7aed749470464e4606b640773cfecdc1956774bf5f50"
     },
     {
       "id": "imaginary-time",
@@ -1134,9 +1140,10 @@
     },
     {
       "id": "local-hamiltonian",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/31",
-      "fingerprint": "b4b720be862f3a8574e29e32d2c36b5742be8fad10dfad43d789390f27474a6e"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/local-hamiltonian.md",
+      "revision": "f0d29aa82480aeddd2c07936efbfb9a7cd927b5e",
+      "fingerprint": "e71e9a37dead60dc16011c652c904d2b5e6d23f323d5741e1aa96815792cc877"
     },
     {
       "id": "locc",
@@ -1308,15 +1315,17 @@
     },
     {
       "id": "no-fast-forwarding",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/35",
-      "fingerprint": "d14befc17a0339c46d7ecbfcaf5b198c629c8b7f65a9384546cce16ea17097e9"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/no-fast-forwarding.md",
+      "revision": "f0d29aa82480aeddd2c07936efbfb9a7cd927b5e",
+      "fingerprint": "3a9b15b04b03a2fe585e54cf7a12796eda0688797e0f59b0ffd85c31d483e7e0"
     },
     {
       "id": "no-go-theorems",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/39",
-      "fingerprint": "46e0b2084b977121f42fb37ac25fcb1a8e0fd6fa0ba2c3a80b3739d0bbbf39bb"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/no-go-theorems.md",
+      "revision": "53a84f2d962f126e3cd1ae50b54fc568e038beeb",
+      "fingerprint": "a144dcd9ebb400b51096b69f3ca72b55db7fa7acdaf89b5c0e86a405cf805e71"
     },
     {
       "id": "no-signaling",
@@ -1332,9 +1341,10 @@
     },
     {
       "id": "noise-limits",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/36",
-      "fingerprint": "d2f66c5ba5684b057d4cdd07dfbafda3f72e3d0294ee0ad9c27ca1d5024aea0e"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/noise-limits.md",
+      "revision": "f0d29aa82480aeddd2c07936efbfb9a7cd927b5e",
+      "fingerprint": "5673577ca67a528996061c0ec8172a5f2a21c0632cc609d9051fe54e7ddd9079"
     },
     {
       "id": "noise-sources",
@@ -1362,15 +1372,17 @@
     },
     {
       "id": "one-shot-entropies",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/49",
-      "fingerprint": "3ee09d5b3a1dc871e4fd1b1d48745f6f08845ee0e4873fcc9db32813e5b28c6d"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/one-shot-entropies.md",
+      "revision": "53a84f2d962f126e3cd1ae50b54fc568e038beeb",
+      "fingerprint": "e06d5618baaa4f315ae1d5a5a4b05aff3928c4d4be23c10ca9a1636146531184"
     },
     {
       "id": "open-systems",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/47",
-      "fingerprint": "bfc250a2b3d2d35cba9dced1bfe9cbd85c89f0a88616cb3692df059adbc2a3fa"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/open-systems.md",
+      "revision": "eefefc765dc154f65a3e88c5f9357b238f1789dc",
+      "fingerprint": "cdefd8f43dfef8e3d316a4dc6bbccc7f8d06c6e236674a4f42bd9c4481401e83"
     },
     {
       "id": "option-pricing",
@@ -1524,9 +1536,10 @@
     },
     {
       "id": "postbqp",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/29",
-      "fingerprint": "0593482f4a332ecf1c545f269b384e8137dff7da3a37a1de340f18c0f2db0316"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/postbqp.md",
+      "revision": "f0d29aa82480aeddd2c07936efbfb9a7cd927b5e",
+      "fingerprint": "38cc7bf2b3b7a9fefa58663d1d5528d510fd7ac67812268b9bd1dbdaf71ea6d3"
     },
     {
       "id": "postulates",
@@ -1578,15 +1591,17 @@
     },
     {
       "id": "proofs-of-quantumness",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/34",
-      "fingerprint": "bf383caa6d03ef03f1a19bac0fe7741fcb503bfc1541d7824922bd11c03ba62a"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/proofs-of-quantumness.md",
+      "revision": "f0d29aa82480aeddd2c07936efbfb9a7cd927b5e",
+      "fingerprint": "da2031c5636a170d4593da6b4bb74ee6160b40d0b5faca764b51c5f774661e7f"
     },
     {
       "id": "proving-advantage",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/40",
-      "fingerprint": "192e5fd9ff77d0b47e071604d69cec6cc1a55a54d4d51fe51d17d0775db1251e"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/proving-advantage.md",
+      "revision": "f0d29aa82480aeddd2c07936efbfb9a7cd927b5e",
+      "fingerprint": "15da54b216d61ee97f407fc2036a088d566d1d005b48812362aa66380a795b08"
     },
     {
       "id": "purification",
@@ -1872,9 +1887,10 @@
     },
     {
       "id": "shannon-entropy",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/43",
-      "fingerprint": "0105beefcef061cb3940907d2dfff6875c5ecd55cbbeb507e2daaad2aa8ed11e"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/shannon-entropy.md",
+      "revision": "eefefc765dc154f65a3e88c5f9357b238f1789dc",
+      "fingerprint": "bd5990b930383891d3621f19980c7060feee5f63e542ba63a9b6035f2870dc4e"
     },
     {
       "id": "shor",
@@ -2010,9 +2026,10 @@
     },
     {
       "id": "strong-subadditivity",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/45",
-      "fingerprint": "a564a48ea7a4ecbe22184f3ee53bd1cdecb0e0e30ec8355349330cad2b377968"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/strong-subadditivity.md",
+      "revision": "53a84f2d962f126e3cd1ae50b54fc568e038beeb",
+      "fingerprint": "eb082e5aa5083e0f9538974debae5110d4d85fdf6645dad8b0433ea0fb6369d7"
     },
     {
       "id": "su2",
@@ -2052,9 +2069,10 @@
     },
     {
       "id": "supremacy-arguments",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/33",
-      "fingerprint": "0226cc1acd2f548157917457f8814fbd15d66ab1842eb2122a71c749185fc147"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/supremacy-arguments.md",
+      "revision": "f0d29aa82480aeddd2c07936efbfb9a7cd927b5e",
+      "fingerprint": "84b671b90b37b26a17d0c9c9f653070e3284e7087ed4a3d6f5538aa21208c0ec"
     },
     {
       "id": "surface-code",
@@ -2244,15 +2262,17 @@
     },
     {
       "id": "verification",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/32",
-      "fingerprint": "56b5f03a14aa3ee9d9fb3208a62c4120a7d48a6959392a74f42cda2b53534062"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/verification.md",
+      "revision": "f0d29aa82480aeddd2c07936efbfb9a7cd927b5e",
+      "fingerprint": "4a8988304af18a3e4180df4e1e551ba79143c6738aed7ef5699b8169cd292131"
     },
     {
       "id": "von-neumann-entropy",
-      "kind": "queued",
-      "issue": "https://github.com/alinademi/quantum-algos/issues/41",
-      "fingerprint": "3af717f2a9f0331d07ff58b60bb02f00aeb6f3e1cb269cdab8a785c1d645d4ad"
+      "kind": "reviewed",
+      "report": "docs/audits/stops/von-neumann-entropy.md",
+      "revision": "53a84f2d962f126e3cd1ae50b54fc568e038beeb",
+      "fingerprint": "a8f1aa61604a90519ec74169c90f9df1df2bcc1b7dab58f837def62302003700"
     },
     {
       "id": "vqd",
