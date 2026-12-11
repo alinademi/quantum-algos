@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { createServer } from 'node:net';
+import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { before, after, test } from 'node:test';
@@ -361,6 +362,43 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) for (co
   await checkAxe(page, `enlarged text ${width} ${colorScheme} ${route}`);
 }));
 
+// Every lesson route at root 200% (text-enlargement proxy, not browser zoom), each depth level: no page overflow.
+// Several pages per test keep the run to minutes. Wide tables and formulas scroll in their own box.
+const lessonRoutes = readdirSync(resolve('dist/learn'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => `/learn/${d.name}/`);
+for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`enlarged text, all lessons ${width}px ${colorScheme}`, { timeout: 900_000 }, async () => {
+  assert(lessonRoutes.length > 300, 'Lesson routes come from dist/learn');
+  const failures = [], queue = [...lessonRoutes];
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    for (let route; (route = queue.shift());) {
+      const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce', colorScheme });
+      try {
+        const response = await page.goto(origin + route, { waitUntil: 'load' });
+        assert(response?.ok(), `${route} returned ${response?.status()}`);
+        await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; return document.fonts.ready; });
+        for (const level of levels) {
+          await page.locator(`input[name="depth"][value="${level}"]`).check();
+          const size = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+          if (size[0] > size[1] + 1) failures.push(`${route} ${level}: ${size.join(' > ')}`);
+        }
+      } finally { await page.close(); }
+    }
+  }));
+  assert.deepEqual(failures, [], `Lesson pages overflow at ${width}px with root 200%`);
+});
+
+// Pages that overflowed at root 200% before #549, with the level that showed it: layout and axe (scroll regions need a keyboard stop).
+const enlargedLessons = [
+  ['/learn/measurement/', 'student'], ['/learn/partial-measurement/', 'student'], ['/learn/contextuality/', 'student'], ['/learn/schmidt/', 'student'],
+  ['/learn/multi-qubit/', 'student'], ['/learn/purification/', 'student'], ['/learn/superposition/', 'student'],
+  ['/learn/steering/', 'engineer'], ['/learn/transversal-gates/', 'engineer'], ['/learn/amplitude-amplification/', 'engineer'],
+];
+for (const colorScheme of ['light', 'dark']) for (const [route, level] of enlargedLessons) test(`enlarged text axe 320px ${colorScheme} ${level} ${route}`, { timeout: 180_000 }, () => visit(320, route, async page => {
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; return document.fonts.ready; });
+  await page.locator(`input[name="depth"][value="${level}"]`).check();
+  await checkLayout(page);
+  await checkAxe(page, `enlarged text 320 ${colorScheme} ${level} ${route}`);
+}, { colorScheme }));
+
 // Short values (readouts, counts, tool labels, table headers) must not split mid-token at default text size.
 // Cases are pages where a body-wide overflow-wrap: anywhere once split them.
 const atomic = '.tool output, .tool .val, .tool label, .doto, .count, main th';
@@ -369,6 +407,7 @@ const atomicCases = [
   ['/learn/state-discrimination/', 320], ['/learn/mixed-states/', 320], ['/learn/entanglement/', 390],
   ['/learn/interference/', 320], ['/learn/mach-zehnder/', 320], ['/map/', 320], ['/map/', 390],
   ['/learn/no-cloning/', 320], ['/learn/postulates/', 320], ['/learn/ghz-paradox/', 320], ['/learn/partial-measurement/', 320],
+  ['/learn/classical-shadows/', 320],
 ];
 for (const [route, width] of atomicCases) test(`default text keeps short values whole ${width}px ${route}`, { timeout: 180_000 }, () => visit(width, route, async page => {
   const els = page.locator(atomic);
