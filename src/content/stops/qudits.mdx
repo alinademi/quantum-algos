@@ -1,6 +1,6 @@
 ---
 description: "What is a qudit? A quantum unit with d levels, not just 2. See how amplitudes, gates and cancelling change for qutrits and up."
-answer: "A qudit is a quantum system with d levels instead of a qubit's two; a qutrit has three. A pure qudit state has one amplitude per level, and an ideal measurement of the levels gives one level, each with chance |amplitude|²."
+answer: "A qudit is a quantum system with d levels instead of a qubit's two; a qutrit has three. A pure qudit state has one amplitude per level, and an ideal measurement of the levels gives one level, each with chance |amplitude|². A mixed qudit state is described by a density matrix instead."
 myth:
   claim: "Qudits can compute things that qubits cannot."
   truth: "Encode each finite set of qudit levels in a few qubits. Universal qubit gates can approximate any finite qudit unitary circuit. Qudits can sometimes save parts or gates, depending on the gates allowed."
@@ -15,9 +15,9 @@ import QuditSteps from '../../components/tools/QuditSteps.astro';
 
 A bit is like a light switch: off or on. A qudit is more like a dial with d clicks. A qubit has 2 clicks, a qutrit has 3.
 
-Here the picture breaks: a dial sits on one click. A qudit keeps a number called an amplitude for each click, and the amplitudes set the odds. Measure it and you get just one click.
+Here the picture breaks: a dial sits on one click. For a pure quantum state, one wave picture has a number called an amplitude for each click, and the amplitudes set the odds. A mixed state needs more than one such wave picture. Measure the levels and you get just one click.
 
-Start a qutrit as 0 and send it through a Fourier gate. Now its three amplitudes are equal, so a measurement gives 0, 1 or 2, each with the same chance.
+Start a qutrit as 0 and send it through a Fourier gate. Now its three amplitudes are equal, so a measurement gives 0, 1 or 2, each with the same chance. A different machine that secretly prepares one of the three clicks at random with equal chances, without a Fourier gate, also gives those odds. The two preparations differ: instead of measuring right away, apply the inverse Fourier gate to each, then measure. The pure wave always gives 0, while the random mixture still gives all three with equal chances.
 
 Picture each amplitude as an arrow. When the arrows for one result add up, two same-size arrows pointing opposite ways cancel. In a qutrit, three same-size arrows a third of a turn apart cancel too. The arrows are only a picture; you only ever see results.
 
@@ -29,9 +29,9 @@ A few qubits can copy the calculations of a qudit, as closely as needed with the
 
 A qubit has two levels, 0 and 1. A qudit has $d$ levels, with integer $d \ge 2$, numbered 0 to $d-1$; with $d = 3$ it is a qutrit. An atom has many energy levels; a qubit uses two.
 
-A qutrit's pure state is $a|0\rangle + b|1\rangle + c|2\rangle$: one amplitude per level. In an ideal measurement of the levels, the chance of each result is |amplitude|², and the three chances add up to 100%. It gives one level.
+A qutrit's pure state is $a|0\rangle + b|1\rangle + c|2\rangle$: one amplitude per level. In an ideal measurement of the levels, the chance of each result is |amplitude|², and the three chances add up to 100%. It gives one level. A mixed state, such as an equal random mixture of the three basis states, is described by a [density matrix](/learn/density-matrix/), not one triple of amplitudes.
 
-Started as 0, a Fourier gate (the qutrit's Hadamard gate) gives three equal amplitudes, $1/\sqrt{3} \approx 0.58$ each, so a measurement gives 0, 1 or 2, each with chance 1/3.
+Started as 0, a Fourier gate (the qutrit's Hadamard gate) gives three equal amplitudes, $1/\sqrt{3} \approx 0.58$ each, so a measurement gives 0, 1 or 2, each with chance 1/3. The equal random mixture has the same level probabilities but different interference: if we apply the inverse Fourier gate before measuring, the pure Fourier state gives 0 with certainty while the mixture stays uniform.
 
 Amplitudes can cancel in a new way: three contributions of the same size, 120° apart, add to zero, though no two point opposite ways. That is [interference](/learn/interference/) with three parts. A phase gate turns the amplitudes but keeps their size, so measuring right away still gives 1/3 each. The inverse Fourier gate followed by a measurement tells the three clock phase steps (0°, 120°, 240°) apart in this setup. Other phase steps need not give a certain result.
 
@@ -41,13 +41,13 @@ Each finite qudit fits in a few qubits, and universal qubit gates can approximat
 
 <Depth level="engineer">
 
-For integer $d \ge 2$, a pure qudit state is represented by a unit vector in $\mathbb{C}^d$; a mixed state is a $d \times d$ density matrix. For the pure case:
+For integer $d \ge 2$, a pure qudit state is represented by a unit vector in $\mathbb{C}^d$; a general state is a $d \times d$ density matrix $\rho$ that is positive semidefinite with trace one. A pure state has $\rho=|\psi\rangle\langle\psi|$, of rank one. A mixed state has rank greater than one. For the pure case:
 
 $$
 |\psi\rangle = \sum_{j=0}^{d-1} \alpha_j |j\rangle
 $$
 
-with $\sum_j |\alpha_j|^2 = 1$. An ideal standard-basis measurement has $d$ outcomes and gives $j$ with probability $|\alpha_j|^2$. Up to a global phase, a pure state has $2(d-1)$ independent real parameters locally: 2 for a qubit (the [Bloch sphere](/learn/bloch/)), 4 for a qutrit, so the sphere has no simple qutrit version. $n$ qudits span $d^n$ dimensions.
+with $\sum_j |\alpha_j|^2 = 1$. An ideal standard-basis measurement has $d$ outcomes and gives $j$ with probability $|\alpha_j|^2$ for this pure state. For any density matrix the probability is $\rho_{jj}$. The maximally mixed $I/d$ has rank d, so no single ket represents it. The uniform coherent ket $|s\rangle=F|0\rangle$ and $I/d$ both give probabilities $1/d$, but $F^\dagger|s\rangle=|0\rangle$, while $F^\dagger(I/d)F=I/d$ and the mixed state keeps uniform odds. Up to a global phase, a pure state has $2(d-1)$ independent real parameters locally: 2 for a qubit (the [Bloch sphere](/learn/bloch/)), 4 for a qutrit, so the sphere has no simple qutrit version. $n$ qudits span $d^n$ dimensions.
 
 With $\omega = e^{2\pi i/d}$, the Pauli gates become the shift $X|j\rangle = |j+1 \bmod d\rangle$ and the clock $Z|j\rangle = \omega^j|j\rangle$, with $ZX = \omega XZ$. The Hadamard becomes the Fourier gate:
 
@@ -63,7 +63,7 @@ Each qudit fits in $\lceil \log_2 d \rceil$ qubits because that many qubits have
 
 </Depth>
 
-<Lab title="Step the phases of a qudit" intro="The qudit started as 0, then a Fourier gate. Pick d and a phase step, and see which results the inverse Fourier gate keeps and which cancel. Clock-step odds are exact. Other ideal odds use floating-point arithmetic (tested against a separate formula to 10⁻¹¹)." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Step the phases of a qudit" intro="The qudit started in the pure basis state 0, then a Fourier gate. Pick d and a phase step, and see which results the inverse Fourier gate keeps and which cancel. Clock-step odds are exact. Other ideal odds use floating-point arithmetic (tested against a separate formula to 10⁻¹¹)." model={["Exact simulation", "Sampled from ideal model"]} notShown="Mixed states or general state preparation; the lab begins in a pure basis state.">
   <Guess {...guess} />
   <QuditSteps />
 </Lab>
