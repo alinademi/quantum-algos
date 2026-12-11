@@ -11,6 +11,12 @@ export const labModels = {
 export type LabModel = keyof typeof labModels;
 export function validLabModels(model: unknown): model is LabModel | LabModel[] {
   const models = Array.isArray(model) ? model : [model];
-  return models.length > 0 && new Set(models).size === models.length &&
-    models.every(m => typeof m === 'string' && Object.hasOwn(labModels,m));
+  if (!models.length) return false;
+  const seen = new Set<string>();
+  for (let i = 0; i < models.length; i++) {
+    const m = models[i];
+    if (!Object.hasOwn(models, i) || typeof m !== 'string' || !Object.hasOwn(labModels, m) || seen.has(m)) return false;
+    seen.add(m);
+  }
+  return true;
 }
