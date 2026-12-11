@@ -1,0 +1,18 @@
+Chromium 158.0.8127.0
+oracle-separations 320 light: 20 settings, three depths, two links, both Guess outcomes, reset, no errors or overflow
+oracle-separations 320 dark: 20 settings, three depths, two links, both Guess outcomes, reset, no errors or overflow
+oracle-separations 390 light: 20 settings, three depths, two links, both Guess outcomes, reset, no errors or overflow
+oracle-separations 390 dark: 20 settings, three depths, two links, both Guess outcomes, reset, no errors or overflow
+oracle-separations 768 light: 20 settings, three depths, two links, both Guess outcomes, reset, no errors or overflow
+oracle-separations 768 dark: 20 settings, three depths, two links, both Guess outcomes, reset, no errors or overflow
+oracle-separations 1280 light: 20 settings, three depths, two links, both Guess outcomes, reset, no errors or overflow
+oracle-separations 1280 dark: 20 settings, three depths, two links, both Guess outcomes, reset, no errors or overflow
+forrelation 320 light: 6 settings, three depths, two links, both Guess outcomes, reset, no errors or overflow
+forrelation 320 dark: 6 settings, three depths, two links, both Guess outcomes, reset, no errors or overflow
+forrelation 390 light: 6 settings, three depths, two links, both Guess outcomes, reset, no errors or overflow
+forrelation 390 dark: 6 settings, three depths, two links, both Guess outcomes, reset, no errors or overflow
+forrelation 768 light: 6 settings, three depths, two links, both Guess outcomes, reset, no errors or overflow
+forrelation 768 dark: 6 settings, three depths, two links, both Guess outcomes, reset, no errors or overflow
+forrelation 1280 light: 6 settings, three depths, two links, both Guess outcomes, reset, no errors or overflow
+forrelation 1280 dark: 6 settings, three depths, two links, both Guess outcomes, reset, no errors or overflow
+16 browser visits; 208 settings; no errors or overflow

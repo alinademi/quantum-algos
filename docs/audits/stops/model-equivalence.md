@@ -49,3 +49,16 @@ One-bit teleportation gadget and all outputs proven; universal models distinguis
 - Canonical full reference check invoked; no completed result as of this report. 45 scoped reader links tested by logged-out HTTP GET, 41 returned HTTP 200, 4 returned 406/503. Alternative bodies obtained for affected claims where noted; #7 metadata and #9 direct logged-out accessibility remain open. No blanket reference PASS.
 - Observer pre-work challenge covered precise query models, independent expected values, source bodies vs theorem proofs and separate review gates. The owner or independent observer must verify these arguments and checks before merging; no self-review.
 - Focused handoff(s): [#434](https://github.com/alinademi/quantum-algos/issues/434).
+
+## Proof follow-up for #434, 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Full record: [model-equivalence-434.md](../proofs/model-equivalence-434.md), with the adiabatic slice in [batch-19-adiabatic.md](../proofs/batch-19-adiabatic.md) (GPT). The original ledger above is unchanged.
+
+| Claim | Status |
+|---|---|
+| Adiabatic: history-state path gap on all sectors, adiabatic error bound, reverse simulation | PROVEN (batch-19-adiabatic.md) |
+| Walk: Childs widget coefficients Eqs. (15), (17)–(19), (26), (27); universal gate set; composition | PROVEN; bounds (35) and (39) need 1/(1 − δ₁δ₂) in place of (1 + δ₁δ₂), with the same conclusions |
+| Walk: circuits simulate walks on graphs with a succinct neighbour function and O(1) edge colouring | PROVEN |
+| Walk: rigorous finite-wavepacket, momentum-filter and bound-state error | UNRESOLVED; the source argues by stationary phase. Follow-up [#520](https://github.com/alinademi/quantum-algos/issues/520) |
+| Topological: braids at k = 5 simulate circuits (AA 4-step encoding, B8 density on the 13-dimensional H_{8,5,1}, Solovay–Kitaev), and circuits simulate braiding (local path-model gates) | PROVEN for exact braiding with pair creation and a final pair-fusion test |
+| FLW fault-tolerant CS5 (Theorem 2.2), FKW general surfaces (Theorem 2.2), FLW B6 density (Theorem 4.1) | SOURCE-VERIFIED; FLW 4.1 inputs checked exactly and two proof gaps patched |
