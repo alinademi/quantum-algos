@@ -362,6 +362,13 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) for (co
   await checkAxe(page, `enlarged text ${width} ${colorScheme} ${route}`);
 }));
 
+// Pick a reading level the way a pointer user does: click its label (the radio itself is a hidden 1px input).
+async function pickLevel(page, level) {
+  const radio = page.locator(`input[name="depth"][value="${level}"]`);
+  await page.locator('.dial label').filter({ has: radio }).click({ timeout: 10_000 });
+  assert(await radio.isChecked(), `Depth dial ${level}`);
+}
+
 // Every lesson route at root 200% (text-enlargement proxy, not browser zoom), each depth level: no page overflow.
 // Several pages per test keep the run to minutes. Wide tables and formulas scroll in their own box.
 const lessonRoutes = readdirSync(resolve('dist/learn'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => `/learn/${d.name}/`);
@@ -376,11 +383,11 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`e
         assert(response?.ok(), `${route} returned ${response?.status()}`);
         await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; return document.fonts.ready; });
         for (const level of levels) {
-          await page.locator(`input[name="depth"][value="${level}"]`).check();
+          await pickLevel(page, level);
           const size = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
           if (size[0] > size[1] + 1) failures.push(`${route} ${level}: ${size.join(' > ')}`);
         }
-      } finally { await page.close(); }
+      } catch (error) { failures.push(`${route}: ${String(error.message).split('\n')[0]}`); } finally { await page.close(); }
     }
   }));
   assert.deepEqual(failures, [], `Lesson pages overflow at ${width}px with root 200%`);
@@ -394,7 +401,9 @@ const enlargedLessons = [
 ];
 for (const colorScheme of ['light', 'dark']) for (const [route, level] of enlargedLessons) test(`enlarged text axe 320px ${colorScheme} ${level} ${route}`, { timeout: 180_000 }, () => visit(320, route, async page => {
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; return document.fonts.ready; });
-  await page.locator(`input[name="depth"][value="${level}"]`).check();
+  await pickLevel(page, level);
+  // Keyboard stops on scrolling boxes are set by a ResizeObserver after layout: let it run first.
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
   await checkLayout(page);
   await checkAxe(page, `enlarged text 320 ${colorScheme} ${level} ${route}`);
 }, { colorScheme }));
