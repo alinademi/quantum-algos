@@ -9,9 +9,6 @@ import unittest
 
 from check_audit_evidence import Inventory, MANIFEST, SHARED, json_digest, sha, verify
 
-REV = "1" * 40
-
-
 class AuditGuardTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -51,10 +48,15 @@ The ideal {id} preserves normalization.
         self.write("src/lib/quantum.test.ts", "import { X } from './quantum.ts';\nassert(X);")
         self.write("src/lib/sims/group.test.ts", "const ids = ['cnot', 'teleportation'];")
         self.write("docs/audits/batch-01.md", "# Historical binary ledger")
-        self.write("docs/audits/stops/cnot.md", f"# cnot review\nPinned at {REV}")
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        subprocess.run(["git", "-C", str(self.root), "add", "."], check=True)
+        subprocess.run(["git", "-C", str(self.root), "-c", "user.name=Fixture",
+                        "-c", "user.email=fixture@example.org", "commit", "-qm", "Fixture"], check=True)
+        self.revision = subprocess.check_output(["git", "-C", str(self.root), "rev-parse", "HEAD"], text=True).strip()
+        self.write("docs/audits/stops/cnot.md", f"# cnot review\nPinned at {self.revision}")
         self.records = [
             {"id": "binary", "kind": "historical", "report": "docs/audits/batch-01.md"},
-            {"id": "cnot", "kind": "reviewed", "report": "docs/audits/stops/cnot.md", "revision": REV},
+            {"id": "cnot", "kind": "reviewed", "report": "docs/audits/stops/cnot.md", "revision": self.revision},
             {"id": "teleportation", "kind": "queued", "issue": "https://github.com/alinademi/quantum-algos/issues/75"},
         ]
         inv = Inventory(self.root)
@@ -63,7 +65,7 @@ The ideal {id} preserves normalization.
             if "report" in record:
                 snapshot[record["report"]] = sha(inv.file_bytes(record["report"]))
             record["fingerprint"] = json_digest(snapshot)
-        self.manifest = {"schema": 1, "baseline_revision": REV,
+        self.manifest = {"schema": 1, "baseline_revision": self.revision,
                          "historical_assignments": {"binary": "docs/audits/batch-01.md"},
                          "records": self.records}
 
@@ -179,6 +181,17 @@ The ideal {id} preserves normalization.
         manifest = copy.deepcopy(self.manifest)
         manifest["records"][1]["revision"] = "2" * 40
         self.assertIn("cnot: reviewed evidence needs its pinned revision in the report", self.check(manifest)[0])
+
+    def test_nonexistent_revision_cannot_be_accepted_even_with_matching_report(self):
+        record = self.manifest["records"][1]
+        fake = "2" * 40
+        record["revision"] = fake
+        self.write(record["report"], f"# cnot review\nPinned at {fake}")
+        inv = Inventory(self.root)
+        snapshot = inv.snapshot("cnot")
+        snapshot[record["report"]] = sha(inv.file_bytes(record["report"]))
+        record["fingerprint"] = json_digest(snapshot)
+        self.assertTrue(any("not a Git commit" in error for error in self.check()[0]))
 
     def test_explicit_dependency_and_cli_exit(self):
         self.write("proof/extra.txt", "independent calculation")

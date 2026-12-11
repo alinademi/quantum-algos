@@ -213,7 +213,7 @@ const l0 = fromPercent(ODDS.start), psi0 = turned(l0, turnRad(TURN.start)), [b0,
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2) }
   .row output { flex: none; font-size: 1.125rem }
   .presets { display: flex; flex-wrap: wrap; gap: var(--s2) }
-  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--s3); margin: 0 }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: var(--s3); margin: 0 }
   dl div { display: grid; gap: var(--s1); min-width: 0 }
   dd { margin: 0; font: 500 1rem var(--mono); overflow-wrap: anywhere }
   var { font-style: normal; text-transform: none }
