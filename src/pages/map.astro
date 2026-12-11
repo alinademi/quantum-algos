@@ -43,7 +43,7 @@ const description = `Everything in quantum computing in one place: ${stops.size}
   :global(main:has([name="view"][value="line"]:checked)) .by-region { display: none }
   .region > h3 { display: flex; align-items: baseline; gap: .6rem; margin-bottom: var(--s4); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem) }
   .region > h3::before { content: ""; align-self: center; width: .9rem; height: .9rem; border-radius: 50%; background: var(--c) }
-  .count { font: 500 .8125rem var(--mono); letter-spacing: .04em; color: var(--ink-2) }
+  .count { font: 500 .8125rem var(--mono); letter-spacing: .04em; color: var(--ink-2); overflow-wrap: normal }
   .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule) }
   .empty { margin-top: var(--s5); font-size: 1.125rem }
   :global(.off) { display: none !important }

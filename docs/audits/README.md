@@ -189,6 +189,8 @@ access or HTTP failure is recorded as blocked, not approved.
   level, inspect math, keyboard and focus, reduced motion, contrast, labels
   and live announcements. Automated axe or AX trees are not a substitute for
   native assistive-technology/manual checks. Record unrun checks and why.
+  Native assistive-technology checks are tracked in the batch accessibility
+  issues, not on each ticket (AGENTS.md, Done means).
 - Keep distinct scientific, source-access, implementation and release
   dispositions. A claim ledger is not a release certificate. No lesson PASS
   while a required asserted claim or required verification gate remains
