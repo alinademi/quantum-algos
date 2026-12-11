@@ -245,6 +245,27 @@ for (const width of widths) {
   }));
 }
 
+for (const width of widths) for (const colorScheme of ['light','dark']) for (const lesson of ['concatenated-codes','error-suppression','mitigation-zoo','qldpc','transversal-gates']) test(`math scroll ${width}px ${colorScheme} ${lesson}`, { timeout: 180_000 }, () => visit(width, `/learn/${lesson}/`, async page => {
+  await page.emulateMedia({ colorScheme });
+  await checkLevels(page, width, lesson);
+  const boxes = page.locator('[data-depth="engineer"] .katex:has(> math[display="block"]), [data-depth="engineer"] .lesson-table-scroll');
+  const overflow = await boxes.evaluateAll(es => es.filter(el => el.scrollWidth > el.clientWidth + 1).length);
+  if (width === 320) assert(overflow > 0, 'Expected local scroll box');
+  for (const box of await boxes.all()) {
+    const need = await box.evaluate(el => el.scrollWidth > el.clientWidth + 1);
+    if (!need) continue;
+    await box.evaluate(el => el.scrollLeft = 0);
+    await box.focus();
+    assert.equal(await box.getAttribute('tabindex'), '0');
+    assert.equal(await box.getAttribute('role'), 'region');
+    assert.match(await box.getAttribute('aria-label'), /^Scrollable (equation|table)$/);
+    await page.keyboard.press('ArrowRight');
+    await page.waitForFunction(el => el.scrollLeft > 0, await box.elementHandle());
+    await checkLayout(page);
+  }
+  await checkAxe(page, `math scroll ${width} ${colorScheme} ${lesson}`);
+}));
+
 for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`double slit pause ${width}px ${colorScheme}`, { timeout: 180_000 }, async () => {
   await visit(width, '/', async page => {
     const tool = page.locator('qce-double-slit');
