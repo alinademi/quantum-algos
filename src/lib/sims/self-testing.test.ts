@@ -152,6 +152,14 @@ test('exact self-testing verdict distinguishes theorem assumptions from finite-d
   }
 });
 
+test('partial-pair verdict says the score alone does not identify the state, without claiming other devices match its table', () => {
+  // Given the cos 30°|00⟩ + sin 30°|11⟩ device, whose full table self-tests that state (tilted CHSH, #499 ledger §4–§5)
+  // When the lab runs, Then the verdict limits only what the CHSH value alone shows.
+  const verdict = out({ device: 'partial' })['What the CHSH value says'];
+  assert.equal(verdict, 'S is above 2 but below 2√2: the exact maximal-score self-test does not apply. The CHSH value alone does not identify the state; the full table of probabilities can carry more information.');
+  assert.doesNotMatch(verdict, /other devices might give them/);
+});
+
 test('guess: the answer is "up to local isometries"', () => {
   assert.equal(guess.choices[guess.answer], 'One maximally entangled qubit pair, but only up to local isometries (relabelled answers, rotations, unused extras)');
 });
