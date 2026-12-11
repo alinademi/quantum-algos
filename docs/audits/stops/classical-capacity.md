@@ -32,3 +32,30 @@ Holevo arXiv:quant-ph/9611023 pp2–4 coding theorem; Watrous §8.1.2 PDF p484, 
 Independent finite-menu oracle: 5 settings, 40 row validations, computed Guess key matched; invalid, missing and extra settings rejected. Baseline full npm test 3269/3269, 345-page build, 0 type errors/warnings. Actual 4-width × light/dark × 3-depth Chromium checks on all 10 pages; combined candidate 80 visits, 240 level renders, 103 option combinations, no console or automated axe violations, no overflow. Original distillation has four narrow failures; fix #484 separately checked. Browser uses keyboard Guess and Calculate/Reset and checks MathML. See parent for exact logs. Audio/native screen-reader not available (#487); canonical full registry command timed out (#7); source link access and exact parts remain tracked #9. No coverage fingerprint promotion.
 
 Observer: independent pre-work challenge from GPT sub-agent, no edits. GPT personally derived, ran or checked proofs, counterexamples and simulator evidence; independent final reviewer must evaluate same candidate and checks. All corrections kept separately as issue branches, no merges or closures.
+
+## Follow-up, 2026-12-11 (Claude, #52)
+
+Base: `main` at `06fc972fcc2d1b7694715bf1afff72a72cc03e4c`, merged into this branch. The original ledger above stays as written. Its proof links point at the moving branch `issue-412-batch-16-audit`; read them at its head [`30bdd111bcc0c3c1c6c06ae5ea8a2d48a4cdba3a`](https://github.com/alinademi/quantum-algos/blob/30bdd111bcc0c3c1c6c06ae5ea8a2d48a4cdba3a/docs/audits/batch-16-proofs.md) (P4).
+
+**FAIL finding (Review on `6ba1bfe`): Schumacher–Westmoreland 1997 body paywalled (#485). Resolved by the owner rule.** #485 closed as completed on 2026-12-11 with the owner decision recorded in [batch-16-historical.md](../batch-16-historical.md): accept the batch 15 pattern, record the access gap and the legal route, keep the lesson claim to what free sources support, and do not block #52. The registry row `schumacher-1997-classical` says "Paid; body not read here" and names the free substitutes. Lesson commit `cb83a865` is the only change to `classical-capacity.mdx`, `.ts` or `.test.ts` since `67b0a3f`.
+
+**Re-verified on the candidate.** `mdx:28` now reads: the HSW theorem gives the achievable one-use optimized Holevo rate with product encoding and collective decoding; "Holevo (1998) and Schumacher and Westmoreland (1997) proved it independently ([Watrous §8.5](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=566)); we follow the free proofs in Holevo (1998) and Watrous, Theorem 8.27." Row 4 is now SOURCE-VERIFIED for the credit only (Watrous §8.5, printed p. 558, PDF p. 566, quoted in batch-16-historical.md) and for the theorem through Holevo quant-ph/9611023 and Watrous Theorem 8.27. The 1997 original is recorded as unread, not as checked. Rows 1–3, 5 and 6 are unchanged and remain PROVEN by P4 and the 5-setting check.
+
+**Source manifest (scoped).** Fetched logged out on 2026-12-11 with `curl -L`, no cookies. Bodies kept outside Git; re-fetch from the URL. Every SHA-256 matches the 2026-12-06 batch manifest at `30bdd111`.
+
+| Key | URL opened | Version | HTTP | SHA-256 of body | Locations checked |
+|---|---|---|---|---|---|
+| holevo-1998-capacity | https://arxiv.org/pdf/quant-ph/9611023 (abs 200, 37616 bytes, `a2fa4aa4…`) | arXiv v1 | 200, 105281 bytes | `f09a742aa85c20fff66850828d2e4afe65d9af4aed4289bfd1e4cd84905358b4` | PDF p. 2 Eq. 3 and vanishing-error definition; pp. 2–4 coding theorem |
+| hastings-2009-superadditivity | https://arxiv.org/pdf/0809.3972 (abs 200, 41865 bytes, `9f5a40dc…`) | arXiv v4 | 200, 698078 bytes | `b303560e5794e9b12b7c7f4145b4cd7958a6dd8ab83b61eb7947befca3348b98` | PDF p. 2 random-channel construction; Lemmas 1–5 pp. 4–10 |
+| bennett-1997-erasure | https://arxiv.org/pdf/quant-ph/9701015v2 | arXiv v2 | 200, 111482 bytes | `47afc642faaedc66b30e44c7bfb3ba15671e545cfc9bd32eaa52ac970ba8f2f3` | PDF p. 2 erasure capacities |
+| watrous-tqi | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=484 and #page=566 | author PDF, Last-Modified 2020-10-22 | 200, 2459123 bytes | `c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325` | PDF p. 484 §8.1.2 (Theorem 8.27); PDF p. 566 §8.5 bibliographic remarks |
+| schumacher-1997-classical | none (no reader link) | PRA 56, 131 | not fetched | - | Unread historical original; gap and legal route in batch-16-historical.md (owner decision on #485) |
+
+**Checks on this candidate.** `python3 scripts/check-ref.py docs/references.md --offline`: 929 sources, 1733 lesson links, 0 problems. `python3 -B scripts/check_audit_evidence.py`: exit 0. `node --test src/lib/sims/classical-capacity.test.ts`: 2/2 pass. Build and browser: `npx astro build`: 345 pages, exit 0 (run on the #50 candidate tree; this lesson, its sim and tests are byte-identical to `main` and to this branch). Real browser: the repo gate `scripts/browser.test.mjs` (scratch copy, not committed, with its lesson list set to the batch 16 pages and the per-lesson lab script made optional) at 320, 390, 768 and 1280 px: all three levels render, no overflow, axe 0 violations (colour contrast left to manual review, #350/#487). Chromium 148 headless shell from the local Playwright cache (build 1223; Playwright 1.65.2 expects 1255, not installed here).
+
+**Not run or still open.**
+
+- Full registry `--links` replay: blocked on #548 (on `main` it stalls, exit 124), then #9. This is the only open gate for this stop.
+- Native screen reader: not run; tracked in batch issue #487 (AGENTS.md, Done means, #547).
+- Shared site shell contrast: #350, outside this stop.
+- coverage.json stays `queued` until an independent PASS.
