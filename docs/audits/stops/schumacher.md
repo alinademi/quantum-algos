@@ -33,3 +33,33 @@ Schumacher, Quantum coding, Phys Rev A 51 2738 (1995), public author-hosted scan
 Independent finite-menu oracle: 15 settings, 126 row validations, computed Guess key matched; invalid, missing and extra settings rejected. Baseline full npm test 3269/3269, 345-page build, 0 type errors/warnings. Actual 4-width × light/dark × 3-depth Chromium checks on all 10 pages; combined candidate 80 visits, 240 level renders, 103 option combinations, no console or automated axe violations, no overflow. Original distillation has four narrow failures; fix #484 separately checked. Browser uses keyboard Guess and Calculate/Reset and checks MathML. See parent for exact logs. Audio/native screen-reader not available (#487); canonical full registry command timed out (#7); source link access and exact parts remain tracked #9. No coverage fingerprint promotion.
 
 Observer: independent pre-work challenge from GPT sub-agent, no edits. GPT personally derived, ran or checked proofs, counterexamples and simulator evidence; independent final reviewer must evaluate same candidate and checks. All corrections kept separately as issue branches, no merges or closures.
+
+## Follow-up, 2026-12-11 (Claude, #54)
+
+Base: `main` at `06fc972fcc2d1b7694715bf1afff72a72cc03e4c`, merged into this branch. The original ledger above stays as written. Its proof and evidence links point at the moving branch `issue-412-batch-16-audit`; read them at its head [`30bdd111bcc0c3c1c6c06ae5ea8a2d48a4cdba3a`](https://github.com/alinademi/quantum-algos/blob/30bdd111bcc0c3c1c6c06ae5ea8a2d48a4cdba3a/docs/audits/batch-16-proofs.md) (P3) and [batch report](https://github.com/alinademi/quantum-algos/blob/30bdd111bcc0c3c1c6c06ae5ea8a2d48a4cdba3a/docs/audits/batch-16.md).
+
+**Inputs unchanged.** `git log 67b0a3f..06fc972f` shows no commit to `schumacher.mdx`, `schumacher.ts` or `schumacher.test.ts`. So the 7 ledger rows and the finite-menu check above still describe the lesson text and the lab. This change edits only the reading location below.
+
+**FAIL finding (Review on `8c541aa`): citation opened PDF p. 1, not the theorem. Fixed.**
+
+- The theorem is "Theorem (quantum noiseless coding theorem)" in §VI "Quantum bits and quantum coding", on PDF p. 8 (printed p. 2745). §VI starts on PDF p. 7 (printed p. 2744). Parts (i) (S(ρ)+δ qubits, fidelity F > 1−ε for large N) and (ii) (S(ρ)−δ qubits, F < ε) match ledger row 1 and the converse in `schumacher.mdx:28`.
+- Changed `#page=1` to `#page=8` in `docs/references.md` (row `schumacher-1995-coding` and the `schumacher` pick, now "Section VI, quantum noiseless coding theorem (printed p. 2745)") and in `schumacher.mdx:28`.
+
+**Source manifest (scoped).** Fetched logged out on 2026-12-11 with `curl -L`, no cookies. Bodies kept outside Git (redistribution not established); re-fetch from the URL. Text read with macOS PDFKit (no poppler here).
+
+| Key | URL opened | Version | HTTP | SHA-256 of body | Identity | Locations checked |
+|---|---|---|---|---|---|---|
+| schumacher-1995-coding | https://www.cpt.univ-mrs.fr/~verga/pdfs/Schumacher-1995uq.pdf | publisher scan, PRA 51(4) 2738–2747, 10 pages | 200, 384608 bytes | `529491c52113d806012c3a5f44ec479890179b4d1d2227dcf00d6f7c0e7d450d` (same as the 2026-12-06 manifest) | Title, author, journal, volume and page header 2744 on PDF p. 7 | PDF p. 1 abstract; p. 7 §VI; p. 8 theorem (i), (ii) |
+| watrous-tqi | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=297 | author PDF, Last-Modified 2020-10-22, 598 pages | 200, 2459123 bytes | `c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325` | Book PDF from the author's site | PDF p. 297: §5.3.2 "Quantum source coding" |
+| wilde-qit | https://arxiv.org/pdf/1106.1445v8#page=524 | arXiv v8, 774 pages | 200, 8835985 bytes | `2f5f5feea82ed99dbbbe0d8a79f1c371cda690ab70dbfc929bbda7fb1ae1d6ee` | arXiv id and version | PDF p. 524: §18.2 "The Quantum Data-Compression Theorem", Theorem 18.2.1 |
+| koashi-2001-mixed | https://arxiv.org/abs/quant-ph/0103128 (body https://arxiv.org/pdf/quant-ph/0103128v1) | arXiv v1, 7 pages | 200, 107381 bytes | `13cd1733d6f20b944056ed1611d437785f8a1c235742a4761f661105ac0f706d` | Title "Compressibility of Mixed-State Signals", arXiv id | PDF pp. 1–2: mixed-state compression rate is not S(ρ) in general. The I/2 example (rate 0) is proved here directly (ledger row 5), not taken from the paper. |
+
+**Checks on this candidate.** `python3 scripts/check-ref.py docs/references.md --offline`: 929 sources, 1733 lesson links, 0 problems. `python3 -B scripts/check_audit_evidence.py`: exit 0 (schumacher stays queued). `node --test src/lib/sims/schumacher.test.ts`: 3/3 pass. Full `npm test`: 3356/3356 pass.
+
+**Not run or still open.**
+
+- Full registry `--links` replay: blocked on #548 (on `main` it stalls, exit 124), then #9. This is the only open gate for this stop.
+- Build and real-browser checks at 320/390/768/1280 px were not rerun on this candidate (one link target changed, no layout change). The reviewer should run them or accept the 12-04 batch run.
+- Native screen reader: not run; tracked in batch issue #487 (AGENTS.md, Done means, #547).
+- Shared site shell contrast: #350, outside this stop.
+- coverage.json stays `queued` until an independent PASS.
