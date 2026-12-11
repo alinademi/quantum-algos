@@ -7,6 +7,7 @@ import stopLinks from './src/lib/stop-links.mjs';
 import { katexOptions } from './src/lib/katex-options.mjs';
 
 export default defineConfig({
+  site: 'https://quantumcomputingcentral.com',
   integrations: [mdx()],
   markdown: {
     processor: unified({
