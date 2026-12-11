@@ -5,16 +5,18 @@ Usage:
   python3 scripts/check-ref.py 10.1103/RevModPhys.87.307 arXiv:quant-ph/9508027 ...
       Prints one line per id: OK or MISSING, then year, authors, title and venue.
   python3 scripts/check-ref.py docs/references.md [--links]
-      Checks every Sources row: each DOI and arXiv id must exist, and its title and year
-      must match the row. A real id that points to the wrong paper fails.
+      Checks registered DOI/arXiv metadata online (titles and DOI publication years).
+      A real id that points to the wrong paper fails. This is not an offline check.
       Checks every Learn more pick: known key, a Part, a link that opens at the topic
-      (no doi.org, no arXiv PDF, no home page), at most 3 per stop.
+      (no doi.org or home page; pinned arXiv PDF page allowed), at most 3 per stop.
       Checks every lesson link too (known internal stop or valid external URL).
       Requires the project's Node dependencies (npm ci) to parse MDX.
-      --links also opens external links: the #anchor must exist, and a PDF #page=N must
-      exist (and must show the Part for a Learn more pick). Image-only pages require
-      pdftoppm and tesseract for OCR. Free access, relevance and
-      reading level still need human review; a successful request alone cannot prove them.
+      --links opens every nonblank Sources URL, reader pick and external lesson link.
+      Rejects obvious access/error pages and conflicting explicit identifiers, checks
+      anchors and PDF pages, and requests the full PDF for arXiv abstract links.
+      Image-only pages require pdftoppm and tesseract for OCR. These mechanical checks
+      do NOT certify free access, source authenticity, relevance or scientific support.
+      Actual logged-out body and exact location verification remain required.
       Exits 1 on problems.
 
 DOIs are checked with Crossref, arXiv ids with the arXiv API.
@@ -228,9 +230,14 @@ last_crossref = [0.0]
 
 def doi(d):
     # Crossref public pool: 5 requests/s, 1 at a time (x-rate-limit-*, x-concurrency-limit headers); callers go one by one
-    time.sleep(max(0, last_crossref[0] + 0.2 - time.monotonic())); last_crossref[0] = time.monotonic()
+    while (remaining := last_crossref[0] + 0.2 - time.monotonic()) > 0:
+        time.sleep(remaining)
     try:
-        m = json.loads(get('https://api.crossref.org/works/' + urllib.parse.quote(d)))['message']
+        try:
+            m = json.loads(get('https://api.crossref.org/works/' + urllib.parse.quote(d)))['message']
+        finally:
+            # Pace from completion, not before the request actually starts.
+            last_crossref[0] = time.monotonic()
     except urllib.error.HTTPError as exc:
         if exc.code != 404:
             raise
@@ -244,6 +251,8 @@ def doi(d):
             raise LookupError('DataCite returned incomplete DOI metadata')
         return {'year': year, 'authors': names([c.get('familyName') or c.get('name', '') for c in m.get('creators', [])]),
                 'title': title, 'venue': (m.get('container') or {}).get('title') or m.get('publisher', '')}
+    if m.get('DOI', '').casefold() != d.casefold():
+        raise LookupError('Crossref returned missing or different DOI')
     clean = lambda t: ' '.join(html.unescape(re.sub(r'<[^>]+>', '', t or '')).split())
     return {'year': str((m.get('issued', {}).get('date-parts') or [[None]])[0][0]),
             'authors': names([a.get('family') or a.get('name', '') for a in m.get('author') or m.get('editor') or []]),
@@ -260,7 +269,7 @@ class ArxivMetadata(HTMLParser):
         if tag != 'meta':
             return
         fields = dict(attrs)
-        name = fields.get('name', '').lower()
+        name = (fields.get('name') or '').lower()
         if name.startswith('citation_') and fields.get('content'):
             self.meta.setdefault(name, []).append(fields['content'])
 
@@ -315,6 +324,16 @@ def same_title(a, b):
     a, b = norm(a), norm(b)
     return bool(a and b) and (a in b or b in a or difflib.SequenceMatcher(None, a, b).ratio() >= 0.9)
 
+def doi_title_matches(identifier, actual, expected):
+    # Crossref's record for Shen's 1992 paper drops P and the subtitle.
+    # The author-hosted publisher scan p. 1 and DBLP Shen92 establish the
+    # correct printed title and DOI. Accept only this exact known discrepancy.
+    return same_title(actual, expected) or (
+        identifier.casefold() == '10.1145/146585.146613'
+        and norm(actual) == 'ip space'
+        and norm(expected) == 'ip pspace simplified proof'
+    )
+
 def table(md, name):
     """Rows of the table under '## <name>' as dicts keyed by lowercase header."""
     body = md.split('\n## ' + name, 1)[1].split('\n## ', 1)[0]
@@ -333,7 +352,7 @@ def beginner_reading(md, path):
     for p in table(md, 'Learn more'): by.setdefault(p['stop'], []).append(level.get(p['key']))
     return [f'{s}: Beginner stop with no Intro or University reading' for s in sorted(beginner) if s in by and not set(by[s]) & {'Intro', 'University'}]
 
-def external_link_problem(link):
+def external_link_problem(link, catalogue=False):
     """Mechanical rules from docs/references.md, shared by picks and lesson links."""
     try:
         url = safe_url(link)
@@ -345,13 +364,17 @@ def external_link_problem(link):
     anchored_pdf = (host == 'arxiv.org' and
                     re.fullmatch(r'/pdf/(?:[a-z-]+/)?[0-9.]+v[1-9]\d*(?:\.pdf)?', url.path) and
                     re.fullmatch(r'page=[1-9]\d*', url.fragment))
+    if host == 'arxiv.org' and url.path.startswith('/abs/') and not arxiv_link_id(link):
+        return 'invalid arXiv abstract identifier'
     if host in ('doi.org', 'dx.doi.org') or host == 'arxiv.org' and url.path.startswith(('/pdf/', '/html/')) and not anchored_pdf:
         return f'use the arXiv abstract page or the exact page, not {link}'
     # Block publisher sites that commonly require a subscription. A known
     # open-access journal is allowed; other links need a verified free copy.
     # This guard is not a proof that an arbitrary URL is free to read.
     if host == 'nature.com' or host.endswith('.nature.com'):
-        if not re.match(r'^/articles/(?:s41467-|s41598-|s41534-)', url.path):
+        if not (re.match(r'^/articles/(?:s41467-|s41598-|s41534-)', url.path) or
+                url.path == '/articles/s41586-023-06096-3.pdf'):
+            # Kim et al. 2023: this exact version-of-record PDF is CC BY 4.0.
             return 'use a free copy rather than a potential paywall'
     elif host == 'science.org' or host.endswith('.science.org'):
         if not re.match(r'^/doi/(?:full/|abs/|pdf/)?10\.1126/sciadv\.', url.path):
@@ -367,7 +390,7 @@ def external_link_problem(link):
         'epubs.siam.org', 'pubs.acs.org', 'dl.acm.org', 'tandfonline.com', 'academic.oup.com', 'cambridge.org'
     )):
         return 'use a free copy rather than a potential paywall'
-    if url.path in ('', '/') and not url.fragment:
+    if not catalogue and url.path in ('', '/') and not url.fragment:
         return 'a home page is not the topic'
     if url.fragment.startswith('page=') and not re.fullmatch(r'page=[1-9]\d*', url.fragment):
         return 'PDF page anchor must be a positive integer'
@@ -381,7 +404,7 @@ def lesson_link_rows(root):
     return json.loads(process.stdout)
 
 
-def check_lesson_links(root, rows, open_links=False):
+def check_lesson_links(root, rows, open_links=False, collected=None):
     curriculum = (root / 'docs/curriculum.md').read_text()
     # Only the region tables contain stops. Lines and glossary are not stops.
     ids = set()
@@ -420,18 +443,61 @@ def check_lesson_links(root, rows, open_links=False):
             problems.append(f'{where}: {problem}')
         else:
             external.append({'link': link, 'where': where, 'part': ''})
-    if open_links:
+    if collected is not None:
+        collected.extend(external)
+    elif open_links:
         problems += check_links(external)
     return problems
 
 
-def arxiv_link_id(link):
+def arxiv_full_id(link):
     if not isinstance(link, str): return None
     try: url = urllib.parse.urlsplit(link)
     except ValueError: return None
     if (url.hostname or '').lower().removeprefix('www.') != 'arxiv.org': return None
     match = re.fullmatch(r'/(?:abs|pdf|html)/((?:[a-z-]+/)?[0-9.]+(?:v[0-9]+)?)(?:\.pdf)?/?', url.path)
-    return bare(match[1]) if match else None
+    return match[1] if match else None
+
+
+def arxiv_link_id(link):
+    identifier = arxiv_full_id(link)
+    return bare(identifier) if identifier else None
+
+
+def arxiv_id_conflict(left, right):
+    if bare(left) != bare(right):
+        return True
+    versions = [re.search(r'v[0-9]+$', value) for value in (left, right)]
+    return all(versions) and versions[0][0] != versions[1][0]
+
+
+def source_id_problem(link, source):
+    """Compare identifiers when the URL explicitly identifies a registered work."""
+    try:
+        url = urllib.parse.urlsplit(link)
+    except ValueError:
+        return 'malformed source URL'
+    identifier = arxiv_full_id(link)
+    declared = source.get('arxiv', '-')
+    if identifier and declared != '-' and arxiv_id_conflict(identifier, declared):
+        return 'URL arXiv identifier does not match source'
+    doi_id = re.search(r'10\.\d{4,9}/[^?#]+', urllib.parse.unquote(url.path), re.I)
+    declared_doi = source.get('doi', '-')
+    if doi_id and declared_doi != '-' and doi_id[0].rstrip('/').casefold() != declared_doi.casefold():
+        return 'URL DOI does not match source'
+    return None
+
+
+def registry_links(sources):
+    """Catalogue URL coverage includes rows that have no Learn more picks."""
+    rows, blanks = [], 0
+    for source in sources:
+        if source.get('url', '-') == '-':
+            blanks += 1
+        else:
+            rows.append({'link': source['url'], 'where': f"Sources > {source['key']}",
+                         'part': '', 'source': source, 'catalogue': True})
+    return rows, blanks
 
 
 def check_inline_arxiv_sources(rows, sources):
@@ -446,7 +512,7 @@ def check_inline_arxiv_sources(rows, sources):
     return problems
 
 
-def check_picks(md, keys, open_links, path_of_md):
+def check_picks(md, keys, open_links, path_of_md, source_by_key=None, collected=None):
     problems, per, permitted = [], {}, []
     for p in table(md, 'Learn more'):
         s, link, where = p['stop'], p['link'], f"{p['stop']} > {p['key']}"
@@ -456,11 +522,14 @@ def check_picks(md, keys, open_links, path_of_md):
         if p['part'] in ('', '-'): problems.append(f'{where}: no Part (say where to look)')
         problem = external_link_problem(link)
         if problem: problems.append(f'{where}: {problem}')
+        source = (source_by_key or {}).get(p['key'], {})
+        if mismatch := source_id_problem(link, source): problems.append(f'{where}: {mismatch}')
         if len(problems) == before and per[s] <= 3:
-            permitted.append(p)
+            permitted.append({**p, 'source': source})
     problems += [f'{s}: {n} picks, keep at most 3' for s, n in per.items() if n > 3]
     problems += beginner_reading(md, path_of_md)
-    if open_links: problems += check_links(permitted)
+    if collected is not None: collected.extend(permitted)
+    elif open_links: problems += check_links(permitted)
     return problems
 
 def pdf_page_text(filename, page, ocr=False):
@@ -488,44 +557,176 @@ def pdf_page_text(filename, page, ocr=False):
     return (layer.strip() + '\n' if norm(layer).strip() else '') + result.stdout
 
 
+class ReadingPage(ArxivMetadata):
+    """Visible text and explicit citation metadata, not a full access detector."""
+    def __init__(self):
+        super().__init__()
+        self.title_heading = []
+        self.text = []
+        self.anchors = set()
+        self.form_text = []
+        self.heading = None
+        self.heading_text = []
+        self.hidden = []
+        self.navigation = []
+        self.in_form = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ('script', 'style', 'template'):
+            self.hidden.append(tag)
+            return
+        if self.hidden:
+            return
+        super().handle_starttag(tag, attrs)
+        fields = dict(attrs)
+        for attr in ('id', 'name') if tag == 'a' else ('id',):
+            if fields.get(attr):
+                self.anchors.add(fields[attr])
+        if tag in ('title', 'h1'):
+            self.heading = tag
+            self.heading_text = []
+        if tag in ('nav', 'header', 'footer'):
+            self.navigation.append(tag)
+        if tag == 'form':
+            self.in_form = True
+
+    def handle_endtag(self, tag):
+        if self.hidden:
+            if tag == self.hidden[-1]:
+                self.hidden.pop()
+            return
+        if tag == self.heading:
+            self.title_heading.append(' '.join(self.heading_text))
+            self.heading = None
+        if self.navigation and tag == self.navigation[-1]:
+            self.navigation.pop()
+        if tag == 'form':
+            self.in_form = False
+
+    def handle_data(self, data):
+        if not self.hidden and data.strip():
+            if self.heading:
+                self.heading_text.append(data)
+            if self.heading != 'title' and not self.navigation:
+                self.text.append(data)
+            if self.in_form and not self.navigation:
+                self.form_text.append(data)
+
+
+def reading_page_problem(p, body):
+    page = ReadingPage()
+    try:
+        page.feed(body.decode('utf-8', errors='replace'))
+    except (ValueError, AssertionError):
+        return 'unreadable HTML; inspect actual body'
+    # A login link in the navigation is not a wall. Recognize positive
+    # evidence in the page title or primary heading, not arbitrary keywords.
+    barrier = re.compile(r'^(?:sign[ -]?in|log[ -]?in|login|purchase access|subscribe to read|'
+                         r'access denied|forbidden|unauthorized|authentication required|buy this article|access this article|'
+                         r'subscription required|payment required|only subscribers|service unavailable|'
+                         r'just a moment|verify (?:that )?you are human|captcha|'
+                         r'(?:error )?(?:403|404|429|500|503)\b|page not found|not found)\b', re.I)
+    if any(barrier.match(text.strip()) for text in page.title_heading):
+        return 'possible access wall or error page (HTTP 200)'
+    if re.search(r'\b(?:purchase access|buy this article|subscribe to read|sign in to read|log in to read)\b',
+                 ' '.join(page.form_text), re.I):
+        return 'possible article access wall (HTTP 200)'
+    if not page.text:
+        return 'no readable page text'
+    source = p.get('source', {})
+    identifier = arxiv_full_id(p['link'])
+    metadata = page.meta
+    if identifier:
+        if arxiv_id_conflict(identifier, metadata.get('citation_arxiv_id', [''])[0]):
+            return 'arXiv abstract missing or different citation identifier'
+    elif source.get('doi', '-') != '-' and metadata.get('citation_doi'):
+        if any(d.casefold() != source['doi'].casefold() for d in metadata['citation_doi']):
+            return 'page citation DOI does not match source'
+    # The exact arXiv title can differ from a journal title; translations
+    # catalogued as historical publications may not have a registered arXiv ID.
+    if metadata.get('citation_title') and source.get('title') and (not identifier or source.get('arxiv', '-') != '-'):
+        alternate = re.search(r'arXiv title: "([^"]+)"', source.get('note', ''))
+        title = alternate[1] if identifier and alternate else source['title'].replace('\\|', '|')
+        if not same_title(metadata['citation_title'][0], title):
+            return 'page citation title does not match source (inspect actual body)'
+    # Heading presence alone does not establish that the stated Part appears.
+    part = p.get('part', '')
+    fragment = urllib.parse.unquote(urllib.parse.urlsplit(p['link']).fragment)
+    if fragment and fragment not in page.anchors:
+        return f'no #{fragment} on the page'
+    if fragment and part:
+        words = norm(part.split(',', 1)[-1]).split()
+        visible = norm(' '.join(page.text))
+        if words and sum(w in visible for w in words) < 0.6 * len(words):
+            return f'page text does not show "{part}" (inspect exact location)'
+    return None
+
+
+def arxiv_pdf_url(link):
+    url = urllib.parse.urlsplit(link)
+    if arxiv_link_id(link) and url.path.startswith('/abs/'):
+        # Derive the official full-text URL only from an already validated ID.
+        return 'https://arxiv.org/pdf/' + url.path.removeprefix('/abs/').removesuffix('/')
+    return None
+
+
 def check_link_body(p, body):
     import tempfile
     _, _, frag = p['link'].partition('#')
     where = p.get('where') or f"{p['stop']} > {p['key']}"
     if isinstance(body, Exception):
         return f'{where}: link does not open ({body})'
+    if p.get('fulltext') and body[:4] != b'%PDF':
+        return f'{where}: arXiv full-text URL did not return a PDF'
+    if arxiv_pdf_url(p['link']) and body[:4] == b'%PDF':
+        return f'{where}: arXiv abstract URL returned a PDF instead of identifiable metadata'
     page = re.fullmatch(r'page=(\d+)', frag)
-    if page:
+    if page or body[:4] == b'%PDF':
         if body[:4] != b'%PDF':
             return f'{where}: page fragment points to a non-PDF'
-        words = norm(p['part'].split(',', 1)[-1]).split()
+        page_number = page[1] if page else '1'
+        words = norm(p['part'].split(',', 1)[-1]).split() if page else []
         shown = lambda text: sum(w in norm(text) for w in words) >= 0.6 * len(words)
         with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
             f.write(body); f.flush()
             try:
-                page_text = pdf_page_text(f.name, page[1])
+                page_text = pdf_page_text(f.name, page_number)
                 if words and not shown(page_text):
-                    page_text = pdf_page_text(f.name, page[1], ocr=True)
+                    page_text = pdf_page_text(f.name, page_number, ocr=True)
+                if identifier := arxiv_full_id(p['link']):
+                    first_page = page_text if page_number == '1' else pdf_page_text(f.name, '1')
+                    # An explicit arXiv first-page stamp is useful contradiction
+                    # evidence; its absence does not authenticate a PDF.
+                    stamps = re.findall(r'arXiv:\s*((?:[a-z-]+/)?[0-9.]+v[0-9]+)\s*\[[a-zA-Z0-9.-]+\]',
+                                        first_page)
+                    if stamps and not any(not arxiv_id_conflict(identifier, stamp) for stamp in stamps):
+                        return f'{where}: PDF arXiv stamp conflicts with requested identifier/version'
             except (OSError, ValueError, subprocess.SubprocessError) as e:
-                return f'{where}: could not verify PDF page {page[1]} ({e})'
+                return f'{where}: could not verify PDF page {page_number} ({e})'
         if words and not shown(page_text):
-            return f'{where}: page {page[1]} does not show "{p["part"]}"'
-    elif frag:
-        anchor = re.escape(urllib.parse.unquote(frag)).encode()
-        if not re.search(rb'\b(?:id|name)\s*=\s*(["\'])' + anchor + rb'\1', body):
-            return f'{where}: no #{frag} on the page'
+            return f'{where}: page {page_number} does not show "{p["part"]}"'
+    else:
+        if problem := reading_page_problem(p, body):
+            return f'{where}: {problem}'
+    if frag and not page and body[:4] == b'%PDF':
+        return f'{where}: cannot verify non-page PDF fragment #{frag}'
     return None
 
 
 def check_links(picks):
     groups, problems = {}, []
     for i, p in enumerate(picks):
-        problem = external_link_problem(p['link'])
+        problem = external_link_problem(p['link'], catalogue=p.get('catalogue', False))
+        if not problem:
+            problem = source_id_problem(p['link'], p.get('source', {}))
         if problem:
             where = p.get('where') or f"{p['stop']} > {p['key']}"
             problems.append((i, f'{where}: {problem}'))
         else:
             groups.setdefault(p['link'].split('#')[0], []).append((i, p))
+            if fulltext := arxiv_pdf_url(p['link']):
+                groups.setdefault(fulltext, []).append((i, {'link': fulltext, 'part': '', 'fulltext': True,
+                    'where': (p.get('where') or f"{p['stop']} > {p['key']}") + ' (full text)'}))
 
     def check_group(base):
         try:
@@ -541,37 +742,49 @@ def check_links(picks):
     return [problem for _, problem in sorted(problems)]
 
 
-def check_file(path, open_links=False):
-    md = open(path).read()
+def check_file(path, open_links=False, offline=False):
+    if offline and open_links:
+        raise ValueError('--offline cannot be combined with --links')
+    md = Path(path).read_text(encoding="utf-8")
     rows = table(md, 'Sources')
     dois = [r['doi'] for r in rows if r['doi'] != '-']
     def safe(d):
         try: return d, doi(d)
         except Exception as e: return d, e
-    found = dict(map(safe, dois))
-    ax = arxiv([bare(r['arxiv']) for r in rows if r['arxiv'] != '-'])
+    found = {} if offline else dict(map(safe, dois))
+    ax = {} if offline else arxiv([bare(r['arxiv']) for r in rows if r['arxiv'] != '-'])
     problems = []
     for r in rows:
         k, title = r['key'], r['title'].replace('\\|', '|')
         # A preprint can have another title than the journal version; the Note then says so: arXiv title: "..."
         ax_title = re.search(r'arXiv title: "([^"]+)"', r.get('note', ''))
-        for kind, rec in [('DOI', found.get(r['doi'])), ('arXiv', ax.get(bare(r['arxiv']), LookupError('no such arXiv id')) if r['arxiv'] != '-' else None)]:
+        for kind, rec in [('DOI', found.get(r['doi'])), ('arXiv', ax.get(bare(r['arxiv']), LookupError('no such arXiv id')) if not offline and r['arxiv'] != '-' else None)]:
             if rec is None: continue
             if isinstance(rec, Exception): problems.append(f'{k}: {kind} not found ({rec})'); continue
             want = ax_title[1] if kind == 'arXiv' and ax_title else title
-            if rec['title'] and not same_title(rec['title'], want): problems.append(f'{k}: {kind} title is "{rec["title"]}"')
+            matches = doi_title_matches(r['doi'], rec['title'], want) if kind == 'DOI' else same_title(rec['title'], want)
+            if rec['title'] and not matches: problems.append(f'{k}: {kind} title is "{rec["title"]}"')
             if kind == 'DOI' and rec['year'] not in ('None', r['year']): problems.append(f'{k}: DOI year is {rec["year"]}, row says {r["year"]}')
         if '\ufffd' in ''.join(r.values()): problems.append(f'{k}: broken character (\ufffd), fix the text by hand')
         if r['doi'] == '-' and r['arxiv'] == '-' and r.get('url', '-') == '-': problems.append(f'{k}: no DOI, arXiv id or URL')
-    problems += check_picks(md, {r['key'] for r in rows}, open_links, path)
+    source_by_key = {r['key']: r for r in rows}
+    external, blanks = registry_links(rows)
+    problems += check_picks(md, set(source_by_key), False, path, source_by_key, external)
     root = Path(path).resolve().parent.parent
     try:
         links = lesson_link_rows(root)
-        problems += check_lesson_links(root, links, open_links)
+        problems += check_lesson_links(root, links, False, external)
         problems += check_inline_arxiv_sources(links, rows)
     except (OSError, subprocess.CalledProcessError, ValueError) as e:
         problems.append(f'lesson links could not be checked: {getattr(e, "stderr", None) or e}')
         links = []
+    if open_links:
+        problems += check_links(external)
+        print(f'{len(rows) - blanks} Sources URL rows, {blanks} Sources rows without a catalogue URL; '
+              f'{len(external)} external URL uses submitted for mechanical checking.')
+        print('Manual logged-out body, provenance, exact location and claim verification still required.')
+    if offline:
+        print('Offline structure only; online metadata and source bodies not checked.')
     print(*problems, f'{len(rows)} sources, {len(links)} lesson links, {len(problems)} problems', sep='\n')
     return not problems
 
@@ -579,7 +792,9 @@ if __name__ == '__main__':
     if sys.argv[1:] == ['--fetch-worker']:
         sys.exit(fetch_worker())
     if len(sys.argv) > 1 and sys.argv[1].endswith('.md'):
-        sys.exit(0 if check_file(sys.argv[1], '--links' in sys.argv) else 1)
+        if '--offline' in sys.argv and '--links' in sys.argv:
+            sys.exit('--offline cannot be combined with --links')
+        sys.exit(0 if check_file(sys.argv[1], '--links' in sys.argv, '--offline' in sys.argv) else 1)
 
     for ref in sys.argv[1:]:
         try:
