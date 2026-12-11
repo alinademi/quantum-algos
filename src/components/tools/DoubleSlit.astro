@@ -196,7 +196,7 @@ const d0 = SPACING_UM.start / 1000;
   figure { display: grid; gap: var(--s2); margin: 0; min-width: 0 }
   canvas { height: var(--ds-h, clamp(300px, 30vw + 200px, 460px)); background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r) }
   figcaption { max-width: var(--read); font-size: .9375rem; color: var(--ink-2) }
-  .count { display: flex; align-items: baseline; gap: .5rem; color: var(--ink-2) }
+  .count { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; color: var(--ink-2) }
   .count .doto { font-size: clamp(2rem, 1.6rem + 2vw, 3rem); line-height: 1; color: var(--ink) }
 
   .switch { position: relative; display: inline-flex; align-items: center; gap: .7rem; min-height: 2.75rem; cursor: pointer }
@@ -207,6 +207,6 @@ const d0 = SPACING_UM.start / 1000;
   .switch input:checked + .track::after { background: var(--paper); transform: translateX(1.25rem) }
   .switch input:focus-visible + .track { outline: 3px solid var(--signal); outline-offset: 3px }
 
-  .spacing { display: grid; gap: var(--s1); max-width: 28rem }
-  .row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3) }
+  .spacing { min-width: 0; display: grid; gap: var(--s1); max-width: 28rem }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s3) }
 </style>
