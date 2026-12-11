@@ -44,3 +44,52 @@ Checked 2026-12-04. Versions/locations below are actual body evidence, not abstr
 - Scoped reader links: [batch link log](https://github.com/alinademi/quantum-algos/blob/issue-414-audit-batch-18/docs/audits/batch-18-link-results.txt); 38/42 GET 200, four IBM course URLs returned 403 via curl but their body was accessible via public web retrieval; global reader-access [#9](https://github.com/alinademi/quantum-algos/issues/9) and canonical registry replay [#7](https://github.com/alinademi/quantum-algos/issues/7) remain separate. No uninterrupted full reference command completion observed at report time. Neither status nor body access is a scientific proof.
 
 **Disposition:** Actual lesson and lab distinguish ideal query model and resource costs. Existing unresolved curriculum wording #407 remains; no duplicate. This is not a new AES security or performance certification. Audit evidence ready for independent review; no unconditional lesson PASS, no self-approval. The native/manual gate and global registry checks remain open.
+
+## Follow-up, 2026-12-11 (Claude, #77)
+
+Base: `main` at `28fde4af7bed548eccb8465dd353f9dc0f5ca255`, merged into this branch. The original ledger above stays as written, including the FALSE curriculum row 10 against pinned `5d178f41`. Its batch-evidence links (checker, browser script and results, link log) point at the moving `issue-414-audit-batch-18` branch; read them at its head [`0c98c00a049756a4c2ae3dffe1998db48ff5931d`](https://github.com/alinademi/quantum-algos/tree/0c98c00a049756a4c2ae3dffe1998db48ff5931d/docs/audits).
+
+**Repairs and dependencies merged.**
+
+- #407 (closed 2026-12-11; `e2d1c086824d48cdc16555b7947e0d0da30eafd2`, synced in `809ca11f`, merge [`a88f16d4`](https://github.com/alinademi/quantum-algos/commit/a88f16d48b0f5c163dc57080dde162939a06c119)): [docs/curriculum.md:373](https://github.com/alinademi/quantum-algos/blob/28fde4af7bed548eccb8465dd353f9dc0f5ca255/docs/curriculum.md#L373) now reads "Grover gives quadratic query savings for generic key search and preimage search, not a collision-search bound. Actual security depends on oracle costs and attack assumptions." No separate repair record; the commit changes only that row. Ledger row 10 is now resolved.
+- `grover-symmetric.mdx`, `.ts` and `.test.ts` have no commits since `5d178f41` (`git log 5d178f41..28fde4af` on the three files is empty); they are byte-identical to the pin, so ledger line numbers still apply.
+
+**Re-verified on the candidate (current lines).** Independent pure-Python script: explicit amplitude recurrence (oracle sign flip, then inversion about the mean), not the sim's sine formula.
+
+| Ledger row | Current text and lines | Status | Check |
+|---|---|---|---|
+| 10 | `curriculum.md:373` (above) | PROVEN (now true) | Unique-key and preimage search: Θ(√N) vs Θ(N) queries (rows 1, 8). Collision is a different task: table of k plus search costs k + √(M/k), minimized at k = (M/4)^(1/3) = Θ(M^(1/3)) (h = 128: k = 2^42, cost 2^43.585, vs preimage 2^64). Matches BHT Theorems 1–2 (PDF p. 5), O(k + √(N/(rk))). "Actual security depends on oracle costs and attack assumptions" is consistent with lesson lines 34, 52, 56. |
+| 3, 4 | `mdx:16-18, 28-30`: 256 keys, twelve rounds, four workers six rounds each, 24 total | PROVEN | Recurrence first local maximum: L = 256 gives j = 12, p = 0.999947042; L = 64 gives j = 6, p = 0.996585681, 4 × 6 = 24 queries. (π/4)√256 = 12.566, (π/4)√64 = 6.283. Recurrence first peak equals floor(π/(4θ)) on all 30 width × worker menu pairs (ties at L = 2 allowed). |
+| 2, 5 | `mdx:16, 26, 54`: (N+1)/2 = 128.5, parallel (L+1)/2 = 32.5, worst L = 64 | PROVEN | Uniform rank mean. Parallel depth Θ(√(N/P)), work Θ(√(NP)): Zalka §4 (PDF p. 8, "Limits on parallelizing Grover's algorithm"); Jaques §2.3 (PDF pp. 6–7, "factor √S gain … asymptotically optimal"). |
+| 6 | `mdx:32`: about 2^64 rounds for AES-128 | PROVEN (order) | (π/4)·2^64 = 2^63.65. |
+| 7 | `mdx:56`: 109,820 T, width 3,329 | SOURCE-VERIFIED | 1910.01700v1 Table 8 PDF p. 24, row "AES-128 oracle (IP MC, r = 2)": #T 109820, width 3329. |
+| 9 | `mdx:20, 34, 60`: NIST IR 8547 (October 2026) Table 6, categories 1/3/5; §2.1.3 no transition away | SOURCE-VERIFIED | §4.1.3 and Table 6 PDF p. 25 (AES-128/192/256: 128/192/256 bits, categories 1/3/5); §2.1.3 PDF pp. 11–12: "NIST does not expect to need to transition away from these standards as part of the PQC migration." Cover dated October 2026. |
+| 1 | `mdx:3, 52`: Θ(√N) optimal; BBBV, Zalka, de Wolf §§7.1–7.2, §11.3 | SOURCE-VERIFIED + PROVEN (P2) | BBBV §3.1, Theorem 3.5 PDF p. 7; de Wolf §7.1–7.2 PDF p. 65, §11.3 (quantum adversary method) PDF p. 104. |
+| 11 | Lab and Guess | PROVEN | Guess answer "6" (choice 2) from the sim's default run; matches recurrence. Focused tests 3/3. |
+
+**Observation (not a FAIL finding).** `curriculum.md:373` Sources cell lists "Grassl et al. 2016; Jaques et al. 2020" twice (pre-existing, unchanged by #407). P3 tidy-up in a later curriculum edit; it does not affect the lesson.
+
+**Source manifest (scoped).** Fetched logged out on 2026-12-11 with `curl -sSL`, default client, no cookies. Bodies kept outside Git (arXiv non-exclusive licence; NIST public domain report; de Wolf notes author-hosted); re-fetch from the URL. Text read with macOS PDFKit. Every hash equals the 2026-12-06 manifest (`batch-18-sources-followup-2026-12-06.json` at `0c98c00a`).
+
+| Key | URL opened | Version | HTTP, bytes | SHA-256 | Identity | Locations checked |
+|---|---|---|---|---|---|---|
+| dewolf-notes (registry pick) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf | arXiv:1907.09415v6, 27 Aug 2026 | 200, 1432933 | `b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1` | p. 1 "Quantum Computing: Lecture Notes", de Wolf | Ch. 7, §7.1–7.2 PDF p. 65; §11.3 PDF p. 104 |
+| moody-2026-ir8547 (lesson link, pick) | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf | NIST IR 8547, October 2026 | 200, 739649 | `3049cdfdd7c20417cf588a3d55ace6e8813982d1499502b7ef69e9593b2dc280` | p. 1 title, authors Moody et al. | §2.1.3 PDF pp. 11–12; §4.1.3, Table 6 PDF p. 25 |
+| jaques-2020-grover (pick, abstract) | https://arxiv.org/abs/1910.01700v1 | v1 | 200, 41489 | `2c3cb0cd1bf1c48213c9a0bb998189f479008609edc2d0081d79fd6258aafa91` | arXiv id | Abstract page only |
+| jaques-2020-grover (body) | https://arxiv.org/pdf/1910.01700v1 | v1, 3 Oct 2019 | 200, 662153 | `1c9eb4d4ed2249daeb52b8ee25297972ce0fcdd74e60a5d7850dfe039e80338f` | p. 1 "Implementing Grover oracles for quantum key search on AES and LowMC" | §2.3 PDF pp. 6–7; Table 8 PDF p. 24 |
+| bennett-1997 (lesson link, abstract) | https://arxiv.org/abs/quant-ph/9701001 | v1 | 200, 41803 | `c8c58f9c40c735814a74a3f6b1b29053b8dfa78a865b8a8a9fae8c712fe446ce` | arXiv id | Abstract page |
+| bennett-1997 (body) | https://arxiv.org/pdf/quant-ph/9701001v1 | v1 | 200, 234713 | `7ade70e376984bcf3ee1770cd3b7670633d02d24afa680039b9058c2e1f8c76e` | p. 1 "Strengths and Weaknesses of Quantum Computing" | §3.1, Theorem 3.5 PDF p. 7 |
+| zalka-1999 (lesson link, abstract) | https://arxiv.org/abs/quant-ph/9711070 | v2 | 200, 40046 | `2e83f5421267a77509e748427a3de512f1f9b999c9de9514a057c657ae87dd12` | arXiv id | Abstract page |
+| zalka-1999 (body) | https://arxiv.org/pdf/quant-ph/9711070v2 | v2, 2 Dec 1999 | 200, 142557 | `5a65281cdca1eba79185adf9d5833243cba899270fb9a3b8b497dff171e1d169` | p. 1 "Grover's quantum searching algorithm is optimal" | §1 PDF p. 2 (O(ST²) parallel); §4 PDF p. 8 |
+| bht-1997 (lesson link, abstract) | https://arxiv.org/abs/quant-ph/9705002 | v1 | 200, 40207 | `96017dc79e5b9043ba61a4dec5db15243c126ce577d01f322f7b46e1f4da2b70` | arXiv id | Abstract page |
+| bht-1997 (body) | https://arxiv.org/pdf/quant-ph/9705002v1 | v1, 1 May 1997 | 200, 112417 | `1560d4fe06fba805102e91fa8748448df789c8a7d215681074b86b618cb05310` | p. 1 "Quantum Algorithm for the Collision Problem" | r-to-one definition PDF p. 2; Theorems 1–2 PDF p. 5 |
+
+**Checks on this candidate.** `python3 scripts/check-ref.py docs/references.md --offline`: 929 sources, 1733 lesson links, 0 problems. `python3 -B scripts/check_audit_evidence.py`: exit 0. `node --test src/lib/sims/grover-symmetric.test.ts`: 3/3 pass. Lesson, sim, tests, `curriculum.md` and `references.md` are byte-identical to `main` `28fde4af`, so no new build or browser run here (the #407 change is a curriculum row, not a rendered page).
+
+**Not run or still open.**
+
+- Full registry `--links` replay: blocked on #548 (on `main` it stalls, exit 124), then #9.
+- Native screen reader and manual contrast: not run; batch issue #502 (AGENTS.md, Done means, #547).
+- Shared site shell contrast: #350, outside this stop.
+- Branch CI on this exact candidate must be green before merge.
+- coverage.json stays `queued` until an independent PASS.
