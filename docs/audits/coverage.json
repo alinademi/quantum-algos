@@ -802,15 +802,15 @@
       "id": "entropic-uncertainty",
       "kind": "reviewed",
       "report": "docs/audits/stops/entropic-uncertainty.md",
-      "revision": "53a84f2d962f126e3cd1ae50b54fc568e038beeb",
-      "fingerprint": "b5a46227fc4a89e4a6d3c576677f22b355439b5a49b4b6d17e91806df68360e4"
+      "revision": "67234ff1f5022f4bf1a2db4daf339b21df21d2ed",
+      "fingerprint": "4e8ae4612894931679cc82a9965be1fcac282e1405cf6609f017c584f6e6db70"
     },
     {
       "id": "entropy-family",
       "kind": "reviewed",
       "report": "docs/audits/stops/entropy-family.md",
-      "revision": "53a84f2d962f126e3cd1ae50b54fc568e038beeb",
-      "fingerprint": "5671f91e1c9ef3b39dfd2de99f0e35c2dd193e9d2294a926c1c22b864ed536e5"
+      "revision": "67234ff1f5022f4bf1a2db4daf339b21df21d2ed",
+      "fingerprint": "8b5bf39845ba7c6650cc8b78a4a14827cd7b4431dc8343051e77e3c68956e492"
     },
     {
       "id": "epr",
@@ -1142,8 +1142,8 @@
       "id": "local-hamiltonian",
       "kind": "reviewed",
       "report": "docs/audits/stops/local-hamiltonian.md",
-      "revision": "f0d29aa82480aeddd2c07936efbfb9a7cd927b5e",
-      "fingerprint": "e71e9a37dead60dc16011c652c904d2b5e6d23f323d5741e1aa96815792cc877"
+      "revision": "67234ff1f5022f4bf1a2db4daf339b21df21d2ed",
+      "fingerprint": "0671c7f4a3017a3fc2cb189bc59e645f8c041ab440f265291c4233d276fbeb94"
     },
     {
       "id": "locc",
@@ -1324,8 +1324,8 @@
       "id": "no-go-theorems",
       "kind": "reviewed",
       "report": "docs/audits/stops/no-go-theorems.md",
-      "revision": "53a84f2d962f126e3cd1ae50b54fc568e038beeb",
-      "fingerprint": "a144dcd9ebb400b51096b69f3ca72b55db7fa7acdaf89b5c0e86a405cf805e71"
+      "revision": "67234ff1f5022f4bf1a2db4daf339b21df21d2ed",
+      "fingerprint": "bcd3755158e60dcdae5583870b10340c0389b4d35c16fd925234e2cec6f02e65"
     },
     {
       "id": "no-signaling",
@@ -1374,8 +1374,8 @@
       "id": "one-shot-entropies",
       "kind": "reviewed",
       "report": "docs/audits/stops/one-shot-entropies.md",
-      "revision": "53a84f2d962f126e3cd1ae50b54fc568e038beeb",
-      "fingerprint": "e06d5618baaa4f315ae1d5a5a4b05aff3928c4d4be23c10ca9a1636146531184"
+      "revision": "67234ff1f5022f4bf1a2db4daf339b21df21d2ed",
+      "fingerprint": "dc491d1eabd5107a00f512bf99699ae86cffc8f28e725dde05893192545bee95"
     },
     {
       "id": "open-systems",
@@ -2028,8 +2028,8 @@
       "id": "strong-subadditivity",
       "kind": "reviewed",
       "report": "docs/audits/stops/strong-subadditivity.md",
-      "revision": "53a84f2d962f126e3cd1ae50b54fc568e038beeb",
-      "fingerprint": "eb082e5aa5083e0f9538974debae5110d4d85fdf6645dad8b0433ea0fb6369d7"
+      "revision": "67234ff1f5022f4bf1a2db4daf339b21df21d2ed",
+      "fingerprint": "10bc3e5bdda943946630386546a21558ecad90330ee2b04a7073a9d281518cdc"
     },
     {
       "id": "su2",
@@ -2271,8 +2271,8 @@
       "id": "von-neumann-entropy",
       "kind": "reviewed",
       "report": "docs/audits/stops/von-neumann-entropy.md",
-      "revision": "53a84f2d962f126e3cd1ae50b54fc568e038beeb",
-      "fingerprint": "a8f1aa61604a90519ec74169c90f9df1df2bcc1b7dab58f837def62302003700"
+      "revision": "67234ff1f5022f4bf1a2db4daf339b21df21d2ed",
+      "fingerprint": "ba784c4d5107769e058dbba5449a468bc3cff555d794dd3b20a28ad520d61aa1"
     },
     {
       "id": "vqd",
