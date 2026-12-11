@@ -84,7 +84,8 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | aharonov-2022-noisyrcs | Aharonov et al. | 2022 | A polynomial-time classical algorithm for noisy random circuit sampling | arXiv | Paper | Research | - | arXiv:2211.03999 | https://arxiv.org/abs/2211.03999 | - |
 | atia-2016-fastforward | Atia and Aharonov | 2016 | Fast-forwarding of Hamiltonians and Exponentially Precise Measurements | arXiv | Paper | Research | - | arXiv:1610.09619 | https://arxiv.org/abs/1610.09619 | - |
 | mosca-2000-private | Mosca, Tapp and de Wolf | 2000 | Private Quantum Channels and the Cost of Randomizing Quantum Information | arXiv | Paper | Research | - | arXiv:quant-ph/0003101 | https://arxiv.org/abs/quant-ph/0003101 | - |
-| raz-2018-oracle | Raz and Tal | 2018 | Oracle Separation of BQP and PH | ECCC TR18-107 | Paper | Research | - | - | https://eccc.weizmann.ac.il/report/2018/107/download/ | Conference version 2019 |
+| raz-2018-oracle | Raz and Tal | 2019 | Oracle Separation of BQP and PH | STOC 2019 | Paper | Research | 10.1145/3313276.3316315 | - | https://par.nsf.gov/servlets/purl/10121211#page=2 | First version ECCC TR18-107 (2018); NSF-hosted conference version |
+| tal-2017-fourier | Tal | 2017 | Tight Bounds on the Fourier Spectrum of AC0 | CCC 2017 | Paper | Research | 10.4230/LIPIcs.CCC.2017.15 | - | https://drops.dagstuhl.de/storage/00lipics/lipics-vol079-ccc2017/LIPIcs.CCC.2017.15/LIPIcs.CCC.2017.15.pdf#page=15 | Theorem 37(3), proof dependency for #430 and #543 |
 | wu-2020-stochastic | Wu | 2020 | A stochastic calculus approach to the oracle separation of BQP and PH | arXiv | Paper | Research | - | arXiv:2007.02431 | https://arxiv.org/abs/2007.02431 | Audit source for #430 |
 | tal-2019-optimal | Tal | 2019 | Towards Optimal Separations between Quantum and Randomized Query Complexities | arXiv | Paper | Research | - | arXiv:1912.12561 | https://arxiv.org/abs/1912.12561 | Audit source for #430 |
 | aharonov-1996-threshold | Aharonov and Ben-Or | 1996 | Fault Tolerant Quantum Computation with Constant Error | arXiv | Paper | Research | - | arXiv:quant-ph/9611025 | https://arxiv.org/abs/quant-ph/9611025 | STOC version 1997 |
@@ -709,21 +710,23 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | kaniewski-2016-bounds | Kaniewski | 2016 | Analytic and Nearly Optimal Self-Testing Bounds for the Clauser-Horne-Shimony-Holt and Mermin Inequalities | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.117.070402 | arXiv:1604.08176 | - | - |
 | coladangelo-2017-pure | Coladangelo, Goh and Scarani | 2017 | All pure bipartite entangled states can be self-tested | Nature Communications | Paper | Research | 10.1038/ncomms15485 | arXiv:1611.08062 | - | - |
 | reichardt-2013-classical | Reichardt, Unger and Vazirani | 2013 | Classical command of quantum systems | Nature | Paper | Research | 10.1038/nature12035 | arXiv:1209.0449 | - | arXiv title: "Classical command of quantum systems via rigidity of CHSH games" |
-| werner-1989-hidden | Werner | 1989 | Quantum states with Einstein-Podolsky-Rosen correlations admitting a hidden-variable model | Physical Review A | Paper | Research | 10.1103/PhysRevA.40.4277 | - | - | Model for p up to 1/2; see Uola et al. §III.A |
+| werner-1989-hidden | Werner | 1989 | Quantum states with Einstein-Podolsky-Rosen correlations admitting a hidden-variable model | Physical Review A | Paper | Research | 10.1103/PhysRevA.40.4277 | - | - | Paid; body not read from a lawful copy (none found, 2026-12-11). Model for p up to 1/2; see Uola et al. §III.A |
 | cavalcanti-2009-steering | Cavalcanti et al. | 2009 | Experimental criteria for steering and the Einstein-Podolsky-Rosen paradox | Physical Review A | Paper | Research | 10.1103/PhysRevA.80.032112 | arXiv:0907.1109 | - | - |
 | acin-2006-grothendieck | Acín, Gisin and Toner | 2006 | Grothendieck's constant and local models for noisy entangled quantum states | Physical Review A | Paper | Research | 10.1103/PhysRevA.73.062105 | arXiv:quant-ph/0606138 | - | - |
 | vertesi-2008-werner | Vértesi | 2008 | More efficient Bell inequalities for Werner states | Physical Review A | Paper | Research | 10.1103/PhysRevA.78.032112 | arXiv:0806.0096 | - | - |
 | hirsch-2017-werner | Hirsch et al. | 2017 | Better local hidden variable models for two-qubit Werner states and an upper bound on the Grothendieck constant K_G(3) | Quantum | Paper | Research | 10.22331/q-2017-04-25-3 | arXiv:1609.06114 | - | - |
-| designolle-2023-fw | Designolle et al. | 2023 | Improved local models and new Bell inequalities via Frank-Wolfe algorithms | Physical Review Research | Paper | Research | 10.1103/PhysRevResearch.5.043059 | arXiv:2302.04721 | - | Table I lists the bounds on the Werner threshold |
+| designolle-2023-fw | Designolle et al. | 2023 | Improved local models and new Bell inequalities via Frank-Wolfe algorithms | Physical Review Research | Paper | Research | 10.1103/PhysRevResearch.5.043059 | arXiv:2302.04721 | https://arxiv.org/abs/2302.04721v4 | Corrected v4, Table I and Eqs. 4–5; rounded historical thresholds |
+| designolle-2026-grothendieck | Designolle, Vértesi and Pokutta | 2026 | Better bounds on finite-order Grothendieck constants with applications to Bell nonlocality | Physical Review A | Paper | Research | 10.1103/m5mn-c5dx | arXiv:2409.03739 | https://arxiv.org/abs/2409.03739v4 | arXiv title: "Better bounds on finite-order Grothendieck constants"; Table II(b), exact reported d=3 lower bound |
+| marton-2026-ibb | Márton et al. | 2026 | Exact classical bounds of bipartite correlation Bell inequalities using improved branch-and-bound | arXiv | Preprint | Research | - | arXiv:2611.22893 | https://arxiv.org/abs/2611.22893v1 | Preprint, Table 4: exact classical bound, numerical vector value; #491 rational witness |
 | zhang-2024-werner-steering | Zhang and Chitambar | 2024 | Exact Steering Bound for Two-Qubit Werner States | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.132.250201 | arXiv:2309.09960 | https://arxiv.org/abs/2309.09960 | Exact single-round POVM steering threshold |
 | renner-2024-qubit-compatibility | Renner | 2024 | Compatibility of Generalized Noisy Qubit Measurements | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.132.250202 | arXiv:2309.12290 | https://arxiv.org/abs/2309.12290 | Local models for Werner states with arbitrary POVMs |
 | quintino-2015-general | Quintino et al. | 2015 | Inequivalence of entanglement, steering, and Bell nonlocality for general measurements | Physical Review A | Paper | Research | 10.1103/PhysRevA.92.032107 | arXiv:1501.03332 | - | - |
 | barrett-2002-povm | Barrett | 2002 | Nonsequential positive-operator-valued measurements on entangled mixed states do not always violate a Bell inequality | Physical Review A | Paper | Research | 10.1103/PhysRevA.65.042302 | arXiv:quant-ph/0107045 | - | - |
-| popescu-1995-hidden | Popescu | 1995 | Bell's inequalities and density matrices: revealing "hidden" nonlocality | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.74.2619 | - | - | See Brunner et al. §III.A |
+| popescu-1995-hidden | Popescu | 1995 | Bell's inequalities and density matrices: revealing "hidden" nonlocality | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.74.2619 | arXiv:quant-ph/9502005 | https://arxiv.org/abs/quant-ph/9502005 | See Brunner et al. §III.A |
 | werner-2001-dense | Werner | 2001 | All teleportation and dense coding schemes | Journal of Physics A | Paper | Research | 10.1088/0305-4470/34/35/332 | arXiv:quant-ph/0003070 | https://arxiv.org/abs/quant-ph/0003070 | Dense coding for d levels from unitary operator bases |
 | horodecki-2008-key | Horodecki, Pankowski, Horodecki and Horodecki | 2008 | Low-Dimensional Bound Entanglement With One-Way Distillable Cryptographic Key | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2008.921709 | arXiv:quant-ph/0506203 | https://arxiv.org/abs/quant-ph/0506203 | PPT 4 by 4 state, eq. 15 |
 | saunders-2010-steering | Saunders et al. | 2010 | Experimental EPR-steering using Bell-local states | Nature Physics | Paper | Research | 10.1038/nphys1766 | arXiv:0909.0805 | https://arxiv.org/abs/0909.0805 | arXiv title: "Experimental EPR-Steering of Bell-local States"; Platonic-solid axes in Fig. 2 |
-| divianszky-2017-qutrit | Diviánszky, Bene and Vértesi | 2017 | Qutrit witness from the Grothendieck constant of order four | Physical Review A | Paper | Research | 10.1103/PhysRevA.96.012113 | - | - | Upper bound 0.6964 on the Werner Bell threshold; listed in Designolle et al. 2023, Table I |
+| divianszky-2017-qutrit | Diviánszky, Bene and Vértesi | 2017 | Qutrit witness from the Grothendieck constant of order four | Physical Review A | Paper | Research | 10.1103/PhysRevA.96.012113 | arXiv:1707.04719 | https://arxiv.org/abs/1707.04719 | Upper bound 0.6964 on the Werner Bell threshold; listed in Designolle et al. 2023, Table I |
 | li-2017-zne | Li and Benjamin | 2017 | Efficient Variational Quantum Simulator Incorporating Active Error Minimization | Physical Review X | Paper | Research | 10.1103/PhysRevX.7.021050 | arXiv:1611.09301 | - | arXiv title: "Efficient variational quantum simulator incorporating active error minimisation" |
 | motzoi-2009-drag | Motzoi et al. | 2009 | Simple Pulses for Elimination of Leakage in Weakly Nonlinear Qubits | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.103.110501 | arXiv:0901.0534 | - | - |
 | cywinski-2008-filter | Cywiński et al. | 2008 | How to enhance dephasing time in superconducting qubits | Physical Review B | Paper | Research | 10.1103/PhysRevB.77.174509 | arXiv:0712.2225 | - | - |
@@ -1635,10 +1638,10 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | adversary-method | dewolf-notes | Section 12.1, The generalized adversary bound | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=111 |
 | speedup-needs-structure | beals-2001-polynomials | Section 5, Polynomial relation between classical and quantum complexity | https://arxiv.org/abs/quant-ph/9802049 |
 | oracle-separations | bernstein-1997-complexity | Section 8.4, Fourier Sampling and the power of QTMs | https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf#page=45 |
-| oracle-separations | raz-2018-oracle | Full paper: BQP versus PH oracle separation | https://eccc.weizmann.ac.il/report/2018/107/download/ |
+| oracle-separations | raz-2018-oracle | Appendix A: proof of Corollary 1.5 (oracle separation of BQP and PH) | https://par.nsf.gov/servlets/purl/10121211#page=10 |
 | oracle-separations | dewolf-notes | Section 3.3.2, Lower bound (classical algorithms for Simon's problem) | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=37 |
 | forrelation | aaronson-2018-forrelation | Full paper: Forrelation | https://arxiv.org/abs/1411.5729 |
-| forrelation | raz-2018-oracle | Full paper: BQP versus PH oracle separation | https://eccc.weizmann.ac.il/report/2018/107/download/ |
+| forrelation | raz-2018-oracle | Theorem 1.1 and Corollary 1.5: distributional bound and oracle separation | https://par.nsf.gov/servlets/purl/10121211#page=2 |
 | model-equivalence | raussendorf-2001-oneway | Full paper: one-way quantum computing | https://arxiv.org/abs/quant-ph/0010033 |
 | model-equivalence | childs-2008-universalwalk | Full paper: Universal continuous-time quantum walks | https://arxiv.org/abs/0806.1972 |
 | model-equivalence | aharonov-2007-adiabatic | Full paper: adiabatic equals circuit model | https://arxiv.org/abs/quant-ph/0405098 |
@@ -1864,9 +1867,9 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | position-verification | buhrman-2014-position | Full paper: position-based quantum cryptography | https://arxiv.org/abs/1009.2490v4 |
 | digital-signatures | pirandola-2020-advances | Section XV, Quantum Digital Signatures | https://arxiv.org/abs/1906.01645v1 |
 | digital-signatures | amiri-2016-signatures | Full paper: secure quantum signatures with insecure channels | https://arxiv.org/abs/1507.02975v2 |
-| blind-qc | fitzsimons-2017-private | Full paper: introduction to blind quantum computing | https://arxiv.org/abs/1611.10107v1 |
+| blind-qc | fitzsimons-2017-private | Sections II and III: security and UBQC, pp. 2–3 and 6–8 | https://arxiv.org/abs/1611.10107v1 |
 | blind-qc | broadbent-2015-beyond | Section 3.5, Delegated Quantum Computation | https://arxiv.org/abs/1510.06120v2 |
-| blind-qc | broadbent-2009-blind | Full paper: universal blind quantum computation | https://arxiv.org/abs/0807.4154v3 |
+| blind-qc | broadbent-2009-blind | Protocols 1–3, Theorems 1–3 and Appendix B: universality and blindness | https://arxiv.org/abs/0807.4154v3 |
 | fingerprinting | dewolf-notes | Section 16.6, Example 4: Quantum fingerprinting | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=151 |
 | fingerprinting | buhrman-2001-fingerprinting | Full paper: quantum fingerprinting | https://arxiv.org/abs/quant-ph/0102001v1 |
 | rsa | aaronson-2018-qclec | Section 19.1, RSA Encryption | https://www.scottaaronson.com/qclec.pdf#page=151 |
@@ -2023,7 +2026,7 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | t1-t2 | ibm-course-utilityscale | Hardware: 3. Qubit properties | https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing/hardware#3-qubit-properties |
 | noise-sources | krantz-2019-guide | Section III.C, Common examples of noise | https://arxiv.org/abs/1904.06560 |
 | noise-sources | bruzewicz-2019-ions | Section II.C.2, Anomalous motional heating | https://arxiv.org/abs/1904.04178 |
-| noise-sources | sarovar-2020-crosstalk | Full paper: crosstalk errors | https://quantum-journal.org/papers/q-2020-09-11-321/pdf/ |
+| noise-sources | sarovar-2020-crosstalk | Section 6.3.1, Distinct experiments for crosstalk detection | https://quantum-journal.org/papers/q-2020-09-11-321/pdf/#page=16 |
 | leakage | krantz-2019-guide | Section IV.D.3, The DRAG scheme | https://arxiv.org/abs/1904.06560 |
 | leakage | miao-2023-leakage | Full paper: leakage removal in QEC | https://arxiv.org/abs/2211.04728 |
 | qubit-control | krantz-2019-guide | Section IV.D, Single-qubit gates | https://arxiv.org/abs/1904.06560 |
