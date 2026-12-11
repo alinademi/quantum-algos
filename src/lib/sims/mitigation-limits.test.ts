@@ -88,7 +88,8 @@ test('Takagi Theorem 3 depth factor grows by 1/(1 - eps) per layer, checked for 
 test('printed values: the default setting', () => {
   const o = out(defaults(mathLab));
   assert.equal(o['Qubit layers n × D'], '5000');
-  assert.equal(o['Shot overhead γ^(2nD) (layers inverted one by one)'], '3.28 × 10^6');
+  near(Number(o['Raw spread-depth factor (1 − ε)^(−D) (Takagi et al. Theorem 3, prefactor dropped)']), (1 - 0.001) ** -50, 0.0005);
+  assert.equal(o['Sufficient shot-budget factor γ^(2nD) (layers inverted one by one)'], '3.28 × 10^6');
   assert.equal(o['Cancellation cost per qubit layer γ = (2 + ε) / (2(1 − ε))'], '1.001502');
   assert.equal(o['Chance a run has no depolarizing event, (1 − ε)^(nD)'], '0.006721');
   // independent: gamma = 2.001 / 1.998, overhead = gamma^10000
@@ -97,6 +98,8 @@ test('printed values: the default setting', () => {
 
 test('guess answer matches the lab and the largest overhead stays finite', () => {
   assert.equal(guess.answer, 2);
+  assert.match(guess.question, /range-based sufficient shot budget/);
+  assert.match(guess.why, /not.*required shot/i);
   const o = out({ qubits: '200', depth: '100', error: '0.002' });
   assert.ok(Object.values(o).every(v => !v.includes('Infinity') && !v.includes('NaN')));
 });
