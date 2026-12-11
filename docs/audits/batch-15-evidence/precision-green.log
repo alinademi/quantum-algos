@@ -1,0 +1,11 @@
+✔ all lab cases: physical spectrum agrees with trace and purity of independently built density matrix (4.80502ms)
+✔ pure Bell, dephased pair, partially coherent pair and product boundary (1.34449ms)
+✔ Given six-decimal output, when entropy is non-dyadic, then the stated display and internal tolerances are distinct (0.492329ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 224.048089

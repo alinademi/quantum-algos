@@ -14,7 +14,10 @@ export const sub = (a: C, b: C): C => c(a.re - b.re, a.im - b.im);
 export const mul = (a: C, b: C): C => c(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
 export const scale = (a: C, k: number): C => c(a.re * k, a.im * k);
 export const conj = (a: C): C => c(a.re, -a.im);
-export const abs2 = (a: C): number => a.re * a.re + a.im * a.im;
+export const abs2 = (a: C): number => {
+  const p=a.re*a.re+a.im*a.im;
+  return p<2**-1022?Math.hypot(a.re,a.im)**2:p;
+};
 export const abs = (a: C): number => Math.sqrt(abs2(a));
 export const arg = (a: C): number => Math.atan2(a.im, a.re);
 const S2 = Math.SQRT1_2;
@@ -42,11 +45,41 @@ export const minus = (): State => [c(S2), c(-S2)];
 /** cos(theta/2)|0> + e^{i phi} sin(theta/2)|1>, the point (theta, phi) on the Bloch sphere. */
 export const fromBloch = (theta: number, phi: number): State => { const h = expi(theta / 2); return [c(h.re), scale(expi(phi), h.im)]; };
 
-export const norm2 = (s: State): number => s.reduce((t, a) => t + abs2(a), 0);
+// Accumulate before rounding a subnormal projected squared norm.
+function squaredMass(s:State,keep:(i:number)=>boolean):number {
+  const p=s.reduce((t,a,i)=>t+(keep(i)?a.re*a.re+a.im*a.im:0),0);
+  if(p>=2**-1022||!Number.isFinite(p)) return p;
+  let norm=0;
+  s.forEach((a,i)=>{if(keep(i)) norm=Math.hypot(norm,a.re,a.im);});
+  return norm*norm;
+}
+export const norm2 = (s: State): number => squaredMass(s,()=>true);
+// Largest real/imaginary component, not the original squared norm.
+function componentScale(s: State):number {
+  let m=0;
+  for(let i=0;i<s.length;i++){
+    const a=s[i];
+    if(!Object.hasOwn(s,i)||!finiteComplex(a)) throw new RangeError('invalid finite dense vector');
+    m=Math.max(m,Math.abs(a.re),Math.abs(a.im));
+  }
+  if(m===0) throw new RangeError('zero or empty vector');
+  return m;
+}
 export const normalize = (s: State): State => {
-  const k = Math.sqrt(norm2(s));
-  if (!(k > 0) || !Number.isFinite(k)) throw new RangeError('invalid or zero vector');
-  return s.map((a) => scale(a, 1 / k));
+  const m=componentScale(s);
+  const a=s.map(z=>c(z.re/m,z.im/m));
+  const k=Math.sqrt(norm2(a));
+  // Normalizing a subnormal scaled component in two divisions may round it
+  // to zero even if the final value is representable. Use a single division
+  // when the original norm is finite normal, or divide the small numerator
+  // by k first if the original norm would overflow.
+  const norm=m*k;
+  const unit=(x:number,y:number)=>{
+    if(Math.abs(y)<2**-1022 && x!==0 && m>=2**-1022)
+      return Number.isFinite(norm)?x/norm:(x/k)/m;
+    return y/k;
+  };
+  return s.map((z,i)=>c(unit(z.re,a[i].re),unit(z.im,a[i].im)));
 };
 /** <a|b> */
 export const inner = (a: State, b: State): C => {
@@ -54,8 +87,12 @@ export const inner = (a: State, b: State): C => {
   return a.reduce((t, x, i) => add(t, mul(conj(x), b[i])), c(0));
 };
 export const tensor = (a: State, b: State): State => a.flatMap((x) => b.map((y) => mul(x, y)));
-/** Born probabilities for a normalized state. For an unnormalized vector these are raw squared weights. */
-export const probs = (s: State): number[] => s.map(a => { const p = abs2(a); return p > 1 && p <= 1 + 1e-12 ? 1 : p; });
+/** Raw binary64 squared Born weights (probabilities only for a normalized state).
+ * Very large or very small weights can overflow or underflow the representation. */
+export const probs = (s: State): number[] => s.map(abs2);
+/** Normalized-state readout only: repair the established tiny excess above one.
+ * Do not use this for raw weights of unnormalized vectors or projections. */
+export const readoutProbs = (s:State):number[] => probs(s).map(p=>p>1&&p<=1+1e-12?1:p);
 
 // ---- Gates (2x2 unless named otherwise)
 export const I: Matrix = [[c(1), c(0)], [c(0), c(1)]];
@@ -120,40 +157,63 @@ export const cnot = (s: State, control: number, target: number, n?: number) => c
 /** Born weight on q=1; a probability only when s is normalized. measureQubit uses relative weights. */
 export const probOne = (s: State, q: number, n = Math.log2(s.length)) => {
   if (!Number.isInteger(n) || n < 1 || n > 30 || s.length !== 2 ** n || !validWire(q,n)) throw new RangeError('invalid state dimension or wire');
-  return s.reduce((t, a, i) => t + (bit(i, q, n) ? abs2(a) : 0), 0);
+  return squaredMass(s,i=>!!bit(i,q,n));
 };
 
 /** Measure qubit q: samples relative Born weights of a finite, nonzero vector, then renormalizes the selected branch. */
 export function measureQubit(s: State, q: number, rand: () => number, n = Math.log2(s.length)): { result: 0 | 1; state: State } {
-  // Sum each branch on its own: a branch with no amplitude has chance exactly 0 and is never picked.
-  const p1 = probOne(s, q, n), p0 = s.reduce((t, a, i) => t + (bit(i, q, n) ? 0 : abs2(a)), 0);
-  if (!(p0 + p1 > 0) || !Number.isFinite(p0 + p1)) throw new RangeError('measureQubit: invalid or zero state');
-  const u = rand();
+  if (!Number.isInteger(n) || n < 1 || n > 30 || s.length !== 2 ** n || !validWire(q,n)) throw new RangeError('invalid state dimension or wire');
+  const m=componentScale(s);
+  let p0=0,p1=0,n0=0,n1=0,has0=false,has1=false;
+  for(let i=0;i<s.length;i++){
+    const a=s[i],weight=abs2(c(a.re/m,a.im/m)),nonzero=a.re!==0||a.im!==0;
+    if(bit(i,q,n)){p1+=weight;n1=Math.hypot(n1,a.re/m,a.im/m);has1 ||= nonzero;}
+    else{p0+=weight;n0=Math.hypot(n0,a.re/m,a.im/m);has0 ||= nonzero;}
+  }
+  const u=rand();
   if (!Number.isFinite(u) || u < 0 || u >= 1) throw new RangeError('measureQubit: random value must be in [0,1)');
-  const result = p1 === 0 ? 0 : p0 === 0 ? 1 : u * (p0 + p1) < p1 ? 1 : 0;
+  // A positive branch whose relative weight underflows still wins at u=0;
+  // exact-zero branches never win. Normalize the original selected vector.
+  // For a subnormal relative squared mass, compare norms rather than rounded
+  // squares (sqrt(u)*sqrt(p0+p1) < sqrt(p1) is equivalent in exact arithmetic).
+  const wins = p1<2**-1022 ? Math.sqrt(u)*Math.hypot(n0,n1)<n1 : u*(p0+p1)<p1;
+  const result:0|1=!has1?0:!has0||u===0?1:wins?1:0;
   return { result, state: normalize(s.map((a, i) => (bit(i, q, n) === result ? a : c(0)))) };
 }
 
-/** Draw one basis index from a probability list. */
-export function draw(p: number[], rand: () => number): number {
-  if (p.some(x => !Number.isFinite(x) || x < -1e-12 || x > 1 + 1e-12) || Math.abs(p.reduce((a,b)=>a+b,0)-1) > 1e-10)
-    throw new RangeError('draw: invalid probability distribution');
+// Validate and repair endpoint roundoff once, including for zero shots.
+function samplingWeights(p:number[]):number[] {
+  if(!p.length) throw new RangeError('draw: empty probability distribution');
+  let mass=0;
+  for(let i=0;i<p.length;i++){
+    const x=p[i];
+    if(!Object.hasOwn(p,i)||!Number.isFinite(x)||x < -1e-12||x > 1+1e-12)
+      throw new RangeError('draw: invalid probability distribution');
+    mass+=x;
+  }
+  if(Math.abs(mass-1)>1e-10) throw new RangeError('draw: invalid probability distribution');
+  return p.map(x=>Math.max(0,Math.min(1,x)));
+}
+function drawWeights(weights:number[], mass:number, rand:()=>number):number {
   let r = rand();
   if (!Number.isFinite(r) || r < 0 || r >= 1) throw new RangeError('draw: random value must be in [0,1)');
-  // Repair only accepted roundoff; sample proportionally to the clamped weights.
-  const weights = p.map(x => Math.max(0, Math.min(1, x)));
-  r *= weights.reduce((a,b) => a+b, 0);
+  r *= mass;
   for (let i = 0; i < weights.length; i++) { r -= weights[i]; if (r < 0 && weights[i] > 0) return i; }
   // Rounding left the chances a hair under 1: fall back to the last outcome that can happen, never a zero-chance one.
   for (let i = weights.length - 1; i >= 0; i--) if (weights[i] > 0) return i;
   throw new Error('draw: no outcome has a chance above 0');
 }
-
-/** Counts of each basis index over many shots. */
+/** Draw one basis index from a probability list. */
+export function draw(p: number[], rand: () => number): number {
+  const w=samplingWeights(p);
+  return drawWeights(w,w.reduce((a,b)=>a+b,0),rand);
+}
+/** Counts for a valid ideal distribution; zero shots returns zero counts without drawing. */
 export const sample = (p: number[], shots: number, rand: () => number): number[] => {
   if (!Number.isSafeInteger(shots) || shots < 0) throw new RangeError('sample: shot count must be a nonnegative safe integer');
-  const counts = p.map(() => 0);
-  for (let k = 0; k < shots; k++) counts[draw(p, rand)]++;
+  const w=samplingWeights(p), mass=w.reduce((a,b)=>a+b,0);
+  const counts = w.map(() => 0);
+  for (let k = 0; k < shots; k++) counts[drawWeights(w,mass,rand)]++;
   return counts;
 };
 

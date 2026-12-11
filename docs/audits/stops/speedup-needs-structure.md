@@ -53,3 +53,47 @@ Core polynomial-limit and Deutsch–Jozsa proof and lab pass. Required tightness
 - Canonical full reference check invoked; no completed result as of this report. 45 scoped reader links tested by logged-out HTTP GET, 41 returned HTTP 200, 4 returned 406/503. Alternative bodies obtained for affected claims where noted; #7 metadata and #9 direct logged-out accessibility remain open. No blanket reference PASS.
 - Observer pre-work challenge covered precise query models, independent expected values, source bodies vs theorem proofs and separate review gates. The owner or independent observer must verify these arguments and checks before merging; no self-review.
 - Focused handoff(s): [#433](https://github.com/alinademi/quantum-algos/issues/433).
+
+## Proof follow-up for #433, 2026-12-05
+
+Author: Claude. Observer: Fable sub-agent. Base: `main` at `b0c968a`. This closes the pointer-function dependency named in #433. It does not change the lesson, whose claims (D = O(Q₂⁴) for total functions, tight up to logarithmic factors by the pointer-function separation; Aaronson and Ambainis study symmetric promise problems) match what is proven below.
+
+Sources read: [Ambainis, Balodis, Belovs, Lee, Santha, Smotrovs, arXiv:1506.04719v3](https://arxiv.org/abs/1506.04719v3), §2 "Booleanizing a function", §3 (definition of f_{n,m}, Theorem 2 with Claim 3, Theorem 5 with Claim 6 and Algorithm 2, Corollary 7); [Aaronson and Ambainis, arXiv:0911.0996v3](https://arxiv.org/abs/0911.0996v3), Theorem 5. Citation correction: #433 and the claim ledger above name "Corollary 6"; in v3 the corollary is Corollary 7, and Claim 6 is a step inside the proof of Theorem 5.
+
+| Claim | Status |
+|---|---|
+| D(f_{2m,m}) ≥ m² (Theorem 2) | PROVEN, G2 |
+| Q(f_{n,m}) = Õ(√n + √m) (Theorem 5) | PROVEN, G3, given the standard Grover, exact counting and amplitude amplification subroutines as stated in §2 of the paper |
+| Boolean version: D = Ω(m²), Q = O(√m · polylog m), so D = Ω̃(Q⁴) for a total Boolean function | PROVEN, G4 |
+| With P1 (D = O(Q⁴)), the quartic exponent is tight up to polylogarithmic factors | PROVEN |
+| Aaronson–Ambainis symmetric results are a separate context | SOURCE-VERIFIED, G5 |
+
+### G1. The function
+
+Cells x_{i,j}, i ∈ [n], j ∈ [m], take values in Σ = {0,1} × M̃ × M̃ × C̃ (value, left pointer, right pointer, back pointer), with M̃ = ([n] × [m]) ∪ {⊥} and C̃ = [m] ∪ {⊥}; so |Σ| = 2(nm + 1)²(m + 1), polynomial. T is a fixed balanced binary tree with m leaves, and T(j) is the left/right path of length O(log m) to leaf j. f_{n,m}(x) = 1 iff (1) exactly one column b has value 1 in every cell; (2) column b has a unique cell a ≠ (1, ⊥, ⊥, ⊥); (3) for every j ≠ b, following the pointers from a along T(j) reaches a cell ℓ_j in column j with value 0; (4) every such ℓ_j has back pointer b.
+
+### G2. Deterministic lower bound (Theorem 2, n = 2m, m ≥ 4)
+
+Adversary: when the algorithm queries a cell in column j and this is the k-th queried cell of that column, answer (1, ⊥, ⊥, ⊥) if k ≤ m and (0, ⊥, ⊥, k − m) otherwise. A fully queried column therefore holds zeros with back pointers 1, …, m.
+
+Claim 3: if some column b has at most m queried cells and at least 4m cells are unqueried, both values remain possible.
+- Value 0: answer every remaining cell with value 0. No column can then be all ones (a column with more than m queried cells already has a zero), so (1) fails.
+- Value 1: column b's queried cells are all (1, ⊥, ⊥, ⊥) and at least 2m − m = m of its cells are unqueried; pick one as a and make the others (1, ⊥, ⊥, ⊥). For j ≠ b, let ℓ_j be an unqueried cell of column j set to (0, ⊥, ⊥, b), or, if column j is fully queried, its existing zero with back pointer b. Place the m − 2 non-root internal vertices of T in unqueried cells outside column b and outside the ℓ_j; at least 4m − 2m − (m − 1) = m + 1 such cells exist. Set the pointers along T, and every other cell to (1, ⊥, ⊥, ⊥). Each column j ≠ b contains ℓ_j with value 0, so b is the unique all-ones column, and (1) to (4) hold. Every answer already given is kept.
+
+Counting: the grid has 2m² cells. After at most m² queries, if every column had at least m + 1 queried cells there would be at least m(m + 1) > m² queries, so some column has at most m; and at least 2m² − m² = m² ≥ 4m cells are unqueried for m ≥ 4. So the value is undetermined after m² queries, and D(f_{2m,m}) > m².
+
+### G3. Quantum upper bound (Theorem 5)
+
+Every subroutine is repeated O(log nm) times so that each fails with probability at most 1/(nm)²; with fewer than O(n + m) calls, a union bound lets the analysis treat them as exact, at a logarithmic cost.
+- VerifyColumn(j) accepts iff x is a 1-input with marked column j: Grover finds a cell with a non-null left or right pointer and checks its value is 1; Grover over the column checks every other cell is (1, ⊥, ⊥, ⊥); Grover over j′ ≠ j checks each root-to-leaf path with O(log m) classical queries, which verifies (3) and (4), and the value-0 leaves also rule out a second all-ones column. Cost O(√n + √m · log m).
+- Soundness: the algorithm accepts only inside VerifyColumn, which accepts only a verified 1-certificate, so negative inputs are rejected.
+- Progress on positive inputs: approximate counting with |t̃ − t| ≤ t/10 returns 0 exactly when the column has no zeros, and 0.9t ≤ k ≤ 1.1t otherwise. In column j ≠ b, a zero chosen uniformly at random equals ℓ_j with probability at least 1/t ≥ 0.9/k ≥ 1/(2k); then c = b has no zeros, so Grover, told there are at least k/2 zeros, finds none and returns True. When c has more than k/2 zeros, Grover finds one and returns False. So amplitude amplification on the True outcome yields a column with at most k/2 ≤ 0.55t zeros. After O(log n) rounds the column has no zeros, so it is all ones, so it is b, and VerifyColumn(b) accepts.
+- Cost per round: counting O(√n); one FindGoodBackPointer call O(√(n/k)); amplification O(√k) calls, so O(√n). Total Õ(√n + √m).
+
+### G4. Boolean version and the quartic gap
+
+Fix a surjection {0,1}^⌈log|Σ|⌉ → Σ and let f̃(x) = f(decode(x)). Any bit-query algorithm for f̃ yields a symbol-query algorithm for f with no more queries, so D(f̃) ≥ D(f) > m². A symbol query is simulated coherently by computing and uncomputing ⌈log|Σ|⌉ bit queries, so Q(f̃) ≤ 2⌈log|Σ|⌉ · Q(f) = O(√m · polylog m) for n = 2m. Hence D(f̃) = Ω(Q(f̃)⁴ / polylog), on 2m²⌈log|Σ|⌉ input bits. With D = O(Q⁴) from P1, the exponent 4 is tight up to polylogarithmic factors.
+
+### G5. Symmetric promise context
+
+[Aaronson–Ambainis v3](https://arxiv.org/abs/0911.0996v3) Theorem 5 states R(f) = O(Q(f)⁷ polylog Q(f)) for every partial function f : [M]^N → {0, 1, ∗} that is symmetric under permuting inputs and outputs. It concerns randomized against quantum complexity for symmetric promise problems, not deterministic complexity of total functions, so it neither uses nor implies the pointer-function result. The lesson's sentence "also study polynomial limits for symmetric promise problems" matches it.
