@@ -6,7 +6,8 @@ from math import gcd
 import re
 import sys
 
-sys.set_int_max_str_digits(100000)
+if hasattr(sys, "set_int_max_str_digits"):  # Python 3.11+ limits int to str conversion; 3.9 and 3.10 do not
+    sys.set_int_max_str_digits(100000)
 HERE = Path(__file__).parent
 D = 10**8
 
