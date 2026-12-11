@@ -36,3 +36,40 @@ Devetak arXiv:quant-ph/0304127v6 Theorem 1 pp4–8; Smith arXiv:0705.3838 pp2–
 Independent finite-menu oracle: 5 settings, 45 row validations, computed Guess key matched; invalid, missing and extra settings rejected. Baseline full npm test 3269/3269, 345-page build, 0 type errors/warnings. Actual 4-width × light/dark × 3-depth Chromium checks on all 10 pages; combined candidate 80 visits, 240 level renders, 103 option combinations, no console or automated axe violations, no overflow. Original distillation has four narrow failures; fix #484 separately checked. Browser uses keyboard Guess and Calculate/Reset and checks MathML. See parent for exact logs. Audio/native screen-reader not available (#487); canonical full registry command timed out (#7); source link access and exact parts remain tracked #9. No coverage fingerprint promotion.
 
 Observer: independent pre-work challenge from GPT sub-agent, no edits. GPT personally derived, ran or checked proofs, counterexamples and simulator evidence; independent final reviewer must evaluate same candidate and checks. All corrections kept separately as issue branches, no merges or closures.
+
+## Follow-up, 2026-12-11 (Claude, #57)
+
+Base: `main` at `06fc972fcc2d1b7694715bf1afff72a72cc03e4c`, merged into this branch. The original ledger above stays as written, including FALSE row 7 against pinned `67b0a3f`. Its proof links point at the moving branch `issue-412-batch-16-audit`; read them at its head [`30bdd111bcc0c3c1c6c06ae5ea8a2d48a4cdba3a`](https://github.com/alinademi/quantum-algos/blob/30bdd111bcc0c3c1c6c06ae5ea8a2d48a4cdba3a/docs/audits/batch-16-proofs.md) (P7).
+
+**Repairs and dependencies merged.**
+
+- #481 (closed; lesson commit `974b5e98`, record [batch-16-fix-481.md](../batch-16-fix-481.md)): the pure-loss bound is per independent optical mode. This is the only commit to `private-capacity.mdx`, `.ts` or `.test.ts` since `67b0a3f`.
+- #486 (closed; [pure-loss-key-486.md](../proofs/pure-loss-key-486.md), observer PASS on `79bfa963`): the independent continuous-variable converse and coherent private-state argument that ledger rows 6 and 8 left open. Rows 6 and 8 are now PROVEN by that record, under its stated model (memoryless single-mode pure-loss channel, vacuum environment, unlimited authenticated public discussion, no preshared key or entanglement).
+- #488 (closed; [batch-16-fix-488.md](../batch-16-fix-488.md)): Cai, Winter and Yeung 2004 original read (§5, Theorem 3, Eqs. 24–25, PDF p. 15). The lesson credits it in text without a reader link.
+
+**Re-verified on the candidate (current lesson lines):**
+
+| Row | Current text and lines | Status | Check |
+|---|---|---|---|
+| 7 | `mdx:16` "caps how many secret bits each independent light mode can give. If one pulse carries two independent light modes, it counts as two uses, not one"; `mdx:34` "memoryless single-mode pure-loss optical channel (vacuum environment) ... −log₂(1−η) ... about 1.44η bits per mode. A pulse carrying several independent modes counts as several uses" | PROVEN / SOURCE-VERIFIED | n pulses that each carry two independent modes through the same loss are 2n uses of the single-mode channel E_η, so the single-mode theorem (#486 converse, Pirandola achievability) bounds the key by about 2n(−log₂(1−η)) bits: twice the per-pulse value for one mode. The bound is per mode, not per pulse. Pirandola et al. 1510.08863v9, PDF p. 7, Eq. (19): K(η) = −log₂(1−η) for the lossy channel, "bits per channel use", Eq. (20) ≈ 1.44η at high loss. |
+| 1–5 | erasure example `mdx:22,34`: e = 1/4 gives I(X:B) = 3/4, I(X:E) = 1/4, private rate 1/2; two-way capacity 1−e | PROVEN | Unchanged (P7); BDS quant-ph/9701015 PDF p. 2. |
+
+**Source manifest (new, scoped).** Fetched logged out on 2026-12-11 with `curl -L`, default client, no cookies. Bodies kept outside Git (arXiv licences and Math-Net redistribution not established); re-fetch from the URL. Text read with macOS PDFKit; the Russian Cai scan was not re-read here (#488 record).
+
+| Key | URL opened | Version | HTTP | SHA-256 of body | Identity | Locations checked |
+|---|---|---|---|---|---|---|
+| devetak-2005-private | https://arxiv.org/pdf/quant-ph/0304127v6 (abs 200, 39934 bytes, `d8ce2c2f…`) | arXiv v6 | 200, 306818 bytes | `ba69cd44e6634d80d9a35ca47e858c766d8e4b9cf95ac18e852718798c09976a` | Title, arXiv id | PDF p. 4 Theorem 1 (private capacity, regularized Holevo difference) |
+| cai-2004-wiretap (credit only, no reader link) | https://m.mathnet.ru/php/getFT.phtml?jrnid=ppi&option_lang=eng&paperid=148&what=fullt | Russian journal PDF, 22 pages | 200, 2601834 bytes | `3d575b500d72ad0da523bba1ee7ac59b68201c679968ff0100df2bacd04f5861` (same as #488 record) | Math-Net paper 148 | §5 Theorem 3, Eqs. 24–25, PDF p. 15 (per #488) |
+| smith-2008-private (lesson link 0705.3838) | https://arxiv.org/pdf/0705.3838 (abs 200, 40996 bytes, `98cf8bfa…`) | arXiv v1, 8 pages | 200, 214930 bytes | `8ec800e0080359c6dae1d18112fe078bb810a71b4db8aa7898339b093f69681a` | Title "The private classical capacity with a symmetric side channel ...", arXiv id | PDF pp. 1–3: unassisted vs side-channel-assisted private capacity |
+| pirandola-2017-limits | https://arxiv.org/pdf/1510.08863v9#page=7 (abs 200, 43492 bytes, `1cd85d6c…`) | arXiv v9 (17 Oct 2026), 61 pages | 200, 1045410 bytes | `0e88bff4c1ad6e2360512ba2a1f25dd9e47ab83c4a5a4ae93e2b1af90f852de2` | Title "Fundamental Limits of Repeaterless Quantum Communications", authors | PDF p. 7: lossy channel model, Eqs. (19)–(20) |
+| bennett-1997-erasure | https://arxiv.org/pdf/quant-ph/9701015v2 (abs 200, 40172 bytes) | arXiv v2 | 200, 111482 bytes | `47afc642faaedc66b30e44c7bfb3ba15671e545cfc9bd32eaa52ac970ba8f2f3` | Title, authors | PDF p. 2 erasure capacities |
+| wilde-qit | https://arxiv.org/pdf/1106.1445v8#page=642 | arXiv v8 | 200, 8835985 bytes | `2f5f5feea82ed99dbbbe0d8a79f1c371cda690ab70dbfc929bbda7fb1ae1d6ee` | arXiv id and version | PDF p. 642: §23.2, Theorem 23.2.1 (Devetak–Cai–Winter–Yeung) |
+
+**Checks on this candidate.** `python3 scripts/check-ref.py docs/references.md --offline`: 929 sources, 1733 lesson links, 0 problems. `python3 -B scripts/check_audit_evidence.py`: exit 0. `node --test src/lib/sims/private-capacity.test.ts`: 2/2 pass. `npx astro build`: 345 pages, exit 0 (on the #50 candidate tree on 2026-12-11; this lesson is byte-identical to `main` and to this branch). Real browser: repo gate `scripts/browser.test.mjs` (scratch copy) at 320/390/768/1280 px: all three levels render, no overflow, axe 0 violations; the private-capacity lab script then failed at every width because pressing Home on the erasure select gave 0.25, not 0. This is a known local-Chromium issue (#553, test-only fix in review), not a lesson defect: local Chromium 148 headless shell from the Playwright cache (build 1223; Playwright 1.65.2 expects 1255, not installed here).
+
+**Not run or still open.**
+
+- Full registry `--links` replay: blocked on #548 (on `main` it stalls, exit 124), then #9. This is the only open gate for this stop.
+- Native screen reader: not run; tracked in batch issue #487 (AGENTS.md, Done means, #547).
+- Shared site shell contrast: #350, outside this stop.
+- coverage.json stays `queued` until an independent PASS.
