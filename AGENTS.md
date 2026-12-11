@@ -32,6 +32,7 @@ This is a quantum computing learning site. It is not a SimpliCity project: skip 
 ## Git
 
 - One branch per issue, `issue-N-short-name`, pushed to GitHub. Never commit straight to `main`: it gets only reviewed merges. No pull requests unless asked; then one ticket per PR, with the same review and gate.
+- Batch merge (owner decision, 2026-12-11): the lesson tickets of one batch and their batch ticket may share one candidate SHA and one closing merge. Each issue still gets its own Lock and Unlock, its own `issue-N-` branch pointing at that SHA, and its own unqualified Review PASS on it; each lesson is reviewed on its own. One `git merge --no-ff` carries one `Closes #N` line per issue. A FAIL or change on any issue blocks the merge, and a new SHA needs a new PASS on every issue in it.
 - Small, surgical, meaningful commits: one lesson or one fix each. Never overwrite another agent's work. Fetch the latest `main` before merging; never force push. If the reviewed candidate changes, including a merge conflict fix, rerun affected checks and get observer re-review.
 - No AI author or co-author lines. Unsigned commits (the sandbox key makes GitHub say "invalid").
 
