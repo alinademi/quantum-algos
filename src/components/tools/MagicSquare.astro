@@ -1,6 +1,7 @@
 ---
 // The Mermin-Peres magic square game: answer sheets fixed in advance against two ideal singlet pairs. Each quantum answer is a Born-rule draw from the exact four-qubit state in sims/contextuality.ts, and the sheets' win chance is counted exactly over the 9 asks.
 import { LINES, BEST_ALICE, BEST_BOB, BATCH, cellName, sign, sheetWords, product, column, rowKept, colKept } from '../../lib/sims/contextuality.ts';
+import ScrollTable from '../stop/ScrollTable.astro';
 const uid = 'ms-' + Math.random().toString(36).slice(2, 8);
 const who = { alice: 'Alice', bob: 'Bob' } as const;
 const sheets = [
@@ -24,7 +25,7 @@ const checks = {
     <p class="hint">Each player gets a sheet before the game and answers from it. Press a cell to flip it.</p>
     <div class="sheets">
       {sheets.map((s) => (
-        <table data-sheet={s.k}>
+        <ScrollTable><table data-sheet={s.k}>
           <caption>{s.caption}</caption>
           <thead>
             <tr>
@@ -55,7 +56,7 @@ const checks = {
               </tr>
             </tfoot>
           )}
-        </table>
+        </table></ScrollTable>
       ))}
     </div>
     <p class="summary" data-summary>{sheetWords(BEST_ALICE, BEST_BOB)}</p>
@@ -317,7 +318,9 @@ const checks = {
   .hint, .summary, .note, figcaption > span:first-child { max-width: var(--read); font-size: .9375rem; color: var(--ink-2) }
   .sheets { display: grid; gap: var(--s4); justify-content: start }
 
-  table { justify-self: start; border-collapse: separate; border-spacing: var(--s1); margin-inline: calc(-1 * var(--s1)) }
+  /* The scroll box, not the table, sits 4px out so the cell spacing lines up with the text and the table fits its box. */
+  .sheets :global(.lesson-table-scroll) { justify-self: start; margin-inline: calc(-1 * var(--s1)); max-width: calc(100% + 2 * var(--s1)) }
+  table { justify-self: start; border-collapse: separate; border-spacing: var(--s1); margin-inline: 0 }
   caption { padding: 0 var(--s1) var(--s2); text-align: left; font-weight: 600; line-height: 1.3 }
   th { padding: 0 var(--s1); font: 500 .8125rem var(--mono); color: var(--ink-2); text-align: center }
   td { padding: 0; text-align: center; vertical-align: middle }

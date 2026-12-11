@@ -1,5 +1,5 @@
 ---
-// A register of 1 to 4 qubits, each set on its own to |0⟩, |1⟩ or |+⟩, shown as its 2^n amplitudes in either bit order,
+// A register of 1 to 4 qubits, each set on its own to |0⟩, |1⟩ or |+⟩, shown as its pure-state vector of 2^n amplitudes in either bit order,
 // with 100 shots drawn by the Born rule that move (not re-roll) when the order flips, since the same shots get new labels.
 import { rng } from '../../lib/quantum.ts';
 import { MAX_QUBITS, SETTINGS, newDraws, measureAll, landing, counts, readout, orderText, stateText, type Setting } from '../../lib/sims/multi-qubit.ts';
@@ -23,7 +23,7 @@ const first = readout(active, 'left', counts(landing(measureAll(newDraws(rng(SEE
     <fieldset class="seg order" data-order-set>
       <legend>Bit order</legend>
       <div>
-        <label><input type="radio" name={`${uid}-o`} value="left" checked />Qubit 0 on the left<span class="visually-hidden">, </span><small>this site, Nielsen and Chuang</small></label>
+        <label><input type="radio" name={`${uid}-o`} value="left" checked />Qubit 0 on the left<span class="visually-hidden">, </span><small>this site</small></label>
         <label><input type="radio" name={`${uid}-o`} value="right" />Qubit 0 on the right<span class="visually-hidden">, </span><small>Qiskit</small></label>
       </div>
     </fieldset>
@@ -46,7 +46,7 @@ const first = readout(active, 'left', counts(landing(measureAll(newDraws(rng(SEE
 
   <dl class="views">
     <div><dt class="label">Written as</dt><dd><code data-order>{orderText(N0, 'left')}</code></dd></div>
-    <div><dt class="label">State</dt><dd><code data-state>{stateText(active, 'left')}</code></dd></div>
+    <div><dt class="label">Pure state</dt><dd><code data-state>{stateText(active, 'left')}</code></dd></div>
   </dl>
 
   <canvas aria-hidden="true"></canvas>
@@ -54,7 +54,7 @@ const first = readout(active, 'left', counts(landing(measureAll(newDraws(rng(SEE
   <div class="tool-controls"><button type="button" class="btn btn-sm btn-line" data-new>New shots</button></div>
   <p class="tool-readout" aria-live="polite">{first}</p>
 
-  <p class="note">Each row is one entry of the state vector: its number, its bit string, its amplitude, then one dot for each shot that gave that string. A shot is a fresh copy of the register with every qubit measured, drawn by the Born rule. The thin line in each row marks the expected count, |amplitude|² × 100. The small numbers over the strings say which qubit each bit belongs to; the qubit you last set is underlined. |+⟩ means started as 0, then a Hadamard gate. Amplitudes are rounded to two decimals. Here each qubit is set on its own; most states of many qubits cannot be made that way (see <a href="/learn/entanglement/">Entanglement</a>).</p>
+  <p class="note">Each row is one entry of the pure-state vector: its number, its bit string, its amplitude, then one dot for each shot that gave that string. A shot is a fresh copy of the register with every qubit measured, drawn by the Born rule. The thin line in each row marks the expected count, |amplitude|² × 100. The small numbers over the strings say which qubit each bit belongs to; the qubit you last set is underlined. |+⟩ means started as 0, then a Hadamard gate. Amplitudes are rounded to two decimals. Here each qubit is set on its own in a pure state; mixed and entangled states are not simulated (see <a href="/learn/entanglement/">Entanglement</a>).</p>
 </qce-qubit-register>
 
 <script>
@@ -244,14 +244,14 @@ const first = readout(active, 'left', counts(landing(measureAll(newDraws(rng(SEE
   .seg input { position: absolute; opacity: 0; width: 1px; height: 1px }
   .seg label:has(:checked) { background: var(--ink); color: var(--paper) }
   .seg label:has(:focus-visible) { outline: 3px solid var(--signal); outline-offset: 2px }
-  .order > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)) }
+  .order > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr)) }
   .order label { font: 600 .9375rem/1.25 var(--sans) }
   .order small { font: 500 .75rem/1.3 var(--mono) }
 
   .qubits { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: var(--s2) var(--s4) }
-  .qubit { display: flex; align-items: center; gap: var(--s2) }
+  .qubit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) }
   .qubit legend { float: left; margin: 0; min-width: 4.25rem }
-  .qubit > div { flex: none; flex-wrap: nowrap }
+  .qubit > div { flex: 0 1 auto }
 
   .views { display: grid; gap: var(--s3) }
   .views div { display: grid; gap: var(--s1) }
