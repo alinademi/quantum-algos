@@ -1,6 +1,7 @@
 ---
 // Each round the referee asks one of four questions: your plan answers from its table, and three simulated ideal qubits in the GHZ state answer with Born rule draws, so a plan loses at least 1 question in 4 while the qubits never lose.
 import { PLAYERS, QUESTIONS, needOdd, answers, planWins, score, trio, type Plan } from '../../lib/sims/ghz-paradox.ts';
+import ScrollTable from '../stop/ScrollTable.astro';
 const START: Plan = [[0, 0], [0, 0], [0, 0]];
 const won = planWins(START), w = score(START);
 const lost = QUESTIONS.filter((_, k) => !won[k]).map(trio);
@@ -9,7 +10,7 @@ const lost = QUESTIONS.filter((_, k) => !won[k]).map(trio);
   <fieldset class="plan">
     <legend>Classical team: your plan</legend>
     <p class="hint">Each player sees only their own bit and answers from this table. Press a bit to flip it. Can you win all four questions?</p>
-    <table>
+    <ScrollTable><table>
       <thead><tr><th scope="col">Player</th><th scope="col">Asked 0, says</th><th scope="col">Asked 1, says</th></tr></thead>
       <tbody>
         {PLAYERS.map((name, p) => (
@@ -21,11 +22,11 @@ const lost = QUESTIONS.filter((_, k) => !won[k]).map(trio);
           </tr>
         ))}
       </tbody>
-    </table>
+    </table></ScrollTable>
   </fieldset>
 
   <div class="check">
-    <table>
+    <ScrollTable><table>
       <caption>The four questions, each asked with chance 1/4</caption>
       <thead><tr><th scope="col">Asked</th><th scope="col">Sum must be</th><th scope="col">Plan says</th><th scope="col">Result</th></tr></thead>
       <tbody>
@@ -38,7 +39,7 @@ const lost = QUESTIONS.filter((_, k) => !won[k]).map(trio);
           </tr>
         ))}
       </tbody>
-    </table>
+    </table></ScrollTable>
     <p data-score>Your plan wins {w} of 4. Every plan loses 1 or 3 of them.</p>
   </div>
 

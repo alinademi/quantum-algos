@@ -19,7 +19,7 @@ A fast blender may mix a drink in a second, but someone must still peel the frui
 
 <Depth level="student">
 
-A quantum search of N items has a square-root query saving, but [state preparation](/learn/state-prep/) and coherent data access cost extra, and reading a full amplitude vector is expensive. As a cost proxy, 256 ordinary checks cost 256 units; 16 quantum checks at 20 units cost 320 before preparation or readout. A hypothetical extra setup cost of 100 widens the gap. An exponential asymptotic gap can absorb larger overheads than a quadratic one, but neither guarantees a finite-size win. Compare with the best classical method, not just a slow baseline; for some data algorithms, equal sampling access leads to dequantization.
+A quantum search of N items has a square-root query saving, but [state preparation](/learn/state-prep/) and coherent data access cost extra, and reading a full amplitude vector is expensive. As a cost proxy, 256 ordinary checks cost 256 units; 16 quantum checks at 20 units each (error-corrected quantum steps are slow) cost 320 before preparation or readout. A hypothetical extra setup cost of 100 widens the gap. An exponential asymptotic gap can absorb larger overheads than a quadratic one, but neither guarantees a finite-size win. Compare with the best classical method, not just a slow baseline; for some data algorithms, equal sampling access leads to dequantization.
 
 </Depth>
 
@@ -32,7 +32,7 @@ Prerequisites: [Kinds of speedup](/learn/speedup-types/).
 
 </Depth>
 
-<Lab title="Account for overheads" intro="Change database size, hypothetical quantum loading and effective cost per query." model="Resource model" notShown="Actual timing, exact matched success budgets, or calibrated hardware and error correction.">
+<Lab title="Account for overheads" intro="Change database size, hypothetical quantum loading and effective cost per query." model="Resource model" notShown="Actual time (costs are abstract call units), exact matched success budgets, or calibrated hardware and error correction.">
   <Guess {...guess} />
   <MathLab id="fine-print" lab={mathLab} />
 </Lab>
