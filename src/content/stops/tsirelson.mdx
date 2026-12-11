@@ -1,6 +1,6 @@
 ---
 description: "Why quantum players score at most 2√2 in the CHSH test while a no-signaling PR box would score 4, and which parts of that gap are still open."
-answer: "In the CHSH test, local plans score at most S = 2, quantum strategies at most S = 2√2 ≈ 2.83 (Cirel'son 1980), and a PR box, which sends no signals yet is not quantum, would score S = 4 (Popescu and Rohrlich 1994). The quantum limit comes from the CHSH operator: its square is 4I minus a product of two commutators, and that is at most 8I. Why nature stops at 2√2 and not at 4 is still studied; principles such as information causality explain part of it."
+answer: "In the CHSH test, local plans score at most S = 2, quantum strategies at most S = 2√2 ≈ 2.83 (Cirel'son 1980), and a PR box, which sends no signals yet is not quantum, would score S = 4 (Popescu and Rohrlich 1994). For sharp binary measurements the CHSH operator squared is 4I minus a product of two commutators, bounded by 8I; general binary measurements obey the same bound via dilation. Why nature stops at 2√2 and not at 4 is still studied; principles such as information causality explain part of it."
 myth:
   claim: "Quantum correlations stop at 2√2 only because nothing may travel faster than light."
   truth: "Not so. A PR box obeys no-signaling: each side's answer is a fair coin whatever the other side is asked. Yet it wins the CHSH game every round, S = 4. No-signaling alone allows more than quantum theory does."
@@ -33,7 +33,7 @@ Ask Alice a question x and Bob a question y, each 0 or 1. Let E_xy be how often 
 
 **The PR box.** Its answers a, b follow a ⊕ b = x AND y. For questions 1 and 1, the answers are (0,1) or (1,0), each with chance 1/2. For the other three question pairs they are (0,0) or (1,1), each with chance 1/2. Alone, Alice's answer is a fair coin whatever Bob is asked, and the same for Bob. So no message can pass: this is no-signaling. Yet E₀₀ = E₀₁ = E₁₀ = 1 and E₁₁ = −1, so S = 4.
 
-**Why qubits stop at 2√2.** Each measurement gives +1 or −1 and is written as a matrix A with A² = I (an [observable](/learn/observables/)). Alice has A₀ and A₁, Bob has B₀ and B₁. Let
+**Why qubits stop at 2√2.** A sharp measurement with outputs +1 or −1 is written as a Hermitian matrix A with A² = I (an [observable](/learn/observables/)). More general binary measurements obey the same final bound, as shown at engineer depth. Alice has A₀ and A₁, Bob has B₀ and B₁. Let
 
 𝓑 = A₀⊗(B₀ + B₁) + A₁⊗(B₀ − B₁).
 
@@ -67,7 +67,19 @@ $$
 
 Since ‖[A₀, A₁]‖ ≤ 2‖A₀‖‖A₁‖ = 2, and the same for Bob, ‖𝓑²‖ ≤ 4 + 4 = 8. So |S| ≤ ‖𝓑‖ ≤ 2√2, in any dimension. Only commutation was used, so the bound holds for tensor-product models and for commuting-operator models alike. Equality needs both commutators to have size 2, which means A₀ and A₁ anticommute on the state, and so do B₀ and B₁; the [self-testing](/learn/self-testing/) lesson builds on this.
 
-For qubit observables with unit Bloch vectors at angle φ (Alice) and ψ (Bob), ‖[A₀, A₁]‖ = 2 sin φ and ‖[B₀, B₁]‖ = 2 sin ψ, so the largest eigenvalue of the CHSH operator is 2√(1 + sin φ sin ψ). A dial at angle t is the Bloch axis at 2t, so Alice's dials 0° and 45° give φ = 90°. With white noise, ρ = v|Φ⁺⟩⟨Φ⁺| + (1 − v)I/4, the same dials give S = 2√2 v. For two-qubit states no choice of settings does better (Horodecki, Horodecki and Horodecki 1995), so CHSH is violated exactly when v > 1/√2 ≈ 0.7071, while the state is entangled exactly when v > 1/3 ([separability](/learn/separability/)).
+**General binary measurements.** A two-outcome [POVM](/learn/povm/) has effects $E_+, E_-$ with $E_++E_-=I$. Its observable $A=E_+-E_-$ is a Hermitian contraction, not necessarily a reflection. Use a local dilation with one auxiliary qubit, putting
+
+$$
+\widetilde A =
+\begin{pmatrix}
+ A & \sqrt{I-A^2}\\
+ \sqrt{I-A^2} & -A
+\end{pmatrix}.
+$$
+
+The square root commutes with A, so $\widetilde A^2=I$. Embed the input in the first block for both settings; the first-block compression is A. Alice and Bob use separate auxiliary qubits, so cross-party commutation is preserved (also for commuting original observables), and every original correlator is unchanged on the embedded state. The reflection proof therefore gives the same bound for all binary POVMs.
+
+For nontrivial qubit spin observables with unit Bloch vectors at angle φ (Alice) and ψ (Bob), ‖[A₀, A₁]‖ = 2 sin φ and ‖[B₀, B₁]‖ = 2 sin ψ, so the largest eigenvalue of the CHSH operator is 2√(1 + sin φ sin ψ). A dial at angle t is the Bloch axis at 2t, so Alice's dials 0° and 45° give φ = 90°. With white noise, ρ = v|Φ⁺⟩⟨Φ⁺| + (1 − v)I/4, the same dials give S = 2√2 v. This is the maximum for nontrivial spin-axis settings on this state: the white-noise part has zero trace against every spin correlation, so every such CHSH score is v times its pure-state score, at most 2√2 v (Horodecki, Horodecki and Horodecki 1995). Allowing fixed answers changes the maximum to max(2, 2√2 v): taking all four observables I gives S = 2 even at v = 0. Each binary observable is a convex combination of reflections by its spectral decomposition, and the score is linear in each observable. At a maximum we may therefore take reflections. A qubit reflection is either a traceless spin observable or ±I; in the latter case that party’s pair commutes, so the square identity bounds |S| by 2. Thus the all-binary maximum is attained either by the spin dials above or by fixed answers (see [Hall and Cheng 2022, Eq. 9](https://arxiv.org/abs/2109.09890v3)). The violation threshold does not change: v > 1/√2 ≈ 0.7071. The state is entangled exactly when v > 1/3 ([separability](/learn/separability/)).
 
 **Why not more? Status.** Settled: Q is strictly smaller than NS, so the PR box is not quantum, and no-signaling alone does not give 2√2. Proposed, not proved to be nature's reason: information causality (Pawłowski et al. 2009) bounds the sum of information Bob can recover about Alice's independent data bits by the number of classical bits she sends one way. With one PR box, Alice can send one bit and Bob can learn either of her two bits, which breaks the principle. Quantum theory obeys it. Any CHSH score above 2√2 violates it when independent copies of the box can be combined by local operations and shared randomness ([Brunner et al. 2014, §V.C.1](https://arxiv.org/abs/1303.2849v3)). These ordinary information causality arguments recover the CHSH bound, not a characterization of the full quantum boundary. Macroscopic locality (Navascués and Wunderlich 2009, [§V.C.2](https://arxiv.org/abs/1303.2849v3)) gives the first NPA level in the limit of many independent pairs. This set is strictly larger than Q; some of its correlations violate information causality in larger output alphabets (Cavalcanti, Salles and Scarani 2010). A September 2026 preprint (Gachechiladze and Miklin, [arXiv:2609.10508v1, Theorems 1–2](https://arxiv.org/abs/2609.10508v1), not yet peer reviewed) derives the Tsirelson–Landau–Masanes constraint on normalized correlators using correlated data and Bob's full transcript. For two binary measurements per side it characterizes the four correlators when the marginals are ignored, or the full probabilities with unbiased marginals. It does not establish the full boundary of biased joint probabilities. The NPA series of semidefinite programs (Navascués, Pironio and Acín 2008) approaches the quantum set from outside and converges to the commuting-operator set; for two binary measurements per side this equals Q.
 
@@ -75,7 +87,7 @@ The bound is a statement about ideal quantum models. A real test can only gather
 
 </Depth>
 
-<Lab title="Turn the dial that clashes" intro="Turn Alice's second dial, then add noise. Read the CHSH value, the commutator sizes and the most the CHSH operator allows. The PR box rows come from its table, not from a device." model={["Math calculation", "Ideal probabilities"]} notShown="Qubits with two measurements per side and white noise only; the bound for every dimension is the proof above, not this lab. No shots are drawn. Win chances are ideal values, not a speed claim.">
+<Lab title="Turn the dial that clashes" intro="Turn Alice's second spin dial, then add noise. Read the CHSH value, the commutator sizes and the maximum over states for these four dials. The PR box rows come from its table, not from a device." model={["Math calculation", "Ideal probabilities"]} notShown="Nontrivial spin-axis measurements on qubits with white noise only; fixed answers and general POVMs are not simulated; the bound for every dimension is the proof above, not this lab. No shots are drawn. Win chances are ideal values, not a speed claim.">
   <Guess {...guess} />
   <MathLab id="tsirelson" lab={mathLab} />
 </Lab>

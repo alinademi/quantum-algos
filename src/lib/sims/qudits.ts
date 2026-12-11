@@ -1,6 +1,6 @@
 import { makeGuess } from '../guess.ts';
 // Qudits: the pure math behind the Qudit steps tool. No DOM.
-// A qudit has d levels, |0⟩ to |d−1⟩, and one complex amplitude per level. Born rule: p(k) = |amplitude_k|².
+// A qudit has d levels, |0⟩ to |d−1⟩. This pure-state simulator uses one complex amplitude per level. Born rule: p(k) = |amplitude_k|².
 // With ω = e^{2πi/d} (Wilde 3.7.2, Wang et al. 2020 eqs. 13 and 19):
 //   shift X|j⟩ = |j+1 mod d⟩, clock Z|j⟩ = ω^j |j⟩, Fourier gate F|j⟩ = (1/√d) Σ_k ω^{jk} |k⟩.
 // For d = 2 these are the Pauli X, the Pauli Z and the Hadamard gate.
