@@ -99,6 +99,13 @@ export function runMathLab(lab: MathLab, values: MathValues): MathRow[] {
   return rows;
 }
 
+/** One plain sentence for screen readers: "Result: label, value. label, value." */
+export function resultAnnouncement(rows: MathRow[]): string {
+  if (!rows.length) return '';
+  const part = (row: MathRow) => [row.label, row.value].map(t => t.replace(/\s+/g, ' ').trim().replace(/\.+$/, '')).filter(Boolean).join(', ');
+  return 'Result: ' + rows.map(part).join('. ') + '.';
+}
+
 /** Only input errors whose message is intended for readers are shown. */
 export function calculationError(error: unknown): string {
   return error instanceof InputError && error.message
