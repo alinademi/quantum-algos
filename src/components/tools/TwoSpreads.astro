@@ -2,6 +2,7 @@
 // Fresh copies of one qubit state: one batch is measured in Z, another in X, each copy once. The spreads of the two
 // lists of results are compared with Robertson's bound dZ dX >= |<Y>|. Every shot is a Born-rule draw from sims/uncertainty.ts.
 import { COPIES, PRESETS, exact, fmt, headText, verdict, sliderText } from '../../lib/sims/uncertainty.ts';
+import ScrollTable from '../stop/ScrollTable.astro';
 const uid = 'ts-' + Math.random().toString(36).slice(2, 8);
 const start = { tilt: 0, turn: 0 };
 const e = exact(start);
@@ -57,14 +58,14 @@ const rows = [
     </fieldset>
   </div>
 
-  <table>
+  <ScrollTable><table>
     <caption class="label">The numbers</caption>
     <thead><tr><th scope="col"><span class="visually-hidden">Quantity</span></th><th scope="col">Ideal (rounded)</th><th scope="col">From copies (rounded)</th></tr></thead>
     <tbody>
       {rows.map((r) => <tr><th scope="row">{r.name}</th><td data-e={r.key}>{r.exact}</td><td data-m={r.key}></td></tr>)}
       <tr><th scope="row">Bound <span class="ket">|⟨Y⟩|</span></th><td data-e="bound">{fmt(e.bound)}</td><td class="na">not measured</td></tr>
     </tbody>
-  </table>
+  </table></ScrollTable>
 
   <p class="tool-readout" aria-live="polite">{headText(start)} {verdict(start)}</p>
   <p class="note">Each copy starts in the same state and is measured once, in Z or in X, never both. The two lists come from different copies, so no measurement disturbs another. Z gives +1 for <span class="ket">|0⟩</span> and −1 for <span class="ket">|1⟩</span>; X gives +1 for <span class="ket">|+⟩</span> and −1 for <span class="ket">|−⟩</span>. Each result is a Born-rule draw for an ideal qubit, and each copy keeps its own random draw, so moving a slider flips dots instead of re-rolling them. The sliders reach pure states only: the surface of the Bloch sphere.</p>
