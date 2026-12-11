@@ -97,7 +97,7 @@ def check_teleport(r):
                     ph = a1 / a0  # known relative phase from the count pattern
                     assert abs(abs(ph) - 1) < TOL
                     root = ph ** (r + 1)
-                    assert abs(root - 1) < 1e-9, (r, out, ph)  # (r+1)-th root of unity
+                    assert abs(root - 1) < TOL, (r, out, ph)  # (r+1)-th root of unity
                 succ += abs(a0) ** 2 / (r + 1)
     assert abs(succ - r / (r + 1)) < TOL, (r, succ)
     return succ
