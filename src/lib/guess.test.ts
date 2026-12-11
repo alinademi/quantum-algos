@@ -20,3 +20,11 @@ test('every <Guess> in a lesson takes its data from a sim, never inline', () => 
     for (const [tag] of src.matchAll(/<Guess\b[^>]*>/g)) assert.match(tag, /^<Guess \{\.\.\.\w+\} \/>$/, f + ': use <Guess {...guess} /> from the sim');
   }
 });
+
+test('Given sparse or visually duplicate choices, When validating, Then reject absent and ambiguous answers', () => {
+  for (const choices of [Array(2), ['a', ,] as string[], ['a',' a '], ['a b','a\t\n  b'], ['a\u00a0b','a b'], ['a', undefined] as unknown as string[]])
+    assert.throws(() => makeGuess({...ok, choices}), /Invalid guess/);
+  const inherited=Array(2);Object.setPrototypeOf(inherited,Object.assign(Object.create(Array.prototype),{0:'a',1:'b'}));
+  assert.throws(()=>makeGuess({...ok,choices:inherited}),/Invalid guess/);
+  const valid={...ok,choices:['a  b','a c']};assert.strictEqual(makeGuess(valid),valid);
+});

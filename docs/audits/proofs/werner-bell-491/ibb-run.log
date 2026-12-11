@@ -1,0 +1,24 @@
+rows: 81, cols: 321
+Matrix reduction flag: y
+Number of rearranged rows: 48
+Number of calculated coefficients: 0
+Number of initial random vectors for seesaw: 3000
+Time elapsed for seesaw iteration: 0.413458 sec, the calculated value: 320970419
+Rearrange with BB has been completed.
+Rearrange with seesaw has been completed.
+Rearrange and calculation of coefficients has been completed.
+1.878909% is done
+11.232317% is done
+24.800024% is done
+41.464867% is done
+60.530043% is done
+74.225423% is done
+78.131839% is done
+83.583363% is done
+87.167157% is done
+91.724168% is done
+95.005492% is done
+99.031497% is done
+99.645014% is done
+99.929461% is done
+L1 is: 320975385
