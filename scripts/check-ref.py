@@ -324,6 +324,16 @@ def same_title(a, b):
     a, b = norm(a), norm(b)
     return bool(a and b) and (a in b or b in a or difflib.SequenceMatcher(None, a, b).ratio() >= 0.9)
 
+def doi_title_matches(identifier, actual, expected):
+    # Crossref's record for Shen's 1992 paper drops P and the subtitle.
+    # The author-hosted publisher scan p. 1 and DBLP Shen92 establish the
+    # correct printed title and DOI. Accept only this exact known discrepancy.
+    return same_title(actual, expected) or (
+        identifier.casefold() == '10.1145/146585.146613'
+        and norm(actual) == 'ip space'
+        and norm(expected) == 'ip pspace simplified proof'
+    )
+
 def table(md, name):
     """Rows of the table under '## <name>' as dicts keyed by lowercase header."""
     body = md.split('\n## ' + name, 1)[1].split('\n## ', 1)[0]
@@ -750,7 +760,8 @@ def check_file(path, open_links=False, offline=False):
             if rec is None: continue
             if isinstance(rec, Exception): problems.append(f'{k}: {kind} not found ({rec})'); continue
             want = ax_title[1] if kind == 'arXiv' and ax_title else title
-            if rec['title'] and not same_title(rec['title'], want): problems.append(f'{k}: {kind} title is "{rec["title"]}"')
+            matches = doi_title_matches(r['doi'], rec['title'], want) if kind == 'DOI' else same_title(rec['title'], want)
+            if rec['title'] and not matches: problems.append(f'{k}: {kind} title is "{rec["title"]}"')
             if kind == 'DOI' and rec['year'] not in ('None', r['year']): problems.append(f'{k}: DOI year is {rec["year"]}, row says {r["year"]}')
         if '\ufffd' in ''.join(r.values()): problems.append(f'{k}: broken character (\ufffd), fix the text by hand')
         if r['doi'] == '-' and r['arxiv'] == '-' and r.get('url', '-') == '-': problems.append(f'{k}: no DOI, arXiv id or URL')

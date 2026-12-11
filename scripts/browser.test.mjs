@@ -243,3 +243,27 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`m
   await checkLayout(page);
   await checkAxe(page, `map filtering ${width} ${colorScheme}`);
 }));
+
+for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`map control contrast ${width}px ${colorScheme}`, { timeout: 180_000 }, () => visit(width, '/map/', async page => {
+  await page.emulateMedia({ colorScheme });
+  const ratios = await page.evaluate(() => {
+    const luminance = rgb => {
+      const v = rgb.match(/[\d.]+/g).slice(0, 3).map(Number).map(x => x / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4);
+      return .2126*v[0] + .7152*v[1] + .0722*v[2];
+    };
+    const ratio = (a,b) => (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+    const plate = luminance(getComputedStyle(document.querySelector('.finder')).backgroundColor);
+    return [...document.querySelectorAll('#q, #line-pick, .view div, .chips button')].map(el => {
+      const s = getComputedStyle(el);
+      return { name: el.id || el.textContent.trim(), ratio: ratio(luminance(s.borderTopColor), plate) };
+    });
+  });
+  assert(ratios.length > 3);
+  for (const entry of ratios) assert(entry.ratio >= 3, JSON.stringify(entry));
+  console.log(colorScheme, width, 'minimum boundary contrast', Math.min(...ratios.map(x => x.ratio)));
+  const search = page.locator('#q');
+  await search.focus();
+  assert.equal(await search.evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
+  await checkLayout(page);
+  await checkAxe(page, `map contrast ${width} ${colorScheme}`);
+}));
