@@ -2,19 +2,17 @@
 
 Learn more links for every stop in `docs/curriculum.md`: Sources, then the picks for each stop, best first.
 
-Rules:
+Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference-gate-and-local-source-copies-519)):
 
 - Free to read: no paywall, no login, no paid books.
 - Each link opens at the topic: a chapter, section or lecture page, a PDF at `#page=N`, or a paper about exactly that stop. `Part` says where to look.
-- arXiv papers link to the abstract page (it offers HTML and PDF). A version-pinned textbook or lecture PDF may link directly to a verified positive page number. Never a doi.org landing page or a site home page.
+- arXiv papers normally link to the abstract page (it offers HTML and PDF); the actual free body must also be verified. A version-pinned paper, textbook or lecture PDF may link directly to a verified positive page number. Never a doi.org landing page or a site home page for a reader pick or inline citation. A Sources row may identify an official catalogue homepage; use its exact part in the reader link.
 - University level or better: lecture notes, free textbooks, encyclopedias, peer-reviewed papers, standards. Official docs only for software stops.
 - Right level: beginner stops get beginner reading.
 - When the free arXiv copy has another title than the journal version, the Note says `arXiv title: "..."`.
-- Never from memory. Ids and metadata come from `python3 scripts/check-ref.py <doi or arXiv id>`; every link was opened and its heading found.
-- `python3 scripts/check-ref.py docs/references.md` checks the ids, titles, years and these rules. Add `--links` to open every link.
-- Approval gate: no lesson, audit, proof follow-up or batch is approved until every reference it uses passes these rules on the candidate revision. Run `python3 scripts/check-ref.py docs/references.md --links` and record the actual result; metadata-only or sampled checks are not enough.
-- No unresolved HTTP error (including 403, 404, 429 and server errors), timeout, dead redirect or missing anchor. Retry legitimate access, diagnose scanner or network problems, and replace an inaccessible link with a legal free equivalent. A search snippet or cached metadata does not turn a failed URL into a pass.
-- Local copy: retrieve the body of every reference for review. Commit a copy only where its license allows redistribution; otherwise keep a lawful working copy outside Git and record provenance, version, SHA-256 and the exact locations checked (`docs/audits/README.md`, Reference gate). Never bypass access controls or publish an unauthorized copy.
+- Never from memory. Query registered identifiers and inspect the actual body, authoritative identity, version, and exact location. Older registry entries are not all verified; a dash in the Sources URL column means no catalogue URL, not verified access. A separate reader pick may exist.
+- `python3 scripts/check-ref.py docs/references.md` checks online identifier/title/DOI year metadata and reader link structure. Use `--offline` for local rules only (no network; not metadata or body verification). Add `--links` to check nonblank Sources URLs, reader picks and inline lesson URLs, plus arXiv full-text availability. These are mechanical checks, not proof of authenticity, free access or scientific support.
+- Approval, local copies, provenance, unresolved scoped failures and the distinct global replay are governed by the [audit reference gate](audits/README.md#reference-gate-and-local-source-copies-519). Use a lawful free equivalent if needed. Do not bypass access controls or claim that HTTP 200, an abstract or checksum verifies a source.
 
 ## Sources
 
@@ -352,6 +350,7 @@ Rules:
 | hoefler-2023-disentangling | Hoefler, Häner and Troyer | 2023 | Disentangling Hype from Practicality: On Realistically Achieving Quantum Advantage | Communications of the ACM | Paper | University | 10.1145/3571725 | arXiv:2307.00523 | https://arxiv.org/abs/2307.00523 | - |
 | horodecki-1998-bound | Horodecki, Horodecki and Horodecki | 1998 | Mixed-State Entanglement and Distillation: Is there a “Bound” Entanglement in Nature? | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.80.5239 | arXiv:quant-ph/9801069 | - | - |
 | horodecki-2005-partial | Horodecki, Oppenheim and Winter | 2005 | Partial quantum information | Nature | Paper | Research | 10.1038/nature03909 | arXiv:quant-ph/0505062 | - | arXiv title: "Quantum information can be negative" |
+| horodecki-2006-merging | Horodecki, Oppenheim and Winter | 2006 | Quantum state merging and negative information | Communications in Mathematical Physics | Paper | Research | 10.1007/s00220-006-0118-x | arXiv:quant-ph/0512247 | https://arxiv.org/abs/quant-ph/0512247v1 | Theorem 2 p. 4: the merging cost is S(A|B), and a negative value gives ebits by LOCC; full proof in Sections III and IV, pp. 5–11 |
 | horodecki-2009-entanglement | Horodecki et al. | 2009 | Quantum entanglement | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.81.865 | arXiv:quant-ph/0702225 | - | - |
 | horsman-2012-surgery | Horsman et al. | 2012 | Surface code quantum computing by lattice surgery | New Journal of Physics | Paper | Research | 10.1088/1367-2630/14/12/123011 | arXiv:1111.4022 | - | - |
 | huang-2019-assertions | Huang and Martonosi | 2019 | Statistical assertions for validating patterns and finding bugs in quantum programs | Proceedings of the 46th International Symposium on Computer Architecture | Paper | Research | 10.1145/3307650.3322213 | arXiv:1905.09721 | - | - |
@@ -533,6 +532,7 @@ Rules:
 | pezze-2018-metrology | Pezzè et al. | 2018 | Quantum metrology with nonclassical states of atomic ensembles | Reviews of Modern Physics | Review | Graduate | 10.1103/RevModPhys.90.035005 | arXiv:1609.01609 | - | - |
 | pino-2021-qccd | Pino et al. | 2021 | Demonstration of the trapped-ion quantum CCD computer architecture | Nature | Paper | Research | 10.1038/s41586-021-03318-4 | arXiv:2003.01293 | - | - |
 | pirandola-2017-limits | Pirandola et al. | 2017 | Fundamental limits of repeaterless quantum communications | Nature Communications | Paper | Research | 10.1038/ncomms15043 | arXiv:1510.08863 | - | - |
+| pirandola-2018-teleportation-simulation | Pirandola, Laurenza and Braunstein | 2018 | Teleportation simulation of bosonic Gaussian channels: strong and uniform convergence | The European Physical Journal D | Paper | Research | 10.1140/epjd/e2018-90253-1 | arXiv:1712.01615v5 | https://arxiv.org/abs/1712.01615v5 | Sections III–IV and VI.B: strong/bounded-uniform simulation and adaptive peeling; proof follow-up #486, no learner pick. |
 | pirandola-2020-advances | Pirandola et al. | 2020 | Advances in quantum cryptography | Advances in Optics and Photonics | Review | Graduate | 10.1364/AOP.361502 | arXiv:1906.01645 | - | - |
 | pironio-2010-random | Pironio et al. | 2010 | Random numbers certified by Bell’s theorem | Nature | Paper | Research | 10.1038/nature09008 | arXiv:0911.3427 | - | - |
 | plenio-2005-measures | Plenio and Virmani | 2005 | An introduction to entanglement measures | arXiv | Review | Graduate | - | arXiv:quant-ph/0504163 | - | - |
@@ -739,6 +739,7 @@ Rules:
 | carr-1954-purcell | Carr and Purcell | 1954 | Effects of Diffusion on Free Precession in Nuclear Magnetic Resonance Experiments | Physical Review | Paper | Research | 10.1103/PhysRev.94.630 | - | - | Cited in error-suppression for the pi refocusing pulse; paywalled, no Learn more link |
 | yoder-2016-twist | Yoder and Kim | 2016 | The surface code with a twist | arXiv | Paper | Research | - | arXiv:1612.04795 | - | Cited in fault-tolerance: first two-extra-qubit scheme for the Steane code (credited in Chao and Reichardt Table I) |
 | rains-1999-distance-two | Rains | 1999 | Quantum codes of minimum distance two | IEEE Transactions on Information Theory | Paper | Research | 10.1109/18.746807 | arXiv:quant-ph/9704043 | https://arxiv.org/abs/quant-ph/9704043 | Lesson links arXiv v1 page 9 (Corollary 10: every ((5,2,3)) code is locally equivalent to the [[5,1,3]]) |
+| rains-2000-polynomial-invariants | Rains | 2000 | Polynomial invariants of quantum codes | IEEE Transactions on Information Theory | Paper | Research | 10.1109/18.817508 | arXiv:quant-ph/9704042 | https://arxiv.org/abs/quant-ph/9704042v1 | Theorem 6, PDF pp. 8–9: quartic commutator used in #516 proof follow-up |
 | endo-2018-practical | Endo, Benjamin and Li | 2018 | Practical Quantum Error Mitigation for Near-Future Applications | Physical Review X | Paper | Research | 10.1103/PhysRevX.8.031027 | arXiv:1712.09271 | - | - |
 | kandala-2019-mitigation | Kandala et al. | 2019 | Error mitigation extends the computational reach of a noisy quantum processor | Nature | Paper | Research | 10.1038/s41586-019-1040-7 | arXiv:1805.04492 | - | arXiv title: "Extending the computational reach of a noisy superconducting quantum processor" |
 | giurgica-tiron-2020-zne | Giurgica-Tiron et al. | 2020 | Digital zero noise extrapolation for quantum error mitigation | 2020 IEEE International Conference on Quantum Computing and Engineering (QCE) | Paper | Research | 10.1109/QCE49297.2020.00045 | arXiv:2005.10921 | - | - |
@@ -1691,7 +1692,7 @@ Rules:
 | data-processing | wilde-qit | Section 11.9.2, Quantum Data Processing | https://arxiv.org/pdf/1106.1445v8#page=351 |
 | data-processing | preskill-2016-shannon | Section 10.2.4, Monotonicity of mutual information | https://arxiv.org/pdf/1604.07450v5#page=25 |
 | one-shot-entropies | tomamichel-2016-finite | Section 6.1, Min- and Max-Entropy | https://arxiv.org/pdf/1504.00233v5#page=91 |
-| one-shot-entropies | tomamichel-2016-finite | Section 6.2, Smooth min- and max-entropies | https://arxiv.org/pdf/1504.00233v5#page=98 |
+| one-shot-entropies | tomamichel-2016-finite | Section 6.2, Smooth Entropies | https://arxiv.org/pdf/1504.00233v5#page=97 |
 | one-shot-entropies | konig-2009-operational | Full paper: operational meaning of min- and max-entropy | https://arxiv.org/abs/0807.1338v2 |
 | entropic-uncertainty | preskill-2016-shannon | Section 10.2.7, Entropic uncertainty relations | https://arxiv.org/pdf/1604.07450v5#page=28 |
 | entropic-uncertainty | coles-2017-entropic | Section IV, Uncertainty given a memory system | https://qutech.nl/wp-content/uploads/2017/03/Entropic-uncertainty-relations-and-their-applications-1.pdf#page=21 |
@@ -2358,7 +2359,7 @@ Rules:
 
 ## Gaps
 
-From the curators, November 2026. Stops with no pick: `network-milestones`, `atomic-clocks`, `quantum-standards`, `cuda-q`, `braket`, `who-builds`, `roadmaps`, `investment`, `national-programs`, `supply-chain`.
+Historical curator notes from November 2026, not a live issue list or proof of current access. Consult the current picks and #9 for live verification. Stops recorded with no pick: `network-milestones`, `atomic-clocks`, `quantum-standards`, `cuda-q`, `braket`, `who-builds`, `roadmaps`, `investment`, `national-programs`, `supply-chain`.
 
 ### Math, foundations, circuits
 
@@ -2366,8 +2367,8 @@ No stop is left empty. Weak spots:
 
 - `multi-controlled`, `pauli-rotations`: only one section of a research paper. No free source at Intermediate level found.
 - `topological-model`: Nayak et al. and the Freedman–Larsen–Wang research proof; no introductory pick.
-- `single-qubit-unitary`: only the OpenQASM 2 paper (U(θ,φ,λ) = Rz(φ)Ry(θ)Rz(λ)).
-- `decomposition`: no free pick shows the split into two-level gates.
+- `single-qubit-unitary`: current picks include OpenQASM 2, OpenQASM 3 and its official specification; the original one-pick gap is obsolete.
+- `decomposition`: current Barenco pick names Section VIII, two-level decomposition; the old missing-pick note is obsolete.
 - One pick only: `mach-zehnder`, `quantum-zeno`, `ghz-paradox`, `no-signaling`, `fredkin`, `zx-calculus`.
 
 ### Algorithms, theory
@@ -2400,12 +2401,12 @@ Partial or weak cover:
 - `topological`: picks explain the Majorana route; no free source found for Majorana 1 (2025) or the 2026 critique.
 - `ft-algorithm-demos`: built from Bluvstein 2023, He et al. 2025 and Perlin et al. 2026 (Phys. Rev. X 16, 041048; arXiv 2603.04584).
 - `cryogenics`, `spin-qubits`, `sdk-zoo`: no pick at Beginner level. Picks are a research paper (Krinner), a graduate review (Burkard) and software papers (Killoran, Smith).
-- One pick only: `silicon-fab`, `tket`, `open-systems-sim`, `optimal-control`, `ft-algorithm-demos`, `nobel-prizes`, `geopolitics`.
+- One pick only: `silicon-fab`, `tket`, `open-systems-sim`, `optimal-control`, `nobel-prizes`, `geopolitics`. (The current ft-algorithm-demos row has three picks.)
 - Many papers have an open journal copy on nature.com, journals.aps.org, iopscience, pnas.org or springeropen, all blocked here. Those picks link the arXiv PDF instead (for example Linke, Bonilla Ataides, Wu, Kubica, Breuckmann, Babbush, Nation, Takagi, Lee, Fox, Tindall, Krinner).
 
 ## Could not verify
 
-Good free sources the curators could not open from the build machine (blocked or Cloudflare). Not used until checked.
+Historical November 2026 attempted sources, not current access verdicts. Some now have accessible equivalents in the current registry. Do not assume availability or unavailability from this list; check the actual URL and body in scope. The [original curator list](https://github.com/alinademi/quantum-algos/blob/d88bd2a824250565870addf944d621617d5c5bc7/docs/references.md#L2359-L2503) is preserved.
 
 ### Math, foundations, circuits
 
@@ -2420,7 +2421,7 @@ Good free sources the curators could not open from the build machine (blocked or
 
 ### Algorithms, theory
 
-These are open access, so the arXiv copy is not allowed, but the host blocked me. URLs come from Crossref.
+These journal URLs were inaccessible to the curator. A lawful free arXiv copy is allowed if its identity, version and exact location support the claim. URLs below are historical alternatives, not current reader picks.
 
 | stop | Source | URL | Why |
 |---|---|---|---|
@@ -2438,11 +2439,7 @@ These are open access, so the arXiv copy is not allowed, but the host blocked me
 | linear-solvers | Costa et al. 2022, discrete adiabatic linear solver (PRX Quantum) | https://link.aps.org/doi/10.1103/PRXQuantum.3.040303 | APS blocks scripts |
 | differential-equations | Babbush et al. 2023, coupled classical oscillators (PRX) | https://link.aps.org/doi/10.1103/PhysRevX.13.041041 | APS blocks scripts |
 | qaoa-variants | Hadfield et al. 2019, Quantum alternating operator ansatz (Algorithms) | https://www.mdpi.com/1999-4893/12/2/34 | host refused by proxy |
-| adapt-vqe | grimsley-2018-adapt | Section II.B, adaptive algorithm | https://arxiv.org/abs/1812.11173 |
-| imaginary-time | mcardle-2018-imaginary | Equations 1–7, variational imaginary time | https://arxiv.org/abs/1804.03023 |
 | quantum-generative | benedetti-2019-generative | Methods, generative modeling and circuit training | https://arxiv.org/abs/1801.07686 |
-| tda | lloyd-2014-tda | Equations 5–10, Laplacian kernel | https://arxiv.org/abs/1408.3106 |
-| tda | berry-2022-tda | Section IV A and Appendix F, graph family | https://arxiv.org/abs/2209.13581 |
 | boson-sampling | Aaronson and Arkhipov 2013 (Theory of Computing) | https://theoryofcomputing.org/articles/v009a004 | host refused by proxy |
 | boson-sampling | Brod et al. 2019, boson sampling review (Advanced Photonics, CC BY) | https://www.spiedigitallibrary.org/journals/advanced-photonics/volume-1/issue-03/034001/Photonic-implementation-of-boson-sampling-a-review/10.1117/1.AP.1.3.034001.full | host refused by proxy |
 | regev-factoring | Pilatte 2026 (Forum of Mathematics, Pi, CC BY) | https://www.cambridge.org/core/product/identifier/S2050508625100231/type/journal_article | cambridge.org blocks scripts |

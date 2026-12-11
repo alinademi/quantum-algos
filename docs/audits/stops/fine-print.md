@@ -33,3 +33,7 @@ Every ledger row above was read again against the candidate lesson, simulator an
 **Gates on the candidate** (details in the [batch 14 index](../batch-14.md)): npm test, build and offline reference check; the independent checks of every lab setting, invalid input and the Guess key; browser checks at 320, 390, 768 and 1280 px; native screen reader and manual WCAG checks (#441).
 
 **Correction (#530, 2026-12-05).** In the Babbush paragraph above, "rounded model table ~320 days" is wrong: 320 days is the table's simulated-annealing entry at S = 1. Scaling 2.4 hours by 3000 cores gives about 304 days; the paper's text (p. 5) says one year, as the lesson does. #530 also makes the lab's notShown name the cost model (abstract call units, not time) and gives the reason for 20 units per quantum check at the student level.
+
+## Coverage pin (Claude, 2026-12-06)
+
+Reviewed revision of `fine-print` for [coverage.json](../coverage.json): `f0d29aa82480aeddd2c07936efbfb9a7cd927b5e`, the batch 14 candidate that passed the observer (#410). The inputs the checker tracks for this stop are the same there as on `main` at `1e5b8d3`, apart from this report (#542).
