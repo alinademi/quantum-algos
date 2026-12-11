@@ -14,7 +14,7 @@ import { guess } from '../../lib/sims/simon.ts';
 
 <Depth level="kid">
 
-Imagine a lock box with many numbered doors. Every door has exactly one partner, and the label inside both partners is identical. The same secret rule pairs every door: flip the bits where a hidden mask has a 1. You could open doors until you happen to find a pair, but finding a matching pair by random tries takes about the square root of the number of doors for a fixed chance of success. The quantum approach uses about as many questions as the number of bits in a door number. A quantum experiment does not usually hand you the mask in one try. It gives you a clue about which bit combinations fit the mask. Gather several independent clues and the secret becomes clear. In the lab, compare allowed outputs. Some clues repeat or say nothing. You need enough different clues, not just enough tries.
+Imagine a lock box with many numbered doors. Every door has exactly one partner, and both partners hold the same label. One secret rule pairs every door: flip the bits where a hidden mask has a 1. Opening doors at random until you find a matching pair takes about the square root of the number of doors. The quantum way uses about as many questions as there are bits in a door number. Each question gives a clue about which bit combinations fit the mask, not the mask itself. Some clues repeat or say nothing; gather enough different clues and the secret becomes clear. This clue idea later grew into Shor's method for factoring. The picture breaks because the quantum question does not open doors one at a time: it acts on all door numbers together as one wave, and each reading gives only one clue.
 
 </Depth>
 
