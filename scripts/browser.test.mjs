@@ -408,6 +408,18 @@ for (const colorScheme of ['light', 'dark']) for (const [route, level] of enlarg
   await checkAxe(page, `enlarged text 320 ${colorScheme} ${level} ${route}`);
 }, { colorScheme }));
 
+// At default text the magic-square sheets fit their scroll boxes: no scrolling, no keyboard stop (#549).
+for (const width of [320, 390, 1280]) test(`default text magic-square sheets do not scroll ${width}px`, { timeout: 180_000 }, () => visit(width, '/learn/contextuality/', async page => {
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+  const boxes = await page.locator('qce-magic-square .sheets .lesson-table-scroll').evaluateAll(list => list.map(el => ({ scroll: el.scrollWidth, client: el.clientWidth, table: el.querySelector('table').getBoundingClientRect().width, tab: el.hasAttribute('tabindex') })));
+  assert.equal(boxes.length, 2, 'Two answer sheets');
+  for (const box of boxes) {
+    assert(box.scroll <= box.client && box.table <= box.client + 0.5 && !box.tab, `Sheet scrolls at default text: ${JSON.stringify(box)}`);
+  }
+  assert.equal(await page.locator('main .lesson-table-scroll[tabindex]').count(), 0, 'No table scroll stops at default text');
+  await checkLayout(page);
+}));
+
 // Short values (readouts, counts, tool labels, table headers) must not split mid-token at default text size.
 // Cases are pages where a body-wide overflow-wrap: anywhere once split them.
 const atomic = '.tool output, .tool .val, .tool label, .doto, .count, main th';
