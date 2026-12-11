@@ -2,7 +2,7 @@
 
 **Historical ideas only.** This is the initial design brainstorm, not a guideline, current product specification, acceptance checklist or instruction source. Some proposals were rejected or changed. Follow [AGENTS.md](../AGENTS.md), [PRODUCT.md](../PRODUCT.md) and [the curriculum](curriculum.md); GitHub Issues track current work. Proposed licenses here are not granted licenses.
 
-Site: **Quantum Computing Era**.
+Site: **Quantum Computing Central**.
 Goal: quantum computing courses, A to Z. Teach by doing, not reading.
 Audience: curious beginner to dev.
 
