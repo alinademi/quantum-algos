@@ -4,7 +4,7 @@
 Usage:
   python3 scripts/check-ref.py 10.1103/RevModPhys.87.307 arXiv:quant-ph/9508027 ...
       Prints one line per id: OK or MISSING, then year, authors, title and venue.
-  python3 scripts/check-ref.py docs/references.md [--links]
+  python3 scripts/check-ref.py docs/references.md [--links] [--json results.json]
       Checks registered DOI/arXiv metadata online (titles and DOI publication years).
       A real id that points to the wrong paper fails. This is not an offline check.
       Checks every Learn more pick: known key, a Part, a link that opens at the topic
@@ -14,14 +14,17 @@ Usage:
       --links opens every nonblank Sources URL, reader pick and external lesson link.
       Rejects obvious access/error pages and conflicting explicit identifiers, checks
       anchors and PDF pages, and requests the full PDF for arXiv abstract links.
-      Image-only pages require pdftoppm and tesseract for OCR. These mechanical checks
+      Image-only pages require pdftoppm and tesseract for OCR. Progress goes to stderr.
+      Metadata lookups run beside the link replay. --json writes every problem (row,
+      link, reason) as JSON; with --links the default is check-ref-links.json in the
+      system temp folder. These mechanical checks
       do NOT certify free access, source authenticity, relevance or scientific support.
       Actual logged-out body and exact location verification remain required.
       Exits 1 on problems.
 
 DOIs are checked with Crossref, arXiv ids with the arXiv API.
 """
-import difflib, gzip, html, http.client, io, ipaddress, json, re, socket, ssl, sys, time, urllib.error, urllib.parse, xml.etree.ElementTree as ET, zlib
+import difflib, gzip, html, http.client, io, ipaddress, json, re, socket, ssl, sys, threading, time, urllib.error, urllib.parse, xml.etree.ElementTree as ET, zlib
 from email.utils import parsedate_to_datetime
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -37,6 +40,12 @@ MAX_TRIES = 5
 MAX_RETRY_DELAY = 8
 MAX_WIRE_BYTES = 32 * 1024 * 1024
 MAX_DECODED_BYTES = 64 * 1024 * 1024
+START = time.monotonic()
+
+
+def progress(message):
+    # Flushed to stderr: a long replay shows life; stdout keeps the result list.
+    print(f'[{time.monotonic() - START:5.0f}s] {message}', file=sys.stderr, flush=True)
 
 
 def safe_url(link):
@@ -711,46 +720,94 @@ def check_link_body(p, body):
     return None
 
 
-def check_links(picks):
+def check_links(picks, records=None):
     groups, problems = {}, []
+    def failure(i, p, problem):
+        where = p.get('where') or f"{p['stop']} > {p['key']}"
+        return i, f'{where}: {problem}', {'row': where, 'link': p['link'], 'phase': 'links', 'reason': problem}
     for i, p in enumerate(picks):
         problem = external_link_problem(p['link'], catalogue=p.get('catalogue', False))
         if not problem:
             problem = source_id_problem(p['link'], p.get('source', {}))
         if problem:
-            where = p.get('where') or f"{p['stop']} > {p['key']}"
-            problems.append((i, f'{where}: {problem}'))
+            problems.append(failure(i, p, problem))
         else:
             groups.setdefault(p['link'].split('#')[0], []).append((i, p))
             if fulltext := arxiv_pdf_url(p['link']):
                 groups.setdefault(fulltext, []).append((i, {'link': fulltext, 'part': '', 'fulltext': True,
                     'where': (p.get('where') or f"{p['stop']} > {p['key']}") + ' (full text)'}))
 
+    done, failed, lock = [0], [len(problems)], threading.Lock()
     def check_group(base):
         try:
             body = get(base)
         except Exception as e:
             body = e
         # Return only diagnostics, not bodies. At most four bodies are retained.
-        return [(i, problem) for i, p in groups[base] if (problem := check_link_body(p, body))]
+        errors = []
+        for i, p in groups[base]:
+            if problem := check_link_body(p, body):
+                where = p.get('where') or f"{p['stop']} > {p['key']}"
+                errors.append(failure(i, p, problem.removeprefix(where + ': ')))
+        with lock:
+            done[0] += 1
+            failed[0] += len(errors)
+            if done[0] % 100 == 0 or done[0] == len(groups):
+                progress(f'link URLs {done[0]}/{len(groups)}, {failed[0]} link problems so far')
+        return errors
 
     with ThreadPoolExecutor(4) as pool:
         for errors in pool.map(check_group, groups):
             problems.extend(errors)
-    return [problem for _, problem in sorted(problems)]
+    problems.sort(key=lambda x: x[:2])
+    if records is not None:
+        records.extend(record for _, _, record in problems)
+    return [problem for _, problem, _ in problems]
 
 
-def check_file(path, open_links=False, offline=False):
+def check_file(path, open_links=False, offline=False, results=None):
     if offline and open_links:
         raise ValueError('--offline cannot be combined with --links')
     md = Path(path).read_text(encoding="utf-8")
     rows = table(md, 'Sources')
     dois = [r['doi'] for r in rows if r['doi'] != '-']
+    ids = [bare(r['arxiv']) for r in rows if r['arxiv'] != '-']
     def safe(d):
         try: return d, doi(d)
         except Exception as e: return d, e
-    found = {} if offline else dict(map(safe, dois))
-    ax = {} if offline else arxiv([bare(r['arxiv']) for r in rows if r['arxiv'] != '-'])
+    def lookup_dois():
+        found = {}
+        for n, d in enumerate(dois, 1):
+            found.update([safe(d)])  # doi() keeps Crossref to one paced request at a time
+            if n % 100 == 0 or n == len(dois):
+                progress(f'DOI lookups {n}/{len(dois)}')
+        return found
+    def lookup_arxiv():
+        found = arxiv(ids)
+        progress(f'arXiv lookups done: {len(ids)} ids, {len(found)} found')
+        return found
+    source_by_key = {r['key']: r for r in rows}
+    external, blanks = registry_links(rows)
+    structure = check_picks(md, set(source_by_key), False, path, source_by_key, external)
+    root = Path(path).resolve().parent.parent
+    try:
+        links = lesson_link_rows(root)
+        structure += check_lesson_links(root, links, False, external)
+        structure += check_inline_arxiv_sources(links, rows)
+    except (OSError, subprocess.CalledProcessError, ValueError) as e:
+        structure.append(f'lesson links could not be checked: {getattr(e, "stderr", None) or e}')
+        links = []
+    # Metadata APIs and link bodies are different hosts: run the paced
+    # metadata lookups beside the link replay, not before it (#548).
+    link_records, link_problems = [], []
+    with ThreadPoolExecutor(2) as pool:
+        found = pool.submit(lookup_dois) if not offline else None
+        ax = pool.submit(lookup_arxiv) if not offline else None
+        if open_links:
+            progress(f'{len(external)} external URL uses to open; metadata lookups run alongside')
+            link_problems = check_links(external, link_records)
+        found = found.result() if found else {}
+        ax = ax.result() if ax else {}
     problems = []
     for r in rows:
         k, title = r['key'], r['title'].replace('\\|', '|')
@@ -765,25 +822,24 @@ def check_file(path, open_links=False, offline=False):
             if kind == 'DOI' and rec['year'] not in ('None', r['year']): problems.append(f'{k}: DOI year is {rec["year"]}, row says {r["year"]}')
         if '\ufffd' in ''.join(r.values()): problems.append(f'{k}: broken character (\ufffd), fix the text by hand')
         if r['doi'] == '-' and r['arxiv'] == '-' and r.get('url', '-') == '-': problems.append(f'{k}: no DOI, arXiv id or URL')
-    source_by_key = {r['key']: r for r in rows}
-    external, blanks = registry_links(rows)
-    problems += check_picks(md, set(source_by_key), False, path, source_by_key, external)
-    root = Path(path).resolve().parent.parent
-    try:
-        links = lesson_link_rows(root)
-        problems += check_lesson_links(root, links, False, external)
-        problems += check_inline_arxiv_sources(links, rows)
-    except (OSError, subprocess.CalledProcessError, ValueError) as e:
-        problems.append(f'lesson links could not be checked: {getattr(e, "stderr", None) or e}')
-        links = []
+    metadata = problems
+    problems = metadata + structure + link_problems
     if open_links:
-        problems += check_links(external)
         print(f'{len(rows) - blanks} Sources URL rows, {blanks} Sources rows without a catalogue URL; '
               f'{len(external)} external URL uses submitted for mechanical checking.')
         print('Manual logged-out body, provenance, exact location and claim verification still required.')
     if offline:
         print('Offline structure only; online metadata and source bodies not checked.')
     print(*problems, f'{len(rows)} sources, {len(links)} lesson links, {len(problems)} problems', sep='\n')
+    if results:
+        split = lambda phase, text: dict(zip(('row', 'reason'), text.partition(': ')[::2]), link=None, phase=phase)
+        Path(results).write_text(json.dumps({
+            'ok': not problems, 'sources': len(rows), 'lesson_links': len(links),
+            'external_uses': len(external), 'problems': len(problems),
+            'elapsed_seconds': round(time.monotonic() - START, 1),
+            'results': [split('metadata', p) for p in metadata] + [split('structure', p) for p in structure] + link_records,
+        }, indent=1) + '\n')
+        progress(f'results written to {results}')
     return not problems
 
 if __name__ == '__main__':
@@ -792,7 +848,16 @@ if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1].endswith('.md'):
         if '--offline' in sys.argv and '--links' in sys.argv:
             sys.exit('--offline cannot be combined with --links')
-        sys.exit(0 if check_file(sys.argv[1], '--links' in sys.argv, '--offline' in sys.argv) else 1)
+        results = None
+        if '--json' in sys.argv:
+            at = sys.argv.index('--json') + 1
+            if at >= len(sys.argv) or sys.argv[at].startswith('--'):
+                sys.exit('--json needs a file path')
+            results = sys.argv[at]
+        elif '--links' in sys.argv:
+            import tempfile
+            results = str(Path(tempfile.gettempdir()) / 'check-ref-links.json')
+        sys.exit(0 if check_file(sys.argv[1], '--links' in sys.argv, '--offline' in sys.argv, results) else 1)
 
     for ref in sys.argv[1:]:
         try:

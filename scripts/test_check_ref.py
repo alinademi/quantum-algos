@@ -252,6 +252,66 @@ class CrossrefLimits(unittest.TestCase):
         self.assertGreaterEqual(min(b - a for a, b in zip(starts, starts[1:])), 0.199)
 
 
+class FullReplayFinishes(unittest.TestCase):
+    """#548: the full --links replay must not wait for all metadata before opening links."""
+    MD = """# References
+
+## Sources
+| key | title | year | doi | arxiv | url | level |
+|---|---|---|---|---|---|---|
+""" + ''.join(f'| k{i} | T{i} | 2020 | 10.1/{i} | - | https://example.org/good{i} | Research |\n' for i in range(3)) + \
+        '| bad | Bad | 2020 | - | - | https://example.org/bad | Research |\n\n## Learn more\n| stop | key | part | link |\n|---|---|---|---|\n'
+
+    def run_replay(self, results=None):
+        lock, events = threading.Lock(), []
+        def get(url):
+            with lock: events.append(('start', url, time.monotonic()))
+            time.sleep(0.15 if 'crossref' in url else 0.01)
+            with lock: events.append(('end', url, time.monotonic()))
+            if 'crossref' in url:
+                n = url[-1:].encode()
+                return b'{"message":{"DOI":"10.1/%s","title":["T%s"],"issued":{"date-parts":[[2020]]}}}' % (n, n)
+            return b'<title>Access denied</title>' if url.endswith('/bad') else b'<h1>Topic</h1><p>Text</p>'
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / 'docs').mkdir()
+            (Path(d) / 'docs/curriculum.md').write_text('# Curriculum\n')
+            path = Path(d) / 'docs/references.md'
+            path.write_text(self.MD)
+            out, err = io.StringIO(), io.StringIO()
+            with patch.object(refs, 'get', side_effect=get), patch.object(refs, 'lesson_link_rows', return_value=[]), \
+                    patch('sys.stdout', out), patch('sys.stderr', err):
+                ok = refs.check_file(str(path), True, **({'results': results} if results else {}))
+        return ok, events, out.getvalue(), err.getvalue()
+
+    def test_links_open_while_doi_lookups_run(self):
+        # Given three slow Crossref lookups and four registry links
+        ok, events, out, _ = self.run_replay()
+        # Then a link body is fetched before the last DOI lookup ends,
+        # Crossref still sees one request at a time, and the same failure is reported
+        last_doi_end = max(t for kind, url, t in events if kind == 'end' and 'crossref' in url)
+        first_link_start = min(t for kind, url, t in events if kind == 'start' and 'example.org' in url)
+        self.assertLess(first_link_start, last_doi_end)
+        active = peak = 0
+        for kind, url, _ in sorted((e for e in events if 'crossref' in e[1]), key=lambda e: e[2]):
+            active += 1 if kind == 'start' else -1
+            peak = max(peak, active)
+        self.assertEqual(peak, 1)
+        self.assertFalse(ok)
+        self.assertIn('Sources > bad: possible access wall or error page (HTTP 200)', out)
+        self.assertIn('1 problems', out)
+
+    def test_progress_and_machine_readable_results(self):
+        with tempfile.TemporaryDirectory() as d:
+            results = Path(d, 'results.json')
+            ok, _, _, err = self.run_replay(str(results))
+            data = refs.json.loads(results.read_text())
+        self.assertIn('DOI lookups 3/3', err)
+        self.assertIn('link URLs 4/4', err)
+        self.assertEqual((data['sources'], data['problems'], data['ok']), (4, 1, False))
+        self.assertEqual(data['results'], [{'row': 'Sources > bad', 'link': 'https://example.org/bad',
+                                            'phase': 'links', 'reason': 'possible access wall or error page (HTTP 200)'}])
+
+
 class OfflineReferenceChecks(unittest.TestCase):
     def test_offline_never_fetches_metadata_or_bodies_but_checks_link_rules(self):
         with tempfile.TemporaryDirectory() as d:
