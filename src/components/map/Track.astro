@@ -11,7 +11,7 @@ const line = lines[index];
     {line.stops.map(get).map((s) => {
       const other = s.lines.filter((j) => j !== index).map((j) => lines[j].name);
       return (
-        <li class:list={{ x: other.length > 0, open: isOpen(s.id) }} style={`--c: var(--r-${s.region})`} data-q={`${s.name} ${line.name}`.toLowerCase()}>
+        <li class:list={{ x: other.length > 0, open: isOpen(s.id) }} style={`--c: var(--r-${s.region})`} data-stop={s.id} data-q={`${s.name} ${line.name}`.toLowerCase()}>
           <a href={href(s.id)}>{s.name}{!isOpen(s.id) && <small class="unavailable"> (Planned)</small>}</a>
           {other.length > 0 && <small>Also on {other.join(', ')}</small>}
         </li>
