@@ -1,6 +1,6 @@
 ---
 description: "See how EPR steering sits between entanglement and Bell nonlocality, using noisy singlet pairs, and what each threshold assumes about the measurements."
-answer: "Steering means one side, by measuring, can prepare ensembles of the other side's qubit that no local hidden state model explains, while the other side trusts only his own equipment. With projective measurements it sits strictly between entanglement and Bell nonlocality (Wiseman, Jones and Doherty 2007). For a singlet mixed with white noise at weight p, entangled when p > 1/3 and steerable when p > 1/2, for projective measurements or general POVMs (Zhang and Chitambar; Renner, both 2024). The published 2023 bounds for projective measurements certify Bell locality up to about 0.6875 and Bell violation above about 0.6961; for general POVMs it is Bell local at least up to p = 1/2. These bounds do not fix the exact Bell threshold."
+answer: "Steering means one side, by measuring, can prepare ensembles of the other side's qubit that no local hidden state model explains, while the other side trusts only his own equipment. With projective measurements it sits strictly between entanglement and Bell nonlocality (Wiseman, Jones and Doherty 2007). For a singlet mixed with white noise at weight p, entangled when p > 1/3 and steerable when p > 1/2, for projective measurements or general POVMs (Zhang and Chitambar; Renner, both 2024). With projective measurements there is a Bell-local model for p ≤ 0.6874 and a Bell violation for p > 0.69505 by a November 2026 preprint (not yet peer reviewed; the published bound is p above about 0.6961); for general POVMs it is Bell local at least up to p = 1/2. The exact Bell threshold is not known."
 myth:
   claim: "Every entangled state violates a Bell inequality."
   truth: "Not so. A singlet with probability 0.6 and white noise otherwise is entangled, yet a local hidden variable model reproduces every projective-measurement Bell test on it. Pure bipartite entangled states violate a Bell inequality; mixed states can be entangled yet have a local model for every such test."
@@ -64,12 +64,13 @@ $$
 | Property | Condition on p | Source |
 |---|---|---|
 | Entangled | p > 1/3 (smallest eigenvalue of ρ^Γ is (1 − 3p)/4) | Peres and Horodecki criteria; Werner 1989 |
-| Steerable using projective measurements | p > 1/2 (an LHS model exists for p ≤ 1/2) | Wiseman et al. 2007; Werner 1989 |
+| Steerable | p > 1/2 (an LHS model exists for p ≤ 1/2) | Wiseman et al. 2007; Werner 1989 |
 | CHSH violated | p > 1/√2 ≈ 0.7071 | Horodecki et al. 1995 |
-| Bell local model for all projective measurements | known for p up to about 0.6875 | Designolle et al. 2023, Table I (earlier: 0.6829 Hirsch et al. 2017) |
-| Bell violation | known for p above about 0.6961 | Designolle et al. 2023, Table I (earlier: 0.6964 Diviánszky et al. 2017) |
+| Bell local | p ≤ 0.6874 (sufficient) | [2023, Eq. 4](https://arxiv.org/abs/2302.04721v4) |
+| Bell violation | p above about 0.6961 (sufficient) | [2026, Table II(b)](https://arxiv.org/abs/2409.03739v4) |
+| Bell violation, preprint | p > 0.69505 (sufficient if the preprint holds; not peer reviewed) | [2026 preprint, Table 4](https://arxiv.org/abs/2611.22893v1) |
 
-The exact projective Bell threshold equals 1/K_G(3), where K_G(3) is the Grothendieck constant of order 3 (Acín, Gisin and Toner 2006). The 2023 work gave rounded bounds of about 1.4367 and 1.4546 on K_G(3), hence a threshold between about 0.6875 and 0.6961. The lab deliberately uses those published bounds, not exact endpoints or necessarily the sharpest later estimates. The interval between them is not decided by those bounds. Later tighter bounds exist ([Designolle, Vértesi and Pokutta 2026](https://arxiv.org/abs/2409.03739)); the exact threshold is not determined by these results.
+The exact projective Bell threshold equals 1/K_G(3), where K_G(3) is the Grothendieck constant of order 3 (Acín, Gisin and Toner 2006). Historically, Designolle et al. 2023 reported about 0.6875 and 0.6961; they are rounded endpoints, not exact cutoffs. The local cutoff is rounded down from 0.687458…. The peer-reviewed [Designolle et al. 2026, Table II(b)](https://arxiv.org/abs/2409.03739v4) reports the lower bound on K_G(3) of about 1.43670. The November 2026 preprint (Márton et al.) gives a stronger bound: its integer Bell matrix and rational 3-vector witness give K_G(3) > 1.438746 if the preprint's exact classical bound L = 320 975 385 holds (preprint, not peer reviewed; we reran the authors' search and checked the vector witness with exact arithmetic), implying the preprint cutoff above. The exact projective Bell threshold remains open. The peer-reviewed bounds leave 0.6874 to about 0.6961 open; the preprint would narrow this to 0.69505. The lab uses conservative cutoffs, not an exact threshold.
 
 For CHSH alone, the maximum over nontrivial spin axes is 2√2 p; the maximum over all local binary measurements, including fixed answers, is max(2, 2√2 p), by the [Tsirelson bound lesson](/learn/tsirelson/). This leaves the violation threshold unchanged.
 
@@ -77,7 +78,7 @@ For CHSH alone, the maximum over nontrivial spin axes is 2√2 p; the maximum ov
 
 </Depth>
 
-<Lab title="Where does a noisy pair sit?" intro="Pick the singlet weight p and how many axes Alice measures. Read entanglement, a steering test with Bob's outcomes reversed, and spin-axis CHSH side by side, next to the published steering line at p = 1/2." model="Math calculation" notShown="Nontrivial projective spin-axis measurements only: no fixed-answer strategies, no general POVMs, no sequences of measurements, no shots. The p above 1/2 rule for all projective measurements and the two rounded 2023 Bell bounds are published results, not calculated here. The steering test is one sufficient test.">
+<Lab title="Where does a noisy pair sit?" intro="Pick the singlet weight p and how many axes Alice measures. Read entanglement, a steering test with Bob's outcomes reversed, and spin-axis CHSH side by side, next to the published steering line at p = 1/2." model="Math calculation" notShown="Nontrivial projective spin-axis measurements only: no fixed-answer strategies, no general POVMs, no sequences of measurements, no shots. The p above 1/2 rule for all projective measurements and the Bell cutoffs are conservative bounds from published work (local through 0.6874, violation above about 0.6961) and a 2026 preprint (violation above 0.69505, not peer reviewed), not calculated by the lab. The steering test is one sufficient test.">
   <Guess {...guess} />
   <MathLab id="steering" lab={mathLab} />
 </Lab>
