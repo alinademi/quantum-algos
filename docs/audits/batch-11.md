@@ -859,3 +859,33 @@ Pauli separation proof without invoking source theorem. Let d=2^n, P Hermitian P
 Adaptive lower bound: consider ρ_0=I/d, ρ_P=(I+aP)/d with a=1/2, P≠I uniformly over d²−1 choices. All nonidentity expectations vanish except designated P, which equals a. Any simultaneous estimator at error<a/2 and success≥2/3 distinguishes each ρ_P from ρ_0 via threshold a/2. For chosen POVM at a fixed history, p_0(b)=TrE_b/d; p_P(b)=p_0(b)(1+a u_bP), u_bP=Tr(E_bP)/TrE_b∈[-1,1]. For |z|≤1/2, −ln(1+z)≤−z+2z² so KL(p_0||p_P)≤2a²∑p_0(b)u² since ∑p_0u=0. Pauli trace orthogonality implies Σ_nonidentity u²=d Tr(E_b²)/(TrE_b)²−1≤d−1. Averaging KL over P gives ≤2a²/(d+1). Chain rule for adaptive transcript sums conditional divergences over null histories, independent of chosen P. Distinguishability gives TV≥1/3, Pinsker gives divergence≥2/9 for each, so N≥(d+1)/(9a²)=Ω(2^n). Nonidentity uniform average squared error of zero prediction =Σ_{P≠I} μ²/(d²−1)=(d Trρ²−1)/(d²−1)≤(d−1)/(d²−1)=1/(d+1). This is a separate directly proved average-input example; it says nothing against the worst-case guarantee.
 
 Scientific dependency conventions: proofs use finite-dimensional spectral theorem, Born rule, independent draws, Hoeffding/Chebyshev concentration, norm inequalities, KL chain rule and Pinsker, standard phase estimation and reflection primitives; no claim to prove foundations or unproved conjectures. All four curriculum Scopes are substantively covered after identified wording, source, worked-example and test corrections, conditional on implementing and verifying them. No lesson PASS from this document alone; browser/manual accessibility and build/review are separately checked by parent. Specialized unrequired resource count remains unresolved in published source, removed from taught claims rather than relabeled PROVEN.
+
+## Independent review, part 1 of 2 (#465), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `db6961e`, not the commits pinned above.
+
+Stops: dqi, sdp-solvers, variational, ansatz, parameter-shift, vqe, adapt-vqe, vqd, imaginary-time, subspace-methods.
+
+- Read every level, myth and answer of the 10 current lessons, checked the kid and student levels against each Scope, and rechecked each worked value and argument: the DQI toy weights 1 + αf(x) = −2, 2, 2, 2 at b = 111, α = 1, and 1.75 against 0.75 at b = 000, α = 0.25; the SDP optimum p = c = 0.25; one gradient step from θ = 1 at rate 0.5 to about 1.421 with energy cos θ falling from about 0.540 to 0.150, and zero derivative at θ = 0; the Bell target reached at 90° with CNOT and never without it; the shifted values −1 and +1 at 90° giving derivative −1; a sin θ + b cos θ = −√2 at a = b = 1, θ = 225°; ADAPT choosing Y at g = 1 with energy −√2 and stalling at g = 0; the VQD costs −1 + β and +1 with the tie at β = 2, and the SSVQE scores −1 and +1 for weights 2 and 1; the excited weight 1/(1 + e²) ≈ 0.119 at p = ½, τ = 1; the 30° trial energy 2 · (½)² = 0.5 with Ritz energies 0.5 and 1.
+- Found gaps, fixed on this branch:
+  - P3, all 10 kid levels: none said explicitly where its picture breaks, and vqe had no everyday picture. Each now has one sentence (vqe a valley picture with its break), within the 150-word limit; vqd and subspace-methods shorten one sentence each to make room.
+- Fable observer suggested two clearer break sentences; applied: sdp-solvers now says "a quantum mixture needs a whole table of numbers, not one amount per ingredient", and vqd "a trial can blend floors".
+- All 10 Guess answers match their questions.
+- After the fixes: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; every built page shows its new sentence. No em dashes in the 10 lessons.
+- Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.
+
+## Independent review, part 2 of 2 (#466), 2026-12-05
+
+Reviewer: Claude. Observer: Fable sub-agent. Reviewed against `main` at `db6961e`, not the commits pinned above.
+
+Stops: barren-plateaus, data-encoding, quantum-kernels, qnn, quantum-generative, qpca, recommendation, tda, classical-shadows, quantum-data-advantage.
+
+- Read every level, myth and answer of the 10 current lessons, checked the kid and student levels against each Scope, and rechecked each worked value and argument: the global derivative variance 2⁻ⁿ (1/16 at n = 4) against ½ for a local Z; (1, 1) giving 11 in basis encoding and ½, ½ in one-qubit amplitude encoding; K = cos²((x − y)/2) with helper-zero chance (1 + K)/2, ½ at angles 0 and 180°; P(q1 = 1) = (1 − cos x cos θ)/2, ½ at x = 90°; P(11) = sin²(θ/2) = ¼ at 60°; eigenphases ¼ and ¾ resolved exactly by two bits at p = ¼; scores 1, 0, 1, 1 for user (1, 0) with chances ⅓ each; the unfilled triangle's zero-mode fraction ⅓ and Betti numbers 1 and 0 before and after filling; the shadow estimator mean ⅓ · 3 = 1 for Z on |0⟩; purity ½ and antisymmetric probability ¼ at p = ½.
+- Found gaps, fixed on this branch:
+  - P3, all 10 kid levels: none said explicitly where its picture breaks. Each now has one sentence saying so, within the 150-word limit; data-encoding's is limited to angle and amplitude encoding, since basis-encoded bits can be read back.
+- Fable observer found two of this review's new sentences too absolute; fixed on this branch:
+  - P3 `quantum-data-advantage.mdx:17` (kid): "cannot be copied or looked at without changing it" now reads "an unknown quantum state cannot be copied, and measuring it usually changes it."
+  - P3 `data-encoding.mdx:16` (kid): "you cannot read the numbers back out" now reads "one measurement cannot read the numbers back out; it shows only one result."
+- All 10 Guess answers match their questions.
+- After the fixes: `npm test` 3,269 passed, 0 failed; `npx astro build` 345 pages; every built page shows its new sentence. No em dashes in the 10 lessons.
+- Verdict: PASS for the scoped science of these 10 stops after the fixes. Not rechecked: browser, manual accessibility and reader links; their status is as recorded above.

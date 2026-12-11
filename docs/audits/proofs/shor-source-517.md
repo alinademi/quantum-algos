@@ -1,0 +1,5 @@
+# #517 dated source follow-up (2026-12-06 UTC)
+
+Current main fc4ef7e2987f2c49c44f43202b7465c601b72e53 already has the corrected pick at docs/references.md:2127. Prior defect at the original pin :2119 is FIXED in current main; no duplicate registry edit. The original pinned ledger #94 remains intact.
+
+Source: Peter W. Shor, Scheme for reducing decoherence in quantum computer memory, Phys. Rev. A 52 R2493 (1995), 10.1103/PhysRevA.52.R2493. Free University of Miami hosted publisher scan, https://www.cs.miami.edu/home/burt/learning/Csc670.052/pR2493_1.pdf#page=2 . Direct HTTP 200, SHA256 7a4007aa1290fea550f8c79f3a0fcd8afd6145efa64c4246212726867cc1463d. Publisher copyright; no redistribution rights assumed. OCR scanned pages 2 and 3: PDF p.2 printed R2494 section III ENCODING and Eq.3.1 gives the two nine-qubit states and explains that directly measuring the triplets loses a superposition; p.3 equations 3.2-3.4 give the environment/error decomposition and readout logic. The new pick opens at the actual encoding, not introductory first page. No mathematical lesson change. No live replay or accessibility checks.
