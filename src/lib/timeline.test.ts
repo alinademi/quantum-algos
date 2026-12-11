@@ -48,6 +48,9 @@ test('Given events out of order, when checked, then the order rule fails', () =>
   assert.equal(problems([{ ...good, month: 3 }, { ...good, month: 5 }], keys, ids).length, 0);
 });
 
-test('Given each event, when its sources are read, then one source row carries the event year', () => {
-  for (const e of events) assert(e.sources.some((s) => Number(reg.get(s)!.year) === e.year), `${e.title}: no source with year ${e.year}`);
+test('Given each event, when its sources are read, then a source row has the event year, or the line names its journal-version year', () => {
+  for (const e of events) {
+    const years = e.sources.map((s) => reg.get(s)!.year);
+    assert(years.some((y) => Number(y) === e.year || (Number(y) > e.year && e.line.includes(`journal version ${y}`) || e.line.includes(`Journal version ${y}`))), `${e.title}: no source with year ${e.year}`);
+  }
 });
