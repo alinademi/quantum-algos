@@ -76,7 +76,7 @@ Base: `main` at `28fde4af7bed548eccb8465dd353f9dc0f5ca255`, merged into this bra
 | aaronson-2018-qclec (pick) | https://www.scottaaronson.com/qclec.pdf | PDF served 2026-12-11 | 200, 7190602 | `81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f` | Lecture 9 heading | §9.1 Superdense Coding PDF p. 66 |
 | werner-2001-schemes (lesson link) | https://arxiv.org/pdf/quant-ph/0003070 (abs page also 200) | arXiv v1 | 200, 189739 | `59e1f5353f558718107b2101f254273d2e81af8aae372bb8a9eadb78d083508f` | Title "All Teleportation and Dense Coding Schemes" PDF p. 1 | Theorem 1 PDF p. 5 |
 | bennett-2002-ea-capacity (lesson link) | https://arxiv.org/pdf/quant-ph/0106052 (abs page also 200) | arXiv v2 | 200, 420971 | `2805e6c246f9d7ca17292f1b877b3c1e0d137a46a017210862e3dfd22aec0757` | Title on abs page | Table 1 PDF p. 3; Theorem 1 and N = I discussion PDF p. 8 |
-| bennett-1992-superdense (credit only) | none (paid) | — | — | — | — | Recorded gap, see above |
+| bennett-1992-superdense (credit only) | none (paid) | n/a | n/a | n/a | n/a | Recorded gap, see above |
 
 **Checks on this candidate.** `python3 scripts/check-ref.py docs/references.md --offline`: 929 sources, 1733 lesson links, 0 problems. `python3 -B scripts/check_audit_evidence.py`: exit 0. `node --test src/lib/sims/superdense.test.ts`: 9/9 pass. Lesson, sim and tests are byte-identical to `main` `28fde4af`, so no new build or browser run here; #501 and #504 recorded their own candidate checks.
 
