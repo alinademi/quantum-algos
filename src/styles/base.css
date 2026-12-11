@@ -41,6 +41,8 @@ math[display="block"] { padding-block: var(--s2); font-size: 1.2em }
 .tool input[type="range"] { min-width: 0; width: 100%; height: 2.75rem; accent-color: var(--signal); cursor: pointer }
 .tool label { font-weight: 600 }
 .tool output { font: 500 1rem var(--mono) }
+/* Long text wraps anywhere (body); short values, labels and table headers stay whole. */
+.tool output, .tool .val, .tool label, .doto, main th { overflow-wrap: normal }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important }
