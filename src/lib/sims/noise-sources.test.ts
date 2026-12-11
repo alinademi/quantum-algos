@@ -76,3 +76,19 @@ test('lab rows match, errors on unlisted input, guess matches the sim', () => {
   assert.equal(guess.choices[guess.answer], 'Raises it a lot');
   assert.ok(phaseVariance(10, 1, true) < phaseVariance(10, 1, false) / 10);
 });
+
+// #508. Given the lesson's residual-photon dephasing formula (Krantz Eq. 51),
+// when a reader meets it, then nbar, kappa and chi are defined first and the
+// formula is stated only for nbar << 1 to first order, which is what the proof
+// ledger derives (docs/audits/proofs/batch-19-noise.md); the old undefined,
+// unqualified sentence must not return.
+test('thermal-photon dephasing formula defines its symbols and its low-occupation scope', async () => {
+  const { readFileSync } = await import('node:fs');
+  const text = readFileSync(new URL('../../content/stops/noise-sources.mdx', import.meta.url), 'utf8');
+  const at = text.indexOf(String.raw`\Gamma_\phi=\eta\,(4\chi^2/\kappa)\,\bar n`);
+  assert.ok(at > 0, 'formula present');
+  const before = text.slice(Math.max(0, at - 500), at);
+  for (const s of [String.raw`$\bar n$ be their mean number`, String.raw`$\kappa$ the resonator energy decay rate`, String.raw`$\chi$ the dispersive shift`, String.raw`$2\chi$ per photon`, String.raw`$\bar n\ll1$`, 'to first order in'])
+    assert.ok(before.includes(s), 'missing before formula: ' + s);
+  assert.ok(!text.includes(String.raw`Residual resonator photons give $\Gamma_\phi`), 'old unqualified sentence');
+});
