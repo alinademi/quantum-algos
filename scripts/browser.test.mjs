@@ -13,7 +13,7 @@ const widths = [320, 390, 768, 1280];
 const levels = ['kid', 'student', 'engineer'];
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const routes = ['/', '/map/', '/words/', '/blog/', '/blog/why-learn-quantum-now/'];
-const lessons = ['binary', 'cnot', 'hadamard', 'measurement'];
+const lessons = ['binary', 'cnot', 'hadamard', 'measurement', 'private-capacity'];
 let preview, browser, origin;
 
 before(async () => {
@@ -181,7 +181,42 @@ async function measurementLab(page) {
   await tool.getByRole('button', { name: 'Clear', exact: true }).press('Enter');
   assert.equal(await tool.locator('[data-m]').innerText(), '0 of 0');
 }
-const labChecks = { binary: mathLab, cnot: gateLab, hadamard: hadamardLab, measurement: measurementLab };
+async function privateCapacityLab(page) {
+  // #481: a pulse can carry several independent optical modes, each a use.
+  const kid = await page.locator('[data-depth="kid"]').textContent();
+  assert.match(kid, /two independent light modes/);
+  assert.doesNotMatch(kid, /each sent pulse/);
+  const engineer = await page.locator('[data-depth="engineer"]').innerText();
+  assert.match(engineer, /bits per optical mode \(channel use\)/);
+  assert.match(engineer, /vacuum environment/);
+  assert.match(engineer, /unlimited authenticated public discussion/);
+  assert.match(engineer, /no energy constraint/);
+  const guess = page.locator('qce-guess');
+  for (const [choice, verdict] of [['3/4 bit/use', /^Not quite\./], ['1/2 bit/use', /^Right\./]]) {
+    await guess.getByRole('radio', { name: choice, exact: true }).focus();
+    await page.keyboard.press('Space');
+    await guess.getByRole('button', { name: 'Check my guess' }).press('Enter');
+    assert.match(await guess.getByRole('status').innerText(), verdict);
+  }
+  const lab = page.locator('qce-math-lab');
+  await page.waitForFunction(() => customElements.get('qce-math-lab'));
+  const input = lab.getByRole('combobox', { name: 'Erasure probability' });
+  for (const [i, e] of [0, .25, .5, .75, 1].entries()) {
+    await input.focus();
+    await page.keyboard.press('Home');
+    for (let j = 0; j < i; j++) await page.keyboard.press('ArrowDown');
+    assert.equal(await input.inputValue(), String(e));
+    await lab.getByRole('button', { name: 'Calculate' }).press('Enter');
+    const values = await lab.locator('[data-result] dd').allInnerTexts();
+    // Independently count Bob's and Eve's flagged successful positions.
+    const bob = 1 - e, eve = e, privateRate = Math.max(0, bob - eve);
+    assert.deepEqual(values.slice(1, 8).map(Number), [bob, eve, bob - eve, privateRate, privateRate, bob, bob]);
+    await page.waitForFunction(() => document.querySelector('qce-math-lab [data-announce]').textContent.includes('Unassisted private capacity'));
+  }
+  await lab.getByRole('button', { name: 'Reset' }).press('Enter');
+  assert.equal(await input.inputValue(), '0.25');
+}
+const labChecks = { binary: mathLab, cnot: gateLab, hadamard: hadamardLab, measurement: measurementLab, 'private-capacity': privateCapacityLab };
 
 for (const width of widths) {
   for (const route of routes) test(`${width}px ${route}`, { timeout: 180_000 }, () => visit(width, route, async page => {
