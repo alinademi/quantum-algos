@@ -74,6 +74,7 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | kadowaki-1998-annealing | Kadowaki and Nishimori | 1998 | Quantum annealing in the transverse Ising model | Physical Review E | Paper | Research | 10.1103/PhysRevE.58.5355 | arXiv:cond-mat/9804280 | https://arxiv.org/abs/cond-mat/9804280 | - |
 | munoz-bauza-2025-annealing | Munoz-Bauza and Lidar | 2025 | Scaling Advantage in Approximate Optimization with Quantum Annealing | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.134.160601 | arXiv:2401.07184 | https://arxiv.org/abs/2401.07184 | - |
 | reichardt-2011-reflections | Reichardt | 2011 | Reflections for quantum query algorithms | SODA | Paper | Research | 10.1137/1.9781611973082.44 | arXiv:1005.1601 | https://arxiv.org/abs/1005.1601 | First arXiv version 2010 |
+| reichardt-2004-distillation | Reichardt | 2005 | Quantum Universality from Magic States Distillation Applied to CSS Codes | Quantum Information Processing | Paper | Research | 10.1007/s11128-005-7654-8 | arXiv:quant-ph/0411036 | https://arxiv.org/abs/quant-ph/0411036 | arXiv title: "Improved magic states distillation for quantum universality"; first preprint 4 November 2004 |
 | hoyer-2006-weights | Hoyer, Lee and Spalek | 2006 | Negative weights make adversaries stronger | arXiv | Paper | Research | - | arXiv:quant-ph/0611054 | https://arxiv.org/abs/quant-ph/0611054 | - |
 | childs-2008-universalwalk | Childs | 2008 | Universal computation by quantum walk | arXiv | Paper | Research | - | arXiv:0806.1972 | https://arxiv.org/abs/0806.1972 | - |
 | yamakawa-2022-verifiable | Yamakawa and Zhandry | 2022 | Verifiable Quantum Advantage without Structure | arXiv | Paper | Research | - | arXiv:2204.02063 | https://arxiv.org/abs/2204.02063 | - |
@@ -87,7 +88,7 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | tal-2019-optimal | Tal | 2019 | Towards Optimal Separations between Quantum and Randomized Query Complexities | arXiv | Paper | Research | - | arXiv:1912.12561 | https://arxiv.org/abs/1912.12561 | Audit source for #430 |
 | aharonov-1996-threshold | Aharonov and Ben-Or | 1996 | Fault Tolerant Quantum Computation with Constant Error | arXiv | Paper | Research | - | arXiv:quant-ph/9611025 | https://arxiv.org/abs/quant-ph/9611025 | STOC version 1997 |
 | knill-1997-resilient | Knill, Laflamme and Zurek | 1997 | Resilient Quantum Computation: Error Models and Thresholds | arXiv | Paper | Research | - | arXiv:quant-ph/9702058 | https://arxiv.org/abs/quant-ph/9702058 | Published 1998 |
-| kitaev-1997-computation | Kitaev | 1997 | Quantum computations: algorithms and error correction | Russian Mathematical Surveys | Paper | Research | 10.1070/RM1997v052n06ABEH002155 | - | https://www.mathnet.ru/php/archive.phtml?jrnid=rm&option_lang=eng&paperid=892&wshow=paper | Free English PDF via Math-Net |
+| kitaev-1997-computation | Kitaev | 1997 | Quantum computations: algorithms and error correction | Russian Mathematical Surveys | Paper | Research | 10.1070/RM1997v052n06ABEH002155 | - | https://m.mathnet.ru/php/getFT.phtml?jrnid=rm&option_lang=eng&paperid=892&what=fullteng | Official freely readable English translation (59 pages); Russian original (60 pages), DOI 10.4213/rm892; both downloaded and verified 2026-12-05 |
 | aliferis-2005-threshold | Aliferis, Gottesman and Preskill | 2005 | Quantum accuracy threshold for concatenated distance-3 codes | arXiv | Paper | Research | - | arXiv:quant-ph/0504218 | https://arxiv.org/abs/quant-ph/0504218 | Published 2006 |
 | horodecki-1997-distillability | Horodecki, Horodecki and Horodecki | 1997 | Inseparable Two Spin-1/2 Density Matrices Can Be Distilled to a Singlet Form | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.78.574 | arXiv:quant-ph/9607009 | https://arxiv.org/abs/quant-ph/9607009 | arXiv title: "Distillability of Inseparable Quantum Systems" |
 | aaronson-2004-stabilizer | Aaronson and Gottesman | 2004 | Improved simulation of stabilizer circuits | Physical Review A | Paper | Research | 10.1103/PhysRevA.70.052328 | arXiv:quant-ph/0406196 | - | - |
@@ -402,7 +403,7 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | khabiboulline-2019-telescopes | Khabiboulline et al. | 2019 | Optical Interferometry with Quantum Networks | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.123.070504 | arXiv:1809.01659 | - | - |
 | khatri-2020-principles | Khatri, Lami and Wilde | 2020 | Principles of Quantum Communication Theory: A Modern Approach | arXiv | Textbook (free) | University | - | arXiv:2011.04672 | - | - |
 | killoran-2019-strawberry | Killoran et al. | 2019 | Strawberry Fields: A Software Platform for Photonic Quantum Computing | Quantum | Paper | University | 10.22331/q-2019-03-11-129 | arXiv:1804.03159 | - | - |
-| kim-2023-utility | Kim et al. | 2023 | Evidence for the utility of quantum computing before fault tolerance | Nature | Paper | Research | 10.1038/s41586-023-06096-3 | - | https://pmc.ncbi.nlm.nih.gov/articles/PMC10266970/ | Open full text. |
+| kim-2023-utility | Kim et al. | 2023 | Evidence for the utility of quantum computing before fault tolerance | Nature | Paper | Research | 10.1038/s41586-023-06096-3 | - | https://www.nature.com/articles/s41586-023-06096-3.pdf | Open full text. |
 | kimble-2008-internet | Kimble | 2008 | The quantum internet | Nature | Review | University | 10.1038/nature07127 | arXiv:0806.4195 | - | - |
 | kimmel-2015-robust | Kimmel, Low and Yoder | 2015 | Robust calibration of a universal single-qubit gate set via robust phase estimation | Physical Review A | Paper | Research | 10.1103/PhysRevA.92.062315 | arXiv:1502.02677 | https://arxiv.org/abs/1502.02677 | - |
 | kimmel-2017-simulation | Kimmel et al. | 2017 | Hamiltonian Simulation with Optimal Sample Complexity | npj Quantum Information | Paper | Research | 10.1038/s41534-017-0013-7 | arXiv:1608.00281 | https://arxiv.org/abs/1608.00281 | - |
@@ -570,7 +571,7 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | schuld-2019-feature | Schuld and Killoran | 2019 | Quantum Machine Learning in Feature Hilbert Spaces | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.122.040504 | arXiv:1803.07128 | https://arxiv.org/abs/1803.07128 | - |
 | schuld-2019-gradients | Schuld et al. | 2019 | Evaluating analytic gradients on quantum hardware | Physical Review A | Paper | Research | 10.1103/PhysRevA.99.032331 | arXiv:1811.11184 | https://arxiv.org/abs/1811.11184 | - |
 | sedlacek-2012-microwave | Sedlacek et al. | 2012 | Microwave electrometry with Rydberg atoms in a vapour cell using bright atomic resonances | Nature Physics | Paper | Research | 10.1038/nphys2423 | arXiv:1205.4461 | - | arXiv title: "Quantum Assisted Electrometry using Bright Atomic Resonances" |
-| sedrakyan-2026-rcs | Sedrakyan et al. | 2026 | Quantum computational advantage in random-circuit sampling on IBM superconducting quantum computers | arXiv | Paper | Research | - | arXiv:2609.28657 | https://arxiv.org/abs/2609.28657 | Preprint, 23 September 2026, revised 15 October. |
+| sedrakyan-2026-rcs | Sedrakyan et al. | 2026 | Quantum computational advantage in random-circuit sampling on IBM superconducting quantum computers | arXiv | Paper | Research | - | arXiv:2609.28657 | https://arxiv.org/abs/2609.28657v3 | Preprint, 23 September 2026; v3 submitted 27 November 2026, manuscript dated 1 December 2026. |
 | seeley-2012-bk | Seeley, Richard and Love | 2012 | The Bravyi-Kitaev transformation for quantum computation of electronic structure | The Journal of Chemical Physics | Paper | Graduate | 10.1063/1.4768229 | arXiv:1208.5986 | https://arxiv.org/abs/1208.5986 | - |
 | sep-church-turing | Copeland | 2023 | The Church-Turing Thesis | Stanford Encyclopedia of Philosophy | Encyclopedia | University | - | - | https://plato.stanford.edu/entries/church-turing/ | - |
 | sep-quantum-computing | Hagar and Cuffaro | 2024 | Quantum Computing | Stanford Encyclopedia of Philosophy | Encyclopedia | University | - | - | https://plato.stanford.edu/entries/qt-quantcomp/ | - |
@@ -645,7 +646,7 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | zhandry-2019-lightning | Zhandry | 2019 | Quantum Lightning Never Strikes the Same State Twice | Lecture Notes in Computer Science | Paper | Research | 10.1007/978-3-030-17659-4_14 | arXiv:1711.02276 | - | - |
 | zhang-2021-distributed | Zhang and Zhuang | 2021 | Distributed quantum sensing | Quantum Science and Technology | Review | Graduate | 10.1088/2058-9565/abd4c3 | arXiv:2010.14744 | - | - |
 | zhao-2020-software | Zhao | 2020 | Quantum Software Engineering: Landscapes and Horizons | arXiv | Review | Research | - | arXiv:2007.07047 | - | - |
-| zhao-2024-leapfrogging | Zhao et al. | 2024 | Leapfrogging Sycamore: harnessing 1432 GPUs for 7× faster quantum random circuit sampling | National Science Review | Paper | Research | 10.1093/nsr/nwae317 | arXiv:2406.18889 | https://pmc.ncbi.nlm.nih.gov/articles/PMC11881702/ | Published online 12 September 2024; 2025 issue. |
+| zhao-2024-leapfrogging | Zhao et al. | 2024 | Leapfrogging Sycamore: harnessing 1432 GPUs for 7× faster quantum random circuit sampling | National Science Review | Paper | Research | 10.1093/nsr/nwae317 | arXiv:2406.18889 | https://arxiv.org/abs/2406.18889 | Published online 12 September 2024; 2025 issue. |
 | zhong-2020-jiuzhang | Zhong et al. | 2020 | Quantum computational advantage using photons | Science | Paper | Research | 10.1126/science.abe8770 | arXiv:2012.01625 | https://arxiv.org/abs/2012.01625 | - |
 | zwiebach-2013-805 | Zwiebach | 2013 | 8.05 Quantum Physics II, Fall 2013: Lecture Notes | MIT OpenCourseWare | Lecture notes | University | - | - | https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/pages/lecture-notes/ | - |
 | zwiebach-2016-804 | Zwiebach | 2016 | 8.04 Quantum Physics I, Spring 2016: Lecture Notes | MIT OpenCourseWare | Lecture notes | University | - | - | https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/pages/lecture-notes/ | - |
@@ -653,7 +654,6 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | lavasani-2026-color | Lavasani et al. | 2026 | Quantum error correction well below the color code threshold | arXiv | Preprint | Research | - | arXiv:2610.24077 | https://arxiv.org/abs/2610.24077 | - |
 | paetznick-2024-logical | Paetznick et al. | 2024 | Demonstration of logical qubits and repeated error correction with better-than-physical error rates | arXiv | Paper | Research | - | arXiv:2404.02280 | https://arxiv.org/abs/2404.02280 | - |
 | reichardt-2024-neutral | Reichardt et al. | 2024 | Fault-tolerant quantum computation with a neutral atom processor | arXiv | Paper | Research | - | arXiv:2411.11822 | https://arxiv.org/abs/2411.11822 | - |
-| microsoft-2024-ions | Microsoft and Quantinuum | 2024 | How Microsoft and Quantinuum achieved reliable quantum computing | Microsoft Azure Quantum Blog | Report | Intro | - | - | https://azure.microsoft.com/en-us/blog/quantum/2024/04/03/how-microsoft-and-quantinuum-achieved-reliable-quantum-computing/ | Primary experiment announcement |
 | quantinuum-2026-skinny | Quantinuum | 2026 | Skinny Logic: Quantum Codes Go on a Diet | Quantinuum | Report | Intro | - | - | https://www.quantinuum.com/blog/skinny-logic-quantum-codes-go-on-a-diet | March 4 announcement |
 | wootters-1998-formation | Wootters | 1998 | Entanglement of Formation of an Arbitrary State of Two Qubits | Physical Review Letters | Paper | Research | - | arXiv:quant-ph/9709029 | https://arxiv.org/abs/quant-ph/9709029 | - |
 | vidal-2002-negativity | Vidal and Werner | 2002 | A computable measure of entanglement | Physical Review A | Paper | Research | - | arXiv:quant-ph/0102117 | https://arxiv.org/abs/quant-ph/0102117 | - |
@@ -736,8 +736,8 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | calderbank-1996-good | Calderbank and Shor | 1996 | Good quantum error-correcting codes exist | Physical Review A | Paper | Research | 10.1103/PhysRevA.54.1098 | arXiv:quant-ph/9512032 | https://arxiv.org/abs/quant-ph/9512032 | Theorem 1 is on page 11 of arXiv v2; abstract gives the rate 1 - 2H2(2t/n) |
 | anderson-2014-conversion | Anderson, Duclos-Cianci and Poulin | 2014 | Fault-Tolerant Conversion between the Steane and Reed-Muller Quantum Codes | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.113.080501 | arXiv:1403.2734 | https://arxiv.org/abs/1403.2734 | arXiv title: "Fault-tolerant conversion between the Steane and Reed-Muller quantum codes" |
 | zeng-2007-transversality | Zeng, Cross and Chuang | 2007 | Transversality versus Universality for Additive Quantum Codes | arXiv | Paper | Research | - | arXiv:0706.1382 | https://arxiv.org/abs/0706.1382 | Published in IEEE Transactions on Information Theory (2011) |
-| hahn-1950-echoes | Hahn | 1950 | Spin Echoes | Physical Review | Paper | Research | 10.1103/PhysRev.80.580 | - | - | Cited in error-suppression for the discovery of the echo with two pulses of about 90 degrees; paywalled, no Learn more link |
-| carr-1954-purcell | Carr and Purcell | 1954 | Effects of Diffusion on Free Precession in Nuclear Magnetic Resonance Experiments | Physical Review | Paper | Research | 10.1103/PhysRev.94.630 | - | - | Cited in error-suppression for the pi refocusing pulse; paywalled, no Learn more link |
+| hahn-1950-echoes | Hahn | 1950 | Spin Echoes | Physical Review | Paper | Research | 10.1103/PhysRev.80.580 | - | https://www.physics.rutgers.edu/~eandrei/389/Hahn_PR80.pdf#page=2 | Free university-hosted original, p. 581, Sec. II.B. |
+| carr-1954-purcell | Carr and Purcell | 1954 | Effects of Diffusion on Free Precession in Nuclear Magnetic Resonance Experiments | Physical Review | Paper | Research | 10.1103/PhysRev.94.630 | - | https://mriquestions.com/uploads/3/4/5/7/34572113/carr_purcell_diffusion_1954_physrev.94.630.pdf#page=3 | Free original scan, p. 632 and Fig. 3. |
 | yoder-2016-twist | Yoder and Kim | 2016 | The surface code with a twist | arXiv | Paper | Research | - | arXiv:1612.04795 | - | Cited in fault-tolerance: first two-extra-qubit scheme for the Steane code (credited in Chao and Reichardt Table I) |
 | rains-1999-distance-two | Rains | 1999 | Quantum codes of minimum distance two | IEEE Transactions on Information Theory | Paper | Research | 10.1109/18.746807 | arXiv:quant-ph/9704043 | https://arxiv.org/abs/quant-ph/9704043 | Lesson links arXiv v1 page 9 (Corollary 10: every ((5,2,3)) code is locally equivalent to the [[5,1,3]]) |
 | rains-2000-polynomial-invariants | Rains | 2000 | Polynomial invariants of quantum codes | IEEE Transactions on Information Theory | Paper | Research | 10.1109/18.817508 | arXiv:quant-ph/9704042 | https://arxiv.org/abs/quant-ph/9704042v1 | Theorem 6, PDF pp. 8–9: quartic commutator used in #516 proof follow-up |
@@ -752,8 +752,11 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | ghosh-2012-surface | Ghosh, Fowler and Geller | 2012 | Surface code with decoherence: An analysis of three superconducting architectures | Physical Review A | Paper | Research | 10.1103/PhysRevA.86.062318 | arXiv:1210.5799 | https://arxiv.org/abs/1210.5799 | Lesson cites Sec. II.C, Eq. 10 (twirled amplitude and phase damping) |
 | poulin-2005-subsystem | Poulin | 2005 | Stabilizer Formalism for Operator Quantum Error Correction | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.95.230504 | arXiv:quant-ph/0508131 | https://arxiv.org/abs/quant-ph/0508131 | - |
 | aliferis-2007-bs | Aliferis and Cross | 2007 | Subsystem Fault Tolerance with the Bacon-Shor Code | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.98.220502 | arXiv:quant-ph/0610063 | https://arxiv.org/abs/quant-ph/0610063 | Abstract: lower bound 1.94e-4 on the threshold for adversarial stochastic noise (read from the arXiv abstract) |
+| aliferis-2007-thesis | Aliferis | 2007 | Level Reduction and the Quantum Threshold Theorem | California Institute of Technology | Thesis | Research | - | arXiv:quant-ph/0703230 | https://arxiv.org/pdf/quant-ph/0703230v2 | PhD thesis, arXiv v2 (2011); Ch. 5.3.3.2 Eqs. 5.17-5.19, independent check of published Bacon-Shor threshold recurrence |
 | bravyi-2010-tradeoffs | Bravyi, Poulin and Terhal | 2010 | Tradeoffs for Reliable Quantum Information Storage in 2D Systems | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.104.050503 | arXiv:0909.5200 | https://arxiv.org/abs/0909.5200 | Abstract: k d^2 = O(n) for local 2D codes |
 | tillich-2014-hgp | Tillich and Zemor | 2014 | Quantum LDPC Codes With Positive Rate and Minimum Distance Proportional to the Square Root of the Blocklength | IEEE Transactions on Information Theory | Paper | Research | 10.1109/TIT.2013.2292061 | arXiv:0903.0566 | https://arxiv.org/abs/0903.0566 | arXiv title: "Quantum LDPC codes with positive rate and minimum distance proportional to n^{1/2}" |
+| rowshan-2026-bb-distance | Rowshan and Devitt | 2026 | Logical Operator Decomposition for Distance Analysis of Bivariate Bicycle Codes | arXiv | Paper | Research | - | arXiv:2609.39395 | https://arxiv.org/abs/2609.39395v2 | Preprint v2, exact distance search. |
+| wang-2025-low-overhead | Wang et al. | 2025 | Demonstration of low-overhead quantum error correction codes | arXiv | Paper | Research | - | arXiv:2505.09684 | https://arxiv.org/abs/2505.09684 | Hardware demonstration; preprint. |
 | panteleev-2022-good | Panteleev and Kalachev | 2022 | Asymptotically good Quantum and locally testable classical LDPC codes | Proceedings of the 54th Annual ACM SIGACT Symposium on Theory of Computing | Paper | Research | 10.1145/3519935.3520017 | arXiv:2111.03654 | https://arxiv.org/abs/2111.03654 | arXiv title: "Asymptotically Good Quantum and Locally Testable Classical LDPC Codes" |
 | perlin-2026-ft | Perlin et al. | 2026 | Fault-Tolerant Execution of Error-Corrected Quantum Algorithms | Physical Review X | Paper | Research | 10.1103/gnq3-c2df | arXiv:2603.04584 | https://arxiv.org/abs/2603.04584 | Phys. Rev. X 16, 041048 (19 November 2026), open access (CC BY). arXiv title: "Fault-tolerant execution of error-corrected quantum algorithms" |
 | he-2025-iceberg | He et al. | 2025 | Performance of quantum approximate optimization with quantum error detection | Communications Physics | Paper | Research | 10.1038/s42005-025-02136-8 | arXiv:2409.12104 | https://arxiv.org/abs/2409.12104 | arXiv title: "Performance of Quantum Approximate Optimization with Quantum Error Detection" |
@@ -966,6 +969,9 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | laakkonen-2026-jones | Laakkonen et al. | 2026 | End-to-End Quantum Algorithms for the Jones Polynomial | PRX Quantum | Paper | Research | 10.1103/jgv8-l3j1 | arXiv:2503.05625 | https://arxiv.org/abs/2503.05625 | First arXiv version 2025; PRX Quantum 7, 020355 (2026) |
 
 | stamatopoulos-2024-qsp | Stamatopoulos and Zeng | 2024 | Derivative Pricing using Quantum Signal Processing | Quantum | Paper | Research | 10.22331/q-2024-04-30-1322 | arXiv:2307.14310 | https://arxiv.org/abs/2307.14310 | Section 6 and Table 1 |
+| lubotzky-1988-ramanujan | Lubotzky, Phillips and Sarnak | 1988 | Ramanujan graphs | Combinatorica | Paper | Research | 10.1007/BF02126799 | - | https://math.huji.ac.il/~alexlub/PAPERS/ramanujan%20graphs/ramanujanGraphs.pdf#page=9 | Theorem 4.1 and Eq. (1.5), proof dependency for qLDPC |
+| cleve-2016-design | Cleve et al. | 2015 | Near-linear constructions of exact unitary 2-designs | arXiv | Paper | Research | - | arXiv:1501.04592 | https://arxiv.org/abs/1501.04592v3 | QIC 16 (2016), Secs. 4 and 6, proof dependency for mitigation limits |
+
 
 ## Learn more
 
@@ -1659,7 +1665,7 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | verification | fitzsimons-2012-verifiable | Full paper: Trap-based verification | https://arxiv.org/abs/1203.5217 |
 | dequantization | tang-2019-recommendation | Full paper: quantum-inspired recommendation algorithm | https://arxiv.org/abs/1807.04271 |
 | dequantization | chia-2022-dequantizing | Full paper: sampling framework for dequantizing QML | https://arxiv.org/abs/1910.06151 |
-| dequantization | dewolf-notes | Section 19.4.2, Some provable quantum speed-ups for optimization (dequantization) | https://arxiv.org/pdf/1907.09415v6#page=181 |
+| dequantization | dewolf-notes | Section 19.4.2, recommendation-system dequantization | https://arxiv.org/pdf/1907.09415v6#page=182 |
 | noise-limits | stilckfranca-2021-limitations | Full paper: limits of optimization on noisy devices | https://arxiv.org/abs/2009.05532 |
 | noise-limits | aharonov-2022-noisyrcs | Full paper: Classical noisy circuit sampling | https://arxiv.org/abs/2211.03999 |
 | noise-limits | chen-2022-nisq | Full paper: NISQ complexity under explicit noise assumptions | https://arxiv.org/abs/2210.07234 |
@@ -2136,13 +2142,13 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | five-qubit-code | watrous-2025-understanding | Stabilizer codes: 5-qubit code | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes#5-qubit-code |
 | five-qubit-code | eczoo | Five-qubit perfect code: Description | https://errorcorrectionzoo.org/c/stab_5_1_3#description |
 | five-qubit-code | gottesman-2009-intro | Section 3.1, Some other important codes | https://arxiv.org/abs/0904.2557 |
-| css-codes | watrous-2025-understanding | CSS codes: Definition | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/quantum-code-constructions/css-codes#definition-of-css-codes |
+| css-codes | watrous-2025-understanding | CSS codes: Definition | https://arxiv.org/pdf/2507.11536v1#page=443 |
 | css-codes | eczoo | Qubit CSS code: Description | https://errorcorrectionzoo.org/c/qubit_css#description |
 | css-codes | gottesman-2009-intro | Section 3.1, Some other important codes | https://arxiv.org/abs/0904.2557 |
 | subsystem-codes | eczoo | Bacon-Shor code: Description | https://errorcorrectionzoo.org/c/bacon_shor#description |
 | subsystem-codes | terhal-2015-qec | Section II.C, Subsystem stabilizer codes | https://arxiv.org/abs/1302.3428 |
 | subsystem-codes | bacon-2006-subsystem | Full paper: Bacon-Shor code | https://arxiv.org/abs/quant-ph/0506023 |
-| surface-code | watrous-2025-understanding | Other code families: Surface codes | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/quantum-code-constructions/other-code-families#surface-codes |
+| surface-code | watrous-2025-understanding | Other code families: Surface codes | https://arxiv.org/pdf/2507.11536v1#page=465 |
 | surface-code | fowler-2012-surface | Sections III and VII, error detection and Figure 4 | https://arxiv.org/abs/1208.0928 |
 | surface-code | bravyi-1998-lattice | Full paper: local checks and boundaries | https://arxiv.org/abs/quant-ph/9811052 |
 | toric-code | watrous-2025-understanding | Toric code | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/quantum-code-constructions/toric-code |
@@ -2155,28 +2161,28 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | decoders | delfosse-2021-unionfind | Full paper: union-find decoder | https://quantum-journal.org/papers/q-2021-12-02-595/pdf/ |
 | real-time-decoding | google-2024-threshold | Section V, Real-time decoding | https://arxiv.org/abs/2408.13687 |
 | real-time-decoding | ibm-course-toolsadvantage | Error correction II: 5.1 The decoder as the classical half of QEC | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-correction-ii#51-the-decoder-as-the-classical-half-of-qec |
-| threshold | watrous-2025-understanding | Threshold theorem | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/fault-tolerant-quantum-computing/threshold-theorem |
+| threshold | watrous-2025-understanding | Threshold theorem | https://arxiv.org/pdf/2507.11536v1#page=486 |
 | threshold | dewolf-notes | Section 21.6, Concatenated codes and the threshold theorem | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=200 |
 | threshold | gottesman-2009-intro | Section 5, Fault-tolerant circuits and the threshold theorem | https://arxiv.org/abs/0904.2557 |
 | concatenated-codes | dewolf-notes | Section 21.6, Concatenated codes and the threshold theorem | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=200 |
 | concatenated-codes | gottesman-2009-intro | Section 5.2, Level reduction | https://arxiv.org/abs/0904.2557 |
 | concatenated-codes | eczoo | Concatenated code: Description | https://errorcorrectionzoo.org/c/concatenated#description |
-| fault-tolerance | watrous-2025-understanding | Approach to fault tolerance: Fault-tolerant circuit implementations | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/fault-tolerant-quantum-computing/approach-to-fault-tolerance#fault-tolerant-circuit-implementations |
+| fault-tolerance | watrous-2025-understanding | Approach to fault tolerance: Fault-tolerant circuit implementations | https://arxiv.org/pdf/2507.11536v1#page=474 |
 | fault-tolerance | gottesman-2009-intro | Section 4.2, Definition of fault tolerance | https://arxiv.org/abs/0904.2557 |
 | fault-tolerance | chao-2018-flag | Full paper: flag qubits | https://arxiv.org/abs/1705.02329 |
-| transversal-gates | watrous-2025-understanding | Controlling error propagation: Transversal gate implementations | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/fault-tolerant-quantum-computing/controlling-error-propagation#transversal-gate-implementations |
+| transversal-gates | watrous-2025-understanding | Controlling error propagation: Transversal gate implementations | https://arxiv.org/pdf/2507.11536v1#page=477 |
 | transversal-gates | gottesman-2009-intro | Section 4.3, Transversal gates | https://arxiv.org/abs/0904.2557 |
 | transversal-gates | eastin-2009-transversal | Full paper: Eastin-Knill theorem | https://arxiv.org/abs/0811.4262 |
 | lattice-surgery | litinski-2019-game | Full paper: A game of surface codes | https://quantum-journal.org/papers/q-2019-03-05-128/pdf/ |
 | lattice-surgery | horsman-2012-surgery | Full paper: lattice surgery | https://arxiv.org/abs/1111.4022 |
 | lattice-surgery | terhal-2015-qec | Section III.B.3, CNOT gate via lattice surgery | https://arxiv.org/abs/1302.3428 |
-| magic-states | watrous-2025-understanding | Controlling error propagation: Magic states | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/fault-tolerant-quantum-computing/controlling-error-propagation#magic-states |
-| magic-states | ibm-course-toolsadvantage | Error correction II: 4.3 Magic-state distillation | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-correction-ii#43-magic-state-distillation |
+| magic-states | watrous-2025-understanding | Controlling error propagation: Magic states | https://arxiv.org/pdf/2507.11536v1#page=481 |
+| magic-states | gottesman-2009-intro | Section 4.5, Gate teleportation and universal fault-tolerant quantum computation | https://arxiv.org/pdf/0904.2557v1#page=30 |
 | magic-states | bravyi-2005-magic | Full paper: magic state distillation | https://arxiv.org/abs/quant-ph/0403025 |
-| color-codes | watrous-2025-understanding | Other code families: Color codes | https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/quantum-code-constructions/other-code-families#color-codes |
+| color-codes | watrous-2025-understanding | Other code families: Color codes | https://arxiv.org/pdf/2507.11536v1#page=466 |
 | color-codes | eczoo | 2D color code: Description | https://errorcorrectionzoo.org/c/color#description |
 | color-codes | bombin-2006-color | Full paper: color codes | https://arxiv.org/abs/quant-ph/0605138 |
-| qldpc | ibm-course-toolsadvantage | Error correction II: 2.4 The qLDPC landscape | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-correction-ii#24-the-qldpc-landscape |
+| qldpc | panteleev-2022-good | Full paper: asymptotically good qLDPC codes | https://arxiv.org/abs/2111.03654 |
 | qldpc | breuckmann-2021-ldpc | Full paper: qLDPC review | https://arxiv.org/abs/2103.06309 |
 | qldpc | bravyi-2024-gross | Full paper: the gross code | https://arxiv.org/abs/2308.07915 |
 | floquet-codes | hastings-2021-floquet | Full paper: honeycomb code | https://quantum-journal.org/papers/q-2021-10-19-564/pdf/ |
@@ -2200,19 +2206,19 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | ftqc-architecture | litinski-2019-game | Full paper: A game of surface codes | https://quantum-journal.org/papers/q-2019-03-05-128/pdf/ |
 | ftqc-architecture | ibm-course-toolsadvantage | Error correction II: 5.3 Modular architecture | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-correction-ii#53-modular-architecture-connectivity-couplers-and-chip-lineage |
 | ftqc-architecture | beverland-2022-estimation | Full paper: requirements for practical advantage | https://arxiv.org/abs/2211.07629 |
-| error-suppression | ibm-course-toolsadvantage | Error suppression: Dynamical decoupling | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-suppression#dynamical-decoupling |
+| error-suppression | cywinski-2008-filter | Sections III and IV: Gaussian dephasing and filter functions | https://arxiv.org/abs/0712.2225 |
 | error-suppression | krantz-2019-guide | Section III.E.3, Dynamical error suppression | https://arxiv.org/abs/1904.06560 |
 | error-suppression | viola-1999-decoupling | Full paper: dynamical decoupling | https://arxiv.org/abs/quant-ph/9809071 |
-| zne | ibm-course-toolsadvantage | Error mitigation: Zero-noise extrapolation (ZNE) | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-mitigation#zero-noise-extrapolation-zne |
+| zne | li-2017-zne | Full paper: early zero-noise extrapolation | https://arxiv.org/abs/1611.09301 |
 | zne | cai-2023-mitigation | Section III.A, Zero-noise extrapolation | https://arxiv.org/pdf/2210.00921v3#page=6 |
 | zne | temme-2017-mitigation | Deferred approach to the limit | https://arxiv.org/pdf/1612.02058v3#page=2 |
-| pec | ibm-course-toolsadvantage | Error mitigation: Probabilistic error cancellation (PEC) | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-mitigation#probabilistic-error-cancellation-pec |
+| pec | endo-2018-practical | Full paper: learned noise and PEC | https://arxiv.org/abs/1712.09271 |
 | pec | cai-2023-mitigation | Section III.B, Probabilistic error cancellation | https://arxiv.org/abs/2210.00921 |
 | pec | vandenberg-2023-pec | Full paper: PEC with learned noise | https://arxiv.org/abs/2201.09866 |
 | readout-mitigation | ibm-course-toolsadvantage | Error mitigation: M3 | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-mitigation#m3 |
 | readout-mitigation | cai-2023-mitigation | Section III.C, Measurement error mitigation | https://arxiv.org/abs/2210.00921 |
 | readout-mitigation | nation-2021-readout | Full paper: M3 readout mitigation | https://arxiv.org/abs/2108.12518 |
-| twirling | ibm-course-toolsadvantage | Error suppression: Pauli twirling | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-suppression#pauli-twirling |
+| twirling | dankert-2009-twirl | Full paper: unitary designs and twirling | https://arxiv.org/abs/quant-ph/0606161 |
 | twirling | wallman-2016-twirling | Full paper: randomized compiling | https://arxiv.org/abs/1512.01098 |
 | twirling | hashim-2021-rc | Full paper: randomized compiling on a superconducting processor | https://arxiv.org/abs/2010.00215 |
 | mitigation-zoo | cai-2023-mitigation | Section III.D, Symmetry constraints | https://arxiv.org/abs/2210.00921 |
