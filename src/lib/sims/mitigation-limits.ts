@@ -1,6 +1,6 @@
 // Cost of mitigation by size. Toy: n qubits, D layers, after every qubit in every layer a local depolarizing channel
 // D_eps(rho) = (1 - eps) rho + eps tr(rho) I/2, as in Takagi et al. 2022 (Fig. 4). Its Pauli fidelity is f = 1 - eps.
-// Probabilistic error cancellation inverts each noisy layer separately (layers that cannot be merged).
+// Probabilistic error cancellation inverts each noisy layer separately (a separate-layer inversion scheme).
 // One qubit: the channel is the Pauli mixture with weights p_I = (1 + 3f)/4 and p_X = p_Y = p_Z = (1 - f)/4.
 // Its inverse has Pauli eigenvalues 1/f, so weights q_I = (1 + 3/f)/4, q_P = (1 - 1/f)/4, and cost
 // gamma_1 = q_I + 3|q_P| = (3 - f)/(2 f) = (2 + eps)/(2 (1 - eps)). Costs multiply over qubits and layers: gamma_1^(n D).

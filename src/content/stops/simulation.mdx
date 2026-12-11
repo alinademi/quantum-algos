@@ -1,6 +1,6 @@
 ---
 description: "Follow a quantum state evolving under a small Hamiltonian."
-answer: "Quantum Hamiltonian simulation approximates exp(−iHt) on a quantum device; polynomially many efficiently specified bounded, fixed-size local interactions permit polynomial gate counts in system size, time and inverse error."
+answer: "For a fixed Hamiltonian H, quantum Hamiltonian simulation approximates exp(−iHt) on a quantum device. Polynomially many efficiently specified bounded, fixed-size local interactions permit polynomial gate counts in system size, time and inverse error. Changing H generally requires time-ordered evolution."
 myth:
   claim: "A simulator can print the entire wave function of a huge system."
   truth: "It evolves a quantum state; measurements estimate selected properties, not every amplitude."
@@ -13,29 +13,40 @@ import EvolutionCurve from '../../components/tools/EvolutionCurve.astro';
 
 <Depth level="kid">
 
-Imagine trying to predict how a tiny magnet will turn in a magnetic field. If another force pulls it in a different direction at the same time, the motion is no longer just one simple turn. Feynman suggested using quantum machines to copy quantum motion. If forces only act on small groups of particles and are not too strong, and there are not too many forces to describe, a quantum computer can follow the motion with a gate count that grows at most as a fixed power of the system size, duration and desired accuracy cost. That does not guarantee faster results for every system. A large machine cannot simply print all the hidden amplitudes. The magnet picture breaks: a measurement gives only one of two results, with odds set by amplitudes. The lab's one-qubit model has an exact solution, so it is a useful test.
+Think of a tiny magnet turning in a field. If the field changes, turning one way then another can differ from doing it in reverse. Feynman proposed quantum machines to copy quantum motion. The lab keeps the forces fixed. Suppose their number grows at most as a fixed power of the system size, their strength is bounded, and each can be easily described and acts on a small group. The gate count can then grow at most as a fixed power of size, duration and the inverse of the allowed error. This does not guarantee faster results for every system. The magnet picture breaks when you measure: a qubit gives one of two results, with odds set by amplitudes. A quantum machine cannot read every amplitude of a big state at once. The lab has an exact solution.
 
 </Depth>
 
 <Depth level="student">
 
-A Hamiltonian H is a Hermitian energy operator. For an isolated system with ħ = 1, the state changes by the unitary exp(−itH). Feynman proposed using quantum systems to simulate other quantum systems; Lloyd showed that circuits can approximate this evolution for polynomially many efficiently specified bounded, fixed-size local interactions using polynomially many gates in system size, time and inverse error.
+A Hamiltonian H is a Hermitian energy operator. For an isolated system, with ħ=1 and fixed H, evolution is exp(−itH). Changing H generally needs time order: X for one time unit then Z for one gives exp(−iZ) exp(−iX), not exp(−i(X+Z)). The later operation is leftmost (see [time evolution](/learn/time-evolution/)). Feynman proposed quantum simulation; Lloyd showed fixed-H simulation with polynomial gate cost in size, duration and inverse error for polynomially many efficiently specified bounded, fixed-size local terms.
 
-The lab uses H = aX + bZ. Each [Pauli operator](/learn/pauli/) creates rotation about a different axis. If b is zero, the probability of flipping a starting 0 state oscillates as sin²(at). For example a=1, b=0 and t=π/2 give a flip with probability 1 in model units. Turning on b changes the oscillation rate and can reduce the maximum transfer. [Product formulas](/learn/trotter/) approximate their joint evolution using separate gates, while [qubitization](/learn/qubitization/) uses a different construction. Efficiency depends on access to H, time, accuracy and system structure.
+The lab fixes H=aX+bZ per run, with [Pauli operators](/learn/pauli/) X and Z. At b=0, transfer from 0 is sin²(at); a=1,t=π/2 gives certainty. Nonzero b changes the rate and can reduce maximum transfer. [Product formulas](/learn/trotter/) use separate gates; [qubitization](/learn/qubitization/) uses a different method. Efficiency depends on access, time, accuracy and structure.
 
 </Depth>
 
 <Depth level="engineer">
 
-For $H=aX+bZ$, $H^2=(a^2+b^2)I$. Thus $e^{-itH}=\cos(rt)I-i\sin(rt)H/r$ with $r=\sqrt{a^2+b^2}$, using the identity at r=0. From |0⟩, the transition probability is $(a/r)^2\sin^2(rt)$ for r>0 and 0 for r=0. This is an exact toy model; generic many-body simulation requires approximations such as product formulas or qubitization.
+For time-independent $H=aX+bZ$ with real $a,b$ and $\hbar=1$, $H^2=(a^2+b^2)I$. Thus $e^{-itH}=\cos(rt)I-i\sin(rt)H/r$ with $r=\sqrt{a^2+b^2}$, using the identity at r=0. From |0⟩, the transition probability is $(a/r)^2\sin^2(rt)$ for r>0 and 0 for r=0. This is an exact toy model; generic many-body simulation uses approximations such as product formulas or qubitization.
 
-[Feynman (1982)](https://www.ccsl.carleton.ca/~saran/other-papers/Feynman_SimulatingPhysicsWithComputers.pdf#page=8) proposed using quantum systems as simulators. [Lloyd (1996)](https://fab.cba.mit.edu/classes/862.22/notes/computation/Lloyd-1996.pdf#page=1) established Feynman's local simulation idea. For a time-independent Hermitian H with L polynomially many bounded terms, each acting on at most a fixed number of qubits, the unitary product formula with R slices has operator-norm error at most $t^2\sum_{j<k}\|[H_j,H_k]\|/(2R)$. Choose R to make this at most the desired error. The gate cost is polynomial in qubit count, time and inverse error when each term evolution is specified and synthesized efficiently. A general n-qubit classical state vector has 2^n entries; special Hamiltonians and limited observables can be much easier. BQP-complete simulation instances do not prove an unconditional exponential runtime separation.
+If $H(t)$ changes, the isolated system instead evolves by the time-ordered exponential of $-i\int H(t)\,dt$, with later factors on the left. Pairwise commuting Hamiltonians are a special case where ordinary exponentiation of the integral works. For a noncommuting example, set $H=X$ on the first unit interval and $H=Z$ on the second. With $c=\cos(1)$ and $s=\sin(1)$,
+
+$$
+\begin{aligned}
+U&=e^{-iZ}e^{-iX}\\
+&=c^2 I-ics(X+Z)-is^2Y
+\end{aligned}
+$$
+
+The last term follows from $ZX=iY$. Reversing the intervals flips the sign of that term. The single exponential of the integrated Hamiltonian $e^{-i(X+Z)}$ has only $I,X,Z$ components because $(X+Z)^2=2I$. It cannot equal $U$, even up to a global phase, because the $Y$ component is nonzero.
+
+[Feynman (1982)](https://www.ccsl.carleton.ca/~saran/other-papers/Feynman_SimulatingPhysicsWithComputers.pdf#page=8) proposed using quantum systems as simulators. [Lloyd (1996)](https://fab.cba.mit.edu/classes/862.22/notes/computation/Lloyd-1996.pdf#page=1) established Feynman's local simulation idea. For a time-independent Hermitian H with L polynomially many bounded terms, each acting on at most a fixed number of qubits, the first-order product formula with R equal slices has operator-norm error at most $t^2\sum_{j<k}\|[H_j,H_k]\|/(2R)$. Choose R so the bound is at most half the target error and synthesize each of the $RL$ term evolutions to error at most the other half divided by $RL$. The gate cost is polynomial in qubit count, time and inverse error when each term evolution is specified and synthesized efficiently. A full explicit n-qubit pure-state vector stored classically has $2^n$ entries; special Hamiltonians and limited observables can be much easier. Some Hamiltonian simulation promise problems are [PromiseBQP-complete](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=141); this does not prove an unconditional exponential runtime separation.
 
 Prerequisites used by this method: [Rotation gates](/learn/rotations/), [Reading a circuit](/learn/circuits/), [Time evolution and Hamiltonians](/learn/time-evolution/).
 
 </Depth>
 
-<Lab title="Follow a Hamiltonian turn" intro="Change the X and Z couplings and time; inspect the ideal transfer probability over time." model="Exact simulation" notShown="Hamiltonian encoding, synthesis, hardware error or full amplitude readout. Ideal dynamics use a tiny known H, not a benchmark against classical simulation.">
+<Lab title="Follow a Hamiltonian turn" intro="Choose fixed X and Z couplings and a time; inspect the exact transfer probability for this fixed Hamiltonian." model="Exact simulation" notShown="Time-dependent H, Hamiltonian encoding, synthesis, hardware error or full amplitude readout. Ideal dynamics use a tiny fixed known H, not a benchmark against classical simulation.">
   <Guess {...guess} />
   <EvolutionCurve mode="simulation" />
 </Lab>
