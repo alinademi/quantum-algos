@@ -34,5 +34,9 @@ const full = title ? `${title} · ${site}` : site;
     <SiteHeader />
     <main id="main"><slot /></main>
     <SiteFooter />
+    <script>
+      import { keyboardScroll } from '../lib/scroll-regions.ts';
+      keyboardScroll('.katex');
+    </script>
   </body>
 </html>
