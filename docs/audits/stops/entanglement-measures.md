@@ -35,3 +35,27 @@ Wootters quant-ph/9709029 Eqs9–10 pp4–7; Vidal Werner quant-ph/0102117 Eq1 a
 Independent finite-menu oracle: 12 settings, 120 row validations, computed Guess key matched; invalid, missing and extra settings rejected. Baseline full npm test 3269/3269, 345-page build, 0 type errors/warnings. Actual 4-width × light/dark × 3-depth Chromium checks on all 10 pages; combined candidate 80 visits, 240 level renders, 103 option combinations, no console or automated axe violations, no overflow. Original distillation has four narrow failures; fix #484 separately checked. Browser uses keyboard Guess and Calculate/Reset and checks MathML. See parent for exact logs. Audio/native screen-reader not available (#487); canonical full registry command timed out (#7); source link access and exact parts remain tracked #9. No coverage fingerprint promotion.
 
 Observer: independent pre-work challenge from GPT sub-agent, no edits. GPT personally derived, ran or checked proofs, counterexamples and simulator evidence; independent final reviewer must evaluate same candidate and checks. All corrections kept separately as issue branches, no merges or closures.
+
+## Follow-up, 2026-12-11 (Claude, #58)
+
+Base: `main` at `06fc972fcc2d1b7694715bf1afff72a72cc03e4c`, merged into this branch. The original ledger above stays as written, including FALSE rows 1 and 7 against pinned `67b0a3f`. Its proof links point at the moving branch `issue-412-batch-16-audit`; read them at its head [`30bdd111bcc0c3c1c6c06ae5ea8a2d48a4cdba3a`](https://github.com/alinademi/quantum-algos/blob/30bdd111bcc0c3c1c6c06ae5ea8a2d48a4cdba3a/docs/audits/batch-16-proofs.md) (P9).
+
+**Repairs merged.** #393 (closed; lesson commit `5dd9b268`, record [batch-16-fix-393.md](../batch-16-fix-393.md)) and #477 (closed; commit `ce0ca8de`, record [batch-16-fix-477.md](../batch-16-fix-477.md)). These are the only commits to `entanglement-measures.mdx`, `.ts` or `.test.ts` since `67b0a3f`.
+
+**Re-verified on the candidate (current lesson and sim lines):**
+
+| Row | Current text and lines | Status | Check |
+|---|---|---|---|
+| 1 | `mdx:3,16,30,43` measures do not increase under deterministic LOCC; `mdx:30` filter example: Schmidt weights 0.9 and 0.1 give a Bell pair with probability 0.2, the other outcome is a product state, average entropy 0.2 ebits below about 0.469 | PROVEN | Every level now says "deterministic". Filter Kraus operators diag(1/3, 1) and diag(√(8/9), 0) on Alice: success amplitudes √0.9/3 and √0.1 give weights 0.1 and 0.1, so probability 0.2 and a Bell pair; failure gives |00⟩ with probability 0.8. Average E = 0.2 < h₂(0.1) = 0.4690. A single outcome can increase E; the average cannot. |
+| 7 | `mdx:37,84` "a Bell mixture weight of 1/2 gives C = 1/4 and negativity = 1/8. The target Bell fidelity is 5/8, not 1/2"; family ρ(x) = x Φ⁺ + (1−x) I/4 with fidelity (1+3x)/4; `ts:29,53` "Bell mixture weight", "past 1/3 (target Bell fidelity past 1/2)" | PROVEN | Bell-basis eigenvalues (1+3x)/4 once and (1−x)/4 three times. At x = 1/2: F = 5/8, C = max(0, (3x−1)/2) = 1/4, N = max(0, (3x−1)/4) = 1/8. Entangled exactly when x > 1/3, i.e. F > 1/2. The control label and Guess text now say mixture weight. |
+
+**Source manifest.** The scoped manifests [batch-16-entanglement-measures-sources.txt](../batch-16-entanglement-measures-sources.txt) and [batch-16-entanglement-measures-proof-sources.txt](../batch-16-entanglement-measures-proof-sources.txt) (on `main`, retrieved 2026-12-08) cover every external link on this page (checked: none missing). I re-fetched every body and reader URL they list logged out on 2026-12-11 (`curl -L`, no cookies): 14 URLs in the first and 8 bodies in the second, all HTTP 200, all SHA-256 identical (proof bodies include Peres quant-ph/9604005 `6574d1af…`, Horodecki quant-ph/9605038v2 `399e3bfe…`, quant-ph/9808030v2 `633759d1…`, quant-ph/9703004v2 `497d2a4b…`, the Lowdim.pdf lecture `2ccab840…` and Watrous TQI `c8f30116…`).
+
+**Checks on this candidate.** `python3 scripts/check-ref.py docs/references.md --offline`: 929 sources, 1733 lesson links, 0 problems. `python3 -B scripts/check_audit_evidence.py`: exit 0. `node --test src/lib/sims/entanglement-measures.test.ts`: 3/3 pass. `npx astro build`: 345 pages, exit 0 (on the #50 candidate tree on 2026-12-11; this lesson is byte-identical to `main` and to this branch). Real browser: repo gate `scripts/browser.test.mjs` (scratch copy, lesson list set to the batch 16 pages) at 320/390/768/1280 px: levels render, lab interaction runs, no overflow, axe 0 violations (contrast to manual review); local Chromium 148 headless shell (Playwright cache 1223; expected 1255 not installed).
+
+**Not run or still open.**
+
+- Full registry `--links` replay: blocked on #548 (on `main` it stalls, exit 124), then #9. This is the only open gate for this stop.
+- Native screen reader: not run; tracked in batch issue #487 (AGENTS.md, Done means, #547).
+- Shared site shell contrast: #350, outside this stop.
+- coverage.json stays `queued` until an independent PASS.
