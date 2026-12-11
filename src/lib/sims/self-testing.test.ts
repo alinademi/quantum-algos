@@ -137,6 +137,21 @@ test('the lab rows agree with the sim for every device', () => {
   assert.ok(out({ device: 'partial' })['What the CHSH value says'].startsWith('S is above 2 but below'));
 });
 
+test('exact self-testing verdict distinguishes theorem assumptions from finite-data estimation in all five devices', () => {
+  for (const d of DEVICES) {
+    const verdict = out({ device: d.id })['What the CHSH value says'];
+    if (['textbook', 'singlet', 'junk'].includes(d.id)) {
+      assert.match(verdict, /exact CHSH self-test applies to these true probabilities/);
+      assert.match(verdict, /quantum tensor-product realization, separate devices that cannot communicate, and free inputs/);
+      assert.match(verdict, /No i\.i\.d\. rounds are required for the exact theorem; they can help estimate a fixed distribution from finite data/);
+      assert.match(verdict, /anticommuting measurement actions on the state/);
+    } else {
+      assert.doesNotMatch(verdict, /exact CHSH self-test applies|i\.i\.d\./);
+      assert.match(verdict, d.id === 'partial' ? /self-test does not apply/ : /score alone cannot certify entanglement/);
+    }
+  }
+});
+
 test('guess: the answer is "up to local isometries"', () => {
   assert.equal(guess.choices[guess.answer], 'One maximally entangled qubit pair, but only up to local isometries (relabelled answers, rotations, unused extras)');
 });
