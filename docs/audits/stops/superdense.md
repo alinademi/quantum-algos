@@ -44,3 +44,46 @@ Checked 2026-12-04. Versions/locations below are actual body evidence, not abstr
 - Scoped reader links: [batch link log](https://github.com/alinademi/quantum-algos/blob/issue-414-audit-batch-18/docs/audits/batch-18-link-results.txt); 38/42 GET 200, four IBM course URLs returned 403 via curl but their body was accessible via public web retrieval; global reader-access [#9](https://github.com/alinademi/quantum-algos/issues/9) and canonical registry replay [#7](https://github.com/alinademi/quantum-algos/issues/7) remain separate. No uninterrupted full reference command completion observed at report time. Neither status nor body access is a scientific proof.
 
 **Disposition:** P3 wording defect #501; source registry correction #504. Correct protocol, lab probability/rate and bounds otherwise hold in stated domains. No unconditional PASS. Audit evidence ready for independent review; no unconditional lesson PASS, no self-approval. The native/manual gate and global registry checks remain open.
+
+## Follow-up, 2026-12-11 (Claude, #73)
+
+Base: `main` at `28fde4af7bed548eccb8465dd353f9dc0f5ca255`, merged into this branch. The original ledger above stays as written against pinned `5d178f41`, including the FALSE row superdense-02. Its batch-evidence links (`blob/issue-414-audit-batch-18/...`) move; read them at that branch head [`0c98c00a049756a4c2ae3dffe1998db48ff5931d`](https://github.com/alinademi/quantum-algos/tree/0c98c00a049756a4c2ae3dffe1998db48ff5931d/docs/audits).
+
+**Repairs merged.** These are the only commits to `superdense.mdx`, `.ts` or `.test.ts` since `5d178f41`; the sim and tests did not change.
+
+- #501 (closed; `a9e5bbb542a4a3fb0102c877b0d3e61592635af4`, merge `8f2f8489bd51ed7a1c88b3b5a075a935594829c8`; [proofs/superdense-resource-501.md](https://github.com/alinademi/quantum-algos/blob/28fde4af7bed548eccb8465dd353f9dc0f5ca255/docs/audits/proofs/superdense-resource-501.md)): myth and student level now say the pair must be shared first, by sending Bob his half or by another distribution method; no final pair member has to travel.
+- #504 (closed; `eef8dbd81673ef1ad3ec02a3d5e72b9c9692967d`, `5c320d0021fb3c0d323dbfd13e532900790ec30c`, `6a940ebabd83fed4e6e5190257f5958368b685c2`, merge `fed91823207ae2e90eac20260eca0b18a9c76c60`; [repairs/504.md](https://github.com/alinademi/quantum-algos/blob/28fde4af7bed548eccb8465dd353f9dc0f5ca255/docs/audits/repairs/504.md)): reader links moved from the IBM course page to Watrous's own PDFs; credit to Bennett and Wiesner (1992) now cites Watrous TQI §6.5; registry row `bennett-1992-superdense` marked paid, body not read.
+
+**Ledger row superdense-09 superseded.** The 12-04 ledger read the original from a University of Illinois course copy. Under the owner decision on #504 (rule B, #485 pattern) that copy is not an author, publisher or repository release and is not used as evidence. The original is now a recorded gap: Phys. Rev. Lett. 69, 2881 (1992), DOI 10.1103/PhysRevLett.69.2881; legal route APS purchase, library delivery or an author/IBM copy. The lesson credit rests on Watrous TQI §6.5 (PDF p. 397) and the protocol on TQI Example 6.55 (PDF p. 377) and Watrous UQIC §4.2 (PDF pp. 111–112). The protocol math is proved independently below and in P1 above.
+
+**Re-verified on the candidate (current lesson lines).** Independent pure-Python script with explicit kets, Kronecker products and the decoder matrix (not the sim); all checks pass.
+
+| Ledger row | Current text and lines | Status | Check |
+|---|---|---|---|
+| superdense-02 (was FALSE) | `mdx:6` myth truth "he already holds his half of the shared pair"; `mdx:22` "the pair must be shared first. One way is to send Bob his half earlier; other entanglement-distribution methods can establish the pair without sending either final pair member." | PROVEN | Entanglement swapping: \|Φ+⟩_Aa\|Φ+⟩_bB, project ab on each Bell state: probability 0.25 each, AB left in the same Bell state (known Pauli to Φ+). A and B never travel. The kid picture (`mdx:16`, "Before they part ... Bob keeps one") is one valid way, not stated as the only way. |
+| superdense-01, -03 | `mdx:22`, `mdx:28` encodings Z^m₁X^m₂, CNOT then H | PROVEN | Four encoded states orthonormal (16 inner products); decoder gives \|m₁m₂⟩ with probability 1; student example 10: Φ−, then (\|00⟩−\|10⟩)/√2, then \|10⟩. Watrous applies Z then X (X^cZ^d), equal to Z^dX^c up to global phase −1 when c=d=1. |
+| superdense-05 | `mdx:22`, `mdx:30` sent qubit I/2, χ = 2 and 0 | PROVEN | ρ_A = I/2 for all four messages. |
+| superdense-07 | lab rows, `mdx:38` | PROVEN | Correct (1+3w)/4, wrong (1−w)/4; rate 2 − H(row): w = 0, .25, .5, .75, .9, 1 give 0, 0.119759185, 0.451205059, 1.006607271, 1.496816268, 2.000000000, equal to the sim's `bitsPerQubit` to 9 decimals. |
+| superdense-09 (credit) | `mdx:28` "Bennett and Wiesner (1992) introduced the protocol, as Watrous TQI §6.5 records; Watrous's course states it with the circuit" | SOURCE-VERIFIED (free secondary) / original gap | TQI PDF p. 397: "The dense coding procedure described in Example 6.55 is due to Bennett and Wiesner (1992)." UQIC PDF p. 111 Protocol, Figure 4.4 PDF p. 112. |
+| superdense-04, -06 | `mdx:28` Prop. 6.54, Werner 2001; `mdx:30` BSST Thm 1, Table 1 | PROVEN (P1, P2) / SOURCE-VERIFIED | TQI Prop. 6.54 PDF p. 376; Werner Theorem 1 PDF p. 5; BSST Table 1 PDF p. 3, Theorem 1 and the noiseless-qubit 2-bit discussion PDF p. 8. |
+
+**Source manifest (scoped).** Fetched logged out on 2026-12-11 with `curl -sSL`, default client, no cookies. Bodies kept outside Git; re-fetch from the URL. Text read with macOS PDFKit. Every PDF hash equals the 12-06 manifest on the batch evidence branch and the #504 record. The old IBM course link (HTTP 403 on 12-06) is no longer used by the lesson or registry.
+
+| Key | URL opened | Version | HTTP, bytes | SHA-256 | Identity | Locations checked |
+|---|---|---|---|---|---|---|
+| watrous-tqi (lesson links, pick) | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf | 598-page PDF served 2026-12-11 | 200, 2459123 | `c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325` | Title, author's site | Prop. 6.54 PDF p. 376; Example 6.55 PDF p. 377; §6.5 PDF p. 397 |
+| watrous-2025-understanding (lesson link, pick) | https://jhwatrous.github.io/UQIC.pdf | July 2025 edition, CC BY-SA 4.0 | 200, 1878925 | `1d46e643b95d5545fa64c8ad6ef1af1693eb470fb67d7a1096e9987d88901d21` | §4.2 Superdense coding | Protocol PDF p. 111 (printed 105); Figure 4.4 PDF p. 112 |
+| aaronson-2018-qclec (pick) | https://www.scottaaronson.com/qclec.pdf | PDF served 2026-12-11 | 200, 7190602 | `81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f` | Lecture 9 heading | §9.1 Superdense Coding PDF p. 66 |
+| werner-2001-schemes (lesson link) | https://arxiv.org/pdf/quant-ph/0003070 (abs page also 200) | arXiv v1 | 200, 189739 | `59e1f5353f558718107b2101f254273d2e81af8aae372bb8a9eadb78d083508f` | Title "All Teleportation and Dense Coding Schemes" PDF p. 1 | Theorem 1 PDF p. 5 |
+| bennett-2002-ea-capacity (lesson link) | https://arxiv.org/pdf/quant-ph/0106052 (abs page also 200) | arXiv v2 | 200, 420971 | `2805e6c246f9d7ca17292f1b877b3c1e0d137a46a017210862e3dfd22aec0757` | Title on abs page | Table 1 PDF p. 3; Theorem 1 and N = I discussion PDF p. 8 |
+| bennett-1992-superdense (credit only) | none (paid) | — | — | — | — | Recorded gap, see above |
+
+**Checks on this candidate.** `python3 scripts/check-ref.py docs/references.md --offline`: 929 sources, 1733 lesson links, 0 problems. `python3 -B scripts/check_audit_evidence.py`: exit 0. `node --test src/lib/sims/superdense.test.ts`: 9/9 pass. Lesson, sim and tests are byte-identical to `main` `28fde4af`, so no new build or browser run here; #501 and #504 recorded their own candidate checks.
+
+**Not run or still open.**
+
+- Full registry `--links` replay: blocked on #548 (on `main` it stalls, exit 124), then #9.
+- Native screen reader and manual contrast: not run; batch issue #502 (AGENTS.md, Done means, #547).
+- Shared site shell contrast: #350, outside this stop.
+- Branch CI on this exact candidate must be green before merge.
+- coverage.json stays `queued` until an independent PASS.
