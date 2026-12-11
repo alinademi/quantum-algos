@@ -1,7 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { c, matMul, dagger, type Matrix } from '../quantum.ts';
 import { twoTerm, twoEvolution, block, signal, walk, pow } from './algorithm-hamiltonian.ts';
+
+// Stops whose sim, tool or page imports algorithm-hamiltonian.ts.
+// Naming them makes this a grouped test, so the audit evidence checker attaches it
+// only to these stops, not to every stop that uses quantum.ts.
+const consumers=['adapt-vqe','adiabatic-optimization','analog-simulation','block-encoding','classical-shadows',
+ 'condensed-matter','parameter-shift','qdrift','qsp','qsvt','qubitization','simulation','trotter',
+ 'variational','vqd','vqe'];
+
+test('every named consumer is a built stop',()=>{
+ for(const id of consumers)assert.ok(existsSync(`src/content/stops/${id}.mdx`),id);
+});
 const close=(a:number,b:number,t=1e-12)=>assert.ok(Math.abs(a-b)<=t,`${a} != ${b}`);
 const compare=(a:Matrix,b:Matrix)=>{assert.equal(a.length,b.length);a.forEach((r,i)=>{assert.equal(r.length,b[i].length);r.forEach((x,j)=>{close(x.re,b[i][j].re);close(x.im,b[i][j].im);});});};
 const identity=(n:number)=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>c(+(i===j))));
