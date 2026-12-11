@@ -55,7 +55,7 @@ Base: `main` at `28fde4af7bed548eccb8465dd353f9dc0f5ca255`, merged into this bra
 - PDF p. 1: abstract (">95%" confidence, "diamond norm ≤6.7 ×10−4"; single trapped Yb⁺ ion qubit) and "This is not a demonstration of FTQEC" (needs two-qubit gates, repeatable measurement and more qubits).
 - PDF p. 3: gauge transformation Eqs. (1)–(2), G_k → M G_k M⁻¹, matching `mdx:28`.
 
-`mdx:28` says GST showed "trapped-ion qubit operations below the fault-tolerance threshold diamond norm ≤ 6.7×10⁻⁴ (with over 95% confidence)". The numbers and confidence level match the body. **P3 wording (not changed here, parent decision):** "the" threshold and "qubit operations" do not say that it is one proven threshold for one construction, that only three single-qubit gates were tested, or that the quantity is the distance to the ideal gate. Exact fix: replace that clause with "used GST to show that three single-qubit trapped-ion gates had diamond-norm distance to their ideal gates below a proven fault-tolerance threshold of 6.7×10⁻⁴ (with over 95% confidence); this is not a demonstration of fault tolerance".
+`mdx:28` says GST showed "trapped-ion qubit operations below the fault-tolerance threshold diamond norm ≤ 6.7×10⁻⁴ (with over 95% confidence)". The numbers and confidence level match the body. **P3 wording, fixed in this follow-up:** "the" threshold and "qubit operations" do not say that it is one proven threshold for one construction, that only three single-qubit gates were tested, or that the quantity is the distance to the ideal gate. Fix applied at `mdx:28`: "used GST to show, with over 95% confidence, that three single-qubit trapped-ion gates had diamond-norm error (distance to the ideal gate) below a proven fault-tolerance threshold of 6.7×10⁻⁴. This covers single-qubit gates only, so it is one step toward fault tolerance, not a demonstration of it." Each part is in the body: "satisfy a rigorous threshold for FTQEC (diamond norm ≤6.7 ×10⁻⁴)" with ">95% confidence" (abstract, PDF p. 1); "surpass a proven threshold for FTQEC" and "pushing single-qubit gate errors below the threshold is only one step toward achieving FTQEC" (PDF p. 1); the three gates G_I, G_X, G_Y and the diamond norm of G − G_ideal (Eq. (3) and intervals, PDF p. 5). Kid and student levels, answer, description and myth do not mention this result; no other line changed.
 
 **Re-verified on the candidate (current lesson lines, same as the pin).** Independent pure-Python script (2×2 Liouville subspace matrices, explicit B and B⁻¹, not the sim).
 
@@ -65,7 +65,7 @@ Base: `main` at `28fde4af7bed548eccb8465dd353f9dc0f5ca255`, merged into this bra
 | 03, 04 | `mdx:6`, `mdx:28` simultaneous similarity leaves probabilities invariant; not every gauge keeps positivity | PROVEN | Adjacent B⁻¹B cancel; max |Δp| over all 15 settings 1.1×10⁻¹⁶ (rounding). B = diag(1, 2) maps z = 0.8 to 1.6, outside the Bloch ball. |
 | 05 | `mdx:22` 0.8, 0.6, 0.9, two gates → 0.6944; swap gives same odds | PROVEN | p = (1 + s m gⁿ)/2: n = 0, 1, 2, 5, 10 → 0.740000000, 0.716000000, 0.694400000, 0.641717600, 0.583682826 for every k ∈ {0.75, 1, 1.25}; gauged s′ = 0.6, 0.8, 1 and m′ = 0.8, 0.6, 0.48 stay in [0, 1]. |
 | 06 | `mdx:28` long repetitions, likelihood fit, Markov model, gauge optimization | SOURCE-VERIFIED | Nielsen QJ §4 pp. 16–20, §6.1 p. 25, §6.2.1 p. 27. |
-| 07 | `mdx:28` 2017 trapped-ion result | SOURCE-VERIFIED, P3 wording | See above. |
+| 07 | `mdx:28` 2017 trapped-ion result | SOURCE-VERIFIED; P3 wording fixed | See above. |
 | 08 | `mdx:32` lab badge Math calculation, notShown; Guess "No" | PROVEN | Gauge difference is exactly 0 up to rounding, so Guess answer is choice 0. Focused tests 2/2. |
 
 **Source manifest (scoped).** Fetched logged out on 2026-12-11 with `curl -sSL`, default client, no cookies. Bodies kept outside Git (arXiv non-exclusive licence; Quantum is CC BY 4.0 but not committed); re-fetch from the URL. Text read with macOS PDFKit. Every PDF hash equals the 12-06 JSON on the batch evidence branch except Nielsen arXiv v2, which the 12-06 JSON did not fetch.
@@ -81,11 +81,11 @@ Base: `main` at `28fde4af7bed548eccb8465dd353f9dc0f5ca255`, merged into this bra
 
 No paywalled original is needed: every claim rests on the free bodies above. The DOI 10.1038/ncomms14485 version (open access in Nat. Commun.) was not separately fetched.
 
-**Checks on this candidate.** `python3 scripts/check-ref.py docs/references.md --offline`: 929 sources, 1733 lesson links, 0 problems. `python3 -B scripts/check_audit_evidence.py`: exit 0. `node --test src/lib/sims/gate-set-tomography.test.ts`: 2/2 pass. Lesson, sim and tests are byte-identical to `main` `28fde4af` and to the pin, so no new build or browser run here; the 12-06 functional browser run on the batch branch covered the current shared MathLab.
+**Checks on this candidate.** `python3 scripts/check-ref.py docs/references.md --offline`: 929 sources, 1733 lesson links, 0 problems. `python3 -B scripts/check_audit_evidence.py`: exit 0. `node --test src/lib/sims/gate-set-tomography.test.ts`: 2/2 pass. This candidate changes one sentence of `gate-set-tomography.mdx:28` (prose only; sim and tests byte-identical to `main`). `npm test`: 3356/3356 pass. `npx astro build`: 345 pages. Real Chrome (Playwright, fresh build, `astro preview --ignore-lock` on loopback port 4941, stopped after the run): page served the new sentence; at 320, 390, 768 and 1280 px all three reading levels, the Guess (right answer "No"), every lab option with Calculate, and Reset work; no page overflow and no console errors. Axe was not rerun: the change is text inside an existing paragraph with no new element, link or control.
 
 **Not run or still open.**
 
-- P3 wording at `mdx:28` above: parent decision; a lesson change would need build and a 4-width browser check.
+- The `mdx:28` fix needs independent review with this candidate.
 - Full registry `--links` replay: blocked on #548 (on `main` it stalls, exit 124), then #9.
 - Native screen reader and manual contrast: not run; batch issue #502 (AGENTS.md, Done means, #547).
 - Shared site shell contrast: #350, outside this stop.
