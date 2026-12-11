@@ -2,10 +2,22 @@
 // q0 is the most significant bit; inverse QFT means the adjoint.
 import { c, expi, scale, P, type State, type Matrix } from '../quantum.ts';
 import { gate,op,control,swap,inverse,type Op } from './gate-lab.ts';
-export const range=(n:number)=>Array.from({length:n},(_,i)=>i);
-export const parity=(x:number)=>{let p=0;while(x){p^=x&1;x>>>=1;}return p;};
-export const uniform=(n:number):State=>range(n).map(()=>c(1/Math.sqrt(n)));
-export const fourier=(n:number,reverse=false):Matrix=>{if(!Number.isSafeInteger(n)||n<1)throw Error('invalid Fourier dimension');return range(n).map(y=>range(n).map(x=>scale(expi((reverse?-1:1)*2*Math.PI*((x*y)%n)/n),1/Math.sqrt(n))));};
+// Dense visualization allocations, not asymptotic circuit resource bounds.
+const MAX_VECTOR=100_000, MAX_MATRIX=1024;
+export const range=(n:number)=>{
+ if(!Number.isSafeInteger(n)||n<0||n>MAX_VECTOR)throw new RangeError('invalid dense range size');
+ return Array.from({length:n},(_,i)=>i);
+};
+/** Popcount modulo 2 of a nonnegative safe integer (all 53 available bits). */
+export const parity=(x:number)=>{
+ if(!Number.isSafeInteger(x)||x<0)throw new RangeError('invalid parity integer');
+ let p=0,v=BigInt(x);while(v){p^=Number(v&1n);v>>=1n;}return p;
+};
+export const uniform=(n:number):State=>{
+ if(!Number.isSafeInteger(n)||n<1||n>MAX_VECTOR)throw new RangeError('invalid uniform dimension');
+ return range(n).map(()=>c(1/Math.sqrt(n)));
+};
+export const fourier=(n:number,reverse=false):Matrix=>{if(!Number.isSafeInteger(n)||n<1||n>MAX_MATRIX)throw new RangeError('invalid dense Fourier dimension');return range(n).map(y=>range(n).map(x=>scale(expi((reverse?-1:1)*2*Math.PI*((x*y)%n)/n),1/Math.sqrt(n))));};
 export const qftOps=(n:number,reverse=false):Op[]=>{
  if(!Number.isInteger(n)||n<0||n>30)throw Error('invalid QFT wire count');
  const ops:Op[]=[];
@@ -13,11 +25,11 @@ export const qftOps=(n:number,reverse=false):Op[]=>{
  for(let i=0;i<Math.floor(n/2);i++)ops.push(swap(i,n-1-i));
  return reverse?inverse(ops):ops;
 };
-export const phaseRegister=(m:number,phase:number):State=>{if(!Number.isSafeInteger(m)||m<1||!Number.isFinite(phase))throw Error('invalid phase register');return range(m).map(k=>scale(expi(2*Math.PI*((k*(phase%1))%1)),1/Math.sqrt(m)));};
+export const phaseRegister=(m:number,phase:number):State=>{if(!Number.isSafeInteger(m)||m<1||m>MAX_VECTOR||!Number.isFinite(phase))throw new RangeError('invalid phase register');return range(m).map(k=>scale(expi(2*Math.PI*((k*(phase%1))%1)),1/Math.sqrt(m)));};
 // The geometric sum is exactly a Kronecker delta on the power-of-two phase grid.
 // Off-grid weights use the Dirichlet kernel; no positive weight is clipped.
 export function phaseOdds(m:number,phase:number){
- if(!Number.isSafeInteger(m)||m<1||!Number.isInteger(Math.log2(m))||!Number.isFinite(phase))throw Error('invalid power-of-two phase register');
+ if(!Number.isSafeInteger(m)||m<1||m>MAX_VECTOR||!Number.isInteger(Math.log2(m))||!Number.isFinite(phase))throw new RangeError('invalid power-of-two phase register');
  // Scaling a binary64 number by a power of two preserves its fractional residual.
  const grid=(phase%1)*m,nearest=Math.round(grid),e=grid-nearest;
  if(e===0)return range(m).map(y=>+(y===((nearest%m)+m)%m));
@@ -45,7 +57,7 @@ export function orbit(a:number,n:number){
 // Trace out modular residues, grouping k by k mod r. Each lane is a geometric sum
 // of floor(m/r) or ceil(m/r) terms. Roots of unity give exact zero via integer congruence.
 export function periodOdds(m:number,r:number){
- if(![m,r].every(Number.isSafeInteger)||m<1||r<1)throw Error('invalid period');
+ if(![m,r].every(Number.isSafeInteger)||m<1||m>MAX_VECTOR||r<1)throw new RangeError('invalid period');
  const q=Math.floor(m/r),rem=m%r, M=BigInt(m),R=BigInt(r);
  return range(m).map(y=>{
   const e=BigInt(y)*R%M;

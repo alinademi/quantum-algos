@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {checkLabs,close,matrix,value} from './gate-lab-checks.ts';
-import { I, X, Z, c,add,scale,inner,matMul,dagger,matVec,ket0,ket1,probs } from '../quantum.ts';
+import { I, X, Y, Z, c,add,scale,mul,inner,matMul,dagger,matVec,ket0,ket1,probs } from '../quantum.ts';
 import { eye } from './gate-lab.ts';
 import {twoEvolution,block,pow,walk} from './algorithm-hamiltonian.ts';
 import {transformedEntry} from './qsvt.ts';
@@ -98,3 +98,21 @@ test('qubitization return amplitude and FeMoco throughput benchmark',()=>{
 });
 
 test('FeMoco guess matches the independent throughput bound',async()=>{const {guess}=await import('./femoco.ts');assert.equal(guess.choices[guess.answer],String(1e14/1000));});
+
+// #397: Switch fixed Hamiltonians in chronological order, not one exponential of their integral.
+test('noncommuting unit-time X then Z has a Y component absent from the integrated exponential',()=>{
+ const C=Math.cos(1),S=Math.sin(1),x=twoEvolution(1,0,1),z=twoEvolution(0,1,1);
+ const ordered=matMul(z,x),reversed=matMul(x,z),integrated=twoEvolution(1,1,1);
+ // Independent scalar Pauli expansion of each ordered product.
+ const expected=(sign:number)=>I.map((row,i)=>row.map((v,j)=>
+   add(add(scale(v,C*C),mul(c(0,-C*S),add(X[i][j],Z[i][j]))),mul(c(0,sign*S*S),Y[i][j]))));
+ matrix(ordered,expected(-1));matrix(reversed,expected(1));
+ const yCoeff=(u:typeof I)=>{const yu=matMul(Y,u);return scale(add(yu[0][0],yu[1][1]),.5)};
+ close(yCoeff(ordered).re,0);close(yCoeff(ordered).im,-S*S);
+ close(yCoeff(reversed).im,S*S);
+ close(yCoeff(integrated).re,0);close(yCoeff(integrated).im,0);
+ // Nonzero versus zero coefficient is invariant under multiplication by any global phase.
+ assert.ok(Math.hypot(yCoeff(ordered).re,yCoeff(ordered).im)>.7);
+ matrix(matMul(dagger(ordered),ordered),I);
+ matrix(matMul(dagger(reversed),reversed),I);
+});
