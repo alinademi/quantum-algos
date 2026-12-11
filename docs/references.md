@@ -29,7 +29,7 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | lindblad-1976-generator | Lindblad | 1976 | On the generators of quantum dynamical semigroups | Communications in Mathematical Physics | Paper | Research | 10.1007/BF01608499 | - | - | Body not read here (listed as free on Project Euclid; not reachable from the audit environment). manzano-2020-lindblad p. 1 names the GKSL equation; derivation in Lidar §IX. See docs/audits/batch-15-historical.md |
 | ogawa-2000-stein | Ogawa and Nagaoka | 2000 | Strong converse and Stein’s lemma in quantum hypothesis testing | IEEE Transactions on Information Theory | Paper | Research | 10.1109/18.887855 | arXiv:quant-ph/9906090 | https://arxiv.org/abs/quant-ph/9906090 | arXiv title: "Strong Converse and Stein’s Lemma in the Quantum Hypothesis Testing" |
 | hiai-1991-stein | Hiai and Petz | 1991 | The proper formula for relative entropy and its asymptotics in quantum probability | Communications in Mathematical Physics | Paper | Research | 10.1007/BF02100287 | - | - | Body not read here (listed as free on Project Euclid; not reachable from the audit environment). ogawa-2000-stein p. 1 credits Hiai and Petz; see Tomamichel §7.1. See docs/audits/batch-15-historical.md |
-| schumacher-1997-classical | Schumacher and Westmoreland | 1997 | Sending classical information via noisy quantum channels | Physical Review A | Paper | Research | 10.1103/PhysRevA.56.131 | - | - | Proof available in Watrous §8.1.2 |
+| schumacher-1997-classical | Schumacher and Westmoreland | 1997 | Sending classical information via noisy quantum channels | Physical Review A | Paper | Research | 10.1103/PhysRevA.56.131 | - | - | Paid; body not read here (no lawful free copy found, 2026-12-11). watrous-tqi §8.5 p. 558 (PDF p. 566) credits Holevo (1998) and this paper with independent proofs of the HSW theorem; proof in Watrous §8.1.2, Theorem 8.27, and holevo-1998-capacity p. 3, Theorem. See docs/audits/batch-16-historical.md |
 | bennett-1997-erasure | Bennett, DiVincenzo and Smolin | 1997 | Capacities of Quantum Erasure Channels | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.78.3217 | arXiv:quant-ph/9701015 | https://arxiv.org/abs/quant-ph/9701015 | - |
 | barnum-1996-broadcast | Barnum et al. | 1996 | Noncommuting Mixed States Cannot Be Broadcast | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.76.2818 | arXiv:quant-ph/9511010 | https://arxiv.org/abs/quant-ph/9511010 | - |
 | holevo-1998-capacity | Holevo | 1998 | The capacity of the quantum channel with general signal states | IEEE Transactions on Information Theory | Paper | Research | 10.1109/18.651037 | arXiv:quant-ph/9611023 | https://arxiv.org/abs/quant-ph/9611023 | arXiv title: "The Capacity of Quantum Channel with General Signal States" |
@@ -68,7 +68,7 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | aaronson-2016-cheats | Aaronson, Ben-David and Kothari | 2015 | Separations in query complexity using cheat sheets | arXiv | Paper | Research | - | arXiv:1511.01937 | https://arxiv.org/abs/1511.01937 | STOC 2016 |
 | farhi-1998-parity | Farhi et al. | 1998 | A Limit on the Speed of Quantum Computation in Determining Parity | arXiv | Paper | Research | - | arXiv:quant-ph/9802045 | https://arxiv.org/abs/quant-ph/9802045 | - |
 | zalka-1999-optimal | Zalka | 1999 | Grover’s quantum searching algorithm is optimal | Physical Review A | Paper | Research | 10.1103/PhysRevA.60.2746 | arXiv:quant-ph/9711070 | https://arxiv.org/abs/quant-ph/9711070 | - |
-| adleman-1997-computability | Adleman, DeMarrais and Huang | 1997 | Quantum Computability | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539795293639 | - | - | Historical attribution; explicit credit and proof in Fortnow–Rogers, Corollary 3.5; also Watrous, Lecture 22 |
+| adleman-1997-computability | Adleman, DeMarrais and Huang | 1997 | Quantum Computability | SIAM Journal on Computing | Paper | Research | 10.1137/S0097539795293639 | - | - | Paid; body not read here (no lawful free copy found, 2026-12-11). Historical attribution; fortnow-1999-quantum v1 p. 7, Corollary 3.5, credits BQP ⊆ PP to this paper, proved via Theorem 3.1 (p. 6); also Watrous, Lecture 22. See docs/audits/batch-12.md (#3) |
 | bouwmeester-1997-teleportation | Bouwmeester et al. | 1997 | Experimental quantum teleportation | Nature | Paper | Research | 10.1038/37539 | - | https://qudev.phys.ethz.ch/static/website-2008-2015/content/courses/QSIT11/pdfs/Bouwmeester1997.pdf#page=1 | - |
 | shannon-1949-secrecy | Shannon | 1949 | Communication Theory of Secrecy Systems | Bell System Technical Journal | Paper | Research | 10.1002/j.1538-7305.1949.tb00928.x | - | https://www.cs.virginia.edu/~evans/greatworks/shannon1949.pdf#page=25 | Section 10, perfect secrecy |
 | kadowaki-1998-annealing | Kadowaki and Nishimori | 1998 | Quantum annealing in the transverse Ising model | Physical Review E | Paper | Research | 10.1103/PhysRevE.58.5355 | arXiv:cond-mat/9804280 | https://arxiv.org/abs/cond-mat/9804280 | - |
@@ -2204,8 +2204,8 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | error-suppression | krantz-2019-guide | Section III.E.3, Dynamical error suppression | https://arxiv.org/abs/1904.06560 |
 | error-suppression | viola-1999-decoupling | Full paper: dynamical decoupling | https://arxiv.org/abs/quant-ph/9809071 |
 | zne | ibm-course-toolsadvantage | Error mitigation: Zero-noise extrapolation (ZNE) | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-mitigation#zero-noise-extrapolation-zne |
-| zne | cai-2023-mitigation | Section III.A, Zero-noise extrapolation | https://arxiv.org/abs/2210.00921 |
-| zne | temme-2017-mitigation | Full paper: ZNE and PEC | https://arxiv.org/abs/1612.02058 |
+| zne | cai-2023-mitigation | Section III.A, Zero-noise extrapolation | https://arxiv.org/pdf/2210.00921v3#page=6 |
+| zne | temme-2017-mitigation | Deferred approach to the limit | https://arxiv.org/pdf/1612.02058v3#page=2 |
 | pec | ibm-course-toolsadvantage | Error mitigation: Probabilistic error cancellation (PEC) | https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-mitigation#probabilistic-error-cancellation-pec |
 | pec | cai-2023-mitigation | Section III.B, Probabilistic error cancellation | https://arxiv.org/abs/2210.00921 |
 | pec | vandenberg-2023-pec | Full paper: PEC with learned noise | https://arxiv.org/abs/2201.09866 |
@@ -2218,8 +2218,8 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | mitigation-zoo | cai-2023-mitigation | Section III.D, Symmetry constraints | https://arxiv.org/abs/2210.00921 |
 | mitigation-zoo | huggins-2021-virtual | Full paper: virtual distillation | https://arxiv.org/abs/2011.07064 |
 | mitigation-zoo | czarnik-2021-cdr | Full paper: Clifford data regression | https://quantum-journal.org/papers/q-2021-11-26-592/pdf/ |
-| mitigation-limits | takagi-2022-limits | Full paper: limits of mitigation | https://arxiv.org/abs/2109.04457 |
-| mitigation-limits | quek-2024-limits | Full paper: tighter limits | https://arxiv.org/abs/2210.11505 |
+| mitigation-limits | takagi-2022-limits | Theorem 3 | https://arxiv.org/pdf/2109.04457v5#page=6 |
+| mitigation-limits | quek-2024-limits | Theorem 1 | https://arxiv.org/pdf/2210.11505v3#page=3 |
 | mitigation-limits | cai-2023-mitigation | Section II.D, Exponential scaling of the sampling overhead | https://arxiv.org/abs/2210.00921 |
 | ft-algorithm-demos | bluvstein-2023-logical | Full paper: algorithms on 48 logical qubits | https://arxiv.org/abs/2312.03982 |
 | ft-algorithm-demos | perlin-2026-ft | Abstract: QAOA and HHL on up to 12 logical qubits, near break-even (Phys. Rev. X 2026) | https://arxiv.org/abs/2603.04584 |
