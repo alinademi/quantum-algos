@@ -2,8 +2,9 @@
 // The timeline as an ordered list, oldest first. `limit` keeps only the latest events (for the home page).
 import { events, kindLabel, registry } from '../../lib/timeline.ts';
 import { stop, href } from '../../lib/curriculum.ts';
-interface Props { limit?: number }
-const { limit } = Astro.props;
+interface Props { limit?: number; level?: 2 | 3 }
+const { limit, level = 3 } = Astro.props;
+const H = `h${level}`;
 const reg = registry();
 const shown = limit ? events.slice(-limit) : events;
 ---
@@ -13,7 +14,7 @@ const shown = limit ? events.slice(-limit) : events;
       <p class="when doto"><time datetime={String(e.year)}>{e.year}</time></p>
       <div class="body">
         <p class="label">{kindLabel[e.kind]}</p>
-        <h3>{e.title}</h3>
+        <H>{e.title}</H>
         <p>{e.line}</p>
         <p class="meta">
           {e.lessons.length > 0 && (
@@ -38,7 +39,7 @@ const shown = limit ? events.slice(-limit) : events;
   .ev.algorithm { border-left-color: var(--signal) }
   .when { margin: 0; font-size: 2rem; line-height: 1 }
   .body { min-width: 0; display: grid; gap: var(--s2) }
-  h3 { font-size: 1.375rem }
+  .body :is(h2, h3) { font-size: 1.375rem }
   .body p { margin: 0; overflow-wrap: anywhere }
   .meta { display: grid; gap: .25rem; font-size: .9375rem; color: var(--ink-2) }
   .src { font-size: .875rem }
