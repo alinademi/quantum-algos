@@ -86,9 +86,9 @@ export const mathLab: MathLab = {
   run: vals => {
     const d = find(vals.device), S = chshValue(d), diff = maxDifference(d);
     const at = Math.abs(S - TSIRELSON) < 1e-9;
-    const verdict = at ? 'S = 2√2: the CHSH self-test applies. Under its assumptions (separate devices, no signaling, free inputs, i.i.d. rounds), any devices with this score are, up to local isometries, one maximally entangled qubit pair with anticommuting measurements, plus parts that change nothing.'
-      : S > 2 + 1e-9 ? 'S is above 2 but below 2√2: the CHSH self-test does not apply. These statistics come from a partially entangled pair here, and other devices might give them too.'
-      : 'S is at most 2: a local plan can reproduce these statistics, so nothing about entanglement follows.';
+    const verdict = at ? 'S = 2√2: the exact CHSH self-test applies to these true probabilities. Under a quantum tensor-product realization, separate devices that cannot communicate, and free inputs, the state contains a maximally entangled qubit pair up to local isometries, with anticommuting measurement actions on the state and possible unused parts. No i.i.d. rounds are required for the exact theorem; they can help estimate a fixed distribution from finite data.'
+      : S > 2 + 1e-9 ? 'S is above 2 but below 2√2: the exact maximal-score self-test does not apply. These statistics come from a partially entangled pair here, and other devices might give them too.'
+      : 'S is at most 2: this device has a local deterministic table, and the score alone cannot certify entanglement.';
     const pairs = bits.flatMap(x => bits.map(y => [x, y] as const));
     return [
       row('Device', d.text),
