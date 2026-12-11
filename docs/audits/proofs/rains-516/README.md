@@ -1,0 +1,108 @@
+# Five-qubit code uniqueness: independent proof follow-up, 2026-12-06
+
+Refs #516, #99, batch 20 #416. Candidate base main `fc4ef7e2987f2c49c44f43202b7465c601b72e53`. Preserve the [previous lesson ledger](https://github.com/alinademi/quantum-algos/blob/issue-99-audit-five-qubit-code/docs/audits/stops/five-qubit-code.md). Its construction, syndrome, minimality and CSS proofs are not changed. The missing theorem is Rains 1999, Corollary 10, not a finite enumeration of stabilizer codes. We prove it for all complex two-dimensional exact quantum code subspaces. [Source manifest](sources.md).
+
+## 1. General Singleton equality and AME reduction
+
+A code ((n,K,d)) has a K-dimensional subspace Q and corrects the erasure of every set of at most d−1 qubits. For an orthonormal basis v_j of Q, form its normalized purification |Ψ> = K^(-1/2) Σ_j |j>_R |v_j>. Correctability means that P O_A P is scalar on Q for every operator O_A on an erased subsystem A, where P is the code projection. By comparing matrix elements, this is equivalent to ρ_RA = ρ_R⊗ρ_A (the off-diagonal reduced operators vanish, and the diagonal ones coincide). Here ρ_R = I/K. For disjoint correctable A and B, let C be the remaining physical qubits. Purity and entropy subadditivity give
+
+S(R)+S(A) = S(BC) ≤ S(B)+S(C),
+S(R)+S(B) = S(AC) ≤ S(A)+S(C).
+
+Adding gives log₂ K ≤ S(C) ≤ |C|. When K=2^|C|, both inequalities are equalities, ρ_C=I/2^|C|, and ρ_AC=ρ_A⊗ρ_C, ρ_BC=ρ_B⊗ρ_C. The entropy equality criteria follow from nonnegative relative entropy: S(A)+S(C)−S(AC)=D(ρ_AC||ρ_A⊗ρ_C), zero exactly at equality.
+
+For ((4,4,2)) choose A and B single qubits; C is any remaining pair. Thus every physical pair is maximally mixed, every one-qubit reduced state is I/2, and every triple (A∪C or B∪C) is I/8. In particular
+
+Tr_i P = I_8/2, Tr_{pair} P = I_4, P σ_i P=0
+
+for each single-site traceless Pauli σ_i. This proof establishes purity even though none was assumed. The last identity is the erasure compression condition with expectation zero on the maximally mixed single-site marginal of P/4.
+
+For ((5,2,3)) choose A,B as two disjoint pairs and C a single qubit. For every such partition C is mixed and independent of A and B. For any pair of data qubits i,j, choose C=i and A containing j: ρ_ij=I/4 because both individual qubits are maximally mixed. Then every triple C∪A is I/8. Erasure decoupling gives ρ_R⊗ρ_A=I/8 for R and any data pair. Therefore every three-qubit marginal of the six-qubit purification is maximally mixed. Call such a state AME(6,2). No stabilizer form was assumed.
+
+Conversely, for any AME(6,2) state, trace out any pair W. Their marginal is I/4, so the complementary four-qubit state is P/4 for a rank-four projection P (Schmidt decomposition). Use W as a reference of dimension four. Its joint marginal with any one of the remaining qubits is I/8, so the rank-four code corrects any one erasure (and is pure). Thus each four-site marginal has exactly the ((4,4,2)) hypotheses above.
+
+## 2. Exact quartic step: the two-site marginal commutes with P
+
+This is the omitted dependency of Rains 1999 Theorem 8, originally cited as a manuscript, published as Rains 2000, Polynomial invariants of quantum codes, Theorem 6. The original paper compresses several permutation identities. The following finite exact identity proof avoids assumptions about the form of any code. It characterizes only the permutations required for the commutator, not the continuous code space.
+
+Take any rank-four Hermitian projection P on four qubits satisfying Tr_i P=I/2 and the one-site erasure compression identity above. For any v in Q and set S define D_S(v) = Tr_{S^c}(vv†)⊗I_{S^c}. Then
+
+κ_S = E_v ||[D_S(v),P]||_HS² = 2 E_v [Tr(P D_S(v)^2) − Tr(P D_S(v) P D_S(v))] ≥ 0,
+
+with v an unnormalized standard complex Gaussian on Q. These equalities follow by expanding the commutator (anti-Hermitian), cyclic trace and P²=P. The Gaussian has full support on Q. Writing v=Σ_j z_j v_j with independent circular standard complex normal z_j, E(z_i z_j* z_k z_l*)=δ_ijδ_kl+δ_ilδ_kj by independence, E|z_i|²=1 and E|z_i|⁴=2. Thus E[(vv†)⊗(vv†)]=(P⊗P)(I+F), F swaps the two entire copies. For |S|=1 the single-site compression identity implies D_S(v)=||v||² I/2 and κ_S=0.
+
+For a tuple of k-copy permutations t=(p_1,p_2,p_3,p_4), with T(p_i) sending a position j to p_i(j) on that local qubit's copies, put A_t=Tr[P^⊗k (⊗_i T(p_i))]. Use G_t=the average of A_t over the 24 permutations of the four site labels. All equalities below are identities of these averages for every actual P; no positivity/equality assumptions beyond P²=P, Tr_i P=I/2 and κ_single=0. Simultaneous relabeling of the copy labels conjugates T without changing the trace. G is also unchanged by site-permutation.
+
+Two exact contractions suffice. If copy j is a fixed point at f≥1 sites, summing its indices at these sites partially traces that copy of P. Tr_i P=I/2 implies this trace is 2^(f−2) I on its remaining sites (including f=4, where Tr P=4). Delete j from every local cycle and multiply by 2^(f−2). If all four permutations send j to the same different copy l, then the full connecting index is contracted between two P factors, giving P²=P; splice j out of every cycle with no factor. These rules are direct index contractions. Degree 1 is Tr P=4. Degree 2 always has a fixed point or common arrow.
+
+For degree 3 choose the cycle (012). For degree 4 choose c1=(0123), c2=(0231), c3=(0312). Each of the other derangements is a rational linear combination of the chosen cycle(s) and permutations having a fixed point, in the representation on (C²)^⊗k. To avoid assuming a spanning statement, [quartic.py](quartic.py) builds the actual 2^k by 2^k zero-one matrices, computes rational independent columns and verifies every replacement by exact matrix equality. Seven identities (one at degree 3, six at degree 4) suffice. Replacing each unchosen derangement adds terms with fixed points (which reduce the degree) or reduces the number of unchosen cycles. Any tuple now using one chosen cycle has a common arrow. At degree 4 any pair of chosen cycles shares an arrow (c1,c2 at 2→3; c2,c3 at 3→1; c1,c3 at 1→2), so tuples with at most two also reduce. Remaining tuples use all three and one repeats. The finite simultaneous copy-conjugation orbit check in the certificate, including site-permutation symmetry, identifies every surviving tuple with a single scalar x=G_(c1,c1,c2,c3). These are identities for the tensor contractions, not fits to numerical values.
+
+For clarity, the exact permuted traces arising from the Gaussian identity are the following. Label the two random factors as copies 0,1. In the positive term Tr(P D²) use copy 2 for P; at sites in S take the 3-cycle (021) and elsewhere identity. In the negative term Tr(P D P D) use copies 2,3 for P; on S take (0213), elsewhere (23). Reading a cycle in reverse order gives the matrix trace order in our convention for T. Off S the two random factors are each independently traced. Wick's second term right-multiplies all site permutations by (01), because it inserts the full-copy swap. Therefore the average of κ_S over all subsets of size s is twice the positive pair of G contractions minus twice the negative pair. The recursive exact certificate computes, in rational arithmetic,
+
+mean |S|=1 κ_S = 12−12x,
+mean |S|=2 κ_S = 16−16x.
+
+Since the first expression is zero, x=1, and the second is zero. Each κ_S≥0, so every κ_S=0 for pairs individually. The integrand is continuous and nonnegative and Gaussian measure has full support, hence it vanishes at every v in Q. We have proved
+
+[Tr_{S^c}(vv†)⊗I,P]=0 for every v in Q and every pair S.
+
+This is the needed portion of Theorem 6 of the invariants paper. No rounding, fitted values or examples of codes are used as universal proof. The algebraic certificate evaluates closed tensor identities of dimension at most 16, plus exact symbolic scalar coefficients. Its auxiliary independent contraction tests check the permutation orientation.
+
+## 3. Pair refinement into a Bell basis (including degeneracy)
+
+Fix a pair S. Any spectral projection Π of Tr_{S^c}(vv†) commutes with P when tensored with identity, by §2 and polynomial functional calculus. More generally split a commuting subspace Π by the spectral projections of marginals of vectors in Q′=image(P(Π⊗I)). They vanish outside Π, so the projections within Π (including zero eigenspace) commute with P and refine the subcode. For Π of rank r, the subcode dimension is exactly
+
+Tr[P(Π⊗I)] = Tr(Π Tr_{S^c} P) = Tr Π = r.
+
+If no vector in Q′ splits Π, each normalized v∈Q′ must have reduced state Π/r. The normalization fixes that scalar, even if the marginal has a zero eigenvalue (zero and positive would split Π). Let v_α, α=1,…,r be an orthonormal basis of Q′. Polarize the identity Tr_{S^c}(vv†)=||v||² Π/r, using v_α+v_β and v_α+i v_β, to get Tr_{S^c}(v_α v_β†)=δ_αβ Π/r. Writing v_α = r^(-1/2) Σ_i |i>⊗|w_αi> gives <w_βj|w_αi>=δ_αβ δ_ij, so r²≤dim(S^c)=4. Thus r≤2.
+
+The case r=2 is impossible. Regard Π's two-dimensional support as a single effective qubit A′; the other two physical qubits are C,D. Purify Q′ by a reference qubit R. Polarization makes ρ_RA′=I/4; original pure single-site erasure implies ρ_RC=ρ_RD=I/4 by its compression identity restricted to Q′. By complementary spectra of a pure state, all six pair marginals of the four-qubit purification are maximally mixed. No such AME(4,2) state exists, as follows without a classification theorem. For a pure four-qubit ρ let A_w=Σ_{weight(E)=w}(Tr ρE)^2 over Hermitian Pauli words. Then A0=1, A1=A2=0. Each triple has purity 1/2 by the complementary single-site marginal; its Pauli expansion gives 1/2=(1+Σ_{E supported on this triple, weight3} expectation²)/8. Each triple thus contributes 3 to A3, with disjoint exact support terms, so A3=12. Global purity gives Σ A_w=16, hence A4=3. But the positive density operator ρ̃=Y^⊗4 ρ^T Y^⊗4 multiplies a weight-w Pauli coefficient by (−1)^w, so Tr(ρρ̃)=(1−12+3)/16<0, impossible since trace product of positive semidefinite matrices is nonnegative. This proves the obstruction. This extra argument avoids the short Singleton-only refinement step in the original printed proof, which does not by itself rule out this particular fixed-pair erasure subcode.
+
+Consequently an unsplittable Π must have rank one. Repeated proper refinement terminates (rank decreases); four orthogonal rank-one pair projections commute with P, giving four 1-dimensional subcodes. Each vector there has a product form |w_j>_S⊗|z_j>_{S^c}. Since Q is pure to single-qubit errors, each |w_j> has both single-site margins I/2. The four |w_j> form an orthonormal maximally entangled basis.
+
+Such a basis is locally equivalent to the Bell basis. Associate to |w_j> its 2×2 coefficient matrix M_j multiplied by √2. The marginal conditions mean M_j is unitary; orthogonality means Tr(M_j† M_l)/2=δ_jl. A local unitary on the first qubit can make M_0=I. Each of the other traceless unitaries is, after phase, n_j·σ for a unit real vector n_j: traceless means eigenvalues ±λ, and rescale to ±1, Hermitian. The trace inner products say the three n_j form an orthonormal frame. Changing their individual signs (basis projectors unaffected) makes it right-handed. SU(2) conjugation of Pauli vectors realizes every proper rotation by rotations e^(−iθ n·σ/2), whose effect follows by multiplying the Pauli matrices. A further local pair U⊗U* maps the frame to X,Y,Z while keeping M0=I. Hence the Bell-basis projections on S commute with P, after appropriate independent local basis changes on those two qubits. In particular P commutes with the matched XX and ZZ pair operators.
+
+## 4. Four-qubit code classification, including continuous nonadditive candidates
+
+Choose local bases for pair 1,2 so X1X2, Z1Z2 (and therefore Y1Y2) commute with P. For pair 1,3 use §3, choose the local basis on 3, so P commutes with A_j⊗σ_j^(3), where A_j=n_j·σ on qubit 1, and n_j forms an orthonormal triad (signs harmless). This keeps qubit 1's already chosen axes fixed. If a component n_{jk} is nonzero, anticommuting A_j⊗σ_j^(3) with σ_k^(1)σ_k^(2) gives 2n_{jk} σ_k^(2)σ_j^(3), which therefore commutes with P. If two different k occur, multiply those two commuting-with-P operators to obtain a nonzero scalar times a single Pauli on site 2 commuting with P. That is impossible: PσP=0, yet commutation would imply PσP=σP≠0. Thus each n_j is a signed coordinate vector, and the orthogonal triad permutes axes. Rotate only site 3 to arrange that X1X3, Z1Z3 commute with P (proper signed permutation sufficient, because signs do not affect commutation). Apply exactly the same argument to pair 1,4.
+
+Expand P in the orthogonal Hermitian Pauli-word basis. To commute with both XX and ZZ on pair (1,i), a word must have the same label in {I,X,Y,Z} on sites 1 and i (the two commutation bits determine the label). Conjugation by each pair operator is diagonal in this basis, so no cancelling coefficients of anticommuting words are possible. Thus P is a linear combination of IIII, XXXX, YYYY, ZZZZ. The last three are diagonal in the joint eigenspaces of XXXX and ZZZZ, with YYYY their product. Each of the four joint eigenspaces has dimension four, by the trace of the product of two commuting rank-half projectors (all nontrivial Pauli words traceless). P is a rank-four projection in their span, hence equals exactly one of the four eigenspace projectors. Local Paulis can change either eigensign independently (X flips Z sign, Z flips X). Hence every ((4,4,2)) code is locally equivalent to the +1 [[4,2,2]] code generated by XXXX and ZZZZ. This is Rains Theorem 8 with its missing contraction and refinement steps independently supplied.
+
+## 5. Six-qubit classification: align all four-qubit margins
+
+Let |ψ> be any AME(6,2). For four distinct sites U, P_U=4 Tr_{U^c}(|ψ><ψ|) is a ((4,4,2)) projection by §1. After §4 each such projection is a local rotation of the projector (I+XXXX+ZZZZ+YYYY)/4. Thus in any current bases it has three signed product terms, each local factor a traceless real unit Pauli vector, with the three local factors orthogonal on each of its four sites. This form, not only its eigenvalues, is crucial. A signed Pauli product stabilizes the four-site projector's range pointwise, so its extension by I on the two omitted sites stabilizes ψ by Schmidt decomposition.
+
+First align P_3456 so IIXXXX and IIZZZZ stabilize ψ with eigenvalue +1. Then P_1256 commutes with XX and ZZ on its sites 5,6: conjugating the whole pure density operator by either existing stabilizer and partially tracing sites 3,4 proves this. Separating each of its three product terms by taking Hilbert-Schmidt inner products on site 1 (orthogonal local vectors), each term's factor C_j⊗D_j on sites 5,6 must commute with XX and ZZ. In the Pauli expansion, the centralizer on these sites is span{II,XX,YY,ZZ}. For a product of two traceless local vectors, its real coefficient matrix is rank one and only diagonal entries may survive. A nonzero rank-one diagonal matrix has one nonzero entry. Therefore C_j,D_j each align to the same signed coordinate axis. Orthogonality implies the three terms use distinct labels. Rotate sites 1 and 2 only to match the labels on sites 5,6; local Pauli sign changes allow choosing both XXIIXX and ZZIIZZ as +1 stabilizers, without changing the first two. Existence of rotations uses the same signed-orthogonal-frame construction as in §3.
+
+Now examine P_2456. The prior four stabilizers restrict to IXXX, IZZZ, XIXX, ZIZZ in order (2,4,5,6), all commuting with P_2456 (not necessarily with one another as restrictions). For each, an untouched site separates the three product terms of P_2456 by their orthogonal local factors. Each term is invariant separately under conjugation by that restricted operator. Equality of two nonzero rank-one real tensor products implies proportional corresponding vectors (contract all but one index with nonzero linear functionals); for unit vectors this is equality up to signs. Each site is acted on by both an X and a Z conjugation in the four restrictions. The simultaneous eigendirections of these two sign-flip rotations are the three Pauli axes. Thus every product term is a signed four-letter Pauli word with no I.
+
+Commuting with the four restricted checks imposes, on unsigned labels a,b,c,d, the equalities a=b and c,d equal the two other distinct axes. For example the two bits of anticommutation with X,Z uniquely encode a label (nonidentity corresponds to the three nonzero vectors in F2²); the checks require b+c+d=0 and a+c+d=0. Thus the only unsigned candidates are
+
+XXYZ, YYZX, ZZXY or XXZY, YYXZ, ZZYX.
+
+Since the three terms at every site must have distinct labels, choosing the ordering of c,d for the first fixes which orientation family all three belong to. A simultaneous H on all six sites exchanges X,Z, negates Y, and interchanges the two families while keeping the prior stabilizer groups. Hence without any qubit permutation take the first family; signs of the three terms may differ from +. Two independent signed stabilizers from this marginal extend to IXIXYZ and IZIZXY on six sites. Together with the previous four they give the six unsigned words
+
+IIXXXX, IIZZZZ, XXIIXX, ZZIIZZ, IXIXYZ, IZIZXY.
+
+Their binary symplectic vector rank is six, and their pairwise symplectic products vanish (exact finite certificate in [check.py](check.py)). This implies the signed generators with consistent chosen eigenvalues generate 64 distinct Pauli words, only identity has nonzero trace, and the common eigenspace is one-dimensional. Any choice of their six eigensigns can be changed to any other by a tensor product of local Pauli operators. Indeed the map from a Pauli vector in F2^12 to its six commutation bits has rank six, since the six vectors are independent and the symplectic form nondegenerate. Thus all AME(6,2) states are equivalent under local one-qubit unitaries to one fixed pure state, without physical qubit permutations.
+
+This also fills in the abbreviated coefficient argument in Corollary 9. It is not an enumeration of unknown codewords: the rank test comes only after the continuous classification is forced by the four-qubit marginal argument.
+
+## 6. Corollary 10, exact scope, claim ledger
+
+For any ((5,2,3)) code, its purification is AME(6,2) by §1. The standard five-qubit stabilizer construction has these code parameters: the four independent commuting generators XZZXI, IXZZX, XIXZZ, ZXIXZ have 15 distinct nonzero single-site syndromes, so every one-qubit error is uniquely corrected; weight-three normalizer witness IYYIX gives distance exactly three. These finite facts were proved in prior ledger and rechecked by [check.py](check.py) without assuming classification. Its purification is another AME(6,2). By §5 these two purification states differ only by a product of one-qubit unitaries including the reference. Trace out that reference, which removes its unitary and leaves an exact equivalence between the original projections on the five physical qubits. This is actual local unitary equivalence of subspaces, including non-stabilizer presentations, not a claim that they are literally the same signed stabilizer generators or that every equivalence is Clifford. No qubit permutation is required. The proof assumes exact codes, not approximate recovery or noise tolerance.
+
+| Claim/location | Disposition |
+|---|---|
+| five-qubit-code.mdx:28, every ((5,2,3)) locally equivalent | PROVEN §§1–6; Rains 1999 Theorem 8, Corollaries 9–10. Prior unresolved P2 #516 repaired in proof evidence. |
+| Imported quartic commutator identity | PROVEN §2, seven exact rational matrix relations and contraction certificate; Rains 2000 Theorem 6 inspected. |
+| Four-site Bell basis degeneracy and six-site alignment | PROVEN §§3–5, including fixed-pair refinement, local rotations and signed rank certificate. |
+| Other lesson claims, scope/needs, history, lab and prior links | Existing dated #99 ledger preserved. This proof-only follow-up does not change or supersede the separate reference/accessibility gates. |
+
+No formal lesson PASS before the required remaining checks. Do not edit the old evidence or coverage.
+
+## 7. Independent verification evidence
+
+Separate observer independently read the actual proof and ran both Python certificates. No remaining mathematical gap was found in the assigned theorem. Exact local identities (one cubic and six quartic) and the symbolic commutator coefficients pass; independent rank/syndrome checks, 40 triple marginals, all 64 signed eigenspaces reachable by local Paulis and 60 Wick/contraction comparisons pass. The lab oracle separately constructs the two codewords by tensor matrix contractions and tests all 1,024 Pauli strings × six input states: 6,144 settings, 67,584 displayed rows, 13 invalid inputs rejected and case/space normalization, all 90 weight-two errors fail as channels, 256 strings recovered, correct Guess index 2. Node script exit 0.
+
+Candidate npm test: 3,277/3,277 passed. Astro build: 345 pages. Functional Chromium at 320/390/768/1280 px: all depth controls, Guess, select values, valid/invalid textbox and Reset; no horizontal overflow or console errors. Preview started with --ignore-lock and stopped. Supplemental structural check: 914 sources, 1,693 lesson links, zero issues. Standalone DOI lookup failed with DNS error despite reading the primary source body. Full plain reference-check result recorded in the issue handoff. The live link replay and all accessibility checks are intentionally not run; no formal approval. No changes to the runtime lesson or prior evidence.
