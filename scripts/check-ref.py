@@ -381,7 +381,9 @@ def external_link_problem(link, catalogue=False):
     # open-access journal is allowed; other links need a verified free copy.
     # This guard is not a proof that an arbitrary URL is free to read.
     if host == 'nature.com' or host.endswith('.nature.com'):
-        if not re.match(r'^/articles/(?:s41467-|s41598-|s41534-)', url.path):
+        if not (re.match(r'^/articles/(?:s41467-|s41598-|s41534-)', url.path) or
+                url.path == '/articles/s41586-023-06096-3.pdf'):
+            # Kim et al. 2023: this exact version-of-record PDF is CC BY 4.0.
             return 'use a free copy rather than a potential paywall'
     elif host == 'science.org' or host.endswith('.science.org'):
         if not re.match(r'^/doi/(?:full/|abs/|pdf/)?10\.1126/sciadv\.', url.path):

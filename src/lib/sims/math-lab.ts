@@ -65,17 +65,27 @@ export type MathLab = {
 };
 
 export function defaults(lab: MathLab): MathValues {
+  if (!Array.isArray(lab.controls)) throw new Error('Invalid math lab controls.');
   const keys = new Set<string>();
-  for (const control of lab.controls) {
-    if (!/^[a-zA-Z0-9_-]+$/.test(control.key) || keys.has(control.key))
+  for (let i = 0; i < lab.controls.length; i++) {
+    const control = lab.controls[i];
+    if (!Object.hasOwn(lab.controls, i) || !control || typeof control.key !== 'string' ||
+      !/^[a-zA-Z0-9_-]+$/.test(control.key) || keys.has(control.key))
       throw new Error('Invalid or repeated math lab control key.');
     keys.add(control.key);
-    if (!control.label.trim() || typeof control.initial !== 'string')
+    if (typeof control.label !== 'string' || !control.label.trim() || typeof control.initial !== 'string')
       throw new Error('Each math lab control needs a label and a starting value.');
-    if (control.options) {
-      const values = control.options.map(option => option.value);
-      if (new Set(values).size !== values.length || !values.includes(control.initial))
-        throw new Error('The choices for ' + control.label + ' must include a starting value and be distinct.');
+    if (control.options !== undefined) {
+      const fail = () => { throw new Error('The choices for ' + control.label + ' must have labels, include a starting value and be distinct.'); };
+      if (!Array.isArray(control.options) || !control.options.length) fail();
+      const values = new Set<string>();
+      for (let j = 0; j < control.options.length; j++) {
+        const option = control.options[j];
+        if (!Object.hasOwn(control.options, j) || !option || typeof option.label !== 'string' || !option.label.trim() ||
+          typeof option.value !== 'string' || values.has(option.value)) fail();
+        values.add(option.value);
+      }
+      if (!values.has(control.initial)) fail();
     }
   }
   return Object.fromEntries(lab.controls.map(control => [control.key, control.initial]));
@@ -93,9 +103,12 @@ export function runMathLab(lab: MathLab, values: MathValues): MathRow[] {
       throw new InputError('Choose a listed value for ' + control.label + '.');
   }
   const rows = lab.run(values);
-  if (!Array.isArray(rows) || rows.length === 0 || rows.some(row =>
-    !row || typeof row.label !== 'string' || !row.label.trim() || typeof row.value !== 'string'))
-    throw new Error('This calculation did not return results.');
+  if (!Array.isArray(rows) || rows.length === 0) throw new Error('This calculation did not return results.');
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    if (!Object.hasOwn(rows, i) || !row || typeof row.label !== 'string' || !row.label.trim() || typeof row.value !== 'string')
+      throw new Error('This calculation did not return results.');
+  }
   return rows;
 }
 
