@@ -1,0 +1,86 @@
+// Issue #402 scoped real-browser check; run after npm run build.
+import assert from 'node:assert/strict';
+import { createServer } from 'node:net';
+import { once } from 'node:events';
+import { spawn } from 'node:child_process';
+import { resolve } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
+import { chromium } from 'playwright';
+import axe from 'axe-core';
+
+const probe = createServer().listen(0, '127.0.0.1');
+await once(probe, 'listening');
+const { port } = probe.address();
+await new Promise((ok, fail) => probe.close(error => error ? fail(error) : ok()));
+const origin = `http://127.0.0.1:${port}`;
+const preview = spawn(process.execPath, [resolve('node_modules/astro/bin/astro.mjs'), 'preview', '--ignore-lock', '--host', '127.0.0.1', '--port', String(port)], { stdio: 'ignore' });
+let browser;
+try {
+  for (let i = 0; i < 100; i++) {
+    if (await fetch(origin).then(r => r.ok, () => false)) break;
+    assert(i < 99 && preview.exitCode === null, 'Preview did not start');
+    await delay(100);
+  }
+  const executablePath = process.env.QCE_BROWSER_EXECUTABLE;
+  browser = await chromium.launch(executablePath ? { executablePath } : {});
+  console.log(`Chromium ${browser.version()}, axe ${axe.version}`);
+  for (const stop of ['zne']) for (const colorScheme of ['light', 'dark']) for (const width of [320, 390, 768, 1280]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, colorScheme, reducedMotion: 'reduce' });
+    const errors = [];
+    page.on('pageerror', e => errors.push(String(e)));
+    page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+    try {
+      assert((await page.goto(origin + '/learn/' + stop + '/')).ok());
+      await page.evaluate(() => document.fonts.ready);
+      assert(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches));
+      await page.addScriptTag({ content: axe.source });
+      await page.locator('input[name="depth"][value="student"]').focus();
+      await page.keyboard.press('ArrowLeft');
+      for (const [i, level] of ['kid', 'student', 'engineer'].entries()) {
+        if (i) await page.keyboard.press('ArrowRight');
+        for (const other of ['kid', 'student', 'engineer']) assert.equal(await page.locator(`[data-depth="${other}"]`).isVisible(), level === other);
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'No document overflow');
+        const scan = await page.evaluate(async () => {
+          const r = await window.axe.run({ runOnly: { type: 'tag', values: ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa'] } });
+          return { passes: r.passes.length, violations: r.violations.map(v => v.id), incomplete: r.incomplete.map(v => v.id) };
+        });
+        assert(scan.passes > 0); assert.deepEqual(scan.violations, []);
+        console.log(JSON.stringify({ stop, width, colorScheme, level, ...scan }));
+      }
+      const engineer = page.locator('[data-depth="engineer"]');
+      for (const href of ['https://arxiv.org/pdf/1612.02058v3#page=2', 'https://arxiv.org/pdf/2210.00921v3#page=6']) assert.equal(await engineer.locator(`a[href="${href}"]`).count(), 1);
+      assert(await engineer.locator('math').count() > 10);
+      assert.equal(await engineer.locator('math').first().evaluate(el => el.namespaceURI), 'http://www.w3.org/1998/Math/MathML');
+      const guess = page.locator('qce-guess');
+      assert.match(await guess.locator('legend').innerText(), /readout flip/);
+      await guess.getByRole('radio').nth(0).focus();
+      await page.keyboard.press('Space');
+      await guess.getByRole('button', { name: 'Check my guess' }).press('Enter');
+      assert.match(await guess.getByRole('status').innerText(), /^Not quite/);
+      await guess.getByRole('radio').nth(1).focus();
+      await page.keyboard.press('Space');
+      await guess.getByRole('button', { name: 'Check my guess' }).press('Enter');
+      assert.match(await guess.getByRole('status').innerText(), /^Right\./);
+      const tool = page.locator('qce-math-lab');
+      const calc = tool.getByRole('button', { name: 'Calculate', exact: true });
+      await page.waitForFunction(() => !document.querySelector('qce-math-lab [data-run]').disabled);
+      const output = async label => (await tool.locator('[data-result] > div').filter({ has: page.locator('dt').filter({ hasText: new RegExp('^' + label + '$') }) }).locator('dd').innerText());
+      const check = async (label, expected) => assert.equal(await output(label), expected);
+      await check('ZNE estimate', '0.910000');
+      await check('Sum of squared weights', '5.000000');
+      await tool.locator('[data-control="noise"]').selectOption('readout');
+      await tool.locator('[data-control="method"]').selectOption('exp');
+      await calc.press('Enter');
+      await check('ZNE estimate', '0.960000');
+      await page.waitForFunction(() => document.querySelector('qce-math-lab [data-announce]').textContent.toLowerCase().includes('zne estimate'));
+      await tool.getByRole('button', { name: 'Reset' }).press('Enter');
+      await check('ZNE estimate', '0.910000');
+      await check('Sum of squared weights', '5.000000');
+      assert.deepEqual(errors, []);
+    } finally { await page.close(); }
+  }
+  console.log('8 visits, 24 depth scans; corrected MathML, source links, keyboard, lab, Guess and live DOM status passed. No native AT claim.');
+} finally {
+  await browser?.close();
+  if (preview.exitCode === null) { const done = once(preview, 'exit'); preview.kill(); await done; }
+}
