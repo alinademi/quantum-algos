@@ -12,7 +12,14 @@ import type { Stop } from '../lib/curriculum.ts';
 interface Props { stop: Stop; description: string; answer: string; myth: { claim: string; truth: string } }
 const { stop, description, answer, myth } = Astro.props;
 ---
-<Layout title={stop.name} description={description} type="article">
+<Layout title={stop.name} description={description} type="article" jsonLd={[{
+  '@type': 'LearningResource',
+  name: stop.name,
+  description,
+  url: new URL(`/learn/${stop.id}/`, Astro.site).href,
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+}]}>
   <div class="wrap">
     <StopHead stop={stop} answer={answer} />
     <div class="lesson">

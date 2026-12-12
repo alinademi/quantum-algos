@@ -3,6 +3,7 @@
 // read off that same circuit. 100 shots of the circuit use Born-rule odds from the 2N by 2N unitary. Ideal qubits, exact math.
 import { CHANNELS, STARTS, SHOTS, STRENGTH, TURN, kraus, stinespring, turned, turn, choiFromCircuit, choiRank, outcomes, keepFromOutcomes, keepFromChoi, describe, valueText, cnum, strength, degrees, type Channel } from '../../lib/sims/channel-representations.ts';
 import { pct } from '../../lib/draw.ts';
+import ScrollTable from '../stop/ScrollTable.astro';
 const uid = 'ct-' + Math.random().toString(36).slice(2, 8);
 const CH0: Channel = 'bit', S0 = 0, P0 = STRENGTH.start / 100;
 const U0 = stinespring(kraus(CH0, P0)), J0 = choiFromCircuit(U0);
@@ -43,7 +44,7 @@ const BITS = ['00', '01', '10', '11'];
         <p class="hint">Turns the workspace basis in each pair of workspace levels, as a real rotation. The Kraus operators can change. Watch the Choi matrix.</p>
       </div>
 
-      <table>
+      <ScrollTable><table>
         <caption class="label">Choi matrix <var>J</var>, from the circuit</caption>
         <thead><tr><td></td>{BITS.map((b) => <th scope="col">{b}</th>)}</tr></thead>
         <tbody>
@@ -51,7 +52,7 @@ const BITS = ['00', '01', '10', '11'];
             <tr><th scope="row">{b}</th>{BITS.map((_, j) => <td data-e={`${i}${j}`}>{cnum(J0[i][j])}</td>)}</tr>
           ))}
         </tbody>
-      </table>
+      </table></ScrollTable>
       <p class="hint">Rows and columns are named by two bits: the input bit, then the output bit. Each 2 by 2 block is what the channel does to one of |0⟩⟨0|, |0⟩⟨1|, |1⟩⟨0|, |1⟩⟨1|.</p>
 
       <dl class="views">

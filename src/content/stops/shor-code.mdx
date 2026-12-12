@@ -1,6 +1,6 @@
 ---
 description: "Combine bit and phase checks across nine qubits, and see how different physical faults can share a useful syndrome."
-answer: "The Shor code, introduced in 1995, was the first quantum error-correcting code. It encodes one logical qubit into nine physical qubits and can correct an arbitrary error on any one of them, with ideal checks and recovery."
+answer: "The Shor code, introduced in 1995, was the first quantum error-correcting code for an arbitrary error on one qubit. It encodes one logical qubit into nine physical qubits and can correct an arbitrary error on any one of them, with ideal checks and recovery."
 myth:
   claim: "A quantum code must identify the exact location of every fault to be able to correct it."
   truth: "A Z error on any of the three qubits in the same Shor code block has the same effect on the code space. Any one representative Z correction in that block repairs it."
@@ -23,7 +23,7 @@ The pieces are not nine copies of the secret. They form one shared quantum state
 
 <Depth level="student">
 
-Peter Shor published the first quantum error-correcting code in 1995. The [repetition codes](/learn/repetition-code/) by themselves fix either X or Z faults, not both. Shor combines them. Use three groups of three physical qubits, all together encoding one logical qubit. Within a group, write the two normalized states as
+In 1995 Peter Shor published the first quantum error-correcting code that corrects an arbitrary error on one qubit. The [repetition codes](/learn/repetition-code/) by themselves fix either X or Z faults, not both. Shor combines them. Use three groups of three physical qubits, all together encoding one logical qubit. Within a group, write the two normalized states as
 
 $$
 |g_+\rangle=\frac{|000\rangle+|111\rangle}{\sqrt{2}},\qquad
@@ -40,7 +40,7 @@ There are eight checks. They give only clues about damage, not the value of the 
 
 <Depth level="engineer">
 
-Shor's 1995 code is an encoding of the two-dimensional logical space into $(\mathbb C^2)^{\otimes9}$. It is the first quantum error-correcting code (Shor, 1995, p. R2493). Define the orthonormal block states $|g_\pm\rangle=(|000\rangle\pm|111\rangle)/\sqrt{2}$ and the orthonormal codewords
+Shor's 1995 code is an encoding of the two-dimensional logical space into $(\mathbb C^2)^{\otimes9}$. It was the first quantum error-correcting code able to correct an arbitrary single-qubit error (Shor, 1995; credited in Aaronson §27.2.1). Define the orthonormal block states $|g_\pm\rangle=(|000\rangle\pm|111\rangle)/\sqrt{2}$ and the orthonormal codewords
 
 $$
 |0_L\rangle=|g_+\rangle^{\otimes 3},\qquad

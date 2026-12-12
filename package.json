@@ -1,5 +1,5 @@
 {
-  "name": "quantum-computing-era",
+  "name": "quantum-computing-central",
   "type": "module",
   "private": true,
   "scripts": {
@@ -26,5 +26,8 @@
     "axe-core": "4.14.1",
     "playwright": "1.65.2",
     "typescript": "6.0.3"
+  },
+  "overrides": {
+    "katex": "0.19.1"
   }
 }

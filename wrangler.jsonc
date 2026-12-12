@@ -1,0 +1,8 @@
+{
+  // Static site: Workers Static Assets serves ./dist. No Worker script needed.
+  "name": "quantum-computing-central",
+  "compatibility_date": "2026-12-11",
+  "assets": {
+    "directory": "./dist"
+  }
+}
