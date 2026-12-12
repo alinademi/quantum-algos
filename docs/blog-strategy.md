@@ -62,7 +62,7 @@ Each type is tied to lessons. A post links only to built lessons (files in `src/
 
 ## Schedule
 
-**Cadence: one post a week, on Wednesday.** Approved by the owner on 2026-12-11, weekly.
+**Cadence: one post a week, on Wednesday.**
 
 Each post needs source checks and an independent review, so the weekly pace depends on starting each post early. If a post is not ready after its checks, its date moves. We do not skip checks to keep a date.
 
@@ -89,7 +89,7 @@ Why these: each topic has built lessons that cover the idea in depth, and each c
 
 - **Writer:** the AI writer agent. Per AGENTS.md Roles, Claude builds and fixes by default. The owner can assign it differently.
 - **Observer:** an independent reviewer that did not write the post (another agent, a fresh sub-agent or the owner). For P1 science claims, prefer an observer from a different model. It names itself in the review comment.
-- **Owner:** approved the weekly cadence on 2026-12-11. Approves the topic list and each topic's date. Decides scope and order.
+- **Owner:** approved the cadence, the 10 topics and the author on 2026-12-11. Approves later topics and each new topic's date, and may reorder. Decides scope and order.
 - No one signs off their own work.
 - Branch, commit, review and merge rules are in AGENTS.md (one branch per issue, `Refs #N`, Review PASS on the exact SHA, `Closes #N` on merge).
 
@@ -98,8 +98,8 @@ Why these: each topic has built lessons that cover the idea in depth, and each c
 - **#556 timeline.** A post about a dated event links its timeline entry once the timeline exists. A turning-point post can feed the timeline. Both share sources, so a source checked once is reused. Until #556 ships, posts link lessons only.
 - **#558 SEO, AEO and GEO.** Posts follow that plan once it is approved. Each post opens with a short plain answer, has a question heading, an author and a date, and cites its sources. `BlogPosting` JSON-LD only with true fields (no fake author or counts). Posts go in the sitemap.
 
-## Open points for the owner
+## Owner decisions
 
-1. Cadence: approved on 2026-12-11, one post a week.
-2. Approve, change or reorder the 10 topics.
-3. Post author: the existing post will read "Quantum Computing Central" once #555 merges. Keep that as the author for all posts unless the owner picks a person.
+1. Cadence: one post a week. Approved 2026-12-11.
+2. Topics: the 10 topics above. Approved 2026-12-11. The owner approves later topics and may reorder.
+3. Author: "Quantum Computing Central" for all posts. Approved 2026-12-11, unless the owner picks a person later.
