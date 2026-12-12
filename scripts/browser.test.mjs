@@ -578,6 +578,11 @@ test('headers: every page carries an Astro CSP meta with hashes and no unsafe-in
     assert(meta, `${file} has a CSP meta`);
     const script = meta[1].match(/script-src ([^;]*)/)?.[1] ?? '';
     assert(script.startsWith("'self'") && !script.includes('unsafe-inline') && !script.includes('unsafe-eval'), `${file} script-src`);
+    // Only 'self', Astro's hashes and the Cloudflare Web Analytics beacon origin (#576).
+    const extra = script.split(' ').filter(t => t && t !== "'self'" && !/^'sha(256|384|512)-/.test(t));
+    assert.deepEqual(extra, ['https://static.cloudflareinsights.com'], `${file} script-src extra sources`);
+    // Automatic injection reports to the page's own origin (Cloudflare Web Analytics CSP FAQ), so connect-src stays 'self'.
+    assert.equal(meta[1].match(/connect-src ([^;]*)/)?.[1], "'self'", `${file} connect-src`);
     assert(/style-src 'self'/.test(meta[1]) && !/style-src [^;]*unsafe-inline/.test(meta[1].replace(/style-src-attr[^;]*/, '')), `${file} style-src`);
   }
 });
@@ -592,6 +597,30 @@ test('CSP is enforced in the browser: an injected inline script is blocked', asy
     await page.addScriptTag({ content: 'window.__injected = 1' }).catch(() => {});
     assert.equal(await page.evaluate(() => window.__injected), undefined, 'inline script ran despite CSP');
     assert(violations.length > 0, 'CSP violation was reported');
+  } finally { await page.close(); }
+});
+
+test('CSP allows the Cloudflare Web Analytics beacon script and nothing else foreign (#576)', async () => {
+  const page = await browser.newPage();
+  await applyHeaders(page);
+  const violations = [];
+  page.on('console', m => { if (/Content Security Policy/.test(m.text())) violations.push(m.text()); });
+  // No real network: the beacon host is stubbed with a script that sets a flag.
+  await page.route('https://static.cloudflareinsights.com/**', route => route.fulfill({ status: 200, contentType: 'application/javascript', body: 'window.__beacon = 1;' }));
+  await page.route('https://example.invalid/**', route => route.fulfill({ status: 200, contentType: 'application/javascript', body: 'window.__other = 1;' }));
+  const load = (src) => page.evaluate(src => new Promise(done => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = () => done('load'); s.onerror = () => done('error');
+    document.head.append(s);
+  }), src);
+  try {
+    await page.goto(origin + '/', { waitUntil: 'load' });
+    assert.equal(await load('https://static.cloudflareinsights.com/beacon.min.js'), 'load');
+    assert.equal(await page.evaluate(() => window.__beacon), 1, 'beacon script ran');
+    assert.deepEqual(violations, [], 'no CSP violation for the beacon');
+    assert.equal(await load('https://example.invalid/x.js'), 'error');
+    assert.equal(await page.evaluate(() => window.__other), undefined, 'other origin must stay blocked');
+    assert(violations.length > 0, 'other origin violation was reported');
   } finally { await page.close(); }
 });
 
