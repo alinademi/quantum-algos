@@ -1,6 +1,6 @@
 # Blog strategy and first schedule
 
-Issue: #557. Status: **proposal**. The cadence and the topic list below wait for owner approval. Nothing here is live.
+Issue: #557. Status: **approved by the owner on 2026-12-11, weekly**. Nothing here is live yet.
 
 ## Who the blog is for
 
@@ -62,26 +62,26 @@ Each type is tied to lessons. A post links only to built lessons (files in `src/
 
 ## Schedule
 
-**Proposed cadence: one post every two weeks, on Wednesday.**
+**Cadence: one post a week, on Wednesday.** Approved by the owner on 2026-12-11, weekly.
 
-Reason: each post needs source checks and an independent review. Two weeks gives time for both with a small team plus AI agents. A weekly pace would force us to skip checks. It is easy to go faster later and hard to recover from a missed promise.
+Each post needs source checks and an independent review, so the weekly pace depends on starting each post early. If a post is not ready after its checks, its date moves. We do not skip checks to keep a date.
 
-**Start:** 2027-01-06. **The cadence and the topic list are proposals. They wait for owner approval.**
+**Start:** 2027-01-06. The 10 topics below cover 10 weeks, to 2027-03-10. Later topics are planned before the list runs out.
 
 "Time-sensitive" means the post depends on a result that may change. Those get a re-check before publish.
 
 | # | Target date | Title | Type | Built lessons (id) | Primary source type needed | Time-sensitive |
 |---|---|---|---|---|---|---|
 | 1 | 2027-01-06 | What "below threshold" means for error correction | Milestone explainer | `surface-code`, `threshold`, `logical-qubits` | Experiment paper (Google Quantum AI, arXiv 2408.13687, already cited in the first post); textbook on thresholds | Yes: check for newer results |
-| 2 | 2027-01-20 | Myth: a quantum computer tries every answer at once | Myth vs fact | `quantum-parallelism`, `interference`, `speedup-needs-structure` | Textbook (Nielsen and Chuang); query-complexity paper | No |
-| 3 | 2027-02-03 | What the NIST post-quantum standards change, and what they do not | Milestone explainer | `crypto-basics`, `shor` | NIST standards FIPS 203, 204, 205 (already cited in the first post); Shor's paper | Yes: check for NIST updates |
-| 4 | 2027-02-17 | Grover search: why the speedup is only a square root | Myth vs fact | `grover`, `bbbv`, `amplitude-amplification` | Original papers (Grover; Bennett, Bernstein, Brassard, Vazirani); textbook | No |
-| 5 | 2027-03-03 | "Quantum advantage": what a sampling claim shows and what it does not | What this result means | `advantage`, `rcs`, `xeb`, `proving-advantage` | One experiment paper and the classical-simulation reply to it, both read at the exact section | Yes: contested, dated |
-| 6 | 2027-03-17 | Dequantization: when a classical method catches a quantum one | What this result means | `dequantization`, `recommendation`, `qpca` | Original dequantization paper (Tang) and the data-access model it assumes | No |
-| 7 | 2027-03-31 | How many logical qubits? Reading the number | Milestone explainer | `logical-qubits`, `physical-vs-logical`, `code-distance` | Experiment papers for each claimed milestone, read at the exact table or figure | Yes |
-| 8 | 2027-04-14 | How many qubits does it take to break RSA? Reading a resource estimate | Milestone explainer | `shor`, `circuit-cost`, `crypto-basics` | Resource-estimate papers (the latest and the one it improves on), with cost model and assumptions | Yes: estimates change |
-| 9 | 2027-04-28 | Noisy chips and error mitigation: what it can and cannot do | What this result means | `nisq`, `error-mitigation`, `mitigation-limits` | Preskill's NISQ paper; mitigation papers that state the cost growth | No |
-| 10 | 2027-05-12 | Quantum chemistry: what the FeMoco cost estimates say | What this result means | `femoco`, `electronic-structure`, `ground-state-prep` | Published resource-estimate papers for FeMoco, with the assumed gate budget | Yes |
+| 2 | 2027-01-13 | Myth: a quantum computer tries every answer at once | Myth vs fact | `quantum-parallelism`, `interference`, `speedup-needs-structure` | Textbook (Nielsen and Chuang); query-complexity paper | No |
+| 3 | 2027-01-20 | What the NIST post-quantum standards change, and what they do not | Milestone explainer | `crypto-basics`, `shor` | NIST standards FIPS 203, 204, 205 (already cited in the first post); Shor's paper | Yes: check for NIST updates |
+| 4 | 2027-01-27 | Grover search: why the speedup is only a square root | Myth vs fact | `grover`, `bbbv`, `amplitude-amplification` | Original papers (Grover; Bennett, Bernstein, Brassard, Vazirani); textbook | No |
+| 5 | 2027-02-03 | "Quantum advantage": what a sampling claim shows and what it does not | What this result means | `advantage`, `rcs`, `xeb`, `proving-advantage` | One experiment paper and the classical-simulation reply to it, both read at the exact section | Yes: contested, dated |
+| 6 | 2027-02-10 | Dequantization: when a classical method catches a quantum one | What this result means | `dequantization`, `recommendation`, `qpca` | Original dequantization paper (Tang) and the data-access model it assumes | No |
+| 7 | 2027-02-17 | How many logical qubits? Reading the number | Milestone explainer | `logical-qubits`, `physical-vs-logical`, `code-distance` | Experiment papers for each claimed milestone, read at the exact table or figure | Yes |
+| 8 | 2027-02-24 | How many qubits does it take to break RSA? Reading a resource estimate | Milestone explainer | `shor`, `circuit-cost`, `crypto-basics` | Resource-estimate papers (the latest and the one it improves on), with cost model and assumptions | Yes: estimates change |
+| 9 | 2027-03-03 | Noisy chips and error mitigation: what it can and cannot do | What this result means | `nisq`, `error-mitigation`, `mitigation-limits` | Preskill's NISQ paper; mitigation papers that state the cost growth | No |
+| 10 | 2027-03-10 | Quantum chemistry: what the FeMoco cost estimates say | What this result means | `femoco`, `electronic-structure`, `ground-state-prep` | Published resource-estimate papers for FeMoco, with the assumed gate budget | Yes |
 
 Why these: each topic has built lessons that cover the idea in depth, and each can be written from primary sources we can check. No topic needs a claim we cannot source. If a source cannot be read free at the exact place, the topic is cut or reworded.
 
@@ -89,7 +89,7 @@ Why these: each topic has built lessons that cover the idea in depth, and each c
 
 - **Writer:** the AI writer agent. Per AGENTS.md Roles, Claude builds and fixes by default. The owner can assign it differently.
 - **Observer:** an independent reviewer that did not write the post (another agent, a fresh sub-agent or the owner). For P1 science claims, prefer an observer from a different model. It names itself in the review comment.
-- **Owner:** approves the cadence, the topic list and each topic's date. Decides scope and order.
+- **Owner:** approved the weekly cadence on 2026-12-11. Approves the topic list and each topic's date. Decides scope and order.
 - No one signs off their own work.
 - Branch, commit, review and merge rules are in AGENTS.md (one branch per issue, `Refs #N`, Review PASS on the exact SHA, `Closes #N` on merge).
 
@@ -100,6 +100,6 @@ Why these: each topic has built lessons that cover the idea in depth, and each c
 
 ## Open points for the owner
 
-1. Approve one post every two weeks, or choose another pace.
+1. Cadence: approved on 2026-12-11, one post a week.
 2. Approve, change or reorder the 10 topics.
 3. Post author: the existing post will read "Quantum Computing Central" once #555 merges. Keep that as the author for all posts unless the owner picks a person.
