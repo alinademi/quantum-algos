@@ -7,6 +7,7 @@ The site is static. Cloudflare Workers Builds builds it and serves it. No Cloudf
 - Only a push to `deploy` deploys. Merges to `main` do not deploy.
 - Other branches do not deploy. Preview builds are off.
 - `wrangler.jsonc` points `assets.directory` at `./dist`. There is no Worker script.
+- A failed build creates no new version; the previous version stays live (checked 2026-12-12, #348).
 
 ## One-time setup (owner does this in the Cloudflare dashboard)
 
@@ -19,6 +20,7 @@ Done 2026-12-12.
 5. Owner: turn preview builds for non-production branches OFF.
 6. Owner: add custom domain `quantumcomputingcentral.com`.
    `www.quantumcomputingcentral.com` is also a Worker custom domain. A zone Redirect Rule sends `https://www.*` to `https://${1}` (the root domain) with a 301 and the query string kept.
+   Always Use HTTPS is on: http:// gets a 301 to https://.
 7. Owner: leave the AI-crawler setting alone. It is handled in #558.
 
 ## Release
@@ -36,6 +38,8 @@ The first Cloudflare build on 2026-12-12 used Node 24.22.1 (npm 10.9.2). No vers
 ## Which commit is live
 
 Owner: open the latest build in the dashboard. The build log shows the commit SHA. Compare it with `git rev-parse origin/deploy`.
+
+The GitHub check run "Workers Builds: quantum-computing-central" on the deploy commit also shows the build result.
 
 ## Roll back
 
