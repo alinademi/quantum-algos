@@ -74,3 +74,13 @@ Base: `main` at `28fde4af7bed548eccb8465dd353f9dc0f5ca255`, merged into this bra
 - Native screen reader and manual contrast: not run; tracked in batch issue #496 (AGENTS.md, Done means, #547).
 - Shared site shell contrast: #350, outside this stop.
 - coverage.json stays `queued` until an independent PASS.
+
+## Link replay record, 2026-12-11 (Claude Sonnet writer, quantum-thermo)
+
+Supersedes the earlier line in this report that the full registry `--links` replay is blocked on #548 or is the only open gate for this stop. #548 is closed and the replay ran.
+
+Command: `perl -e 'alarm 2700; exec @ARGV' python3 -u scripts/check-ref.py docs/references.md --links --json <file> </dev/null`, logged out, on 2026-12-11, on the batch 20 candidate `a3f4c1dbb9d29d276df7ffe3ecff0684bcabec7e` (it contains batches 16 to 20; its `docs/references.md` and `src/` equal this batch's final candidate, only audit reports differ). Result: exit 1 (problems found), 929 sources, 1728 lesson links, 31 problems, 466 s, inside the 45-minute limit. 29 of the 31 are the same failures as in the #548 replay on main. The other two are `tsapps.nist.gov` (`madsen-2022-borealis`, `gbs.mdx:32`): a 503 in the first run and a timeout in the second, so transient and outside this stop. None of the 31 is used by this stop.
+
+In-scope result for `quantum-thermo` (batch 17): None.
+
+**Source gap, 2026-12-11 (finding on the Verga copy).** The Landauer 1961 reader link was a personal copy at cpt.univ-mrs.fr/~verga/pdfs, not an author, publisher or repository release, so it is dropped under the #399 and #504 rule. `quantum-thermo.mdx:38` and `reversible.mdx:28` (the same registry row) now cite Landauer (1961) as paywalled with no reader link; registry row `landauer-1961-heat` has URL `-` and a paid, body-not-read note, and the `reversible` pick row for it is removed. No lawful free copy was found (OpenAlex: closed, no repository full text; the IBM Journal PDF path is not served). Legal route: IBM Journal of Research and Development 5(3) 183 (DOI 10.1147/rd.53.0183) or a library. The claim keeps its free support: Goold et al. 2016, Example 3 (arXiv:1505.07835, linked in the same sentence) and Reeb and Wolf 2014 Theorem 3 (arXiv:1306.4352, linked just before it) give Q >= k_B T ln 2 for resetting a bit. The Landauer manifest row above, if any, is history and is no longer used as evidence.
