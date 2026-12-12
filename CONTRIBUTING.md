@@ -28,3 +28,5 @@ The license is not decided yet. See [#380](https://github.com/alinademi/quantum-
 ## Collaborators
 
 Follow [AGENTS.md](AGENTS.md) and [docs/audits/README.md](docs/audits/README.md).
+
+Repository settings and how to check them: [docs/repo-settings.md](docs/repo-settings.md).
