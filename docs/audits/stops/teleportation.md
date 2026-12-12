@@ -27,8 +27,8 @@ All line numbers refer to the pinned lesson MDX unless specified. Definitions/po
 
 ## Source bodies checked
 Checked 2026-12-04. Versions/locations below are actual body evidence, not abstract checks. Full numerical experiment reproduction is not claimed.
-- Bennett, Brassard, Crépeau, Jozsa, Peres, Wootters, *Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels*, PRL 70, 1895–1899 (1993), DOI 10.1103/PhysRevLett.70.1895, [Eq.(5) p.1896](https://people.umass.edu/~bvs/teleportation_paper.pdf#page=2), singlet convention; local Pauli transforms relate the Bell choices.
-- Bouwmeester et al., *Experimental quantum teleportation*, Nature 390, 575–579 (1997), DOI 10.1038/37539, [paper](https://qudev.phys.ethz.ch/static/website-2008-2015/content/courses/QSIT11/pdfs/Bouwmeester1997.pdf#page=1), pp.576–578 and figures: coincidence detection selects ψ−, not deterministic complete Bell readout.
+- Bennett, Brassard, Crépeau, Jozsa, Peres, Wootters, *Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels*, PRL 70, 1895–1899 (1993), DOI 10.1103/PhysRevLett.70.1895, Eq.(5) p.1896 (paywalled; course-copy link removed 2026-12-11, see the follow-up note at the end), singlet convention; local Pauli transforms relate the Bell choices.
+- Bouwmeester et al., *Experimental quantum teleportation*, Nature 390, 575–579 (1997), DOI 10.1038/37539, [authors' arXiv posting](https://arxiv.org/abs/1901.11004), pp.576–578 and figures: coincidence detection selects ψ−, not deterministic complete Bell readout.
 - Watrous, [IBM Quantum Learning “Quantum teleportation”, Protocol/Analysis](https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation#protocol), and de Wolf, notes §1.5, circuit conventions. IBM public body retrieved through web reader; curl 403 (source gate #9).
 
 ## Lab and release evidence
@@ -80,3 +80,21 @@ Base: `main` at `28fde4af7bed548eccb8465dd353f9dc0f5ca255`, merged into this bra
 - Shared site shell contrast: #350, outside this stop.
 - Branch CI on this exact candidate must be green before merge.
 - coverage.json stays `queued` until an independent PASS.
+
+## Follow-up note, 2026-12-11 (Claude Sonnet writer, #75): source provenance settled
+
+The open provenance item above is closed under owner rule B (#504). Both course copies are removed from the lesson (`teleportation.mdx:62`) and the registry.
+
+**Bouwmeester et al. 1997.** Lawful copy found: the authors' own arXiv posting, arXiv:1901.11004v1 (Innsbruck group, posted 2019-01-30, journal DOI 10.1038/37539 in the arXiv record). Lesson link: https://arxiv.org/pdf/1901.11004v1#page=3. Registry row `bouwmeester-1997-teleportation` now has the arXiv id and https://arxiv.org/abs/1901.11004.
+
+| Registry key | URL opened | Version | Retrieved | HTTP, bytes | SHA-256 | Identity | Locations checked |
+|---|---|---|---|---|---|---|---|
+| bouwmeester-1997-teleportation | https://arxiv.org/pdf/1901.11004v1 | arXiv v1, 7 pages | 2026-12-11 | 200, 785,000 approx (767 KB) | `dbe915c809274a3c04a5497bedaf0340202c5cc026eab0854dd3a63402ea60ae` | Title, six authors, Innsbruck, "(Dated: December 11, 1997)", arXiv stamp on PDF p. 1 | PDF p. 3: teleportation succeeds when photons 1 and 2 are detected in the singlet state; only one of four Bell states is identified; PDF p. 4: that outcome occurs in 25% of cases, identified by f1f2 coincidence |
+
+Body kept outside Git (not redistributed); re-fetch from the URL. The claim in `mdx:62` (conditioned on one Bell outcome, singlet, about 25%) rests on this body.
+
+**Bennett et al. 1993.** No lawful free copy found on 2026-12-11: searched arXiv (none), OpenAlex-style listings and web search (APS paywall only; ADS record has the abstract only), the IBM Research people pages (no PDF), and Brassard and Crépeau pages (404 or 403). The UMass copy is a course/faculty scan, not an author, publisher or repository release, so it is dropped. Registry row `bennett-1993-teleportation` has URL `-` with a paid and not-read note; the teleportation pick row that linked it is removed. Reference-only gap; legal route: APS purchase or a library. `mdx:62` is narrowed to what free sources support: it now says Bennett et al. proposed the protocol (credit only), with no Eq. (5) or singlet-derivation claim. The circuit and corrections stay on Watrous Protocol/Analysis, de Wolf §1.5 and the proof above. The earlier audit-table row 07 and manifest rows for UMass and ETH are history, superseded by this note.
+
+Checks: `check-ref.py --offline` 929 sources, 1732 lesson links, 0 problems (one pick row removed).
+
+Candidate checks (2026-12-11, this follow-up): `npm test` 3356 pass, 0 fail; `npx astro build` 345 pages ok; `check_audit_evidence.py` exit 0; escape-byte grep clean except the out-of-scope `docs/audits/repairs/383.md`. Real browser (Chrome via Playwright, fresh build, `astro preview --ignore-lock` on a loopback port, stopped afterwards): `/learn/teleportation/` at 320, 390, 768, 1280 px, all three levels: status 200, no horizontal overflow, 0 console or page errors. Native screen-reader checks: not run, batch accessibility issue #547.
