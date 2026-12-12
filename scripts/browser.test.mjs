@@ -565,3 +565,6 @@ test('SEO: every JSON-LD block is valid JSON with a type', () => {
     }
   }
 });
+
+// SEO tags and structured data over dist/ (#566): importing registers its tests in this run.
+import './seo.test.mjs';
