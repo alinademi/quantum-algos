@@ -1,0 +1,34 @@
+error-correction 66
+repetition-code 144
+syndrome 42
+error-discretization 96
+physical-vs-logical 24 {"p":0.001,"t":1e-12,"ratio":0.17543859649122806,"d":27,"qubits":2809} {"p":0.005,"t":1e-12,"ratio":0.8771929824561403,"d":369,"qubits":543169}
+full Pauli enumeration 5 1024 d 3 normalizer minus S 48 stabilizer weights { '0': 1, '4': 15 }
+full Pauli enumeration 7 16384 d 3 normalizer minus S 192 stabilizer weights { '0': 1, '4': 21, '6': 42 }
+full Pauli enumeration 9 262144 d 3 normalizer minus S 768 stabilizer weights { '0': 1, '2': 9, '4': 27, '6': 75, '8': 144 }
+code-distance bit any 1
+code-distance bit X 3
+code-distance bit Z 1
+code-distance phase any 1
+code-distance phase X 1
+code-distance phase Z 3
+code-distance five any 3
+code-distance five X 5
+code-distance five Z 5
+shor 168 distinct 22
+five-qubit 6144 weight2 0 of 90 all recovered strings 256
+steane 98304 weight2 42 of 189 all recovered strings 4096
+stabilizers 30 and contradictory/anticommuting rejected
+CSS subspaces 374 orthogonal rank4 pairs 2077 best distance 2
+readout run 0 66 guess 11
+readout run 1 24 guess About 3,000
+readout run 2 144 guess Z on q1
+readout run 3 42 guess 11
+readout run 4 9 guess 1
+readout run 5 96 guess 3/4
+readout run 6 168 guess 3
+readout run 7 6 guess Yes: both are fixed
+readout run 8 30 guess 1
+readout run 9 6 guess An error is seen, but the fix leaves a logical error
+GF(4) linearity: all 16 stabilizer words closed under scalar cycle
+ALL INDEPENDENT ASSERTIONS PASS
