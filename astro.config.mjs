@@ -24,6 +24,9 @@ export default defineConfig({
         "base-uri 'self'",
         "form-action 'self'",
       ],
+      // Setting resources replaces Astro's default script sources, so 'self' is listed again (Astro docs, security.csp.scriptDirective.resources).
+      // Cloudflare injects its Web Analytics beacon into HTML; it reports to the page's own origin, so connect-src stays 'self' (#576).
+      scriptDirective: { resources: ["'self'", 'https://static.cloudflareinsights.com'] },
       // style="" attributes (CSS custom properties, bar widths): hashes cannot cover them without 'unsafe-hashes'.
       styleDirective: { resources: [{ resource: "'unsafe-inline'", kind: 'attribute' }] },
     },
