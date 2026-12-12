@@ -23,7 +23,8 @@ A report needs the exact words, where they are, and a source at the exact place 
 
 ## License
 
-The license is not decided yet. See [#380](https://github.com/alinademi/quantum-algos/issues/380).
+Code is under the [MIT license](LICENSE). Written content is under [CC BY 4.0](LICENSE-CONTENT.md).
+Paths and exclusions are in [LICENSES.md](LICENSES.md).
 
 ## Collaborators
 
