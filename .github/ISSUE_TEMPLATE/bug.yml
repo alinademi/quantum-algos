@@ -1,0 +1,39 @@
+name: Bug
+description: Report a page or lab that does not work.
+title: "Bug: "
+labels: ["status:backlog", "type:bug"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      placeholder: "https://quantumcomputingcentral.com/..."
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+      description: For example, Safari on iPhone 15, or Firefox on Windows 11.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: What did you do, step by step?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual
+      description: What happened instead? Add a screenshot if it helps.
+    validations:
+      required: true

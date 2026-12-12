@@ -1,6 +1,7 @@
 ---
 // A source makes the same unknown qubit state again and again. Pick bases, run shots, and watch ρ̃ = ½(I + αxX + αyY + αzZ) close in on the truth; every shot is a Born rule draw from the true state, and every number comes from the sim file.
 import { PRESETS, presetAt, truthVec, emptyTally, describe, vecText, SHOWN, MAX_SHOTS, type Chosen } from '../../lib/sims/tomography.ts';
+import ScrollTable from '../stop/ScrollTable.astro';
 const uid = 'sr-' + Math.random().toString(36).slice(2, 8);
 const t0 = PRESETS[3].t, v0 = truthVec(t0), YAW = 30;
 const ALL: Chosen = [true, true, true];
@@ -66,7 +67,7 @@ const BATCHES = [10, 100, 1000];
       <p class="hint" data-cap hidden>That is the most this tool runs: {MAX_SHOTS} shots per basis. Press Start over to try again.</p>
 
       <div class="views">
-        <table>
+        <ScrollTable><table>
           <caption class="label">The rebuilt matrix <var>ρ̃</var>, before rounding</caption>
           <thead><tr><td></td><th scope="col">⟨0|</th><th scope="col">⟨1|</th></tr></thead>
           <tbody>
@@ -74,7 +75,7 @@ const BATCHES = [10, 100, 1000];
               <tr><th scope="row">|{i}⟩</th>{[0, 1].map((j) => <td data-e={`${i}${j}`}>?</td>)}</tr>
             ))}
           </tbody>
-        </table>
+        </table></ScrollTable>
         <p class="hint">ρ̃ = ½(I + αx X + αy Y + αz Z), with each α the average result in its basis. Numbers are rounded to two decimals.</p>
         <dl>
           <div><dt class="label">Copies measured</dt><dd data-v="copies">none yet</dd></div>
@@ -444,7 +445,7 @@ const BATCHES = [10, 100, 1000];
   thead th { color: var(--ink-2); font-weight: 500 }
   tbody th { color: var(--ink-2); font-weight: 500; text-align: left; padding-left: 0 }
   tbody td { border: 1px solid var(--rule); background: var(--paper); min-width: 4rem }
-  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--s3) }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: var(--s3) }
   dl div { display: grid; gap: var(--s1); min-width: 0 }
   dd { margin: 0; font: 500 1rem var(--mono); overflow-wrap: anywhere }
   .tool-readout { min-height: 9em }

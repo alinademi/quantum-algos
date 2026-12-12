@@ -1,0 +1,47 @@
+---
+// The timeline as an ordered list, oldest first. `limit` keeps only the latest events (for the home page).
+import { events, kindLabel, registry } from '../../lib/timeline.ts';
+import { stop, href } from '../../lib/curriculum.ts';
+interface Props { limit?: number; level?: 2 | 3 }
+const { limit, level = 3 } = Astro.props;
+const H = `h${level}`;
+const reg = registry();
+const shown = limit ? events.slice(-limit) : events;
+---
+<ol class="timeline">
+  {shown.map((e) => (
+    <li class={`ev ${e.kind}`}>
+      <p class="when doto"><time datetime={String(e.year)}>{e.year}</time></p>
+      <div class="body">
+        <p class="label">{kindLabel[e.kind]}</p>
+        <H>{e.title}</H>
+        <p>{e.line}</p>
+        <p class="meta">
+          {e.lessons.length > 0 && (
+            <span>Learn: {e.lessons.map((id, i) => <>{i > 0 && ', '}<a href={href(id)}>{stop(id).name}</a></>)}</span>
+          )}
+          <span class="src">Source: {e.sources.map((k, i) => {
+            const c = reg.get(k)!;
+            const text = `${c.authors} ${c.year}`;
+            return <>{i > 0 && '; '}{c.url ? <a href={c.url} rel="noopener">{text}</a> : text}</>;
+          })}</span>
+        </p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .timeline { display: grid; gap: var(--s4); margin: 0; padding: 0; list-style: none }
+  .ev { min-width: 0; display: grid; gap: var(--s2); padding: var(--s3) 0 var(--s3) var(--s3); border-left: 3px solid var(--rule) }
+  .ev.claim { border-left-color: var(--hot) }
+  .ev.reply { border-left-color: var(--ink-2) }
+  .ev.algorithm { border-left-color: var(--signal) }
+  .when { margin: 0; font-size: 2rem; line-height: 1 }
+  .body { min-width: 0; display: grid; gap: var(--s2) }
+  .body :is(h2, h3) { font-size: 1.375rem }
+  .body p { margin: 0; overflow-wrap: anywhere }
+  .meta { display: grid; gap: .25rem; font-size: .9375rem; color: var(--ink-2) }
+  .src { font-size: .875rem }
+  @media (min-width: 40rem) { .ev { grid-template-columns: 7rem minmax(0, 1fr); gap: var(--s4) } }
+</style>

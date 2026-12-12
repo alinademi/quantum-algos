@@ -1,19 +1,55 @@
-import { c, sub, mul, scale, inner, type State } from '../quantum.ts';
+import { c, sub, mul, scale, inner, norm2, type State } from '../quantum.ts';
 import { stateStep,row,type Step } from './gate-lab.ts';
 import { uniform,phaseOdds } from './algorithm-fourier.ts';
-export function reflect(s:State,axis:State){const k=scale(inner(axis,s),2);return s.map((x,i)=>sub(mul(k,axis[i]),x));}
+// The reflection is linear on finite vectors, with a unit axis (within 1e-12
+// numerical norm-squared tolerance). Reject sparse or non-finite data.
+const finite=(s:State)=>{
+ if(!Array.isArray(s))return false;
+ for(const x of s)if(!x||!Number.isFinite(x.re)||!Number.isFinite(x.im))return false;
+ return true;
+};
+export function reflect(s:State,axis:State){
+ if(!finite(s)||!finite(axis)||!s.length||s.length!==axis.length||Math.abs(norm2(axis)-1)>1e-12)throw new RangeError('invalid reflection vectors or non-unit axis');
+ const k=scale(inner(axis,s),2),out=s.map((x,i)=>sub(mul(k,axis[i]),x));
+ if(!finite(out))throw new RangeError('reflection exceeds finite representation');
+ return out;
+}
+
+// Round the signed rational a/b to binary64 without converting huge operands
+// independently. A magnitude at or below half the least subnormal rounds to zero.
+function ratio(a:bigint,b:bigint):number{
+ if(a===0n)return 0;
+ const negative=a<0n;if(negative)a=-a;
+ let e=a.toString(2).length-b.toString(2).length;
+ if(e>=0?a<(b<<BigInt(e)):(a<<BigInt(-e))<b)e--;
+ const quantum=Math.max(e-52,-1074);
+ let x=a,y=b;
+ if(quantum<0)x<<=BigInt(-quantum);else y<<=BigInt(quantum);
+ let q=x/y;const twice=2n*(x%y);
+ if(twice>y||(twice===y&&q%2n===1n))q++;
+ return (negative?-1:1)*Number(q)*2**quantum;
+}
+
 export function searchSteps(n:number,marked:number[],rounds:number):Step[]{
- const start=uniform(n),mark=new Set(marked),steps=[stateStep('Uniform input','Equal starting amplitudes.',start,[row('Marked probability',start.filter((_,i)=>mark.has(i)).length/n),row('Marked indices',marked.join(', ')||'none')])];let s=start;steps[0].start="uniform superposition over "+n+" inputs";
+ // This is a finite display history, not a scalable search implementation.
+ // Bound both output vector entries and exact-integer iteration count.
+ if(!Number.isSafeInteger(n)||n<1||!Number.isSafeInteger(rounds)||rounds<0||rounds>4096||n*(2*rounds+1)>100000||!Array.isArray(marked))throw new RangeError('invalid search size, marked indices or rounds');
+ for(const i of marked)if(!Number.isSafeInteger(i)||i<0||i>=n)throw new RangeError('invalid marked index');
+ const start=uniform(n),mark=new Set(marked),steps=[stateStep('Uniform input','Equal starting amplitudes.',start,[row('Marked probability',start.filter((_,i)=>mark.has(i)).length/n),row('Marked indices',[...mark].join(', ')||'none')])];let s=start;steps[0].start="uniform superposition over "+n+" inputs";
  // For uniform input the amplitudes are integer numerators / (N^j sqrt(N)).
  // Evolve those integers exactly; convert only for the displayed floating state.
  let numerators=Array<bigint>(n).fill(1n), denominator=1n;
- const vector=()=>{const d=Number(denominator);return numerators.map(x=>c(Number(x)/d/Math.sqrt(n)));};
+ const vector=()=>numerators.map(x=>{
+  const v=ratio(x,denominator)/Math.sqrt(n);
+  if(!Number.isFinite(v)||(x!==0n&&v===0))throw new RangeError('search amplitude exceeds finite nonzero representation');
+  return c(v);
+ });
  for(let k=1;k<=rounds;k++){
   numerators=numerators.map((x,i)=>mark.has(i)?-x:x);s=vector();
   steps.push(stateStep('Round '+k+': oracle','Marked amplitudes gain a minus sign.',s));
   const sum=numerators.reduce((a,b)=>a+b,0n);
   numerators=numerators.map(x=>2n*sum-BigInt(n)*x);denominator*=BigInt(n);s=vector();
-  steps.push(stateStep('Round '+k+': diffusion','Reflect about the initial uniform state.',s,[row('Marked probability',Number(numerators.reduce((t,x,i)=>t+(mark.has(i)?x*x:0n),0n))/Number(denominator*denominator*BigInt(n))),row('Oracle queries',k)]));
+  steps.push(stateStep('Round '+k+': diffusion','Reflect about the initial uniform state.',s,[row('Marked probability',ratio(numerators.reduce((t,x,i)=>t+(mark.has(i)?x*x:0n),0n),denominator*denominator*BigInt(n))),row('Oracle queries',k)]));
  }
  return steps;
 }
