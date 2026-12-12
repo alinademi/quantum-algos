@@ -1,0 +1,18 @@
+---
+// Shown by Cloudflare for any unknown path (assets.not_found_handling = "404-page").
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Page not found" description="This page does not exist." noindex>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Page not found</h1>
+      <p class="answer">We could not find this page. It may have moved, or the link may be wrong.</p>
+      <p><a href="/">Home</a> · <a href="/map/">The Map</a></p>
+    </header>
+  </div>
+</Layout>
+
+<style>
+  .page-head { display: grid; gap: var(--s3); padding: var(--s5) 0 var(--s6) }
+  .answer { max-width: 40rem; font-size: 1.25rem; line-height: 1.45 }
+</style>
