@@ -10,6 +10,7 @@ SHA = re.compile(r'[0-9a-f]{40}')
 WORKFLOW = '.github/workflows/check.yml'
 DOCS = {'AGENTS.md', 'CLAUDE.md', 'PRODUCT.md', 'docs/brain-dump.md',
         'docs/browser-checks.md', 'docs/independent-proof-audit.md',
+        'docs/deploy.md', 'docs/repo-settings.md', 'docs/blog-strategy.md',
         'docs/adversarial-science-audit-2026-11-30.md',
         'LICENSE', 'LICENSE-CONTENT.md', 'LICENSES.md', 'CONTRIBUTING.md',
         '.github/pull_request_template.md'}
