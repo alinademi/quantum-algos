@@ -10,12 +10,15 @@ The site is static. Cloudflare Workers Builds builds it and serves it. No Cloudf
 
 ## One-time setup (owner does this in the Cloudflare dashboard)
 
+Done 2026-12-12.
+
 1. Owner: Workers & Pages > Create > Import a repository > install the GitHub app on `alinademi/quantum-computing-central`. Name the Worker exactly `quantum-computing-central`. It must equal `name` in `wrangler.jsonc`, or Workers Builds fails or opens a name-fix PR.
 2. Owner: production branch `deploy`.
 3. Owner: build command `npm ci && npm run build`.
 4. Owner: deploy command `npx wrangler@4.173.1 deploy` (pinned version).
 5. Owner: turn preview builds for non-production branches OFF.
 6. Owner: add custom domain `quantumcomputingcentral.com`.
+   `www.quantumcomputingcentral.com` is also a Worker custom domain. A zone Redirect Rule sends `https://www.*` to `https://${1}` (the root domain) with a 301 and the query string kept.
 7. Owner: leave the AI-crawler setting alone. It is handled in #558.
 
 ## Release
@@ -28,7 +31,7 @@ The site is static. Cloudflare Workers Builds builds it and serves it. No Cloudf
 
 ## Node version
 
-The Cloudflare build image default is Node 24.18.0, the same as local. No setting needed.
+The first Cloudflare build on 2026-12-12 used Node 24.22.1 (npm 10.9.2). No version is pinned, so the build image default applies.
 
 ## Which commit is live
 
@@ -41,3 +44,5 @@ Owner: dashboard > the Worker > Deployments > pick a previous version > roll bac
 ## Secrets
 
 None in Git, logs or URLs. Cloudflare holds its own access through the GitHub app.
+
+The Worker's builds use their own Cloudflare API token, named "quantum-computing-central build token". Cloudflare holds it, not Git or GitHub. Do not share it with other projects.
