@@ -8,6 +8,15 @@ on:
   schedule:
     - cron: '17 9 * * 1'
 
+# One run at a time per commit SHA, so pushing one SHA to many issue branches
+# queues the extra runs, and each reuses the green run via scripts/ci_scope.py.
+# Docs: by default only one run waits (`queue: single`) and a newer one cancels
+# the pending one; `queue: max` lets up to 100 wait, so none is cancelled.
+concurrency:
+  group: check-${{ github.sha }}
+  cancel-in-progress: false
+  queue: max
+
 permissions:
   contents: read
   actions: read
