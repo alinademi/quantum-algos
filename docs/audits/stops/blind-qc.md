@@ -1,0 +1,91 @@
+# blind-qc — independent scientific audit (#78)
+
+**Audited revision:** `5d178f4177ded5ec3e49d8d11917341f2ebace3b` (main), 2026-12-04 (Vancouver). [Issue #78](https://github.com/alinademi/quantum-algos/issues/78); [Batch 18 #414](https://github.com/alinademi/quantum-algos/issues/414). Evidence only; no lesson, simulator, curriculum or coverage fingerprint change. Review pending; not a release certificate.
+
+**Scope:** [docs/curriculum.md#L368](https://github.com/alinademi/quantum-algos/blob/5d178f4177ded5ec3e49d8d11917341f2ebace3b/docs/curriculum.md#L368): remote computation with blindness (allowed size leakage). Required Needs: teleportation, universal, quantum-one-time-pad, mbqc. Read the pinned [src/content/stops/blind-qc.mdx](https://github.com/alinademi/quantum-algos/blob/5d178f4177ded5ec3e49d8d11917341f2ebace3b/src/content/stops/blind-qc.mdx), [src/lib/sims/blind-qc.ts](https://github.com/alinademi/quantum-algos/blob/5d178f4177ded5ec3e49d8d11917341f2ebace3b/src/lib/sims/blind-qc.ts), [src/lib/sims/blind-qc.test.ts](https://github.com/alinademi/quantum-algos/blob/5d178f4177ded5ec3e49d8d11917341f2ebace3b/src/lib/sims/blind-qc.test.ts), shared MathLab/Guess/kernel contracts and the relevant information, protocol or hardware seam evidence. The earlier seam/broad audits are consistency evidence, not replacements for this ledger.
+
+**Acceptance:** independently test all actual claims and examples, exact permitted lab inputs and Guess, primary source bodies and reader access, all three reading levels and applicable verification gates. Pre-work independent observer challenged: joint adaptive transcript, actual graph, correct client preparation/angles, leakage and verification. Owner/independent reviewer still must review this evidence before any merge.
+
+## Claim ledger
+All line numbers refer to the pinned lesson MDX unless specified. Definitions/postulates and model assumptions are distinguished from derived consequences. Math uses normalized states, leftmost qubit first, rightmost operation first, and entropy in bits.
+
+| Claim ID | Claim / location | Type/domain | Evidence status | Independent evidence / counterexample | Finding or gate |
+|---|---|---|---|---|---|
+| blind-qc-01 | UBQC hides input/program/output up to allowed graph dimensions; blindness not verification (2–6,16,22,28) | BFK protocol, ideal client operations; no acceptance leakage | **SOURCE-VERIFIED** | BFK Def.2, Thm.3, §3; partial proof P2 | Full independent proof gate #505 |
+| blind-qc-02 | Client sends uniform equatorial \|+_θ⟩, server entangles brickwork, adaptive φ′ and s⊕r (22,28) | θ grid, r independent uniform, φ′ on same grid in BFK | **PROVEN** | P1 mask algebra and basis-relabel identity |  |
+| blind-qc-03 | Instruction δ uniform for stated φ′ with θ on eight-angle grid (22,28) | Missing explicit intended angle alphabet | **FALSE** | P1 off-grid φ′=π/8 versus 0 give disjoint support | P2 missing hypothesis #503 |
+| blind-qc-04 | At fixed φ′,δ compatible antipodes average I/2; default 90+45+180=315° (22,28,35) | Angles degrees in lab and multiples π/4 | **PROVEN** | P1 conditional probability and density |  |
+| blind-qc-05 | Universal brickwork, honest correctness and full information-theoretic blindness of adaptive transcript (28) | Graph gadgets and arbitrary adversarial quantum strategy | **UNRESOLVED** | Source theorem body read; local algebra does not prove adaptive theorem. P2 explains unresolved steps | Proof gate #505; not falsity |
+| blind-qc-06 | Classical I/O only state preparation; quantum I/O encryption possible; verification separate (28) | Protocol 1 vs modified §§3,4 | **SOURCE-VERIFIED** | BFK protocol, quantum I/O amendments and verification requirement | No universal client claim; proof gate #505 |
+| blind-qc-07 | Lab one mask + conditional state only, not graph/verification; 4×8×2 settings, Guess 315 (35) | Finite intended angle subset within BFK grid | **PROVEN** | P1 enumeration of all secret pairs per δ |  |
+
+## Independent derivation and falsification
+**P1.** Define θ,φ′ in G={jπ/4:j=0,…,7}, r independent fair, δ=(φ′+θ+πr) mod 2π. For each δ∈G and each r there is exactly one θ∈G, so δ uniform 1/8 and conditioned on δ,θ=δ−φ′−πr gives two antipodal equatorial pure states with density matrices [1,e^(−iθ);e^(iθ),1]/2. Their average is I/2. Default in degrees 90+45+180=315. Shifting a measurement basis angle by π swaps its + and − outcomes, so the logical outcome is s⊕r. The rotation of the initial state shifts measurement basis by θ; entangling CZ commutes with local Z rotations. Adaptive corrected φ′ via sign flips and π shifts preserves G. All 64 lab states checked, with conditional secrets enumerated independently.
+
+**Counterexample:** lesson does not explicitly restrict φ′ to G. If φ′=π/8 and θ∈G, then δ∈π/8+G (disjoint from G); it is uniform over a *different* coset than at φ′=0. A server can distinguish these choices from δ alone. The actual BFK protocol specifies allowed angles, so this is a missing lesson security hypothesis, not a flaw in BFK or the finite menu.
+
+**P2.** Source Theorem 3 proves joint transcript blindness up to graph dimensions under the protocol, not merely a single uniformly masked classical value. A product of fresh independent conditional antipodal mixtures hides local prepared states before further action; a malicious adaptive strategy can correlate classical outcomes with its quantum system, therefore multiplying unconditional local marginals would not alone establish the full result. A full independently reconstructed simulation/induction of the adaptive process, fixed brickwork universal-measurement gadgets and honest correction dependencies (plus quantum I/O extension) is not completed in this audit. BFK Definition 2 and Theorems 1–3 explicitly state universality, correctness and blindness; §3 changes client quantum operations for quantum I/O, including Pauli encryption. Source notes revealing accept/reject can leak computation. #505 must check these actual proof steps, no blanket pass based on the local mask.
+
+## Source bodies checked
+Checked 2026-12-04. Versions/locations below are actual body evidence, not abstract checks. Full numerical experiment reproduction is not claimed.
+- Broadbent, Fitzsimons & Kashefi, *Universal Blind Quantum Computation*, FOCS 2009, DOI 10.1109/FOCS.2009.36, [0807.4154v3](https://arxiv.org/pdf/0807.4154v3), Protocol 1 and Def.2, Theorems 1–3, pp.5–8; §3 quantum inputs/outputs and §4 verification extensions. Source states φ inputs are multiples of π/4 and corrected by measurement dependencies.
+- Fitzsimons, *Private quantum computation: an introduction to blind quantum computing and related protocols*, npj QI 3, 23 (2017), [1611.10107v1](https://arxiv.org/pdf/1611.10107v1), overview of privacy/verification; Broadbent & Schaffner, *Quantum cryptography beyond quantum key distribution*, [1510.06120v2](https://arxiv.org/pdf/1510.06120v2), §3.5 delegated computation. Actual BFK theorem is controlling evidence.
+
+## Lab and release evidence
+- Independently checked **64** settings/cases and Guess answer **315** with the [batch checker](https://github.com/alinademi/quantum-algos/blob/issue-414-audit-batch-18/docs/audits/batch-18-check.mjs) (Node v24.22.3, `node docs/audits/batch-18-check.mjs`); reject missing, unknown and out-of-menu fields via runMathLab. Mathematical proof above is separate from finite regression evidence. Shared lab renders labels, calculated rows and reset; no physical shots or device measurements unless explicitly stated in the model (none here).
+- Pinned baseline: `npm test` 3,269 passed, zero failed/skipped; `npm run typecheck` 0 errors/warnings, 181 hints; `npm run build` 345 pages. Coverage inventory check completed, 240 historical/100 queued stale warnings, 0 reviewed entries. These checks ran on the unchanged pinned runtime, not a future repair.
+- Real Chromium 158.0.8127.0, Playwright, axe-core 4.14.1: 8 visits for this stop (320/390/768/1280px, light/dark, reduced motion); 24 level scans, keyboard level/Guess, wrong and right answer, control recalculation, reset, target sizes, overflow, MathML and console checks. No automated violations or runtime errors. Axe incomplete color-contrast; native AT not available. [Batch browser script](https://github.com/alinademi/quantum-algos/blob/issue-414-audit-batch-18/docs/audits/batch-18-browser.mjs) and [results](https://github.com/alinademi/quantum-algos/blob/issue-414-audit-batch-18/docs/audits/batch-18-browser-results.jsonl); native/manual gate [#502](https://github.com/alinademi/quantum-algos/issues/502). No deployment or independent CI run claimed.
+- Scoped reader links: [batch link log](https://github.com/alinademi/quantum-algos/blob/issue-414-audit-batch-18/docs/audits/batch-18-link-results.txt); 38/42 GET 200, four IBM course URLs returned 403 via curl but their body was accessible via public web retrieval; global reader-access [#9](https://github.com/alinademi/quantum-algos/issues/9) and canonical registry replay [#7](https://github.com/alinademi/quantum-algos/issues/7) remain separate. No uninterrupted full reference command completion observed at report time. Neither status nor body access is a scientific proof.
+
+**Disposition:** Missing intended-angle restriction #503 and full independent graph/adaptive proof #505. The local mask and all lab settings pass; no claim of verified universal delegated computation. Audit evidence ready for independent review; no unconditional lesson PASS, no self-approval. The native/manual gate and global registry checks remain open.
+
+## Follow-up, 2026-12-11 (Claude, #78)
+
+Base: `main` at `28fde4af7bed548eccb8465dd353f9dc0f5ca255`, merged into this branch. The original ledger above stays as written against pinned `5d178f41`, including the FALSE row blind-qc-03 and the UNRESOLVED row blind-qc-05. Its batch-evidence links (`blob/issue-414-audit-batch-18/...`) move; read them at that branch head [`0c98c00a049756a4c2ae3dffe1998db48ff5931d`](https://github.com/alinademi/quantum-algos/tree/0c98c00a049756a4c2ae3dffe1998db48ff5931d/docs/audits). The 2026-12-06 #505 comment on #78 links proof commit `d011bdc9`; the final record is the one on `main` below.
+
+**Repairs merged.** These are the only commits to `blind-qc.mdx` since `5d178f41`; `blind-qc.ts` and `blind-qc.test.ts` did not change.
+
+- #503 (closed; `1c84342c76997a9c72a1100c08c8f7827fc2c2e0`, `2d6ab2f568b36c5f1407ca5a02e17e307ce37f39`, merge `a8a8f946e65c0d4b8ac4e8210d189e1cfd03ce48`; observer PASS on `a229339b`; [proofs/ubqc-angle-503.md](https://github.com/alinademi/quantum-algos/blob/28fde4af7bed548eccb8465dd353f9dc0f5ca255/docs/audits/proofs/ubqc-angle-503.md)): intended and corrected angles on the eight-angle grid; BFK link at PDF p. 5.
+- #505 (closed; `d011bdc96e735f96f760796983201a34be88a5d2`, `1ea74dc4a46558ac2a8afcea77fa4f8da7a7e2a6`, `f562d745e54d8febb44c60666c0631471b01bfb2`, merges `9c26379cce776fe07c09178e8e56b53e692e9d31` and `21c35f25c6d1272ea04fb8783717c47c4eb38414`; observer 505c PASS on `f562d745`; [proofs/ubqc-505](https://github.com/alinademi/quantum-algos/blob/28fde4af7bed548eccb8465dd353f9dc0f5ca255/docs/audits/proofs/ubqc-505/README.md) §§1–5 PROVEN): one-bit teleportation and Pauli frame, explicit brickwork tiles, honest adaptive correctness, malicious adaptive blindness, quantum input/output variants. Lesson: leakage is graph dimensions and public input/output mode (description, answer, kid, student), blindness is not verification, brickwork with H, T, CNOT, quantum-input phase order, Appendix B Theorem 8.
+
+Ledger rows now: blind-qc-03 FIXED by #503 (grid stated at `mdx:22`, `mdx:28`); blind-qc-05 PROVEN by #505 §§1–4 (BFK Theorems 1–3 also reported under the #526 exception); blind-qc-01 and -06 PROVEN by #505 §§4–5 and SOURCE-VERIFIED.
+
+**Re-verified on the candidate (current lesson lines).** Independent pure-Python script with explicit 2×2 and 4×4 matrices (not the sim, not the #503/#505 scripts); all checks pass.
+
+| Ledger row | Current text and lines | Status | Check |
+|---|---|---|---|
+| 03 (was FALSE) | `mdx:22` "intended angles and random rotations are multiples of 45° ... sign flips and half turns ... keep it on that grid"; `mdx:28` "φ′ = (−1)^s_X φ + πs_Z (modulo 2π) ... stays on it" | PROVEN | All 32 (φ, s_X, s_Z) give a grid angle. The original counterexample still holds off the grid: φ′ = π/8 and φ′ = 0 give disjoint δ supports. |
+| 02, 04, 07 | `mdx:22`, `mdx:28` δ = φ′+θ+πr, s ⊕ r, default 90+45+180 = 315 | PROVEN | For each of the 8 grid φ′: each δ has exactly two (θ, r) pairs, so p(δ) = 1/8, and the two conditional states are antipodal (off-diagonal sum 0), average I/2. Honest round, 50 random inputs and keys: the measured qubit holds P(θ)ψ; measuring at δ and flipping by r gives exactly the branch of measuring ψ at φ′, and that branch is X^t J(φ′)ψ/√2 with J(φ) = H P(−φ). |
+| 05 (tiles) | `mdx:28` "brickwork graph ... can implement H, T and CNOT by equatorial measurements and outcome-dependent Pauli corrections (so approximate universality)" | PROVEN | Tile U = CZ[J(α₄)J(α₃) ⊗ J(β₄)J(β₃)]CZ[J(α₂)J(α₁) ⊗ J(β₂)J(β₁)] with the #505 §2 angles equals I⊗I, H⊗I, T⊗I and CNOT up to global phase; every angle is on the grid. Density of ⟨H, T⟩ is the #505 §2 argument (not re-done numerically). |
+| 06 (quantum input) | `mdx:28` "prepare P(θ)X^a\|ψ⟩ ... φ′ = (−1)^a φ on the input measurement. This phase order is important." | PROVEN | 50 random inputs with a = 1: the branch equals the ideal branch at φ up to the tracked byproduct Z (J(−φ)X ∝ Z J(φ)). The reverse order X^a P(θ), which is how BFK Protocol 2 step 1 (PDF p. 10) reads, matches no Pauli frame in 23 of 50 random cases (all with θ ∉ {0, π}). So the lesson's order is the one that works with δ = φ′+θ+πr, as #505 §5 records. |
+| 01, 06 (leakage, not verification) | `mdx:2`, `mdx:3`, `mdx:5-6`, `mdx:16`, `mdx:22`, `mdx:28` | PROVEN (#505 §4) / SOURCE-VERIFIED | BFK Definition 2 and Theorem 3 (leaking at most (n, m)), PDF p. 8; Theorem 2 needs both parties to follow Protocol 1, PDF p. 7. Public input/output mode is the protocol choice (Protocols 1–3, PDF pp. 5, 10–11). |
+| link | `mdx:28` "BFK, section 2, Protocol 1 and Theorems 1–3" at `#page=5`; "Appendix B the universality proof for the brickwork state (Theorem 8)" | SOURCE-VERIFIED | Protocol 1 PDF pp. 5–6; Theorems 1–2 PDF p. 7; Theorem 3 PDF p. 8; Protocol 2 PDF p. 10; Theorem 8 PDF p. 19. |
+
+**Source manifest (scoped).** Fetched logged out on 2026-12-11 with `curl -sSL`, default client, no cookies. Bodies kept outside Git (arXiv non-exclusive licence); re-fetch from the URL. Text read with macOS PDFKit. All six responses are byte-identical to the #505 [sources.md](https://github.com/alinademi/quantum-algos/blob/28fde4af7bed548eccb8465dd353f9dc0f5ca255/docs/audits/proofs/ubqc-505/sources.md) record; the BFK PDF hash also equals the #503 record. No paywalled original is relied on.
+
+| Key | URL opened | Version | HTTP, bytes | SHA-256 | Identity | Locations checked |
+|---|---|---|---|---|---|---|
+| broadbent-2009-blind (lesson link, pick) | https://arxiv.org/pdf/0807.4154v3 | arXiv v3 (revised 2009-12-12) | 200, 305535 | `c0246cc6a5bf14e4a3b6fea86b6a43465ba15e57a0e6f6c1e7b20fcdc015bad6` | Title "Universal blind quantum computation" | Protocol 1 PDF pp. 5–6; Thms 1–2 p. 7; Def. 2, Thm 3 p. 8; Protocol 2 p. 10; Protocol 3 p. 11; Appendix B Thm 8 p. 19 |
+| broadbent-2009-blind (abs, pick URL) | https://arxiv.org/abs/0807.4154v3 | v3 | 200, 44059 | `0fa8733209895ac0cd57a976d7b0b78162c47048bb84e4a02902361c50f51019` | arXiv id | Metadata only |
+| fitzsimons-2017-private (pick) | https://arxiv.org/pdf/1611.10107v1 | arXiv v1 | 200, 2660639 | `1bfe4feee7095be08bcef39751862c3079918843cbaaf01fceb6f91aadb4f7b5` | arXiv id | Title PDF p. 1; §II Security PDF pp. 2–3; UBQC and Fig. 5 PDF pp. 6–8 |
+| fitzsimons-2017-private (abs) | https://arxiv.org/abs/1611.10107v1 | v1 | 200, 38729 | `902316a220c3de5ab0d3073810142cc29ec1d21c28a090e9200649ef5909446e` | arXiv id | Metadata only |
+| broadbent-2015-beyond (pick) | https://arxiv.org/pdf/1510.06120v2 | arXiv v2 | 200, 525495 | `b1f38c435e3414eb0dfef963fea7adbd0d614b400af0d9ec77448d942ea1a1f8` | arXiv id | Contents PDF p. 2; §3.5 Delegated Quantum Computation PDF p. 16 |
+| broadbent-2015-beyond (abs) | https://arxiv.org/abs/1510.06120v2 | v2 | 200, 40914 | `beefa50c8e19b59afdd1d5ec7a8876c29f0341b2fbbab91a051b8b70f74141a3` | arXiv id | Metadata only |
+
+**Checks on this candidate.** `python3 scripts/check-ref.py docs/references.md --offline`: 929 sources, 1733 lesson links, 0 problems. `python3 -B scripts/check_audit_evidence.py`: exit 0. `node --test src/lib/sims/blind-qc.test.ts`: 2/2 pass. Lesson, sim and tests are byte-identical to `main` `28fde4af`, so no new build or browser run here; #503 and #505 recorded 4-width browser checks on their lesson changes.
+
+**Not run or still open.**
+
+- Full registry `--links` replay: blocked on #548 (on `main` it stalls, exit 124), then #9.
+- Native screen reader and manual contrast: not run; batch issue #502 (AGENTS.md, Done means, #547).
+- Shared site shell contrast: #350, outside this stop.
+- Branch CI on this exact candidate must be green before merge.
+- coverage.json stays `queued` until an independent PASS.
+
+## Link replay record, 2026-12-11 (Claude Sonnet writer, blind-qc)
+
+Supersedes the earlier line in this report that the full registry `--links` replay is blocked on #548 or is the only open gate for this stop. #548 is closed and the replay ran.
+
+Command: `perl -e 'alarm 2700; exec @ARGV' python3 -u scripts/check-ref.py docs/references.md --links --json <file> </dev/null`, logged out, on 2026-12-11, on the batch 20 candidate `a3f4c1dbb9d29d276df7ffe3ecff0684bcabec7e` (it contains batches 16 to 20; its `docs/references.md` and `src/` equal this batch's final candidate, only audit reports differ). Result: exit 1 (problems found), 929 sources, 1728 lesson links, 31 problems, 466 s, inside the 45-minute limit. 29 of the 31 are the same failures as in the #548 replay on main. The other two are `tsapps.nist.gov` (`madsen-2022-borealis`, `gbs.mdx:32`): a 503 in the first run and a timeout in the second, so transient and outside this stop. None of the 31 is used by this stop.
+
+In-scope result for `blind-qc` (batch 18): None.
