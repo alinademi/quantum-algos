@@ -1,9 +1,10 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Two ideal qubits in one real pure state. The reader turns A's measuring basis and B's, and each pair of Born rule results lands as a
 // dot in one of four cells. Where A and B never differ, the bases are Schmidt bases and the state is a short sum of matched pairs.
 import { makeState, schmidt, jointChances, turnedBasis, amplitudeMatrix, amplitudesIn, entropy, amp, lambdaText, basisText, readout, type Kind } from '../../lib/sims/schmidt.ts';
 import ScrollTable from '../stop/ScrollTable.astro';
-const uid = 'sb-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('sb-', Astro.url.pathname);
 const kind: Kind = 'lopsided', state = makeState(kind), sd = schmidt(state), ch = jointChances(state, turnedBasis(0), turnedBasis(0));
 const show = (m: { re: number }[][]) => m.map((row) => row.map((x) => amp(x.re)));
 const C = show(amplitudeMatrix(state)), Y = show(amplitudesIn(state, turnedBasis(0), turnedBasis(0)));

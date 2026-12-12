@@ -1,7 +1,8 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // A qubit A with plain odds of 0 and 1 is half of a pure pair; a gate on the partner changes the pair but never A alone, and measuring the partner leaves A in one of two pure states that average back to A's own state. Every number comes from the exact two-qubit state, and every shot is a Born-rule draw from it.
 import { ODDS, TURN, PAIRS, fromPercent, turnRad, purify, turned, branches, reducedA, purity, describe, oddsValueText, turnValueText, stateText, rhoText, pairPurity, branchLine, fixed } from '../../lib/sims/purification.ts';
-const uid = 'hp-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('hp-', Astro.url.pathname);
 const l0 = fromPercent(ODDS.start), psi0 = turned(l0, turnRad(TURN.start)), [b0, b1] = branches(psi0);
 ---
 <qce-hidden-partner class="tool">

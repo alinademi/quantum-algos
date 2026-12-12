@@ -1,9 +1,10 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Measures fresh copies of one qubit state with a standard 0/1 measurement, with the three-outcome trine measurement,
 // or with a standard three-way measurement of a bigger system that gives the same chances. Every chance is the Born rule
 // from sims/povm.ts, where the trine is checked to be a POVM and the bigger system is checked against Naimark's theorem.
 import { ANGLE, MODES, NAMES, OUTCOMES, BATCH, chances, chanceTexts, describe, partsText, stateText, valueText } from '../../lib/sims/povm.ts';
-const uid = 'tm-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('tm-', Astro.url.pathname);
 const start = chanceTexts(chances('standard', ANGLE.start));
 const names = ['A', 'B', 'C'];
 const presets = [

@@ -1,4 +1,5 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Two qubit states A and B on one disc of the Bloch ball (real states, the x-z plane). It shows their trace distance T and
 // fidelity F, the range of T that F allows, and one measurement along an axis: 50 fresh copies of each state, each measured
 // once, with Born-rule odds. Every number comes from sims/distance-measures.ts, which checks the closed forms against the
@@ -6,7 +7,7 @@
 import {
   ANGLE, LEN, SHOTS, PRESETS, START, vecOf, bestStateAxis, stateMetrics, stateGap, stateGuessChance, describe, num, pct, nameOf, angleText, lenText,
 } from '../../lib/sims/distance-measures.ts';
-const uid = 'tsa-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('tsa-', Astro.url.pathname);
 const mu0 = bestStateAxis(START.a, START.b);
 const {t: t0, f: f0} = stateMetrics(START.a, START.b);
 const states = [

@@ -1,7 +1,8 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // One qubit state set by two angles, drawn as the point its amplitudes give on the Bloch sphere, plus 100 Born-rule measurements on fresh copies.
 import { NAMED, COPIES, ket, vecText, pointOf, describe, odds, percents } from '../../lib/sims/bloch.ts';
-const uid = 'bs-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('bs-', Astro.url.pathname);
 const T0 = 60, P0 = 90, YAW = 30, TILT = 20;
 const [p0] = percents(odds(T0, P0)[0]);
 ---

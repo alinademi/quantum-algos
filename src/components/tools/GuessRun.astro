@@ -1,7 +1,8 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Guess how many of 1,000 shots give 0 for a qubit started as 0, then a Hadamard gate; each dot is one Born-rule shot on a fresh copy.
 import { GUESSES, SHOTS } from '../../lib/sims/superposition.ts';
-const uid = 'gr-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('gr-', Astro.url.pathname);
 const n = (x: number) => x.toLocaleString('en');
 ---
 <qce-guess-run class="tool">

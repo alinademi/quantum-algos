@@ -1,8 +1,9 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Sends fresh copies of one of two known qubit states and measures each once. Every chance is the Born rule <ψ|E_k|ψ>
 // of a valid measurement from sims/state-discrimination.ts, checked there against the Helstrom bound and the IDP limit.
 import { GAMMA, STRATEGIES, NAMES, BATCH, rates, oddsText, describe, recipeText, valueText, overlap, num } from '../../lib/sims/state-discrimination.ts';
-const uid = 'ta-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('ta-', Astro.url.pathname);
 const start = oddsText(rates('best', GAMMA.start));
 const presets = [
   { deg: 0, said: 'the same state twice' },

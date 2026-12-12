@@ -1,8 +1,9 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Started as 0, then H, a phase φ on the 1 part, then H: each result's two ways are drawn as amplitude arrows that add
 // head to tail, with every number from the path sum in sims/interference.ts and every shot a Born rule draw.
 import { PHASE, PRESETS, SHOTS, describe, valueText, percents } from '../../lib/sims/interference.ts';
-const uid = 'tw-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('tw-', Astro.url.pathname);
 const phi = PHASE.start, [p0, p1] = percents(phi);
 ---
 <qce-two-ways class="tool">

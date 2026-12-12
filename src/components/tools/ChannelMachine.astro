@@ -1,9 +1,10 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // One qubit through a machine made of Kraus operators: where the state goes, the doors it can take, whether the operators
 // are a channel (sum of K†K = I), and the pair test that separates completely positive maps from merely positive ones.
 // Ideal maps, exact math. Real-amplitude start states only, so everything lives in the x-z plane of the Bloch ball.
 import { KINDS, CHANNELS, SHOTS, THETA, krausOps, jumps, chanceText, describe, valueText, valueShort, pairVerdict, num, type Kind } from '../../lib/sims/channels.ts';
-const uid = 'cm-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('chm-', Astro.url.pathname);
 const K0: Kind = 'flip', V0 = CHANNELS[K0].start, T0 = THETA.start;
 const ops0 = krausOps(K0, V0)!, js0 = jumps(K0, V0, T0), ve0 = pairVerdict(K0, V0);
 ---

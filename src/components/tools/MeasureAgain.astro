@@ -1,7 +1,8 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Each run measures a simulated qubit with Born rule odds (|amplitude|²), then the same qubit or two fresh copies, so the jump to the result shows as repeats that always agree.
 import { prepare, born, ket, chance, amp } from '../../lib/sims/measurement.ts';
-const uid = 'ma-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('ma-', Astro.url.pathname);
 const B0 = 0.5, start = prepare(B0), [p0, p1] = born(start);
 const presets = [['|0⟩', 0, 'amplitude of 1 is 0'], ['|+⟩', Math.SQRT1_2, 'amplitude of 1 is 0.707'], ['|−⟩', -Math.SQRT1_2, 'amplitude of 1 is minus 0.707'], ['|1⟩', 1, 'amplitude of 1 is 1']] as const;
 ---

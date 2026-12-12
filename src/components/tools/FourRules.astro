@@ -1,11 +1,12 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Two simulated qubits run through the four rules: each one a unit vector, joined by the tensor product, changed by a 4x4
 // matrix, then measured. Every number comes from postulates.ts and each dot is one copy measured with Born rule odds.
 // One change on offer is linear but not unitary, to show what the rules forbid: the |amplitude|² total stops being 100%.
 import { qubit, join, change, born, amp, ket, describe, STRINGS, type Change } from '../../lib/sims/postulates.ts';
 import { pct } from '../../lib/draw.ts';
 import ScrollTable from '../stop/ScrollTable.astro';
-const uid = 'fr-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('fr-', Astro.url.pathname);
 const S2 = Math.SQRT1_2;
 const A0 = S2, B0 = 0, K0: Change = 'cnot';
 const joined = join(qubit(A0), qubit(B0)), out = change(K0, joined), p = born(out);

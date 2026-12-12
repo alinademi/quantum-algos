@@ -1,8 +1,9 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Measures Z or X on fresh copies of one qubit (started as 0, then RY), each +1 or −1 a Born-rule draw, against the exact
 // ⟨ψ|A|ψ⟩ and ΔA/√N band, all computed in sims/expectation-values.ts.
 import { MIN_DEG, MAX_DEG, STEP, BATCH, PRESETS, OBSERVABLES, ketText, sumText, keepTerms, describe, degText, sliderText } from '../../lib/sims/expectation-values.ts';
-const uid = 'ev-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('ev-', Astro.url.pathname);
 const START = 60;
 ---
 <qce-shot-average class="tool">

@@ -1,9 +1,10 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Fresh copies of one qubit state: one batch is measured in Z, another in X, each copy once. The spreads of the two
 // lists of results are compared with Robertson's bound dZ dX >= |<Y>|. Every shot is a Born-rule draw from sims/uncertainty.ts.
 import { COPIES, PRESETS, exact, fmt, headText, verdict, sliderText } from '../../lib/sims/uncertainty.ts';
 import ScrollTable from '../stop/ScrollTable.astro';
-const uid = 'ts-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('ts-', Astro.url.pathname);
 const start = { tilt: 0, turn: 0 };
 const e = exact(start);
 const N = 100;

@@ -1,4 +1,5 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Double-slit detector: each dot is one simulated photon landing where the Born rule sends it, |psi1 + psi2|^2,
 // or |psi1|^2 + |psi2|^2 once a marker records the slit. Far-field optics with real lengths, so the stripe gap is lambda L / d.
 import { SPACING_UM, LAMBDA, WIDTH, SCREEN, EDGE, describe } from '../../lib/sims/double-slit.ts';
@@ -6,7 +7,7 @@ import { SPACING_UM, LAMBDA, WIDTH, SCREEN, EDGE, describe } from '../../lib/sim
 // start: photons fired when the tool first comes into view (the home hero can pass more). Canvas height: set --ds-h.
 interface Props { start?: number }
 const { start = 5000 } = Astro.props;
-const uid = 'ds-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('ds-', Astro.url.pathname);
 const d0 = SPACING_UM.start / 1000;
 ---
 <qce-double-slit class="tool" data-start={start}>

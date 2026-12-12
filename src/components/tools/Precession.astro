@@ -1,8 +1,9 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // One qubit left alone under a fixed Hamiltonian H: its state is e^{−iHt/ħ} times the start state, so its Bloch point turns
 // around H's axis. Fresh copies, each run for a time t and measured once by the Born rule, draw the odds over time as dots.
 import { STARTS, ketName, COPIES, MAX_TURNS, hText, ketText, energyText, energy, evolve, timeText, describe } from '../../lib/sims/time-evolution.ts';
-const uid = 'pr-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('pr-', Astro.url.pathname);
 const A0 = 90;
 const presets = [{ a: 0, name: 'Z', words: 'H along Z' }, { a: 45, name: 'Z + X', words: 'H halfway between Z and X' }, { a: 90, name: 'X', words: 'H along X' }];
 const measures = [{ v: 'Z', name: '0/1' }, { v: 'X', name: 'X basis (Hadamard, then 0/1)' }];

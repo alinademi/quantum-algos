@@ -1,11 +1,12 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Makes pairs of ideal qubits, entangled or linked only by a shared coin, and measures each pair in one of two tests
 // with Born rule odds, so the reader sees the same linked results in one test and what a coin cannot copy in the other.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pairState, pairKet, sourceText, splitText, readout, tally, amp, percent, scoreText, agreeChance, score, UNENTANGLED_MAX } from '../../lib/sims/entanglement.ts';
 import ScrollTable from '../stop/ScrollTable.astro';
-const uid = 'lp-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('lp-', Astro.url.pathname);
 const P0 = 50, p = P0 / 100, s = pairState(p), none = tally([]);
 // Link CNOT like the markdown stop-links plugin: to its stop once written, else to its tile on The Map.
 const cnot = existsSync(join(process.cwd(), 'src/content/stops', 'cnot.mdx')) ? '/learn/cnot/' : '/map/#cnot';

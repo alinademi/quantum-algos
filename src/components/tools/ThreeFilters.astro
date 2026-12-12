@@ -1,7 +1,8 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Fires single lamp photons through ideal polarizing filters, each a Born rule measurement that passes a photon
 // with chance |<axis|state>|^2 and leaves it polarized along the axis, or absorbs it.
-const id = 'tf-' + Math.random().toString(36).slice(2, 8);
+const id = stableId('tf-', Astro.url.pathname);
 ---
 <qce-three-filters class="tool">
   <canvas aria-hidden="true"></canvas>

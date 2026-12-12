@@ -1,7 +1,8 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Alice and Bob share fresh Bell pairs; each pair's results are drawn with the Born rule odds for the whole pair,
 // so Bob's piles show honestly that his odds never depend on what Alice does, while her phoned results reveal the link.
-const uid = 'ns-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('ns-', Astro.url.pathname);
 ---
 <qce-no-signal class="tool">
   <div class="setup">

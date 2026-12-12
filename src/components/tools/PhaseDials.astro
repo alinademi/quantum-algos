@@ -1,8 +1,9 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // One qubit, started as 0 then a Hadamard gate. A global phase turns both amplitudes, a relative phase turns only the
 // amplitude of 1. Two batches of fresh copies are measured by the Born rule: one right away, one after a second Hadamard gate.
 import { SHOTS, PRESETS, globalText, relativeText } from '../../lib/sims/phase.ts';
-const uid = 'pd-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('pd-', Astro.url.pathname);
 const sliders = [
   { key: 'g', label: 'Global phase: turn both amplitudes', group: 'Set the global phase to', text: globalText(0) },
   { key: 'r', label: 'Relative phase: turn only the amplitude of 1', group: 'Set the relative phase to', text: relativeText(0, 0) },

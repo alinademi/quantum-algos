@@ -1,10 +1,11 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Mixes a Bell pair with noise and tests the result two ways: the PPT test, computed exactly from the density matrix and
 // exact for two qubits, and an entanglement witness, estimated from measured pairs with Born rule odds. Honest physics:
 // every eigenvalue and value comes from the sim file, every shot is a Born rule draw, and a gate on B shows the witness
 // going blind while the PPT eigenvalues do not move.
 import { rho, partialTransposeB, moves, entry, madeText, eigenText, pptText, witnessText, measuredText, smallestPpt, isPpt, witness, val, fromPercent, recipe, recipeLines, SETTING, BASES } from '../../lib/sims/separability.ts';
-const uid = 'ppt-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('ppt-', Astro.url.pathname);
 const N0 = 'white', X0: number = 60, B0 = 0;
 const r0 = rho(N0, fromPercent(X0), B0), t0 = partialTransposeB(r0);
 const names = ['00', '01', '10', '11'];

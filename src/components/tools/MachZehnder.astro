@@ -1,8 +1,9 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Mach-Zehnder interferometer: each dot is one simulated photon sent to D0 or D1 at random with the Born-rule odds of
 // H P(phi) H on its path, or of the same circuit plus a marker that records the arm. Ideal, lossless parts.
 import { SHOTS, PHASE, PRESETS, report, valueText } from '../../lib/sims/mach-zehnder.ts';
-const uid = 'mz-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('mz-', Astro.url.pathname);
 ---
 <qce-mach-zehnder class="tool">
   <figure>

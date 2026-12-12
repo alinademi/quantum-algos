@@ -1,9 +1,10 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Decoherence: a qubit started as 0, then a Hadamard gate, is bumped by n particles that each keep a faint record of 0 versus 1,
 // then a phase phi and a second Hadamard test its interference. Honest physics: each dot is one Born-rule shot of the exact
 // formula p(0) = (1 + r cos phi)/2, with r = cos^n(theta/2) the overlap of the particles' two states, checked against the full state in the tests.
 import { BUMPS, STRENGTH, PER, SHOTS, report, bumpsValueText, strengthValueText, stripesText, recordText, overlap } from '../../lib/sims/decoherence.ts';
-const uid = 'fs-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('fst-', Astro.url.pathname);
 const r0 = overlap(BUMPS.start, STRENGTH.start);
 ---
 <qce-fading-stripes class="tool">

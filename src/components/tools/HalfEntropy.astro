@@ -1,10 +1,11 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Makes a pure pair of ideal qubits, started as 00, shows the entropy of one half alone, and measures that half in a
 // basis the reader picks with Born rule shots. Honest physics: every number comes from the sim file, the pair is pure,
 // and the average surprise per shot never goes below the entanglement entropy (Aaronson, lecture notes 11.2, eq. 11.6).
 import { pairState, pairKet, reducedA, entropyA, entropyB, wholeEntropy, spread, percent, amp, bits, weightsText, startText, rad } from '../../lib/sims/entanglement-entropy.ts';
 import ScrollTable from '../stop/ScrollTable.astro';
-const uid = 'he-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('he-', Astro.url.pathname);
 const P0 = 10, A0 = 35, F0 = 0, p0 = P0 / 100, s0 = pairState(p0, rad(A0)), rho0 = reducedA(s0);
 const presets = [[0, 'a product pair, nothing shared'], [10, 'weights 90% and 10%'], [50, 'a Bell pair'], [64, 'weights 36% and 64%, the example in Aaronson’s notes']] as const;
 ---

@@ -1,8 +1,9 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // A source makes the same unknown qubit state again and again. Pick bases, run shots, and watch ρ̃ = ½(I + αxX + αyY + αzZ) close in on the truth; every shot is a Born rule draw from the true state, and every number comes from the sim file.
 import { PRESETS, presetAt, truthVec, emptyTally, describe, vecText, SHOWN, MAX_SHOTS, type Chosen } from '../../lib/sims/tomography.ts';
 import ScrollTable from '../stop/ScrollTable.astro';
-const uid = 'sr-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('sr-', Astro.url.pathname);
 const t0 = PRESETS[3].t, v0 = truthVec(t0), YAW = 30;
 const ALL: Chosen = [true, true, true];
 const BATCHES = [10, 100, 1000];
