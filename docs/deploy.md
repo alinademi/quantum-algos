@@ -30,6 +30,9 @@ Done 2026-12-12.
 - `deploy` never gets its own commits and is never force-pushed.
 - Only the owner, or an agent the owner asks, moves `deploy`.
 - Create `deploy` once from the first release commit the same way.
+- After a release that changes page tags or structured data, check the live site:
+  Google's Rich Results Test (https://search.google.com/test/rich-results) on the home page and one lesson shows no errors,
+  and a link preview tool shows the share image and title. Record the result on the issue.
 
 ## Node version
 
