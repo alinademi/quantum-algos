@@ -26,7 +26,7 @@ All line numbers refer to the pinned lesson MDX unless specified. Definitions/po
 
 ## Source bodies checked
 Checked 2026-12-04. Versions/locations below are actual body evidence, not abstract checks. Full numerical experiment reproduction is not claimed.
-- Shannon, *Communication Theory of Secrecy Systems*, BSTJ 28 (1949), DOI 10.1002/j.1538-7305.1949.tb00928.x, [§10 pp.680–681](https://www.cs.virginia.edu/~evans/greatworks/shannon1949.pdf#page=26): perfect secrecy and key-space bound.
+- Shannon, *Communication Theory of Secrecy Systems*, BSTJ 28 (1949), DOI 10.1002/j.1538-7305.1949.tb00928.x, [§10 pp.680–681](https://archive.org/download/bstj28-4-656/bstj28-4-656_text.pdf#page=26): perfect secrecy and key-space bound.
 - Aaronson, *Introduction to Quantum Information Science* lecture notes, §8.2; de Wolf, *Quantum Computing: Lecture Notes*, §18.2 (classical pad and RSA). These are teaching sources; Shannon supplies original theorem.
 - Moody, Perlner, Regenscheid, Robinson, Cooper, [NIST IR 8547 final (October 2026)](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=11), DOI 10.6028/NIST.IR.8547, §§2.1.2–2.1.3: quantum-vulnerable key establishment, symmetric and approved PQ alternatives. Verified final, not obsolete 2024 draft. Not a claim about present attack practicality.
 
@@ -75,3 +75,16 @@ Shannon's body was read from a course copy (cs.virginia.edu, a faculty "great wo
 - Shared site shell contrast: #350, outside this stop.
 - Branch CI on this exact candidate must be green before merge.
 - coverage.json stays `queued` until an independent PASS.
+
+## Follow-up note, 2026-12-11 (Claude Sonnet writer, #74): Shannon source provenance settled
+
+The open provenance item above is closed. The cs.virginia.edu course copy is gone from the lesson (`crypto-basics.mdx:32`, `:53`) and from registry row `shannon-1949-secrecy`. Both now open the Internet Archive `bstj-archives` repository copy of BSTJ 28(4), 656-715: https://archive.org/download/bstj28-4-656/bstj28-4-656_text.pdf#page=26 (item page https://archive.org/details/bstj28-4-656; Bell System Technical Journal archive, Alcatel-Lucent collection).
+
+| Registry key | URL opened | Version | Retrieved | HTTP, bytes | SHA-256 | Identity | Locations checked |
+|---|---|---|---|---|---|---|---|
+| shannon-1949-secrecy | https://archive.org/download/bstj28-4-656/bstj28-4-656_text.pdf | BSTJ 28(4), Oct 1949, 60-page scan with OCR text layer | 2026-12-11 | 200, 1372945 | `04b00a6d340e7c339813fa62942e0404797f9cdd101c89dcad45dd925ed911da` | PDF title "BSTJ 28: 4. October 1949: Communication Theory of Secrecy Systems. (Shannon, C.E.)", running head on every page | §10 Perfect Secrecy starts PDF p. 24 (printed 679); the key-count argument (as many keys as messages; the mod-n example with n keys) is on PDF p. 26 (printed 681) |
+
+Same page numbering as the earlier course copy, so the page anchors did not move except `mdx:32`, which now lands on p. 26, the page that holds the bound it cites. Not redistributed; re-fetch from the URL above (HTTP 200 logged out, no cookies). Body kept outside Git. Registry URL is a repository copy, not a course copy, so the #504 rule B concern does not apply.
+Checks: `check-ref.py --offline` 0 problems; lesson changed only in two URLs.
+
+Candidate checks (2026-12-11, this follow-up): `npm test` 3356 pass, 0 fail; `npx astro build` 345 pages ok; `check_audit_evidence.py` exit 0; escape-byte grep clean except the out-of-scope `docs/audits/repairs/383.md`. Real browser (Chrome via Playwright, fresh build, `astro preview --ignore-lock` on a loopback port, stopped afterwards): `/learn/crypto-basics/` at 320, 390, 768, 1280 px, all three levels: status 200, no horizontal overflow, 0 console or page errors. Native screen-reader checks: not run, batch accessibility issue #547.
