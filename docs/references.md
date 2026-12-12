@@ -18,7 +18,7 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 
 | key | Authors | Year | Title | Venue | Type | Level | DOI | arXiv | URL | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
-| schumacher-1995-coding | Schumacher | 1995 | Quantum coding | Physical Review A | Paper | Research | 10.1103/PhysRevA.51.2738 | - | https://www.cpt.univ-mrs.fr/~verga/pdfs/Schumacher-1995uq.pdf#page=8 | - |
+| schumacher-1995-coding | Schumacher | 1995 | Quantum coding | Physical Review A | Paper | Research | 10.1103/PhysRevA.51.2738 | - | - | Paid; body not read from a lawful copy (none found, 2026-12-11). Theorem and proof read in Watrous TQI §5.3.2 and Wilde §18.2 |
 | brandao-2013-thermal | Brandão et al. | 2013 | Resource Theory of Quantum States Out of Thermal Equilibrium | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.111.250404 | arXiv:1111.3882 | https://arxiv.org/abs/1111.3882 | arXiv title: "The Resource Theory of Quantum States Out of Thermal Equilibrium" |
 | landauer-1961-heat | Landauer | 1961 | Irreversibility and Heat Generation in the Computing Process | IBM Journal of Research and Development | Paper | Research | 10.1147/rd.53.0183 | - | https://www.cpt.univ-mrs.fr/~verga/pdfs/Landauer-1961uq.pdf#page=1 | - |
 | nielsen-1999-conversion | Nielsen | 1999 | Conditions for a Class of Entanglement Transformations | Physical Review Letters | Paper | Research | 10.1103/PhysRevLett.83.436 | arXiv:quant-ph/9811053 | https://arxiv.org/abs/quant-ph/9811053 | - |
@@ -1719,7 +1719,6 @@ Rules (under AGENTS.md and the [audit reference gate](audits/README.md#reference
 | random-access-codes | dewolf-notes | Section 15.2, Random access codes | https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=141 |
 | random-access-codes | ambainis-2002-dense | Full paper: dense quantum coding | https://arxiv.org/abs/quant-ph/9804043 |
 | random-access-codes | nayak-1999-rac | Full paper: the Nayak bound | https://arxiv.org/abs/quant-ph/9904093v3 |
-| schumacher | schumacher-1995-coding | Section VI, quantum noiseless coding theorem (printed p. 2745) | https://www.cpt.univ-mrs.fr/~verga/pdfs/Schumacher-1995uq.pdf#page=8 |
 | schumacher | wilde-qit | Section 18.2, The Quantum Data-Compression Theorem | https://arxiv.org/pdf/1106.1445v8#page=524 |
 | schumacher | watrous-tqi | Section 5.3.2, Quantum source coding | https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=297 |
 | classical-capacity | wilde-qit | Section 20.3, The Classical Capacity Theorem | https://arxiv.org/pdf/1106.1445v8#page=564 |
