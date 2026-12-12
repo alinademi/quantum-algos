@@ -50,15 +50,18 @@ after(async () => {
   }
 });
 
-async function visit(width, route, body, options = {}) {
+async function visit(width, route, body, { status = 200, ...options } = {}) {
   const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce', ...options });
   page.setDefaultTimeout(10_000);
   const errors = [];
   page.on('pageerror', error => errors.push(String(error)));
-  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('console', message => {
+    // Chromium logs the expected non-200 status of the page itself; any other resource error still counts.
+    if (message.type() === 'error' && !(status !== 200 && message.location().url === origin + route)) errors.push(message.text());
+  });
   try {
     const response = await page.goto(origin + route, { waitUntil: 'load' });
-    assert(response?.ok(), `${route} returned ${response?.status()}`);
+    assert.equal(response?.status(), status, `${route} returned ${response?.status()}`);
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('main').count(), 1, 'One main landmark');
     assert.equal(await page.locator('h1').count(), 1, 'One page title');
@@ -521,6 +524,21 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`m
   await checkLayout(page);
   await checkAxe(page, `map contrast ${width} ${colorScheme}`);
 }));
+
+// 404 page (#569): an unknown path shows the site 404 page with status 404, and the page is noindex.
+for (const width of widths) test(`${width}px unknown path shows the 404 page`, { timeout: 180_000 }, () => visit(width, '/no-such-page-xyz/', async page => {
+  assert.equal(await page.locator('h1').innerText(), 'Page not found');
+  assert.equal(await page.locator('main a[href="/"]').count(), 1);
+  assert.equal(await page.locator('main a[href="/map/"]').count(), 1);
+  await checkLayout(page);
+  await checkAxe(page, `${width}px 404`);
+}, { status: 404 }));
+
+test('404: dist/404.html exists, is noindex, and is not in the sitemap', () => {
+  const html = readFileSync(resolve('dist/404.html'), 'utf8');
+  assert(html.includes('<meta name="robots" content="noindex"'), 'noindex');
+  assert(!readFileSync(resolve('dist/sitemap.xml'), 'utf8').includes('/404'), 'sitemap lists 404');
+});
 
 // SEO basics (#558): every built page has a canonical, is in the sitemap, and has valid JSON-LD.
 const origin0 = 'https://quantumcomputingcentral.com';

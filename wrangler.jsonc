@@ -3,6 +3,7 @@
   "name": "quantum-computing-central",
   "compatibility_date": "2026-12-11",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "not_found_handling": "404-page"
   }
 }
