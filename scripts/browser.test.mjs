@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { createServer } from 'node:net';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { before, after, test } from 'node:test';
@@ -13,7 +13,7 @@ import axe from 'axe-core';
 const widths = [320, 390, 768, 1280];
 const levels = ['kid', 'student', 'engineer'];
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-const routes = ['/', '/map/', '/words/', '/blog/', '/blog/why-learn-quantum-now/'];
+const routes = ['/', '/map/', '/words/', '/timeline/', '/blog/', '/blog/why-learn-quantum-now/'];
 const lessons = ['binary', 'cnot', 'hadamard', 'measurement', 'private-capacity'];
 let preview, browser, origin;
 
@@ -521,3 +521,47 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`m
   await checkLayout(page);
   await checkAxe(page, `map contrast ${width} ${colorScheme}`);
 }));
+
+// SEO basics (#558): every built page has a canonical, is in the sitemap, and has valid JSON-LD.
+const origin0 = 'https://quantumcomputingcentral.com';
+function builtPages(dir = 'dist') {
+  const out = [];
+  for (const d of readdirSync(resolve(dir), { withFileTypes: true })) {
+    const p = `${dir}/${d.name}`;
+    if (d.isDirectory()) out.push(...builtPages(p));
+    else if (d.name === 'index.html') out.push(p);
+  }
+  return out;
+}
+const seoPages = builtPages();
+const seoUrl = file => origin0 + file.replace(/^dist/, '').replace(/index\.html$/, '');
+const seoHtml = file => readFileSync(resolve(file), 'utf8');
+
+test('SEO: every page has its own canonical and og:url', () => {
+  for (const file of seoPages) {
+    const url = seoUrl(file), html = seoHtml(file);
+    assert(html.includes(`<link rel="canonical" href="${url}"`), `canonical ${url}`);
+    assert(html.includes(`<meta property="og:url" content="${url}"`), `og:url ${url}`);
+  }
+});
+
+test('SEO: sitemap lists every built page, robots.txt points to it', () => {
+  const xml = readFileSync(resolve('dist/sitemap.xml'), 'utf8');
+  const listed = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  const built = seoPages.map(seoUrl);
+  assert.deepEqual(built.filter(u => !listed.includes(u)), [], 'built pages missing from sitemap');
+  assert.deepEqual(listed.filter(u => !built.includes(u)), [], 'sitemap lists pages that are not built');
+  assert(readFileSync(resolve('dist/robots.txt'), 'utf8').includes(`Sitemap: ${origin0}/sitemap.xml`));
+});
+
+test('SEO: every JSON-LD block is valid JSON with a type', () => {
+  for (const file of seoPages) {
+    const blocks = [...seoHtml(file).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    assert(blocks.length >= 1, `JSON-LD on ${file}`);
+    for (const [, json] of blocks) {
+      const data = JSON.parse(json);
+      assert.equal(data['@context'], 'https://schema.org');
+      assert(data['@type'], `@type in ${file}`);
+    }
+  }
+});

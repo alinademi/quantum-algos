@@ -14,7 +14,7 @@ Curious beginners up to developers, learning quantum computing on their own, on 
 
 ## Product Purpose
 
-Quantum Computing Era teaches quantum computing from A to Z: principles, algorithms and terms. Success: a visitor understands a concept by playing with it, then moves to the next stop.
+Quantum Computing Central teaches quantum computing from A to Z: principles, algorithms and terms. Success: a visitor understands a concept by playing with it, then moves to the next stop.
 
 ## Positioning
 
@@ -25,7 +25,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 - [Curriculum](docs/curriculum.md): 12 regions, 62 lines, 530 planned stops.
 - Built: 340 stops. Foundations (51), Gates and circuits (52), Algorithms (90), Math toolkit (40), Complexity and theory (27), Quantum information (33), Protocols and crypto (6), Hardware and machines (9), Error correction and fault tolerance (31), Industry and business (1). The other 190 are planned on the map.
 - All 340 built stops have their immediate Needs built. First stop: probabilistic-bits.
-- All 340 built stops include a Guess activity and a model-labelled lab. A blog sits beside the courses.
+- All 340 built stops include a Guess activity and a model-labelled lab. A blog sits beside the courses. A timeline page and home section list 30 sourced events, each linked to its lesson.
 - The curriculum and reference registry drive the map, prerequisites and Learn more picks. Lesson and post files live in `src/content/`.
 - Scientific evidence and release status are separate from built counts. See the [audit standard and evidence index](docs/audits/README.md), [coverage inventory](docs/audits/coverage.json) and [live GitHub issues](https://github.com/alinademi/quantum-algos/issues). A fingerprint match is not a proof or certification.
 - [Previous operating and repair history (pinned)](https://github.com/alinademi/quantum-algos/blob/d88bd2a824250565870addf944d621617d5c5bc7/PRODUCT.md) is preserved in Git; old audit verdicts refer only to their recorded revisions and scope.
@@ -54,7 +54,7 @@ Learn by doing, not reading: lessons come with interactive labs in the browser, 
 
 ## Brand Commitments
 
-- Name: Quantum Computing Era.
+- Name: Quantum Computing Central.
 - Voice: plain, short, small words. No em dashes.
 
 ## Evidence on Hand

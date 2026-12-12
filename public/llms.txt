@@ -1,0 +1,10 @@
+# Quantum Computing Central
+
+> Free quantum computing lessons. Each lesson has a short answer, a myth to check, and three reading levels (kid, student, engineer). Many lessons have an interactive model that runs in the browser.
+
+## Sections
+
+- [The Map](https://quantumcomputingcentral.com/map/): every lesson, grouped by topic.
+- [Words, A to Z](https://quantumcomputingcentral.com/words/): quantum computing terms from A to Z. Most link to the lesson that teaches them, or to its tile on The Map if the lesson is not written yet. Some words have no page yet.
+- [Blog](https://quantumcomputingcentral.com/blog/): notes on quantum computing.
+- [Sitemap](https://quantumcomputingcentral.com/sitemap.xml): every page.
