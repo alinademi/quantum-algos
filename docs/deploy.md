@@ -10,7 +10,7 @@ The site is static. Cloudflare Workers Builds builds it and serves it. No Cloudf
 
 ## One-time setup (owner does this in the Cloudflare dashboard)
 
-1. Owner: Workers & Pages > Create > Import a repository > install the GitHub app on `alinademi/quantum-algos`. Name the Worker exactly `quantum-computing-central`. It must equal `name` in `wrangler.jsonc`, or Workers Builds fails or opens a name-fix PR.
+1. Owner: Workers & Pages > Create > Import a repository > install the GitHub app on `alinademi/quantum-computing-central`. Name the Worker exactly `quantum-computing-central`. It must equal `name` in `wrangler.jsonc`, or Workers Builds fails or opens a name-fix PR.
 2. Owner: production branch `deploy`.
 3. Owner: build command `npm ci && npm run build`.
 4. Owner: deploy command `npx wrangler@4.173.1 deploy` (pinned version).
