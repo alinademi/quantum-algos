@@ -59,7 +59,13 @@ class ScopeTests(unittest.TestCase):
                                ('docs/references.md', 'full'), ('scripts/check-ref.py', 'full'),
                                ('package-lock.json', 'full'), ('.github/workflows/check.yml', 'full'),
                                ('unknown.conf', 'full'), ('docs/unknown.md', 'full'),
-                               ('docs/audits/check.ts', 'full'), ('docs/audits/source.jsonl', 'docs')]:
+                               ('docs/audits/check.ts', 'full'), ('docs/audits/source.jsonl', 'docs'),
+                               ('LICENSE', 'docs'), ('LICENSE-CONTENT.md', 'docs'),
+                               ('LICENSES.md', 'docs'), ('CONTRIBUTING.md', 'docs'),
+                               ('.github/ISSUE_TEMPLATE/bug.yml', 'docs'),
+                               ('.github/pull_request_template.md', 'docs'),
+                               ('scripts/ci_scope.py', 'full'), ('scripts/test_ci_scope.py', 'full'),
+                               ('.github/CODEOWNERS', 'full'), ('.github/workflows/other.yml', 'full')]:
             with self.subTest(path=path):
                 self.git('reset', '--hard', self.base)
                 self.commit(path, 'change')
@@ -145,6 +151,39 @@ class ScopeTests(unittest.TestCase):
         self.git('merge', '--no-ff', 'issue-1-test', '-m', 'Closes #1')
         self.assertEqual(self.plan(self.event(branch='main')).mode, 'full')
 
+    def test_repo_docs_merge_to_main_reuses_not_policy(self):
+        candidate = self.commit('CONTRIBUTING.md', 'doc')
+        self.green[candidate] = ('issue-1-test', 15)
+        self.git('checkout', 'main')
+        self.git('merge', '--no-ff', 'issue-1-test', '-m', 'Closes #1')
+        self.assertEqual(self.plan(self.event(branch='main')).mode, 'reuse')
+        self.git('reset', '--hard', self.base)  # main back to base
+        self.git('checkout', 'issue-1-test')
+        self.git('reset', '--hard', self.base)
+        candidate = self.commit('.github/ISSUE_TEMPLATE/bug.yml', 'tpl')
+        self.green[candidate] = ('issue-1-test', 16)
+        self.git('checkout', 'main')
+        self.git('merge', '--no-ff', 'issue-1-test', '-m', 'Closes #1')
+        self.assertEqual(self.plan(self.event(branch='main')).mode, 'reuse')
+
+    def test_same_sha_green_on_other_branch_reuses(self):
+        head = self.commit('src/a.ts', 'code')  # would be app mode alone
+        self.green[head] = ('issue-2-other', 20)
+        result = self.plan()
+        self.assertEqual((result.mode, result.run_id, result.baseline), ('reuse', 20, head))
+
+    def test_same_sha_without_green_run_uses_normal_scope(self):
+        self.commit('docs/audits/repair.md', 'report')
+        self.assertEqual(self.plan().mode, 'docs')
+
+    def test_same_sha_lookup_error_uses_normal_scope(self):
+        head = self.commit('docs/audits/repair.md', 'report')
+        def lookup(sha, branch):
+            if sha == head:
+                raise RuntimeError('API unavailable')
+            return self.lookup(sha, branch)
+        self.assertEqual(ci.plan('push', self.event(), self.git, lookup).mode, 'docs')
+
     def test_pr_uses_actual_merge_commit_not_head(self):
         candidate = self.commit('src/a.ts', 'code')
         self.git('checkout', 'main')
@@ -185,6 +224,14 @@ class RunTests(unittest.TestCase):
                         {'conclusion': 'failure'}]:
             with self.subTest(changes=changes):
                 self.assertIsNone(self.choose(self.run_record(**changes)))
+
+    def test_current_run_is_skipped(self):
+        current = self.run_record(id=9, status='in_progress', conclusion=None,
+                                  head_branch='issue-1-a')
+        older = self.run_record(id=5, head_branch='issue-2-b')
+        payload = {'total_count': 2, 'workflow_runs': [current, older]}
+        self.assertIsNone(ci.successful_run(payload, self.repo, self.sha, None))
+        self.assertEqual(ci.successful_run(payload, self.repo, self.sha, None, skip_run=9), 5)
 
     def test_latest_failed_or_pending_run_not_masked_by_older_success(self):
         for changes in [{'status': 'in_progress', 'conclusion': None}, {'conclusion': 'failure'}]:

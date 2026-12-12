@@ -10,7 +10,12 @@ SHA = re.compile(r'[0-9a-f]{40}')
 WORKFLOW = '.github/workflows/check.yml'
 DOCS = {'AGENTS.md', 'CLAUDE.md', 'PRODUCT.md', 'docs/brain-dump.md',
         'docs/browser-checks.md', 'docs/independent-proof-audit.md',
-        'docs/adversarial-science-audit-2026-11-30.md'}
+        'docs/adversarial-science-audit-2026-11-30.md',
+        'LICENSE', 'LICENSE-CONTENT.md', 'LICENSES.md', 'CONTRIBUTING.md',
+        '.github/pull_request_template.md'}
+DOCS_PREFIXES = ('.github/ISSUE_TEMPLATE/',)
+# Only these change how CI itself runs.
+POLICY = ('scripts/ci_scope.py', 'scripts/test_ci_scope.py')
 
 
 @dataclass(frozen=True)
@@ -25,7 +30,7 @@ def git(*args):
     return subprocess.check_output(['git', *args], text=True, timeout=60).strip()
 
 
-def successful_run(payload, repo, sha, branch):
+def successful_run(payload, repo, sha, branch, skip_run=None):
     """Only exact, same-repository Check push runs; do not hide a newer failure."""
     if not isinstance(payload, dict) or not isinstance(payload.get('workflow_runs'), list):
         return None
@@ -34,6 +39,8 @@ def successful_run(payload, repo, sha, branch):
         return None
     candidates = []
     for run in runs:
+        if skip_run is not None and isinstance(run, dict) and run.get('id') == skip_run:
+            continue  # The running job itself is never its own proof.
         if (not isinstance(run, dict) or run.get('head_sha') != sha
                 or run.get('event') != 'push'
                 or not isinstance(run.get('head_repository'), dict)
@@ -60,7 +67,8 @@ def lookup(sha, branch):
     repo = os.environ['GITHUB_REPOSITORY']
     query = f'repos/{repo}/actions/workflows/check.yml/runs?head_sha={sha}&event=push&per_page=100'
     payload = json.loads(subprocess.check_output(['gh', 'api', query], text=True, timeout=30))
-    return successful_run(payload, repo, sha, branch)
+    skip = os.environ.get('GITHUB_RUN_ID', '')
+    return successful_run(payload, repo, sha, branch, int(skip) if skip.isdigit() else None)
 
 
 def changes(git, base, head):
@@ -83,7 +91,7 @@ def mode_for_changes(files):
     for path, regular in files:
         if not regular:
             return 'full'
-        if path in DOCS or (path.startswith(('docs/audits/', 'docs/research/'))
+        if path in DOCS or path.startswith(DOCS_PREFIXES) or (path.startswith(('docs/audits/', 'docs/research/'))
                             and PurePosixPath(path).suffix in ('.md', '.json', '.jsonl', '.txt', '.pdf', '.log')):
             continue
         if path == 'docs/curriculum.md' or path.startswith(('src/', 'public/')):
@@ -112,8 +120,7 @@ def plan(kind, event, git=git, lookup=lookup):
                 if not SHA.fullmatch(base) or base not in git('rev-list', '--first-parent', ref).splitlines():
                     return Plan('full', 'unverified main ancestry')
                 files = changes(git, base, head)
-                policy_changed = any(path.startswith('.github/') or path in
-                                     ('scripts/ci_scope.py', 'scripts/test_ci_scope.py')
+                policy_changed = any(path.startswith('.github/workflows/') or path in POLICY
                                      for path, _ in files)
                 if (len(parents) == 2 and parents[0] == base and all(regular for _, regular in files)
                         and not policy_changed
@@ -122,6 +129,14 @@ def plan(kind, event, git=git, lookup=lookup):
                     if run := lookup(parents[1], None):
                         return Plan('reuse', 'identical tree to green issue branch', parents[1], run)
             else:
+                try:
+                    # Same SHA already green on another issue branch: reuse it.
+                    # An API error or no green run falls through to normal scope.
+                    run = lookup(head, None)
+                except Exception:
+                    run = None
+                if run:
+                    return Plan('reuse', 'green Check on the same commit', head, run)
                 ref = remote
                 base = git('merge-base', head, ref)
                 files = changes(git, base, head)
