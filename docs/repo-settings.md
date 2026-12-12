@@ -1,8 +1,8 @@
 # Repository settings
 
-GitHub settings for alinademi/quantum-algos. All applied 2026-12-11 (issue #560). The owner decides any change; update this file in the same change.
+GitHub settings for alinademi/quantum-computing-central. All applied 2026-12-11 (issue #560). The owner decides any change; update this file in the same change.
 
-Repository renamed from alinademi/quantum-algos on 2026-12-11; GitHub redirects old links.
+Repository renamed from alinademi/quantum-computing-central on 2026-12-11; GitHub redirects old links.
 
 ## Pull request creation
 
@@ -10,7 +10,7 @@ Repository renamed from alinademi/quantum-algos on 2026-12-11; GitHub redirects 
 - Value: `collaborators_only`.
 - Applied: 2026-12-11.
 - Why: outside people use issues; only collaborators open PRs.
-- Check: `gh api repos/alinademi/quantum-algos --jq .pull_request_creation_policy`
+- Check: `gh api repos/alinademi/quantum-computing-central --jq .pull_request_creation_policy`
 
 ## Branch ruleset "Protect main and deploy"
 
@@ -19,8 +19,8 @@ Repository renamed from alinademi/quantum-algos on 2026-12-11; GitHub redirects 
 - Applied: 2026-12-11.
 - Why: history of `main` and `deploy` cannot be lost.
 - No bypass: nobody, including the owner, can force push or delete `main` or `deploy`. Reviewed `--no-ff` merges are still fast-forwards, so they work.
-- Check: `gh api repos/alinademi/quantum-algos/rulesets/29334379`
-- Check (effective rules on main): `gh api repos/alinademi/quantum-algos/rules/branches/main`
+- Check: `gh api repos/alinademi/quantum-computing-central/rulesets/29334379`
+- Check (effective rules on main): `gh api repos/alinademi/quantum-computing-central/rules/branches/main`
 
 ## Workflow approval for outside contributors
 
@@ -28,7 +28,7 @@ Repository renamed from alinademi/quantum-algos on 2026-12-11; GitHub redirects 
 - Value: `all_external_contributors` (a maintainer approves every run).
 - Applied: 2026-12-11.
 - Why: outside code cannot run in our CI without a look first.
-- Check: `gh api repos/alinademi/quantum-algos/actions/permissions/fork-pr-contributor-approval`
+- Check: `gh api repos/alinademi/quantum-computing-central/actions/permissions/fork-pr-contributor-approval`
 
 ## Default workflow token
 
@@ -36,4 +36,4 @@ Repository renamed from alinademi/quantum-algos on 2026-12-11; GitHub redirects 
 - Value: `read`. Workflows that need more declare it themselves (`check.yml`, `review-gate.yml`).
 - Applied: 2026-12-11 (already `read`; recorded, not changed).
 - Why: least privilege.
-- Check: `gh api repos/alinademi/quantum-algos/actions/permissions/workflow`
+- Check: `gh api repos/alinademi/quantum-computing-central/actions/permissions/workflow`
