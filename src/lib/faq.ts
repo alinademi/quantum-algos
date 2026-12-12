@@ -1,20 +1,12 @@
-// The two questions every lesson ends with. Built only from the lesson's own title, answer and myth.
+// The two questions every lesson ends with. The claim is kept as written. Built only from the lesson's own title, answer and myth.
 export interface Qa { q: string; a: string }
 
 const need = (s: string, what: string) => { if (!s.trim()) throw new Error(`faq: ${what} is empty`); return s; };
 
-// "Is it true that <claim>?" reads right when the claim is a sentence ending in a period.
-// Any other ending keeps its own punctuation, so the question never breaks.
-function mythQuestion(claim: string): string {
-  const c = need(claim, 'myth claim').trim();
-  if (c.endsWith('.')) return `Is it true that ${c.slice(0, -1)}?`;
-  return `Is this true: ${c}${c.endsWith('?') ? '' : '?'}`;
-}
-
 export function lessonFaq(name: string, answer: string, myth: { claim: string; truth: string }): Qa[] {
   return [
-    { q: `What is ${need(name, 'lesson title')}?`, a: need(answer, 'answer') },
-    { q: mythQuestion(myth.claim), a: need(myth.truth, 'myth truth') },
+    { q: `What does the ${need(name, 'lesson title')} lesson teach?`, a: need(answer, 'answer') },
+    { q: `Is this true? ${need(myth.claim, 'myth claim').trim()}`, a: need(myth.truth, 'myth truth') },
   ];
 }
 
@@ -28,7 +20,7 @@ export const siteFaq: SiteQa[] = [
   },
   {
     q: 'Who writes and checks the lessons?',
-    a: 'The project team writes and checks the lessons. We do not accept pull requests from outside the project. Anyone can report a mistake.',
+    a: 'We write and check the lessons. We do not accept pull requests from outside the project. Anyone can report a mistake.',
   },
   {
     q: 'How are the lessons checked?',
