@@ -229,7 +229,7 @@ for (const width of widths) {
       await page.keyboard.press('Tab');
       assert(await page.getByRole('link', { name: 'Skip to content' }).evaluate(el => el === document.activeElement));
       await page.keyboard.press('Enter');
-      assert.equal(new URL(page.url()).hash, '#main');
+      await page.waitForURL(url => new URL(url).hash === '#main', { timeout: 5000 });
     }
     if (route === '/map/') {
       const search = page.getByRole('searchbox', { name: 'Search stops' });
