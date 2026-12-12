@@ -1,0 +1,1042 @@
+[
+  {
+    "url": "https://quantum-journal.org/papers/q-2021-10-05-557/pdf/",
+    "uses": [
+      "registry pick line 1759 gate-set-tomography",
+      "gate-set-tomography:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://quantum-journal.org/papers/q-2021-10-05-557/pdf/",
+    "sha256": "2be2de673b3e5c5006d6b6435a829eb80d247960b4390e9d696eda2b353d9bb2",
+    "bytes": 2292038,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Journal open access; verify exact article license before redistribution",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1509.02921v1#page=19",
+    "uses": [
+      "registry pick line 1760 gate-set-tomography",
+      "gate-set-tomography:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1509.02921v1#page=19",
+    "sha256": "b2083e0b241dff4df7ccf8ec0b4c0db8489315a6923c53d927ddda72c682cabd",
+    "bytes": 546207,
+    "version": "1509.02921v1",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/1605.07674",
+    "uses": [
+      "registry pick line 1761 gate-set-tomography",
+      "registry source line 675 blume-kohout-2017-gst",
+      "gate-set-tomography:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1605.07674",
+    "sha256": "794a5ca766d1029b4ee96afb5fec2e8386c9d8ab17a681c66303c73c1776d809",
+    "bytes": 43566,
+    "version": "1605.07674v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1605.07674v2",
+    "uses": [
+      "registry pick line 1761 gate-set-tomography",
+      "registry source line 675 blume-kohout-2017-gst",
+      "gate-set-tomography:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1605.07674v2",
+    "sha256": "cedd5a8460e4433b1ce8f930f231f4a39dd9f4f55e5f414294e92626aa110f28",
+    "bytes": 6254776,
+    "version": "1605.07674v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2010.05925v3#page=39",
+    "uses": [
+      "registry pick line 1762 randomized-benchmarking",
+      "randomized-benchmarking:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2010.05925v3#page=39",
+    "sha256": "3e144347fed6d0dc164ba84c41f63146b5cfcba0a6e5852251c6af2b7c499634",
+    "bytes": 3269086,
+    "version": "2010.05925v3",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/1009.3639",
+    "uses": [
+      "registry pick line 1763 randomized-benchmarking",
+      "randomized-benchmarking:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1009.3639",
+    "sha256": "0110cf9e66fa36b79a186fa2cb8f102682757adf0b7d3f0215ee591ab8625d15",
+    "bytes": 41003,
+    "version": "1009.3639v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1009.3639v1",
+    "uses": [
+      "registry pick line 1763 randomized-benchmarking",
+      "randomized-benchmarking:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1009.3639v1",
+    "sha256": "bba30fb0b3f6cdd9a8d0cfc3a6f48344a8688898b781477fa2595f5cebb26378",
+    "bytes": 394549,
+    "version": "1009.3639v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/0707.0963",
+    "uses": [
+      "registry pick line 1764 randomized-benchmarking",
+      "registry source line 27 knill-2008-rb",
+      "randomized-benchmarking:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/0707.0963",
+    "sha256": "c7e9703ed4ae081ea403d13d3ce699b73d8d46dfbbd9ccd2907e8b5a014facf1",
+    "bytes": 42833,
+    "version": "0707.0963v1",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/0707.0963v1",
+    "uses": [
+      "registry pick line 1764 randomized-benchmarking",
+      "registry source line 27 knill-2008-rb",
+      "randomized-benchmarking:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/0707.0963v1",
+    "sha256": "0164991150c7d4e657ccac9f3c79db4875826d418e9c12a2d6a64f951b99fc40",
+    "bytes": 181881,
+    "version": "0707.0963v1",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/1104.4695",
+    "uses": [
+      "registry pick line 1765 certification",
+      "registry source line 46 flammia-2011-dfe",
+      "certification:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1104.4695",
+    "sha256": "6bda1a60e71bfec848fd19769c7955838c23887832d7185241ababccf15f335f",
+    "bytes": 41070,
+    "version": "1104.4695v3",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1104.4695v3",
+    "uses": [
+      "registry pick line 1765 certification",
+      "registry source line 46 flammia-2011-dfe",
+      "certification:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1104.4695v3",
+    "sha256": "4dcff49754dd1eb7964520cf82851fa9d2ce0adba611e33f0f34bdabb2bc3d00",
+    "bytes": 220494,
+    "version": "1104.4695v3",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/2010.05925v3",
+    "uses": [
+      "registry pick line 1766 certification",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/2010.05925v3",
+    "sha256": "803bb6a7cee9d8bd3ff1474c84595b1e09b2283c96f538d782bf1c9489a62dc6",
+    "bytes": 41406,
+    "version": "2010.05925v3",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2010.05925v3",
+    "uses": [
+      "registry pick line 1766 certification",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2010.05925v3",
+    "sha256": "3e144347fed6d0dc164ba84c41f63146b5cfcba0a6e5852251c6af2b7c499634",
+    "bytes": 3269086,
+    "version": "2010.05925v3",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/1910.06343v2",
+    "uses": [
+      "registry pick line 1767 certification",
+      "certification:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1910.06343v2",
+    "sha256": "67c5dd87c7b5568d925294e9205e5cdbefea806d9d69a5bebeac4f5c6116e246",
+    "bytes": 41955,
+    "version": "1910.06343v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1910.06343v2",
+    "uses": [
+      "registry pick line 1767 certification",
+      "certification:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1910.06343v2",
+    "sha256": "f7a8e4df1d960c3e8a2351aab717d8eba53d3f77f6b305c5df8f7c1b94a8d6b7",
+    "bytes": 1191650,
+    "version": "1910.06343v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://www.scottaaronson.com/qclec.pdf#page=62",
+    "uses": [
+      "registry pick line 1768 crypto-basics",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://www.scottaaronson.com/qclec.pdf#page=62",
+    "sha256": "81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f",
+    "bytes": 7190602,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=11",
+    "uses": [
+      "registry pick line 1769 crypto-basics",
+      "crypto-basics:55",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=11",
+    "sha256": "3049cdfdd7c20417cf588a3d55ace6e8813982d1499502b7ef69e9593b2dc280",
+    "bytes": 739649,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "NIST IR government report; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=167",
+    "uses": [
+      "registry pick line 1770 crypto-basics",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=167",
+    "sha256": "b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1",
+    "bytes": 1432933,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation#protocol",
+    "uses": [
+      "registry pick line 1771 teleportation",
+      "prior reader or proof source"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation#protocol",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED: HTTP 403; no source body, retry through author copy or allowed reader. Error response hash only."
+  },
+  {
+    "url": "https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=22",
+    "uses": [
+      "registry pick line 1772 teleportation",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=22",
+    "sha256": "b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1",
+    "bytes": 1432933,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://people.umass.edu/~bvs/teleportation_paper.pdf#page=2",
+    "uses": [
+      "registry pick line 1773 teleportation",
+      "registry source line 159 bennett-1993-teleportation",
+      "teleportation:62",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://people.umass.edu/~bvs/teleportation_paper.pdf#page=2",
+    "sha256": "09906b2d1df08b89f60049f679d5e5c5929cfaac85b319e3b0a6b5c84942951b",
+    "bytes": 367054,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/superdense-coding#protocol",
+    "uses": [
+      "registry pick line 1774 superdense",
+      "superdense:28",
+      "prior reader or proof source"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/superdense-coding#protocol",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED: HTTP 403; no source body, retry through author copy or allowed reader. Error response hash only."
+  },
+  {
+    "url": "https://www.scottaaronson.com/qclec.pdf#page=66",
+    "uses": [
+      "registry pick line 1775 superdense",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://www.scottaaronson.com/qclec.pdf#page=66",
+    "sha256": "81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f",
+    "bytes": 7190602,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=376",
+    "uses": [
+      "registry pick line 1776 superdense",
+      "superdense:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=376",
+    "sha256": "c8f30116586435fc265273b09ca2d63f4912a5d4b8901db1ada84b03373c6325",
+    "bytes": 2459123,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=173",
+    "uses": [
+      "registry pick line 1781 quantum-one-time-pad",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=173",
+    "sha256": "b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1",
+    "bytes": 1432933,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/0003101",
+    "uses": [
+      "registry pick line 1782 quantum-one-time-pad",
+      "registry source line 85 mosca-2000-private",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/quant-ph/0003101",
+    "sha256": "18d58bca6aaa2ecf48047711f6049c8f96161e7b5eaeec2a1cef697d8ff97ff0",
+    "bytes": 39121,
+    "version": "quant-ph/0003101v2",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/0003101v2",
+    "uses": [
+      "registry pick line 1782 quantum-one-time-pad",
+      "registry source line 85 mosca-2000-private",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/quant-ph/0003101v2",
+    "sha256": "af0b3211689e8f4a9d828fad63fcd6b7bbd388b7f21c34bc7e2a9fdfc5f14cbd",
+    "bytes": 148494,
+    "version": "quant-ph/0003101v2",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/0003059v2",
+    "uses": [
+      "registry pick line 1783 quantum-one-time-pad",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/quant-ph/0003059v2",
+    "sha256": "66c34aa2a256ec62fb63f3d3174b465d57f13f989f8c99dc8d0ed2fdbd72f705",
+    "bytes": 40925,
+    "version": "quant-ph/0003059v2",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/0003059v2",
+    "uses": [
+      "registry pick line 1783 quantum-one-time-pad",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/quant-ph/0003059v2",
+    "sha256": "a09f5404f6a48f33d086c2909353ebfdb0f0106c23e1bd77c4b86766aab474b4",
+    "bytes": 134678,
+    "version": "quant-ph/0003059v2",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/1611.10107v1",
+    "uses": [
+      "registry pick line 1858 blind-qc",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1611.10107v1",
+    "sha256": "902316a220c3de5ab0d3073810142cc29ec1d21c28a090e9200649ef5909446e",
+    "bytes": 38729,
+    "version": "1611.10107v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1611.10107v1",
+    "uses": [
+      "registry pick line 1858 blind-qc",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1611.10107v1",
+    "sha256": "1bfe4feee7095be08bcef39751862c3079918843cbaaf01fceb6f91aadb4f7b5",
+    "bytes": 2660639,
+    "version": "1611.10107v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/1510.06120v2",
+    "uses": [
+      "registry pick line 1859 blind-qc",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1510.06120v2",
+    "sha256": "beefa50c8e19b59afdd1d5ec7a8876c29f0341b2fbbab91a051b8b70f74141a3",
+    "bytes": 40914,
+    "version": "1510.06120v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1510.06120v2",
+    "uses": [
+      "registry pick line 1859 blind-qc",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1510.06120v2",
+    "sha256": "b1f38c435e3414eb0dfef963fea7adbd0d614b400af0d9ec77448d942ea1a1f8",
+    "bytes": 525495,
+    "version": "1510.06120v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/0807.4154v3",
+    "uses": [
+      "registry pick line 1860 blind-qc",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/0807.4154v3",
+    "sha256": "0fa8733209895ac0cd57a976d7b0b78162c47048bb84e4a02902361c50f51019",
+    "bytes": 44059,
+    "version": "0807.4154v3",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/0807.4154v3",
+    "uses": [
+      "registry pick line 1860 blind-qc",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/0807.4154v3",
+    "sha256": "c0246cc6a5bf14e4a3b6fea86b6a43465ba15e57a0e6f6c1e7b20fcdc015bad6",
+    "bytes": 305535,
+    "version": "0807.4154v3",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Newly read PDF pp.4-10 (section 2, Protocol 1, Theorems 1-3, section 3). #503."
+  },
+  {
+    "url": "https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=65",
+    "uses": [
+      "registry pick line 1870 grover-symmetric",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://homepages.cwi.nl/~rdewolf/qcnotes.pdf#page=65",
+    "sha256": "b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1",
+    "bytes": 1432933,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Newly read PDF p.65, section 7.2 and preceding search complexity (printed p.53)."
+  },
+  {
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25",
+    "uses": [
+      "registry pick line 1871 grover-symmetric",
+      "grover-symmetric:60",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=25",
+    "sha256": "3049cdfdd7c20417cf588a3d55ace6e8813982d1499502b7ef69e9593b2dc280",
+    "bytes": 739649,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "NIST IR government report; no redistribution assumed",
+    "locations_checked": "Newly read PDF p.25, Tables 6/8, AES category and distinct hash collision/preimage columns."
+  },
+  {
+    "url": "https://arxiv.org/abs/1910.01700v1",
+    "uses": [
+      "registry pick line 1872 grover-symmetric",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1910.01700v1",
+    "sha256": "2c3cb0cd1bf1c48213c9a0bb998189f479008609edc2d0081d79fd6258aafa91",
+    "bytes": 41489,
+    "version": "1910.01700v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1910.01700v1",
+    "uses": [
+      "registry pick line 1872 grover-symmetric",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1910.01700v1",
+    "sha256": "1c9eb4d4ed2249daeb52b8ee25297972ce0fcdd74e60a5d7850dfe039e80338f",
+    "bytes": 662153,
+    "version": "1910.01700v1",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/noise-and-errors#observing-errors-and-their-accumulation",
+    "uses": [
+      "registry pick line 2012 t1-t2",
+      "prior reader or proof source"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/noise-and-errors#observing-errors-and-their-accumulation",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED: HTTP 403; no source body, retry through author copy or allowed reader. Error response hash only."
+  },
+  {
+    "url": "https://arxiv.org/abs/1904.06560",
+    "uses": [
+      "registry pick line 2013 t1-t2",
+      "t1-t2:51",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1904.06560",
+    "sha256": "a4ec4413bae2289b84a4e97c9c7c1d83e0bd7e78d4ed979925981771ff022a2e",
+    "bytes": 42471,
+    "version": "1904.06560v5",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1904.06560v5",
+    "uses": [
+      "registry pick line 2013 t1-t2",
+      "t1-t2:51",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1904.06560v5",
+    "sha256": "7925f8e9ee45eac83142ec8862d12e2728e6913ac26b2f912f72ecdadca2f10d",
+    "bytes": 5205132,
+    "version": "1904.06560v5",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing/hardware#3-qubit-properties",
+    "uses": [
+      "registry pick line 2014 t1-t2",
+      "prior reader or proof source"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing/hardware#3-qubit-properties",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED: HTTP 403; no source body, retry through author copy or allowed reader. Error response hash only."
+  },
+  {
+    "url": "https://www.scottaaronson.com/qclec.pdf",
+    "uses": [
+      "registry source line 103 aaronson-2018-qclec"
+    ],
+    "http": "200",
+    "result": "200 https://www.scottaaronson.com/qclec.pdf",
+    "sha256": "81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f",
+    "bytes": 7190602,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://homepages.cwi.nl/~rdewolf/qcnotes.pdf",
+    "uses": [
+      "registry source line 269 dewolf-notes"
+    ],
+    "http": "200",
+    "result": "200 https://homepages.cwi.nl/~rdewolf/qcnotes.pdf",
+    "sha256": "b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1",
+    "bytes": 1432933,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage",
+    "uses": [
+      "registry source line 368 ibm-course-toolsadvantage"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED: HTTP 403; no source body, retry through author copy or allowed reader. Error response hash only."
+  },
+  {
+    "url": "https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing",
+    "uses": [
+      "registry source line 370 ibm-course-utilityscale"
+    ],
+    "http": "403",
+    "result": "403 https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing",
+    "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+    "bytes": 195,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "BLOCKED: HTTP 403; no source body, retry through author copy or allowed reader. Error response hash only."
+  },
+  {
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+    "uses": [
+      "registry source line 503 moody-2026-ir8547"
+    ],
+    "http": "200",
+    "result": "200 https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+    "sha256": "3049cdfdd7c20417cf588a3d55ace6e8813982d1499502b7ef69e9593b2dc280",
+    "bytes": 739649,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "NIST IR government report; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://quantum-journal.org/papers/q-2021-10-05-557/",
+    "uses": [
+      "registry source line 518 nielsen-2021-gst"
+    ],
+    "http": "200",
+    "result": "200 https://quantum-journal.org/papers/q-2021-10-05-557/",
+    "sha256": "740ea09cc8a3f35ee244c3a72828a059f35db24f39506ae135c72be317e0110c",
+    "bytes": 301789,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Journal open access; verify exact article license before redistribution",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/2507.11536v1",
+    "uses": [
+      "registry source line 633 watrous-2025-understanding"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/2507.11536v1",
+    "sha256": "f91c8be8ea46f5a65429c88bd5f51cb62cd489ebfd20cbf7217e511c7f630431",
+    "bytes": 37637,
+    "version": "2507.11536v1",
+    "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/2507.11536v1",
+    "uses": [
+      "registry source line 633 watrous-2025-understanding"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/2507.11536v1",
+    "sha256": "e09d60732742de25542b69b3ebaeded0b47615c2618060aade297aebe72f81cc",
+    "bytes": 2268851,
+    "version": "2507.11536v1",
+    "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://cs.uwaterloo.ca/~watrous/TQI/",
+    "uses": [
+      "registry source line 634 watrous-tqi"
+    ],
+    "http": "200",
+    "result": "200 https://cs.uwaterloo.ca/~watrous/TQI/",
+    "sha256": "0cace603e4df0f2ad50355cdbaa57317d1d2e6dff0e2b7d5ff974314a74a04a7",
+    "bytes": 6007,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/0503243",
+    "uses": [
+      "randomized-benchmarking:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/quant-ph/0503243",
+    "sha256": "e4c8d9f05495944bcc190efdeb76c5d37441d37f4d2ee502dc9d6689c94b8b8f",
+    "bytes": 42716,
+    "version": "quant-ph/0503243v2",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/0503243v2",
+    "uses": [
+      "randomized-benchmarking:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/quant-ph/0503243v2",
+    "sha256": "f6598c139c323453c068874aacfe29fed6d5c08cf3fbc071c62f94b7ce42ee76",
+    "bytes": 128869,
+    "version": "quant-ph/0503243v2",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/1203.4550",
+    "uses": [
+      "randomized-benchmarking:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/1203.4550",
+    "sha256": "23b4590a59c309f3b4242af01a8290f0895e4168446a8a5248c57fa64222ff01",
+    "bytes": 42344,
+    "version": "1203.4550v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/1203.4550v2",
+    "uses": [
+      "randomized-benchmarking:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/1203.4550v2",
+    "sha256": "49e66be50db63c9e7b1c727d699a3cf0528083e20482522c474ed2be621e3134",
+    "bytes": 532345,
+    "version": "1203.4550v2",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://www.cs.virginia.edu/~evans/greatworks/shannon1949.pdf#page=25",
+    "uses": [
+      "crypto-basics:32",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://www.cs.virginia.edu/~evans/greatworks/shannon1949.pdf#page=25",
+    "sha256": "2b9fee6a15fade84f35c378e645f3d1c397ebc9954deb345e7e32de88716390a",
+    "bytes": 562570,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://www.cs.virginia.edu/~evans/greatworks/shannon1949.pdf#page=26",
+    "uses": [
+      "crypto-basics:53",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://www.cs.virginia.edu/~evans/greatworks/shannon1949.pdf#page=26",
+    "sha256": "2b9fee6a15fade84f35c378e645f3d1c397ebc9954deb345e7e32de88716390a",
+    "bytes": 562570,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://qudev.phys.ethz.ch/static/website-2008-2015/content/courses/QSIT11/pdfs/Bouwmeester1997.pdf#page=1",
+    "uses": [
+      "teleportation:62",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://qudev.phys.ethz.ch/static/website-2008-2015/content/courses/QSIT11/pdfs/Bouwmeester1997.pdf#page=1",
+    "sha256": "f30f940c5f395b0d4d6b067fe4dd0a4c2a3af5a6b73491c239c27186a0449ebd",
+    "bytes": 334326,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/0003070",
+    "uses": [
+      "superdense:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/quant-ph/0003070",
+    "sha256": "a45e27c20eb949187212dd98ef0e67a28ba80c9c5bf78377e10c47e1ad0659d4",
+    "bytes": 40952,
+    "version": "quant-ph/0003070v1",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/0003070v1",
+    "uses": [
+      "superdense:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/quant-ph/0003070v1",
+    "sha256": "59e1f5353f558718107b2101f254273d2e81af8aae372bb8a9eadb78d083508f",
+    "bytes": 189739,
+    "version": "quant-ph/0003070v1",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/0106052",
+    "uses": [
+      "superdense:30",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/quant-ph/0106052",
+    "sha256": "dfb237dae832c42e064138639c766c3cf20b01463b29d2eae0a059530ebe4dd3",
+    "bytes": 43146,
+    "version": "quant-ph/0106052v2",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/0106052v2",
+    "uses": [
+      "superdense:30",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/quant-ph/0106052v2",
+    "sha256": "2805e6c246f9d7ca17292f1b877b3c1e0d137a46a017210862e3dfd22aec0757",
+    "bytes": 420971,
+    "version": "quant-ph/0106052v2",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://homepages.cwi.nl/~rdewolf/publ/qc/AMTW00.pdf#page=1",
+    "uses": [
+      "quantum-one-time-pad:28",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://homepages.cwi.nl/~rdewolf/publ/qc/AMTW00.pdf#page=1",
+    "sha256": "d9b9626de1c7f3d9396d9696ce15b5a47b9b1ee95c17ce613591d9ceb00412c9",
+    "bytes": 127225,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/pdf/0807.4154v3#page=4",
+    "uses": [
+      "blind-qc:28"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/0807.4154v3#page=4",
+    "sha256": "c0246cc6a5bf14e4a3b6fea86b6a43465ba15e57a0e6f6c1e7b20fcdc015bad6",
+    "bytes": 305535,
+    "version": "0807.4154v3",
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "locations_checked": "Newly read PDF pp.4-10 (section 2, Protocol 1, Theorems 1-3, section 3). #503."
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/9701001",
+    "uses": [
+      "grover-symmetric:52",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/quant-ph/9701001",
+    "sha256": "c8c58f9c40c735814a74a3f6b1b29053b8dfa78a865b8a8a9fae8c712fe446ce",
+    "bytes": 41803,
+    "version": "quant-ph/9701001v1",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/9701001v1",
+    "uses": [
+      "grover-symmetric:52",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/quant-ph/9701001v1",
+    "sha256": "7ade70e376984bcf3ee1770cd3b7670633d02d24afa680039b9058c2e1f8c76e",
+    "bytes": 234713,
+    "version": "quant-ph/9701001v1",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/9711070",
+    "uses": [
+      "grover-symmetric:52",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/quant-ph/9711070",
+    "sha256": "2e83f5421267a77509e748427a3de512f1f9b999c9de9514a057c657ae87dd12",
+    "bytes": 40046,
+    "version": "quant-ph/9711070v2",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/9711070v2",
+    "uses": [
+      "grover-symmetric:52",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/quant-ph/9711070v2",
+    "sha256": "5a65281cdca1eba79185adf9d5833243cba899270fb9a3b8b497dff171e1d169",
+    "bytes": 142557,
+    "version": "quant-ph/9711070v2",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://arxiv.org/abs/quant-ph/9705002",
+    "uses": [
+      "grover-symmetric:58",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/abs/quant-ph/9705002",
+    "sha256": "96017dc79e5b9043ba61a4dec5db15243c126ce577d01f322f7b46e1f4da2b70",
+    "bytes": 40207,
+    "version": "quant-ph/9705002v1",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Metadata/abstract only; see separately hashed PDF."
+  },
+  {
+    "url": "https://arxiv.org/pdf/quant-ph/9705002v1",
+    "uses": [
+      "grover-symmetric:58",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://arxiv.org/pdf/quant-ph/9705002v1",
+    "sha256": "1560d4fe06fba805102e91fa8748448df789c8a7d215681074b86b618cb05310",
+    "bytes": 112417,
+    "version": "quant-ph/9705002v1",
+    "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "locations_checked": "Newly read PDF pp.1-2, r-to-one oracle model and separate collision complexity; original full algorithm read on #77."
+  },
+  {
+    "url": "https://quantumai.google/static/site-assets/downloads/willow-spec-sheet.pdf#page=1",
+    "uses": [
+      "t1-t2:63",
+      "prior reader or proof source"
+    ],
+    "http": "200",
+    "result": "200 https://quantumai.google/static/site-assets/downloads/willow-spec-sheet.pdf#page=1",
+    "sha256": "53f451a593cb70106920223e82cc24171991c454178fcf2eba8c7c88a0aab2e4",
+    "bytes": 1459143,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Downloaded; relevant source passage not newly checked; original stop report has historical body locations."
+  },
+  {
+    "url": "https://courses.physics.illinois.edu/phys513/sp2019/reading/week9/PhysRevLett.69.2881.pdf#page=2",
+    "uses": [
+      "Bennett–Wiesner protocol #504"
+    ],
+    "http": "200",
+    "result": "200 https://courses.physics.illinois.edu/phys513/sp2019/reading/week9/PhysRevLett.69.2881.pdf#page=2",
+    "sha256": "2ff65c64f2ee9064e205b9c32eb917b2e3ad302f23b122c0a3cd1e6b50021640",
+    "bytes": 251095,
+    "version": "retrieved 2026-12-06 UTC",
+    "license": "Not established; no redistribution assumed",
+    "locations_checked": "Newly read PDF pp.2-3, printed 2882-2883, Eq.14 and four-message protocol paragraph. #504."
+  }
+]

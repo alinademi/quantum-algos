@@ -1,0 +1,79 @@
+Batch 20 pinned 9900a05529e32cf134fd66b57f45181ec5eb1f60
+Node:
+v24.22.3
+Focused tests: node --test src/lib/sims/{ten audited ids}.test.ts
+✔ independent guess, default output and malformed settings (0.649386ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1044.034968
+Full tests: npm test
+ℹ tests 3269
+ℹ suites 0
+ℹ pass 3269
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30062.066806
+Build: npm run build
+22:13:45 [build] 345 page(s) built in 26.05s
+22:13:45 [build] Complete!
+Typecheck: npm run typecheck
+Result (803 files):
+- 0 errors
+- 0 warnings
+- 181 hints
+Independent oracle: node docs/audits/batch-20-check.mjs
+error-correction 66
+repetition-code 144
+syndrome 42
+error-discretization 96
+physical-vs-logical 24 {"p":0.001,"t":1e-12,"ratio":0.17543859649122806,"d":27,"qubits":2809} {"p":0.005,"t":1e-12,"ratio":0.8771929824561403,"d":369,"qubits":543169}
+full Pauli enumeration 5 1024 d 3 normalizer minus S 48 stabilizer weights { '0': 1, '4': 15 }
+full Pauli enumeration 7 16384 d 3 normalizer minus S 192 stabilizer weights { '0': 1, '4': 21, '6': 42 }
+full Pauli enumeration 9 262144 d 3 normalizer minus S 768 stabilizer weights { '0': 1, '2': 9, '4': 27, '6': 75, '8': 144 }
+code-distance bit any 1
+code-distance bit X 3
+code-distance bit Z 1
+code-distance phase any 1
+code-distance phase X 1
+code-distance phase Z 3
+code-distance five any 3
+code-distance five X 5
+code-distance five Z 5
+shor 168 distinct 22
+five-qubit 6144 weight2 0 of 90 all recovered strings 256
+steane 98304 weight2 42 of 189 all recovered strings 4096
+stabilizers 30 and contradictory/anticommuting rejected
+CSS subspaces 374 orthogonal rank4 pairs 2077 best distance 2
+readout run 0 66 guess 11
+readout run 1 24 guess About 3,000
+readout run 2 144 guess Z on q1
+readout run 3 42 guess 11
+readout run 4 9 guess 1
+readout run 5 96 guess 3/4
+readout run 6 168 guess 3
+readout run 7 6 guess Yes: both are fixed
+readout run 8 30 guess 1
+readout run 9 6 guess An error is seen, but the fix leaves a logical error
+GF(4) linearity: all 16 stabilizer words closed under scalar cycle
+ALL INDEPENDENT ASSERTIONS PASS
+Browser: QCE_BROWSER_EXECUTABLE=<Chromium path> node docs/audits/batch-20-browser.mjs
+Chromium 158.0.8127.0 axe 4.14.1
+TOTAL problems 0
+80 visits, 240 levels, 176 controls exercised (raw JSONL attached).
+SHA256 full underlying local logs:
+8f860b46d2aac509df8c4799f63a017cdf9ecaf7e307749d8ec8f64ea96de9d5  ../batch20-tests.log
+99ff445a383aec18bd4369d02ce8510d4a26e0e2aba439c0128782e42564a3af  ../batch20-focused.log
+207f7f38beb68bb1bb86dba42c7a700cd2c3a262658c45e40336176c54bcff9c  ../batch20-build.log
+81c80efa5c5f7216c29427fcb84f17ed24f54a754814b3ea3d7e2a73400a588f  ../batch20-typecheck.log
+083ec6162c20e4b59d36cb759c6adb3cbbeffbcdf61a446f6a5e103bbb8f6330  ../batch20-browser.log
+635d520c577deb9d427f537faecd57050640ff52bcf19c28fd3eb9a8cfa7428c  ../batch20-independent-final.log
+ac40114ccd890126dfbd3064faeea6564a77632a934915a150c3621fc27cbd3c  ../batch20-scoped-ref.log
+dbe3836ad80d3f20840e771ff26ea6efafa56594a1c360fcf5eb271176d71476  ../batch20-doi.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ../batch20-full-ref.log
