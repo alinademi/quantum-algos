@@ -10,11 +10,15 @@ import '../styles/base.css';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 
-interface Props { title?: string; description: string; type?: 'website' | 'article'; jsonLd?: Record<string, unknown>[]; noindex?: boolean }
-const { title, description, type = 'website', jsonLd = [], noindex = false } = Astro.props;
+interface Props { title?: string; description: string; type?: 'website' | 'article'; jsonLd?: Record<string, unknown>[]; image?: { path: string; alt: string }; noindex?: boolean }
+const defaultImage = { path: '/og.png', alt: 'Quantum Computing Central: learn quantum computing one measurement at a time.' };
+const { title, description, type = 'website', jsonLd = [], image = defaultImage, noindex = false } = Astro.props;
 const site = 'Quantum Computing Central';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const organization = { '@context': 'https://schema.org', '@type': 'Organization', name: site, url: new URL('/', Astro.site).href };
+const home = new URL('/', Astro.site).href;
+const imageUrl = new URL(image.path, Astro.site).href;
+// The logo is a square PNG: Google asks for at least 112x112 in a format Google Images supports.
+const organization = { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${home}#organization`, name: site, url: home, logo: new URL('/logo.png', Astro.site).href };
 const blocks = [organization, ...jsonLd.map((d) => ({ '@context': 'https://schema.org', ...d }))];
 const full = title ? `${title} · ${site}` : site;
 ---
@@ -31,6 +35,15 @@ const full = title ? `${title} · ${site}` : site;
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={site} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={image.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={full} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={image.alt} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {blocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b).replaceAll('<', '\\u003c')} />)}

@@ -7,7 +7,7 @@ import Kit from '../components/home/Kit.astro';
 import HomeTimeline from '../components/home/Timeline.astro';
 import KetClose from '../components/home/KetClose.astro';
 ---
-<Layout description="Free, hands-on quantum computing lessons. Explore built lessons with interactive models and simulations in your browser.">
+<Layout description="Free, hands-on quantum computing lessons. Explore built lessons with interactive models and simulations in your browser." jsonLd={[{ '@type': 'WebSite', name: 'Quantum Computing Central', url: new URL('/', Astro.site).href }]}>
   <Hero />
   <Doors />
   <Kit />

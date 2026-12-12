@@ -59,6 +59,8 @@ class ScopeTests(unittest.TestCase):
                                ('docs/references.md', 'full'), ('scripts/check-ref.py', 'full'),
                                ('package-lock.json', 'full'), ('.github/workflows/check.yml', 'full'),
                                ('unknown.conf', 'full'), ('docs/unknown.md', 'full'),
+                               ('docs/deploy.md', 'docs'), ('docs/repo-settings.md', 'docs'),
+                               ('docs/blog-strategy.md', 'docs'),
                                ('docs/audits/check.ts', 'full'), ('docs/audits/source.jsonl', 'docs'),
                                ('LICENSE', 'docs'), ('LICENSE-CONTENT.md', 'docs'),
                                ('LICENSES.md', 'docs'), ('CONTRIBUTING.md', 'docs'),
