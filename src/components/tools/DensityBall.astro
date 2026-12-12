@@ -1,7 +1,8 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Mixes two pure qubit states with chances you set, then shows the density matrix ρ, its point in the Bloch ball and Born-rule shots on fresh copies; every number and every shot comes from ρ.
 import { RECIPES, START, COPIES, BASES, rhoOf, blochOf, len, purity, eigenvalues, cnum, num, vecText, describe, stateText, presetAt, type Basis } from '../../lib/sims/density-matrix.ts';
-const uid = 'db-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('db-', Astro.url.pathname);
 const r0 = START, rho0 = rhoOf(r0), v0 = blochOf(rho0), [e0, e1] = eigenvalues(rho0), YAW = 30;
 const ings = [{ k: 'a', name: 'A', s: r0.a }, { k: 'b', name: 'B', s: r0.b }] as const;
 const bases = Object.entries(BASES) as [Basis, (typeof BASES)[Basis]][];

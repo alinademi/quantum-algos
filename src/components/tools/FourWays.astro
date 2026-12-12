@@ -1,7 +1,8 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // One qubit, started as 0 and turned by RY, shown as words, ket, vector and circuit, plus 100 Born-rule measurements on fresh copies.
 import { DOTS, rotated, probZero, words, ket, amp } from '../../lib/sims/superposition.ts';
-const uid = 'fw-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('fw-', Astro.url.pathname);
 const start = rotated(90), p0 = probZero(start);
 const presets = [['|0⟩', 0], ['|+⟩', 90], ['|1⟩', 180]] as const;
 ---

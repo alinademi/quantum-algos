@@ -1,8 +1,9 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Measures fresh copies of a qubit with any real symmetric 2x2 matrix as the observable. Results are only its eigenvalues,
 // and each shot is a Born-rule draw with odds |<v_k|ψ>|² along its eigenvectors, from sims/observables.ts.
 import { PRESETS, STATES, ENTRY, BATCH, describe, calcText, ketText, matrixText, num } from '../../lib/sims/observables.ts';
-const uid = 'om-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('om-', Astro.url.pathname);
 const start = PRESETS.find((p) => p.id === 'S')!.o;
 const entries = [
   { key: 'a', text: 'Top-left entry' },

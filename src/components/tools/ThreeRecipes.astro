@@ -1,8 +1,9 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Makes ideal qubits by three recipes, a superposition and two coin mixes, and sends fresh copies through three tests with
 // Born rule draws from sims/mixed-states.ts: one test has different ideal odds for the superposition and mixes; no test distinguishes the two mixes.
 import { RECIPES, TESTS, NAME, TEST_NAME, TEST_HOW, ZERO, CAP, recipeText, chance0, percent, readout, empty, valueText } from '../../lib/sims/mixed-states.ts';
-const uid = 'tr-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('tr-', Astro.url.pathname);
 const P0 = 50, p = P0 / 100;
 const PICKS = [25, 50, 75];
 ---

@@ -1,8 +1,9 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Plays the CHSH game one round at a time: the entangled pair answers with Born rule odds computed on its state
 // vector, the hidden plan answers from a random arrow and its own dial only, so it can never beat 75%.
 import { BEST, winChance, chsh, percent, LIMIT_NOTE } from '../../lib/sims/bell-test.ts';
-const uid = 'chsh-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('chsh-', Astro.url.pathname);
 const deg = (t: number) => `${t < 0 ? '−' : ''}${Math.abs(t)}°`;
 const said = (t: number) => `${t < 0 ? 'minus ' : ''}${Math.abs(t)} degrees`;
 const sides = [

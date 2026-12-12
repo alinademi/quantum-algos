@@ -1,8 +1,9 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Carol measures her qubit of a GHZ or W state, then Alice and Bob measure theirs. Every result is a Born rule draw
 // from ghz-w.ts on a fresh copy, so each dot is one real run and the strips show shot noise around the exact odds printed beside them.
 import { afterCarol, basisName, chanceText, ghz, ketText, pairLine, readout, resultName, sameChance, w, type Basis, type Bit } from '../../lib/sims/ghz-w.ts';
-const uid = 'gw-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('gw-', Astro.url.pathname);
 const K0 = 'ghz', B0: Basis = 'Z';
 const boxes = ([0, 1] as Bit[]).map((r) => ({ r, ...afterCarol(K0, B0, r) }));
 const rows: Basis[] = ['Z', 'X'];

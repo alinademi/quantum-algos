@@ -1,8 +1,9 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // The Mermin-Peres magic square game: answer sheets fixed in advance against two ideal singlet pairs. Each quantum answer is a Born-rule draw from the exact four-qubit state in sims/contextuality.ts, and the sheets' win chance is counted exactly over the 9 asks.
 import { LINES, BEST_ALICE, BEST_BOB, BATCH, cellName, sign, sheetWords, product, column, rowKept, colKept } from '../../lib/sims/contextuality.ts';
 import ScrollTable from '../stop/ScrollTable.astro';
-const uid = 'ms-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('ms-', Astro.url.pathname);
 const who = { alice: 'Alice', bob: 'Bob' } as const;
 const sheets = [
   { k: 'alice', grid: BEST_ALICE, caption: 'Alice\'s sheet: rows multiply to +1' },

@@ -1,8 +1,9 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Four common noise channels on one qubit: the image of the Bloch sphere under each channel's Kraus operators, where it sends
 // one start state, and 100 fresh copies measured in that start state's basis with Born-rule odds. Ideal channels, exact math.
 import { CHANNELS, STARTS, COPIES, STRENGTH, YAW, describe, valueText, vecText, startPoint, after, lenText, keepChance, percents, strength, type Channel } from '../../lib/sims/noise-channels.ts';
-const uid = 'nc-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('nc-', Astro.url.pathname);
 const CH0: Channel = 'bit', S0 = 0, P0 = STRENGTH.start / 100;
 const v0 = startPoint(S0), w0 = after(CH0, P0, v0);
 ---

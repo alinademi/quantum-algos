@@ -1,9 +1,10 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Makes a two-qubit pair, shows its 4 by 4 density matrix and the partial trace over B, then measures only A on fresh pairs
 // with Born rule draws from the whole pair: the piles match the odds that A's 2 by 2 matrix gives, as the theory says.
 import { report, sumsText, pair, density, degrees, fromPercent, BATCH, CAP } from '../../lib/sims/partial-trace.ts';
 import { pct } from '../../lib/draw.ts';
-const uid = 'hp-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('hpr-', Astro.url.pathname);
 const P0 = 50, p0 = fromPercent(P0);
 const valueText = (p: number) => `${pct(p)} chance of 1 on A in the 0/1 test: RY(${degrees(p)})`;
 ---

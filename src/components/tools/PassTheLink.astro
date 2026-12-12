@@ -1,9 +1,10 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Alice, Bob and Carol share an ideal three-qubit state from monogamy.ts. The bar is Alice's exact tangle budget from the
 // formulas; each dot is one run (a fresh copy measured by all three) drawn with the Born rule, so the strips show shot noise
 // around the exact match chances printed beside them.
 import { PRESETS, PARTNERS, NAME, BOB, CAROL, budget, ketLine, num, readout, sliderText, type Kind } from '../../lib/sims/monogamy.ts';
-const uid = 'mg-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('mg-', Astro.url.pathname);
 const K0: Kind = 'pass', D0 = 0;
 const b0 = budget(K0, D0);
 const tests = ['Z', 'X'] as const;

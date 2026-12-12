@@ -1,9 +1,10 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Pairs of spin one-half particles in Bohm's version of EPR. Each dot is one pair, and each result is a Born rule draw
 // from the singlet state in epr.ts (or a card from the hidden-answer model), so the counts are real shot noise.
 import { theory, opposite, settingWords } from '../../lib/sims/epr.ts';
 import { pct } from '../../lib/draw.ts';
-const uid = 'epr-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('epr-', Astro.url.pathname);
 const sides = [['alice', 'Alice measures'], ['bob', 'Bob measures']] as const;
 const start = opposite(theory('quantum', 'Z', 'Z'));
 ---

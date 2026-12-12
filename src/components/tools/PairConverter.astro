@@ -1,9 +1,10 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Pick the pair Alice and Bob share and the pair they want. The tool applies Nielsen's theorem (a majorization test on the
 // Schmidt weights), counts both in ebits, and for an allowed change runs the real one-way LOCC protocol on dots: each dot
 // is one run, with Alice's outcome drawn by the Born rule. Every number comes from src/lib/sims/locc.ts.
 import { STATES, ebits, ebitText } from '../../lib/sims/locc.ts';
-const uid = 'pc-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('pc-', Astro.url.pathname);
 const options = STATES.map((s) => ({ id: s.id, label: `${s.name}: ${ebitText(ebits(s.w))}` }));
 ---
 <qce-pair-converter class="tool">

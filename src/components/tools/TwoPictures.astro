@@ -1,8 +1,9 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // One ideal qubit, started as 0 and driven for a time, told two ways: the Schrödinger picture turns the state, the Heisenberg
 // picture turns the measurement the other way. Both odds come from separate matrix math in sims/pictures.ts, and every dot is a Born rule draw.
 import { COPIES, MEASURES, schrodingerP, heisenbergP, stateAt, axisVec, angles, ketText, opText, fixed, valueText, readout, type Drive, type Meas } from '../../lib/sims/pictures.ts';
-const uid = 'tp-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('tp-', Astro.url.pathname);
 const T0 = 60, D0: Drive = 'x', M0: Meas = 'Z';
 const presets = [0, 90, 180, 270, 360];
 const drives: [Drive, string][] = [['x', 'x axis'], ['h', 'halfway between x and z']];

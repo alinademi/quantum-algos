@@ -1,9 +1,10 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // A qudit with d levels, started as 0, then a Fourier gate, a phase step and, if chosen, the inverse Fourier gate.
 // Each ring draws the amplitude for one result as its contributions head to tail; each dot is one copy measured
 // with the exact Born-rule odds from sims/qudits.ts.
 import { LEVELS, SHOTS, STEP, START, presets, kind, readout, valueText, circuitText } from '../../lib/sims/qudits.ts';
-const uid = 'qd-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('qd-', Astro.url.pathname);
 ---
 <qce-qudit-steps class="tool">
   <svg class="circuit" viewBox="0 0 300 56" role="img" aria-label={circuitText(START.deg, START.undo)}>

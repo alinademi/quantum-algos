@@ -1,9 +1,10 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Silver atoms through a row of Stern-Gerlach magnets. Each magnet is an ideal spin measurement along its axis, and each
 // dot is one atom whose result at every magnet is a Born rule draw from stern-gerlach.ts, so the counts are real shot noise.
 import { chain, predict, screenUp } from '../../lib/sims/stern-gerlach.ts';
 import { pct } from '../../lib/draw.ts';
-const uid = 'sg-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('sg-', Astro.url.pathname);
 const setups = [['classical', 'Classical guess'], ['one', 'One magnet'], ['two', 'Two magnets'], ['three', 'Three magnets']] as const;
 const start = screenUp(predict(chain('one', 0, 'up')))!;
 ---

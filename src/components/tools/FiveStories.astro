@@ -1,9 +1,10 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // One two-slit run, told five ways. Every dot is one Born-rule shot of the same wave (model units, hbar = m = 1). The four stories that
 // keep the standard rules read each shot's random number the same way, so they put every dot in the same place; only the collapse story
 // (GRW, real units) changes the odds, and only for large objects. All numbers come from interpretations.ts, which is tested.
 import { STORIES, SIZES, FAR_APART, CAP, BATCH, screenTable, brightShares, brightShare, strength, describe, sizeText, percent } from '../../lib/sims/interpretations.ts';
-const uid = 'fs-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('fs-', Astro.url.pathname);
 const story0 = STORIES[0].id, shares0 = brightShares(screenTable()), v0 = strength(story0, 10 ** SIZES.start);
 ---
 <qce-five-stories class="tool">

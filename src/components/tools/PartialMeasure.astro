@@ -1,9 +1,10 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Measure one qubit of three: its odds are the summed |amplitude|² of the strings that agree, and the state left is those
 // strings divided by √P. Each dot is one simulated copy: that qubit is drawn first, then the rest from the state it left.
 import { PRESETS, QUBITS, branch, intro, ketText, restNames } from '../../lib/sims/partial-measurement.ts';
 import ScrollTable from '../stop/ScrollTable.astro';
-const uid = 'pm-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('pm-', Astro.url.pathname);
 const START = PRESETS.find((p) => p.id === 'signed')!, K = 0;
 const cards = ([0, 1] as const).map((r) => branch(START.state, K, r));
 const marked = (t: string) => [...t].map((ch, i) => (i === K ? { ch, m: true } : { ch, m: false }));

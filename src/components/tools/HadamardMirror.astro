@@ -1,8 +1,9 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // A qubit with real amplitudes, measured in Z (0 or 1) and in X (+ or −), before and after one Hadamard gate. H flips the picture
 // over a mirror line, and the two measurements trade odds. Every number comes from sims/hadamard.ts; every dot is a Born-rule draw.
 import { PRESETS, MIN, MAX, sliderText } from '../../lib/sims/hadamard.ts';
-const uid = 'hm-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('hm-', Astro.url.pathname);
 const rows = [
   { head: 'Before the gate', cells: [
     { key: 'zBefore', cap: 'Measure in Z: 0 or 1', a: '0', b: '1' },

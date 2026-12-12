@@ -1,7 +1,8 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Tests imaginary bombs one photon at a time: each dot is one bomb, each result a Born-rule draw from the exact amplitudes in sims/bomb-tester.ts.
 import { BATCH, N_MIN, N_MAX, odds, share, turnDeg, blochDeg } from '../../lib/sims/bomb-tester.ts';
-const uid = 'bt-' + Math.random().toString(36).slice(2, 8);
+const uid = stableId('bt-', Astro.url.pathname);
 const N0 = 10;
 const [b0, s0, o0] = odds('basic', 'live', N0);
 const cols = [

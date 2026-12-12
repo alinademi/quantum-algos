@@ -1,10 +1,11 @@
 ---
+import { stableId } from '../../lib/uid.ts';
 // Flips a random bit with the chance you set: each dot is one flip drawn from the probability vector, and each dashed line is chance times flips, the count that vector predicts.
 import { fromPercent, fmt, ket, pair } from '../../lib/sims/probabilistic-bits.ts';
 
 const START = 25; // percent chance of 1: the vector (3/4, 1/4)
 const v = fromPercent(START);
-const uid = `rb-${Math.random().toString(36).slice(2, 8)}`;
+const uid = stableId('rb-', Astro.url.pathname);
 const presets = [
   { k: 0, text: 'Always 0' },
   { k: 25, text: '¾ zeros' },
