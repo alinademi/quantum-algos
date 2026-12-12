@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { createServer } from 'node:net';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { before, after, test } from 'node:test';
@@ -50,9 +50,33 @@ after(async () => {
   }
 });
 
+// astro preview ignores public/_headers (Cloudflare applies it), so every page the suite opens gets the
+// built dist/_headers rule for /* added to its document response. The Astro CSP <meta> tag is already in the HTML.
+function builtHeaders() {
+  const text = readFileSync(resolve('dist/_headers'), 'utf8');
+  const lines = text.split('\n').filter(l => l.trim() && !l.startsWith('#'));
+  const start = lines.findIndex(l => l === '/*');
+  assert(start >= 0, 'dist/_headers has a /* rule');
+  const headers = {};
+  for (const line of lines.slice(start + 1)) {
+    if (!/^\s/.test(line)) break;
+    const i = line.indexOf(':');
+    headers[line.slice(0, i).trim().toLowerCase()] = line.slice(i + 1).trim();
+  }
+  return headers;
+}
+async function applyHeaders(page, headers = builtHeaders()) {
+  await page.route('**/*', async route => {
+    if (route.request().resourceType() !== 'document') return route.continue();
+    const response = await route.fetch();
+    await route.fulfill({ response, headers: { ...response.headers(), ...headers } });
+  });
+}
+
 async function visit(width, route, body, { status = 200, ...options } = {}) {
   const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce', ...options });
   page.setDefaultTimeout(10_000);
+  await applyHeaders(page);
   const errors = [];
   page.on('pageerror', error => errors.push(String(error)));
   page.on('console', message => {
@@ -66,7 +90,7 @@ async function visit(width, route, body, { status = 200, ...options } = {}) {
     assert.equal(await page.locator('main').count(), 1, 'One main landmark');
     assert.equal(await page.locator('h1').count(), 1, 'One page title');
     assert.equal(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches), options.reducedMotion !== 'no-preference');
-    await page.addScriptTag({ content: axe.source });
+    await page.evaluate(axe.source); // not addScriptTag: the CSP blocks injected inline scripts
     await body(page);
     assert.deepEqual(errors, [], 'Browser errors');
   } finally { await page.close(); }
@@ -380,6 +404,8 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`e
   await Promise.all(Array.from({ length: 6 }, async () => {
     for (let route; (route = queue.shift());) {
       const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce', colorScheme });
+      await applyHeaders(page);
+      page.on('console', message => { if (message.type() === 'error') failures.push(`${route}: ${message.text()}`); });
       try {
         const response = await page.goto(origin + route, { waitUntil: 'load' });
         assert(response?.ok(), `${route} returned ${response?.status()}`);
@@ -533,6 +559,41 @@ for (const width of widths) test(`${width}px unknown path shows the 404 page`, {
   await checkLayout(page);
   await checkAxe(page, `${width}px 404`);
 }, { status: 404 }));
+
+test('headers: dist/_headers exists and has every security header', () => {
+  assert(existsSync(resolve('dist/_headers')), 'dist/_headers is built from public/_headers');
+  const h = builtHeaders();
+  assert.equal(h['x-content-type-options'], 'nosniff');
+  assert.equal(h['x-frame-options'], 'DENY');
+  assert.equal(h['referrer-policy'], 'strict-origin-when-cross-origin');
+  for (const feature of ['camera', 'microphone', 'geolocation', 'payment']) assert(h['permissions-policy'].includes(`${feature}=()`), `Permissions-Policy denies ${feature}`);
+  assert(h['content-security-policy'].includes("frame-ancestors 'none'"), 'CSP frame-ancestors');
+  assert(!/script-src|style-src|default-src/.test(h['content-security-policy']), 'header CSP must not narrow the hashed meta policy');
+  assert(!('strict-transport-security' in h), 'HSTS is a separate owner decision');
+});
+
+test('headers: every page carries an Astro CSP meta with hashes and no unsafe-inline for scripts', () => {
+  for (const file of builtPages()) {
+    const meta = readFileSync(resolve(file), 'utf8').match(/<meta http-equiv="content-security-policy" content="([^"]*)"/);
+    assert(meta, `${file} has a CSP meta`);
+    const script = meta[1].match(/script-src ([^;]*)/)?.[1] ?? '';
+    assert(script.startsWith("'self'") && !script.includes('unsafe-inline') && !script.includes('unsafe-eval'), `${file} script-src`);
+    assert(/style-src 'self'/.test(meta[1]) && !/style-src [^;]*unsafe-inline/.test(meta[1].replace(/style-src-attr[^;]*/, '')), `${file} style-src`);
+  }
+});
+
+test('CSP is enforced in the browser: an injected inline script is blocked', async () => {
+  const page = await browser.newPage();
+  await applyHeaders(page);
+  const violations = [];
+  page.on('console', m => { if (/Content Security Policy/.test(m.text())) violations.push(m.text()); });
+  try {
+    await page.goto(origin + '/', { waitUntil: 'load' });
+    await page.addScriptTag({ content: 'window.__injected = 1' }).catch(() => {});
+    assert.equal(await page.evaluate(() => window.__injected), undefined, 'inline script ran despite CSP');
+    assert(violations.length > 0, 'CSP violation was reported');
+  } finally { await page.close(); }
+});
 
 test('404: dist/404.html exists, is noindex, and is not in the sitemap', () => {
   const html = readFileSync(resolve('dist/404.html'), 'utf8');
