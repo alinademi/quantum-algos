@@ -88,3 +88,11 @@ Same page numbering as the earlier course copy, so the page anchors did not move
 Checks: `check-ref.py --offline` 0 problems; lesson changed only in two URLs.
 
 Candidate checks (2026-12-11, this follow-up): `npm test` 3356 pass, 0 fail; `npx astro build` 345 pages ok; `check_audit_evidence.py` exit 0; escape-byte grep clean except the out-of-scope `docs/audits/repairs/383.md`. Real browser (Chrome via Playwright, fresh build, `astro preview --ignore-lock` on a loopback port, stopped afterwards): `/learn/crypto-basics/` at 320, 390, 768, 1280 px, all three levels: status 200, no horizontal overflow, 0 console or page errors. Native screen-reader checks: not run, batch accessibility issue #547.
+
+## Link replay record, 2026-12-11 (Claude Sonnet writer, crypto-basics)
+
+Supersedes the earlier line in this report that the full registry `--links` replay is blocked on #548 or is the only open gate for this stop. #548 is closed and the replay ran.
+
+Command: `perl -e 'alarm 2700; exec @ARGV' python3 -u scripts/check-ref.py docs/references.md --links --json <file> </dev/null`, logged out, on 2026-12-11, on the batch 20 candidate `a3f4c1dbb9d29d276df7ffe3ecff0684bcabec7e` (it contains batches 16 to 20; its `docs/references.md` and `src/` equal this batch's final candidate, only audit reports differ). Result: exit 1 (problems found), 929 sources, 1728 lesson links, 31 problems, 466 s, inside the 45-minute limit. 29 of the 31 are the same failures as in the #548 replay on main. The other two are `tsapps.nist.gov` (`madsen-2022-borealis`, `gbs.mdx:32`): a 503 in the first run and a timeout in the second, so transient and outside this stop. None of the 31 is used by this stop.
+
+In-scope result for `crypto-basics` (batch 18): None.
