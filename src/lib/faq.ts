@@ -24,7 +24,7 @@ export const siteFaq: SiteQa[] = [
   },
   {
     q: 'How are the lessons checked?',
-    a: 'Each lesson follows a written scientific audit standard. Every lab says what it is, for example an exact simulation, ideal odds or a math calculation. Reading links must be free, need no login and open at the cited part.',
+    a: 'We check lessons against a written scientific audit standard, and track each audit in public GitHub issues. Every lab says what it is, for example an exact simulation, ideal odds or a math calculation. Reading links must be free, need no login and open at the cited part.',
     link: { text: 'scientific audit standard', href: `${repo}/blob/main/docs/audits/README.md` },
   },
   {
