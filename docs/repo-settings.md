@@ -2,6 +2,8 @@
 
 GitHub settings for alinademi/quantum-algos. All applied 2026-12-11 (issue #560). The owner decides any change; update this file in the same change.
 
+Repository renamed from alinademi/quantum-algos on 2026-12-11; GitHub redirects old links.
+
 ## Pull request creation
 
 - What: who may open pull requests.
