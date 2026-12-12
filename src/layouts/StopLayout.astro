@@ -11,14 +11,25 @@ import type { Stop } from '../lib/curriculum.ts';
 
 interface Props { stop: Stop; description: string; answer: string; myth: { claim: string; truth: string } }
 const { stop, description, answer, myth } = Astro.props;
+const home = new URL('/', Astro.site).href;
+const url = new URL(`/learn/${stop.id}/`, Astro.site).href;
 ---
 <Layout title={stop.name} description={description} type="article" jsonLd={[{
   '@type': 'LearningResource',
   name: stop.name,
   description,
-  url: new URL(`/learn/${stop.id}/`, Astro.site).href,
+  educationalLevel: stop.level,
+  url,
   inLanguage: 'en',
   isAccessibleForFree: true,
+  publisher: { '@id': `${home}#organization` },
+}, {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: home },
+    { '@type': 'ListItem', position: 2, name: 'Map', item: new URL('/map/', Astro.site).href },
+    { '@type': 'ListItem', position: 3, name: stop.name, item: url },
+  ],
 }]}>
   <div class="wrap">
     <StopHead stop={stop} answer={answer} />
