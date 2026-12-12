@@ -1,0 +1,31 @@
+---
+// Question and answer pairs: each question is a heading, each answer one paragraph. The same text goes into FAQPage JSON-LD.
+import type { SiteQa } from '../../lib/faq.ts';
+interface Props { items: SiteQa[]; level: 2 | 3 }
+const { items, level } = Astro.props;
+const H = `h${level}`;
+const parts = (i: SiteQa) => {
+  if (!i.link) return null;
+  const k = i.a.indexOf(i.link.text);
+  return k < 0 ? null : [i.a.slice(0, k), i.a.slice(k + i.link.text.length)];
+};
+---
+<div class="faq">
+  {items.map((i) => {
+    const p = parts(i);
+    return (
+      <div class="qa">
+        <H>{i.q}</H>
+        {p && i.link ? <p>{p[0]}<a href={i.link.href}>{i.link.text}</a>{p[1]}</p> : <p>{i.a}</p>}
+      </div>
+    );
+  })}
+</div>
+
+<style>
+  .faq { display: grid; gap: var(--s5); max-width: var(--read) }
+  .qa { display: grid; gap: var(--s2) }
+  .qa :global(h2), .qa :global(h3) { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); line-height: 1.2 }
+  p { color: var(--ink-2) }
+  a { font-weight: 600 }
+</style>

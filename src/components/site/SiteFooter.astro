@@ -1,9 +1,10 @@
 ---
 import { nav } from './nav.ts';
+const links = [...nav, { href: '/faq/', label: 'FAQ' }];
 ---
 <footer class="wrap foot">
   <p>© 2026 Quantum Computing Central</p>
-  <nav aria-label="Footer">{nav.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+  <nav aria-label="Footer">{links.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
 </footer>
 
 <style>

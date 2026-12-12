@@ -7,10 +7,13 @@ import DepthDial from '../components/stop/DepthDial.astro';
 import WhereItSits from '../components/stop/WhereItSits.astro';
 import LearnMore from '../components/stop/LearnMore.astro';
 import Rail from '../components/stop/Rail.astro';
+import Faq from '../components/site/Faq.astro';
 import type { Stop } from '../lib/curriculum.ts';
+import { lessonFaq } from '../lib/faq.ts';
 
 interface Props { stop: Stop; description: string; answer: string; myth: { claim: string; truth: string } }
 const { stop, description, answer, myth } = Astro.props;
+const faq = lessonFaq(stop.name, answer, myth);
 const home = new URL('/', Astro.site).href;
 const url = new URL(`/learn/${stop.id}/`, Astro.site).href;
 ---
@@ -30,6 +33,9 @@ const url = new URL(`/learn/${stop.id}/`, Astro.site).href;
     { '@type': 'ListItem', position: 2, name: 'Map', item: new URL('/map/', Astro.site).href },
     { '@type': 'ListItem', position: 3, name: stop.name, item: url },
   ],
+}, {
+  '@type': 'FAQPage',
+  mainEntity: faq.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
 }]}>
   <div class="wrap">
     <StopHead stop={stop} answer={answer} />
@@ -41,6 +47,10 @@ const url = new URL(`/learn/${stop.id}/`, Astro.site).href;
         <div class="body"><slot /></div>
         <WhereItSits stop={stop} />
         <LearnMore id={stop.id} />
+        <section class="questions" aria-labelledby="faq-title">
+          <h2 id="faq-title">Questions</h2>
+          <Faq items={faq} level={3} />
+        </section>
       </article>
       <Rail />
     </div>
@@ -50,6 +60,8 @@ const url = new URL(`/learn/${stop.id}/`, Astro.site).href;
 <style>
   .lesson { padding-bottom: var(--s6) }
   article { min-width: 0 }
+  .questions { display: grid; gap: var(--s4); margin-top: var(--s6); max-width: var(--read) }
+  .questions h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); scroll-margin-top: var(--s4) }
   .body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin-top: var(--s5) }
   @media (min-width: 64rem) {
     .lesson { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; column-gap: var(--s6); align-items: start }

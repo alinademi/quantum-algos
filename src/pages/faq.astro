@@ -1,0 +1,28 @@
+---
+// FAQ: five questions about the site. The visible text and the FAQPage JSON-LD come from the same list.
+import Layout from '../layouts/Layout.astro';
+import Faq from '../components/site/Faq.astro';
+import { siteFaq } from '../lib/faq.ts';
+
+const faqLd = {
+  '@type': 'FAQPage',
+  mainEntity: siteFaq.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+};
+---
+<Layout title="FAQ" description="Answers about Quantum Computing Central: is it free, who writes and checks the lessons, how they are checked, how to report a mistake, and the licenses." jsonLd={[faqLd]}>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="label">About the site</p>
+      <h1>FAQ</h1>
+      <p class="answer">Short answers about how Quantum Computing Central works.</p>
+    </header>
+    <Faq items={siteFaq} level={2} />
+  </div>
+</Layout>
+
+<style>
+  .page-head { display: grid; gap: var(--s3); padding-block: var(--s5) var(--s6) }
+  h1 { font-size: clamp(2.6rem, 1.4rem + 5vw, 5.4rem) }
+  .answer { max-width: 40rem; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); line-height: 1.45 }
+  .wrap { padding-bottom: var(--s6) }
+</style>
