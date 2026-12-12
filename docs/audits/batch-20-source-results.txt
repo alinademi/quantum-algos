@@ -1,0 +1,80 @@
+Batch 20 #416 pinned 9900a05529e32cf134fd66b57f45181ec5eb1f60.
+Canonical global command: timeout 120 python scripts/check-ref.py docs/references.md --links
+Exit 124, no summary/output, not a PASS. A bare no-argument invocation was not a check; discarded.
+Scoped replay uses existing check-ref.py metadata/link functions via curl for public retrieval; 29 picks, 17 external inline, 60 total lesson links, 19 scoped registry rows, 27 unique external bases. 14 official arXiv metadata titles match. Direct transport outcomes below (do not equate to broken links).
+picks 29 lesson rows 60 sample [{'where': 'code-distance.mdx:30', 'file': 'code-distance.mdx', 'link': '/learn/repetition-code/', 'kind': 'markdown'}]
+source rows 19 picks 29 external rows 17 unique external bases 27
+mechanical issues []
+canonical check_links scoped results:
+LINK-FAIL physical-vs-logical > ibm-course-business: link does not open (curl 22: curl: (22) The requested URL returned error: 403)
+LINK-FAIL repetition-code > watrous-2025-understanding: link does not open (curl 22: curl: (22) The requested URL returned error: 403)
+LINK-FAIL repetition-code > watrous-2025-understanding: link does not open (curl 22: curl: (22) The requested URL returned error: 403)
+LINK-FAIL repetition-code > ibm-course-toolsadvantage: link does not open (curl 22: curl: (22) The requested URL returned error: 403)
+LINK-FAIL syndrome > watrous-2025-understanding: link does not open (curl 22: curl: (22) The requested URL returned error: 403)
+LINK-FAIL syndrome > watrous-2025-understanding: link does not open (curl 22: curl: (22) The requested URL returned error: 403)
+LINK-FAIL code-distance > watrous-2025-understanding: link does not open (curl 22: curl: (22) The requested URL returned error: 403)
+LINK-FAIL code-distance > watrous-2025-understanding: link does not open (curl 22: curl: (22) The requested URL returned error: 403)
+LINK-FAIL error-discretization > watrous-2025-understanding: link does not open (curl 22: curl: (22) The requested URL returned error: 403)
+LINK-FAIL shor-code > watrous-2025-understanding: link does not open (curl 22: curl: (22) The requested URL returned error: 403)
+LINK-FAIL shor-code > shor-1995-memory: page 1 does not show "Original nine-qubit encoding and recovery"
+LINK-FAIL steane-code > watrous-2025-understanding: link does not open (curl 22: curl: (22) The requested URL returned error: 403)
+LINK-FAIL steane-code > watrous-2025-understanding: link does not open (curl 22: curl: (22) The requested URL returned error: 403)
+LINK-FAIL steane-code > eczoo: no #description on the page
+LINK-FAIL stabilizers > watrous-2025-understanding: link does not open (curl 22: curl: (22) The requested URL returned error: 403)
+LINK-FAIL five-qubit-code > watrous-2025-understanding: link does not open (curl 22: curl: (22) The requested URL returned error: 403)
+LINK-FAIL five-qubit-code > eczoo: no #description on the page
+BEGIN arxiv official abstract metadata
+ARXIV bennett-1996-mixed quant-ph/9604024 PASS {"year": "1996", "title": "Mixed State Entanglement and Quantum Error Correction", "venue": "arXiv", "authors": "Bennett et al."}
+ARXIV bravyi-2024-gross 2308.07915 PASS {"year": "2023", "title": "High-threshold and low-overhead fault-tolerant quantum memory", "venue": "arXiv", "authors": "Bravyi et al."}
+ARXIV dewolf-notes 1907.09415 PASS {"year": "2019", "title": "Quantum Computing: Lecture Notes", "venue": "arXiv", "authors": "de Wolf"}
+ARXIV fowler-2012-surface 1208.0928 PASS {"year": "2012", "title": "Surface codes: Towards practical large-scale quantum computation", "venue": "arXiv", "authors": "Fowler et al."}
+ARXIV gidney-2021-rsa 1905.09749 PASS {"year": "2019", "title": "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits", "venue": "arXiv", "authors": "Gidney and Ekerå"}
+ARXIV gidney-2025-million 2505.15917 PASS {"year": "2025", "title": "How to factor 2048 bit RSA integers with less than a million noisy qubits", "venue": "arXiv", "authors": "Gidney"}
+ARXIV google-2024-threshold 2408.13687 PASS {"year": "2024", "title": "Quantum error correction below the surface code threshold", "venue": "arXiv", "authors": "Acharya et al."}
+ARXIV gottesman-2009-intro 0904.2557 PASS {"year": "2009", "title": "An Introduction to Quantum Error Correction and Fault-Tolerant Quantum Computation", "venue": "arXiv", "authors": "Gottesman"}
+ARXIV knill-1997-qec quant-ph/9604034 PASS {"year": "1996", "title": "A Theory of Quantum Error-Correcting Codes", "venue": "arXiv", "authors": "Knill and Laflamme"}
+ARXIV laflamme-1996-perfect quant-ph/9602019 PASS {"year": "1996", "title": "Perfect Quantum Error Correction Code", "venue": "arXiv", "authors": "Laflamme et al."}
+ARXIV rains-1999-distance-two quant-ph/9704043 PASS {"year": "1997", "title": "Quantum codes of minimum distance two", "venue": "arXiv", "authors": "Rains"}
+ARXIV steane-1996-multiple quant-ph/9601029 PASS {"year": "1996", "title": "Multiple Particle Interference and Quantum Error Correction", "venue": "arXiv", "authors": "Steane"}
+ARXIV terhal-2015-qec 1302.3428 PASS {"year": "2013", "title": "Quantum Error Correction for Quantum Memories", "venue": "arXiv", "authors": "Terhal"}
+ARXIV watrous-2025-understanding 2507.11536 PASS {"year": "2025", "title": "Understanding Quantum Information and Computation", "venue": "arXiv", "authors": "Watrous"}
+END scoped arxiv 14
+
+Crossref DOI metadata (author lists truncated to 5 but counts retained):
+bennett-1996-mixed 10.1103/PhysRevA.54.3824 TITLE-MATCH {"title": "Mixed-state entanglement and quantum error correction", "year": [1996, 11, 1], "venue": ["Physical Review A"], "authors": ["Bennett", "DiVincenzo", "Smolin", "Wootters"], "expected": {"title": "Mixed State Entanglement and Quantum Error Correction", "year": "1996", "venue": "Physical Review A", "authors": "Bennett, DiVincenzo, Smolin and Wootters"}, "author_count": 4}
+bravyi-2024-gross 10.1038/s41586-024-07107-7 TITLE-MATCH {"title": "High-threshold and low-overhead fault-tolerant quantum memory", "year": [2024, 3, 27], "venue": ["Nature"], "authors": ["Bravyi", "Cross", "Gambetta", "Maslov", "Rall"], "expected": {"title": "High-threshold and low-overhead fault-tolerant quantum memory", "year": "2024", "venue": "Nature", "authors": "Bravyi et al."}, "author_count": 6}
+fowler-2012-surface 10.1103/PhysRevA.86.032324 TITLE-MATCH {"title": "Surface codes: Towards practical large-scale quantum computation", "year": [2012, 9, 18], "venue": ["Physical Review A"], "authors": ["Fowler", "Mariantoni", "Martinis", "Cleland"], "expected": {"title": "Surface codes: Towards practical large-scale quantum computation", "year": "2012", "venue": "Physical Review A", "authors": "Fowler et al."}, "author_count": 4}
+gidney-2021-rsa 10.22331/q-2021-04-15-433 TITLE-MATCH {"title": "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits", "year": [2021, 4, 15], "venue": ["Quantum"], "authors": ["Gidney", "Ekerå"], "expected": {"title": "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits", "year": "2021", "venue": "Quantum", "authors": "Gidney and Ekerå"}, "author_count": 2}
+google-2024-threshold 10.1038/s41586-024-08449-y TITLE-MATCH {"title": "Quantum error correction below the surface code threshold", "year": [2024, 12, 9], "venue": ["Nature"], "authors": ["Google Quantum AI and Collaborators", "Acharya", "Abanin", "Aghababaie-Beni", "Aleiner"], "expected": {"title": "Quantum error correction below the surface code threshold", "year": "2024", "venue": "Nature", "authors": "Google Quantum AI and Collaborators et al."}, "author_count": 256}
+knill-1997-qec 10.1103/PhysRevA.55.900 TITLE-MATCH {"title": "Theory of quantum error-correcting codes", "year": [1997, 2, 1], "venue": ["Physical Review A"], "authors": ["Knill", "Laflamme"], "expected": {"title": "Theory of quantum error-correcting codes", "year": "1997", "venue": "Physical Review A", "authors": "Knill and Laflamme"}, "author_count": 2}
+laflamme-1996-perfect 10.1103/PhysRevLett.77.198 TITLE-MATCH {"title": "Perfect Quantum Error Correcting Code", "year": [1996, 7, 1], "venue": ["Physical Review Letters"], "authors": ["Laflamme", "Miquel", "Paz", "Zurek"], "expected": {"title": "Perfect Quantum Error Correcting Code", "year": "1996", "venue": "Physical Review Letters", "authors": "Laflamme et al."}, "author_count": 4}
+rains-1999-distance-two 10.1109/18.746807 TITLE-MATCH {"title": "Quantum codes of minimum distance two", "year": [1999], "venue": ["IEEE Transactions on Information Theory"], "authors": ["Rains"], "expected": {"title": "Quantum codes of minimum distance two", "year": "1999", "venue": "IEEE Transactions on Information Theory", "authors": "Rains"}, "author_count": 1}
+shor-1995-memory 10.1103/PhysRevA.52.R2493 TITLE-MATCH {"title": "Scheme for reducing decoherence in quantum computer memory", "year": [1995, 10, 1], "venue": ["Physical Review A"], "authors": ["Shor"], "expected": {"title": "Scheme for reducing decoherence in quantum computer memory", "year": "1995", "venue": "Physical Review A", "authors": "Shor"}, "author_count": 1}
+steane-1996-multiple 10.1098/rspa.1996.0136 TITLE-MATCH {"title": "Multiple-particle interference and quantum error correction", "year": [1996, 11, 8], "venue": ["Proceedings of the Royal Society of London. Series A: Mathematical, Physical and Engineering Sciences"], "authors": [], "expected": {"title": "Multiple-particle interference and quantum error correction", "year": "1996", "venue": "Proceedings of the Royal Society A", "authors": "Steane"}, "author_count": 0}
+terhal-2015-qec 10.1103/RevModPhys.87.307 TITLE-MATCH {"title": "Quantum error correction for quantum memories", "year": [2015, 4, 7], "venue": ["Reviews of Modern Physics"], "authors": ["Terhal"], "expected": {"title": "Quantum error correction for quantum memories", "year": "2015", "venue": "Reviews of Modern Physics", "authors": "Terhal"}, "author_count": 1}
+steane-1996-prl 10.1103/PhysRevLett.77.793 TITLE-MATCH {"title": "Error Correcting Codes in Quantum Theory", "year": [1996, 7, 29], "venue": ["Physical Review Letters"], "authors": ["Steane"], "expected": {"title": "Error Correcting Codes in Quantum Theory", "year": "1996", "venue": "Physical Review Letters", "authors": "Steane"}, "author_count": 1}
+
+Direct read of retrieved source PDFs: all successful, Shor scan OCR because no text layer.
+fowler: https://arxiv.org/pdf/1208.0928 | 2552441 bytes | SHA256 eaeb6b9d1283fc0fe1040aebb8248a6ea2e7f514ed3981cd8bbfa9e1fb4d4000
+kl: https://arxiv.org/pdf/quant-ph/9604034 | 255382 bytes | SHA256 756239de9df3e2b29024248fe2681ecd9dd658f28f673a209a1ebd701b8c1950
+gottesman: https://arxiv.org/pdf/0904.2557 | 513193 bytes | SHA256 2d53b60b7616defa1af51a1ad623c0febec565e583b7c1584212436226b3be29
+steane: https://arxiv.org/pdf/quant-ph/9601029v3 | 310610 bytes | SHA256 f82b8d09cb628d24b436bdb2ef2d947bbf4062395af9115c79257b74aeda2415
+rains: https://arxiv.org/pdf/quant-ph/9704043v1 | 150281 bytes | SHA256 ad906a12c2a5ac65e6efa575d72b94b7dd65bcb7d435145284ea8eb26dad3a4c
+laflamme: https://arxiv.org/pdf/quant-ph/9602019v1 | 106436 bytes | SHA256 9bdfb28a5bfb69159c2db949befb00242d5e89c4fe3de0bd585feacee9b96c0f
+bennett: https://arxiv.org/pdf/quant-ph/9604024v2 | 600103 bytes | SHA256 425cdf3207761ede8d8e87d1b64194e9cbfa99dbf7007200d520f725096c9e3a
+terhal: https://arxiv.org/pdf/1302.3428 | 1905577 bytes | SHA256 527ad18f17e6b85eb6dfc8e69403c77448e7eafbdadadcc386a7f1caa3984b2c
+google: https://arxiv.org/pdf/2408.13687 | 3825803 bytes | SHA256 9ba05a64dfec13f5d733e0e22484e8f22db2482dc2a5a0d63e6f0766c9c3d368
+ldpc: https://arxiv.org/pdf/2308.07915 | 857868 bytes | SHA256 dbcd5d770033291eebb999c53105ebdb2e1dae0194b3ecc0369cb4d3ec9fddbc
+gidney: https://arxiv.org/pdf/2505.15917 | 4175379 bytes | SHA256 6a430815085bd029846ae7e6ebc96a147a78faf43f6286110f5a2a8f391fa3f9
+gidneyekera: https://arxiv.org/pdf/1905.09749 | 1285111 bytes | SHA256 297bfeafbc0705e915e2c886103e77676cd0b483699a79bb51ea75a077727912
+shor: https://www.cs.miami.edu/home/burt/learning/Csc670.052/pR2493_1.pdf | 829810 bytes | SHA256 7a4007aa1290fea550f8c79f3a0fcd8afd6145efa64c4246212726867cc1463d
+repetition: https://arxiv.org/pdf/2102.06132 | 10700330 bytes | SHA256 d296436979f11006368a4846ca0e5269be9771f4964f137ebd80d39e1318eb76
+dewolf: https://homepages.cwi.nl/~rdewolf/qcnotes.pdf | 1432933 bytes | SHA256 b797f4165555d28180438586412e7629fecadb94a7ea81c761de8bdfd37a1fc1
+aaronson: https://www.scottaaronson.com/qclec.pdf | 7190602 bytes | SHA256 81ac13def489a9775e2d84082b0dcd6a91396527d119addac6001424f8ad4c3f
+thesis: https://arxiv.org/pdf/quant-ph/9705052 | 847574 bytes | SHA256 80dcaa0545fd7510b02095b98306d9e24ef67dba766b4f8d2925a7c7e8147e6d
+watrous: https://arxiv.org/pdf/2507.11536 | 2268851 bytes | SHA256 e09d60732742de25542b69b3ebaeded0b47615c2618060aade297aebe72f81cc
+
+Public IBM bodies retrieved via search-indexed official site (not proof of direct logged-out access, HTTP403 from curl): Repetition codes (Encoding, Bit-flip errors, Modified repetition), Repetition code revisited (Syndromes), Discretization, Stabilizer codes (Definition, Distance, 5-qubit, 7-qubit), CSS Hamming example, Error correction II part 1.2, Quantum technology Error correction. Shor official indexed result and Watrous book §13.2. See individual ledgers exact URLs. All direct anchor/replay gates remain #513. Shor 4-page scan OCR confirms R2494 encoding/recovery; PDF page 1 title and abstract, original scanned page lacks extractable text; actual encoding/recovery starts p2, separate pinpoint mismatch #517. Eczoo exact two anchors are present after gzip decompression, so raw scanner false negatives:
+https://errorcorrectionzoo.org/c/stab_5_1_3#description decompressed SHA256 b1681a1c0ae7a6e7c654a7272e97c5a54fdda5a32fa7b47acdce37720043ac8b id="description"
+https://errorcorrectionzoo.org/c/steane#description decompressed SHA256 a94b336fac17cbb530cf741b4895078473e1b3cef46926bb789f95c9e0465012 id="description"
+Original textbook Nielsen–Chuang ch.10 and original Steane PRL body not retrieved; free original Steane longer paper and author notes supply actual proof/body. No restricted material copied.

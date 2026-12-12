@@ -1,0 +1,22 @@
+# Batch 20 dated continuation (#416), 2026-12-06 UTC
+
+Current main fc4ef7e2987f2c49c44f43202b7465c601b72e53. Compared original 9900a05529e32cf134fd66b57f45181ec5eb1f60: all 10 lesson/simulator body files unchanged before new repairs. Original [batch report and immutable ledgers](batch-20.md) remain intact. Fresh checks on current common runtime. No new independent observer or universal PASS.
+
+| Stop | Scoped disposition, not release PASS |
+|---|---|
+| error-correction #89 | Prior proof ledger stands; 66 independent settings. Source reread incomplete. |
+| physical-vs-logical #92 | FIX P2 at src/content/stops/physical-vs-logical.mdx:52, [#518](https://github.com/alinademi/quantum-algos/commit/e00214f2bd728b9142f5591994f9d39608d2624f). Bravyi v2 Table 1 and Fig.2 specify BB 288 qubits at 2e-7 vs nearly 3000 surface qubits at 1e-6, not equal logical rates. Reported same physical p=.001, circuit noise model. 24 fit settings. |
+| repetition-code #93 | Prior ledger, 144 settings. Source reread incomplete. |
+| syndrome #91 | Prior ledger, 42 settings. Source reread incomplete. |
+| code-distance #96 | Prior ledger, nine settings and 1152 classifications. Source reread incomplete. |
+| error-discretization #95 | FIX P2 docs/curriculum.md:489 [#515](https://github.com/alinademi/quantum-algos/commit/e5a745ca2c8df5d1c4246f9c677cb8cb917fc50e); same-syndrome I/Z coherence counterexample and Knill-Laflamme span proven. 96 rotation settings. Lesson already correct. |
+| shor-code #94 | FIX previous source pinpoint already on current main d414ac89, docs/references.md:2127; [#517 source evidence](https://github.com/alinademi/quantum-algos/commit/d61955c30276d1e132fb6c2cf5737cee51c78e80), OCR actual pp.2-3. No duplicate edit. 168 cases. |
+| steane-code #98 | Prior ledger; 98304 state/error pairs and all error strings, no new classification inference from enumeration. |
+| stabilizers #97 | Prior ledger; 30 settings, contradictory and anticommuting rejections. |
+| five-qubit-code #99 | SOURCE-VERIFIED reported published theorem under #526. Current MDX:28 states one-qubit changes of basis for every five-qubit one-logical-qubit distance-three code, additive or not. Rains v1 p.2 definition of local equivalence is product of projective single-qubit unitaries (no permutation necessary); Corollary 10 p.9 states any ((5,2,3)) is locally equivalent to the length-5 Hamming code [[5,1,3]]. Proof p.10 reduces to Corollary 9 and Theorem 8; source body read, SHA256 ad906a12c2a5ac65e6efa575d72b94b7dd65bcb7d435145284ea8eb26dad3a4c. This matches the named research theorem and is not a new theorem derived by the lesson; original #516 independent invariant classification request remains separate, not falsely marked PROVEN. 6144 state/error pairs and all Pauli strings, separate prior Singleton/CSS proof. |
+
+[Candidate patch](batch-20-followup-2026-12-06.patch) is only #515/#518 on current main, #517 already present. npm test 3277/3277, independent [checker results](batch-20-check-followup-2026-12-06.txt): all 10 Guess keys, invalid input assertions, full 4^5/4^7/4^9 Pauli enumerations, 374 binary subspaces/2077 orthogonal CSS pairs and all printed assertions pass. Initial npx astro build failed after overlapping final retry removed an in-use prerender chunk; final non-overlapping build completed 345 pages. [Functional browser](batch-20-functional-browser-2026-12-06.mjs) and [results](batch-20-functional-results-2026-12-06.jsonl): 40/40 visits, four widths 320/390/768/1280, all depth controls, menus, Guess, valid/invalid error text, calculate/reset, no overflow or console errors. Preview --ignore-lock, stopped. No new accessibility checks.
+
+[Source manifest](batch-20-sources-followup-2026-12-06.json) 54 unique URLs plus 8 versioned PDF responses, 47 HTTP200 and 15 IBM403 (13 direct section/anchor or page, 2 metadata bases). Original source report includes precise historical body reading; fresh body reads tagged. Remaining bodies not all newly read and licenses not all established, so not new SOURCE-VERIFIED blanket status. Next: author alternate exact pages, read all remaining primary passages and fix registry exact targets separately. No-flag checker exit124 after 120s, incomplete. #513 access gate and #514 manual gate remain open.
+
+Live link replay and accessibility checks not run. Waiting for the live link replay and accessibility checks (Claude), plus fresh body reread, IBM access, metadata command and independent integration review. No merge, closure, or coverage edit.
