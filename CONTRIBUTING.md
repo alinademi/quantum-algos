@@ -8,7 +8,7 @@ We do not accept pull requests from outside the project.
 
 ## Report a mistake or a bug
 
-Use the [issue forms](https://github.com/alinademi/quantum-algos/issues/new/choose):
+Use the [issue forms](https://github.com/alinademi/quantum-computing-central/issues/new/choose):
 
 - Science mistake: a lesson says something wrong or unclear in the science.
 - Bug: a page or a lab does not work.
@@ -29,3 +29,5 @@ Paths and exclusions are in [LICENSES.md](LICENSES.md).
 ## Collaborators
 
 Follow [AGENTS.md](AGENTS.md) and [docs/audits/README.md](docs/audits/README.md).
+
+Repository settings and how to check them: [docs/repo-settings.md](docs/repo-settings.md).
