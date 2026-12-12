@@ -1,0 +1,69 @@
+diff --git a/docs/curriculum.md b/docs/curriculum.md
+index 113f4371..feae37db 100644
+--- a/docs/curriculum.md
++++ b/docs/curriculum.md
+@@ -370,7 +370,7 @@ Source of truth for The Map. Regions say what a stop is. Lines say the order to
+ | rsa | Why RSA and ECC are at risk | shor, crypto-basics | - | Intermediate | - | Shor's algorithm factors and takes discrete logs, which breaks RSA, Diffie-Hellman and elliptic curves. | Shor, SIAM J. Comput. 26, 1484 (1997); Roetteler et al., Asiacrypt 2017 |
+ | q-day | Q-Day: how big a machine breaks RSA? | rsa, logical-qubits, shor | - | Intermediate | - | Resource estimates over time: 20 million noisy qubits (2019) to under one million (2025) for RSA-2048. A 2026 preprint claims under 100,000 qubits with qLDPC codes (Pinnacle, arXiv:2602.11457); not yet reviewed. | Gidney and Ekera, Quantum 5, 433 (2021); Gidney, arXiv:2505.15917 (2025); Google et al., arXiv:2603.28846 (2026, ECC); Gidney, Ekera 2019; Gidney 2025 |
+ | hndl | Harvest now, decrypt later | - | rsa | Beginner | - | Data recorded today can be read once a big machine exists; Mosca's x + y > z says when to worry. | Mosca, IEEE Security and Privacy 16(5) (2018); NCSC PQC migration guidance |
+-| grover-symmetric | Grover and symmetric crypto | grover, crypto-basics | - | Intermediate | - | Grover gives only a square-root speedup on AES and hashes, so symmetric crypto needs at most bigger keys. | Grassl et al., PQCrypto 2016; Jaques et al., Eurocrypt 2020; NIST IR 8547 (2026); Grassl et al. 2016; Jaques et al. 2020 |
++| grover-symmetric | Grover and symmetric crypto | grover, crypto-basics | - | Intermediate | - | Grover gives quadratic query savings for generic key search and preimage search, not a collision-search bound. Actual security depends on oracle costs and attack assumptions. | Grassl et al., PQCrypto 2016; Jaques et al., Eurocrypt 2020; NIST IR 8547 (2026); Grassl et al. 2016; Jaques et al. 2020 |
+ | post-quantum | Post-quantum crypto | rsa | - | Intermediate | - | Classical algorithms built on problems quantum computers are not known to solve: lattices, codes, hashes. | Bernstein and Lange, Nature 549, 188 (2017); NIST PQC project |
+ | lattice-crypto | Lattice crypto | post-quantum | - | Intermediate | - | Lattice problems: learning with errors (behind ML-KEM, ML-DSA) and NTRU lattices (behind FN-DSA). | Regev, STOC 2005; NIST FIPS 203 and 204 (2024) |
+ | ml-kem | ML-KEM (FIPS 203) | lattice-crypto | - | Intermediate | - | NIST's main post-quantum key exchange, from CRYSTALS-Kyber, published 13 August 2024. | NIST FIPS 203 (Aug 2024); NIST IR 8547 (2026) |
+diff --git a/src/content/stops/blind-qc.mdx b/src/content/stops/blind-qc.mdx
+index 256d0659..f8f9f982 100644
+--- a/src/content/stops/blind-qc.mdx
++++ b/src/content/stops/blind-qc.mdx
+@@ -1,5 +1,5 @@
+ ---
+-description: "Delegate quantum computation without revealing the input, program or output."
++description: "Delegate quantum computation while hiding the input, program and output, apart from allowed leakage such as graph size."
+ answer: "Universal blind quantum computation hides a client computation from a server, apart from allowed leakage such as size, through random states and masked adaptive instructions."
+ myth:
+   claim: "Encrypting instructions alone makes a remote computation blind and verified."
+@@ -13,19 +13,19 @@ import { mathLab, guess } from '../../lib/sims/blind-qc.ts';
+ 
+ <Depth level="kid">
+ 
+-A cook follows recipe cards whose letters have been scrambled. A secret rule makes the kitchen produce the right dish without knowing the recipe. A customer can hide both ingredients and result, though the cook may see how large the order is. The picture breaks because the real instructions are measurements on quantum states, not ordinary cooking.
++A cook follows recipe cards whose letters have been scrambled. A secret rule makes the kitchen produce the right dish without knowing the recipe. In the quantum protocol the client can hide the input and result, though the server sees the size of the graph. The picture breaks because the real instructions are measurements on quantum states, not ordinary cooking.
+ 
+ </Depth>
+ 
+ <Depth level="student">
+ 
+-In universal blind computing, a client sends randomly rotated single qubits. The server entangles them in a fixed graph and follows masked measurement angles, as in [measurement-based quantum computation](/learn/mbqc/): single-qubit measurements on a prepared entangled graph perform the computation. The client adapts those angles using previous corrected bits. For an intended angle 90°, a random rotation 45° and a hidden bit 1 give instruction angle 315°. The client removes the bit mask. The server sees a uniform angle and receives no revealing state even conditioned on it. This extends the [quantum one-time pad](/learn/quantum-one-time-pad/) idea. The protocol can leak graph size; blindness alone does not guarantee honest execution.
++In universal blind computing, a client sends randomly rotated single qubits. The server entangles them in a fixed graph and follows masked measurement angles, as in [measurement-based quantum computation](/learn/mbqc/): single-qubit measurements on a prepared entangled graph perform the computation. The intended angles and random rotations are multiples of 45°. The client adapts an intended angle using sign flips and half turns based on previous corrected bits, which keep it on that grid. For an intended angle 90°, a random rotation 45° and a hidden bit 1 give instruction angle 315°. The client removes the bit mask. For a fixed corrected intended angle, the sent angle is uniform on the eight-angle grid, and the corresponding two possible preparation states average to I/2. This extends the [quantum one-time pad](/learn/quantum-one-time-pad/) idea. The protocol can leak graph size; blindness alone does not guarantee honest execution.
+ 
+ </Depth>
+ 
+ <Depth level="engineer">
+ 
+-Broadbent–Fitzsimons–Kashefi (2009) UBQC uses client states |+_θ⟩=(|0⟩+e^&#123;iθ&#125;|1⟩)/√2 with θ uniform in &#123;jπ/4:j=0,…,7&#125;. The server prepares a fixed entangled graph. For corrected desired measurement angle φ′, the client sends δ=φ′+θ+πr modulo 2π with r uniform in &#123;0,1&#125;, and corrects the returned bit s to s⊕r for feedforward. For fixed δ and φ′ there are two equally likely opposite preparation states, averaging to I/2; δ itself is uniform. The full protocol proves information-theoretic blindness against any server for the joint transcript, not just this local mask. For classical inputs and outputs the client’s only quantum ability is single-qubit state preparation; the dimensions of the brickwork graph are allowed leakage. Quantum inputs/outputs can be encrypted as specified by the protocol; an honest server yields correct computation, while verification requires extra checks. [BFK](https://arxiv.org/abs/0807.4154v3), protocol and blindness proof. Lab computes a single mask and conditional-state Bloch average, not the graph or security proof.
++Broadbent–Fitzsimons–Kashefi (2009) UBQC uses client states |+_θ⟩=(|0⟩+e^&#123;iθ&#125;|1⟩)/√2 with θ uniform in &#123;jπ/4:j=0,…,7&#125;. The server prepares the fixed brickwork graph of the chosen dimensions using controlled-Z gates on those qubits. The intended angle φ lies on the same eight-angle grid. The correction φ′ = (−1)^s_X φ + πs_Z (modulo 2π), with s_X and s_Z parities of earlier corrected bits, stays on it. For corrected desired measurement angle φ′, the client sends δ=φ′+θ+πr modulo 2π with r uniform in &#123;0,1&#125;, and corrects the returned bit s to s⊕r for feedforward. For fixed δ and φ′ there are two equally likely opposite preparation states, averaging to I/2; δ itself is uniform. BFK Theorems 1–3 report approximate universality on the brickwork state, correctness when both parties follow Protocol 1, and information-theoretic blindness of the joint transcript with leakage at most the graph dimensions (n,m). The local mask calculation alone does not establish the full theorem. For classical inputs and outputs the client’s only quantum ability is single-qubit state preparation; the dimensions of the brickwork graph are allowed leakage. Quantum inputs and outputs require the extra client Pauli operations in BFK section 3; quantum outputs also require a quantum return channel. Verification requires extra checks. [BFK, section 2, Protocol 1 and Theorems 1–3](https://arxiv.org/pdf/0807.4154v3#page=4); section 3 gives the quantum input and output variants. Lab computes a single mask and conditional-state Bloch average, not the graph or security proof.
+ 
+ 
+ Prerequisites: [Measurement-based quantum computation](/learn/mbqc/), [Teleportation](/learn/teleportation/), [Universal gate sets](/learn/universal/).
+diff --git a/src/content/stops/superdense.mdx b/src/content/stops/superdense.mdx
+index ad173ba0..e5974b19 100644
+--- a/src/content/stops/superdense.mdx
++++ b/src/content/stops/superdense.mdx
+@@ -3,7 +3,7 @@ description: "Send two classical bits by sending one qubit, if Alice and Bob alr
+ answer: "Superdense coding sends 2 classical bits by transmitting one qubit, if sender and receiver already share a Bell pair. Alice applies one of four Pauli gates to her half; Bob measures both qubits in the Bell basis. The cost is 1 ebit plus 1 qubit, and it agrees with the Holevo bound."
+ myth:
+   claim: "Superdense coding breaks the Holevo bound, because it puts two bits into one qubit."
+-  truth: "Bob holds two qubits, not one: his half of the pair arrived earlier. Two qubits can carry 2 bits. The qubit in transit alone carries nothing: its state is I/2 for all four messages."
++  truth: "Bob holds two qubits, not one: he already holds his half of the shared pair. Two qubits can carry 2 bits. The qubit in transit alone carries nothing: its state is I/2 for all four messages."
+ ---
+ import Depth from '../../components/stop/Depth.astro';
+ import Lab from '../../components/stop/Lab.astro';
+@@ -19,7 +19,7 @@ Before they part, Alice and Bob make a pair of linked magic coins. Bob keeps one
+ 
+ <Depth level="student">
+ 
+-Alice and Bob share the Bell pair Φ+ = (|00⟩ + |11⟩)/√2. Alice holds the first qubit and Bob the second. To send the bits 1 0, Alice applies the Z gate to her qubit. The pair becomes Φ− = (|00⟩ − |11⟩)/√2. She sends her qubit to Bob. Bob now holds both qubits. He runs the Bell-state circuit backwards, as in [Bell states](/learn/bell-states/): a CNOT from the first qubit to the second gives (|00⟩ − |10⟩)/√2 = (|0⟩ − |1⟩)|0⟩/√2, and a Hadamard on the first qubit turns it into |1⟩|0⟩. He reads 1 0. The four gates I, X, Z and ZX (X first) make the four orthogonal Bell states Φ+, Ψ+, Φ−, Ψ−, so Bob can tell them apart with certainty. The sent qubit alone is the maximally mixed state I/2 for every message, so someone who intercepts it learns nothing. The limit: the pair must be shared first, so someone had to send one qubit of it earlier. The full cost is 1 ebit (one Bell pair) plus 1 qubit sent now, to get 2 bits. This fits the Holevo bound, since Bob measures two qubits, and two qubits hold at most 2 bits. With no shared pair, one qubit carries at most 1 bit.
++Alice and Bob share the Bell pair Φ+ = (|00⟩ + |11⟩)/√2. Alice holds the first qubit and Bob the second. To send the bits 1 0, Alice applies the Z gate to her qubit. The pair becomes Φ− = (|00⟩ − |11⟩)/√2. She sends her qubit to Bob. Bob now holds both qubits. He runs the Bell-state circuit backwards, as in [Bell states](/learn/bell-states/): a CNOT from the first qubit to the second gives (|00⟩ − |10⟩)/√2 = (|0⟩ − |1⟩)|0⟩/√2, and a Hadamard on the first qubit turns it into |1⟩|0⟩. He reads 1 0. The four gates I, X, Z and ZX (X first) make the four orthogonal Bell states Φ+, Ψ+, Φ−, Ψ−, so Bob can tell them apart with certainty. The sent qubit alone is the maximally mixed state I/2 for every message, so someone who intercepts it learns nothing. The limit: the pair must be shared first. One way is to send Bob his half earlier; other entanglement-distribution methods can establish the pair without sending either final pair member. The full cost is 1 ebit (one Bell pair) plus 1 qubit sent now, to get 2 bits. This fits the Holevo bound, since Bob measures two qubits, and two qubits hold at most 2 bits. With no shared pair, one qubit carries at most 1 bit.
+ 
+ </Depth>
+ 
