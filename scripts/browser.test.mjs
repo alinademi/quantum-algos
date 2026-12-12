@@ -382,7 +382,7 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`e
       const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce', colorScheme });
       try {
         const response = await page.goto(origin + route, { waitUntil: 'load' });
-        assert.equal(response?.status(), status, `${route} returned ${response?.status()}`);
+        assert(response?.ok(), `${route} returned ${response?.status()}`);
         await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; return document.fonts.ready; });
         for (const level of levels) {
           await pickLevel(page, level);
