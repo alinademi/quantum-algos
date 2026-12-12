@@ -103,3 +103,47 @@ test('no two pages share a title or a description', () => {
     assert.deepEqual(dups, [], `duplicate ${name}s: ${JSON.stringify(dups)}`);
   }
 });
+
+// FAQ (#567). The lesson source is read here on its own, never from the JSON-LD under test.
+const strip = (s) => unescape(s.replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ').trim();
+const faqPairs = (html, tag) => [...html.matchAll(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>\\s*<p[^>]*>([\\s\\S]*?)</p>`, 'g'))].map((m) => [strip(m[1]), strip(m[2])]);
+const faqLd = (p) => {
+  const found = p.ld.map((raw) => JSON.parse(raw)).filter((b) => b['@type'] === 'FAQPage');
+  assert.equal(found.length, 1, `${p.route}: one FAQPage`);
+  return found[0].mainEntity.map((q) => { assert.equal(q['@type'], 'Question'); assert.equal(q.acceptedAnswer['@type'], 'Answer'); return [q.name, q.acceptedAnswer.text]; });
+};
+const quoted = (fm, key) => { const m = fm.match(new RegExp(`^\\s*${key}: ("(?:[^"\\\\]|\\\\.)*")\\s*$`, 'm')); assert.ok(m, `frontmatter ${key}`); return JSON.parse(m[1]); };
+
+test('every lesson ends with two questions: its answer and its myth truth, as visible text and as FAQPage', () => {
+  const lessons = pages.filter((p) => p.route.startsWith('/learn/') && p.route !== '/learn/');
+  assert.ok(lessons.length > 300);
+  for (const p of lessons) {
+    const id = p.route.split('/')[2];
+    const fm = readFileSync(`src/content/stops/${id}.mdx`, 'utf8').split('---')[1];
+    const answer = quoted(fm, 'answer'), truth = quoted(fm, 'truth'), claim = quoted(fm, 'claim');
+    assert.ok(claim.endsWith('.'), `${id}: claim ends with a period (else the fallback wording is used)`);
+    const body = readFileSync(p.file, 'utf8');
+    const title = strip(body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]);
+    const expected = [[`What is ${title}?`, answer], [`Is it true that ${claim.slice(0, -1)}?`, truth]];
+    const section = body.split('id="faq-title"')[1]?.split('</section>')[0];
+    assert.ok(section, `${id}: Questions section`);
+    assert.equal(strip(body.match(/<h2 id="faq-title"[^>]*>([\s\S]*?)<\/h2>/)[1]), 'Questions');
+    assert.deepEqual(faqPairs(section, 'h3'), expected, `${id}: visible questions`);
+    assert.deepEqual(faqLd(p), expected, `${id}: FAQPage`);
+    assert.ok(body.lastIndexOf('id="faq-title"') > body.lastIndexOf('id="refs-title"'), `${id}: after Learn more`);
+  }
+});
+
+test('/faq/ has five questions, and its FAQPage equals the visible text', () => {
+  const p = pages.find((x) => x.route === '/faq/');
+  assert.ok(p, '/faq/ is built');
+  const main = readFileSync(p.file, 'utf8').match(/<main[\s\S]*<\/main>/)[0];
+  const visible = faqPairs(main, 'h2');
+  assert.equal(visible.length, 5);
+  assert.deepEqual(faqLd(p), visible);
+  for (const [q, a] of visible) assert.ok(q.endsWith('?') && a.length > 20 && !a.includes(String.fromCharCode(0x2014)), q);
+});
+
+test('every page links /faq/ in the footer', () => {
+  for (const p of pages) assert.match(readFileSync(p.file, 'utf8').match(/<footer[\s\S]*<\/footer>/)?.[0] ?? '', /<a href="\/faq\/"[^>]*>FAQ<\/a>/, p.route);
+});
